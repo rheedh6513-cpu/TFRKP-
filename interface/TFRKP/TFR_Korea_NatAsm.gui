@@ -44,6 +44,12 @@ guiTypes = {
 				position = { x = 0 y = 0 }
 				alwaystransparent = yes
 			}
+			iconType = {	# TFRKPHN: 해산된 민주당 궐석 (natasm_dis.py)
+				name = "NatAsm_DIS_bar"
+				quadTextureSprite = "GFX_TFRKPHN_DIS_Bar"
+				position = { x = 0 y = 0 }
+				alwaystransparent = yes
+			}
 			iconType = {
 				name = "NatAsm_overlay"
 				quadTextureSprite = "GFX_KOR_NatAsm_Overlay"
@@ -109,6 +115,18 @@ guiTypes = {
 		iconType = {
 			name = "NatAsm_member_icon"
 			spriteType = "GFX_TFRKPHN_NatAsm_party_icon"
+			position = { x = -23 y = -3 }
+			pdx_tooltip = "TFRKPHN_NatAsm_member_loc"
+		}
+		iconType = {	# TFRKPHN (natasm_icons.py)
+			name = "NatAsm_member_icon_snd"
+			spriteType = "GFX_TFRKPHN_NA_snd_icon"
+			position = { x = -23 y = -3 }
+			pdx_tooltip = "TFRKPHN_NatAsm_member_loc"
+		}
+		iconType = {	# TFRKPHN (natasm_icons.py)
+			name = "NatAsm_member_icon_hjr"
+			spriteType = "GFX_TFRKPHN_NA_hjr_icon"
 			position = { x = -23 y = -3 }
 			pdx_tooltip = "TFRKPHN_NatAsm_member_loc"
 		}

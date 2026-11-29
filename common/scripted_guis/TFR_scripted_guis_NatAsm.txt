@@ -7,6 +7,9 @@ scripted_gui = {
 			NatAsm_DP_bar = {
 				frame = KOR_DP_right
 			}
+			NatAsm_DIS_bar = {	# TFRKPHN 궐석
+				frame = TFRKPHN_dis_display
+			}
 			NatAsm_ORP_bar = {
 				frame = KOR_ORP_display
 			}
@@ -27,6 +30,10 @@ scripted_gui = {
 			}
 		}
 		triggers = {
+			NatAsm_member_icon_visible = { NOT = { AND = { check_variable = { KOR_NatAsm_faction = 1 } has_country_flag = TFRKPHN_snd_formed } } NOT = { AND = { check_variable = { KOR_NatAsm_faction = 2 } has_country_flag = TFRKPHN_hjr_formed } } }	# TFRKPHN 새 당 아이콘
+			NatAsm_member_icon_snd_visible = { check_variable = { KOR_NatAsm_faction = 1 } has_country_flag = TFRKPHN_snd_formed }
+			NatAsm_member_icon_hjr_visible = { check_variable = { KOR_NatAsm_faction = 2 } has_country_flag = TFRKPHN_hjr_formed }
+			NatAsm_DIS_bar_visible = { has_country_flag = TFRKPHN_dpk_dissolved check_variable = { TFRKPHN_dis_display > 0 } }	# TFRKPHN 궐석
 			NatAsm_cover_visible = {
 				OR = {
 					has_country_flag = KOR_yoon_under_martial_law

@@ -424,6 +424,14 @@ KOR_rerender_NatAsm = {	# TFRKPHN: 우리공화당 칸 추가 (orp_build.py)
 	add_to_array = { KOR_NatAsm_factions = 5 }
 
 	set_variable = { KOR_DP_right = KOR_NatAsm_DP_seats_temp }
+	set_variable = { TFRKPHN_dis_display = 0 }	# TFRKPHN: 해산된 민주당 궐석은 검은 칸 (natasm_dis.py)
+	if = { limit = { has_country_flag = TFRKPHN_dpk_dissolved check_variable = { KOR_NatAsm_DP_seats < 1 } check_variable = { TFRKPHN_dpk_vac > 0 } }
+		set_temp_variable = { TFRKPHN_vac_t = TFRKPHN_dpk_vac }
+		divide_temp_variable = { TFRKPHN_vac_t = KOR_NatAsm_seats_per_percent_temp }
+		round_temp_variable = TFRKPHN_vac_t
+		add_to_variable = { KOR_DP_right = TFRKPHN_vac_t }
+		set_variable = { TFRKPHN_dis_display = TFRKPHN_vac_t }
+	}
 
 	set_variable = { KOR_PPP_left = KOR_DP_right }
 	set_variable = { KOR_PPP_right = KOR_PPP_left }

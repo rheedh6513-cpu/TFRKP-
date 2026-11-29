@@ -1,0 +1,81 @@
+# [안내] 심상정 정부 차별금지법 결정. sim_cha_build.py가 만든다.
+TFRKPHN_sim_cha_category = {
+	TFRKPHN_cha_ft = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		visible = { has_country_flag = TFRKPHN_cha_running }
+		available = { NOT = { has_country_flag = TFRKPHN_cha_ft_used } }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_cha_ft_tt hidden_effect = { set_country_flag = TFRKPHN_cha_ft_used multiply_variable = { TFRKPHN_cha_days = 0.3334 } round_variable = TFRKPHN_cha_days } }
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_cha_unify = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_cha_seat5_tt hidden_effect = { add_to_variable = { TFRKPHN_cha_seats = 5 } clamp_variable = { var = TFRKPHN_cha_seats min = 0 max = 300 } } }
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_cha_dinner = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 40
+		days_re_enable = 60
+		visible = { always = yes }
+		available = {  }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_cha_seat5_tt hidden_effect = { add_to_variable = { TFRKPHN_cha_seats = 5 } clamp_variable = { var = TFRKPHN_cha_seats min = 0 max = 300 } } }
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_cha_friend = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 25
+		days_re_enable = 30
+		visible = { always = yes }
+		available = {  }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_cha_seat3_tt hidden_effect = { add_to_variable = { TFRKPHN_cha_seats = 3 } clamp_variable = { var = TFRKPHN_cha_seats min = 0 max = 300 } } }
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_cha_party = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 60
+		days_re_enable = 90
+		visible = { always = yes }
+		available = {  }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_cha_party_tt hidden_effect = { random_list = { 50 = { add_to_variable = { TFRKPHN_cha_seats = 15 } country_event = { id = tfrkphn.7333 } } 50 = { add_to_variable = { TFRKPHN_cha_seats = 5 } set_country_flag = TFRKPHN_cha_pp_hit country_event = { id = tfrkphn.7333 } } } clamp_variable = { var = TFRKPHN_cha_seats min = 0 max = 300 } } }
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_cha_media = {
+		icon = GFX_decision_generic_speech
+		cost = 30
+		days_re_enable = 30
+		visible = { always = yes }
+		available = {  }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_cha_ppl5_tt hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 5 } clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 } } }
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_cha_rally = {
+		icon = GFX_decision_generic_speech
+		cost = 40
+		days_re_enable = 60
+		visible = { always = yes }
+		available = {  }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_cha_ppl5_tt hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 5 } clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 } } }
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_cha_poll = {
+		icon = GFX_decision_generic_speech
+		cost = 20
+		days_re_enable = 30
+		visible = { always = yes }
+		available = {  }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_cha_ppl3_tt hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 3 } clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 } } }
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_cha_oppose = {	# 회색으로 잠긴 선택지: 표결을 기다리는 동안 7일마다 깎인다
+		icon = GFX_decision_generic_political_discourse
+		visible = { has_country_flag = TFRKPHN_cha_running }
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_cha_oppose_tt always = no } }
+		complete_effect = { }
+		ai_will_do = { factor = 0 }
+	}
+}

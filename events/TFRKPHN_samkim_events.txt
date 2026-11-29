@@ -20,6 +20,7 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.7082.a
+		set_country_flag = TFRKPHN_snd_formed	# 국회 탭 이름 (natasm_dp.py)
 		add_political_power = 25
 		hidden_effect = { country_event = { id = tfrkphn.7062 days = 14 } }
 	}

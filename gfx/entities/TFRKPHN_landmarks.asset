@@ -135,3 +135,105 @@ entity = {
 	}
 	scale = 0.2
 }
+entity = {
+	name = "building_landmark_tfrkphn_icn_tower"
+	pdxmesh = "tfrkphn_icn_tower_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation_blend_time = 0.3 looping = no }
+	scale = 0.11
+}
+entity = {
+	name = "building_landmark_tfrkphn_icn_tower_destroyed"
+	pdxmesh = "tfrkphn_icn_tower_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation_blend_time = 0.3 looping = no }
+	state = { name = "destroy" animation_blend_time = 0.0 looping = no
+		event = { time = 0 particle = "building_explode_effect" keep_particle = yes }
+	}
+	scale = 0.11
+}
+entity = {
+	name = "building_landmark_tfrkphn_neatt"
+	pdxmesh = "tfrkphn_neatt_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation_blend_time = 0.3 looping = no }
+	scale = 0.16
+}
+entity = {
+	name = "building_landmark_tfrkphn_neatt_destroyed"
+	pdxmesh = "tfrkphn_neatt_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation_blend_time = 0.3 looping = no }
+	state = { name = "destroy" animation_blend_time = 0.0 looping = no
+		event = { time = 0 particle = "building_explode_effect" keep_particle = yes }
+	}
+	scale = 0.16
+}
+entity = {
+	name = "building_landmark_tfrkphn_goliath"
+	pdxmesh = "tfrkphn_goliath_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation_blend_time = 0.3 looping = no }
+	scale = 0.13
+}
+entity = {
+	name = "building_landmark_tfrkphn_goliath_destroyed"
+	pdxmesh = "tfrkphn_goliath_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation_blend_time = 0.3 looping = no }
+	state = { name = "destroy" animation_blend_time = 0.0 looping = no
+		event = { time = 0 particle = "building_explode_effect" keep_particle = yes }
+	}
+	scale = 0.13
+}
+entity = {
+	name = "building_landmark_tfrkphn_posco"
+	pdxmesh = "tfrkphn_posco_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation_blend_time = 0.3 looping = no }
+	scale = 0.12
+}
+entity = {
+	name = "building_landmark_tfrkphn_posco_destroyed"
+	pdxmesh = "tfrkphn_posco_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation_blend_time = 0.3 looping = no }
+	state = { name = "destroy" animation_blend_time = 0.0 looping = no
+		event = { time = 0 particle = "building_explode_effect" keep_particle = yes }
+	}
+	scale = 0.12
+}
+entity = {
+	name = "building_landmark_tfrkphn_yeosu"
+	pdxmesh = "tfrkphn_yeosu_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation_blend_time = 0.3 looping = no }
+	scale = 0.12
+}
+entity = {
+	name = "building_landmark_tfrkphn_yeosu_destroyed"
+	pdxmesh = "tfrkphn_yeosu_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation_blend_time = 0.3 looping = no }
+	state = { name = "destroy" animation_blend_time = 0.0 looping = no
+		event = { time = 0 particle = "building_explode_effect" keep_particle = yes }
+	}
+	scale = 0.12
+}
+entity = {
+	name = "building_landmark_tfrkphn_sejong"
+	pdxmesh = "tfrkphn_sejong_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation_blend_time = 0.3 looping = no }
+	scale = 0.12
+}
+entity = {
+	name = "building_landmark_tfrkphn_sejong_destroyed"
+	pdxmesh = "tfrkphn_sejong_mesh"
+	default_state = "idle"
+	state = { name = "idle" animation_blend_time = 0.3 looping = no }
+	state = { name = "destroy" animation_blend_time = 0.0 looping = no
+		event = { time = 0 particle = "building_explode_effect" keep_particle = yes }
+	}
+	scale = 0.12
+}

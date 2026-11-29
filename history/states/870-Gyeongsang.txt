@@ -1,0 +1,37 @@
+state={
+	id=870
+	name="STATE_870"
+	
+	resources = {
+		steel = 420
+        tungsten = 40
+	}
+
+	history={
+		owner = KOR
+		add_core_of = KOR
+		add_claim_by = PRK
+		buildings = {
+			infrastructure = 4
+			air_base = 4
+			industrial_complex = 2
+			radar_station = 2
+			arms_factory = 5
+			nuclear_reactor = 1
+			14237 = { naval_base = 4 landmark_tfrkphn_posco = 1 }	# 랜드마크를 같은 칸에 (lm_build.py)
+		}
+		victory_points = {
+			14237 5
+		}
+		victory_points = {
+			10115 2
+		}
+	}
+
+	provinces={
+		1081 4103 7121 10115 11912 12089 14233 14237
+	}
+	manpower=2616177
+	buildings_max_level_factor=1.000
+	state_category = conurbation
+}

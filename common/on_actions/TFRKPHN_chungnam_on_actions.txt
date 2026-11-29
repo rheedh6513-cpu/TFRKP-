@@ -1,0 +1,8 @@
+# [안내] 충남급 건조 이벤트를 2023년 4월에 띄운다. chungnam_build.py가 만든다.
+on_actions = {
+	on_startup = {
+		effect = {
+			if = { limit = { country_exists = KOR } KOR = { country_event = { id = tfrkphn.7335 days = 1195 } } }
+		}
+	}
+}

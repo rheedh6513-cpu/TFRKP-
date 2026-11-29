@@ -1,0 +1,240 @@
+# [안내] 루트마다 홍준표 이벤트. hong_route_build.py가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7340
+	title = tfrkphn.7340.t
+	desc = tfrkphn.7340.d
+	picture = GFX_report_event_kor_moon_stand
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7340.a
+		add_political_power = 20 add_stability = -0.01
+	}
+}
+country_event = {
+	id = tfrkphn.7341
+	title = tfrkphn.7341.t
+	desc = tfrkphn.7341.d
+	picture = GFX_report_event_kor_pic_2
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7341.a
+		add_political_power = 10 add_stability = -0.02
+	}
+	option = {
+		name = tfrkphn.7341.b
+		add_political_power = -15
+	}
+}
+country_event = {
+	id = tfrkphn.7342
+	title = tfrkphn.7342.t
+	desc = tfrkphn.7342.d
+	picture = GFX_report_event_kor_pic_3
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7342.a
+		add_stability = 0.02
+	}
+}
+country_event = {
+	id = tfrkphn.7343
+	title = tfrkphn.7343.t
+	desc = tfrkphn.7343.d
+	picture = GFX_report_event_kor_start_3
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7343.a
+		add_political_power = 25
+	}
+}
+country_event = {
+	id = tfrkphn.7344
+	title = tfrkphn.7344.t
+	desc = tfrkphn.7344.d
+	picture = GFX_report_event_kor_start_4
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7344.a
+		add_political_power = 15
+	}
+}
+country_event = {
+	id = tfrkphn.7345
+	title = tfrkphn.7345.t
+	desc = tfrkphn.7345.d
+	picture = GFX_report_event_kor_start_5
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7345.a
+		add_stability = 0.01
+	}
+}
+country_event = {
+	id = tfrkphn.7346
+	title = tfrkphn.7346.t
+	desc = tfrkphn.7346.d
+	picture = GFX_report_event_kor_moon_stand
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7346.a
+		add_political_power = 15 add_stability = -0.01
+	}
+	option = {
+		name = tfrkphn.7346.b
+		add_political_power = -10
+	}
+}
+country_event = {
+	id = tfrkphn.7347
+	title = tfrkphn.7347.t
+	desc = tfrkphn.7347.d
+	picture = GFX_report_event_kor_marching
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7347.a
+		add_political_power = -20
+	}
+}
+country_event = {
+	id = tfrkphn.7348
+	title = tfrkphn.7348.t
+	desc = tfrkphn.7348.d
+	picture = GFX_report_event_kor_start_6
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7348.a
+		add_political_power = 20
+	}
+}
+country_event = {
+	id = tfrkphn.7349
+	title = tfrkphn.7349.t
+	desc = tfrkphn.7349.d
+	picture = GFX_report_event_kor_seoul_city
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7349.a
+		add_political_power = 20 add_stability = -0.01
+	}
+}
+country_event = {
+	id = tfrkphn.7350
+	title = tfrkphn.7350.t
+	desc = { text = tfrkphn.7350.d_imp trigger = { has_country_flag = TFRKPHN_imp_done } }
+	desc = { text = tfrkphn.7350.d trigger = { NOT = { has_country_flag = TFRKPHN_imp_done } } }
+	picture = GFX_report_event_kor_start_7
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7350.a
+		add_political_power = 15
+	}
+}
+country_event = {
+	id = tfrkphn.7351
+	title = tfrkphn.7351.t
+	desc = { text = tfrkphn.7351.d_imp trigger = { has_country_flag = TFRKPHN_imp_done } }
+	desc = { text = tfrkphn.7351.d trigger = { NOT = { has_country_flag = TFRKPHN_imp_done } } }
+	picture = GFX_report_event_kor_pic_2
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7351.a
+		add_stability = 0.01
+	}
+	option = {
+		name = tfrkphn.7351.b
+		add_political_power = 10
+	}
+}
+country_event = {
+	id = tfrkphn.7352
+	title = tfrkphn.7352.t
+	desc = tfrkphn.7352.d
+	picture = GFX_report_event_kor_moon_stand
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7352.a
+		add_stability = -0.01
+	}
+}
+country_event = {
+	id = tfrkphn.7353
+	title = tfrkphn.7353.t
+	desc = tfrkphn.7353.d
+	picture = GFX_report_event_kor_marching
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7353.a
+		add_stability = -0.01
+	}
+}
+country_event = {
+	id = tfrkphn.7354
+	title = tfrkphn.7354.t
+	desc = tfrkphn.7354.d
+	picture = GFX_report_event_kor_pic_3
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7354.a
+		add_political_power = 20 add_stability = -0.01
+	}
+}
+country_event = {
+	id = tfrkphn.7355
+	title = tfrkphn.7355.t
+	desc = tfrkphn.7355.d
+	picture = GFX_report_event_kor_light_gate_riot
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7355.a
+		add_stability = -0.01
+	}
+}
+country_event = {
+	id = tfrkphn.7356
+	title = tfrkphn.7356.t
+	desc = tfrkphn.7356.d
+	picture = GFX_report_event_kor_start_8
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7356.a
+		add_political_power = -10
+	}
+}
+country_event = {
+	id = tfrkphn.7357
+	title = tfrkphn.7357.t
+	desc = tfrkphn.7357.d
+	picture = GFX_report_event_kor_start_2
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7357.a
+		add_political_power = -30 add_stability = 0.01
+	}
+	option = {
+		name = tfrkphn.7357.b
+		add_stability = -0.02
+	}
+}
+country_event = {
+	id = tfrkphn.7358
+	title = tfrkphn.7358.t
+	desc = tfrkphn.7358.d
+	picture = GFX_report_event_kor_start_1
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7358.a
+		add_stability = 0.02
+	}
+}
+country_event = {
+	id = tfrkphn.7359
+	title = tfrkphn.7359.t
+	desc = tfrkphn.7359.d
+	picture = GFX_report_event_kor_moon_stand
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7359.a
+		add_political_power = 10
+	}
+}

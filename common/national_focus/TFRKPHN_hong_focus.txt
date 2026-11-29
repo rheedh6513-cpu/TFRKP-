@@ -1764,4 +1764,26 @@ focus_tree = {
 
 	# 대아대전이 일어나면 Korea Plus 원본의 대아대전 중점 가지가 이 트리에서도 열린다 (원본 파일의 공유 중점).
 	shared_focus = KOR_gwr_reserve_forces
+
+	focus = {	# 충남급 FFG 양산 (chungnam_focus.py)
+		id = TFRKPHN_hong_b03_45
+		icon = GFX_goal_generic_construct_naval_dockyard
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_38 }
+		cost = 5
+		x = -3
+		y = 8
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_chungnam_wait_tt has_country_flag = TFRKPHN_chungnam_launched } }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			navy_experience = 25
+			custom_effect_tooltip = TFRKPHN_chungnam2_tt
+			hidden_effect = {
+				add_equipment_production = { equipment = { type = ship_hull_cruiser_2 creator = "KOR" version_name = "Chungnam-class" } name = "ROKS FFG-836 Ulsan" requested_factories = 1 progress = 0.5 amount = 1 }
+				add_equipment_production = { equipment = { type = ship_hull_cruiser_2 creator = "KOR" version_name = "Chungnam-class" } name = "ROKS FFG-837 Seoul" requested_factories = 1 progress = 0.5 amount = 1 }
+				add_equipment_production = { equipment = { type = ship_hull_cruiser_2 creator = "KOR" version_name = "Chungnam-class" } name = "ROKS FFG-838 Busan" requested_factories = 1 progress = 0.25 amount = 1 }
+				add_equipment_production = { equipment = { type = ship_hull_cruiser_2 creator = "KOR" version_name = "Chungnam-class" } name = "ROKS FFG-839 Cheongju" requested_factories = 1 progress = 0.25 amount = 1 }
+			}
+		}
+	}
 }
