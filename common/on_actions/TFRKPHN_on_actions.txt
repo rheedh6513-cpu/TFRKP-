@@ -178,7 +178,7 @@ if = { limit = { original_tag = KOR has_country_flag = TFRKPHN_successor_oh_se_h
 if = { limit = { original_tag = KOR has_country_flag = TFRKPHN_successor_oh_se_hoon has_completed_focus = TFRKPHN_oh_se_hoon_a4b NOT = { has_country_flag = TFRKPHN_hd_7014 } } set_country_flag = TFRKPHN_hd_7014 country_event = { id = tfrkphn.7014 days = 1 } }
 # <<< 강경파의 반격
 # >>> 김정은 생포 (kju_build.py)
-if = { limit = { original_tag = KOR has_country_flag = TFRKPHN_successor_oh_se_hoon NOT = { has_country_flag = TFRKPHN_kju_captured } NOT = { has_country_flag = TFRKPHN_k189_done } OR = { NOT = { country_exists = PRK } PRK = { has_capitulated = yes } } } set_country_flag = TFRKPHN_kju_captured country_event = { id = tfrkphn.7002 days = 2 } }
+if = { limit = { original_tag = KOR NOT = { has_country_flag = TFRKPHN_kju_op_done } NOT = { has_country_flag = TFRKPHN_kju_captured } NOT = { has_country_flag = TFRKPHN_k189_done } OR = { NOT = { country_exists = PRK } PRK = { has_capitulated = yes } } } set_country_flag = TFRKPHN_kju_captured country_event = { id = tfrkphn.7002 days = 1 random_days = 29 } }	# 모든 루트, 1~30일 (kju_all.py)
 # <<< 김정은 생포
 # >>> 끝난 탭 정리 (fade_build.py)
 if = { limit = { original_tag = KOR NOT = { has_country_flag = TFRKPHN_fd_oh_ansim } has_country_flag = TFRKPHN_dn_TFRKPHN_an_d1 has_country_flag = TFRKPHN_dn_TFRKPHN_an_d2 has_country_flag = TFRKPHN_dn_TFRKPHN_an_d3 has_country_flag = TFRKPHN_dn_TFRKPHN_an_d4 } set_country_flag = TFRKPHN_fd_oh_ansim set_country_flag = { flag = TFRKPHN_fdt_oh_ansim value = 1 days = 30 } }

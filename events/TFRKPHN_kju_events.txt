@@ -20,11 +20,12 @@ country_event = {
 country_event = {
 	id = tfrkphn.6993
 	title = tfrkphn.6993.t
-	desc = tfrkphn.6993.d
+	desc = { trigger = { has_country_flag = TFRKPHN_successor_oh_se_hoon } text = tfrkphn.6993.d }
+	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_successor_oh_se_hoon } } text = tfrkphn.6993.d_g }	# 오세훈 판이 아니면 (kju_all.py)
 	picture = GFX_TFRKPHN_kju_6993
 	is_triggered_only = yes
 	immediate = { hidden_effect = { news_event = { id = tfrkphn.6994 hours = 6 } if = { limit = { country_exists = PRK } country_event = { id = tfrkphn.7006 days = 7 } } } }	# 전 세계 뉴스 (사용자 2026-11-19)
-	option = { name = tfrkphn.6993.a add_stability = 0.03 add_political_power = 75 set_country_flag = TFRKPHN_kju_icc hidden_effect = { country_event = { id = tfrkphn.7004 days = 150 } } }
+	option = { name = tfrkphn.6993.a trigger = { NOT = { OR = { AND = { has_country_flag = TFRKPHN_cho_route NOT = { has_country_flag = TFRKPHN_cho_removed } NOT = { has_country_flag = TFRKPHN_kjt_fallen } } has_country_flag = TFRKPHN_successor_cho_won_jin } } } add_stability = 0.03 add_political_power = 75 set_country_flag = TFRKPHN_kju_icc hidden_effect = { country_event = { id = tfrkphn.7004 days = 150 } } }
 	option = { name = tfrkphn.6993.b add_war_support = 0.05 add_stability = 0.02 set_country_flag = TFRKPHN_kju_home hidden_effect = { country_event = { id = tfrkphn.7005 days = 150 } } }
 }
 # 재판 (사용자 2026-11-20 "2번 만들어줘봐"). 6993에서 고른 쪽으로 150일 뒤에 뜬다. 그림은 사용자가 준 헤이그 국제형사재판소와 서울 법정 사진 (2026-11-20).
@@ -102,13 +103,15 @@ country_event = {
 	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_kju_seek_death } } text = tfrkphn.7016.d2 }
 	picture = GFX_TFRKPHN_ph_7016
 	is_triggered_only = yes
+	option = { name = tfrkphn.7016.c trigger = { has_country_flag = TFRKPHN_kju_seek_death OR = { AND = { has_country_flag = TFRKPHN_cho_route NOT = { has_country_flag = TFRKPHN_cho_removed } NOT = { has_country_flag = TFRKPHN_kjt_fallen } } has_country_flag = TFRKPHN_successor_cho_won_jin } } ai_chance = { base = 50 } add_war_support = 0.05 add_political_power = 50 add_stability = -0.03 hidden_effect = { set_country_flag = TFRKPHN_kju_v_death set_country_flag = TFRKPHN_kju_executed country_event = { id = tfrkphn.7317 days = 90 } } }	# 우리공화당 정권은 집행까지 (kju_all.py)
 	option = { name = tfrkphn.7016.a trigger = { has_country_flag = TFRKPHN_kju_seek_death } add_war_support = 0.02 add_political_power = 30 hidden_effect = { set_country_flag = TFRKPHN_kju_v_death } }
 	option = { name = tfrkphn.7016.b trigger = { NOT = { has_country_flag = TFRKPHN_kju_seek_death } } add_stability = 0.02 add_political_power = 30 hidden_effect = { set_country_flag = TFRKPHN_kju_v_life } }
 }
 news_event = {
 	id = tfrkphn.6994
 	title = tfrkphn.6994.t
-	desc = tfrkphn.6994.d
+	desc = { trigger = { KOR = { has_country_flag = TFRKPHN_successor_oh_se_hoon } } text = tfrkphn.6994.d }
+	desc = { trigger = { NOT = { KOR = { has_country_flag = TFRKPHN_successor_oh_se_hoon } } } text = tfrkphn.6994.d_g }	# (kju_all.py)
 	picture = GFX_TFRKPHN_kju_news
 	major = yes
 	is_triggered_only = yes
@@ -117,3 +120,25 @@ news_event = {
 	option = { name = tfrkphn.6994.jap trigger = { tag = JAP } }
 	option = { name = tfrkphn.6994.etc trigger = { NOT = { tag = KOR tag = PRC tag = JAP } } }
 }
+
+# >>> 사형 집행 (kju_all.py). 우리공화당 정권에서 7016의 「집행」을 고른 뒤 90일.
+country_event = {
+	id = tfrkphn.7317
+	title = tfrkphn.7317.t
+	desc = tfrkphn.7317.d
+	picture = GFX_TFRKPHN_kju_seoul
+	is_triggered_only = yes
+	immediate = { hidden_effect = { news_event = { id = tfrkphn.7318 hours = 6 } } }
+	option = { name = tfrkphn.7317.a add_war_support = 0.03 add_stability = -0.02 }
+}
+news_event = {
+	id = tfrkphn.7318
+	title = tfrkphn.7318.t
+	desc = tfrkphn.7318.d
+	picture = GFX_TFRKPHN_kju_news
+	major = yes
+	is_triggered_only = yes
+	option = { name = tfrkphn.7318.kor trigger = { tag = KOR } }
+	option = { name = tfrkphn.7318.etc trigger = { NOT = { tag = KOR } } }
+}
+# <<< 사형 집행
