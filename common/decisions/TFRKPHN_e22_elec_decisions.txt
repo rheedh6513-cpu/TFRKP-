@@ -3,6 +3,8 @@ TFRKPHN_e22_elec_category = {
 	TFRKPHN_e22_elec_mission = {
 		icon = GFX_decision_icon_KOR_lee_martial_law_election_countdown_mission
 		allowed = { original_tag = KOR }
+		visible = { has_country_flag = TFRKPHN_cho_removed }
+		activation = { always = no }	# 19시 9분: 위와 같은 까닭
 		available = { always = no }
 		selectable_mission = no
 		is_good = no
