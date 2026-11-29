@@ -4,8 +4,8 @@ on_actions = {
 		effect = {
 			1043 = { if = { limit = { NOT = { has_global_flag = TFRKPHN_lm_13705 } } add_building_construction = { type = landmark_tfrkphn_ryugyong level = 1 province = 13705 instant_build = yes } } }
 			set_global_flag = TFRKPHN_lm_13705
-			872 = { if = { limit = { NOT = { has_global_flag = TFRKPHN_lm_3803 } } add_building_construction = { type = landmark_tfrkphn_paektu level = 1 province = 3803 instant_build = yes } } }
-			set_global_flag = TFRKPHN_lm_3803
+			872 = { if = { limit = { NOT = { has_global_flag = TFRKPHN_lm_3860 } } add_building_construction = { type = landmark_tfrkphn_paektu level = 1 province = 3860 instant_build = yes } } }
+			set_global_flag = TFRKPHN_lm_3860
 		}
 	}
 	on_daily_KOR = {

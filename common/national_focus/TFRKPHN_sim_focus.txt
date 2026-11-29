@@ -9,7 +9,7 @@ focus_tree = {
 		icon = GFX_focus_TFRKPHN_sim_01
 		x = 10
 		y = 0
-		cost = 1
+		cost = 0.5	# 패전 루트 절반 (defeat_half.py)
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			add_political_power = 80
@@ -21,7 +21,7 @@ focus_tree = {
 		icon = GFX_goal_generic_national_unity
 		x = 10
 		y = 1
-		cost = 5
+		cost = 2.5	# 패전 루트 절반 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_sim_01 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -36,7 +36,7 @@ focus_tree = {
 		icon = GFX_goal_generic_propaganda
 		x = 6
 		y = 2
-		cost = 5
+		cost = 2.5	# 패전 루트 절반 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_sim_02 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -50,7 +50,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 6
 		y = 3
-		cost = 5
+		cost = 2.5	# 패전 루트 절반 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_sim_03 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {

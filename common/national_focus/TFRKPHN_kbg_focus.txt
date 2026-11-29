@@ -9,7 +9,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 5
 		y = 0
-		cost = 5
+		cost = 2.5	# 패전 루트 절반 (defeat_half.py)
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			add_stability = 0.05
@@ -21,7 +21,7 @@ focus_tree = {
 		icon = GFX_goal_generic_army_doctrines
 		x = 1
 		y = 1
-		cost = 10
+		cost = 5	# 패전 루트 절반 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_kbg_t_01 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -35,7 +35,7 @@ focus_tree = {
 		icon = GFX_goal_generic_army_doctrines
 		x = 1
 		y = 2
-		cost = 10
+		cost = 5	# 패전 루트 절반 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_kbg_t_02 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -48,7 +48,7 @@ focus_tree = {
 		icon = GFX_goal_generic_scales
 		x = 1
 		y = 3
-		cost = 10
+		cost = 5	# 패전 루트 절반 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_kbg_t_03 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -61,7 +61,7 @@ focus_tree = {
 		icon = GFX_goal_generic_scales
 		x = 1
 		y = 4
-		cost = 10
+		cost = 5	# 패전 루트 절반 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_kbg_t_04 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -75,7 +75,7 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_civ_factory
 		x = 1
 		y = 5
-		cost = 10
+		cost = 5	# 패전 루트 절반 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_kbg_t_13 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -91,7 +91,7 @@ focus_tree = {
 		icon = GFX_goal_generic_intelligence_exchange
 		x = 5
 		y = 1
-		cost = 10
+		cost = 5	# 패전 루트 절반 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_kbg_t_01 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -105,7 +105,7 @@ focus_tree = {
 		icon = GFX_goal_generic_police_action
 		x = 5
 		y = 2
-		cost = 10
+		cost = 5	# 패전 루트 절반 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_kbg_t_05 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -118,7 +118,7 @@ focus_tree = {
 		icon = GFX_goal_generic_scales
 		x = 5
 		y = 3
-		cost = 10
+		cost = 5	# 패전 루트 절반 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_kbg_t_06 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -131,7 +131,7 @@ focus_tree = {
 		icon = GFX_goal_generic_police_action
 		x = 5
 		y = 4
-		cost = 10
+		cost = 5	# 패전 루트 절반 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_kbg_t_07 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -144,7 +144,7 @@ focus_tree = {
 		icon = GFX_goal_generic_handshake
 		x = 9
 		y = 1
-		cost = 10
+		cost = 5	# 패전 루트 절반 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_kbg_t_01 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -160,7 +160,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 9
 		y = 2
-		cost = 10
+		cost = 5	# 패전 루트 절반 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_kbg_t_08 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -173,7 +173,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 9
 		y = 3
-		cost = 10
+		cost = 5	# 패전 루트 절반 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_kbg_t_09 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -189,7 +189,7 @@ focus_tree = {
 		icon = GFX_goal_generic_scales
 		x = 9
 		y = 4
-		cost = 10
+		cost = 5	# 패전 루트 절반 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_kbg_t_15 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -202,7 +202,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 5
 		y = 6
-		cost = 12
+		cost = 6	# 패전 루트 절반 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_kbg_t_16 }
 		prerequisite = { focus = TFRKPHN_kbg_t_18 }
 		prerequisite = { focus = TFRKPHN_kbg_t_14 }
@@ -218,7 +218,7 @@ focus_tree = {
 		icon = GFX_goal_generic_trade
 		x = 5
 		y = 7
-		cost = 12
+		cost = 6	# 패전 루트 절반 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_kbg_t_10 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -232,7 +232,7 @@ focus_tree = {
 		icon = GFX_goal_generic_trade
 		x = 5
 		y = 8
-		cost = 12
+		cost = 6	# 패전 루트 절반 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_kbg_t_11 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -248,7 +248,7 @@ focus_tree = {
 		icon = GFX_goal_generic_national_unity
 		x = 5
 		y = 9
-		cost = 2
+		cost = 1	# 패전 루트 절반 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_kbg_t_17 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -264,7 +264,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 5
 		y = 11
-		cost = 2
+		cost = 1	# 패전 루트 절반 (defeat_half.py)
 		allow_branch = { OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 뒤의 깃발은 시험용 사건 tfrkphn.599가 세운다
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -279,7 +279,7 @@ focus_tree = {
 		icon = GFX_goal_generic_military_sphere
 		x = 3
 		y = 12
-		cost = 2
+		cost = 1	# 패전 루트 절반 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_kbg_g0 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -294,7 +294,7 @@ focus_tree = {
 		icon = GFX_goal_generic_national_unity
 		x = 5
 		y = 12
-		cost = 2
+		cost = 1	# 패전 루트 절반 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_kbg_g0 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -309,7 +309,7 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_infrastructure
 		x = 7
 		y = 12
-		cost = 2
+		cost = 1	# 패전 루트 절반 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_kbg_g0 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -322,7 +322,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 4
 		y = 13
-		cost = 2
+		cost = 1	# 패전 루트 절반 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_kbg_e1 }
 		prerequisite = { focus = TFRKPHN_kbg_e2 }
 		ai_will_do = { factor = 1 }
@@ -339,7 +339,7 @@ focus_tree = {
 		icon = GFX_goal_generic_national_unity
 		x = 6
 		y = 13
-		cost = 2
+		cost = 1	# 패전 루트 절반 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_kbg_e2 }
 		prerequisite = { focus = TFRKPHN_kbg_e3 }
 		ai_will_do = { factor = 1 }
@@ -358,7 +358,7 @@ focus_tree = {
 		icon = GFX_goal_generic_national_unity
 		x = 5
 		y = 14
-		cost = 2
+		cost = 1	# 패전 루트 절반 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_kbg_e4 }
 		prerequisite = { focus = TFRKPHN_kbg_e5 }
 		ai_will_do = { factor = 1 }

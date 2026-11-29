@@ -260,7 +260,7 @@ buildings = {
 		value = 5
 		is_buildable = no
 		disable_grow_animation = yes
-		spawn_point = tfrkphn_lm_spawn_2
+		spawn_point = special_project_facility_spawn
 		repair_speed_factor = 0.15
 		only_display_if_exists = yes
 		special_icon = GFX_tfrkphn_goliath_icon_small
@@ -312,7 +312,7 @@ buildings = {
 		value = 5
 		is_buildable = no
 		disable_grow_animation = yes
-		spawn_point = tfrkphn_lm_spawn_2
+		spawn_point = landmark_spawn
 		repair_speed_factor = 0.15
 		only_display_if_exists = yes
 		special_icon = GFX_tfrkphn_yeosu_icon_small
@@ -380,12 +380,5 @@ buildings = {
 				political_power_factor = 0.03
 			}
 		}
-	}
-}
-spawn_points = {
-	tfrkphn_lm_spawn_2 = {
-		type = province
-		max = 1
-		disable_auto_nudging = yes
 	}
 }

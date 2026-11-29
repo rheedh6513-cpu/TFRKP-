@@ -242,7 +242,7 @@ entity = {
 	pdxmesh = "tfrkphn_paektu_mesh"
 	default_state = "idle"
 	state = { name = "idle" animation_blend_time = 0.3 looping = no }
-	scale = 0.192
+	scale = 0.336
 }
 entity = {
 	name = "building_landmark_tfrkphn_paektu_destroyed"
@@ -252,5 +252,5 @@ entity = {
 	state = { name = "destroy" animation_blend_time = 0.0 looping = no
 		event = { time = 0 particle = "building_explode_effect" keep_particle = yes }
 	}
-	scale = 0.192
+	scale = 0.336
 }
