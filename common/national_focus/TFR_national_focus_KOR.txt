@@ -282,7 +282,7 @@ focus_tree = {
 
 	focus = {
 		id = KOR_complete_entry_ban
-		icon = KOR_mitigation_response_measures
+		icon = GFX_KOR_complete_entry_ban
 		prerequisite = { focus = KOR_hardline_response_measures }
 		relative_position_id = KOR_hardline_response_measures
 		cost = 2
@@ -297,7 +297,7 @@ focus_tree = {
 
 	focus = {
 		id = KOR_police_force_strengthening
-		icon = KOR_police_force_strengthening
+		icon = GFX_KOR_police_force_strengthening
 		prerequisite = { focus = KOR_hardline_response_measures }
 		relative_position_id = KOR_hardline_response_measures
 		cost = 2
@@ -2400,10 +2400,7 @@ focus_tree = {
 			GFX_focus_KOR_lee_real_focus_4_kono = {
 				JAP = { has_country_flag = JAP_kono_elected }
 			}
-
-			GFX_focus_KOR_lee_real_focus_4 = {
-				NOT = { JAP = { has_country_flag = JAP_kono_elected } }
-			}
+			GFX_focus_KOR_lee_real_focus_4 = yes
 		}
 		allow_branch = {
 		}
@@ -8484,12 +8481,10 @@ focus_tree = {
 	focus = {
 		id = KOR_lee_nothing_dpk_focus_24
 		icon = {
-			GFX_focus_KOR_lee_nothing_dpk_focus_24 = {
-				KOR = { NOT = { has_completed_focus = KOR_lee_nothing_dpk_focus_24 } }
-			}
 			GFX_focus_KOR_lee_nothing_dpk_focus_24_real = {
 				KOR = { has_completed_focus = KOR_lee_nothing_dpk_focus_24 }
 			}
+			GFX_focus_KOR_lee_nothing_dpk_focus_24 = yes
 		}
 		cost = 5
 		x = 0
@@ -10017,7 +10012,7 @@ focus_tree = {
 			add_stability = 0.015
 			set_temp_variable = { industrial_development_var_temp = 0.1 }
 			add_industrial_development = yes
-			hidden_effect = { country_event = { korea.613 days = 2 } }
+			hidden_effect = { country_event = { id = korea.613 days = 2 } }
 		}
 	}
 
@@ -11619,12 +11614,10 @@ focus_tree = {
 	focus = {
 		id = KOR_army_happy_afterwar_new_korea
 		icon = {
-			GFX_focus_KOR_army_happy_afterwar_new_korea = {
-				KOR = { NOT = { has_country_flag = KOR_army_happy_kwak_president_flag } }
-			}
 			GFX_focus_KOR_army_happy_afterwar_new_korea_kwak = {
 				KOR = { has_country_flag = KOR_army_happy_kwak_president_flag }
 			}
+			GFX_focus_KOR_army_happy_afterwar_new_korea = yes
 		}
 		cost = 1
 		x = 0
@@ -11970,7 +11963,6 @@ focus_tree = {
 				id = KOR_bop_coa_cabinet_balance
 				left_side = KOR_bop_coa_leftwing
 				right_side = KOR_bop_coa_rightwing
-				set_default = yes
 				set_value = -0.2
 			}
 			country_event = korea.663
@@ -13742,10 +13734,7 @@ focus_tree = {
 			GFX_focus_KOR_lee_reds_focus_25_end = {
 				KOR = { has_country_flag = GFX_KOR_lee_reds_focus_25_end_flag }
 			}
-
-			GFX_focus_KOR_lee_reds_focus_25 = {
-				KOR = { NOT = { has_country_flag = GFX_KOR_lee_reds_focus_25_end_flag } }
-			}
+			GFX_focus_KOR_lee_reds_focus_25 = yes
 		}
 		cost = 5
 		x = 5
@@ -14144,12 +14133,10 @@ focus_tree = {
 	focus = {
 		id = KOR_lee_reds_focus_38
 		icon = {
-			GFX_focus_KOR_lee_reds_focus_38 = {
-				NOT = { has_global_flag = PRK_north_korea_coupdeta_flag }
-			}
 			GFX_focus_KOR_lee_reds_focus_38_real = {
 				has_global_flag = PRK_north_korea_coupdeta_flag
 			}
+			GFX_focus_KOR_lee_reds_focus_38 = yes
 		}
 		cost = 14.3
 		x = 0
@@ -14648,6 +14635,7 @@ focus_tree = {
 					has_country_flag = KOR_PP_LP_route
 				}
 			}
+			GFX_focus_KOR_lee_reds_afterwar9 = yes
 		}
 		prerequisite = { focus = KOR_lee_reds_afterwar6  focus = KOR_lee_reds_afterwar7  focus = KOR_lee_reds_afterwar8 }
 		relative_position_id = KOR_lee_reds_afterwar1
@@ -15164,7 +15152,7 @@ focus_tree = {
 
 	focus = {
 		id = KOR_yoon_light_afterwar1 # 다시대한민국
-		icon = GFX_KOR_yoon_light_afterwar
+		icon = GFX_KOR_yoon_light_afterwar1
 		cost = 2
 		x = 11
 		y = 1
@@ -21594,7 +21582,7 @@ shared_focus = {
 	id = KOR_gwr_reserve_forces
 	icon = {
 		GFX_focus_KOR_gwr_reserve_forces_reds = { KOR_is_PP_path = yes }
-		GFX_focus_KOR_gwr_reserve_forces = { KOR_is_PP_path = no }
+			GFX_focus_KOR_gwr_reserve_forces = yes
 	}
 	cost = 3
 	x = 11
@@ -21714,7 +21702,7 @@ shared_focus = {
 	id = KOR_gwr_plan
 	icon = {
 		GFX_focus_KOR_gwr_plan_reds = { KOR_is_PP_path = yes }
-		GFX_focus_KOR_gwr_plan = { KOR_is_PP_path = no }
+			GFX_focus_KOR_gwr_plan = yes
 	}
 	cost = 2
 	x = -1
@@ -21738,7 +21726,7 @@ shared_focus = {
 	id = KOR_gwr_kill_chain
 	icon = {
 		GFX_focus_KOR_gwr_kill_chain_reds = { KOR_is_PP_path = yes }
-		GFX_focus_KOR_gwr_kill_chain = { KOR_is_PP_path = no }
+			GFX_focus_KOR_gwr_kill_chain = yes
 	}
 	cost = 2
 	x = 1
@@ -21768,7 +21756,7 @@ shared_focus = {
 	id = KOR_gwr_seoul_fortification
 	icon = {
 		GFX_focus_KOR_gwr_seoul_fortification_reds = { KOR_is_PP_path = yes }
-		GFX_focus_KOR_gwr_seoul_fortification = { KOR_is_PP_path = no }
+			GFX_focus_KOR_gwr_seoul_fortification = yes
 	}
 	cost = 3
 	x = 0
@@ -21815,7 +21803,7 @@ shared_focus = {
 	id = KOR_gwr_preparation_winter_war
 	icon = {
 		GFX_focus_KOR_gwr_preparation_winter_war_reds = { KOR_is_PP_path = yes }
-		GFX_focus_KOR_gwr_preparation_winter_war = { KOR_is_PP_path = no }
+			GFX_focus_KOR_gwr_preparation_winter_war = yes
 	}
 	cost = 3
 	x = -2
@@ -21845,7 +21833,7 @@ shared_focus = {
 	id = KOR_gwr_moving_industrial
 	icon = {
 		GFX_focus_KOR_gwr_moving_industrial_reds = { KOR_is_PP_path = yes }
-		GFX_focus_KOR_gwr_moving_industrial = { KOR_is_PP_path = no }
+			GFX_focus_KOR_gwr_moving_industrial = yes
 	}
 	cost = 5
 	x = 2
@@ -21899,7 +21887,7 @@ shared_focus = {
 	id = KOR_gwr_plan_sandong
 	icon = {
 		GFX_focus_KOR_gwr_plan_sandong_reds = { KOR_is_PP_path = yes }
-		GFX_focus_KOR_gwr_plan_sandong = { KOR_is_PP_path = no }
+			GFX_focus_KOR_gwr_plan_sandong = yes
 	}
 	cost = 4
 	x = -1
@@ -21925,7 +21913,7 @@ shared_focus = {
 	id = KOR_gwr_attack_to_sanhaekuan
 	icon = {
 		GFX_focus_KOR_gwr_attack_to_sanhaekuan_reds = { KOR_is_PP_path = yes }
-		GFX_focus_KOR_gwr_attack_to_sanhaekuan = { KOR_is_PP_path = no }
+			GFX_focus_KOR_gwr_attack_to_sanhaekuan = yes
 	}
 	cost = 4
 	x = -3
@@ -21951,7 +21939,7 @@ shared_focus = {
 	id = KOR_gwr_attack_to_prc
 	icon = {
 		GFX_focus_KOR_gwr_attack_to_prc_reds = { KOR_is_PP_path = yes }
-		GFX_focus_KOR_gwr_attack_to_prc = { KOR_is_PP_path = no }
+			GFX_focus_KOR_gwr_attack_to_prc = yes
 	}
 	cost = 4
 	x = -2
@@ -21977,7 +21965,7 @@ shared_focus = {
 	id = KOR_gwr_attack_to_wonsan
 	icon = {
 		GFX_focus_KOR_gwr_attack_to_wonsan_reds = { KOR_is_PP_path = yes }
-		GFX_focus_KOR_gwr_attack_to_wonsan = { KOR_is_PP_path = no }
+			GFX_focus_KOR_gwr_attack_to_wonsan = yes
 	}
 	cost = 4
 	x = 1
@@ -22014,7 +22002,7 @@ shared_focus = {
 	id = KOR_gwr_attack_to_chongjin
 	icon = {
 		GFX_focus_KOR_gwr_attack_to_chongjin_reds = { KOR_is_PP_path = yes }
-		GFX_focus_KOR_gwr_attack_to_chongjin = { KOR_is_PP_path = no }
+			GFX_focus_KOR_gwr_attack_to_chongjin = yes
 	}
 	cost = 4
 	x = 3
@@ -22051,7 +22039,7 @@ shared_focus = {
 	id = KOR_gwr_attack_to_nk
 	icon = {
 		GFX_focus_KOR_gwr_attack_to_nk_reds = { KOR_is_PP_path = yes }
-		GFX_focus_KOR_gwr_attack_to_nk = { KOR_is_PP_path = no }
+			GFX_focus_KOR_gwr_attack_to_nk = yes
 	}
 	cost = 4
 	x = 2
@@ -22074,7 +22062,7 @@ shared_focus = {
 	id = KOR_gwr_dawn_east_asia
 	icon = {
 		GFX_focus_KOR_gwr_dawn_east_asia_reds = { KOR_is_PP_path = yes }
-		GFX_focus_KOR_gwr_dawn_east_asia = { KOR_is_PP_path = no }
+			GFX_focus_KOR_gwr_dawn_east_asia = yes
 	}
 	cost = 4
 	x = 0
@@ -22106,7 +22094,7 @@ shared_focus = {
 	id = KOR_gwr_faith_in_steel
 	icon = {
 		GFX_focus_KOR_gwr_faith_in_steel_reds = { KOR_is_PP_path = yes }
-		GFX_focus_KOR_gwr_faith_in_steel = { KOR_is_PP_path = no }
+			GFX_focus_KOR_gwr_faith_in_steel = yes
 	}
 	cost = 4
 	x = -1
@@ -22133,7 +22121,7 @@ shared_focus = {
 	id = KOR_gwr_navy
 	icon = {
 		GFX_focus_KOR_gwr_navy_reds = { KOR_is_PP_path = yes }
-		GFX_focus_KOR_gwr_navy = { KOR_is_PP_path = no }
+			GFX_focus_KOR_gwr_navy = yes
 	}
 	cost = 4
 	x = 1
@@ -22166,7 +22154,7 @@ shared_focus = {
 	id = KOR_gwr_partisan
 	icon = {
 		GFX_focus_KOR_gwr_partisan_reds = { KOR_is_PP_path = yes }
-		GFX_focus_KOR_gwr_partisan = { KOR_is_PP_path = no }
+			GFX_focus_KOR_gwr_partisan = yes
 	}
 	cost = 5
 	x = 4
@@ -22223,7 +22211,7 @@ shared_focus = {
 	id = KOR_gwr_sunrising_plan
 	icon = {
 		GFX_focus_KOR_gwr_sunrising_plan_reds = { KOR_is_PP_path = yes }
-		GFX_focus_KOR_gwr_sunrising_plan = { KOR_is_PP_path = no }
+			GFX_focus_KOR_gwr_sunrising_plan = yes
 	}
 	cost = 5
 	x = 6
@@ -22242,7 +22230,7 @@ shared_focus = {
 	id = KOR_gwr_stabilization_prk
 	icon = {
 		GFX_focus_KOR_gwr_stabilization_prk_reds = { KOR_is_PP_path = yes }
-		GFX_focus_KOR_gwr_stabilization_prk = { KOR_is_PP_path = no }
+			GFX_focus_KOR_gwr_stabilization_prk = yes
 	}
 	cost = 5
 	x = 5
@@ -22331,7 +22319,7 @@ shared_focus = {
 	id = KOR_gwr_chines_expulsion
 	icon = {
 		GFX_focus_KOR_gwr_chines_expulsion_reds = { KOR_is_PP_path = yes }
-		GFX_focus_KOR_gwr_chines_expulsion = { KOR_is_PP_path = no }
+			GFX_focus_KOR_gwr_chines_expulsion = yes
 	}
 	cost = 5
 	x = -4
@@ -22453,7 +22441,7 @@ shared_focus = {
 	id = KOR_gwr_korean
 	icon = {
 		GFX_focus_KOR_gwr_korean_reds = { KOR_is_PP_path = yes }
-		GFX_focus_KOR_gwr_korean = { KOR_is_PP_path = no }
+			GFX_focus_KOR_gwr_korean = yes
 	}
 	cost = 5
 	x = -6
@@ -22529,7 +22517,7 @@ shared_focus = {
 	id = KOR_gwr_stabilization_manchuria
 	icon = {
 		GFX_focus_KOR_gwr_stabilization_manchuria_reds = { KOR_is_PP_path = yes }
-		GFX_focus_KOR_gwr_stabilization_manchuria = { KOR_is_PP_path = no }
+			GFX_focus_KOR_gwr_stabilization_manchuria = yes
 	}
 	cost = 7
 	x = -5

@@ -398,7 +398,7 @@ country_event = {
 					}
 				}
 				remove_ideas = KOR_dispatch_to_taiwan_idea
-				load_focus_tree = TFR_tree_KOR_yoon_defeat
+				custom_effect_tooltip = TFR_tree_KOR_yoon_defeat_tt_load
 			}
 			else_if = {
 				limit = {
@@ -415,7 +415,7 @@ country_event = {
 					}
 					remove_ideas = KOR_lee_load_of_war_idea
 				}
-				load_focus_tree = TFR_tree_KOR_lee_defeat
+				custom_effect_tooltip = TFR_tree_KOR_lee_defeat_tt_load
 			}
 			focus_unlock = yes
 		}
@@ -711,9 +711,9 @@ country_event = {
 				}
 				if = {
 					limit = {
-						NOT = { has_completed_focus = KOR_youn_economic }
+						NOT = { has_completed_focus = KOR_youn_ecnomic }
 					}
-					complete_national_focus = KOR_youn_economic
+					complete_national_focus = KOR_youn_ecnomic
 				}
 				if = {
 					limit = {
@@ -842,7 +842,7 @@ country_event = {
 					KOR_is_yoon_path = yes
 				}
 				remove_ideas = KOR_dispatch_to_taiwan_idea
-				load_focus_tree = TFR_tree_KOR_yoon_victory
+				custom_effect_tooltip = TFR_tree_KOR_yoon_victory_tt_load
 			}
 			else_if = {
 				limit = {
@@ -853,10 +853,10 @@ country_event = {
 						has_country_flag = KOR_lee_has_intervened_in_taiwan_flag
 					}
 					remove_ideas = KOR_lee_load_of_war_idea
-					load_focus_tree = TFR_tree_KOR_lee_victory_supported
+					custom_effect_tooltip = TFR_tree_KOR_lee_victory_supported_tt_load
 				}
 				else = {
-					load_focus_tree = TFR_tree_KOR_lee_victory_nothing
+					custom_effect_tooltip = TFR_tree_KOR_lee_victory_nothing_tt_load
 				}
 			}
 			focus_unlock = yes
@@ -1307,7 +1307,7 @@ country_event = {
 			add_to_coalition = yes
 			set_temp_variable = { coalition_partner_var_temp = token:authoritarian_democrat }
 			add_to_coalition = yes
-			load_focus_tree = TFR_tree_KOR_yoon_winter_republic
+			custom_effect_tooltip = TFR_tree_KOR_yoon_winter_republic_tt_load
 			focus_unlock = yes
 		}
 	}
@@ -13215,14 +13215,11 @@ country_event = {
 	option = {
 		name = korea.605.a
 		trigger = {
-			OR = {
+			has_power_balance = { id = KOR_bop_army_revolution_balance }
+			NOT = {
 				power_balance_value = {
 					id = KOR_bop_army_revolution_balance
-					value > 0
-				}
-				power_balance_value = {
-					id = KOR_bop_army_revolution_balance
-					value = 0
+					value < 0
 				}
 			}
 		}
@@ -13254,20 +13251,7 @@ country_event = {
 	option = {
 		name = korea.605.f
 		trigger = {
-			NOT = {
-				power_balance_value = {
-					id = KOR_bop_army_revolution_balance
-					value < 0
-				}
-				power_balance_value = {
-					id = KOR_bop_army_revolution_balance
-					value > 0
-				}
-				power_balance_value = {
-					id = KOR_bop_army_revolution_balance
-					value = 0
-				}
-			}
+			NOT = { has_power_balance = { id = KOR_bop_army_revolution_balance } }
 		}
 		custom_effect_tooltip = TOOLTIP_KOREA_595_ERROR
 		effect_tooltip = {

@@ -1,5 +1,62 @@
 ideas = {
 	country = {
+		KOR_surprise_offensive = {
+			name = PRK_surprise_offensive
+			picture = KOR_unplanned_offensive
+			traits = {
+				ZZZ_blank_idea_trait
+			}
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_speed_factor = -0.15
+				army_attack_factor = -0.35
+				breakthrough_factor = -0.35
+				army_org_factor = -0.15
+				planning_speed = -0.25
+			}
+		}
+		KOR_the_last_stand = {
+			picture = KOR_unplanned_offensive
+			traits = {
+				ZZZ_blank_idea_trait
+			}
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			available = {
+				NOT = {
+					controls_state = 1043
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_attack_factor = 0.1
+				army_defence_factor = 0.35
+				army_org_factor = 0.2
+				dig_in_speed_factor = 0.5
+				max_dig_in_factor = 0.5
+				surrender_limit = 1
+			}
+		}
+
 		GAW_attack_the_north_korea = {
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
@@ -308,7 +365,7 @@ ideas = {
 				ZZZ_blank_idea_trait
 			}
 
-			allowed = { tad = KOR }
+			allowed = { tag = KOR }
 
 			modifier = {
 				political_power_factor = 0.15
@@ -4863,7 +4920,6 @@ ideas = {
 		}
 		KOR_lee_raimduck_idea_2 = {
 			name = KOR_lee_raimduck_idea
-			desc = KOR_lee_raimduck_idea_desc
 			allowed = { always = no }
 			visible	= { 
 				has_country_leader = {
@@ -4883,7 +4939,6 @@ ideas = {
 		}
 		KOR_lee_raimduck_idea_3 = {
 			name = KOR_lee_raimduck_idea
-			desc = KOR_lee_raimduck_idea_desc
 			allowed = { always = no }
 			visible	= { 
 				has_country_leader = {
@@ -8607,6 +8662,7 @@ ideas = {
 					KOR_is_PP_path = yes
 					KOR_is_army_path = yes
 					KOR_is_PPPDKP_path = yes
+					TFRKP_submod_route_advisor_trigger = yes
 				}
 			}
 			traits = {
@@ -8630,6 +8686,7 @@ ideas = {
 					KOR_is_PP_path = yes
 					KOR_is_army_path = yes
 					KOR_is_PPPDKP_path = yes
+					TFRKP_submod_route_advisor_trigger = yes
 				}
 			}
 			traits = {
@@ -8957,6 +9014,7 @@ ideas = {
 							KOR_is_PP_path = yes
 							KOR_is_army_path = yes
 							KOR_is_PPPDKP_path = yes
+							TFRKP_submod_route_advisor_trigger = yes
 						}
 					}
 					AND = {
@@ -9259,6 +9317,7 @@ ideas = {
 					KOR_is_PP_path = yes
 					KOR_is_army_path = yes
 					KOR_is_PPPDKP_path = yes
+					TFRKP_submod_route_advisor_trigger = yes
 				}
 			}
 			traits = {
@@ -9288,6 +9347,7 @@ ideas = {
 					KOR_is_PP_path = yes
 					KOR_is_army_path = yes
 					KOR_is_PPPDKP_path = yes
+					TFRKP_submod_route_advisor_trigger = yes
 				}
 				NOT = {
 					has_idea = KOR_chung_eui_yong_IntelM
@@ -9629,6 +9689,7 @@ ideas = {
 					KOR_is_PP_path = yes
 					KOR_is_army_path = yes
 					KOR_is_PPPDKP_path = yes
+					TFRKP_submod_route_advisor_trigger = yes
 				}
 			}
 			traits = {
@@ -9997,6 +10058,7 @@ ideas = {
 					KOR_is_PP_path = yes
 					KOR_is_army_path = yes
 					KOR_is_PPPDKP_path = yes
+					TFRKP_submod_route_advisor_trigger = yes
 				}
 			}
 			traits = {
@@ -10019,6 +10081,7 @@ ideas = {
 					KOR_is_PP_path = yes
 					KOR_is_army_path = yes
 					KOR_is_PPPDKP_path = yes
+					TFRKP_submod_route_advisor_trigger = yes
 				}
 			}
 			traits = {
@@ -10443,6 +10506,7 @@ ideas = {
 					KOR_is_PP_path = yes
 					KOR_is_army_path = yes
 					KOR_is_PPPDKP_path = yes
+					TFRKP_submod_route_advisor_trigger = yes
 				}
 				NOT = {
 					has_idea = KOR_chung_eui_yong_FM
@@ -10468,6 +10532,7 @@ ideas = {
 					KOR_is_PP_path = yes
 					KOR_is_army_path = yes
 					KOR_is_PPPDKP_path = yes
+					TFRKP_submod_route_advisor_trigger = yes
 				}
 			}
 			traits = {
@@ -10843,6 +10908,7 @@ ideas = {
 					KOR_is_PP_path = yes
 					KOR_is_army_path = yes
 					KOR_is_PPPDKP_path = yes
+					TFRKP_submod_route_advisor_trigger = yes
 				}
 			}
 			traits = {
@@ -10865,6 +10931,7 @@ ideas = {
 					KOR_is_PP_path = yes
 					KOR_is_army_path = yes
 					KOR_is_PPPDKP_path = yes
+					TFRKP_submod_route_advisor_trigger = yes
 				}
 			}
 			traits = {

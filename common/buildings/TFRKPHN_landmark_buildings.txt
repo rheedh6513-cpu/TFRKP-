@@ -16,7 +16,7 @@ buildings = {
 			province_max = 1
 		}
 		always_shown = yes
-		drawn_at_distance = yes
+		drawn_at_distance = no
 		show_modifier = yes
 		country_modifiers = {
 			enable_for_controllers = { KOR }
@@ -41,7 +41,7 @@ buildings = {
 			province_max = 1
 		}
 		always_shown = yes
-		drawn_at_distance = yes
+		drawn_at_distance = no
 		show_modifier = yes
 		country_modifiers = {
 			enable_for_controllers = { KOR }
@@ -66,7 +66,7 @@ buildings = {
 			province_max = 1
 		}
 		always_shown = yes
-		drawn_at_distance = yes
+		drawn_at_distance = no
 		show_modifier = yes
 		country_modifiers = {
 			enable_for_controllers = { KOR }
@@ -91,7 +91,7 @@ buildings = {
 			province_max = 1
 		}
 		always_shown = yes
-		drawn_at_distance = yes
+		drawn_at_distance = no
 		show_modifier = yes
 		country_modifiers = {
 			enable_for_controllers = { KOR }
@@ -116,7 +116,7 @@ buildings = {
 			province_max = 1
 		}
 		always_shown = yes
-		drawn_at_distance = yes
+		drawn_at_distance = no
 		show_modifier = yes
 		country_modifiers = {
 			enable_for_controllers = { PRK }
@@ -141,7 +141,7 @@ buildings = {
 			province_max = 1
 		}
 		always_shown = yes
-		drawn_at_distance = yes
+		drawn_at_distance = no
 		show_modifier = yes
 		country_modifiers = {
 			enable_for_controllers = { KOR }
@@ -166,7 +166,7 @@ buildings = {
 			province_max = 1
 		}
 		always_shown = yes
-		drawn_at_distance = yes
+		drawn_at_distance = no
 		show_modifier = yes
 		country_modifiers = {
 			enable_for_controllers = { KOR }
@@ -191,7 +191,7 @@ buildings = {
 			province_max = 1
 		}
 		always_shown = yes
-		drawn_at_distance = yes
+		drawn_at_distance = no
 		show_modifier = yes
 		country_modifiers = {
 			enable_for_controllers = { KOR }
@@ -216,7 +216,7 @@ buildings = {
 			province_max = 1
 		}
 		always_shown = yes
-		drawn_at_distance = yes
+		drawn_at_distance = no
 		show_modifier = yes
 		country_modifiers = {
 			enable_for_controllers = { KOR }
@@ -242,7 +242,7 @@ buildings = {
 			province_max = 1
 		}
 		always_shown = yes
-		drawn_at_distance = yes
+		drawn_at_distance = no
 		show_modifier = yes
 		country_modifiers = {
 			enable_for_controllers = { KOR }
@@ -260,7 +260,7 @@ buildings = {
 		value = 5
 		is_buildable = no
 		disable_grow_animation = yes
-		spawn_point = landmark_spawn
+		spawn_point = tfrkphn_lm_spawn_2
 		repair_speed_factor = 0.15
 		only_display_if_exists = yes
 		special_icon = GFX_tfrkphn_goliath_icon_small
@@ -268,7 +268,7 @@ buildings = {
 			province_max = 1
 		}
 		always_shown = yes
-		drawn_at_distance = yes
+		drawn_at_distance = no
 		show_modifier = yes
 		country_modifiers = {
 			enable_for_controllers = { KOR }
@@ -295,7 +295,7 @@ buildings = {
 			province_max = 1
 		}
 		always_shown = yes
-		drawn_at_distance = yes
+		drawn_at_distance = no
 		show_modifier = yes
 		country_modifiers = {
 			enable_for_controllers = { KOR }
@@ -312,7 +312,7 @@ buildings = {
 		value = 5
 		is_buildable = no
 		disable_grow_animation = yes
-		spawn_point = landmark_spawn
+		spawn_point = tfrkphn_lm_spawn_2
 		repair_speed_factor = 0.15
 		only_display_if_exists = yes
 		special_icon = GFX_tfrkphn_yeosu_icon_small
@@ -320,7 +320,7 @@ buildings = {
 			province_max = 1
 		}
 		always_shown = yes
-		drawn_at_distance = yes
+		drawn_at_distance = no
 		show_modifier = yes
 		country_modifiers = {
 			enable_for_controllers = { KOR }
@@ -346,7 +346,7 @@ buildings = {
 			province_max = 1
 		}
 		always_shown = yes
-		drawn_at_distance = yes
+		drawn_at_distance = no
 		show_modifier = yes
 		country_modifiers = {
 			enable_for_controllers = { KOR }
@@ -355,5 +355,37 @@ buildings = {
 				stability_factor = 0.02
 			}
 		}
+	}
+	landmark_tfrkphn_paektu = {
+		show_on_map = 1
+		base_cost = 20000
+		damage_factor = 0
+		icon_frame = 22
+		value = 5
+		is_buildable = no
+		disable_grow_animation = yes
+		spawn_point = landmark_spawn
+		repair_speed_factor = 0.15
+		only_display_if_exists = yes
+		special_icon = GFX_tfrkphn_paektu_icon_small
+		level_cap = {
+			province_max = 1
+		}
+		always_shown = yes
+		drawn_at_distance = no
+		show_modifier = yes
+		country_modifiers = {
+			enable_for_controllers = { PRK }
+			modifiers = {
+				political_power_factor = 0.03
+			}
+		}
+	}
+}
+spawn_points = {
+	tfrkphn_lm_spawn_2 = {
+		type = province
+		max = 1
+		disable_auto_nudging = yes
 	}
 }
