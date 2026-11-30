@@ -9,7 +9,7 @@ focus_tree = {
 		icon = GFX_focus_TFRKPHN_sim_01
 		x = 10
 		y = 0
-		cost = 0.5	# 패전 루트 절반 (defeat_half.py)
+		cost = 0.75	# 패전 루트 0.75배 (defeat_half.py)
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			add_political_power = 80
@@ -21,7 +21,7 @@ focus_tree = {
 		icon = GFX_goal_generic_national_unity
 		x = 10
 		y = 1
-		cost = 2.5	# 패전 루트 절반 (defeat_half.py)
+		cost = 3.75	# 패전 루트 0.75배 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_sim_01 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -36,7 +36,7 @@ focus_tree = {
 		icon = GFX_goal_generic_propaganda
 		x = 6
 		y = 2
-		cost = 2.5	# 패전 루트 절반 (defeat_half.py)
+		cost = 3.75	# 패전 루트 0.75배 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_sim_02 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -50,13 +50,54 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 6
 		y = 3
-		cost = 2.5	# 패전 루트 절반 (defeat_half.py)
+		cost = 3.75	# 패전 루트 0.75배 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_sim_03 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			add_stability = -0.025
 			custom_effect_tooltip = TFRKPHN_sim_04_tt
 			hidden_effect = { set_country_flag = TFRKPHN_sim_cha_open if = { limit = { has_variable = KOR_NatAsm_JP_seats } set_variable = { TFRKPHN_cha_seats = KOR_NatAsm_JP_seats } } else = { set_variable = { TFRKPHN_cha_seats = 6 } } }
+		}
+	}
+	focus = {
+		id = TFRKPHN_sim_m1
+		icon = GFX_goal_generic_political_pressure
+		x = 14
+		y = 2
+		prerequisite = { focus = TFRKPHN_sim_02 }
+		cost = 5
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 50
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 5 } add_to_variable = { TFRKPHN_sim_dem = 5 } clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 } clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 } }
+		}
+	}
+	focus = {
+		id = TFRKPHN_sim_m2
+		icon = GFX_goal_generic_propaganda
+		x = 13
+		y = 3
+		prerequisite = { focus = TFRKPHN_sim_m1 }
+		mutually_exclusive = { focus = TFRKPHN_sim_m3 }
+		cost = 5
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_sim_m2_tt
+			hidden_effect = { set_country_flag = TFRKPHN_sim_solo add_to_variable = { TFRKPHN_sim_people = 15 } add_to_variable = { TFRKPHN_sim_dem = -5 } clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 } clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 } }
+		}
+	}
+	focus = {
+		id = TFRKPHN_sim_m3
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 15
+		y = 3
+		prerequisite = { focus = TFRKPHN_sim_m1 }
+		mutually_exclusive = { focus = TFRKPHN_sim_m2 }
+		cost = 5
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_sim_m3_tt
+			hidden_effect = { set_country_flag = TFRKPHN_sim_unity add_to_variable = { TFRKPHN_sim_dem = 15 } clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 } clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 } }
 		}
 	}
 }

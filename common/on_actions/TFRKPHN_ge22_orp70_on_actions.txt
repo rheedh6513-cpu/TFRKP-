@@ -1,0 +1,16 @@
+# [안내] 패전 루트 22대 총선 의석.
+on_actions = {
+	on_daily_KOR = {
+		effect = {
+			if = { limit = { has_country_flag = KOR_election_of_NA_2024 NOT = { has_country_flag = TFRKPHN_ge22_orp_done } has_global_flag = PRC_taiwan_war_won has_completed_focus = TFRKPHN_hong_b02_02 }
+				add_to_variable = { TFRKPHN_ge22_orp_days = 1 }
+				if = { limit = { check_variable = { TFRKPHN_ge22_orp_days > 60 } } set_country_flag = TFRKPHN_ge22_orp_done }
+				if = { limit = { OR = { NOT = { has_country_flag = TFRKPHN_ge22_seated } check_variable = { KOR_NatAsm_ORP_seats < 60 } check_variable = { KOR_NatAsm_JP_seats < 50 } check_variable = { KOR_NatAsm_PP_seats < 50 } } }
+					if = { limit = { NOT = { has_country_flag = TFRKPHN_ge22_seated } } news_event = { id = tfrkphn.7319 days = 1 } }
+					set_country_flag = TFRKPHN_ge22_seated
+					TFRKPHN_ge22_orp70 = yes
+				}
+			}
+		}
+	}
+}

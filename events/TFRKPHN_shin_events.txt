@@ -53,8 +53,31 @@ country_event = {
 	trigger = { has_country_flag = TFRKP_HN_hong_president NOT = { has_country_flag = TFRKPHN_imp_done } }
 	option = {
 		name = tfrkphn.7315.a
+		hidden_effect = { country_event = { id = tfrkphn.7323 days = 30 } }	# MBC 난입
 		custom_effect_tooltip = TFRKPHN_shin_c_tt
 		add_stability = 0.02
 		add_political_power = 25
 	}
 }
+
+# >>> MBC 난입 (사용자 2026-11-30, 만민중앙교회 1999년 사건 패러디)
+country_event = {
+	id = tfrkphn.7323
+	title = tfrkphn.7323.t
+	desc = tfrkphn.7323.d
+	picture = GFX_TFRKPHN_ph_7323
+	fire_only_once = yes
+	is_triggered_only = yes
+	immediate = { hidden_effect = { news_event = { id = tfrkphn.7324 hours = 12 } } }
+	option = { name = tfrkphn.7323.a add_stability = -0.02 add_political_power = -30 add_war_support = 0.02 }
+	option = { name = tfrkphn.7323.b add_stability = 0.01 add_political_power = 20 }
+}
+news_event = {
+	id = tfrkphn.7324
+	title = tfrkphn.7324.t
+	desc = tfrkphn.7324.d
+	picture = GFX_TFRKPHN_ph_7324
+	is_triggered_only = yes
+	option = { name = tfrkphn.7324.a }
+}
+# <<< MBC 난입

@@ -4,7 +4,7 @@ on_actions = {
 		effect = {
 			if = { limit = { has_country_flag = TFRKPHN_imp_done has_dynamic_modifier = { modifier = TFRKPHN_dev_monthly } } remove_dynamic_modifier = { modifier = TFRKPHN_dev_monthly } }
 			if = { limit = { has_country_flag = TFRKPHN_imp_done NOT = { has_country_flag = TFRKPHN_orp_formed } NOT = { has_country_flag = TFRKPHN_orp_7024_sched } } set_country_flag = TFRKPHN_orp_7024_sched country_event = { id = tfrkphn.7024 } }	# 탈당파가 아직 우리공화당으로 안 갔으면 (한 번만)
-			if = { limit = { has_country_flag = TFRKPHN_orp_formed NOT = { has_country_flag = TFRKPHN_orp_fix24 } }
+			if = { limit = { has_country_flag = TFRKPHN_orp_formed NOT = { has_country_flag = TFRKPHN_orp_fix24 } NOT = { has_country_flag = KOR_election_of_NA_2024 } }	# 22대 총선 뒤에는 24석으로 깎지 않는다
 				set_country_flag = TFRKPHN_orp_fix24
 				if = { limit = { check_variable = { KOR_NatAsm_ORP_seats > 24.5 } }
 					set_temp_variable = { TFRKPHN_orp_x = KOR_NatAsm_ORP_seats }

@@ -1,0 +1,13 @@
+# [안내] 한국공화당(KP NA_show_PPP = 5)을 우익 정당 칸으로 (사용자 2026-11-30 14시 5분).
+on_actions = {
+	on_daily_KOR = {
+		effect = {
+			if = { limit = { check_variable = { NA_show_PPP = 5 } check_variable = { KOR_NatAsm_PPP_seats > 0 } }
+				if = { limit = { NOT = { has_variable = KOR_NatAsm_ORP_seats } } set_variable = { KOR_NatAsm_ORP_seats = 0 } }
+				add_to_variable = { KOR_NatAsm_ORP_seats = KOR_NatAsm_PPP_seats }
+				set_variable = { KOR_NatAsm_PPP_seats = 0 }
+				KOR_rerender_NatAsm = yes
+			}
+		}
+	}
+}

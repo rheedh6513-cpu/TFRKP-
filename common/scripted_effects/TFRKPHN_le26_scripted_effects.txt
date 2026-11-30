@@ -632,6 +632,7 @@ TFRKPHN_l6_med_hit = {
 # 개표
 TFRKPHN_l6_count = {
 	set_country_flag = TFRKPHN_l6_done
+	if = { limit = { has_focus_tree = TFRKPHN_sim_tree } TFRKPHN_l6_jp_pre = yes }	# 심상정 루트 정의당
 	clr_country_flag = TFRKPHN_l6_on
 	TFRKPHN_l6_draw = yes
 	set_variable = { TFRKPHN_l6_wins = 0 }
@@ -655,6 +656,7 @@ TFRKPHN_l6_count = {
 	if = { limit = { has_country_flag = TFRKPHN_gj_merged check_variable = { TFRKPHN_l6_v5 > 49.9 } } add_to_variable = { TFRKPHN_l6_wins = -1 } }
 	if = { limit = { check_variable = { TFRKPHN_l6_sign < 0 } } set_temp_variable = { le_t = TFRKPHN_l6_total } subtract_from_temp_variable = { le_t = TFRKPHN_l6_wins } set_variable = { TFRKPHN_l6_wins = le_t } }
 	TFRKPHN_gov_result26 = yes	# 지역 상자의 시장과 도지사를 바꾼다 (gov_build.py)
+	if = { limit = { has_focus_tree = TFRKPHN_sim_tree } TFRKPHN_l6_jp_count = yes }	# 심상정 루트 정의당 당선
 	set_variable = { TFRKPHN_l6_cost = TFRKPHN_l6_prom }
 	multiply_variable = { TFRKPHN_l6_cost = -10 }
 	country_event = { id = tfrkphn.6754 }
