@@ -156,11 +156,34 @@ TFRKPHN_l6_start = {
 	set_variable = { TFRKPHN_l6_n17 = 0 }
 	set_variable = { TFRKPHN_l6_g17 = 0 }
 	set_variable = { TFRKPHN_l6_p17 = 0 }
+	# 홍준표 정부: 「대한민국의 민심」 지역 지지도와 연동 (사용자 2026-11-30 23시 52분)
+	clr_country_flag = TFRKPHN_l6_hong_link
+	if = { limit = { has_country_flag = TFRKP_HN_hong_president NOT = { has_country_flag = TFRKPHN_imp_done } has_variable = TFRKPHN_support_seoul }
+		set_country_flag = TFRKPHN_l6_hong_link
+		set_variable = { TFRKPHN_l6_adj1 = 0 } add_to_variable = { TFRKPHN_l6_adj1 = le_all }
+		set_variable = { TFRKPHN_l6_adj2 = -2 } add_to_variable = { TFRKPHN_l6_adj2 = le_all }
+		set_variable = { TFRKPHN_l6_adj3 = -2 } add_to_variable = { TFRKPHN_l6_adj3 = le_all }
+		set_variable = { TFRKPHN_l6_adj4 = 1 } add_to_variable = { TFRKPHN_l6_adj4 = le_all }
+		set_variable = { TFRKPHN_l6_adj5 = 0 } add_to_variable = { TFRKPHN_l6_adj5 = le_all }
+		set_variable = { TFRKPHN_l6_adj6 = 1 } add_to_variable = { TFRKPHN_l6_adj6 = le_all }
+		set_variable = { TFRKPHN_l6_adj7 = -2 } add_to_variable = { TFRKPHN_l6_adj7 = le_all }
+		set_variable = { TFRKPHN_l6_adj8 = -4 } add_to_variable = { TFRKPHN_l6_adj8 = le_all }
+		set_variable = { TFRKPHN_l6_adj9 = -1 } add_to_variable = { TFRKPHN_l6_adj9 = le_all }
+		set_variable = { TFRKPHN_l6_adj10 = 0 } add_to_variable = { TFRKPHN_l6_adj10 = le_all }
+		set_variable = { TFRKPHN_l6_adj11 = 2 } add_to_variable = { TFRKPHN_l6_adj11 = le_all }
+		set_variable = { TFRKPHN_l6_adj12 = 2 } add_to_variable = { TFRKPHN_l6_adj12 = le_all }
+		set_variable = { TFRKPHN_l6_adj13 = 0 } add_to_variable = { TFRKPHN_l6_adj13 = le_all }
+		set_variable = { TFRKPHN_l6_adj14 = 0 } add_to_variable = { TFRKPHN_l6_adj14 = le_all }
+		set_variable = { TFRKPHN_l6_adj15 = 2 } add_to_variable = { TFRKPHN_l6_adj15 = le_all }
+		set_variable = { TFRKPHN_l6_adj16 = 3 } add_to_variable = { TFRKPHN_l6_adj16 = le_all }
+		set_variable = { TFRKPHN_l6_adj17 = 0 } add_to_variable = { TFRKPHN_l6_adj17 = le_all }
+	}
 	TFRKPHN_l6_draw = yes
 }
 # 숫자와 색을 다시 맞춘다. 광주전남 통합 뒤에는 광주(5번)가 전남(14번)을 그대로 따르고 집계에서 빠진다.
 TFRKPHN_l6_draw = {
 	set_variable = { TFRKPHN_l6_v1 = 51 }	# 서울은 실제 결과(오세훈 재선)대로
+	TFRKPHN_l6_hong_sync = yes
 	set_variable = { TFRKPHN_l6_cr = 0 }
 	set_variable = { TFRKPHN_l6_cg = 0 }
 	set_variable = { TFRKPHN_l6_cb = 0 }
@@ -422,6 +445,7 @@ TFRKPHN_l6_draw = {
 }
 # 자리 le_i에 le_d만큼 더한다. le_cap = 1이면 행동으로 올린 지지에 넣어 센다 (자리마다 8까지).
 TFRKPHN_l6_add = {
+	set_temp_variable = { le_ds = 0 }
 	if = { limit = { check_variable = { le_i = 2 } }
 		if = { limit = { check_variable = { le_cap = 1 } } set_temp_variable = { le_room = 8 } subtract_from_temp_variable = { le_room = TFRKPHN_l6_g2 } if = { limit = { check_variable = { le_d > le_room } } set_temp_variable = { le_d = le_room } } add_to_variable = { TFRKPHN_l6_g2 = le_d } }
 		if = { limit = { NOT = { AND = { check_variable = { le_shield = 1 } check_variable = { TFRKPHN_l6_n2 = 1 } } } } set_temp_variable = { le_ds = le_d } multiply_temp_variable = { le_ds = TFRKPHN_l6_sign } add_to_variable = { TFRKPHN_l6_v2 = le_ds } }
@@ -486,6 +510,7 @@ TFRKPHN_l6_add = {
 		if = { limit = { check_variable = { le_cap = 1 } } set_temp_variable = { le_room = 8 } subtract_from_temp_variable = { le_room = TFRKPHN_l6_g17 } if = { limit = { check_variable = { le_d > le_room } } set_temp_variable = { le_d = le_room } } add_to_variable = { TFRKPHN_l6_g17 = le_d } }
 		if = { limit = { NOT = { AND = { check_variable = { le_shield = 1 } check_variable = { TFRKPHN_l6_n17 = 1 } } } } set_temp_variable = { le_ds = le_d } multiply_temp_variable = { le_ds = TFRKPHN_l6_sign } add_to_variable = { TFRKPHN_l6_v17 = le_ds } }
 	}
+	if = { limit = { has_country_flag = TFRKPHN_l6_hong_link } TFRKPHN_l6_hong_push = yes }
 }
 # 행동 (정치력은 단추에서 뺀다)
 TFRKPHN_l6_act1 = {
@@ -611,6 +636,18 @@ TFRKPHN_l6_daily = {
 }
 # 선거 개입 논란을 무릅쓰고 일정을 그대로 가면 모든 자리에서 1씩 빠진다
 TFRKPHN_l6_med_hit = {
+	if = { limit = { has_country_flag = TFRKPHN_l6_hong_link }
+		add_to_variable = { TFRKPHN_support_seoul = TFRKPHN_l6_neg } clamp_variable = { var = TFRKPHN_support_seoul min = 0 max = 100 }
+		add_to_variable = { TFRKPHN_support_gyeonggi = TFRKPHN_l6_neg } clamp_variable = { var = TFRKPHN_support_gyeonggi min = 0 max = 100 }
+		add_to_variable = { TFRKPHN_support_gangwon = TFRKPHN_l6_neg } clamp_variable = { var = TFRKPHN_support_gangwon min = 0 max = 100 }
+		add_to_variable = { TFRKPHN_support_chungcheong = TFRKPHN_l6_neg } clamp_variable = { var = TFRKPHN_support_chungcheong min = 0 max = 100 }
+		add_to_variable = { TFRKPHN_support_jeonbuk = TFRKPHN_l6_neg } clamp_variable = { var = TFRKPHN_support_jeonbuk min = 0 max = 100 }
+		add_to_variable = { TFRKPHN_support_jeonnam = TFRKPHN_l6_neg } clamp_variable = { var = TFRKPHN_support_jeonnam min = 0 max = 100 }
+		add_to_variable = { TFRKPHN_support_gyeongbuk = TFRKPHN_l6_neg } clamp_variable = { var = TFRKPHN_support_gyeongbuk min = 0 max = 100 }
+		add_to_variable = { TFRKPHN_support_gyeongnam = TFRKPHN_l6_neg } clamp_variable = { var = TFRKPHN_support_gyeongnam min = 0 max = 100 }
+		add_to_variable = { TFRKPHN_support_jeju = TFRKPHN_l6_neg } clamp_variable = { var = TFRKPHN_support_jeju min = 0 max = 100 }
+		TFRKPHN_hong_update_support_display = yes
+	}
 	add_to_variable = { TFRKPHN_l6_v2 = TFRKPHN_l6_neg }
 	add_to_variable = { TFRKPHN_l6_v3 = TFRKPHN_l6_neg }
 	add_to_variable = { TFRKPHN_l6_v4 = TFRKPHN_l6_neg }
@@ -660,4 +697,49 @@ TFRKPHN_l6_count = {
 	set_variable = { TFRKPHN_l6_cost = TFRKPHN_l6_prom }
 	multiply_variable = { TFRKPHN_l6_cost = -10 }
 	country_event = { id = tfrkphn.6754 }
+}
+
+# 홍준표 정부 연동: 선거 숫자 = 그 권역의 지역 지지도 + 자리 보정. 서울은 오세훈 재선을 지키려 51 아래로 내려가지 않는다
+TFRKPHN_l6_hong_sync = {
+	if = { limit = { has_country_flag = TFRKPHN_l6_hong_link NOT = { has_country_flag = TFRKPHN_l6_done } }
+		set_variable = { TFRKPHN_l6_v1 = TFRKPHN_support_seoul } add_to_variable = { TFRKPHN_l6_v1 = TFRKPHN_l6_adj1 } round_variable = TFRKPHN_l6_v1
+		set_variable = { TFRKPHN_l6_v2 = TFRKPHN_support_gyeongnam } add_to_variable = { TFRKPHN_l6_v2 = TFRKPHN_l6_adj2 } round_variable = TFRKPHN_l6_v2
+		set_variable = { TFRKPHN_l6_v3 = TFRKPHN_support_gyeongbuk } add_to_variable = { TFRKPHN_l6_v3 = TFRKPHN_l6_adj3 } round_variable = TFRKPHN_l6_v3
+		set_variable = { TFRKPHN_l6_v4 = TFRKPHN_support_gyeonggi } add_to_variable = { TFRKPHN_l6_v4 = TFRKPHN_l6_adj4 } round_variable = TFRKPHN_l6_v4
+		set_variable = { TFRKPHN_l6_v5 = TFRKPHN_support_jeonnam } add_to_variable = { TFRKPHN_l6_v5 = TFRKPHN_l6_adj5 } round_variable = TFRKPHN_l6_v5
+		set_variable = { TFRKPHN_l6_v6 = TFRKPHN_support_chungcheong } add_to_variable = { TFRKPHN_l6_v6 = TFRKPHN_l6_adj6 } round_variable = TFRKPHN_l6_v6
+		set_variable = { TFRKPHN_l6_v7 = TFRKPHN_support_gyeongnam } add_to_variable = { TFRKPHN_l6_v7 = TFRKPHN_l6_adj7 } round_variable = TFRKPHN_l6_v7
+		set_variable = { TFRKPHN_l6_v8 = TFRKPHN_support_chungcheong } add_to_variable = { TFRKPHN_l6_v8 = TFRKPHN_l6_adj8 } round_variable = TFRKPHN_l6_v8
+		set_variable = { TFRKPHN_l6_v9 = TFRKPHN_support_gyeonggi } add_to_variable = { TFRKPHN_l6_v9 = TFRKPHN_l6_adj9 } round_variable = TFRKPHN_l6_v9
+		set_variable = { TFRKPHN_l6_v10 = TFRKPHN_support_gangwon } add_to_variable = { TFRKPHN_l6_v10 = TFRKPHN_l6_adj10 } round_variable = TFRKPHN_l6_v10
+		set_variable = { TFRKPHN_l6_v11 = TFRKPHN_support_chungcheong } add_to_variable = { TFRKPHN_l6_v11 = TFRKPHN_l6_adj11 } round_variable = TFRKPHN_l6_v11
+		set_variable = { TFRKPHN_l6_v12 = TFRKPHN_support_chungcheong } add_to_variable = { TFRKPHN_l6_v12 = TFRKPHN_l6_adj12 } round_variable = TFRKPHN_l6_v12
+		set_variable = { TFRKPHN_l6_v13 = TFRKPHN_support_jeonbuk } add_to_variable = { TFRKPHN_l6_v13 = TFRKPHN_l6_adj13 } round_variable = TFRKPHN_l6_v13
+		set_variable = { TFRKPHN_l6_v14 = TFRKPHN_support_jeonnam } add_to_variable = { TFRKPHN_l6_v14 = TFRKPHN_l6_adj14 } round_variable = TFRKPHN_l6_v14
+		set_variable = { TFRKPHN_l6_v15 = TFRKPHN_support_gyeongbuk } add_to_variable = { TFRKPHN_l6_v15 = TFRKPHN_l6_adj15 } round_variable = TFRKPHN_l6_v15
+		set_variable = { TFRKPHN_l6_v16 = TFRKPHN_support_gyeongnam } add_to_variable = { TFRKPHN_l6_v16 = TFRKPHN_l6_adj16 } round_variable = TFRKPHN_l6_v16
+		set_variable = { TFRKPHN_l6_v17 = TFRKPHN_support_jeju } add_to_variable = { TFRKPHN_l6_v17 = TFRKPHN_l6_adj17 } round_variable = TFRKPHN_l6_v17
+		if = { limit = { check_variable = { TFRKPHN_l6_v1 < 51 } } set_variable = { TFRKPHN_l6_v1 = 51 } }
+	}
+}
+# 홍준표 정부 연동: 선거 행동으로 움직인 숫자를 그 권역의 지역 지지도에 더한다
+TFRKPHN_l6_hong_push = {
+	if = { limit = { check_variable = { le_i = 1 } } add_to_variable = { TFRKPHN_support_seoul = le_ds } clamp_variable = { var = TFRKPHN_support_seoul min = 0 max = 100 } }
+	if = { limit = { check_variable = { le_i = 2 } } add_to_variable = { TFRKPHN_support_gyeongnam = le_ds } clamp_variable = { var = TFRKPHN_support_gyeongnam min = 0 max = 100 } }
+	if = { limit = { check_variable = { le_i = 3 } } add_to_variable = { TFRKPHN_support_gyeongbuk = le_ds } clamp_variable = { var = TFRKPHN_support_gyeongbuk min = 0 max = 100 } }
+	if = { limit = { check_variable = { le_i = 4 } } add_to_variable = { TFRKPHN_support_gyeonggi = le_ds } clamp_variable = { var = TFRKPHN_support_gyeonggi min = 0 max = 100 } }
+	if = { limit = { check_variable = { le_i = 5 } } add_to_variable = { TFRKPHN_support_jeonnam = le_ds } clamp_variable = { var = TFRKPHN_support_jeonnam min = 0 max = 100 } }
+	if = { limit = { check_variable = { le_i = 6 } } add_to_variable = { TFRKPHN_support_chungcheong = le_ds } clamp_variable = { var = TFRKPHN_support_chungcheong min = 0 max = 100 } }
+	if = { limit = { check_variable = { le_i = 7 } } add_to_variable = { TFRKPHN_support_gyeongnam = le_ds } clamp_variable = { var = TFRKPHN_support_gyeongnam min = 0 max = 100 } }
+	if = { limit = { check_variable = { le_i = 8 } } add_to_variable = { TFRKPHN_support_chungcheong = le_ds } clamp_variable = { var = TFRKPHN_support_chungcheong min = 0 max = 100 } }
+	if = { limit = { check_variable = { le_i = 9 } } add_to_variable = { TFRKPHN_support_gyeonggi = le_ds } clamp_variable = { var = TFRKPHN_support_gyeonggi min = 0 max = 100 } }
+	if = { limit = { check_variable = { le_i = 10 } } add_to_variable = { TFRKPHN_support_gangwon = le_ds } clamp_variable = { var = TFRKPHN_support_gangwon min = 0 max = 100 } }
+	if = { limit = { check_variable = { le_i = 11 } } add_to_variable = { TFRKPHN_support_chungcheong = le_ds } clamp_variable = { var = TFRKPHN_support_chungcheong min = 0 max = 100 } }
+	if = { limit = { check_variable = { le_i = 12 } } add_to_variable = { TFRKPHN_support_chungcheong = le_ds } clamp_variable = { var = TFRKPHN_support_chungcheong min = 0 max = 100 } }
+	if = { limit = { check_variable = { le_i = 13 } } add_to_variable = { TFRKPHN_support_jeonbuk = le_ds } clamp_variable = { var = TFRKPHN_support_jeonbuk min = 0 max = 100 } }
+	if = { limit = { check_variable = { le_i = 14 } } add_to_variable = { TFRKPHN_support_jeonnam = le_ds } clamp_variable = { var = TFRKPHN_support_jeonnam min = 0 max = 100 } }
+	if = { limit = { check_variable = { le_i = 15 } } add_to_variable = { TFRKPHN_support_gyeongbuk = le_ds } clamp_variable = { var = TFRKPHN_support_gyeongbuk min = 0 max = 100 } }
+	if = { limit = { check_variable = { le_i = 16 } } add_to_variable = { TFRKPHN_support_gyeongnam = le_ds } clamp_variable = { var = TFRKPHN_support_gyeongnam min = 0 max = 100 } }
+	if = { limit = { check_variable = { le_i = 17 } } add_to_variable = { TFRKPHN_support_jeju = le_ds } clamp_variable = { var = TFRKPHN_support_jeju min = 0 max = 100 } }
+	TFRKPHN_hong_update_support_display = yes
 }
