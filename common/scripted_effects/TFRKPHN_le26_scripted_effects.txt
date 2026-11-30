@@ -701,6 +701,27 @@ TFRKPHN_l6_count = {
 
 # 홍준표 정부 연동: 선거 숫자 = 그 권역의 지역 지지도 + 자리 보정. 서울은 오세훈 재선을 지키려 51 아래로 내려가지 않는다
 TFRKPHN_l6_hong_sync = {
+	# 이미 선거 운동 중인 저장 파일에서도 켜지게
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_l6_hong_link } NOT = { has_country_flag = TFRKPHN_l6_done } has_country_flag = TFRKP_HN_hong_president NOT = { has_country_flag = TFRKPHN_imp_done } has_variable = TFRKPHN_support_seoul }
+		set_country_flag = TFRKPHN_l6_hong_link
+		set_variable = { TFRKPHN_l6_adj1 = 0 }
+		set_variable = { TFRKPHN_l6_adj2 = -2 }
+		set_variable = { TFRKPHN_l6_adj3 = -2 }
+		set_variable = { TFRKPHN_l6_adj4 = 1 }
+		set_variable = { TFRKPHN_l6_adj5 = 0 }
+		set_variable = { TFRKPHN_l6_adj6 = 1 }
+		set_variable = { TFRKPHN_l6_adj7 = -2 }
+		set_variable = { TFRKPHN_l6_adj8 = -4 }
+		set_variable = { TFRKPHN_l6_adj9 = -1 }
+		set_variable = { TFRKPHN_l6_adj10 = 0 }
+		set_variable = { TFRKPHN_l6_adj11 = 2 }
+		set_variable = { TFRKPHN_l6_adj12 = 2 }
+		set_variable = { TFRKPHN_l6_adj13 = 0 }
+		set_variable = { TFRKPHN_l6_adj14 = 0 }
+		set_variable = { TFRKPHN_l6_adj15 = 2 }
+		set_variable = { TFRKPHN_l6_adj16 = 3 }
+		set_variable = { TFRKPHN_l6_adj17 = 0 }
+	}
 	if = { limit = { has_country_flag = TFRKPHN_l6_hong_link NOT = { has_country_flag = TFRKPHN_l6_done } }
 		set_variable = { TFRKPHN_l6_v1 = TFRKPHN_support_seoul } add_to_variable = { TFRKPHN_l6_v1 = TFRKPHN_l6_adj1 } round_variable = TFRKPHN_l6_v1
 		set_variable = { TFRKPHN_l6_v2 = TFRKPHN_support_gyeongnam } add_to_variable = { TFRKPHN_l6_v2 = TFRKPHN_l6_adj2 } round_variable = TFRKPHN_l6_v2
