@@ -43,8 +43,13 @@ on_actions = {
 			if = { limit = { has_country_flag = TFRKPHN_woo_pres NOT = { has_country_flag = TFRKPHN_imp_done } has_government = social_liberal NOT = { has_country_leader = { character = KOR_TFRKPHN_woo_won_shik_char ruling_only = yes } } } if = { limit = { NOT = { has_character = KOR_TFRKPHN_woo_won_shik_char } } recruit_character = KOR_TFRKPHN_woo_won_shik_char } KOR_TFRKPHN_woo_won_shik_char = { promote_character = cooperative_democracy_liberal } }
 			# 탄핵 표시 없이 조원진이 직무정지된 경우 (콘솔, 옛 저장): 총리 홍문종이 권한대행 (사용자 2026-11-27 20시)
 			if = { limit = { NOT = { has_country_flag = TFRKPHN_imp_done } OR = { has_country_flag = TFRKPHN_cho_suspended has_country_flag = TFRKPHN_cho_backed_down } NOT = { has_country_flag = TFRKPHN_cho_removed } NOT = { has_country_leader = { character = KOR_TFRKPHN_hmj_char ruling_only = yes } } } if = { limit = { NOT = { has_character = KOR_TFRKPHN_hmj_char } } recruit_character = KOR_TFRKPHN_hmj_char } KOR_TFRKPHN_hmj_char = { promote_character = ultra_conservatism } }
+			# 홍준표 임기가 끝났으면(2027 대선 뒤) 홍준표는 지도자 자리에 남지 않는다 (사용자 2026-12-01 23시 6분 "이인제루트 홍준표가 계속 지도자로 남음")
+			if = { limit = { OR = { has_country_flag = TFRKPHN_hong_term_over has_country_flag = TFRKPHN_successor_lee_in_je has_country_flag = TFRKPHN_successor_oh_se_hoon } has_country_leader = { character = KOR_hong_joon_pyo_char ruling_only = yes } }
+				clr_country_flag = TFRKP_HN_hong_president
+				KOR_hong_joon_pyo_char = { remove_country_leader_role = { ideology = korean_neoconservatism } }
+			}
 			# 2027 대선 뒤 이인제, 오세훈 정부
-			if = { limit = { has_country_flag = TFRKPHN_successor_lee_in_je NOT = { has_country_flag = TFRKPHN_lij_dead } has_government = conservative has_character = KOR_lee_in_je_char NOT = { has_country_leader = { character = KOR_lee_in_je_char ruling_only = yes } } } KOR_lee_in_je_char = { promote_character = korean_neoconservatism } }
+			if = { limit = { has_country_flag = TFRKPHN_successor_lee_in_je NOT = { has_country_flag = TFRKPHN_lij_dead } has_government = conservative NOT = { has_country_leader = { character = KOR_lee_in_je_char ruling_only = yes } } } if = { limit = { NOT = { has_character = KOR_lee_in_je_char } } recruit_character = KOR_lee_in_je_char } KOR_lee_in_je_char = { promote_character = korean_neoconservatism } }
 			if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon has_government = conservative has_character = KOR_oh_se_hoon_char NOT = { has_country_leader = { character = KOR_oh_se_hoon_char ruling_only = yes } } } KOR_oh_se_hoon_char = { promote_character = korean_warm_conservatism } }
 
 			}
