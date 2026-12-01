@@ -4,10 +4,10 @@ add_namespace = tfrkphn
 country_event = {
 	id = tfrkphn.7002
 	title = tfrkphn.7002.t
-	desc = tfrkphn.7002.d
+	desc = tfrkphn.7002.merged	# 뒷 장 tfrkphn.7003 를 합침
 	picture = GFX_TFRKPHN_kju_raid
 	is_triggered_only = yes
-	option = { name = TFRKPHN_lg_next hidden_effect = { country_event = { id = tfrkphn.7003 } } }
+	option = { name = tfrkphn.7003.a hidden_effect = { country_event = { id = tfrkphn.6993 days = 1 } } }
 }
 country_event = {
 	id = tfrkphn.7003
@@ -32,30 +32,25 @@ country_event = {
 country_event = {
 	id = tfrkphn.7004
 	title = tfrkphn.7004.t
-	desc = TFRKPHN_lg_7004_a
+	desc = tfrkphn.7004.merged	# 뒷 장 tfrkphn.8068 를 합침
 	picture = GFX_TFRKPHN_kju_hague
 	is_triggered_only = yes
-	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8068 } }
-	}
+	option = { name = tfrkphn.7004.a add_political_power = 50 add_stability = 0.02 hidden_effect = { country_event = { id = tfrkphn.7015 days = 365 } } }
 }
 country_event = {
 	id = tfrkphn.7005
 	title = tfrkphn.7005.t
-	desc = TFRKPHN_lg_7005_a
+	desc = tfrkphn.7005.merged	# 뒷 장 tfrkphn.8069 를 합침
 	picture = GFX_TFRKPHN_kju_seoul
 	is_triggered_only = yes
-	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8069 } }
-	}
+	option = { name = tfrkphn.7005.a ai_chance = { base = 50 } add_war_support = 0.03 add_stability = -0.02 add_political_power = 30 hidden_effect = { set_country_flag = TFRKPHN_kju_seek_death country_event = { id = tfrkphn.7016 days = 200 } } }
+	option = { name = tfrkphn.7005.b ai_chance = { base = 50 } add_stability = 0.03 add_political_power = 30 hidden_effect = { set_country_flag = TFRKPHN_kju_seek_life country_event = { id = tfrkphn.7016 days = 200 } } }
 }
 # 김여정의 권력 승계 (사용자 2026-11-20): KP의 korea.189와 kor_news.14를 죽음이나 신변 이상이 아니라 생포 뒤로 바꿔 쓴 판. 그림은 KP 원본.
 country_event = {
 	id = tfrkphn.7006
 	title = tfrkphn.7006.t
-	desc = TFRKPHN_lg_7006_a
+	desc = tfrkphn.7006.merged	# 뒷 장 tfrkphn.8070 를 합침
 	picture = GFX_TFRKPHN_ph_7006
 	is_triggered_only = yes
 	immediate = {
@@ -69,8 +64,9 @@ country_event = {
 		}
 	}
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8070 } }
+		name = tfrkphn.7006.a
+		effect_tooltip = { PRK = { PRK_kim_yojong_char = { promote_character = jucheism promote_character = left_nationalism } } }
+		news_event = { id = tfrkphn.7007 days = 1 }
 	}
 }
 news_event = {
@@ -88,13 +84,10 @@ news_event = {
 country_event = {
 	id = tfrkphn.7015
 	title = tfrkphn.7015.t
-	desc = TFRKPHN_lg_7015_a
+	desc = tfrkphn.7015.merged	# 뒷 장 tfrkphn.8071 를 합침
 	picture = GFX_TFRKPHN_ph_7015
 	is_triggered_only = yes
-	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8071 } }
-	}
+	option = { name = tfrkphn.7015.a add_political_power = 50 add_stability = 0.02 hidden_effect = { set_country_flag = TFRKPHN_kju_v_icc } }
 }
 country_event = {
 	id = tfrkphn.7016

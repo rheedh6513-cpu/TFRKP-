@@ -5,13 +5,13 @@ add_namespace = tfrkphn
 country_event = {
 	id = tfrkphn.518
 	title = tfrkphn.518.t
-	desc = TFRKPHN_lg_518_a
+	desc = tfrkphn.518.merged	# 뒷 장 tfrkphn.8212 를 합침
 	picture = GFX_TFRKPHN_unsigned_order
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8212 } }
+		name = tfrkphn.518.a
+		hidden_effect = { country_event = { id = tfrkphn.519 days = 1 } }
 	}
 }
 

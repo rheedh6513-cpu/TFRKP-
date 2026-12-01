@@ -55,26 +55,20 @@ country_event = {
 country_event = {
 	id = tfrkphn.676
 	title = tfrkphn.676.t
-	desc = TFRKPHN_lg_676_a
+	desc = tfrkphn.676.merged	# 뒷 장 tfrkphn.8140 를 합침
 	picture = GFX_TFRKPHN_rail_open_n
 	is_triggered_only = yes
-	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8140 } }
-	}
+	option = { name = TFRKPHN_rail_ev_ok add_political_power = 15 }
 }
 
 # 경원선, 원산까지
 country_event = {
 	id = tfrkphn.677
 	title = tfrkphn.677.t
-	desc = TFRKPHN_lg_677_a
+	desc = tfrkphn.677.merged	# 뒷 장 tfrkphn.8141 를 합침
 	picture = GFX_TFRKPHN_rail_open_n
 	is_triggered_only = yes
-	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8141 } }
-	}
+	option = { name = TFRKPHN_rail_ev_ok add_political_power = 15 }
 }
 
 # 동해북부선 개통
@@ -91,11 +85,8 @@ country_event = {
 country_event = {
 	id = tfrkphn.679
 	title = tfrkphn.679.t
-	desc = TFRKPHN_lg_679_a
+	desc = tfrkphn.679.merged	# 뒷 장 tfrkphn.8142 를 합침
 	picture = GFX_TFRKPHN_rail_open_n
 	is_triggered_only = yes
-	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8142 } }
-	}
+	option = { name = TFRKPHN_rail_ev_ok add_political_power = 15 }
 }

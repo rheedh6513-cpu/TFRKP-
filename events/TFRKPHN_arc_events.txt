@@ -4,27 +4,21 @@ add_namespace = tfrkphn
 country_event = {
 	id = tfrkphn.568
 	title = tfrkphn.568.t
-	desc = TFRKPHN_lg_568_a
+	desc = tfrkphn.568.merged	# 뒷 장 tfrkphn.8217 를 합침
 	picture = GFX_TFRKPHN_frontier
 	is_triggered_only = yes
 	fire_only_once = yes
-	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8217 } }
-	}
+	option = { name = tfrkphn.568.a }
 }
 
 country_event = {
 	id = tfrkphn.563
 	title = tfrkphn.563.t
-	desc = tfrkphn.563.story
+	desc = tfrkphn.563.merged	# 뒷 장 tfrkphn.663 를 합침
 	picture = GFX_TFRKPHN_useful_man
 	is_triggered_only = yes
 	fire_only_once = yes
-	option = {
-		name = tfrkphn.563.next
-		hidden_effect = { country_event = { id = tfrkphn.663 } }
-	}
+	option = { name = tfrkphn.563.a }
 }
 
 country_event = {
@@ -39,14 +33,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.564
 	title = tfrkphn.564.t
-	desc = tfrkphn.564.story
+	desc = tfrkphn.564.merged	# 뒷 장 tfrkphn.664 를 합침
 	picture = GFX_TFRKPHN_one_nay
 	is_triggered_only = yes
 	fire_only_once = yes
-	option = {
-		name = tfrkphn.564.next
-		hidden_effect = { country_event = { id = tfrkphn.664 } }
-	}
+	option = { name = tfrkphn.564.a }
 }
 
 country_event = {
@@ -61,14 +52,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.565
 	title = tfrkphn.565.t
-	desc = tfrkphn.565.story
+	desc = tfrkphn.565.merged	# 뒷 장 tfrkphn.665 를 합침
 	picture = GFX_TFRKPHN_ulsan
 	is_triggered_only = yes
 	fire_only_once = yes
-	option = {
-		name = tfrkphn.565.next
-		hidden_effect = { country_event = { id = tfrkphn.665 } }
-	}
+	option = { name = tfrkphn.565.a }
 }
 
 country_event = {
@@ -83,14 +71,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.566
 	title = tfrkphn.566.t
-	desc = tfrkphn.566.story
+	desc = tfrkphn.566.merged	# 뒷 장 tfrkphn.666 를 합침
 	picture = GFX_TFRKPHN_baton
 	is_triggered_only = yes
 	fire_only_once = yes
-	option = {
-		name = tfrkphn.566.next
-		hidden_effect = { country_event = { id = tfrkphn.666 } }
-	}
+	option = { name = tfrkphn.566.a }
 }
 
 country_event = {
@@ -105,13 +90,10 @@ country_event = {
 country_event = {
 	id = tfrkphn.567
 	title = tfrkphn.567.t
-	desc = TFRKPHN_lg_567_a
+	desc = tfrkphn.567.merged	# 뒷 장 tfrkphn.8216 를 합침
 	picture = GFX_TFRKPHN_three_am
 	is_triggered_only = yes
 	fire_only_once = yes
-	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8216 } }
-	}
+	option = { name = tfrkphn.567.a }
 }
 

@@ -5,13 +5,18 @@ add_namespace = tfrkphn
 country_event = {
 	id = tfrkphn.493
 	title = tfrkphn.493.t
-	desc = TFRKPHN_lg_493_a
+	desc = tfrkphn.493.merged	# 뒷 장 tfrkphn.8153 를 합침
 	picture = GFX_TFRKPHN_hong_blame
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8153 } }
+		name = tfrkphn.493.a
+		custom_effect_tooltip = tfrkphn.493.a_tt
+		hidden_effect = { TFRKPHN_job_start = yes add_to_variable = { TFRKPHN_job_biz = 3 } add_to_variable = { TFRKPHN_job_lab = -3 } TFRKPHN_job_update = yes }
+	}
+	option = {
+		name = tfrkphn.493.b
+		add_political_power = 20
 	}
 }
 
@@ -37,13 +42,14 @@ country_event = {
 country_event = {
 	id = tfrkphn.495
 	title = tfrkphn.495.t
-	desc = TFRKPHN_lg_495_a
+	desc = tfrkphn.495.merged	# 뒷 장 tfrkphn.8154 를 합침
 	picture = GFX_TFRKPHN_hong_praise
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8154 } }
+		name = tfrkphn.495.a
+		add_political_power = 50
+		add_stability = 0.03
 	}
 }
 
@@ -70,13 +76,13 @@ country_event = {
 country_event = {
 	id = tfrkphn.497
 	title = tfrkphn.497.t
-	desc = TFRKPHN_lg_497_a
+	desc = tfrkphn.497.merged	# 뒷 장 tfrkphn.8155 를 합침
 	picture = GFX_TFRKPHN_hong_neutral
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8155 } }
+		name = tfrkphn.497.a
+		add_war_support = 0.03
 	}
 }
 
@@ -98,13 +104,18 @@ country_event = {
 country_event = {
 	id = tfrkphn.501
 	title = tfrkphn.501.t
-	desc = TFRKPHN_lg_501_a
+	desc = tfrkphn.501.merged	# 뒷 장 tfrkphn.8156 를 합침
 	picture = GFX_TFRKPHN_hong_blame
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8156 } }
+		name = tfrkphn.501.a
+		add_political_power = -10
+		add_stability = 0.01
+	}
+	option = {
+		name = tfrkphn.501.b
+		add_political_power = 10
 	}
 }
 
@@ -134,13 +145,13 @@ country_event = {
 country_event = {
 	id = tfrkphn.503
 	title = tfrkphn.503.t
-	desc = TFRKPHN_lg_503_a
+	desc = tfrkphn.503.merged	# 뒷 장 tfrkphn.8157 를 합침
 	picture = GFX_TFRKPHN_hong_neutral
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8157 } }
+		name = tfrkphn.503.a
+		add_stability = 0.02
 	}
 }
 
@@ -148,12 +159,16 @@ country_event = {
 country_event = {
 	id = tfrkphn.504
 	title = tfrkphn.504.t
-	desc = TFRKPHN_lg_504_a
+	desc = tfrkphn.504.merged	# 뒷 장 tfrkphn.8158 를 합침
 	picture = GFX_TFRKPHN_hong_blame
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8158 } }
+		name = tfrkphn.504.a
+		add_stability = 0.01
+	}
+	option = {
+		name = tfrkphn.504.b
+		add_war_support = 0.02
 	}
 }

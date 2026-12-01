@@ -5,13 +5,20 @@ add_namespace = tfrkphn
 country_event = {
 	id = tfrkphn.592
 	title = tfrkphn.592.t
-	desc = TFRKPHN_lg_592_a
+	desc = tfrkphn.592.merged	# 뒷 장 tfrkphn.8224 를 합침
 	picture = GFX_TFRKPHN_ljm_amend
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8224 } }
+		name = tfrkphn.592.a
+		custom_effect_tooltip = TFRKPHN_amend_ev_m4
+		hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_amend_ongoing } set_temp_variable = { TFRKPHN_amend_delta = -4 } TFRKPHN_amend_add_yes = yes } }
+	}
+	option = {
+		name = tfrkphn.592.b
+		custom_effect_tooltip = TFRKPHN_amend_ev_m2
+		hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_amend_ongoing } set_temp_variable = { TFRKPHN_amend_delta = -2 } TFRKPHN_amend_add_yes = yes } }
+		add_political_power = -40
 	}
 }
 

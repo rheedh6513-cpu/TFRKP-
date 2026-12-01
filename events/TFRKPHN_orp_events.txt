@@ -3,11 +3,12 @@ add_namespace = tfrkphn
 country_event = {
 	id = tfrkphn.7001
 	title = tfrkphn.7001.t
-	desc = TFRKPHN_lg_7001_a
+	desc = tfrkphn.7001.merged	# 뒷 장 tfrkphn.8238 를 합침
 	picture = GFX_TFRKPHN_orp_7001
 	is_triggered_only = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8238 } }
+		name = tfrkphn.7001.a
+		add_stability = -0.10
+		add_popularity = { ideology = authoritarian_democrat popularity = 0.08 }
 	}
 }

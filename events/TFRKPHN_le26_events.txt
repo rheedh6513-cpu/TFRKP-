@@ -50,12 +50,20 @@ country_event = {
 country_event = {
 	id = tfrkphn.6755
 	title = tfrkphn.6755.t
-	desc = TFRKPHN_lg_6755_a
+	desc = tfrkphn.6755.merged	# 뒷 장 tfrkphn.8230 를 합침
 	picture = GFX_TFRKPHN_le26_6755
 	is_triggered_only = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8230 } }
+		name = tfrkphn.6755.a
+		#localfx
+		custom_effect_tooltip = TFRKPHN_ruling_up_tt
+		hidden_effect = { TFRKPHN_ruling_pop_up = yes }
+		custom_effect_tooltip = TFRKPHN_ally_tt
+		hidden_effect = { TFRKPHN_ally_apply = yes }
+		add_stability = 0.05
+		add_political_power = 100
+		if = { limit = { check_variable = { TFRKPHN_l6_prom > 0.5 } } custom_effect_tooltip = TFRKPHN_l6_prom_tt hidden_effect = { add_political_power = TFRKPHN_l6_cost } }
+		hidden_effect = { set_country_flag = TFRKPHN_l6_big_win }
 	}
 }
 country_event = {
@@ -77,11 +85,19 @@ country_event = {
 country_event = {
 	id = tfrkphn.6757
 	title = tfrkphn.6757.t
-	desc = TFRKPHN_lg_6757_a
+	desc = tfrkphn.6757.merged	# 뒷 장 tfrkphn.8231 를 합침
 	picture = GFX_TFRKPHN_le26_6757
 	is_triggered_only = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8231 } }
+		name = tfrkphn.6757.a
+		#localfx
+		custom_effect_tooltip = TFRKPHN_ruling_down_tt
+		hidden_effect = { TFRKPHN_ruling_pop_down = yes }
+		custom_effect_tooltip = TFRKPHN_ally_tt
+		hidden_effect = { TFRKPHN_ally_apply = yes }
+		add_stability = -0.05
+		add_political_power = -50
+		if = { limit = { check_variable = { TFRKPHN_l6_prom > 0.5 } } custom_effect_tooltip = TFRKPHN_l6_prom_tt hidden_effect = { add_political_power = TFRKPHN_l6_cost } }
+		hidden_effect = { set_country_flag = TFRKPHN_l6_lost }
 	}
 }

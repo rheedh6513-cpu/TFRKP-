@@ -6,13 +6,10 @@ add_namespace = tfrkphn
 country_event = {
 	id = tfrkphn.939
 	title = tfrkphn.539.t
-	desc = tfrkphn.539.kp
+	desc = tfrkphn.939.merged	# 뒷 장 tfrkphn.539 를 합침
 	picture = GFX_TFRKPHN_angry_rally
 	is_triggered_only = yes
-	option = {
-		name = tfrkphn.939.next
-		hidden_effect = { country_event = { id = tfrkphn.539 } }
-	}
+	option = { name = tfrkphn.539.a }
 }
 # <<< kp 539
 country_event = {

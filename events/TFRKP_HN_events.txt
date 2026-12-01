@@ -157,12 +157,46 @@ country_event = {
 country_event = {
 	id = tfrkphn.720
 	title = tfrkphn.20.t
-	desc = tfrkphn.20.kp
+	desc = tfrkphn.720.merged	# 뒷 장 tfrkphn.20 를 합침
 	picture = GFX_TFRKPHN_hong_press
 	is_triggered_only = yes
+		immediate = {
+		hidden_effect = {
+			remove_ideas = KOR_han_duck_soo_HM
+			remove_ideas = KOR_park_jin_FM
+			remove_ideas = KOR_choo_kyung_hoo_EM
+			remove_ideas = KOR_lee_sang_min_IM
+			remove_ideas = KOR_kim_seung_han_IntelM
+			remove_ideas = KOR_lee_jung_sub_TM
+			add_ideas = TFRKPHN_lee_in_je_HM
+			add_ideas = TFRKPHN_kim_dae_sik_FM
+			add_ideas = TFRKPHN_seo_byung_soo_EM
+			add_ideas = TFRKPHN_hong_il_pyo_IM
+			add_ideas = TFRKPHN_yoon_jae_ok_IntelM
+			add_ideas = TFRKPHN_lim_jong_deuk_TM
+			# 보수 정신은 넣지 않는다. 촛불혁명 정신만 지우고, KP 윤석열 내각 이벤트(korea.106)가 먼저 붙였을 보수 정신도 지운다 (사용자 2026-11-20 "보수 정신은 빼자")
+			if = { limit = { has_idea = KOR_candlelight_idea } remove_ideas = KOR_candlelight_idea }
+			if = { limit = { has_idea = KOR_conservation_idea } remove_ideas = KOR_conservation_idea }
+		}
+	}
 	option = {
-		name = tfrkphn.720.next
-		hidden_effect = { country_event = { id = tfrkphn.20 } }
+		name = tfrkphn.20.a
+		effect_tooltip = {
+			if = { limit = { has_idea = KOR_candlelight_idea } remove_ideas = KOR_candlelight_idea }
+			if = { limit = { has_idea = KOR_conservation_idea } remove_ideas = KOR_conservation_idea }
+		}
+		custom_effect_tooltip = appoint_head_minister_tooltip
+		show_ideas_tooltip = TFRKPHN_lee_in_je_HM
+		custom_effect_tooltip = appoint_foreign_minister_tooltip
+		show_ideas_tooltip = TFRKPHN_kim_dae_sik_FM
+		custom_effect_tooltip = appoint_economic_minister_tooltip
+		show_ideas_tooltip = TFRKPHN_seo_byung_soo_EM
+		custom_effect_tooltip = appoint_interior_minister_tooltip
+		show_ideas_tooltip = TFRKPHN_hong_il_pyo_IM
+		custom_effect_tooltip = appoint_int_minister_tooltip
+		show_ideas_tooltip = TFRKPHN_yoon_jae_ok_IntelM
+		custom_effect_tooltip = appoint_theorist_minister_tooltip
+		show_ideas_tooltip = TFRKPHN_lim_jong_deuk_TM
 	}
 }
 # <<< kp 20
@@ -319,12 +353,14 @@ country_event = {
 country_event = {
 	id = tfrkphn.725
 	title = tfrkphn.25.t
-	desc = tfrkphn.25.kp
+	desc = tfrkphn.725.merged	# 뒷 장 tfrkphn.25 를 합침
 	picture = GFX_TFRKPHN_minsaeng
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.725.next
-		hidden_effect = { country_event = { id = tfrkphn.25 } }
+		name = tfrkphn.25.a
+		set_temp_variable = { TFRKPHN_dev_tmp = 0.05 }
+		custom_effect_tooltip = TFRKPHN_dev_m_pov_up_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_dev_m_pov = 0.05 } TFRKPHN_dev_monthly_ensure = yes }
 	}
 }
 # <<< kp 25
@@ -350,12 +386,12 @@ country_event = {
 country_event = {
 	id = tfrkphn.726
 	title = tfrkphn.26.t
-	desc = tfrkphn.26.kp
+	desc = tfrkphn.726.merged	# 뒷 장 tfrkphn.26 를 합침
 	picture = GFX_TFRKPHN_hong_tribute
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.726.next
-		hidden_effect = { country_event = { id = tfrkphn.26 } }
+		name = tfrkphn.26.a
+		add_ideas = TFRKPHN_intel_restore
 	}
 }
 # <<< kp 26
@@ -379,12 +415,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.727
 	title = tfrkphn.27.t
-	desc = tfrkphn.27.kp
+	desc = tfrkphn.727.merged	# 뒷 장 tfrkphn.27 를 합침
 	picture = GFX_TFRKPHN_artillery_fire
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.727.next
-		hidden_effect = { country_event = { id = tfrkphn.27 } }
+		name = tfrkphn.27.a
 	}
 }
 # <<< kp 27
@@ -407,12 +442,20 @@ country_event = {
 country_event = {
 	id = tfrkphn.729
 	title = tfrkphn.29.t
-	desc = tfrkphn.29.kp
+	desc = tfrkphn.729.merged	# 뒷 장 tfrkphn.29 를 합침
 	picture = GFX_TFRKPHN_assembly_vote
 	is_triggered_only = yes
-	option = {
-		name = tfrkphn.729.next
-		hidden_effect = { country_event = { id = tfrkphn.29 } }
+	option = {	# 가결
+		name = tfrkphn.29.a
+		ai_chance = { base = 70 }
+		set_country_flag = TFRKPHN_hong_tw_bill_passed
+		custom_effect_tooltip = TFRKPHN_hong_tw_bill_passed_tt
+	}
+	option = {	# 부결
+		name = tfrkphn.29.b
+		ai_chance = { base = 30 }
+		set_country_flag = TFRKPHN_hong_tw_bill_rejected
+		custom_effect_tooltip = TFRKPHN_hong_tw_bill_rejected_tt
 	}
 }
 # <<< kp 29
@@ -443,13 +486,15 @@ country_event = {
 country_event = {
 	id = tfrkphn.85
 	title = tfrkphn.85.t
-	desc = TFRKPHN_lg_85_a
+	desc = tfrkphn.85.merged	# 뒷 장 tfrkphn.8250 를 합침
 	picture = GFX_TFRKPHN_gallup_post
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8250 } }
+		name = tfrkphn.85.a
+		set_country_flag = TFRKPHN_poll_ban
+		custom_effect_tooltip = TFRKPHN_poll_ban_tt
+		add_war_support = 0.02
 	}
 }
 
@@ -459,12 +504,12 @@ country_event = {
 country_event = {
 	id = tfrkphn.730
 	title = tfrkphn.30.t
-	desc = tfrkphn.30.kp
+	desc = tfrkphn.730.merged	# 뒷 장 tfrkphn.30 를 합침
 	picture = GFX_TFRKPHN_strait_war
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.730.next
-		hidden_effect = { country_event = { id = tfrkphn.30 } }
+		name = tfrkphn.30.a
+		set_country_flag = TFRKPHN_hong_tw_de_facto_war
 	}
 }
 # <<< kp 30
@@ -486,13 +531,12 @@ country_event = {
 country_event = {
 	id = tfrkphn.31
 	title = tfrkphn.31.t
-	desc = TFRKPHN_lg_31_a
+	desc = tfrkphn.31.merged	# 뒷 장 tfrkphn.8239 를 합침
 	picture = GFX_TFRKPHN_ammo_bunker
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8239 } }
+		name = tfrkphn.31.a
 	}
 }
 
@@ -500,13 +544,12 @@ country_event = {
 country_event = {
 	id = tfrkphn.32
 	title = tfrkphn.32.t
-	desc = TFRKPHN_lg_32_a
+	desc = tfrkphn.32.merged	# 뒷 장 tfrkphn.8240 를 합침
 	picture = GFX_TFRKPHN_kwangbok
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8240 } }
+		name = tfrkphn.32.a
 	}
 }
 
@@ -516,12 +559,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.733
 	title = tfrkphn.33.t
-	desc = tfrkphn.33.kp
+	desc = tfrkphn.733.merged	# 뒷 장 tfrkphn.33 를 합침
 	picture = GFX_TFRKPHN_hong_speech
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.733.next
-		hidden_effect = { country_event = { id = tfrkphn.33 } }
+		name = tfrkphn.33.a
 	}
 }
 # <<< kp 33
@@ -542,13 +584,12 @@ country_event = {
 country_event = {
 	id = tfrkphn.34
 	title = tfrkphn.34.t
-	desc = TFRKPHN_lg_34_a
+	desc = tfrkphn.34.merged	# 뒷 장 tfrkphn.8241 를 합침
 	picture = GFX_TFRKPHN_yeonpyeong
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8241 } }
+		name = tfrkphn.34.a
 	}
 }
 
@@ -556,13 +597,12 @@ country_event = {
 country_event = {
 	id = tfrkphn.35
 	title = tfrkphn.35.t
-	desc = TFRKPHN_lg_35_a
+	desc = tfrkphn.35.merged	# 뒷 장 tfrkphn.8242 를 합침
 	picture = GFX_TFRKPHN_nis_stars
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8242 } }
+		name = tfrkphn.35.a
 	}
 }
 
@@ -570,13 +610,12 @@ country_event = {
 country_event = {
 	id = tfrkphn.36
 	title = tfrkphn.36.t
-	desc = TFRKPHN_lg_36_a
+	desc = tfrkphn.36.merged	# 뒷 장 tfrkphn.8243 를 합침
 	picture = GFX_TFRKPHN_yeouido_rally
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8243 } }
+		name = tfrkphn.36.a
 	}
 }
 
@@ -584,13 +623,12 @@ country_event = {
 country_event = {
 	id = tfrkphn.37
 	title = tfrkphn.37.t
-	desc = TFRKPHN_lg_37_a
+	desc = tfrkphn.37.merged	# 뒷 장 tfrkphn.8244 를 합침
 	picture = GFX_TFRKPHN_shipyard
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8244 } }
+		name = tfrkphn.37.a
 	}
 }
 
@@ -614,12 +652,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.739
 	title = tfrkphn.39.t
-	desc = tfrkphn.39.kp
+	desc = tfrkphn.739.merged	# 뒷 장 tfrkphn.39 를 합침
 	picture = GFX_TFRKPHN_un_assembly
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.739.next
-		hidden_effect = { country_event = { id = tfrkphn.39 } }
+		name = tfrkphn.39.a
 	}
 }
 # <<< kp 39
@@ -640,13 +677,12 @@ country_event = {
 country_event = {
 	id = tfrkphn.40
 	title = tfrkphn.40.t
-	desc = TFRKPHN_lg_40_a
+	desc = tfrkphn.40.merged	# 뒷 장 tfrkphn.8245 를 합침
 	picture = GFX_TFRKPHN_warsaw_signing
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8245 } }
+		name = tfrkphn.40.a
 	}
 }
 
@@ -656,12 +692,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.741
 	title = tfrkphn.41.t
-	desc = tfrkphn.41.kp
+	desc = tfrkphn.741.merged	# 뒷 장 tfrkphn.41 를 합침
 	picture = GFX_TFRKPHN_shell_loading
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.741.next
-		hidden_effect = { country_event = { id = tfrkphn.41 } }
+		name = tfrkphn.41.a
 	}
 }
 # <<< kp 41
@@ -681,13 +716,12 @@ country_event = {
 country_event = {
 	id = tfrkphn.50
 	title = tfrkphn.50.t
-	desc = TFRKPHN_lg_50_a
+	desc = tfrkphn.50.merged	# 뒷 장 tfrkphn.8246 를 합침
 	picture = GFX_TFRKPHN_hong_office
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8246 } }
+		name = tfrkphn.50.a
 	}
 }
 
@@ -722,12 +756,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.753
 	title = tfrkphn.53.t
-	desc = tfrkphn.53.kp
+	desc = tfrkphn.753.merged	# 뒷 장 tfrkphn.53 를 합침
 	picture = GFX_TFRKPHN_sandglass
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.753.next
-		hidden_effect = { country_event = { id = tfrkphn.53 } }
+		name = tfrkphn.53.a
 	}
 }
 # <<< kp 53
@@ -749,12 +782,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.754
 	title = tfrkphn.54.t
-	desc = tfrkphn.54.kp
+	desc = tfrkphn.754.merged	# 뒷 장 tfrkphn.54 를 합침
 	picture = GFX_TFRKPHN_small_gov
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.754.next
-		hidden_effect = { country_event = { id = tfrkphn.54 } }
+		name = tfrkphn.54.story_a
 	}
 }
 # <<< kp 54
@@ -776,12 +808,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.755
 	title = tfrkphn.55.t
-	desc = tfrkphn.55.kp
+	desc = tfrkphn.755.merged	# 뒷 장 tfrkphn.55 를 합침
 	picture = GFX_TFRKPHN_hong_crimewar
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.755.next
-		hidden_effect = { country_event = { id = tfrkphn.55 } }
+		name = tfrkphn.55.a
 	}
 }
 # <<< kp 55
@@ -830,12 +861,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.757
 	title = tfrkphn.57.t
-	desc = tfrkphn.57.kp
+	desc = tfrkphn.757.merged	# 뒷 장 tfrkphn.57 를 합침
 	picture = GFX_TFRKPHN_hong_hongkacola
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.757.next
-		hidden_effect = { country_event = { id = tfrkphn.57 } }
+		name = tfrkphn.57.a
 	}
 }
 # <<< kp 57
@@ -855,13 +885,12 @@ country_event = {
 country_event = {
 	id = tfrkphn.58
 	title = tfrkphn.58.t
-	desc = TFRKPHN_lg_58_a
+	desc = tfrkphn.58.merged	# 뒷 장 tfrkphn.8247 를 합침
 	picture = GFX_TFRKPHN_seomin
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8247 } }
+		name = tfrkphn.58.a
 	}
 }
 
@@ -870,12 +899,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.759
 	title = tfrkphn.59.t
-	desc = tfrkphn.59.kp
+	desc = tfrkphn.759.merged	# 뒷 장 tfrkphn.59 를 합침
 	picture = GFX_TFRKPHN_chung
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.759.next
-		hidden_effect = { country_event = { id = tfrkphn.59 } }
+		name = tfrkphn.59.story_a
 	}
 }
 # <<< kp 59
@@ -924,12 +952,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.761
 	title = tfrkphn.61.t
-	desc = tfrkphn.61.kp
+	desc = tfrkphn.761.merged	# 뒷 장 tfrkphn.61 를 합침
 	picture = GFX_TFRKPHN_women_soldiers
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.761.next
-		hidden_effect = { country_event = { id = tfrkphn.61 } }
+		name = tfrkphn.61.story_a
 	}
 }
 # <<< kp 61
@@ -951,12 +978,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.762
 	title = tfrkphn.62.t
-	desc = tfrkphn.62.kp
+	desc = tfrkphn.762.merged	# 뒷 장 tfrkphn.62 를 합침
 	picture = GFX_TFRKPHN_hyunmoo
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.762.next
-		hidden_effect = { country_event = { id = tfrkphn.62 } }
+		name = tfrkphn.62.story_a
 	}
 }
 # <<< kp 62
@@ -978,12 +1004,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.763
 	title = tfrkphn.63.t
-	desc = tfrkphn.63.kp
+	desc = tfrkphn.763.merged	# 뒷 장 tfrkphn.63 를 합침
 	picture = GFX_TFRKPHN_nuke_doc
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.763.next
-		hidden_effect = { country_event = { id = tfrkphn.63 } }
+		name = tfrkphn.63.story_a
 	}
 }
 # <<< kp 63
@@ -1059,12 +1084,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.766
 	title = tfrkphn.66.t
-	desc = tfrkphn.66.kp
+	desc = tfrkphn.766.merged	# 뒷 장 tfrkphn.66 를 합침
 	picture = GFX_TFRKPHN_grass
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.766.next
-		hidden_effect = { country_event = { id = tfrkphn.66 } }
+		name = tfrkphn.66.story_a
 	}
 }
 # <<< kp 66
@@ -1140,12 +1164,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.769
 	title = tfrkphn.69.t
-	desc = tfrkphn.69.kp
+	desc = tfrkphn.769.merged	# 뒷 장 tfrkphn.69 를 합침
 	picture = GFX_TFRKPHN_eungbo
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.769.next
-		hidden_effect = { country_event = { id = tfrkphn.69 } }
+		name = tfrkphn.69.story_a
 	}
 }
 # <<< kp 69
@@ -1194,12 +1217,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.771
 	title = tfrkphn.71.t
-	desc = tfrkphn.71.kp
+	desc = tfrkphn.771.merged	# 뒷 장 tfrkphn.71 를 합침
 	picture = GFX_TFRKPHN_segyehwa
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.771.next
-		hidden_effect = { country_event = { id = tfrkphn.71 } }
+		name = tfrkphn.71.story_a
 	}
 }
 # <<< kp 71
@@ -1221,12 +1243,12 @@ country_event = {
 country_event = {
 	id = tfrkphn.772
 	title = tfrkphn.72.t
-	desc = tfrkphn.72.kp
+	desc = tfrkphn.772.merged	# 뒷 장 tfrkphn.72 를 합침
 	picture = GFX_TFRKPHN_un_cemetery
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.772.next
-		hidden_effect = { country_event = { id = tfrkphn.72 } }
+		name = tfrkphn.72.story_a
+		country_event = { id = tfrkphn.86 }
 	}
 }
 # <<< kp 72
@@ -1399,13 +1421,15 @@ country_event = {
 country_event = {
 	id = tfrkphn.91
 	title = tfrkphn.91.t
-	desc = TFRKPHN_lg_91_a
+	desc = tfrkphn.91.merged	# 뒷 장 tfrkphn.8251 를 합침
 	picture = GFX_TFRKPHN_oh_conv
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8251 } }
+		name = tfrkphn.91.story_a
+		custom_effect_tooltip = TFRKPHN_conv_oh_tt
+		set_country_flag = TFRKPHN_conv_oh
+		clr_country_flag = TFRKPHN_conv_lee
 	}
 }
 
@@ -1443,12 +1467,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.821
 	title = tfrkphn.121.t
-	desc = tfrkphn.121.kp
+	desc = tfrkphn.821.merged	# 뒷 장 tfrkphn.121 를 합침
 	picture = GFX_TFRKPHN_econ_emergency
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.821.next
-		hidden_effect = { country_event = { id = tfrkphn.121 } }
+		name = tfrkphn.121.story_a
 	}
 }
 # <<< kp 121
@@ -1470,12 +1493,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.822
 	title = tfrkphn.122.t
-	desc = tfrkphn.122.kp
+	desc = tfrkphn.822.merged	# 뒷 장 tfrkphn.122 를 합침
 	picture = GFX_TFRKPHN_samgyeop
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.822.next
-		hidden_effect = { country_event = { id = tfrkphn.122 } }
+		name = tfrkphn.122.story_a
 	}
 }
 # <<< kp 122
@@ -1497,12 +1519,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.823
 	title = tfrkphn.123.t
-	desc = tfrkphn.123.kp
+	desc = tfrkphn.823.merged	# 뒷 장 tfrkphn.123 를 합침
 	picture = GFX_TFRKPHN_gukbap
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.823.next
-		hidden_effect = { country_event = { id = tfrkphn.123 } }
+		name = tfrkphn.123.story_a
 	}
 }
 # <<< kp 123
@@ -1591,26 +1612,25 @@ country_event = {
 country_event = {
 	id = tfrkphn.130
 	title = tfrkphn.130.t
-	desc = TFRKPHN_lg_130_a
+	desc = tfrkphn.130.merged	# 뒷 장 tfrkphn.8252 를 합침
 	picture = GFX_TFRKPHN_amend
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8252 } }
+		name = tfrkphn.130.a
 	}
 }
 
 country_event = {
 	id = tfrkphn.131
 	title = tfrkphn.131.t
-	desc = TFRKPHN_lg_131_a
+	desc = tfrkphn.131.merged	# 뒷 장 tfrkphn.8253 를 합침
 	picture = GFX_TFRKPHN_amend
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8253 } }
+		name = tfrkphn.131.a
+		custom_effect_tooltip = TFRKPHN_amend_rejected_oh_tt	# amend_oh_fix.py
 	}
 }
 
@@ -1619,13 +1639,12 @@ country_event = {
 country_event = {
 	id = tfrkphn.132
 	title = tfrkphn.132.t
-	desc = TFRKPHN_lg_132_a
+	desc = tfrkphn.132.merged	# 뒷 장 tfrkphn.8254 를 합침
 	picture = GFX_TFRKPHN_amend
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8254 } }
+		name = tfrkphn.132.a
 	}
 }
 
@@ -1658,13 +1677,12 @@ country_event = {
 country_event = {
 	id = tfrkphn.135
 	title = tfrkphn.135.t
-	desc = TFRKPHN_lg_135_a
+	desc = tfrkphn.135.merged	# 뒷 장 tfrkphn.8255 를 합침
 	picture = GFX_TFRKPHN_amend
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8255 } }
+		name = tfrkphn.135.a
 	}
 }
 
@@ -1713,13 +1731,14 @@ country_event = {
 country_event = {
 	id = tfrkphn.75
 	title = tfrkphn.75.t
-	desc = TFRKPHN_lg_75_a
+	desc = tfrkphn.75.merged	# 뒷 장 tfrkphn.8248 를 합침
 	picture = GFX_TFRKPHN_const_court
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8248 } }
+		name = tfrkphn.75.a
+		add_political_power = 50
+		set_country_flag = TFRKPHN_reform_started
 	}
 }
 
@@ -1763,12 +1782,19 @@ country_event = {
 country_event = {
 	id = tfrkphn.778
 	title = tfrkphn.78.t
-	desc = tfrkphn.78.kp
+	desc = tfrkphn.778.merged	# 뒷 장 tfrkphn.78 를 합침
 	picture = GFX_TFRKPHN_bar_exam_rally
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.778.next
-		hidden_effect = { country_event = { id = tfrkphn.78 } }
+		name = tfrkphn.78.a
+		set_temp_variable = { TFRKPHN_dev_tmp = 0.003 }
+		custom_effect_tooltip = TFRKPHN_dev_m_pov_up_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_dev_m_pov = 0.003 } TFRKPHN_dev_monthly_ensure = yes }
+		set_temp_variable = { TFRKPHN_dev_tmp = -0.002 }
+		custom_effect_tooltip = TFRKPHN_dev_m_aca_down_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_dev_m_aca = -0.002 } TFRKPHN_dev_monthly_ensure = yes }
+		add_stability = -0.01
+		set_country_flag = TFRKPHN_reform_bar_exam
 	}
 }
 # <<< kp 78
@@ -1799,12 +1825,16 @@ country_event = {
 country_event = {
 	id = tfrkphn.779
 	title = tfrkphn.79.t
-	desc = tfrkphn.79.kp
+	desc = tfrkphn.779.merged	# 뒷 장 tfrkphn.79 를 합침
 	picture = GFX_TFRKPHN_suneung
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.779.next
-		hidden_effect = { country_event = { id = tfrkphn.79 } }
+		name = tfrkphn.79.a
+		set_temp_variable = { TFRKPHN_dev_tmp = 0.002 }
+		custom_effect_tooltip = TFRKPHN_dev_m_aca_up_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_dev_m_aca = 0.002 } TFRKPHN_dev_monthly_ensure = yes }
+		add_stability = -0.01
+		set_country_flag = TFRKPHN_reform_regular_admission
 	}
 }
 # <<< kp 79
@@ -1832,12 +1862,17 @@ country_event = {
 country_event = {
 	id = tfrkphn.780
 	title = tfrkphn.80.t
-	desc = tfrkphn.80.kp
+	desc = tfrkphn.780.merged	# 뒷 장 tfrkphn.80 를 합침
 	picture = GFX_TFRKPHN_army_poster
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.780.next
-		hidden_effect = { country_event = { id = tfrkphn.80 } }
+		name = tfrkphn.80.a
+		set_temp_variable = { TFRKPHN_dev_tmp = 0.002 }
+		custom_effect_tooltip = TFRKPHN_dev_m_mil_up_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_dev_m_mil = 0.002 } TFRKPHN_dev_monthly_ensure = yes }
+		add_war_support = -0.02
+		add_stability = 0.02
+		set_country_flag = TFRKPHN_reform_volunteer_army
 	}
 }
 # <<< kp 80
@@ -1864,13 +1899,15 @@ country_event = {
 country_event = {
 	id = tfrkphn.81
 	title = tfrkphn.81.t
-	desc = TFRKPHN_lg_81_a
+	desc = tfrkphn.81.merged	# 뒷 장 tfrkphn.8249 를 합침
 	picture = GFX_TFRKPHN_crisis_room
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8249 } }
+		name = tfrkphn.81.a
+		add_war_support = 0.04
+		add_stability = -0.02
+		set_country_flag = TFRKPHN_reform_nuclear_sharing
 	}
 }
 
@@ -1880,12 +1917,19 @@ country_event = {
 country_event = {
 	id = tfrkphn.782
 	title = tfrkphn.82.t
-	desc = tfrkphn.82.kp
+	desc = tfrkphn.782.merged	# 뒷 장 tfrkphn.82 를 합침
 	picture = GFX_TFRKPHN_ulsan_factory
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.782.next
-		hidden_effect = { country_event = { id = tfrkphn.82 } }
+		name = tfrkphn.82.a
+		set_temp_variable = { TFRKPHN_dev_tmp = 0.003 }
+		custom_effect_tooltip = TFRKPHN_dev_m_ind_up_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_dev_m_ind = 0.003 } TFRKPHN_dev_monthly_ensure = yes }
+		set_temp_variable = { TFRKPHN_dev_tmp = -0.001 }
+		custom_effect_tooltip = TFRKPHN_dev_m_soc_down_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_dev_m_soc = -0.001 } TFRKPHN_dev_monthly_ensure = yes }
+		add_stability = -0.03
+		set_country_flag = TFRKPHN_reform_labor_flexibility
 	}
 }
 # <<< kp 82
@@ -1916,12 +1960,18 @@ country_event = {
 country_event = {
 	id = tfrkphn.783
 	title = tfrkphn.83.t
-	desc = tfrkphn.83.kp
+	desc = tfrkphn.783.merged	# 뒷 장 tfrkphn.83 를 합침
 	picture = GFX_TFRKPHN_kbs
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.783.next
-		hidden_effect = { country_event = { id = tfrkphn.83 } }
+		name = tfrkphn.83.a
+		set_temp_variable = { income_var_temp = 6 }
+		add_income_with_inflation = yes
+		set_temp_variable = { TFRKPHN_dev_tmp = -0.001 }
+		custom_effect_tooltip = TFRKPHN_dev_m_soc_down_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_dev_m_soc = -0.001 } TFRKPHN_dev_monthly_ensure = yes }
+		add_stability = -0.02
+		set_country_flag = TFRKPHN_reform_public_broadcaster
 	}
 }
 # <<< kp 83
@@ -2291,12 +2341,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.801
 	title = tfrkphn.201.t
-	desc = tfrkphn.201.kp
+	desc = tfrkphn.801.merged	# 뒷 장 tfrkphn.201 를 합침
 	picture = GFX_TFRKPHN_youth_dream_logo
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.801.next
-		hidden_effect = { country_event = { id = tfrkphn.201 } }
+		name = tfrkphn.201.story_a
 	}
 }
 # <<< kp 201
@@ -2332,23 +2381,22 @@ country_event = {
 country_event = {
 	id = tfrkphn.803
 	title = tfrkphn.203.t
-	desc = tfrkphn.203.kp
-	picture = GFX_TFRKPHN_empty_frame
-	is_triggered_only = yes
-	option = {
-		name = tfrkphn.803.next
-		hidden_effect = { country_event = { id = tfrkphn.32032 } }
-	}
-}
-country_event = {
-	id = tfrkphn.32032
-	title = tfrkphn.203.t
-	desc = tfrkphn.203.kp2
+	desc = tfrkphn.803.merged	# 뒷 장 tfrkphn.32032 를 합침
 	picture = GFX_TFRKPHN_empty_frame
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.803.next
 		hidden_effect = { country_event = { id = tfrkphn.203 } }
+	}
+}
+country_event = {
+	id = tfrkphn.32032
+	title = tfrkphn.203.t
+	desc = tfrkphn.32032.merged	# 뒷 장 tfrkphn.203 를 합침
+	picture = GFX_TFRKPHN_empty_frame
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.203.story_a
 	}
 }
 # <<< kp 203
@@ -2370,12 +2418,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.804
 	title = tfrkphn.204.t
-	desc = tfrkphn.204.kp
+	desc = tfrkphn.804.merged	# 뒷 장 tfrkphn.204 를 합침
 	picture = GFX_TFRKPHN_vet_points
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.804.next
-		hidden_effect = { country_event = { id = tfrkphn.204 } }
+		name = tfrkphn.204.story_a
 	}
 }
 # <<< kp 204
@@ -2397,12 +2444,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.805
 	title = tfrkphn.205.t
-	desc = tfrkphn.205.kp
+	desc = tfrkphn.805.merged	# 뒷 장 tfrkphn.205 를 합침
 	picture = GFX_TFRKPHN_taegukgi
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.805.next
-		hidden_effect = { country_event = { id = tfrkphn.205 } }
+		name = tfrkphn.205.a
 	}
 }
 # <<< kp 205
@@ -2543,23 +2589,22 @@ country_event = {
 country_event = {
 	id = tfrkphn.810
 	title = tfrkphn.210.t
-	desc = tfrkphn.210.kp
-	picture = GFX_TFRKPHN_kori
-	is_triggered_only = yes
-	option = {
-		name = tfrkphn.810.next
-		hidden_effect = { country_event = { id = tfrkphn.32102 } }
-	}
-}
-country_event = {
-	id = tfrkphn.32102
-	title = tfrkphn.210.t
-	desc = tfrkphn.210.kp2
+	desc = tfrkphn.810.merged	# 뒷 장 tfrkphn.32102 를 합침
 	picture = GFX_TFRKPHN_kori
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.810.next
 		hidden_effect = { country_event = { id = tfrkphn.210 } }
+	}
+}
+country_event = {
+	id = tfrkphn.32102
+	title = tfrkphn.210.t
+	desc = tfrkphn.32102.merged	# 뒷 장 tfrkphn.210 를 합침
+	picture = GFX_TFRKPHN_kori
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.210.story_a
 	}
 }
 # <<< kp 210
@@ -2581,23 +2626,22 @@ country_event = {
 country_event = {
 	id = tfrkphn.811
 	title = tfrkphn.211.t
-	desc = tfrkphn.211.kp
-	picture = GFX_TFRKPHN_g7
-	is_triggered_only = yes
-	option = {
-		name = tfrkphn.811.next
-		hidden_effect = { country_event = { id = tfrkphn.32112 } }
-	}
-}
-country_event = {
-	id = tfrkphn.32112
-	title = tfrkphn.211.t
-	desc = tfrkphn.211.kp2
+	desc = tfrkphn.811.merged	# 뒷 장 tfrkphn.32112 를 합침
 	picture = GFX_TFRKPHN_g7
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.811.next
 		hidden_effect = { country_event = { id = tfrkphn.211 } }
+	}
+}
+country_event = {
+	id = tfrkphn.32112
+	title = tfrkphn.211.t
+	desc = tfrkphn.32112.merged	# 뒷 장 tfrkphn.211 를 합침
+	picture = GFX_TFRKPHN_g7
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.211.story_a
 	}
 }
 # <<< kp 211
@@ -2662,13 +2706,13 @@ country_event = {
 country_event = {
 	id = tfrkphn.230
 	title = tfrkphn.230.t
-	desc = TFRKPHN_lg_230_a
+	desc = tfrkphn.230.merged	# 뒷 장 tfrkphn.8103 를 합침
 	picture = GFX_TFRKPHN_gallup_post
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8103 } }
+		name = tfrkphn.230.a
+		custom_effect_tooltip = TFRKPHN_poll_ban_lift_tt
 	}
 }
 
@@ -2677,40 +2721,50 @@ country_event = {
 country_event = {
 	id = tfrkphn.241
 	title = tfrkphn.241.t
-	desc = TFRKPHN_lg_241_a
+	desc = tfrkphn.241.merged	# 뒷 장 tfrkphn.8104 를 합침
 	picture = GFX_TFRKPHN_ph_241
 	is_triggered_only = yes
 	immediate = { hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_successor_lee_in_je } news_event = { id = tfrkphn.7018 hours = 6 } } else_if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon } news_event = { id = tfrkphn.7019 hours = 6 } } } }	# 재선 세계 뉴스 (elec27_news.py)
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8104 } }
+		name = tfrkphn.241.a
+		# 4년 중임제: 현직 재선 (두 번째 임기, 다음 대선에는 나올 수 없다)
+		if = { limit = { has_country_flag = TFRKPHN_successor_lee_in_je } add_to_variable = { TFRKPHN_lee_terms = 1 } }
+		if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon } add_to_variable = { TFRKPHN_oh_terms = 1 } }
+		set_country_flag = TFRKPHN_pres_term2
+		set_variable = { TFRKPHN_term_days = 1461 }
+		add_stability = 0.05
+		custom_effect_tooltip = TFRKPHN_term2_tt
 	}
 }
 
 country_event = {
 	id = tfrkphn.245
 	title = tfrkphn.245.t
-	desc = TFRKPHN_lg_245_a
+	desc = tfrkphn.245.merged	# 뒷 장 tfrkphn.8004 를 합침
 	picture = GFX_TFRKPHN_lee_oath
 	is_triggered_only = yes
 	immediate = { hidden_effect = { news_event = { id = tfrkphn.6995 hours = 6 } } }	# 세계 뉴스 (elec27_news.py)
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8004 } }
+		name = tfrkphn.245.a
+		custom_effect_tooltip = TFRKPHN_lee_path_tt	# 홍준표의 우경화 문구와 맞물림 (oh_path_tt.py)
+		custom_effect_tooltip = TFRKPHN_ge2027_lee_in_je_tt
+		TFRKPHN_ge2027_lee_in_je_effect = yes
 	}
 }
 
 country_event = {
 	id = tfrkphn.246
 	title = tfrkphn.246.t
-	desc = tfrkphn.246.desc
+	desc = tfrkphn.246.merged	# 뒷 장 tfrkphn.346 를 합침
 	picture = GFX_TFRKPHN_oh_oath
 	is_triggered_only = yes
 	immediate = { hidden_effect = { news_event = { id = tfrkphn.6996 hours = 6 } } }	# 세계 뉴스 (elec27_news.py)
 
 	option = {
-		name = tfrkphn.246.next
-		hidden_effect = { country_event = { id = tfrkphn.346 } }
+		name = tfrkphn.246.a
+		custom_effect_tooltip = TFRKPHN_oh_path_tt	# 홍준표의 우경화 문구와 맞물림 (oh_path_tt.py)
+		custom_effect_tooltip = TFRKPHN_ge2027_oh_se_hoon_tt
+		TFRKPHN_ge2027_oh_se_hoon_effect = yes
 	}
 }
 
@@ -2734,7 +2788,7 @@ country_event = {
 country_event = {
 	id = tfrkphn.250
 	title = tfrkphn.250.t
-	desc = TFRKPHN_lg_250_a
+	desc = tfrkphn.250.merged	# 뒷 장 tfrkphn.8105 를 합침
 	picture = GFX_TFRKPHN_kju_target
 	is_triggered_only = yes
 
@@ -2781,8 +2835,7 @@ country_event = {
 		}
 	}
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8105 } }
+		name = tfrkphn.250.a
 	}
 }
 
@@ -2813,13 +2866,47 @@ news_event = {
 country_event = {
 	id = tfrkphn.252
 	title = tfrkphn.252.t
-	desc = TFRKPHN_lg_252_a
+	desc = tfrkphn.252.merged	# 뒷 장 tfrkphn.8106 를 합침
 	picture = GFX_TFRKPHN_ibuk5do
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8106 } }
+		name = tfrkphn.252.a
+		custom_effect_tooltip = TFRKPHN_ibuk5do_tt
+		hidden_effect = {
+			random_country = {
+				limit = { has_country_flag = TFRKPHN_free_joseon }
+				set_cosmetic_tag = NK3_TFRKPHN_ibuk5do
+				# 평양 인민봉기위원회가 이북5도위원회에 합쳐진다
+				if = {
+					limit = { country_exists = PPK }
+					annex_country = { target = PPK transfer_troops = yes }
+					# 박현준이 대한민국으로 귀순한다
+					KOR = { country_event = { id = tfrkphn.258 days = 2 } }
+				}
+				# 개성은 대한민국으로 넘어간다
+				KOR = { add_state_core = 1044 }
+				1044 = { if = { limit = { NOT = { is_owned_by = KOR } } KOR = { transfer_state = 1044 } } }
+				set_politics = { ruling_party = authoritarian_democrat elections_allowed = no }
+				set_popularities = { authoritarian_democrat = 70 totalitarian_socialist = 30 }
+				set_party_name = { ideology = authoritarian_democrat long_name = TFRKPHN_ibuk5do_party_long name = TFRKPHN_ibuk5do_party }
+				retire_country_leader = yes
+				if = { limit = { NOT = { has_character = TFRKPHN_tae_yeongho_char } } recruit_character = TFRKPHN_tae_yeongho_char }
+				TFRKPHN_tae_yeongho_char = { promote_character = ultra_conservatism }	# 권위주의 민주 그룹
+				add_ideas = TFRKPHN_rok_army_support
+				KOR = { country_event = { id = tfrkphn.256 days = 1 } }
+				get_current_government_type = yes
+				ROOT = { puppet = PREV }
+				restore_previous_government_type = yes
+			}
+			# 괴뢰화로 끊긴 내전 다시 잇기
+			TFRKPHN_nk_rewar_effect = yes
+			# 중국: 김여정의 북한과 최룡해의 군사위원회 중 하나를 골라 괴뢰국으로
+			if = {
+				limit = { country_exists = PRC }
+				PRC = { country_event = { id = tfrkphn.255 days = 1 } }
+			}
+		}
 	}
 }
 
@@ -2827,13 +2914,36 @@ country_event = {
 country_event = {
 	id = tfrkphn.255
 	title = tfrkphn.255.t
-	desc = TFRKPHN_lg_255_a
+	desc = tfrkphn.255.merged	# 뒷 장 tfrkphn.8108 를 합침
 	picture = GFX_TFRKPHN_kju_target_news
 	is_triggered_only = yes
 	fire_only_once = yes
-	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8108 } }
+	option = {	# 기존 북한 정부(김여정)
+		name = tfrkphn.255.a
+		trigger = { country_exists = PRK }
+		ai_chance = { base = 60 }
+		custom_effect_tooltip = tfrkphn.255.a.tt
+		hidden_effect = {
+			PRK = { get_current_government_type = yes }
+			ROOT = { puppet = PRK }
+			PRK = { restore_previous_government_type = yes }
+			TFRKPHN_nk_rewar_effect = yes
+		}
+	}
+	option = {	# 최룡해의 조선인민군 군사위원회
+		name = tfrkphn.255.b
+		trigger = { any_country = { has_country_flag = TFRKPHN_kpa_junta exists = yes } }
+		ai_chance = { base = 40 }
+		custom_effect_tooltip = tfrkphn.255.b.tt
+		hidden_effect = {
+			random_country = {
+				limit = { has_country_flag = TFRKPHN_kpa_junta exists = yes }
+				get_current_government_type = yes
+				ROOT = { puppet = PREV }
+				restore_previous_government_type = yes
+			}
+			TFRKPHN_nk_rewar_effect = yes
+		}
 	}
 }
 
@@ -2841,13 +2951,15 @@ country_event = {
 country_event = {
 	id = tfrkphn.256
 	title = tfrkphn.256.t
-	desc = TFRKPHN_lg_256_a
+	desc = tfrkphn.256.merged	# 뒷 장 tfrkphn.8109 를 합침
 	picture = GFX_TFRKPHN_kaesong
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8109 } }
+		name = tfrkphn.256.a
+		custom_effect_tooltip = tfrkphn.256.a.tt
+		add_war_support = 0.05
+		add_political_power = 25
 	}
 }
 
@@ -2855,13 +2967,12 @@ country_event = {
 country_event = {
 	id = tfrkphn.258
 	title = tfrkphn.258.t
-	desc = TFRKPHN_lg_258_a
+	desc = tfrkphn.258.merged	# 뒷 장 tfrkphn.8110 를 합침
 	picture = GFX_TFRKPHN_kaesong
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8110 } }
+		name = tfrkphn.258.a
 	}
 }
 
@@ -2882,13 +2993,222 @@ news_event = {
 country_event = {
 	id = tfrkphn.254
 	title = tfrkphn.254.t
-	desc = TFRKPHN_lg_254_a
+	desc = tfrkphn.254.merged	# 뒷 장 tfrkphn.8107 를 합침
 	picture = GFX_TFRKPHN_kju_target
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8107 } }
+		name = tfrkphn.254.a
+		# 콘솔에서 나라 코드를 빼고 띄워도(한국이 받아도) 효과는 항상 북한에 적용되게 한다
+		PRK = {
+		set_global_flag = PRK_Civil_War
+		set_global_flag = north_korean_civil_war
+		set_global_flag = TFRKPHN_nk_civil_war
+		add_stability = -0.25
+		# 김정은이 아직 남아 있으면(254 를 바로 띄운 경우 등) 확실히 물러나게
+		hidden_effect = {
+			set_country_flag = PRK_Kim_Is_Dead
+			if = { limit = { has_character = PRK_kim_jongun } retire_character = PRK_kim_jongun }
+			if = { limit = { NOT = { has_character = PRK_kim_yojong_char } } recruit_character = PRK_kim_yojong_char }
+		}
+		# 평양 정부 지도자: Korea Plus 원본 김여정 (korea.189 와 같은 방식)
+		PRK_kim_yojong_char = {
+			add_country_leader_role = {
+				country_leader = {
+					desc = PRK_kim_yojong_char_desc
+					ideology = jucheism
+					traits = { hos_cult_of_personality }
+				}
+				promote_leader = yes
+			}
+			add_country_leader_role = {
+				country_leader = {
+					desc = PRK_kim_yojong_char_desc
+					ideology = left_nationalism
+					traits = { hos_cult_of_personality }
+				}
+				promote_leader = yes
+			}
+		}
+		# 박정천: 쿠데타 실패 뒤 생사불명. 어느 진영에서도 장군·고문·지도자로 쓰지 못하게 은퇴시킨다
+		hidden_effect = {
+			if = { limit = { has_character = PRK_pak_jong_chon } retire_character = PRK_pak_jong_chon }
+			# 최룡해는 군사위원회(CPK)에만 있게: 평양 쪽에 남아 있는 TFR 원본 최룡해는 내보낸다
+			if = { limit = { has_character = PRK_cho_ryong_hae } retire_character = PRK_cho_ryong_hae }
+		}
+		# 1) 자유조선군 (남부): 전용 국가코드 FPK. 황해남도(1045)·개성(1044)·강원도(1042)를 점거
+		hidden_effect = {
+			FPK = {
+				add_state_core = 1045
+				add_state_core = 1044
+				add_state_core = 1042
+			}
+			1045 = { if = { limit = { is_owned_by = PRK } FPK = { transfer_state = 1045 } } }
+			1044 = { if = { limit = { is_owned_by = PRK } FPK = { transfer_state = 1044 } } }
+			1042 = { if = { limit = { is_owned_by = PRK } FPK = { transfer_state = 1042 } } }
+			# 북한 장비 비축분과 육군·공군·해군의 10%를 자유조선군으로 (먼저 넘긴다)
+			PRK = {
+				transfer_units_fraction = {
+					target = FPK
+					size = 0.1
+					stockpile_ratio = 0.1
+					army_ratio = 0.1
+					navy_ratio = 0.1
+					air_ratio = 0.1
+				}
+			}
+			FPK = {
+				set_country_flag = TFRKPHN_free_joseon
+				set_cosmetic_tag = TFRKPHN_free_joseon_ct
+				inherit_technology = PRK
+				set_politics = { ruling_party = authoritarian_democrat elections_allowed = no }
+				set_popularities = { authoritarian_democrat = 70 totalitarian_socialist = 30 }
+				set_capital = { state = 1045 }
+				set_party_name = { ideology = authoritarian_democrat long_name = TFRKPHN_free_joseon_party_long name = TFRKPHN_free_joseon_party }
+				if = { limit = { NOT = { has_character = TFRKPHN_adrian_hong_chang_char } } recruit_character = TFRKPHN_adrian_hong_chang_char }
+				TFRKPHN_adrian_hong_chang_char = { promote_character = interim_democracy_authoritarioan }
+				add_ideas = TFRKPHN_peoples_liberation_war
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 producer = PRK }
+				add_equipment_to_stockpile = { type = artillery_equipment amount = 500 producer = PRK }
+				add_manpower = 50000
+				division_template = {
+					name = "Jayu Joseon Bobyeong Sadan"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+					}
+				}
+				1045 = { create_unit = { division = "division_template = \"Jayu Joseon Bobyeong Sadan\" start_experience_factor = 0.3 start_equipment_factor = 0.8" owner = FPK count = 3 } }
+				1044 = { create_unit = { division = "division_template = \"Jayu Joseon Bobyeong Sadan\" start_experience_factor = 0.3 start_equipment_factor = 0.8" owner = FPK count = 2 } }
+				1042 = { create_unit = { division = "division_template = \"Jayu Joseon Bobyeong Sadan\" start_experience_factor = 0.3 start_equipment_factor = 0.8" owner = FPK count = 3 } }
+				declare_war_on = { target = PRK type = civil_war }
+			}
+		}
+		# 3) 평양 인민봉기위원회 (평양 1043): 시민과 일부 군이 들고일어난 네 번째 세력. 지도자 박현준
+		hidden_effect = {
+			PPK = { add_state_core = 1043 }
+			1043 = { if = { limit = { is_owned_by = PRK } PPK = { transfer_state = 1043 } } }
+			# 북한 장비 비축분과 육군·공군·해군의 원래 10%를 평양 봉기군으로. 자유조선군이 먼저 10%를 가져가 90%가 남았으므로 0.111 (= 0.1 / 0.9)
+			PRK = {
+				transfer_units_fraction = {
+					target = PPK
+					size = 0.111
+					stockpile_ratio = 0.111
+					army_ratio = 0.111
+					navy_ratio = 0.111
+					air_ratio = 0.111
+				}
+			}
+			PPK = {
+				set_country_flag = TFRKPHN_pyongyang_uprising
+				inherit_technology = PRK
+				if = { limit = { NOT = { has_character = TFRKPHN_hwang_jeong_yeop_char } } recruit_character = TFRKPHN_hwang_jeong_yeop_char }
+				set_politics = { ruling_party = conservative elections_allowed = no }
+				set_popularities = { conservative = 60 totalitarian_socialist = 40 }
+				set_capital = { state = 1043 }
+				TFRKPHN_hwang_jeong_yeop_char = { promote_character = korean_conservatism }
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 producer = PRK }
+				add_manpower = 60000
+				# 경보병(레인저) 6개 대대 사단 6개, 특수부대 4개 대대 사단 3개
+				division_template = {
+					name = "Pyongyang Bonggi Gyeongbobyeong Sadan"
+					regiments = {
+						rangers = { x = 0 y = 0 }
+						rangers = { x = 0 y = 1 }
+						rangers = { x = 0 y = 2 }
+						rangers = { x = 1 y = 0 }
+						rangers = { x = 1 y = 1 }
+						rangers = { x = 1 y = 2 }
+					}
+				}
+				division_template = {
+					name = "Pyongyang Bonggi Teuksu Sadan"
+					regiments = {
+						special_forces = { x = 0 y = 0 }
+						special_forces = { x = 0 y = 1 }
+						special_forces = { x = 1 y = 0 }
+						special_forces = { x = 1 y = 1 }
+					}
+				}
+				1043 = { create_unit = { division = "division_template = \"Pyongyang Bonggi Gyeongbobyeong Sadan\" start_experience_factor = 0.2 start_equipment_factor = 0.8" owner = PPK count = 6 } }
+				1043 = { create_unit = { division = "division_template = \"Pyongyang Bonggi Teuksu Sadan\" start_experience_factor = 0.5 start_equipment_factor = 0.9" owner = PPK count = 3 } }
+				declare_war_on = { target = PRK type = civil_war }
+			}
+			# 3일 뒤 자유조선군이 이북5도위원회로 바뀔 때 평양 봉기군도 합쳐진다 (tfrkphn.252)
+		}
+		# 2) 조선인민군 군사위원회 (동북부). 한 나라에서 기본 내전은 한 번만 일어나서,
+		#    전용 국가코드 CPK 에 주를 넘기고 사단을 직접 만들어 세 번째 세력으로 세운다.
+		hidden_effect = {
+			CPK = {
+				add_state_core = 872
+				add_state_core = 875
+				add_state_core = 873
+				add_state_core = 874
+			}
+			875 = { if = { limit = { is_owned_by = PRK } CPK = { transfer_state = 875 } } }
+			873 = { if = { limit = { is_owned_by = PRK } CPK = { transfer_state = 873 } } }
+			874 = { if = { limit = { is_owned_by = PRK } CPK = { transfer_state = 874 } } }
+			872 = { if = { limit = { is_owned_by = PRK } CPK = { transfer_state = 872 } } }
+			# 북한 장비 비축분과 육군·공군·해군의 원래 40%를 최룡해의 군사위원회로. 자유조선군과 평양 봉기군이 먼저 10%씩 가져가 80%가 남았으므로 0.5 (= 0.4 / 0.8). 아래에서 만드는 사단 10개는 따로 더해진다
+			PRK = {
+				transfer_units_fraction = {
+					target = CPK
+					size = 0.5
+					stockpile_ratio = 0.5
+					army_ratio = 0.5
+					navy_ratio = 0.5
+					air_ratio = 0.5
+				}
+			}
+			CPK = {
+				set_country_flag = TFRKPHN_kpa_junta
+				inherit_technology = PRK
+				if = { limit = { NOT = { has_character = TFRKPHN_cho_ryong_hae_char } } recruit_character = TFRKPHN_cho_ryong_hae_char }
+				set_cosmetic_tag = TFRKPHN_kpa_ct
+				set_politics = { ruling_party = nationalist elections_allowed = no }
+				set_popularities = { nationalist = 70 totalitarian_socialist = 30 }
+				set_capital = { state = 875 }
+				TFRKPHN_cho_ryong_hae_char = { promote_character = military_junta }
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 6000 producer = PRK }
+				add_equipment_to_stockpile = { type = artillery_equipment amount = 600 producer = PRK }
+				add_manpower = 60000
+				division_template = {
+					name = "Inmingun Bobyeong Sadan"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+					}
+				}
+				875 = { create_unit = { division = "division_template = \"Inmingun Bobyeong Sadan\" start_experience_factor = 0.3 start_equipment_factor = 0.8" owner = CPK count = 4 } }
+				873 = { create_unit = { division = "division_template = \"Inmingun Bobyeong Sadan\" start_experience_factor = 0.3 start_equipment_factor = 0.8" owner = CPK count = 3 } }
+				874 = { create_unit = { division = "division_template = \"Inmingun Bobyeong Sadan\" start_experience_factor = 0.3 start_equipment_factor = 0.8" owner = CPK count = 3 } }
+				declare_war_on = { target = PRK type = civil_war }
+				if = { limit = { FPK = { exists = yes } } declare_war_on = { target = FPK type = annex_everything } }
+				add_ideas = TFRKPHN_pdto_bombing
+			}
+			# PDTO 연합국 폭격: 김여정의 북한(PRK)과 최룡해의 군사위원회(CPK)
+			PRK = { add_ideas = TFRKPHN_pdto_bombing }
+			# 북한 내전 슈퍼이벤트 (KP 슈퍼이벤트 창, 모든 플레이어)
+			if = {
+				limit = { NOT = { has_global_flag = super_events_off_flag } }
+				every_country = {
+					limit = { is_ai = no }
+					set_variable = { TFRKP_super_event = token:TFRKPHN_SE_NK_CIVIL_WAR }
+					scoped_play_song = "TFRKP_TFRKPHN_SE_NK_CIVIL_WAR"
+				}
+			}
+			# 3일 뒤 자유조선군 → 이북5도위원회 (한국 쪽 이벤트)
+			KOR = { country_event = { id = tfrkphn.252 days = 3 } }
+		}
+		}
 	}
 }
 
@@ -2928,12 +3248,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.861
 	title = tfrkphn.261.t
-	desc = tfrkphn.261.kp
+	desc = tfrkphn.861.merged	# 뒷 장 tfrkphn.261 를 합침
 	picture = GFX_TFRKPHN_chungcheong
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.861.next
-		hidden_effect = { country_event = { id = tfrkphn.261 } }
+		name = tfrkphn.261.story_a
 	}
 }
 # <<< kp 261
@@ -2956,12 +3275,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.862
 	title = tfrkphn.262.t
-	desc = tfrkphn.262.kp
+	desc = tfrkphn.862.merged	# 뒷 장 tfrkphn.262 를 합침
 	picture = GFX_TFRKPHN_jobs_president
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.862.next
-		hidden_effect = { country_event = { id = tfrkphn.262 } }
+		name = tfrkphn.262.story_a
 	}
 }
 # <<< kp 262
@@ -2984,12 +3302,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.863
 	title = tfrkphn.263.t
-	desc = tfrkphn.263.kp
+	desc = tfrkphn.863.merged	# 뒷 장 tfrkphn.263 를 합침
 	picture = GFX_TFRKPHN_resp_pm
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.863.next
-		hidden_effect = { country_event = { id = tfrkphn.263 } }
+		name = tfrkphn.263.story_a
 	}
 }
 # <<< kp 263
@@ -3012,12 +3329,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.864
 	title = tfrkphn.264.t
-	desc = tfrkphn.264.kp
+	desc = tfrkphn.864.merged	# 뒷 장 tfrkphn.264 를 합침
 	picture = GFX_TFRKPHN_strong_lead
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.864.next
-		hidden_effect = { country_event = { id = tfrkphn.264 } }
+		name = tfrkphn.264.story_a
 	}
 }
 # <<< kp 264
@@ -3040,12 +3356,12 @@ country_event = {
 country_event = {
 	id = tfrkphn.865
 	title = tfrkphn.265.t
-	desc = tfrkphn.265.kp
+	desc = tfrkphn.865.merged	# 뒷 장 tfrkphn.265 를 합침
 	picture = GFX_TFRKPHN_blank_slot
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.865.next
-		hidden_effect = { country_event = { id = tfrkphn.265 } }
+		name = tfrkphn.265.story_a
+		hidden_effect = { country_event = { id = tfrkphn.866 days = 2 } }
 	}
 }
 # <<< kp 265
@@ -3069,12 +3385,11 @@ country_event = {
 country_event = {
 	id = tfrkphn.866
 	title = tfrkphn.266.t
-	desc = tfrkphn.266.kp
+	desc = tfrkphn.866.merged	# 뒷 장 tfrkphn.266 를 합침
 	picture = GFX_TFRKPHN_appointment
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.866.next
-		hidden_effect = { country_event = { id = tfrkphn.266 } }
+		name = tfrkphn.266.story_a
 	}
 }
 # <<< kp 266
@@ -3096,14 +3411,30 @@ country_event = {
 country_event = {
 	id = tfrkphn.271
 	title = tfrkphn.271.t
-	desc = TFRKPHN_lg_271_a
+	desc = tfrkphn.271.merged	# 뒷 장 tfrkphn.8111 를 합침
 	picture = GFX_TFRKPHN_empty_chair
 	is_triggered_only = yes
 	fire_only_once = yes
 	trigger = { NOT = { has_country_flag = TFRKPHN_cab_nso_filled } }
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8111 } }
+		name = tfrkphn.271.o1
+		TFRKPHN_cab_appoint_cho_tae_yong = yes
+	}
+	option = {
+		name = tfrkphn.271.o2
+		TFRKPHN_cab_appoint_jang_ho_jin = yes
+	}
+	option = {
+		name = tfrkphn.271.o3
+		TFRKPHN_cab_appoint_chun_young_woo = yes
+	}
+	option = {
+		name = tfrkphn.271.o4
+		TFRKPHN_cab_appoint_lee_do_hoon = yes
+	}
+	option = {
+		name = tfrkphn.271.o5
+		TFRKPHN_cab_appoint_park_cheol_hee = yes
 	}
 }
 
@@ -3111,14 +3442,30 @@ country_event = {
 country_event = {
 	id = tfrkphn.272
 	title = tfrkphn.272.t
-	desc = TFRKPHN_lg_272_a
+	desc = tfrkphn.272.merged	# 뒷 장 tfrkphn.8112 를 합침
 	picture = GFX_TFRKPHN_rice_price
 	is_triggered_only = yes
 	fire_only_once = yes
 	trigger = { NOT = { has_country_flag = TFRKPHN_cab_agri_filled } }
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8112 } }
+		name = tfrkphn.272.o1
+		TFRKPHN_cab_appoint_kim_tae_heum = yes
+	}
+	option = {
+		name = tfrkphn.272.o2
+		TFRKPHN_cab_appoint_chung_hwang_keun = yes
+	}
+	option = {
+		name = tfrkphn.272.o3
+		TFRKPHN_cab_appoint_song_mi_ryung = yes
+	}
+	option = {
+		name = tfrkphn.272.o4
+		TFRKPHN_cab_appoint_lee_dong_phil = yes
+	}
+	option = {
+		name = tfrkphn.272.o5
+		TFRKPHN_cab_appoint_lee_yang_soo = yes
 	}
 }
 
@@ -3126,14 +3473,30 @@ country_event = {
 country_event = {
 	id = tfrkphn.273
 	title = tfrkphn.273.t
-	desc = TFRKPHN_lg_273_a
+	desc = tfrkphn.273.merged	# 뒷 장 tfrkphn.8113 를 합침
 	picture = GFX_TFRKPHN_empty_chair
 	is_triggered_only = yes
 	fire_only_once = yes
 	trigger = { NOT = { has_country_flag = TFRKPHN_cab_labor_filled } }
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8113 } }
+		name = tfrkphn.273.o1
+		TFRKPHN_cab_appoint_lee_jung_sik = yes
+	}
+	option = {
+		name = tfrkphn.273.o2
+		TFRKPHN_cab_appoint_lim_i_ja = yes
+	}
+	option = {
+		name = tfrkphn.273.o3
+		TFRKPHN_cab_appoint_kwon_ki_seop = yes
+	}
+	option = {
+		name = tfrkphn.273.o4
+		TFRKPHN_cab_appoint_lee_ki_kweon = yes
+	}
+	option = {
+		name = tfrkphn.273.o5
+		TFRKPHN_cab_appoint_bang_ha_nam = yes
 	}
 }
 
@@ -3141,14 +3504,30 @@ country_event = {
 country_event = {
 	id = tfrkphn.274
 	title = tfrkphn.274.t
-	desc = TFRKPHN_lg_274_a
+	desc = tfrkphn.274.merged	# 뒷 장 tfrkphn.8114 를 합침
 	picture = GFX_TFRKPHN_vacancy
 	is_triggered_only = yes
 	fire_only_once = yes
 	trigger = { NOT = { has_country_flag = TFRKPHN_cab_unif_filled } }
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8114 } }
+		name = tfrkphn.274.o1
+		TFRKPHN_cab_appoint_kim_yung_ho = yes
+	}
+	option = {
+		name = tfrkphn.274.o2
+		TFRKPHN_cab_appoint_hong_yong_pyo = yes
+	}
+	option = {
+		name = tfrkphn.274.o3
+		TFRKPHN_cab_appoint_ryoo_kihl_jae = yes
+	}
+	option = {
+		name = tfrkphn.274.o4
+		TFRKPHN_cab_appoint_kim_gi_woong = yes
+	}
+	option = {
+		name = tfrkphn.274.o5
+		TFRKPHN_cab_appoint_jo_gun_shik = yes
 	}
 }
 
@@ -3191,14 +3570,30 @@ country_event = {
 country_event = {
 	id = tfrkphn.276
 	title = tfrkphn.276.t
-	desc = TFRKPHN_lg_276_a
+	desc = tfrkphn.276.merged	# 뒷 장 tfrkphn.8115 를 합침
 	picture = GFX_TFRKPHN_motie
 	is_triggered_only = yes
 	fire_only_once = yes
 	trigger = { NOT = { has_country_flag = TFRKPHN_cab_trade_filled } }
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8115 } }
+		name = tfrkphn.276.o1
+		TFRKPHN_cab_appoint_lee_chang_yang = yes
+	}
+	option = {
+		name = tfrkphn.276.o2
+		TFRKPHN_cab_appoint_bang_moon_kyu = yes
+	}
+	option = {
+		name = tfrkphn.276.o3
+		TFRKPHN_cab_appoint_ahn_duk_geun = yes
+	}
+	option = {
+		name = tfrkphn.276.o4
+		TFRKPHN_cab_appoint_yoon_sang_jick = yes
+	}
+	option = {
+		name = tfrkphn.276.o5
+		TFRKPHN_cab_appoint_joo_hyung_hwan = yes
 	}
 }
 

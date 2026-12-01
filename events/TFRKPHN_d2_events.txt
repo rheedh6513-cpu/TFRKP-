@@ -6,13 +6,10 @@ add_namespace = tfrkphn
 country_event = {
 	id = tfrkphn.938
 	title = tfrkphn.538.t
-	desc = tfrkphn.538.kp
+	desc = tfrkphn.938.merged	# 뒷 장 tfrkphn.538 를 합침
 	picture = GFX_TFRKPHN_hartz
 	is_triggered_only = yes
-	option = {
-		name = tfrkphn.938.next
-		hidden_effect = { country_event = { id = tfrkphn.538 } }
-	}
+	option = { name = tfrkphn.538.a }
 }
 # <<< kp 538
 country_event = {

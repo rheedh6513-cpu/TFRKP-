@@ -3,13 +3,10 @@ add_namespace = tfrkphn
 country_event = {
 	id = tfrkphn.6972
 	title = tfrkphn.6972.t
-	desc = tfrkphn.6972.d
+	desc = tfrkphn.6972.merged	# 뒷 장 tfrkphn.6973 를 합침
 	picture = GFX_TFRKPHN_nr_6972
 	is_triggered_only = yes
-	option = {
-		name = tfrkphn.6972.next
-		hidden_effect = { country_event = { id = tfrkphn.6973 } }
-	}
+	option = { name = tfrkphn.6972.a add_stability = 0.05 add_political_power = 100 }
 }
 country_event = {
 	id = tfrkphn.6973

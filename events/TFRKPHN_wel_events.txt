@@ -4,52 +4,40 @@ add_namespace = tfrkphn
 country_event = {
 	id = tfrkphn.552
 	title = tfrkphn.552.t
-	desc = TFRKPHN_lg_552_a
+	desc = tfrkphn.552.merged	# 뒷 장 tfrkphn.8072 를 합침
 	picture = GFX_TFRKPHN_unification_econ
 	is_triggered_only = yes
 	fire_only_once = yes
-	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8072 } }
-	}
+	option = { name = tfrkphn.552.a }
 }
 
 country_event = {
 	id = tfrkphn.553
 	title = tfrkphn.553.t
-	desc = TFRKPHN_lg_553_a
+	desc = tfrkphn.553.merged	# 뒷 장 tfrkphn.8073 를 합침
 	picture = GFX_TFRKPHN_equity_share
 	is_triggered_only = yes
 	fire_only_once = yes
-	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8073 } }
-	}
+	option = { name = tfrkphn.553.a }
 }
 
 country_event = {
 	id = tfrkphn.554
 	title = tfrkphn.554.t
-	desc = TFRKPHN_lg_554_a
+	desc = tfrkphn.554.merged	# 뒷 장 tfrkphn.8074 를 합침
 	picture = GFX_TFRKPHN_working_mother
 	is_triggered_only = yes
 	fire_only_once = yes
-	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8074 } }
-	}
+	option = { name = tfrkphn.554.a }
 }
 
 country_event = {
 	id = tfrkphn.555
 	title = tfrkphn.555.t
-	desc = TFRKPHN_lg_555_a
+	desc = tfrkphn.555.merged	# 뒷 장 tfrkphn.8075 를 합침
 	picture = GFX_TFRKPHN_one_card
 	is_triggered_only = yes
 	fire_only_once = yes
-	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8075 } }
-	}
+	option = { name = tfrkphn.555.a }
 }
 

@@ -5,13 +5,19 @@ add_namespace = tfrkphn
 country_event = {
 	id = tfrkphn.508
 	title = tfrkphn.508.t
-	desc = TFRKPHN_lg_508_a
+	desc = tfrkphn.508.merged	# 뒷 장 tfrkphn.8208 를 합침
 	picture = GFX_TFRKPHN_yoo_lee
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8208 } }
+		name = tfrkphn.508.a
+		add_political_power = 20
+		add_stability = 0.01
+	}
+	option = {
+		name = tfrkphn.508.b
+		custom_effect_tooltip = tfrkphn.508.b_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_chb_res = -5 } TFRKPHN_chb_check = yes }
 	}
 }
 
@@ -19,13 +25,20 @@ country_event = {
 country_event = {
 	id = tfrkphn.509
 	title = tfrkphn.509.t
-	desc = TFRKPHN_lg_509_a
+	desc = tfrkphn.509.merged	# 뒷 장 tfrkphn.8209 를 합침
 	picture = GFX_TFRKPHN_yoo_lee
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8209 } }
+		name = tfrkphn.509.a
+		add_political_power = -10
+		add_stability = 0.01
+	}
+	option = {
+		name = tfrkphn.509.b
+		add_political_power = 10
+		custom_effect_tooltip = tfrkphn.509.b_tt
+		hidden_effect = { TFRKPHN_job_start = yes add_to_variable = { TFRKPHN_job_biz = 0 } add_to_variable = { TFRKPHN_job_lab = -3 } TFRKPHN_job_update = yes }
 	}
 }
 
@@ -33,13 +46,14 @@ country_event = {
 country_event = {
 	id = tfrkphn.510
 	title = tfrkphn.510.t
-	desc = TFRKPHN_lg_510_a
+	desc = tfrkphn.510.merged	# 뒷 장 tfrkphn.8210 를 합침
 	picture = GFX_TFRKPHN_yoo_lee
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8210 } }
+		name = tfrkphn.510.a
+		custom_effect_tooltip = tfrkphn.510.a_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_chb_res = -10 } TFRKPHN_chb_check = yes }
 	}
 }
 
@@ -47,13 +61,19 @@ country_event = {
 country_event = {
 	id = tfrkphn.511
 	title = tfrkphn.511.t
-	desc = TFRKPHN_lg_511_a
+	desc = tfrkphn.511.merged	# 뒷 장 tfrkphn.8211 를 합침
 	picture = GFX_TFRKPHN_yoo_lee
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8211 } }
+		name = tfrkphn.511.a
+		add_stability = 0.01
+		add_political_power = -10
+	}
+	option = {
+		name = tfrkphn.511.b
+		custom_effect_tooltip = tfrkphn.511.b_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_chb_res = -5 } TFRKPHN_chb_check = yes }
 	}
 }
 

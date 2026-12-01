@@ -15,37 +15,28 @@ country_event = {
 country_event = {
 	id = tfrkphn.6622
 	title = tfrkphn.6622.t
-	desc = TFRKPHN_lg_6622_a
+	desc = tfrkphn.6622.merged	# 뒷 장 tfrkphn.8076 를 합침
 	picture = GFX_TFRKPHN_ansim_2
 	is_triggered_only = yes
-	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8076 } }
-	}
+	option = { name = TFRKPHN_an_ok custom_effect_tooltip = TFRKPHN_an_d2_tt }
 }
 
 # 안심소득 전면 시행
 country_event = {
 	id = tfrkphn.6623
 	title = tfrkphn.6623.t
-	desc = TFRKPHN_lg_6623_a
+	desc = tfrkphn.6623.merged	# 뒷 장 tfrkphn.8077 를 합침
 	picture = GFX_TFRKPHN_ansim_3
 	is_triggered_only = yes
-	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8077 } }
-	}
+	option = { name = TFRKPHN_an_ok custom_effect_tooltip = TFRKPHN_an_d3_tt }
 }
 
 # 창구는 하나
 country_event = {
 	id = tfrkphn.6624
 	title = tfrkphn.6624.t
-	desc = TFRKPHN_lg_6624_a
+	desc = tfrkphn.6624.merged	# 뒷 장 tfrkphn.8078 를 합침
 	picture = GFX_TFRKPHN_ansim_4
 	is_triggered_only = yes
-	option = {
-		name = TFRKPHN_lg_next
-		hidden_effect = { country_event = { id = tfrkphn.8078 } }
-	}
+	option = { name = TFRKPHN_an_ok custom_effect_tooltip = TFRKPHN_an_d4_tt }
 }

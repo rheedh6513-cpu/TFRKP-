@@ -3,12 +3,12 @@ add_namespace = tfrkphn
 country_event = {
 	id = tfrkphn.6787
 	title = tfrkphn.6787.t
-	desc = tfrkphn.6787.d
+	desc = tfrkphn.6787.merged	# 뒷 장 tfrkphn.6887 를 합침
 	picture = GFX_TFRKPHN_ohend_6787
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.6787.next
-		hidden_effect = { country_event = { id = tfrkphn.6887 } }
+		name = tfrkphn.6787.a
+		add_stability = 0.02
 	}
 }
 country_event = {
@@ -25,12 +25,12 @@ country_event = {
 country_event = {
 	id = tfrkphn.6783
 	title = tfrkphn.6783.t
-	desc = tfrkphn.6783.d
+	desc = tfrkphn.6783.merged	# 뒷 장 tfrkphn.6883 를 합침
 	picture = GFX_TFRKPHN_ohend_6783
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.6783.next
-		hidden_effect = { country_event = { id = tfrkphn.6883 } }
+		name = tfrkphn.6783.a
+		add_stability = 0.02
 	}
 }
 country_event = {
@@ -47,12 +47,13 @@ country_event = {
 country_event = {
 	id = tfrkphn.6782
 	title = tfrkphn.6782.t
-	desc = tfrkphn.6782.d
+	desc = tfrkphn.6782.merged	# 뒷 장 tfrkphn.6882 를 합침
 	picture = GFX_TFRKPHN_ohend_6782
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.6782.next
-		hidden_effect = { country_event = { id = tfrkphn.6882 } }
+		name = tfrkphn.6782.a
+		add_stability = 0.03
+		add_political_power = 50
 	}
 }
 country_event = {
@@ -70,12 +71,12 @@ country_event = {
 country_event = {
 	id = tfrkphn.6788
 	title = tfrkphn.6788.t
-	desc = tfrkphn.6788.d
+	desc = tfrkphn.6788.merged	# 뒷 장 tfrkphn.6888 를 합침
 	picture = GFX_TFRKPHN_ohend_6788
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.6788.next
-		hidden_effect = { country_event = { id = tfrkphn.6888 } }
+		name = tfrkphn.6788.a
+		add_stability = 0.02
 	}
 }
 country_event = {
@@ -92,12 +93,22 @@ country_event = {
 country_event = {
 	id = tfrkphn.6784
 	title = tfrkphn.6784.t
-	desc = tfrkphn.6784.d
+	desc = tfrkphn.6784.merged	# 뒷 장 tfrkphn.6884 를 합침
 	picture = GFX_TFRKPHN_ohend_6784
 	is_triggered_only = yes
 	option = {
-		name = tfrkphn.6784.next
-		hidden_effect = { country_event = { id = tfrkphn.6884 } }
+		name = tfrkphn.6784.a
+		add_stability = 0.05
+		add_war_support = 0.05
+		custom_effect_tooltip = TFRKPHN_ohend_unify_tt
+		hidden_effect = {
+			every_other_country = {
+				limit = { is_subject_of = ROOT OR = { tag = PRK tag = CPK has_country_flag = TFRKPHN_free_joseon } }
+				ROOT = { annex_country = { target = PREV transfer_troops = yes } }
+			}
+			every_owned_state = { limit = { is_core_of = PRK NOT = { is_core_of = ROOT } } add_core_of = ROOT }
+			set_country_flag = TFRKPHN_oh_unified
+		}
 	}
 }
 country_event = {
@@ -124,7 +135,7 @@ country_event = {
 country_event = {
 	id = tfrkphn.6785
 	title = tfrkphn.6785.t
-	desc = tfrkphn.6785.d
+	desc = tfrkphn.6785.merged	# 뒷 장 tfrkphn.6885 를 합침
 	picture = GFX_TFRKPHN_ohend_6785
 	is_triggered_only = yes
 	immediate = {
@@ -139,8 +150,10 @@ country_event = {
 		}
 	}
 	option = {
-		name = tfrkphn.6785.next
-		hidden_effect = { country_event = { id = tfrkphn.6885 } }
+		name = tfrkphn.6785.a
+		if = { limit = { check_variable = { TFRKPHN_rc_score > 2.5 } } add_stability = 0.05 add_popularity = { ideology = conservative popularity = 0.05 } }
+		else_if = { limit = { check_variable = { TFRKPHN_rc_score > 1.5 } } add_stability = 0.02 }
+		else = { add_popularity = { ideology = conservative popularity = -0.05 } }
 	}
 }
 country_event = {
@@ -159,12 +172,17 @@ country_event = {
 country_event = {
 	id = tfrkphn.6786
 	title = tfrkphn.6786.t
-	desc = tfrkphn.6786.d
+	desc = { trigger = { check_variable = { TFRKPHN_rc_score > 1.5 } } text = tfrkphn.6786.merged1 }
+	desc = { trigger = { check_variable = { TFRKPHN_rc_score < 1.5 } } text = tfrkphn.6786.merged2 }	# 뒷 장 tfrkphn.6886 를 합침
 	picture = GFX_TFRKPHN_ohend_6786
 	is_triggered_only = yes
+		immediate = {
+		if = { limit = { check_variable = { TFRKPHN_rc_score < 1.5 } } KOR_oh_se_hoon_char = { set_portraits = { civilian = { large = GFX_portrait_KOR_oh_se_hoon_low } } } }
+	}
 	option = {
-		name = tfrkphn.6786.next
-		hidden_effect = { country_event = { id = tfrkphn.6886 } }
+		name = tfrkphn.6786.a
+		add_political_power = 100
+		hidden_effect = { set_country_flag = TFRKPHN_oh_end_done }
 	}
 }
 country_event = {
