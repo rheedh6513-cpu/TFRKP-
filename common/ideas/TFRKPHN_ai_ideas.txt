@@ -1,0 +1,15 @@
+# [안내] AI 정권 국민정신 (더미 값).
+ideas = {
+	country = {
+		TFRKPHN_ai_regime_idea = {
+			picture = generic_communist_army
+			allowed = { original_tag = KOR }
+			modifier = { stability_factor = 0.1 war_support_factor = 0.2 conscription_factor = 0.2 }
+		}
+		TFRKPHN_ai_purification_zone = {
+			picture = generic_communist_army
+			allowed = { always = yes }
+			modifier = { stability_factor = 0.15 compliance_growth = 0.1 political_power_factor = -0.2 }
+		}
+	}
+}

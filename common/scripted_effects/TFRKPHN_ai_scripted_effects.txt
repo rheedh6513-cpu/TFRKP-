@@ -1,0 +1,33 @@
+# [안내] 기계반란 패배 뒤 AI 정권: 점령한 만주는 병합, 내몽골과 화북은 정화지역(괴뢰국)으로 넘긴다. 매일 한 번 (TFRKPHN_ai_on_actions.txt).
+# 깃발 TFRKPHN_ai_force 가 있으면 점령하지 않아도 넘긴다 (시험용 사건 tfrkphn.7379).
+TFRKPHN_ai_take_states = {
+	every_state = {
+		limit = { TFRKPHN_ai_manchuria_state = yes NOT = { is_owned_by = KOR } OR = { is_controlled_by = KOR KOR = { has_country_flag = TFRKPHN_ai_force } } }
+		KOR = { add_state_core = PREV transfer_state = PREV }
+	}
+	every_state = {
+		limit = { TFRKPHN_ai_inner_mongolia_state = yes NOT = { is_owned_by = QIM } OR = { is_controlled_by = KOR KOR = { has_country_flag = TFRKPHN_ai_force } } }
+		QIM = { add_state_core = PREV transfer_state = PREV }
+	}
+	every_state = {
+		limit = { TFRKPHN_ai_north_china_state = yes NOT = { is_owned_by = QHB } OR = { is_controlled_by = KOR KOR = { has_country_flag = TFRKPHN_ai_force } } }
+		QHB = { add_state_core = PREV transfer_state = PREV }
+	}
+	if = { limit = { country_exists = QIM NOT = { has_country_flag = TFRKPHN_ai_qim_set } }
+		set_country_flag = TFRKPHN_ai_qim_set
+		QIM = { TFRKPHN_ai_puppet_setup = yes }
+	}
+	if = { limit = { country_exists = QHB NOT = { has_country_flag = TFRKPHN_ai_qhb_set } }
+		set_country_flag = TFRKPHN_ai_qhb_set
+		QHB = { TFRKPHN_ai_puppet_setup = yes }
+	}
+}
+# 정화지역 첫 설정 (정화지역 나라 범위에서 부른다)
+TFRKPHN_ai_puppet_setup = {
+	set_politics = { ruling_party = nationalist elections_allowed = no }
+	set_popularities = { nationalist = 100 }
+	inherit_technology = KOR
+	add_ideas = TFRKPHN_ai_purification_zone
+	KOR = { puppet = PREV }
+	if = { limit = { KOR = { has_war_with = PRC } } add_to_war = { targeted_alliance = KOR enemy = PRC hostility_reason = asked_to_join } }
+}

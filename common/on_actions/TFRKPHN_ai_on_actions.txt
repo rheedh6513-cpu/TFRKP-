@@ -1,0 +1,8 @@
+# [안내] 기계반란 패배 뒤 AI 정권: 점령지 넘기기 (매일).
+on_actions = {
+	on_daily_KOR = {
+		effect = {
+			if = { limit = { has_country_flag = TFRKPHN_ai_regime } TFRKPHN_ai_take_states = yes }
+		}
+	}
+}
