@@ -1,0 +1,11 @@
+# [안내] 심상정 지도자 설명: 이미 심상정 정부인 저장 파일에도 한 번 넣는다.
+on_actions = {
+	on_daily_KOR = {
+		effect = {
+			if = { limit = { has_country_flag = TFRKPHN_e21_sim_pres NOT = { has_country_flag = TFRKPHN_sim_desc_set } has_country_leader = { character = KOR_sim_sang_jung_char ruling_only = yes } }
+				set_country_flag = TFRKPHN_sim_desc_set
+				set_country_leader_description = { ideology = social_democrat desc = TFRKPHN_sim_leader_desc }
+			}
+		}
+	}
+}

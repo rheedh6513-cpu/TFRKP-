@@ -268,6 +268,7 @@ country_event = {
 			set_politics = { ruling_party = social_democrat elections_allowed = yes }
 			if = { limit = { NOT = { has_character = KOR_sim_sang_jung_char } } recruit_character = KOR_sim_sang_jung_char }
 			KOR_sim_sang_jung_char = { promote_character = yes }
+			set_country_leader_description = { ideology = social_democrat desc = TFRKPHN_sim_leader_desc }	# 사용자가 쓴 설명 (2026-12-01)
 			TFRKPHN_clear_all_ministers = yes	# # 이전 장관 모두 비우기 (cab_clear_build.py, 2026-11-22)
 			TFRKPHN_sim_cabinet_appoint = yes
 			load_focus_tree = { tree = TFRKPHN_sim_tree keep_completed = no }	# 심상정 중점 (sim_build.py)
