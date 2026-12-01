@@ -1,0 +1,11 @@
+# [안내] 7371 국무회의: 2024년 중반(6월 15일부터), 심상정 정부일 때 한 번.
+on_actions = {
+	on_daily_KOR = {
+		effect = {
+			if = { limit = { date > 2024.6.14 has_focus_tree = TFRKPHN_sim_tree NOT = { has_country_flag = TFRKPHN_ev7371 } }
+				set_country_flag = TFRKPHN_ev7371
+				country_event = { id = tfrkphn.7371 }
+			}
+		}
+	}
+}

@@ -1,0 +1,35 @@
+# [안내] 심상정 루트 국무회의와 미얀마 지원 (사용자 2026-12-01 19시). 7371 본문과 선택지는 사용자가 쓴 글.
+# 미얀마 시민정부 국가 태그는 NUG 로 두었다. TFR 의 실제 태그와 다르면 아래 NUG 를 모두 바꾼다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7371
+	title = tfrkphn.7371.t
+	desc = tfrkphn.7371.d
+	picture = GFX_TFRKPHN_ph_7371
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7371.a
+		custom_effect_tooltip = TFRKPHN_sim_myanmar_tt
+		custom_effect_tooltip = TFRKPHN_sim_myanmar_aid_tt
+		hidden_effect = {
+			set_country_flag = TFRKPHN_sim_myanmar_aid
+			if = { limit = { country_exists = NUG } NUG = { country_event = { id = tfrkphn.7372 days = 30 } } }
+		}
+	}
+}
+country_event = {
+	id = tfrkphn.7372
+	title = tfrkphn.7372.t
+	desc = tfrkphn.7372.d
+	picture = GFX_TFRKPHN_ph_7371
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7372.a
+		add_manpower = 500
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 2500 producer = KOR }
+		add_equipment_to_stockpile = { type = support_equipment amount = 500 producer = KOR }
+		add_stability = 0.025
+	}
+}
