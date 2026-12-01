@@ -1,5 +1,5 @@
 # [안내] 심상정 루트 국무회의와 미얀마 지원 (사용자 2026-12-01 19시). 7371 본문과 선택지는 사용자가 쓴 글.
-# 미얀마 시민정부 국가 태그는 NUG 로 두었다. TFR 의 실제 태그와 다르면 아래 NUG 를 모두 바꾼다.
+# 미얀마 시민정부: TFR 에 따로 된 태그가 없어 인민방위군 이름(PDF_burma)을 단 나라, 카렌민족연합(KNU), 카친(KLA) 순으로 받는다 (사용자가 TFR 파일에서 확인, 2026-12-01 19시 4분).
 add_namespace = tfrkphn
 country_event = {
 	id = tfrkphn.7371
@@ -14,7 +14,12 @@ country_event = {
 		custom_effect_tooltip = TFRKPHN_sim_myanmar_aid_tt
 		hidden_effect = {
 			set_country_flag = TFRKPHN_sim_myanmar_aid
-			if = { limit = { country_exists = NUG } NUG = { country_event = { id = tfrkphn.7372 days = 30 } } }
+			# 받는 쪽: TFR 에는 시민정부 태그가 따로 없다. 인민방위군 이름(PDF_burma)을 단 나라 → 없으면 카렌민족연합(KNU) → 없으면 카친(KLA)
+			if = { limit = { any_country = { has_cosmetic_tag = PDF_burma } }
+				random_country = { limit = { has_cosmetic_tag = PDF_burma } country_event = { id = tfrkphn.7372 days = 30 } }
+			}
+			else_if = { limit = { country_exists = KNU } KNU = { country_event = { id = tfrkphn.7372 days = 30 } } }
+			else_if = { limit = { country_exists = KLA } KLA = { country_event = { id = tfrkphn.7372 days = 30 } } }
 		}
 	}
 }
