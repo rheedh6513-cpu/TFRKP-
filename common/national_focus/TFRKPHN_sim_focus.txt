@@ -86,6 +86,29 @@ focus_tree = {
 		}
 	}
 	focus = {
+		id = TFRKPHN_sim_06	# 동물권 보장 (자리만, 이름은 설계 메모에서)
+		icon = GFX_goal_generic_political_pressure
+		x = 6
+		y = 5
+		cost = 3.75	# 패전 루트 0.75배 (defeat_half.py)
+		prerequisite = { focus = TFRKPHN_sim_05 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_political_power = 25 }	# 임시
+	}
+	focus = {
+		id = TFRKPHN_sim_07	# 팔레스타인 국가 인정 (사건 7338 FREE PALESTINE, 사용자 2026-12-01 11시 1분)
+		icon = GFX_goal_generic_political_pressure
+		x = 7
+		y = 6
+		cost = 3.75	# 패전 루트 0.75배 (defeat_half.py)
+		prerequisite = { focus = TFRKPHN_sim_06 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 25	# 임시
+			country_event = { id = tfrkphn.7338 days = 3 }
+		}
+	}
+	focus = {
 		id = TFRKPHN_sim_m1
 		icon = GFX_goal_generic_political_pressure
 		x = 14
