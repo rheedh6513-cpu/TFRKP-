@@ -1,0 +1,16 @@
+# [안내] 이정현 이야기 (더미). 사용자가 쓴 글. 지금은 콘솔(event tfrkphn.7337)로만 띄운다. 이낙연 루트와 잇는 자리는 아직 없다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7337
+	title = tfrkphn.7337.t
+	desc = tfrkphn.7337.d
+	picture = GFX_TFRKPHN_le26_6751	# 임시 그림
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7337.a
+		set_country_flag = TFRKPHN_ljh_route
+		custom_effect_tooltip = TFRKPHN_ljh_open_tt
+		hidden_effect = { load_focus_tree = { tree = TFRKPHN_ljh_tree keep_completed = no } mark_focus_tree_layout_dirty = yes }
+	}
+}

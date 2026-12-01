@@ -1,0 +1,137 @@
+# [안내] 이정현 중점 트리 (더미). 이낙연 정부 뒤, 대만전쟁 패전과 극좌 정권의 숙청, 국회 폭발 이후 (사용자 2026-12-01 10시 27분).
+# [안내] 이름, 설명, 효과는 모두 임시. 사건 tfrkphn.7337 이 불러온다.
+focus_tree = {
+	id = TFRKPHN_ljh_tree
+	country = { factor = 0 }
+	default = no
+	continuous_focus_position = { x = 50 y = 1170 }
+	focus = {
+		id = TFRKPHN_ljh_01
+		icon = GFX_goal_generic_political_pressure
+		x = 4
+		y = 0
+		cost = 5
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_political_power = 25 }	# 임시
+	}
+	focus = {
+		id = TFRKPHN_ljh_02
+		icon = GFX_goal_generic_political_pressure
+		x = 2
+		y = 1
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ljh_01 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_political_power = 25 }	# 임시
+	}
+	focus = {
+		id = TFRKPHN_ljh_03
+		icon = GFX_goal_generic_political_pressure
+		x = 6
+		y = 1
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ljh_01 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_political_power = 25 }	# 임시
+	}
+	focus = {
+		id = TFRKPHN_ljh_04
+		icon = GFX_goal_generic_political_pressure
+		x = 1
+		y = 2
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ljh_02 focus = TFRKPHN_ljh_03 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_political_power = 25 }	# 임시
+	}
+	focus = {
+		id = TFRKPHN_ljh_05
+		icon = GFX_goal_generic_political_pressure
+		x = 4
+		y = 2
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ljh_02 focus = TFRKPHN_ljh_03 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_political_power = 25 }	# 임시
+	}
+	focus = {
+		id = TFRKPHN_ljh_06
+		icon = GFX_goal_generic_political_pressure
+		x = 7
+		y = 2
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ljh_02 focus = TFRKPHN_ljh_03 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_political_power = 25 }	# 임시
+	}
+	focus = {
+		id = TFRKPHN_ljh_07
+		icon = GFX_goal_generic_political_pressure
+		x = 1
+		y = 3
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ljh_04 focus = TFRKPHN_ljh_05 focus = TFRKPHN_ljh_06 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_political_power = 25 }	# 임시
+	}
+	focus = {
+		id = TFRKPHN_ljh_08
+		icon = GFX_goal_generic_political_pressure
+		x = 7
+		y = 3
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ljh_04 focus = TFRKPHN_ljh_05 focus = TFRKPHN_ljh_06 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_political_power = 25 }	# 임시
+	}
+	focus = {
+		id = TFRKPHN_ljh_09
+		icon = GFX_goal_generic_political_pressure
+		x = 4
+		y = 4
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ljh_07 focus = TFRKPHN_ljh_08 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_political_power = 25 }	# 임시
+	}
+	focus = {
+		id = TFRKPHN_ljh_10
+		icon = GFX_goal_generic_political_pressure
+		x = 4
+		y = 5
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ljh_09 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_political_power = 25 }	# 임시
+	}
+	focus = {
+		id = TFRKPHN_ljh_11
+		icon = GFX_goal_generic_political_pressure
+		x = 2
+		y = 6
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ljh_10 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_political_power = 25 }	# 임시
+	}
+	focus = {
+		id = TFRKPHN_ljh_12
+		icon = GFX_goal_generic_political_pressure
+		x = 6
+		y = 6
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ljh_10 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_political_power = 25 }	# 임시
+	}
+	focus = {
+		id = TFRKPHN_ljh_13
+		icon = GFX_goal_generic_political_pressure
+		x = 4
+		y = 7
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ljh_11 focus = TFRKPHN_ljh_12 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_political_power = 25 }	# 임시
+	}
+}
