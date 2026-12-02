@@ -1,0 +1,397 @@
+# [안내] 홍준표 승전 루트 TNO식 장치 (사용자 2026-12-03 0시: TNO 브라질처럼). tnoh/build.py 가 만든다.
+TFRKPHN_vb_category = {
+	TFRKPHN_vb_d_refi = {
+		icon = GFX_decision_generic_construction
+		cost = 50
+		days_re_enable = 60
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			custom_effect_tooltip = TFRKPHN_vb_d_refi_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_vb_debt = -12 } add_to_variable = { TFRKPHN_vb_price = 4 } TFRKPHN_vb_refresh = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_vb_d_repay = {
+		icon = GFX_decision_generic_construction
+		cost = 0
+		days_re_enable = 90
+		visible = { always = yes }
+		available = {  set_temp_variable = { income_trigger_temp_var = 20 } has_income_with_inflation_greater_than_or_equals = yes }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			set_temp_variable = { income_var_temp = -20 } add_income_with_inflation = yes
+			custom_effect_tooltip = TFRKPHN_vb_d_repay_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_vb_debt = -15 } TFRKPHN_vb_refresh = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_vb_d_vet = {
+		icon = GFX_decision_generic_civil_support
+		cost = 60
+		days_re_enable = 60
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			add_war_support = 0.02
+			custom_effect_tooltip = TFRKPHN_vb_d_vet_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_vb_vet = -15 } add_to_variable = { TFRKPHN_vb_debt = 4 } add_to_variable = { TFRKPHN_gn_voice = -3 } TFRKPHN_gn_refresh = yes TFRKPHN_vb_refresh = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_vb_d_tw = {
+		icon = GFX_decision_generic_attract_foreign_investors
+		cost = 40
+		days_re_enable = 90
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			custom_effect_tooltip = TFRKPHN_vb_d_tw_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_vb_tw = -15 } add_to_variable = { TFRKPHN_vb_debt = 5 } TFRKPHN_vb_refresh = yes }
+			if = { limit = { country_exists = CHI } CHI = { add_opinion_modifier = { target = ROOT modifier = TFRKPHN_postwar_friend } } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_vb_d_cn = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 75
+		days_re_enable = 120
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			add_stability = -0.03
+			custom_effect_tooltip = TFRKPHN_vb_d_cn_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_vb_cn = -20 } TFRKPHN_vb_refresh = yes set_temp_variable = { TFRKPHN_pq_d = 5 } TFRKPHN_pq_shift = yes add_to_variable = { TFRKPHN_gn_voice = 4 } TFRKPHN_gn_refresh = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_vb_d_rate = {
+		icon = GFX_decision_generic_construction
+		cost = 30
+		days_re_enable = 60
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			custom_effect_tooltip = TFRKPHN_vb_d_rate_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_vb_price = -12 } add_to_variable = { TFRKPHN_vb_debt = 3 } TFRKPHN_vb_refresh = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_gn_d_rule = {
+		icon = GFX_decision_generic_military
+		cost = 50
+		days_re_enable = 60
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			add_war_support = -0.02
+			custom_effect_tooltip = TFRKPHN_gn_d_rule_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_gn_voice = -10 } TFRKPHN_gn_refresh = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_gn_d_dinner = {
+		icon = GFX_decision_generic_military
+		cost = 30
+		days_re_enable = 45
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			custom_effect_tooltip = TFRKPHN_gn_d_dinner_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_gn_voice = -5 } add_to_variable = { TFRKPHN_vb_vet = -5 } TFRKPHN_gn_refresh = yes TFRKPHN_vb_refresh = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_gn_d_nominate = {
+		icon = GFX_decision_generic_military
+		cost = 25
+		days_re_enable = 90
+		visible = { has_country_flag = TFRKP_HN_hong_president }
+		available = {  }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			custom_effect_tooltip = TFRKPHN_gn_d_nominate_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_gn_voice = 10 } TFRKPHN_gn_refresh = yes set_temp_variable = { TFRKPHN_pq_d = -5 } TFRKPHN_pq_shift = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
+TFRKPHN_pq_category = {
+	TFRKPHN_pq_d_meet = {
+		icon = GFX_decision_generic_speech
+		cost = 25
+		days_re_enable = 30
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			custom_effect_tooltip = TFRKPHN_pq_d_meet_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_pq_bal = 0 } add_to_variable = { TFRKPHN_pq_rel = 8 } TFRKPHN_pq_refresh = yes add_to_variable = { TFRKPHN_pq_i1 = 1 } if = { limit = { check_variable = { TFRKPHN_pq_i1 > 3.5 } } set_variable = { TFRKPHN_pq_i1 = 0 } } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_pq_d_delegate = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 0
+		days_re_enable = 60
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			add_political_power = 30
+			custom_effect_tooltip = TFRKPHN_pq_d_delegate_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_pq_bal = 12 } add_to_variable = { TFRKPHN_pq_rel = 5 } TFRKPHN_pq_refresh = yes add_to_variable = { TFRKPHN_pq_i2 = 1 } if = { limit = { check_variable = { TFRKPHN_pq_i2 > 3.5 } } set_variable = { TFRKPHN_pq_i2 = 0 } } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_pq_d_direct = {
+		icon = GFX_decision_generic_political_actions
+		cost = 50
+		days_re_enable = 60
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			add_stability = 0.02
+			custom_effect_tooltip = TFRKPHN_pq_d_direct_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_pq_bal = -12 } add_to_variable = { TFRKPHN_pq_rel = -6 } TFRKPHN_pq_refresh = yes add_to_variable = { TFRKPHN_pq_i3 = 1 } if = { limit = { check_variable = { TFRKPHN_pq_i3 > 3.5 } } set_variable = { TFRKPHN_pq_i3 = 0 } } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_pq_d_staff = {
+		icon = GFX_decision_generic_political_actions
+		cost = 40
+		days_re_enable = 90
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			add_political_power = 60
+			custom_effect_tooltip = TFRKPHN_pq_d_staff_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_pq_bal = -15 } add_to_variable = { TFRKPHN_pq_rel = -12 } TFRKPHN_pq_refresh = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_pq_crisis = {
+		icon = GFX_decision_generic_political_actions
+		allowed = { original_tag = KOR }
+		activation = { always = no }
+		is_good = no
+		days_mission_timeout = 60
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_pq_crisis_ok_tt check_variable = { TFRKPHN_pq_rel > 34.5 } } }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_pq_crisis_good_tt hidden_effect = { clr_country_flag = TFRKPHN_pq_ev_resign } }
+		timeout_effect = { custom_effect_tooltip = TFRKPHN_pq_crisis_fail_tt country_event = { id = tfrkphn.7381 } }
+	}
+}
+TFRKPHN_bl_category = {
+	TFRKPHN_bl_d_info = {
+		icon = GFX_decision_generic_political_discourse
+		visible = { has_country_flag = TFRKPHN_bl_on }
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_bl_d_info_tt always = no } }
+		complete_effect = { }
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_bl_d_whip = {
+		icon = GFX_decision_generic_political_actions
+		cost = 30
+		days_re_enable = 15
+		visible = { has_country_flag = TFRKPHN_bl_on }
+		available = {  }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			custom_effect_tooltip = TFRKPHN_bl_d_whip_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_bl_fPPP = 0.08 } TFRKPHN_bl_count = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_bl_d_dp = {
+		icon = GFX_decision_generic_political_actions
+		cost = 50
+		days_re_enable = 20
+		visible = { has_country_flag = TFRKPHN_bl_on }
+		available = {  }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			add_stability = -0.01
+			custom_effect_tooltip = TFRKPHN_bl_d_dp_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_bl_fDP = 0.12 } TFRKPHN_bl_count = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_bl_d_small = {
+		icon = GFX_decision_generic_political_actions
+		cost = 35
+		days_re_enable = 15
+		visible = { has_country_flag = TFRKPHN_bl_on }
+		available = {  }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			custom_effect_tooltip = TFRKPHN_bl_d_small_tt
+			hidden_effect = { set_variable = { TFRKPHN_bl_small = 1 } set_temp_variable = { TFRKPHN_bl_d = 0.12 } TFRKPHN_bl_add = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_bl_d_pm = {
+		icon = GFX_decision_generic_political_actions
+		cost = 25
+		days_re_enable = 20
+		visible = { has_country_flag = TFRKPHN_bl_on has_country_flag = TFRKPHN_pq_on }
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_bl_need_rel_tt check_variable = { TFRKPHN_pq_rel > 39.5 } } }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			custom_effect_tooltip = TFRKPHN_bl_d_pm_tt
+			hidden_effect = { set_temp_variable = { TFRKPHN_bl_d = 0.04 } TFRKPHN_bl_add = yes set_temp_variable = { TFRKPHN_pq_d = 4 } TFRKPHN_pq_shift = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_bl_d_tv = {
+		icon = GFX_decision_generic_speech
+		cost = 40
+		days_re_enable = 30
+		visible = { has_country_flag = TFRKPHN_bl_on }
+		available = {  }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			custom_effect_tooltip = TFRKPHN_bl_d_tv_tt
+			hidden_effect = { set_temp_variable = { TFRKPHN_bl_d = 0.05 } TFRKPHN_bl_add = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_bl_d_re1 = {
+		icon = GFX_decision_generic_political_actions
+		cost = 60
+		days_re_enable = 90
+		visible = { has_country_flag = TFRKPHN_bl_fail1 }
+		available = {  }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			TFRKPHN_bl_submit_1 = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_bl_d_re2 = {
+		icon = GFX_decision_generic_political_actions
+		cost = 60
+		days_re_enable = 90
+		visible = { has_country_flag = TFRKPHN_bl_fail2 }
+		available = {  }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			TFRKPHN_bl_submit_2 = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_bl_d_re3 = {
+		icon = GFX_decision_generic_political_actions
+		cost = 60
+		days_re_enable = 90
+		visible = { has_country_flag = TFRKPHN_bl_fail3 }
+		available = {  }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			TFRKPHN_bl_submit_3 = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_bl_d_re4 = {
+		icon = GFX_decision_generic_political_actions
+		cost = 60
+		days_re_enable = 90
+		visible = { has_country_flag = TFRKPHN_bl_fail4 }
+		available = {  }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			TFRKPHN_bl_submit_4 = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_bl_d_re5 = {
+		icon = GFX_decision_generic_political_actions
+		cost = 60
+		days_re_enable = 90
+		visible = { has_country_flag = TFRKPHN_bl_fail5 }
+		available = {  }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			TFRKPHN_bl_submit_5 = yes
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
+TFRKPHN_gs_category = {
+	TFRKPHN_gs_d_talk = {
+		icon = GFX_decision_generic_speech
+		cost = 40
+		days_re_enable = 20
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			custom_effect_tooltip = TFRKPHN_gs_d_talk_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_gs_power = 2 } add_to_variable = { TFRKPHN_gs_heat = -10 } TFRKPHN_gs_refresh = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_gs_d_media = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 30
+		days_re_enable = 20
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			custom_effect_tooltip = TFRKPHN_gs_d_media_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_gs_power = -5 } add_to_variable = { TFRKPHN_gs_heat = 3 } TFRKPHN_gs_refresh = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_gs_d_ban = {
+		icon = GFX_decision_generic_civil_support
+		cost = 50
+		days_re_enable = 30
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			add_stability = -0.01
+			custom_effect_tooltip = TFRKPHN_gs_d_ban_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_gs_power = -10 } add_to_variable = { TFRKPHN_gs_heat = 10 } TFRKPHN_gs_refresh = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_gs_d_wage = {
+		icon = GFX_decision_generic_welfare
+		cost = 0
+		days_re_enable = 45
+		visible = { always = yes }
+		available = {  set_temp_variable = { income_trigger_temp_var = 15 } has_income_with_inflation_greater_than_or_equals = yes }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			set_temp_variable = { income_var_temp = -15 } add_income_with_inflation = yes
+			custom_effect_tooltip = TFRKPHN_gs_d_wage_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_gs_power = 0 } add_to_variable = { TFRKPHN_gs_heat = -12 } TFRKPHN_gs_refresh = yes if = { limit = { has_country_flag = TFRKPHN_vb_on } add_to_variable = { TFRKPHN_vb_debt = 4 } TFRKPHN_vb_refresh = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_gs_d_police = {
+		icon = GFX_decision_generic_civil_support
+		cost = 75
+		days_re_enable = 60
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			TFRKPHN_lij_tire_dec = yes
+			add_stability = -0.03
+			custom_effect_tooltip = TFRKPHN_gs_d_police_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_gs_power = -20 } add_to_variable = { TFRKPHN_gs_heat = 15 } TFRKPHN_gs_refresh = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

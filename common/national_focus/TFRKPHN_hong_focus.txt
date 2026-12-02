@@ -658,6 +658,9 @@ focus_tree = {
 			country_event = tfrkphn.50
 			add_stability = 0.10
 			add_war_support = 0.10
+			# tnoh 승리의 청구서, 대통령과 총리, 국회 본회의 (tnoh/patch.py)
+			TFRKPHN_tnoh_start = yes
+			hidden_effect = { country_event = { id = tfrkphn.7380 days = 7 } }
 		}
 	}
 
@@ -780,16 +783,9 @@ focus_tree = {
 		y = 3
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			custom_effect_tooltip = TFRKPHN_sp_jin_07_tt
-			hidden_effect = {
-				TFRKPHN_sp_jin_init = yes
-				add_to_variable = { TFRKPHN_sp_jin_eff = 0.05 }
-				add_to_variable = { TFRKPHN_sp_jin_ind = 0.02 }
-			}
-			country_event = tfrkphn.756
-			add_political_power = 50
-			set_temp_variable = { income_var_temp = 15 }
-			add_income_with_inflation = yes
+			# tnoh 법안이 된다: 원래 효과는 TFRKPHN_bl_pass_1 로 옮겼다
+			TFRKPHN_bl_submit_1 = yes
+			effect_tooltip = { TFRKPHN_bl_pass_1 = yes }
 		}
 	}
 
@@ -816,6 +812,8 @@ focus_tree = {
 				TFRKPHN_support_add_all = yes
 				TFRKPHN_hong_update_support_display = yes
 			}
+			# tnoh
+			if = { limit = { has_country_flag = TFRKPHN_pq_on } custom_effect_tooltip = TFRKPHN_tnoh_pq_m5_tt hidden_effect = { set_temp_variable = { TFRKPHN_pq_d = -5 } TFRKPHN_pq_shift = yes } }
 		}
 	}
 
@@ -840,6 +838,8 @@ focus_tree = {
 			set_temp_variable = { TFRKPHN_dev_tmp = 0.05 }
 			custom_effect_tooltip = TFRKPHN_dev_m_pov_up_tt
 			hidden_effect = { add_to_variable = { TFRKPHN_dev_m_pov = 0.05 } TFRKPHN_dev_monthly_ensure = yes }
+			# tnoh
+			if = { limit = { has_country_flag = TFRKPHN_pq_on } custom_effect_tooltip = TFRKPHN_tnoh_pq_m5_tt hidden_effect = { set_temp_variable = { TFRKPHN_pq_d = -5 } TFRKPHN_pq_shift = yes } }
 		}
 	}
 
@@ -856,6 +856,9 @@ focus_tree = {
 			country_event = tfrkphn.759
 			add_stability = 0.03
 			add_war_support = 0.05
+			# tnoh
+			custom_effect_tooltip = TFRKPHN_tnoh_gn_up5_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_gn_voice = 5 } TFRKPHN_gn_refresh = yes }
 		}
 	}
 
@@ -888,13 +891,10 @@ focus_tree = {
 		y = 2
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			# tnoh 법안이 된다: 원래 효과는 TFRKPHN_bl_pass_2 로 옮겼다
 			hidden_effect = { country_event = { id = tfrkphn.514 days = 3 } }	# 유승민 이야기 (yoo_hong_build.py)
-			country_event = tfrkphn.761
-			army_experience = 50
-			# 여성 복무 법을 '전투에서의 평등'(higher_female_service)으로
-			if = { limit = { has_idea = KOR_only_male_service } remove_ideas = KOR_only_male_service }
-			if = { limit = { has_idea = medium_female_service } remove_ideas = medium_female_service }
-			if = { limit = { NOT = { has_idea = higher_female_service } } add_ideas = higher_female_service }
+			TFRKPHN_bl_submit_2 = yes
+			effect_tooltip = { TFRKPHN_bl_pass_2 = yes }
 		}
 	}
 
@@ -926,6 +926,9 @@ focus_tree = {
 			}
 			# 방공 버프 + 대량응징보복(현무 양산) 군사 버프
 			add_dynamic_modifier = { modifier = TFRKPHN_3axis }
+			# tnoh
+			custom_effect_tooltip = TFRKPHN_tnoh_gn_up5_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_gn_voice = 5 } TFRKPHN_gn_refresh = yes }
 		}
 	}
 
@@ -1273,6 +1276,8 @@ focus_tree = {
 			add_political_power = 50
 			set_temp_variable = { income_var_temp = 10 }
 			add_income_with_inflation = yes
+			# tnoh
+			if = { limit = { has_country_flag = TFRKPHN_pq_on } custom_effect_tooltip = TFRKPHN_tnoh_pq_p5_tt hidden_effect = { set_temp_variable = { TFRKPHN_pq_d = 5 } TFRKPHN_pq_shift = yes } }
 		}
 	}
 
@@ -1291,6 +1296,8 @@ focus_tree = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = { type = civilian_factory level = 2 instant_build = yes }
 			}
+			# tnoh
+			if = { limit = { has_country_flag = TFRKPHN_pq_on } custom_effect_tooltip = TFRKPHN_tnoh_pq_p5_tt hidden_effect = { set_temp_variable = { TFRKPHN_pq_d = 5 } TFRKPHN_pq_shift = yes } }
 		}
 	}
 
@@ -1304,11 +1311,10 @@ focus_tree = {
 		y = 3
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			# tnoh 법안이 된다: 원래 효과는 TFRKPHN_bl_pass_3 로 옮겼다
 			hidden_effect = { country_event = { id = tfrkphn.516 days = 3 } }	# 유승민 이야기 (yoo_hong_build.py)
-			country_event = tfrkphn.823
-			set_temp_variable = { income_var_temp = 25 }
-			add_income_with_inflation = yes
-			add_ideas = TFRKPHN_corp_tax_cut
+			TFRKPHN_bl_submit_3 = yes
+			effect_tooltip = { TFRKPHN_bl_pass_3 = yes }
 		}
 	}
 
@@ -1356,8 +1362,13 @@ focus_tree = {
 		y = 5
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			country_event = tfrkphn.126
-			TFRKPHN_pw_grant_prosperity = yes
+			# tnoh 청구서가 남으면 빚은 남았다
+			custom_effect_tooltip = TFRKPHN_tnoh_zero_tt
+			if = { limit = { OR = { NOT = { has_country_flag = TFRKPHN_vb_on } check_variable = { TFRKPHN_vb_debt < 15 } } }
+	country_event = tfrkphn.126
+				TFRKPHN_pw_grant_prosperity = yes
+			}
+			else = { country_event = tfrkphn.7387 }
 		}
 	}
 
@@ -1452,9 +1463,9 @@ focus_tree = {
 		y = 6
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			country_event = tfrkphn.804
-			add_war_support = 0.05
-			army_experience = 25
+			# tnoh 법안이 된다: 원래 효과는 TFRKPHN_bl_pass_5 로 옮겼다
+			TFRKPHN_bl_submit_5 = yes
+			effect_tooltip = { TFRKPHN_bl_pass_5 = yes }
 		}
 	}
 
@@ -1493,6 +1504,9 @@ focus_tree = {
 			army_experience = 25
 			navy_experience = 25
 			air_experience = 25
+			# tnoh
+			custom_effect_tooltip = TFRKPHN_tnoh_gn_up5_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_gn_voice = 5 } TFRKPHN_gn_refresh = yes }
 		}
 	}
 
@@ -1630,12 +1644,10 @@ focus_tree = {
 		y = 6
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			# tnoh 법안이 된다: 원래 효과는 TFRKPHN_bl_pass_4 로 옮겼다
 			hidden_effect = { country_event = { id = tfrkphn.515 days = 3 } }	# 유승민 이야기 (yoo_hong_build.py)
-			country_event = tfrkphn.809
-			set_temp_variable = { TFRKPHN_dev_tmp = 0.005 }
-			custom_effect_tooltip = TFRKPHN_dev_m_pov_up_tt
-			hidden_effect = { add_to_variable = { TFRKPHN_dev_m_pov = 0.005 } TFRKPHN_dev_monthly_ensure = yes }
-			add_stability = 0.03
+			TFRKPHN_bl_submit_4 = yes
+			effect_tooltip = { TFRKPHN_bl_pass_4 = yes }
 		}
 	}
 
@@ -1666,11 +1678,16 @@ focus_tree = {
 		y = 7
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			country_event = tfrkphn.811
-			set_temp_variable = { income_var_temp = 30 }
-			add_income_with_inflation = yes
-			add_stability = 0.05
-			add_political_power = 100
+			# tnoh 청구서가 남으면 G7의 문턱
+			custom_effect_tooltip = TFRKPHN_tnoh_g7_tt
+			if = { limit = { OR = { NOT = { has_country_flag = TFRKPHN_vb_on } AND = { check_variable = { TFRKPHN_vb_debt < 40 } check_variable = { TFRKPHN_vb_price < 40 } check_variable = { TFRKPHN_vb_cn < 40 } } } }
+	country_event = tfrkphn.811
+				set_temp_variable = { income_var_temp = 30 }
+				add_income_with_inflation = yes
+				add_stability = 0.05
+				add_political_power = 100
+			}
+			else = { country_event = tfrkphn.7386 }
 		}
 	}
 

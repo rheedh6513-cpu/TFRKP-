@@ -1,0 +1,73 @@
+# [안내] 홍준표 승전 루트 TNO식 장치 (사용자 2026-12-03 0시: TNO 브라질처럼). tnoh/build.py 가 만든다.
+defined_text = {
+	name = TFRKPHN_bl_name
+	text = { trigger = { check_variable = { TFRKPHN_bl_cur = 1 } } localization_key = TFRKPHN_bl_name_1 }
+	text = { trigger = { check_variable = { TFRKPHN_bl_cur = 2 } } localization_key = TFRKPHN_bl_name_2 }
+	text = { trigger = { check_variable = { TFRKPHN_bl_cur = 3 } } localization_key = TFRKPHN_bl_name_3 }
+	text = { trigger = { check_variable = { TFRKPHN_bl_cur = 4 } } localization_key = TFRKPHN_bl_name_4 }
+	text = { trigger = { check_variable = { TFRKPHN_bl_cur = 5 } } localization_key = TFRKPHN_bl_name_5 }
+	text = { localization_key = TFRKPHN_bl_name_0 }
+}
+defined_text = {
+	name = TFRKPHN_pq_status
+	text = { trigger = { check_variable = { TFRKPHN_pq_rel > 84.5 } } localization_key = TFRKPHN_pq_status_1 }
+	text = { trigger = { check_variable = { TFRKPHN_pq_rel > 64.5 } } localization_key = TFRKPHN_pq_status_2 }
+	text = { trigger = { check_variable = { TFRKPHN_pq_rel > 44.5 } } localization_key = TFRKPHN_pq_status_3 }
+	text = { trigger = { check_variable = { TFRKPHN_pq_rel > 29.5 } } localization_key = TFRKPHN_pq_status_4 }
+	text = { trigger = { check_variable = { TFRKPHN_pq_rel > 19.5 } } localization_key = TFRKPHN_pq_status_5 }
+	text = { localization_key = TFRKPHN_pq_status_6 }
+}
+defined_text = {
+	name = TFRKPHN_pq_dom
+	text = { trigger = { check_variable = { TFRKPHN_pq_bal < 35 } } localization_key = TFRKPHN_pq_dom_hong }
+	text = { trigger = { check_variable = { TFRKPHN_pq_bal > 65 } } localization_key = TFRKPHN_pq_dom_lee }
+	text = { localization_key = TFRKPHN_pq_dom_mid }
+}
+defined_text = {
+	name = TFRKPHN_pq_rot1_t
+	text = { trigger = { check_variable = { TFRKPHN_pq_i1 = 0 } } localization_key = TFRKPHN_pq_rot1_0_t }
+	text = { trigger = { check_variable = { TFRKPHN_pq_i1 = 1 } } localization_key = TFRKPHN_pq_rot1_1_t }
+	text = { trigger = { check_variable = { TFRKPHN_pq_i1 = 2 } } localization_key = TFRKPHN_pq_rot1_2_t }
+	text = { trigger = { check_variable = { TFRKPHN_pq_i1 = 3 } } localization_key = TFRKPHN_pq_rot1_3_t }
+	text = { localization_key = TFRKPHN_pq_rot1_0_t }
+}
+defined_text = {
+	name = TFRKPHN_pq_rot1_d
+	text = { trigger = { check_variable = { TFRKPHN_pq_i1 = 0 } } localization_key = TFRKPHN_pq_rot1_0_d }
+	text = { trigger = { check_variable = { TFRKPHN_pq_i1 = 1 } } localization_key = TFRKPHN_pq_rot1_1_d }
+	text = { trigger = { check_variable = { TFRKPHN_pq_i1 = 2 } } localization_key = TFRKPHN_pq_rot1_2_d }
+	text = { trigger = { check_variable = { TFRKPHN_pq_i1 = 3 } } localization_key = TFRKPHN_pq_rot1_3_d }
+	text = { localization_key = TFRKPHN_pq_rot1_0_d }
+}
+defined_text = {
+	name = TFRKPHN_pq_rot2_t
+	text = { trigger = { check_variable = { TFRKPHN_pq_i2 = 0 } } localization_key = TFRKPHN_pq_rot2_0_t }
+	text = { trigger = { check_variable = { TFRKPHN_pq_i2 = 1 } } localization_key = TFRKPHN_pq_rot2_1_t }
+	text = { trigger = { check_variable = { TFRKPHN_pq_i2 = 2 } } localization_key = TFRKPHN_pq_rot2_2_t }
+	text = { trigger = { check_variable = { TFRKPHN_pq_i2 = 3 } } localization_key = TFRKPHN_pq_rot2_3_t }
+	text = { localization_key = TFRKPHN_pq_rot2_0_t }
+}
+defined_text = {
+	name = TFRKPHN_pq_rot2_d
+	text = { trigger = { check_variable = { TFRKPHN_pq_i2 = 0 } } localization_key = TFRKPHN_pq_rot2_0_d }
+	text = { trigger = { check_variable = { TFRKPHN_pq_i2 = 1 } } localization_key = TFRKPHN_pq_rot2_1_d }
+	text = { trigger = { check_variable = { TFRKPHN_pq_i2 = 2 } } localization_key = TFRKPHN_pq_rot2_2_d }
+	text = { trigger = { check_variable = { TFRKPHN_pq_i2 = 3 } } localization_key = TFRKPHN_pq_rot2_3_d }
+	text = { localization_key = TFRKPHN_pq_rot2_0_d }
+}
+defined_text = {
+	name = TFRKPHN_pq_rot3_t
+	text = { trigger = { check_variable = { TFRKPHN_pq_i3 = 0 } } localization_key = TFRKPHN_pq_rot3_0_t }
+	text = { trigger = { check_variable = { TFRKPHN_pq_i3 = 1 } } localization_key = TFRKPHN_pq_rot3_1_t }
+	text = { trigger = { check_variable = { TFRKPHN_pq_i3 = 2 } } localization_key = TFRKPHN_pq_rot3_2_t }
+	text = { trigger = { check_variable = { TFRKPHN_pq_i3 = 3 } } localization_key = TFRKPHN_pq_rot3_3_t }
+	text = { localization_key = TFRKPHN_pq_rot3_0_t }
+}
+defined_text = {
+	name = TFRKPHN_pq_rot3_d
+	text = { trigger = { check_variable = { TFRKPHN_pq_i3 = 0 } } localization_key = TFRKPHN_pq_rot3_0_d }
+	text = { trigger = { check_variable = { TFRKPHN_pq_i3 = 1 } } localization_key = TFRKPHN_pq_rot3_1_d }
+	text = { trigger = { check_variable = { TFRKPHN_pq_i3 = 2 } } localization_key = TFRKPHN_pq_rot3_2_d }
+	text = { trigger = { check_variable = { TFRKPHN_pq_i3 = 3 } } localization_key = TFRKPHN_pq_rot3_3_d }
+	text = { localization_key = TFRKPHN_pq_rot3_0_d }
+}

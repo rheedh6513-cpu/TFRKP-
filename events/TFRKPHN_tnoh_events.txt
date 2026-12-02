@@ -1,0 +1,227 @@
+# [안내] 홍준표 승전 루트 TNO식 장치의 사건 (2026-12-03). 글은 Claude 가 쓴 글. tnoh/events.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7380
+	title = tfrkphn.7380.t
+	desc = tfrkphn.7380.d
+	picture = GFX_TFRKPHN_cabinet
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7380.a
+		custom_effect_tooltip = TFRKPHN_tnoh_bill_tt
+	}
+}
+country_event = {
+	id = tfrkphn.7381
+	title = tfrkphn.7381.t
+	desc = tfrkphn.7381.d
+	picture = GFX_TFRKPHN_lee_in_je
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7381.a
+		add_stability = -0.02
+		custom_effect_tooltip = TFRKPHN_tnoh_lee_out_tt
+		remove_ideas = TFRKPHN_lee_in_je_HM
+		hidden_effect = { set_country_flag = TFRKPHN_pq_lee_out clr_country_flag = TFRKPHN_pq_on remove_dynamic_modifier = { modifier = TFRKPHN_pq_mod } }
+	}
+	option = {
+		name = tfrkphn.7381.b
+		add_political_power = -100
+		custom_effect_tooltip = TFRKPHN_tnoh_pq_r30b10_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_pq_rel = 30 } add_to_variable = { TFRKPHN_pq_bal = 10 } TFRKPHN_pq_refresh = yes }
+	}
+}
+country_event = {
+	id = tfrkphn.7382
+	title = tfrkphn.7382.t
+	desc = tfrkphn.7382.d
+	picture = GFX_TFRKPHN_hong_press
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7382.a
+		custom_effect_tooltip = TFRKPHN_tnoh_lee_heir_tt
+		hidden_effect = { set_country_flag = TFRKPHN_pq_lee_heir add_to_variable = { TFRKPHN_pq_rel = 10 } TFRKPHN_pq_refresh = yes }
+	}
+	option = {
+		name = tfrkphn.7382.b
+		add_political_power = 50
+		custom_effect_tooltip = TFRKPHN_tnoh_pq_b20r15_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_pq_bal = -20 } add_to_variable = { TFRKPHN_pq_rel = -15 } TFRKPHN_pq_refresh = yes }
+	}
+}
+country_event = {
+	id = tfrkphn.7383
+	title = tfrkphn.7383.t
+	desc = tfrkphn.7383.d
+	picture = GFX_TFRKPHN_amend_assembly
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7383.a
+		add_political_power = -50
+		custom_effect_tooltip = TFRKPHN_tnoh_pq_b20_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_pq_bal = 20 } TFRKPHN_pq_refresh = yes }
+	}
+	option = {
+		name = tfrkphn.7383.b
+		add_stability = 0.01
+		custom_effect_tooltip = TFRKPHN_tnoh_pq_r10_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_pq_rel = -10 } TFRKPHN_pq_refresh = yes }
+	}
+}
+country_event = {
+	id = tfrkphn.7384
+	title = tfrkphn.7384.t
+	desc = tfrkphn.7384.d
+	picture = GFX_TFRKPHN_assembly_vote
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7384.a
+		add_political_power = -25
+		custom_effect_tooltip = TFRKPHN_tnoh_bl_fail_tt
+		TFRKPHN_bl_resolve_fail = yes
+	}
+}
+country_event = {
+	id = tfrkphn.7385
+	title = tfrkphn.7385.t
+	desc = tfrkphn.7385.d
+	picture = GFX_TFRKPHN_assembly_vote
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7385.a
+		TFRKPHN_bl_resolve_pass = yes
+	}
+}
+country_event = {
+	id = tfrkphn.7386
+	title = tfrkphn.7386.t
+	desc = tfrkphn.7386.d
+	picture = GFX_TFRKPHN_g7
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7386.a
+		add_stability = 0.02
+		add_political_power = 50
+	}
+}
+country_event = {
+	id = tfrkphn.7387
+	title = tfrkphn.7387.t
+	desc = tfrkphn.7387.d
+	picture = GFX_TFRKPHN_prod_plan
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7387.a
+		add_political_power = 25
+		custom_effect_tooltip = TFRKPHN_tnoh_debt_m10_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_vb_debt = -10 } TFRKPHN_vb_refresh = yes }
+	}
+}
+country_event = {
+	id = tfrkphn.7388
+	title = tfrkphn.7388.t
+	desc = tfrkphn.7388.d
+	picture = GFX_TFRKPHN_general_strike
+	is_triggered_only = yes
+	fire_only_once = yes
+	immediate = { hidden_effect = { set_country_flag = TFRKPHN_gs_on set_variable = { TFRKPHN_gs_power = 60 } set_variable = { TFRKPHN_gs_heat = 55 } set_variable = { TFRKPHN_gs_days = 0 } set_variable = { TFRKPHN_gs_tick = 0 } add_dynamic_modifier = { modifier = TFRKPHN_gs_mod } TFRKPHN_gs_refresh = yes } }
+	option = {
+		name = tfrkphn.7388.a
+		custom_effect_tooltip = TFRKPHN_tnoh_gs_start_tt
+	}
+}
+country_event = {
+	id = tfrkphn.7389
+	title = tfrkphn.7389.t
+	desc = tfrkphn.7389.d
+	picture = GFX_TFRKPHN_ulsan_factory
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7389.a
+		add_stability = 0.05
+		add_political_power = 50
+		add_dynamic_modifier = { modifier = TFRKPHN_gs_deal days = 365 }
+	}
+}
+country_event = {
+	id = tfrkphn.7390
+	title = tfrkphn.7390.t
+	desc = tfrkphn.7390.d
+	picture = GFX_TFRKPHN_ulsan_factory
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7390.a
+		add_stability = -0.05
+		add_dynamic_modifier = { modifier = TFRKPHN_gs_stall days = 365 }
+		if = { limit = { has_country_flag = TFRKPHN_vb_on } custom_effect_tooltip = TFRKPHN_tnoh_debt_p10_tt hidden_effect = { add_to_variable = { TFRKPHN_vb_debt = 10 } TFRKPHN_vb_refresh = yes } }
+	}
+}
+country_event = {
+	id = tfrkphn.7391
+	title = tfrkphn.7391.t
+	desc = { text = tfrkphn.7391.d_scar trigger = { check_variable = { TFRKPHN_gs_heat > 59.5 } } }
+	desc = { text = tfrkphn.7391.d trigger = { check_variable = { TFRKPHN_gs_heat < 59.5 } } }
+	picture = GFX_TFRKPHN_angry_rally
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7391.a
+		trigger = { check_variable = { TFRKPHN_gs_heat < 59.5 } }
+		add_political_power = 75
+	}
+	option = {
+		name = tfrkphn.7391.b
+		trigger = { check_variable = { TFRKPHN_gs_heat > 59.5 } }
+		add_stability = -0.03
+		add_dynamic_modifier = { modifier = TFRKPHN_gs_scar days = 365 }
+	}
+}
+country_event = {
+	id = tfrkphn.7392
+	title = tfrkphn.7392.t
+	desc = tfrkphn.7392.d
+	picture = GFX_TFRKPHN_veterans
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7392.a
+		add_stability = 0.02
+		custom_effect_tooltip = TFRKPHN_tnoh_gn_up5_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_gn_voice = 5 } TFRKPHN_gn_refresh = yes }
+	}
+	option = {
+		name = tfrkphn.7392.b
+		add_war_support = -0.03
+		custom_effect_tooltip = TFRKPHN_tnoh_gn_m10_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_gn_voice = -10 } TFRKPHN_gn_refresh = yes }
+	}
+}
+country_event = {
+	id = tfrkphn.7393
+	title = tfrkphn.7393.t
+	desc = tfrkphn.7393.d
+	picture = GFX_TFRKPHN_army_after
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7393.a
+		add_war_support = 0.05
+		add_stability = -0.02
+		custom_effect_tooltip = TFRKPHN_tnoh_gn_ppp_tt
+		hidden_effect = { set_country_flag = TFRKPHN_gn_in_ppp set_temp_variable = { TFRKPHN_pq_d = -10 } TFRKPHN_pq_shift = yes }
+	}
+	option = {
+		name = tfrkphn.7393.b
+		add_stability = -0.03
+		custom_effect_tooltip = TFRKPHN_tnoh_gn_party_tt
+		hidden_effect = { set_country_flag = TFRKPHN_gn_party }
+	}
+}

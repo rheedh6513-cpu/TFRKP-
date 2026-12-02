@@ -540,6 +540,10 @@ if = {
 		limit = { has_country_flag = TFRKPHN_conv_oh }
 		country_event = { id = tfrkphn.702 }
 	}
+	else_if = {	# tnoh 총리가 사표를 냈으면 오세훈
+		limit = { has_country_flag = TFRKPHN_pq_lee_out }
+		country_event = { id = tfrkphn.702 }
+	}
 	else_if = {	# 지지도 50 미만이면 무조건 오세훈 (amend_oh_fix.py)
 		limit = { check_variable = { TFRKPHN_support_avg < 50 } }
 		country_event = { id = tfrkphn.702 }

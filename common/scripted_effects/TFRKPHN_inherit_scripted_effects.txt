@@ -77,6 +77,16 @@ TFRKPHN_wd_inherit = {
 			custom_effect_tooltip = TFRKPHN_inh_wd_4_tt
 			hidden_effect = { add_to_variable = { TFRKPHN_wd_left = -30 } }
 		}
+		if = {	# tnoh 승리의 청구서
+			limit = { has_country_flag = TFRKPHN_vb_on check_variable = { TFRKPHN_vb_debt > 60 } }
+			custom_effect_tooltip = TFRKPHN_tnoh_inh_more_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_wd_left = 20 } }
+		}
+		if = {
+			limit = { has_country_flag = TFRKPHN_vb_on check_variable = { TFRKPHN_vb_debt < 30 } }
+			custom_effect_tooltip = TFRKPHN_tnoh_inh_less_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_wd_left = -20 } }
+		}
 		hidden_effect = {
 			clamp_variable = { var = TFRKPHN_wd_left min = 60 max = 210 }
 			if = { limit = { check_variable = { debt_var < TFRKPHN_wd_left } } set_variable = { TFRKPHN_wd_left = debt_var } round_variable = TFRKPHN_wd_left }

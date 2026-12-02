@@ -1,0 +1,29 @@
+# [안내] 홍준표 승전 루트 TNO식 장치 (사용자 2026-12-03 0시: TNO 브라질처럼). tnoh/build.py 가 만든다.
+TFRKPHN_vb_category = {
+	icon = generic_economy
+	priority = 240
+	allowed = { original_tag = KOR }
+	visible = { has_country_flag = TFRKPHN_vb_on }
+	visible_when_empty = yes
+}
+TFRKPHN_pq_category = {
+	icon = generic_political_actions
+	priority = 239
+	allowed = { original_tag = KOR }
+	visible = { has_country_flag = TFRKPHN_pq_on }
+	visible_when_empty = yes
+}
+TFRKPHN_bl_category = {
+	icon = generic_political_actions
+	priority = 238
+	allowed = { original_tag = KOR }
+	visible = { has_country_flag = TFRKPHN_bl_open has_country_flag = TFRKP_HN_hong_president }
+	visible_when_empty = yes
+}
+TFRKPHN_gs_category = {
+	icon = generic_civil_support
+	priority = 237
+	allowed = { original_tag = KOR }
+	visible = { has_country_flag = TFRKPHN_gs_on }
+	visible_when_empty = yes
+}
