@@ -219,6 +219,7 @@ focus_tree = {
 			TFRKPHN_lij_tire_focus = yes
 			add_to_variable = { TFRKPHN_lee_cg = -0.01 } add_to_variable = { TFRKPHN_lee_pers = 0.01 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_b2_tt	# 버프 (buff_build.py)
 			hidden_effect = { country_event = { id = tfrkphn.477 } }
+			hidden_effect = { country_event = { id = tfrkphn.876 days = 1 } }	# 이야기 「민주노총 조합원이 이인제를 찍은 까닭」. 불러 주는 곳이 없었다 (2026-12-02 고침)
 			hidden_effect = { country_event = { id = tfrkphn.276 days = 3 } }
 			# 일자리 대타협 탭의 일자리 수가 오른다
 			custom_effect_tooltip = TFRKPHN_job_focus_5_tt
@@ -937,6 +938,7 @@ focus_tree = {
 		completion_reward = {
 			TFRKPHN_lij_tire_focus = yes
 			country_event = { id = tfrkphn.562 }
+			hidden_effect = { country_event = { id = tfrkphn.591 days = 10 } }	# 정청래 이야기 「당원의 선택」. 불러 주는 곳이 없어 한 번도 뜨지 않았다 (2026-12-02 고침)
 			hidden_effect = { scoped_play_song = "one_minute_of_silence" scoped_play_song = "TFRKP_TFRKPHN_FINISH_LINE" }	# 사용자가 준 곡 (music_add.py)
 		}
 	}

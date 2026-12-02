@@ -5,6 +5,7 @@ add_namespace = tfrkphn
 # 긴 글의 앞 장들. 마지막 선택지가 원래 이벤트 tfrkphn.542을 부른다 (hongkp_build.py)
 country_event = {
 	id = tfrkphn.942
+	fire_only_once = yes	# 합치기 전 뒷 장에 있던 한 번만 조건 (2026-12-02)
 	title = tfrkphn.542.t
 	desc = tfrkphn.942.merged	# 뒷 장 tfrkphn.542 를 합침
 	picture = GFX_TFRKPHN_partial_wage

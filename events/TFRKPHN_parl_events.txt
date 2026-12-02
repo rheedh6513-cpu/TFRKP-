@@ -67,7 +67,7 @@ country_event = {
 		ai_chance = { base = 10 }
 	}
 	option = {
-		name = tfrkphn.7135.d
+		name = tfrkphn.7135.opt_d	# .d 는 본문 키와 겹쳐 선택지에 본문이 나왔다 (2026-12-02 고침)
 		trigger = { check_variable = { TFRKPHN_parl_s3 < 150.5 } check_variable = { TFRKPHN_parl_s4 > 0.5 } check_variable = { TFRKPHN_parl_s34 > 150.5 } check_variable = { TFRKPHN_parl_s3 > TFRKPHN_parl_s4 } }
 		custom_effect_tooltip = TFRKPHN_parl_gov_4_tt
 		hidden_effect = { TFRKPHN_parl_gov_4 = yes }
