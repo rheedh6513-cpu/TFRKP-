@@ -1,0 +1,27 @@
+# [안내] 심상정 루트 국방개혁 (사용자 2026-12-02 21시 33분 설계). 이름과 효과는 사용자 설계, 정치력 값은 임시.
+# 과제 하나를 마칠 때마다 부른다. 일곱 개를 모두 마치면 개혁 통과 (바위 한 칸).
+TFRKPHN_sim_def_step = {
+	add_to_variable = { TFRKPHN_sim_def_n = 1 }
+	clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 }
+	clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 }
+	TFRKPHN_sim_seats_calc = yes
+	if = { limit = { check_variable = { TFRKPHN_sim_def_n > 6.5 } }
+		custom_effect_tooltip = TFRKPHN_sim_rock_up_tt
+		TFRKPHN_sim_rf_pace = yes
+		set_country_flag = TFRKPHN_sim_def_passed
+		clr_country_flag = TFRKPHN_sim_rf_running
+		add_to_variable = { TFRKPHN_sim_rock = 1 }
+		clamp_variable = { var = TFRKPHN_sim_rock min = 0 max = 10 }
+		set_variable = { TFRKPHN_sim_rock_f = TFRKPHN_sim_rock }
+		add_to_variable = { TFRKPHN_sim_rock_f = 1 }
+	}
+}
+# 협력 의원 3석 줄이기: 확보 의석 = 정의당 의석 + 민주당 의석 x 협력도/100 이므로 협력도를 300/민주당 의석만큼 낮춘다
+TFRKPHN_sim_dem_minus3 = {
+	if = { limit = { has_variable = KOR_NatAsm_DP_seats check_variable = { KOR_NatAsm_DP_seats > 0 } }
+		set_temp_variable = { TFRKPHN_sim_t = 300 } divide_temp_variable = { TFRKPHN_sim_t = KOR_NatAsm_DP_seats }
+		subtract_from_variable = { TFRKPHN_sim_dem = TFRKPHN_sim_t }
+	}
+	else = { add_to_variable = { TFRKPHN_sim_dem = -3 } }
+	clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 }
+}

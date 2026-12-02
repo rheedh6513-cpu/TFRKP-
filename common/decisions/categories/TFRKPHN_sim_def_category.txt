@@ -1,0 +1,7 @@
+# [안내] 심상정 루트 국방개혁 (사용자 2026-12-02 21시 33분 설계). 이름과 효과는 사용자 설계, 정치력 값은 임시.
+TFRKPHN_sim_def_category = {
+	icon = generic_political_actions
+	priority = 226
+	allowed = { original_tag = KOR }
+	visible = { has_country_flag = TFRKPHN_sim_def_open NOT = { has_country_flag = TFRKPHN_sim_def_passed } }
+}
