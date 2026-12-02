@@ -1,0 +1,15 @@
+# [안내] 심상정 루트 2026 지방선거 개각 (사용자 2026-12-02 21시 54분): 강은미, 권영국이 지선 출마로 장관직을 내려놓으면 정태인(경제), 배진교(내무)가 맡는다. 사진은 자리 그림.
+leader_traits = {
+	# 정태인 (참여정부 국민경제비서관, 칼 폴라니 사회경제연구소장)
+	TFRKPHN_trait_polanyi_economist = {
+		random = no
+		consumer_goods_factor = -0.02
+		political_power_factor = 0.03
+	}
+	# 배진교 (인천 남동구청장, 정의당 원내대표)
+	TFRKPHN_trait_jp_district_floor = {
+		random = no
+		stability_factor = 0.02
+		production_speed_buildings_factor = 0.03
+	}
+}
