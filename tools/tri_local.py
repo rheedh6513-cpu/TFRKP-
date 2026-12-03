@@ -25,6 +25,10 @@ A_AHN = {1: '금태섭', 2: '이언주', 3: '유승민', 4: '문병호', 7: '권
 JP_SEATS_SIM = set(JP) | {3, 15}	# 심상정 줄기에서 정의당 이름표
 JP_SEATS_AHN = {7, 16, 17}
 U = {3: '조원진', 15: '김재원'}
+# 단일화로 한 쪽이 물러난 자리에 들어오는 지역의 무소속 거물 (2026-12-03 사용자 "지역 정치인으로", 부산은 "한동훈")
+IND = {1: '김영배', 2: '한동훈', 3: '권영진', 4: '안상수', 6: '박성효', 7: '박맹우', 8: '이춘희', 9: '염태영', 10: '최문순',
+       11: '이시종', 12: '양승조', 13: '송하진', 14: '박광태', 15: '김관용', 16: '허성무', 17: '우근민'}
+GRAY = (140, 140, 148)
 # 연합 후보 얼굴: 자리 -> (그림 이름, 그림 파일, 안철수 줄기에서만인가)
 # 연합 후보 얼굴: (자리, 그림 이름, 그림 파일, 줄기 'ahn' / 'sim' / 'both')
 K = 'gfx/leaders/KOR/TFRKPHN_'
@@ -60,11 +64,12 @@ def pics():
         p = R + G + f'TFRKPHN_l6_r{n}.png'
         im = Image.open(p).convert('RGBA')
         fw = FW[n]; nf = im.width // fw	# 칸 너비는 고정값으로 본다 (칸 수를 나눗셈으로 짐작하면 336처럼 12와 14로 모두 나뉘는 그림이 틀린다)
-        if nf == 14: continue
+        if nf == 15: continue
         src = im.crop((6 * fw, 0, 7 * fw, im.height))
-        out = Image.new('RGBA', (fw * 14, im.height)); out.paste(im, (0, 0))
+        out = Image.new('RGBA', (fw * 15, im.height)); out.paste(im, (0, 0))
         if nf == 12: out.paste(recolor(src, PURPLE), (fw * 12, 0))
-        out.paste(recolor(src, ORANGE), (fw * 13, 0))
+        if nf <= 13: out.paste(recolor(src, ORANGE), (fw * 13, 0))
+        out.paste(recolor(src, GRAY), (fw * 14, 0))	# 15번째 칸: 무소속
         out.save(p)
     p = R + G + 'TFRKPHN_l6_stripe.png'
     im = Image.open(p).convert('RGBA')
@@ -136,7 +141,7 @@ def gui_add():
     for n, k, f, ahn in FACE_A:
         L.append(f'\t\ticonType = {{ name = "TFRKPHN_jt_pA{n}{k}" position = {{ x = 584 y = 124 }} spriteType = "GFX_TFRKPHN_jt_face_{k}" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioA" }}')
     for i, s_ in enumerate('ABC'):
-        L.append(f'\t\tinstantTextBoxType = {{ name = "TFRKPHN_jt_x{s_}" position = {{ x = {584 + i * 136} y = 150 }} text = "TFRKPHN_jt_xtxt" font = "hoi_16mbs" format = centre maxWidth = 60 maxHeight = 40 alwaystransparent = yes }}')
+        L.append(f'\t\ticonType = {{ name = "TFRKPHN_jt_x{s_}" position = {{ x = {584 + i * 136} y = 124 }} spriteType = "GFX_TFRKPHN_l6_noface" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioI" }}')
     L.append('\t\ticonType = { name = "TFRKPHN_jt_ringU" position = { x = 853 y = 121 } spriteType = "GFX_TFRKPHN_jt_ring_u" alwaystransparent = yes }')
     L.append('\t\ticonType = { name = "TFRKPHN_jt_pA" position = { x = 584 y = 124 } spriteType = "GFX_TFRKPHN_l6_noface" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioA" }')
     for n in SEATS:
@@ -220,13 +225,14 @@ TFRKPHN_jt_uni_d = {
 ''' + per_seat(lambda n: f'''	if = {{ limit = {{ NOT = {{ has_country_flag = TFRKPHN_jt_cons{n} }}{" has_focus_tree = TFRKPHN_sim_tree" if n in D_NO_AHN else ""} }}
 		set_temp_variable = {{ jt_o = 100 }} subtract_from_temp_variable = {{ jt_o = TFRKPHN_l6_v{n} }} subtract_from_temp_variable = {{ jt_o = TFRKPHN_jt_t{n} }}
 		if = {{ limit = {{ check_variable = {{ TFRKPHN_l6_v{n} > jt_o }} }}
-			set_temp_variable = {{ jt_x = jt_o }} multiply_temp_variable = {{ jt_x = 0.7 }} add_to_variable = {{ TFRKPHN_l6_v{n} = jt_x }}
-			set_temp_variable = {{ jt_x = jt_o }} multiply_temp_variable = {{ jt_x = 0.3 }} add_to_variable = {{ TFRKPHN_jt_t{n} = jt_x }}
+			set_temp_variable = {{ jt_x = jt_o }} multiply_temp_variable = {{ jt_x = 0.5 }} subtract_from_temp_variable = {{ jt_x = 3 }} add_to_variable = {{ TFRKPHN_l6_v{n} = jt_x }}
+			set_temp_variable = {{ jt_x = jt_o }} multiply_temp_variable = {{ jt_x = 0.2 }} subtract_from_temp_variable = {{ jt_x = 3 }} add_to_variable = {{ TFRKPHN_jt_t{n} = jt_x }}
 			set_variable = {{ TFRKPHN_jt_x{n} = 3 }}
 		}}
 		else = {{
-			set_temp_variable = {{ jt_x = TFRKPHN_l6_v{n} }} multiply_temp_variable = {{ jt_x = 0.3 }} add_to_variable = {{ TFRKPHN_jt_t{n} = jt_x }}
-			set_variable = {{ TFRKPHN_l6_v{n} = 0 }} add_to_variable = {{ TFRKPHN_jt_uout = 1 }}
+			set_temp_variable = {{ jt_x = TFRKPHN_l6_v{n} }} multiply_temp_variable = {{ jt_x = 0.2 }} subtract_from_temp_variable = {{ jt_x = 3 }} add_to_variable = {{ TFRKPHN_jt_t{n} = jt_x }}
+			set_temp_variable = {{ jt_x = TFRKPHN_l6_v{n} }} multiply_temp_variable = {{ jt_x = 0.3 }} add_to_temp_variable = {{ jt_x = 6 }}
+			set_variable = {{ TFRKPHN_l6_v{n} = jt_x }} add_to_variable = {{ TFRKPHN_jt_uout = 1 }}
 			set_variable = {{ TFRKPHN_jt_x{n} = 1 }}
 		}}
 		round_variable = TFRKPHN_l6_v{n} round_variable = TFRKPHN_jt_t{n}
@@ -238,12 +244,14 @@ TFRKPHN_jt_uni_d = {
 TFRKPHN_jt_uni_p = {
 	set_variable = { TFRKPHN_jt_uout = 0 }
 ''' + per_seat(lambda n: '' if n in P_NO_AHN else f'''	if = {{ limit = {{ check_variable = {{ TFRKPHN_l6_v{n} > TFRKPHN_jt_t{n} }} }}
-		set_temp_variable = {{ jt_x = TFRKPHN_jt_t{n} }} multiply_temp_variable = {{ jt_x = 0.7 }} add_to_variable = {{ TFRKPHN_l6_v{n} = jt_x }}
-		set_variable = {{ TFRKPHN_jt_t{n} = 0 }} set_variable = {{ TFRKPHN_jt_x{n} = 2 }}
+		set_temp_variable = {{ jt_x = TFRKPHN_jt_t{n} }} multiply_temp_variable = {{ jt_x = 0.5 }} subtract_from_temp_variable = {{ jt_x = 3 }} add_to_variable = {{ TFRKPHN_l6_v{n} = jt_x }}
+		set_temp_variable = {{ jt_x = TFRKPHN_jt_t{n} }} multiply_temp_variable = {{ jt_x = 0.3 }} add_to_temp_variable = {{ jt_x = 6 }}
+		set_variable = {{ TFRKPHN_jt_t{n} = jt_x }} set_variable = {{ TFRKPHN_jt_x{n} = 2 }}
 	}}
 	else = {{
-		set_temp_variable = {{ jt_x = TFRKPHN_l6_v{n} }} multiply_temp_variable = {{ jt_x = 0.7 }} add_to_variable = {{ TFRKPHN_jt_t{n} = jt_x }}
-		set_variable = {{ TFRKPHN_l6_v{n} = 0 }} add_to_variable = {{ TFRKPHN_jt_uout = 1 }} set_variable = {{ TFRKPHN_jt_x{n} = 1 }}
+		set_temp_variable = {{ jt_x = TFRKPHN_l6_v{n} }} multiply_temp_variable = {{ jt_x = 0.5 }} subtract_from_temp_variable = {{ jt_x = 3 }} add_to_variable = {{ TFRKPHN_jt_t{n} = jt_x }}
+		set_temp_variable = {{ jt_x = TFRKPHN_l6_v{n} }} multiply_temp_variable = {{ jt_x = 0.3 }} add_to_temp_variable = {{ jt_x = 6 }}
+		set_variable = {{ TFRKPHN_l6_v{n} = jt_x }} add_to_variable = {{ TFRKPHN_jt_uout = 1 }} set_variable = {{ TFRKPHN_jt_x{n} = 1 }}
 	}}
 	round_variable = TFRKPHN_l6_v{n} round_variable = TFRKPHN_jt_t{n}
 ''') + '''	set_variable = { TFRKPHN_l6_v5 = TFRKPHN_l6_v14 } set_variable = { TFRKPHN_jt_t5 = TFRKPHN_jt_t14 }
@@ -252,12 +260,9 @@ TFRKPHN_jt_uni_p = {
 # 기존 계산(TFRKPHN_l6_draw) 끝에 불린다: 열여섯 곳의 땅 색, 띠 색, 판세 수를 다시 셈한다
 TFRKPHN_jt_draw = {
 	set_variable = { TFRKPHN_l6_cr = 0 } set_variable = { TFRKPHN_l6_cg = 0 } set_variable = { TFRKPHN_l6_cb = 0 } set_variable = { TFRKPHN_l6_ct = 0 } set_variable = { TFRKPHN_l6_cu = 0 } set_variable = { TFRKPHN_jt_scons = 0 }
-	set_variable = { TFRKPHN_jt_sx = 0 } set_variable = { TFRKPHN_l6_xsel = 0 }	# 고른 자리에서 단일화로 물러난 쪽 (1 연합, 2 국민의힘, 3 민주당). 연합이 물러난 자리는 상황실 행동이 막힌다
+	set_variable = { TFRKPHN_jt_sx = 0 } set_variable = { TFRKPHN_l6_xsel = 0 }	# 고른 자리에서 단일화로 물러나 무소속 거물이 들어온 칸 (1 연합, 2 국민의힘, 3 민주당). 연합이 물러난 자리는 상황실 행동이 막힌다
 	set_variable = { TFRKPHN_jt_t5 = TFRKPHN_jt_t14 }
 ''' + per_seat(lambda n: f'''	clamp_variable = {{ var = TFRKPHN_jt_t{n} min = 0 max = 80 }}
-	if = {{ limit = {{ check_variable = {{ TFRKPHN_jt_x{n} = 1 }} }} set_variable = {{ TFRKPHN_l6_v{n} = 0 }} }}
-	else_if = {{ limit = {{ check_variable = {{ TFRKPHN_jt_x{n} = 2 }} }} set_variable = {{ TFRKPHN_jt_t{n} = 0 }} }}
-	else_if = {{ limit = {{ check_variable = {{ TFRKPHN_jt_x{n} = 3 }} }} set_variable = {{ TFRKPHN_l6_v{n} = 100 }} subtract_from_variable = {{ TFRKPHN_l6_v{n} = TFRKPHN_jt_t{n} }} }}
 	set_variable = {{ TFRKPHN_jt_o{n} = 100 }} subtract_from_variable = {{ TFRKPHN_jt_o{n} = TFRKPHN_l6_v{n} }} subtract_from_variable = {{ TFRKPHN_jt_o{n} = TFRKPHN_jt_t{n} }}
 	if = {{ limit = {{ check_variable = {{ TFRKPHN_jt_o{n} < 0 }} }} add_to_variable = {{ TFRKPHN_jt_t{n} = TFRKPHN_jt_o{n} }} set_variable = {{ TFRKPHN_jt_o{n} = 0 }} }}
 	if = {{ limit = {{ NOT = {{ check_variable = {{ TFRKPHN_jt_t{n} > TFRKPHN_l6_v{n} }} }} NOT = {{ check_variable = {{ TFRKPHN_jt_o{n} > TFRKPHN_l6_v{n} }} }} }}
@@ -280,7 +285,8 @@ TFRKPHN_jt_draw = {
 		set_variable = {{ TFRKPHN_l6_f{n} = 6 }} subtract_from_variable = {{ TFRKPHN_l6_f{n} = jt_k }}
 		if = {{ limit = {{ has_country_flag = TFRKPHN_jt_cons{n} }} set_variable = {{ TFRKPHN_l6_f{n} = 13 }} }}
 	}}
-	if = {{ limit = {{ check_variable = {{ jt_g < 2.5 }} }} set_variable = {{ TFRKPHN_l6_c{n} = 2 }} add_to_variable = {{ TFRKPHN_l6_cg = 1 }} }}
+	if = {{ limit = {{ check_variable = {{ TFRKPHN_jt_x{n} = TFRKPHN_jt_w{n} }} }} set_variable = {{ TFRKPHN_l6_f{n} = 15 }} set_variable = {{ TFRKPHN_l6_c{n} = 2 }} }}	# 무소속 거물이 앞선다
+	else_if = {{ limit = {{ check_variable = {{ jt_g < 2.5 }} }} set_variable = {{ TFRKPHN_l6_c{n} = 2 }} add_to_variable = {{ TFRKPHN_l6_cg = 1 }} }}
 	else_if = {{ limit = {{ check_variable = {{ TFRKPHN_jt_w{n} = 1 }} }} set_variable = {{ TFRKPHN_l6_c{n} = 5 }} add_to_variable = {{ TFRKPHN_l6_ct = 1 }} }}
 	else_if = {{ limit = {{ check_variable = {{ TFRKPHN_jt_w{n} = 2 }} }} set_variable = {{ TFRKPHN_l6_c{n} = 1 }} add_to_variable = {{ TFRKPHN_l6_cr = 1 }} }}
 	else_if = {{ limit = {{ has_country_flag = TFRKPHN_jt_cons{n} }} set_variable = {{ TFRKPHN_l6_c{n} = 4 }} add_to_variable = {{ TFRKPHN_l6_cu = 1 }} }}
@@ -300,8 +306,9 @@ TFRKPHN_jt_count = {
 	set_country_flag = TFRKPHN_l6_done
 	clr_country_flag = TFRKPHN_l6_on
 	TFRKPHN_l6_draw = yes
-	set_variable = { TFRKPHN_jt_wa = 0 } set_variable = { TFRKPHN_jt_wp = 0 } set_variable = { TFRKPHN_jt_wd = 0 } set_variable = { TFRKPHN_jt_wu = 0 }
-''' + per_seat(lambda n: f'''	if = {{ limit = {{ check_variable = {{ TFRKPHN_jt_w{n} = 1 }} }} set_country_flag = TFRKPHN_jt_w{n}_a add_to_variable = {{ TFRKPHN_jt_wa = 1 }} }}
+	set_variable = { TFRKPHN_jt_wa = 0 } set_variable = { TFRKPHN_jt_wp = 0 } set_variable = { TFRKPHN_jt_wd = 0 } set_variable = { TFRKPHN_jt_wu = 0 } set_variable = { TFRKPHN_jt_wi = 0 }
+''' + per_seat(lambda n: f'''	if = {{ limit = {{ check_variable = {{ TFRKPHN_jt_x{n} = TFRKPHN_jt_w{n} }} }} set_country_flag = TFRKPHN_jt_w{n}_i add_to_variable = {{ TFRKPHN_jt_wi = 1 }} }}
+	else_if = {{ limit = {{ check_variable = {{ TFRKPHN_jt_w{n} = 1 }} }} set_country_flag = TFRKPHN_jt_w{n}_a add_to_variable = {{ TFRKPHN_jt_wa = 1 }} }}
 	else_if = {{ limit = {{ check_variable = {{ TFRKPHN_jt_w{n} = 2 }} }} set_country_flag = TFRKPHN_jt_w{n}_p add_to_variable = {{ TFRKPHN_jt_wp = 1 }} }}
 	else_if = {{ limit = {{ has_country_flag = TFRKPHN_jt_cons{n} }} set_country_flag = TFRKPHN_jt_w{n}_u add_to_variable = {{ TFRKPHN_jt_wu = 1 }} }}
 	else = {{ set_country_flag = TFRKPHN_jt_w{n}_d add_to_variable = {{ TFRKPHN_jt_wd = 1 }} }}
@@ -383,9 +390,13 @@ def names():
 
 def SL():
     s = '# [안내] 제3지대 루트 지방선거 3파전의 글. tools/tri_local.py 가 만든다.\n'
-    s += dt('TFRKPHN_jt_nC_dt', [(f'check_variable = {{ TFRKPHN_jt_scons = 1 }} check_variable = {{ TFRKPHN_l6_sel = {n} }}', f'TFRKPHN_jt_un{n}') for n in U] + [('check_variable = { TFRKPHN_jt_scons = 1 }', 'TFRKPHN_jt_u_name')] + [(f'check_variable = {{ TFRKPHN_l6_sel = {n} }}', f'TFRKPHN_jt_nC{n}') for n in SEATS[:-1]], f'TFRKPHN_jt_nC{SEATS[-1]}')
-    s += dt('TFRKPHN_jt_qC_dt', [('check_variable = { TFRKPHN_jt_scons = 1 }', 'TFRKPHN_jt_u_party')], 'TFRKPHN_jt_d_party')
-    s += dt('TFRKPHN_jt_qA_dt', [(f'has_focus_tree = TFRKPHN_sim_tree check_variable = {{ TFRKPHN_l6_sel = {n} }}', 'TFRKPHN_jt_a_party_sim') for n in sorted(JP_SEATS_SIM)] + [(f'NOT = {{ has_focus_tree = TFRKPHN_sim_tree }} check_variable = {{ TFRKPHN_l6_sel = {n} }}', 'TFRKPHN_jt_a_party_sim') for n in sorted(JP_SEATS_AHN)], 'TFRKPHN_jt_a_party')
+    IX = lambda k: [(f'check_variable = {{ TFRKPHN_jt_sx = {k} }} check_variable = {{ TFRKPHN_l6_sel = {n} }}', f'TFRKPHN_jt_in{n}') for n in IND]
+    s += dt('TFRKPHN_jt_bioI_dt', [(f'check_variable = {{ TFRKPHN_l6_sel = {n} }}', f'TFRKPHN_jt_bi{n}') for n in IND], 'TFRKPHN_jt_i_party')
+    s += dt('TFRKPHN_jt_qB_dt', [('check_variable = { TFRKPHN_jt_sx = 2 }', 'TFRKPHN_jt_i_party')], 'TFRKPHN_jt_p_party')
+    s += dt('TFRKPHN_jt_wi_dt', [('check_variable = { TFRKPHN_jt_wi > 0.5 }', 'TFRKPHN_jt_wi_line')], 'TFRKPHN_empty_rec')
+    s += dt('TFRKPHN_jt_nC_dt', IX(3) + [(f'check_variable = {{ TFRKPHN_jt_scons = 1 }} check_variable = {{ TFRKPHN_l6_sel = {n} }}', f'TFRKPHN_jt_un{n}') for n in U] + [('check_variable = { TFRKPHN_jt_scons = 1 }', 'TFRKPHN_jt_u_name')] + [(f'check_variable = {{ TFRKPHN_l6_sel = {n} }}', f'TFRKPHN_jt_nC{n}') for n in SEATS[:-1]], f'TFRKPHN_jt_nC{SEATS[-1]}')
+    s += dt('TFRKPHN_jt_qC_dt', [('check_variable = { TFRKPHN_jt_sx = 3 }', 'TFRKPHN_jt_i_party'), ('check_variable = { TFRKPHN_jt_scons = 1 }', 'TFRKPHN_jt_u_party')], 'TFRKPHN_jt_d_party')
+    s += dt('TFRKPHN_jt_qA_dt', [('check_variable = { TFRKPHN_jt_sx = 1 }', 'TFRKPHN_jt_i_party')] + [(f'has_focus_tree = TFRKPHN_sim_tree check_variable = {{ TFRKPHN_l6_sel = {n} }}', 'TFRKPHN_jt_a_party_sim') for n in sorted(JP_SEATS_SIM)] + [(f'NOT = {{ has_focus_tree = TFRKPHN_sim_tree }} check_variable = {{ TFRKPHN_l6_sel = {n} }}', 'TFRKPHN_jt_a_party_sim') for n in sorted(JP_SEATS_AHN)], 'TFRKPHN_jt_a_party')
     s += dt('TFRKPHN_jt_bioA_dt', [(f'has_focus_tree = TFRKPHN_sim_tree check_variable = {{ TFRKPHN_l6_sel = {n} }}', f'TFRKPHN_jt_bas{n}') for n in A_SIM] + [(f'check_variable = {{ TFRKPHN_l6_sel = {n} }}', f'TFRKPHN_jt_bah{n}') for n in A_AHN], 'TFRKPHN_jt_a_gen')
     s += dt('TFRKPHN_jt_bioU_dt', [(f'check_variable = {{ TFRKPHN_l6_sel = {n} }}', f'TFRKPHN_jt_bu{n}') for n in U], 'TFRKPHN_jt_u_name')
     s += dt('TFRKPHN_jt_sC_dt', [('check_variable = { TFRKPHN_jt_scons = 1 }', 'TFRKPHN_jt_sC_u')], 'TFRKPHN_jt_sC_d')
@@ -393,8 +404,8 @@ def SL():
     s += dt('TFRKPHN_jt_uni_d_no', [('NOT = { has_focus_tree = TFRKPHN_sim_tree }', 'TFRKPHN_jt_uni_d_no_ahn')], 'TFRKPHN_empty_rec')
     s += dt('TFRKPHN_jt_wu_dt', [('check_variable = { TFRKPHN_jt_wu > 0.5 }', 'TFRKPHN_jt_wu_line')], 'TFRKPHN_empty_rec')
     for k in 'AB':
-        s += dt(f'TFRKPHN_jt_n{k}_dt', [(f'check_variable = {{ TFRKPHN_l6_sel = {n} }}', f'TFRKPHN_jt_n{k}{n}') for n in SEATS[:-1]], f'TFRKPHN_jt_n{k}{SEATS[-1]}')
-    s += dt('TFRKPHN_jt_capt_dt', [('check_variable = { TFRKPHN_jt_sw = 1 }', 'TFRKPHN_jt_capt_a'), ('check_variable = { TFRKPHN_jt_sw = 2 }', 'TFRKPHN_jt_capt_p'), ('check_variable = { TFRKPHN_jt_scons = 1 }', 'TFRKPHN_jt_capt_u')], 'TFRKPHN_jt_capt_d')
+        s += dt(f'TFRKPHN_jt_n{k}_dt', IX('AB'.index(k) + 1) + [(f'check_variable = {{ TFRKPHN_l6_sel = {n} }}', f'TFRKPHN_jt_n{k}{n}') for n in SEATS[:-1]], f'TFRKPHN_jt_n{k}{SEATS[-1]}')
+    s += dt('TFRKPHN_jt_capt_dt', [('check_variable = { TFRKPHN_jt_sx = TFRKPHN_jt_sw }', 'TFRKPHN_jt_capt_i')] + [('check_variable = { TFRKPHN_jt_sw = 1 }', 'TFRKPHN_jt_capt_a'), ('check_variable = { TFRKPHN_jt_sw = 2 }', 'TFRKPHN_jt_capt_p'), ('check_variable = { TFRKPHN_jt_scons = 1 }', 'TFRKPHN_jt_capt_u')], 'TFRKPHN_jt_capt_d')
     s += dt('TFRKPHN_jt_res_dt', [('check_variable = { TFRKPHN_jt_wa > 8.5 }', 'TFRKPHN_jt_res_big'), ('check_variable = { TFRKPHN_jt_wa > 3.5 }', 'TFRKPHN_jt_res_mid')], 'TFRKPHN_jt_res_low')
     # 칩 풍선말: 3지대면 세 사람, 우공 3파전이면 그쪽(1~3), 아니면 원래 글
     for n in range(1, 18):
@@ -419,7 +430,9 @@ def loc():
         T[f'TFRKPHN_jt_chip{n}_tric'] = f'§Y{NAME[n]}§!  §Y3파전§! (국민의힘 우위 지역)\\n§O정의당§! [TFRKPHN_jt_nA{n}_s] [?TFRKPHN_l6_v{n}|0]\\n§R국민의힘§! {T[f"TFRKPHN_jt_nB{n}"]} [?TFRKPHN_jt_t{n}|0]\\n우리공화당 {U.get(n, "우공 후보")} [?TFRKPHN_jt_o{n}|0]\\n누르면 이 자리를 고릅니다.'
         T[f'TFRKPHN_jt_chip{n}_tri'] = f'§Y{NAME[n]}§!  §Y3파전§!\\n§O연합§! [TFRKPHN_jt_nA{n}_s] [?TFRKPHN_l6_v{n}|0]\\n§R국민의힘§! {T[f"TFRKPHN_jt_nB{n}"]} [?TFRKPHN_jt_t{n}|0]\\n§B민주당§! {T[f"TFRKPHN_jt_nC{n}"]} [?TFRKPHN_jt_o{n}|0]\\n누르면 이 자리를 고릅니다.'
     for k in 'ABC': T[f'TFRKPHN_jt_n{k}'] = f'[TFRKPHN_jt_n{k}_dt]'
-    T['TFRKPHN_jt_qA'] = '[TFRKPHN_jt_qA_dt]'; T['TFRKPHN_jt_qB'] = '국민의힘'; T['TFRKPHN_jt_qC'] = '[TFRKPHN_jt_qC_dt]'
+    T['TFRKPHN_jt_qA'] = '[TFRKPHN_jt_qA_dt]'; T['TFRKPHN_jt_qB'] = '[TFRKPHN_jt_qB_dt]'; T['TFRKPHN_jt_i_party'] = '무소속'; T['TFRKPHN_jt_p_party'] = '국민의힘'; T['TFRKPHN_jt_bioI'] = '[TFRKPHN_jt_bioI_dt]'
+    for n, nm in IND.items(): T[f'TFRKPHN_jt_in{n}'] = nm
+    T['TFRKPHN_jt_capt_i'] = '무소속 후보가 앞섭니다'; T['TFRKPHN_jt_wi_line'] = ' 무소속 [?TFRKPHN_jt_wi|0]곳.'; T['TFRKPHN_jt_qC'] = '[TFRKPHN_jt_qC_dt]'
     T['TFRKPHN_jt_a_party'] = '연합'; T['TFRKPHN_jt_a_party_sim'] = '정의당'; T['TFRKPHN_jt_d_party'] = '민주당'; T['TFRKPHN_jt_u_party'] = '우공'; T['TFRKPHN_jt_u_name'] = '우공 후보'
     T['TFRKPHN_jt_sA'] = '§O[?TFRKPHN_jt_sv|0]§!'; T['TFRKPHN_jt_sB'] = '§R[?TFRKPHN_jt_st|0]§!'; T['TFRKPHN_jt_sC'] = '[TFRKPHN_jt_sC_dt]'
     T['TFRKPHN_jt_sC_d'] = '§B[?TFRKPHN_jt_so|0]§!'; T['TFRKPHN_jt_sC_u'] = '[?TFRKPHN_jt_so|0]'
@@ -446,7 +459,7 @@ def loc():
     T['TFRKPHN_jt_bioA'] = '[TFRKPHN_jt_bioA_dt]'; T['TFRKPHN_jt_bioU'] = '[TFRKPHN_jt_bioU_dt]'
     T['TFRKPHN_jt_a_gen'] = '연합 후보'
     T['tfrkphn.7406.t'] = '세 가지 색'
-    T['tfrkphn.7406.d'] = '개표 방송은 세 갈래 막대로 시작됐다. 방송사들은 처음으로 지도를 두 가지가 아니라 세 가지 색으로 칠했다. 날이 밝을 무렵 열여섯 곳의 색이 모두 정해졌다. 연합 [?TFRKPHN_jt_wa|0]곳, 국민의힘 [?TFRKPHN_jt_wp|0]곳, 민주당 [?TFRKPHN_jt_wd|0]곳.[TFRKPHN_jt_wu_dt]\\n\\n[TFRKPHN_jt_res_dt]\\n\\n개표가 끝난 뒤 연합 상황실 벽의 지도에는 주황 스티커가 [?TFRKPHN_jt_wa|0]장 붙었다. 상황실장은 쓰지 않은 스티커를 세어 보다가 상자째 서랍에 넣었다.'
+    T['tfrkphn.7406.d'] = '개표 방송은 세 갈래 막대로 시작됐다. 방송사들은 처음으로 지도를 두 가지가 아니라 세 가지 색으로 칠했다. 날이 밝을 무렵 열여섯 곳의 색이 모두 정해졌다. 연합 [?TFRKPHN_jt_wa|0]곳, 국민의힘 [?TFRKPHN_jt_wp|0]곳, 민주당 [?TFRKPHN_jt_wd|0]곳.[TFRKPHN_jt_wu_dt][TFRKPHN_jt_wi_dt]\\n\\n[TFRKPHN_jt_res_dt]\\n\\n개표가 끝난 뒤 연합 상황실 벽의 지도에는 주황 스티커가 [?TFRKPHN_jt_wa|0]장 붙었다. 상황실장은 쓰지 않은 스티커를 세어 보다가 상자째 서랍에 넣었다.'
     T['TFRKPHN_jt_res_big'] = '연합이 가장 많은 자리를 가져갔다. 두 거대 정당이 나눠 갖던 지도에 처음으로 셋째 색이 가장 넓게 칠해졌다. 양당의 텃밭이라던 곳 몇 군데에서도 주황색이 나왔다.'
     T['TFRKPHN_jt_res_mid'] = '연합은 몇 곳을 가져갔지만 지도의 대부분은 여전히 두 거대 정당의 색이었다. 그래도 양당이 번갈아 이기던 자리 몇 곳에 주황색이 박혔다.'
     T['TFRKPHN_jt_res_low'] = '연합은 거의 이기지 못했다. 집권 연합의 이름으로 치른 첫 지방선거에서 표는 다시 두 거대 정당으로 돌아갔다. 연합 후보들은 대부분 셋째에 머물렀다.'
@@ -456,10 +469,9 @@ def loc():
     T['tfrkphn.7409.a'] = '민주당과 한 줄로 선다.'
     T['tfrkphn.7409.b'] = '국민의힘과 한 줄로 선다.'
     T['tfrkphn.7409.c'] = '셋이 끝까지 간다.'
-    T['TFRKPHN_jt_xtxt'] = '§R단일화로\\n물러남§!'
-    T['TFRKPHN_jt_uni_d_tt'] = '연합과 민주당이 맞서는 자리마다 약한 쪽이 물러납니다 (국민의힘 우위 지역의 3파전은 빼고).\\n물러난 쪽 표의 §G7할§!은 남은 후보에게, §R3할§!은 국민의힘으로 갑니다.\\n연합이 약한 자리에서는 §R연합 후보가 물러나고, 그 자리에서는 상황실 행동을 할 수 없습니다§!.\\n단일화한 자리는 남은 후보와 상대 한 명의 맞대결이 됩니다.\\n[TFRKPHN_jt_uni_d_no]'
+    T['TFRKPHN_jt_uni_d_tt'] = '연합과 민주당이 맞서는 자리마다 약한 쪽이 물러납니다 (국민의힘 우위 지역의 3파전은 빼고).\\n물러난 쪽 표의 §G7할§!은 남은 후보에게, §R3할§!은 국민의힘으로 갑니다.\\n연합이 약한 자리에서는 §R연합 후보가 물러나고, 그 자리에서는 상황실 행동을 할 수 없습니다§!.\\n물러난 자리에는 그 지역의 §Y무소속 거물§!이 나서서 물러난 쪽 표의 3할을 가져갑니다.\\n[TFRKPHN_jt_uni_d_no]'
     T['TFRKPHN_jt_uni_d_no_ahn'] = '§Y성향이 맞지 않아 단일화하지 않는 자리§!: 부산(이언주), 대구(유승민)'
-    T['TFRKPHN_jt_uni_p_tt'] = '연합과 국민의힘 가운데 약한 쪽이 자리마다 물러납니다.\\n물러난 쪽 표의 §G7할§!은 남은 후보에게, §R3할§!은 민주당으로 갑니다.\\n연합이 약한 자리에서는 §R연합 후보가 물러나고, 그 자리에서는 상황실 행동을 할 수 없습니다§!.\\n단일화한 자리는 남은 후보와 상대 한 명의 맞대결이 됩니다.\\n§Y성향이 맞지 않아 단일화하지 않는 자리§!: 울산, 경남, 제주(정의당), 경기(김동연), 전북(정동영), 전남광주(박지원)'
+    T['TFRKPHN_jt_uni_p_tt'] = '연합과 국민의힘 가운데 약한 쪽이 자리마다 물러납니다.\\n물러난 쪽 표의 §G7할§!은 남은 후보에게, §R3할§!은 민주당으로 갑니다.\\n연합이 약한 자리에서는 §R연합 후보가 물러나고, 그 자리에서는 상황실 행동을 할 수 없습니다§!.\\n물러난 자리에는 그 지역의 §Y무소속 거물§!이 나서서 물러난 쪽 표의 3할을 가져갑니다.\\n§Y성향이 맞지 않아 단일화하지 않는 자리§!: 울산, 경남, 제주(정의당), 경기(김동연), 전북(정동영), 전남광주(박지원)'
     return T
 
 def SL2():
@@ -475,7 +487,7 @@ if __name__ == '__main__':
     pics()
     p = 'interface/TFRKPHN_le26.gfx'; s = rd(p)
     for n in range(1, 18):
-        s = re.sub(rf'(name = "GFX_TFRKPHN_l6_r{n}" texturefile = "[^"]+" noOfFrames = )1[23]\b', r'\g<1>14', s)
+        s = re.sub(rf'(name = "GFX_TFRKPHN_l6_r{n}" texturefile = "[^"]+" noOfFrames = )1[234]\b', r'\g<1>15', s)
     s = s.replace('texturefile = "gfx/interface/TFRKPHN_le26/TFRKPHN_l6_stripe.png" noOfFrames = 4', 'texturefile = "gfx/interface/TFRKPHN_le26/TFRKPHN_l6_stripe.png" noOfFrames = 5')
     s = re.sub(r'^.*GFX_TFRKPHN_jt_.*\n|^\t# 제3지대 루트 3파전 \(tri_local.py\)\n', '', s, flags=re.M)
     i = s.rindex('}'); s = s[:i] + GFX + s[i:]
