@@ -20,8 +20,8 @@ def pics():
     for n in (1, 2, 3):
         p = R + G + f'TFRKPHN_l6_r{n}.png'
         im = Image.open(p).convert('RGBA')
-        fw = im.width // 12 if im.width % 13 else im.width // 13
-        if im.width == fw * 13: continue
+        fw = {1: 37, 2: 44, 3: 36}[n]
+        if im.width != fw * 12: continue	# 이미 칸을 붙였다 (tri_local.py 가 14칸까지 늘린다)
         src = im.crop((6 * fw, 0, 7 * fw, im.height))
         lum = src.convert('L')
         new = Image.new('RGBA', src.size)

@@ -1,0 +1,15 @@
+# [안내] 제3지대 루트 지방선거 개표 (7406). tools/tri_local.py 가 만든다. 글은 Claude 가 씀.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7406
+	title = tfrkphn.7406.t
+	desc = tfrkphn.7406.d
+	picture = GFX_TFRKPHN_le26_count_anim
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7406.a
+		if = { limit = { check_variable = { TFRKPHN_jt_wa > 8.5 } } add_stability = 0.05 add_political_power = 100 }
+		else_if = { limit = { check_variable = { TFRKPHN_jt_wa > 3.5 } } add_stability = 0.02 add_political_power = 40 }
+		else = { add_stability = -0.04 }
+	}
+}
