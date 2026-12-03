@@ -131,7 +131,7 @@ def gui_add():
     L.append('\t\tinstantTextBoxType = { name = "TFRKPHN_jt_foot2" position = { x = 578 y = 568 } text = "TFRKPHN_jt_foot2" font = "hoi_16mbs" maxWidth = 400 maxHeight = 20 alwaystransparent = yes }')
     L.append('\t\tinstantTextBoxType = { name = "TFRKPHN_jt_foot3" position = { x = 578 y = 588 } text = "TFRKPHN_jt_foot3" font = "hoi_16mbs" maxWidth = 400 maxHeight = 20 alwaystransparent = yes }')
     L.append('\t\ticonType = { name = "TFRKPHN_jt_panel" position = { x = 574 y = 118 } spriteType = "GFX_TFRKPHN_jt_panel" alwaystransparent = yes }')
-    L.append('\t\ticonType = { name = "TFRKPHN_jt_pU" position = { x = 856 y = 124 } spriteType = "GFX_TFRKPHN_l6_noface" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioU" }')
+    L.append('\t\ticonType = { name = "TFRKPHN_jt_pU" position = { x = 856 y = 124 } spriteType = "GFX_portrait_KOR_cho_won_jin_char_civilian_large" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioU" }')
     L.append('\t\ticonType = { name = "TFRKPHN_jt_pU15" position = { x = 856 y = 124 } spriteType = "GFX_TFRKPHN_jt_face_kjw" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioU" }')
     for n, k, f, ahn in FACE_A:
         L.append(f'\t\ticonType = {{ name = "TFRKPHN_jt_pA{n}{k}" position = {{ x = 584 y = 124 }} spriteType = "GFX_TFRKPHN_jt_face_{k}" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioA" }}')

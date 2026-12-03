@@ -45,11 +45,11 @@ scripted_gui = {
 			TFRKPHN_l6_cand = { frame = TFRKPHN_l6_cf }
 			TFRKPHN_l6_title = { frame = TFRKPHN_l6_tf }
 			TFRKPHN_l6_bar = { frame = TFRKPHN_l6_barf }
-			TFRKPHN_jl_barr = { frame = TFRKPHN_jl_rf }	# jo_local
-			TFRKPHN_jl_barb = { frame = TFRKPHN_jl_bf }
 			TFRKPHN_jt_barr = { frame = TFRKPHN_jt_rf }	# tri_local
 			TFRKPHN_jt_barb = { frame = TFRKPHN_jt_bf }
 			TFRKPHN_jt_barbu = { frame = TFRKPHN_jt_bf }
+			TFRKPHN_jl_barr = { frame = TFRKPHN_jl_rf }	# jo_local
+			TFRKPHN_jl_barb = { frame = TFRKPHN_jl_bf }
 		}
 		effects = {
 			TFRKPHN_l6_chip1_click = { set_variable = { TFRKPHN_l6_sel = 1 } TFRKPHN_l6_draw = yes }
@@ -187,6 +187,50 @@ scripted_gui = {
 			TFRKPHN_l6_act5_visible = { OR = { has_country_flag = TFRKPHN_l6_jo has_country_flag = TFRKPHN_l6_tri NOT = { check_variable = { TFRKPHN_l6_sel = 1 } } } }
 			TFRKPHN_l6_act6_click_enabled = { NOT = { has_country_flag = TFRKPHN_l6_done } OR = { has_country_flag = TFRKPHN_l6_jo has_country_flag = TFRKPHN_l6_tri NOT = { check_variable = { TFRKPHN_l6_sel = 1 } } } has_political_power > 24.9 check_variable = { TFRKPHN_l6_gsel < 5.5 } }
 			TFRKPHN_l6_act6_visible = { OR = { has_country_flag = TFRKPHN_l6_jo has_country_flag = TFRKPHN_l6_tri NOT = { check_variable = { TFRKPHN_l6_sel = 1 } } } }
+			# 우공 루트 3파전 (jo_local.py)
+			TFRKPHN_jl_tb1_visible = { has_country_flag = TFRKPHN_l6_jo }
+			TFRKPHN_jl_t1_visible = { has_country_flag = TFRKPHN_l6_jo }
+			TFRKPHN_jl_tb2_visible = { has_country_flag = TFRKPHN_l6_jo }
+			TFRKPHN_jl_t2_visible = { has_country_flag = TFRKPHN_l6_jo }
+			TFRKPHN_jl_tb3_visible = { has_country_flag = TFRKPHN_l6_jo }
+			TFRKPHN_jl_t3_visible = { has_country_flag = TFRKPHN_l6_jo }
+			TFRKPHN_jl_cand10_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel = 10 } }
+			TFRKPHN_jl_pg10_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel = 10 } }
+			TFRKPHN_jl_legend_visible = { has_country_flag = TFRKPHN_l6_jo }
+			TFRKPHN_jl_lg_cr_visible = { has_country_flag = TFRKPHN_l6_jo }
+			TFRKPHN_jl_lg_cg_visible = { has_country_flag = TFRKPHN_l6_jo }
+			TFRKPHN_jl_lg_cb_visible = { has_country_flag = TFRKPHN_l6_jo }
+			TFRKPHN_jl_lg_ct_visible = { has_country_flag = TFRKPHN_l6_jo }
+			TFRKPHN_jl_footer_visible = { has_country_flag = TFRKPHN_l6_jo }
+			TFRKPHN_jl_foot1_visible = { has_country_flag = TFRKPHN_l6_jo }
+			TFRKPHN_jl_foot2_visible = { has_country_flag = TFRKPHN_l6_jo }
+			TFRKPHN_jl_panel_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
+			TFRKPHN_jl_nA_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
+			TFRKPHN_jl_nB_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
+			TFRKPHN_jl_nC_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
+			TFRKPHN_jl_qA_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
+			TFRKPHN_jl_qB_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
+			TFRKPHN_jl_qC_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
+			TFRKPHN_jl_sA_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
+			TFRKPHN_jl_sB_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
+			TFRKPHN_jl_sC_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
+			TFRKPHN_jl_barp_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
+			TFRKPHN_jl_barr_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
+			TFRKPHN_jl_barb_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
+			TFRKPHN_jl_capt_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
+			TFRKPHN_jl_uni_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
+			TFRKPHN_jl_ral_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
+			TFRKPHN_jl_pA1_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel = 1 } }
+			TFRKPHN_jl_pA2_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel = 2 } }
+			TFRKPHN_jl_pA3_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel = 3 } }
+			TFRKPHN_jl_pB1_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel = 1 } }
+			TFRKPHN_jl_pB2_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel = 2 } }
+			TFRKPHN_jl_pB3_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel = 3 } }
+			TFRKPHN_jl_pC1_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel = 1 } }
+			TFRKPHN_jl_pC2_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel = 2 } }
+			TFRKPHN_jl_pC3_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel = 3 } }
+			TFRKPHN_jl_uni_click_enabled = { NOT = { has_country_flag = TFRKPHN_l6_done } has_political_power > 39.9 check_variable = { TFRKPHN_jl_tsel > 3.9 } check_variable = { TFRKPHN_jl_unisel = 0 } }
+			TFRKPHN_jl_ral_click_enabled = { NOT = { has_country_flag = TFRKPHN_l6_done } has_variable = TFRKPHN_cr check_variable = { TFRKPHN_cr > 9.9 } check_variable = { TFRKPHN_jl_tsel > 0.9 } check_variable = { TFRKPHN_jl_ralsel < 1.5 } }
 			# 제3지대 루트 3파전 (tri_local.py)
 			TFRKPHN_jt_tb1_visible = { has_country_flag = TFRKPHN_l6_tri }
 			TFRKPHN_jt_t1_visible = { has_country_flag = TFRKPHN_l6_tri }
@@ -296,50 +340,6 @@ scripted_gui = {
 			TFRKPHN_jt_barbu_visible = { has_country_flag = TFRKPHN_l6_tri check_variable = { TFRKPHN_jt_scons = 1 } }
 			TFRKPHN_jt_ringU_visible = { has_country_flag = TFRKPHN_l6_tri check_variable = { TFRKPHN_jt_scons = 1 } }
 			TFRKPHN_l6_jp_line_visible = { NOT = { has_country_flag = TFRKPHN_l6_tri } }
-			# 우공 루트 3파전 (jo_local.py)
-			TFRKPHN_jl_tb1_visible = { has_country_flag = TFRKPHN_l6_jo }
-			TFRKPHN_jl_t1_visible = { has_country_flag = TFRKPHN_l6_jo }
-			TFRKPHN_jl_tb2_visible = { has_country_flag = TFRKPHN_l6_jo }
-			TFRKPHN_jl_t2_visible = { has_country_flag = TFRKPHN_l6_jo }
-			TFRKPHN_jl_tb3_visible = { has_country_flag = TFRKPHN_l6_jo }
-			TFRKPHN_jl_t3_visible = { has_country_flag = TFRKPHN_l6_jo }
-			TFRKPHN_jl_cand10_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel = 10 } }
-			TFRKPHN_jl_pg10_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel = 10 } }
-			TFRKPHN_jl_legend_visible = { has_country_flag = TFRKPHN_l6_jo }
-			TFRKPHN_jl_lg_cr_visible = { has_country_flag = TFRKPHN_l6_jo }
-			TFRKPHN_jl_lg_cg_visible = { has_country_flag = TFRKPHN_l6_jo }
-			TFRKPHN_jl_lg_cb_visible = { has_country_flag = TFRKPHN_l6_jo }
-			TFRKPHN_jl_lg_ct_visible = { has_country_flag = TFRKPHN_l6_jo }
-			TFRKPHN_jl_footer_visible = { has_country_flag = TFRKPHN_l6_jo }
-			TFRKPHN_jl_foot1_visible = { has_country_flag = TFRKPHN_l6_jo }
-			TFRKPHN_jl_foot2_visible = { has_country_flag = TFRKPHN_l6_jo }
-			TFRKPHN_jl_panel_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
-			TFRKPHN_jl_nA_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
-			TFRKPHN_jl_nB_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
-			TFRKPHN_jl_nC_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
-			TFRKPHN_jl_qA_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
-			TFRKPHN_jl_qB_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
-			TFRKPHN_jl_qC_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
-			TFRKPHN_jl_sA_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
-			TFRKPHN_jl_sB_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
-			TFRKPHN_jl_sC_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
-			TFRKPHN_jl_barp_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
-			TFRKPHN_jl_barr_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
-			TFRKPHN_jl_barb_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
-			TFRKPHN_jl_capt_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
-			TFRKPHN_jl_uni_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
-			TFRKPHN_jl_ral_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel < 3.5 } }
-			TFRKPHN_jl_pA1_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel = 1 } }
-			TFRKPHN_jl_pA2_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel = 2 } }
-			TFRKPHN_jl_pA3_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel = 3 } }
-			TFRKPHN_jl_pB1_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel = 1 } }
-			TFRKPHN_jl_pB2_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel = 2 } }
-			TFRKPHN_jl_pB3_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel = 3 } }
-			TFRKPHN_jl_pC1_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel = 1 } }
-			TFRKPHN_jl_pC2_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel = 2 } }
-			TFRKPHN_jl_pC3_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel = 3 } }
-			TFRKPHN_jl_uni_click_enabled = { NOT = { has_country_flag = TFRKPHN_l6_done } has_political_power > 39.9 check_variable = { TFRKPHN_jl_tsel > 3.9 } check_variable = { TFRKPHN_jl_unisel = 0 } }
-			TFRKPHN_jl_ral_click_enabled = { NOT = { has_country_flag = TFRKPHN_l6_done } has_variable = TFRKPHN_cr check_variable = { TFRKPHN_cr > 9.9 } check_variable = { TFRKPHN_jl_tsel > 0.9 } check_variable = { TFRKPHN_jl_ralsel < 1.5 } }
 			TFRKPHN_l6_seoul_visible = { check_variable = { TFRKPHN_l6_sel = 1 } NOT = { has_country_flag = TFRKPHN_l6_jo } NOT = { has_country_flag = TFRKPHN_l6_tri } }
 		}
 	}
