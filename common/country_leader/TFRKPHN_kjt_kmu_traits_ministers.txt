@@ -1,0 +1,71 @@
+# [안내] 김진태 정부, 김문수 정부 장관 특성. tools/kjt_kmu_cab.py 가 만든다.
+leader_traits = {
+	# 김태흠
+	TFRKPHN_trait_kjt_hm = {
+		random = no
+		political_power_factor = 0.05
+		stability_factor = 0.02
+	}
+	# 박진
+	TFRKPHN_trait_kjt_fm = {
+		random = no
+		opinion_gain_monthly_factor = 0.10
+	}
+	# 추경호
+	TFRKPHN_trait_kjt_em = {
+		random = no
+		consumer_goods_factor = -0.03
+	}
+	# 정점식
+	TFRKPHN_trait_kjt_im = {
+		random = no
+		stability_factor = 0.03
+		political_power_factor = -0.02
+	}
+	# 김규현
+	TFRKPHN_trait_kjt_intel = {
+		random = no
+		decryption_factor = 0.05
+		encryption_factor = 0.05
+	}
+	# 신원식
+	TFRKPHN_trait_kjt_tm = {
+		random = no
+		army_org_factor = 0.03
+		war_support_factor = 0.03
+	}
+	# 원희룡
+	TFRKPHN_trait_kmu_hm = {
+		random = no
+		political_power_factor = 0.05
+		production_speed_buildings_factor = 0.03
+	}
+	# 김성한
+	TFRKPHN_trait_kmu_fm = {
+		random = no
+		opinion_gain_monthly_factor = 0.10
+	}
+	# 최상목
+	TFRKPHN_trait_kmu_em = {
+		random = no
+		consumer_goods_factor = -0.02
+		production_speed_buildings_factor = 0.03
+	}
+	# 이상민
+	TFRKPHN_trait_kmu_im = {
+		random = no
+		stability_factor = 0.03
+	}
+	# 김태효
+	TFRKPHN_trait_kmu_intel = {
+		random = no
+		decryption_factor = 0.05
+		war_support_factor = 0.02
+	}
+	# 한기호
+	TFRKPHN_trait_kmu_tm = {
+		random = no
+		army_defence_factor = 0.05
+		war_support_factor = 0.02
+	}
+}

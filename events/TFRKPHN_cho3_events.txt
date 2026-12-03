@@ -10,10 +10,12 @@ country_event = {
 		name = tfrkphn.7174.a
 		custom_effect_tooltip = TFRKPHN_pe_kjt_tt	# zbios 후보 (zbios.py)
 		hidden_effect = { country_event = { id = tfrkphn.7398 days = 15 } }	# cho_legit 물려받은 성적표 (cho_legit.py)
+		custom_effect_tooltip = TFRKPHN_kjt_cabinet_tt	# kjt_kmu_cab
 		custom_effect_tooltip = TFRKPHN_kjt_elected_tt	# cho_succ 대통령 선거에서 이겨 지도자가 된다
 		hidden_effect = { country_event = { id = tfrkphn.7272 days = 10 } }	# 포격 뒤 (motive_build.py, 7173에서 옮김)
 		hidden_effect = {
 			set_country_flag = TFRKPHN_kjt_pres
+			TFRKPHN_kjt_cabinet_appoint = yes	# kjt_kmu_cab 새 내각
 			if = { limit = { NOT = { has_character = KOR_TFRKPHN_kim_jin_tae_char } } recruit_character = KOR_TFRKPHN_kim_jin_tae_char }
 			KOR_TFRKPHN_kim_jin_tae_char = { promote_character = ultra_conservatism }
 			country_event = { id = tfrkphn.7169 days = 45 }
