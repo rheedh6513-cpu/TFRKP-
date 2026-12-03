@@ -34,6 +34,16 @@ country_event = {
 	option = {
 		name = tfrkphn.7166.a
 		hidden_effect = { country_event = { id = tfrkphn.7271 days = 40 } }	# 포격 뒤 (motive_build.py)
+		if = {	# 해산된 민주당의 궐석은 같은 날 총선에서 민주당 출신 무소속으로 채워진다 (2026-12-03 사용자)
+			limit = { check_variable = { TFRKPHN_dpk_vac > 0 } }
+			custom_effect_tooltip = TFRKPHN_7166_ind_tt
+			hidden_effect = {
+				if = { limit = { NOT = { has_variable = KOR_NatAsm_Ind_seats } } set_variable = { KOR_NatAsm_Ind_seats = 0 } }
+				add_to_variable = { KOR_NatAsm_Ind_seats = TFRKPHN_dpk_vac }
+				set_variable = { TFRKPHN_dpk_vac = 0 }
+				KOR_rerender_NatAsm = yes
+			}
+		}
 		add_stability = 0.05
 	}
 }
