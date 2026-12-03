@@ -8,13 +8,10 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.7284.a
-		hidden_effect = { country_event = { id = tfrkphn.7398 days = 15 } }	# cho_legit 물려받은 성적표 (cho_legit.py)
 		add_stability = 0.05
 		custom_effect_tooltip = TFRKPHN_kmu_acting_tt
 		hidden_effect = {
-			set_country_flag = TFRKPHN_kmu_pres
-			if = { limit = { NOT = { has_character = KOR_kim_moon_soo_char } } recruit_character = KOR_kim_moon_soo_char }
-			KOR_kim_moon_soo_char = { add_country_leader_role = { country_leader = { desc = TFRKPHN_kmu_desc ideology = ultra_conservatism traits = { TFRKPHN_trait_leader_kmu } } promote_leader = yes } }
+			set_country_flag = TFRKPHN_cho_heir_named	# cho_succ 조원진은 대선까지 대통령. 지도자는 선거 사건에서 바뀐다
 		}
 	}
 }
@@ -26,6 +23,13 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.7285.a
+		hidden_effect = { country_event = { id = tfrkphn.7398 days = 15 } }	# cho_legit 물려받은 성적표 (cho_legit.py)
+		custom_effect_tooltip = TFRKPHN_kmu_elected_tt	# cho_succ 대통령 선거에서 이겨 지도자가 된다
+		hidden_effect = {
+			set_country_flag = TFRKPHN_kmu_pres
+			if = { limit = { NOT = { has_character = KOR_kim_moon_soo_char } } recruit_character = KOR_kim_moon_soo_char }
+			KOR_kim_moon_soo_char = { add_country_leader_role = { country_leader = { desc = TFRKPHN_kmu_desc ideology = ultra_conservatism traits = { TFRKPHN_trait_leader_kmu } } promote_leader = yes } }
+		}
 		add_political_power = 100
 		add_stability = 0.05
 	}

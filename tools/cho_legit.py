@@ -16,7 +16,7 @@ FOC = '''	focus = {	''' + MARK + ''' 도발에는 응징을
 		y = 7
 		cost = 9
 		prerequisite = { focus = TFRKPHN_cho_12 }
-		available = { NOT = { has_completed_focus = TFRKPHN_cho_20 } }
+		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			add_war_support = 0.03
@@ -32,7 +32,7 @@ FOC = '''	focus = {	''' + MARK + ''' 도발에는 응징을
 		y = 8
 		cost = 9
 		prerequisite = { focus = TFRKPHN_cho_s1 }
-		available = { NOT = { has_completed_focus = TFRKPHN_cho_20 } }
+		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			add_political_power = 50
@@ -48,7 +48,7 @@ FOC = '''	focus = {	''' + MARK + ''' 도발에는 응징을
 		y = 9
 		cost = 9
 		prerequisite = { focus = TFRKPHN_cho_s2 }
-		available = { NOT = { has_completed_focus = TFRKPHN_cho_20 } }
+		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cho_s3_tt
@@ -158,7 +158,7 @@ FOC2 = '''	focus = {	''' + MARK2 + ''' 해협을 잊지 않는다
 		y = 7
 		cost = 9
 		prerequisite = { focus = TFRKPHN_cho_12 }
-		available = { NOT = { has_completed_focus = TFRKPHN_cho_20 } }
+		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			add_political_power = 25
@@ -174,7 +174,7 @@ FOC2 = '''	focus = {	''' + MARK2 + ''' 해협을 잊지 않는다
 		y = 8
 		cost = 9
 		prerequisite = { focus = TFRKPHN_cho_s4 }
-		available = { NOT = { has_completed_focus = TFRKPHN_cho_20 } }
+		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cho_s5_tt
@@ -240,7 +240,7 @@ FOC3 = '''	focus = {	''' + MARK3 + ''' 국산화 총력
 		y = 9
 		cost = 9
 		prerequisite = { focus = TFRKPHN_cho_s5 }
-		available = { NOT = { has_completed_focus = TFRKPHN_cho_20 } }
+		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cho_s6_tt
@@ -366,7 +366,7 @@ E['7397.d'] = '''한국은행이 분기 경제 성장률을 발표하는 날 아
 E['7397.a'] = '안보가 서야 돈이 돌아온다.'
 
 E['7398.t'] = '물려받은 것'
-E['7398.d'] = '''여당 중앙당사 4층 여론분석실에서 연구원 둘이 밤늦게 표를 만들고 있었다. 권한대행이 들어선 지 보름째였다. 질문은 하나였다. 국회를 쏜 정부의 당을, 사람들은 왜 아직 찍겠다고 하는가.\\n\\n[TFRKPHN_cho_rec_l1][TFRKPHN_cho_rec_l2][TFRKPHN_cho_rec_l3][TFRKPHN_cho_rec_l4][TFRKPHN_cho_rec_l5][TFRKPHN_cho_rec_l6]연구원들은 표 아래에 반대쪽 답도 적었다. 그을린 국회, 광장의 완장, 바뀐 헌법. 그렇게 답한 사람도 적지 않았다. 다만 그들 가운데 상당수는 그래서 누구를 찍겠느냐는 물음에 답하지 않았다. 대안을 묻는 칸은 절반이 비어 있었다.\\n\\n보고서는 다음 날 아침 권한대행에게 올라갔다. 제목은 물려받은 것이었다. 권한대행은 첫 장을 오래 읽었고, 반대쪽 답이 적힌 마지막 장은 접어서 서류철 맨 뒤에 꽂았다.'''
+E['7398.d'] = '''여당 중앙당사 4층 여론분석실에서 연구원 둘이 밤늦게 표를 만들고 있었다. 새 대통령이 취임한 지 보름째였다. 질문은 하나였다. 국회를 쏜 정부의 당을, 사람들은 왜 아직 찍겠다고 하는가.\\n\\n[TFRKPHN_cho_rec_l1][TFRKPHN_cho_rec_l2][TFRKPHN_cho_rec_l3][TFRKPHN_cho_rec_l4][TFRKPHN_cho_rec_l5][TFRKPHN_cho_rec_l6]연구원들은 표 아래에 반대쪽 답도 적었다. 그을린 국회, 광장의 완장, 바뀐 헌법. 그렇게 답한 사람도 적지 않았다. 다만 그들 가운데 상당수는 그래서 누구를 찍겠느냐는 물음에 답하지 않았다. 대안을 묻는 칸은 절반이 비어 있었다.\\n\\n보고서는 다음 날 아침 대통령에게 올라갔다. 제목은 물려받은 것이었다. 대통령은 첫 장을 오래 읽었고, 반대쪽 답이 적힌 마지막 장은 접어서 서류철 맨 뒤에 꽂았다.'''
 E['7398.a'] = '사람들은 이 정부가 해낸 일을 기억한다.'
 T['TFRKPHN_cho_rec_p1'] = '서해를 꼽은 답이 많았다. 북쪽이 연평도에 포를 쐈을 때 스무 분 만에 저쪽을 조용하게 만든 정부라는 것이다. 국회 포격이 잘못이었다고 답한 사람 가운데서도 서해의 대응은 잘했다고 답한 사람이 절반을 넘었다.\\n\\n'
 T['TFRKPHN_cho_rec_p2'] = '진해의 간첩 사건을 꼽은 답도 많았다. 법정 화면에 해독표가 뜨던 장면, 공안 조작이라던 정당이 결국 제 간부를 내보내던 장면을 기억한다는 답이었다. 적어도 이 정부는 말로만이 아니라 증거로 간첩을 잡았다는 것이다.\\n\\n'
@@ -471,7 +471,7 @@ if __name__ == '__main__':
     for k, v in E.items(): L.append(f' tfrkphn.{k}:0 "{y(v) if k.endswith(".d") and "[TFRKPHN" not in v else v}"')
     wr('localisation/korean/TFRKPHN_cho_legit_l_korean.yml', '\n'.join(L) + '\n', bom=True)
     # 후계자가 들어서면 보름 뒤 성적표
-    for p, ev in (('events/TFRKPHN_cho2_events.txt', '7173'), ('events/TFRKPHN_kmu_events.txt', '7284')):
+    for p, ev in (('events/TFRKPHN_cho3_events.txt', '7174'), ('events/TFRKPHN_kmu_events.txt', '7285')):
         t = rd(p)
         a = f'\t\tname = tfrkphn.{ev}.a\n'
         if MARK not in t[t.index(f'id = tfrkphn.{ev}\n'):t.index(f'id = tfrkphn.{ev}\n') + 1500]:

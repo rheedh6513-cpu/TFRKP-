@@ -20374,7 +20374,7 @@ shared_focus = {
 				has_completed_focus = TFRKPHN_hong_b03_25
 			}
 			has_focus_tree = TFRKPHN_lee_in_je_tree	# [홍낙] 이인제 트리: 조건 없이 열린다 (army_keep_build.py)
-			AND = { has_focus_tree = TFRKPHN_cho_tree has_completed_focus = TFRKPHN_cho_20 }	# [홍낙] 우리공화당 트리: 조원진의 마지막 중점(20번)을 끝낸 뒤 (cho_army.py)
+			AND = { has_focus_tree = TFRKPHN_cho_tree has_completed_focus = TFRKPHN_cho_19 }	# [홍낙] 우리공화당 트리: 총리를 고른(19번) 뒤, 대선까지 조원진이 찍는다 (cho_succ.py)
 			OR = { has_focus_tree = TFRKPHN_kbg_tree has_focus_tree = TFRKPHN_kdy_tree has_focus_tree = TFRKPHN_kms_tree }	# [홍낙] 삼김 트리도 같다 (woo_army_build.py)
 			AND = { has_focus_tree = TFRKPHN_woo_tree has_completed_focus = TFRKPHN_woo_19 }	# [홍낙] 우원식 트리: 국민 헌법(19번)을 끝낸 뒤 (woo_army_build.py)
 			has_focus_tree = TFRKPHN_oh_se_hoon_tree	# [홍낙] 오세훈 트리도 같다 (army_keep_oh.py)
