@@ -90,6 +90,9 @@ GFX = '''	# 우공 루트 3파전 (jo_local.py)
 	spriteType = { name = "GFX_TFRKPHN_jl_uni" texturefile = "gfx/interface/TFRKPHN_le26/jo/uni.png" noOfFrames = 2 }
 	spriteType = { name = "GFX_TFRKPHN_jl_ral" texturefile = "gfx/interface/TFRKPHN_le26/jo/ral.png" noOfFrames = 2 }
 	spriteType = { name = "GFX_TFRKPHN_jl_face_seo" texturefile = "gfx/leaders/KOR/TFRKPHN_seo_byung_soo.png" }
+	spriteType = { name = "GFX_TFRKPHN_jl_face_yyh" texturefile = "gfx/leaders/KOR/TFRKPHN_yoo_young_ha.png" }
+	spriteType = { name = "GFX_TFRKPHN_jl_face_ljs" texturefile = "gfx/leaders/KOR/TFRKPHN_lee_jin_sook.png" }
+	spriteType = { name = "GFX_TFRKPHN_jl_face_ksd" texturefile = "gfx/leaders/KOR/TFRKPHN_kwon_seong_dong.png" }
 	spriteType = { name = "GFX_TFRKPHN_jl_cand10" texturefile = "gfx/interface/TFRKPHN_le26/jo/cand10.png" }
 '''
 CHIP = {1: (100, 139), 2: (359, 420), 3: (290, 331)}
@@ -107,10 +110,10 @@ def gui_add():
     L.append('\t\tbuttonType = { name = "TFRKPHN_jl_uni" position = { x = 578 y = 540 } spriteType = "GFX_TFRKPHN_jl_uni" pdx_tooltip = "TFRKPHN_jl_uni_tt" clicksound = click_default }')
     L.append('\t\tbuttonType = { name = "TFRKPHN_jl_ral" position = { x = 772 y = 540 } spriteType = "GFX_TFRKPHN_jl_ral" pdx_tooltip = "TFRKPHN_jl_ral_tt" clicksound = click_default }')
     L.append('\t\ticonType = { name = "TFRKPHN_jl_cand10" position = { x = 656 y = 122 } spriteType = "GFX_TFRKPHN_jl_cand10" alwaystransparent = yes }')
-    L.append('\t\ticonType = { name = "TFRKPHN_jl_pg10" position = { x = 578 y = 122 } spriteType = "GFX_TFRKPHN_l6_noface" scale = 0.45 pdx_tooltip = "TFRKPHN_jl_bio_g10" }')
+    L.append('\t\ticonType = { name = "TFRKPHN_jl_pg10" position = { x = 578 y = 122 } spriteType = "GFX_TFRKPHN_jl_face_ksd" scale = 0.45 pdx_tooltip = "TFRKPHN_jl_bio_g10" }')
     L.append('\t\ticonType = { name = "TFRKPHN_jl_panel" position = { x = 574 y = 118 } spriteType = "GFX_TFRKPHN_jl_panel" alwaystransparent = yes }')
-    face = {'A': {1: 'GFX_TFRKPHN_l6_noface', 2: 'GFX_TFRKPHN_jl_face_seo', 3: 'GFX_TFRKPHN_l6_noface'},
-            'B': {1: 'GFX_TFRKPHN_l6_pg1', 2: 'GFX_TFRKPHN_l6_pg2', 3: 'GFX_TFRKPHN_l6_noface'},
+    face = {'A': {1: 'GFX_TFRKPHN_l6_noface', 2: 'GFX_TFRKPHN_jl_face_seo', 3: 'GFX_TFRKPHN_jl_face_yyh'},
+            'B': {1: 'GFX_TFRKPHN_l6_pg1', 2: 'GFX_TFRKPHN_l6_pg2', 3: 'GFX_TFRKPHN_jl_face_ljs'},
             'C': {1: 'GFX_TFRKPHN_l6_po1', 2: 'GFX_TFRKPHN_l6_po2', 3: 'GFX_TFRKPHN_l6_po3'}}
     bio = {'A': {1: 'TFRKPHN_jl_bio_a1', 2: 'TFRKPHN_jl_bio_a2', 3: 'TFRKPHN_jl_bio_a3'},
            'B': {1: 'TFRKPHN_l6_bio_g1', 2: 'TFRKPHN_l6_bio_g2', 3: 'TFRKPHN_jl_bio_b3'},
