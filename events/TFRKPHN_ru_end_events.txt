@@ -70,6 +70,7 @@ country_event = {
 	desc = tfrkphn.7276.d
 	picture = GFX_TFRKPHN_ph_7276
 	is_triggered_only = yes
+	immediate = { hidden_effect = { scoped_play_song = "one_minute_of_silence" scoped_play_song = "TFRKP_TFRKPHN_KJT_END" } }	# 사용자가 준 김진태 성공 엔딩곡 (2026-12-03)
 	option = {
 		name = tfrkphn.7276.a
 		add_stability = 0.05
