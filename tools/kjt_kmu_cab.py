@@ -2,6 +2,7 @@
 # 대통령 선거 사건(김진태 7174, 김문수 7285)에서 조원진 내각을 내리고 새 내각 여섯 명을 앉힌다.
 # 지도자: 탄핵을 거치지 않은 루트(2027 대선으로 조원진이 집권)에는 지도자 지킴이가 없어서, 여기서 따로 지킨다.
 # 그림은 본편(Korea Plus) 장관 그림과 이 모드의 그림만 쓴다. 다시 돌려도 된다 (# kjt_kmu_cab 표시).
+# 주의: 다시 돌린 뒤에는 tools/kjt_leader_fix.py 를 이어서 돌린다 (지도자 지킴이 대체 생성이 덮어써지므로).
 import os, re
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 MARK = '# kjt_kmu_cab'
