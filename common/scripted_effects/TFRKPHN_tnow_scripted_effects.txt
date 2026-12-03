@@ -16,6 +16,7 @@ TFRKPHN_hc_start = {
 	set_country_flag = TFRKPHN_hc_on
 	set_variable = { TFRKPHN_hc_days = 100 }
 	set_variable = { TFRKPHN_hc_tick = 0 }
+	set_variable = { TFRKPHN_hc_delay = 0 }
 	if = { limit = { NOT = { has_variable = TFRKPHN_imp_def } } set_variable = { TFRKPHN_imp_def = 0 } }
 	add_dynamic_modifier = { modifier = TFRKPHN_hc_mod }
 }

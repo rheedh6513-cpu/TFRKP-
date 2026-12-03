@@ -132,10 +132,9 @@ country_event = {
 	fire_only_once = yes
 	option = {
 		name = tfrkphn.7437.a
-		add_stability = 0.05
-		add_dynamic_modifier = { modifier = TFRKPHN_hc_held days = 365 }
+		add_political_power = 50
 		custom_effect_tooltip = TFRKPHN_hc_held_tt
-		hidden_effect = { set_country_flag = TFRKPHN_hc_survived set_temp_variable = { TFRKPHN_hc_d = -25 } TFRKPHN_hc_def = yes clr_country_flag = TFRKPHN_imp_on }
+		hidden_effect = { set_country_flag = TFRKPHN_hc_survived if = { limit = { NOT = { has_country_flag = TFRKPHN_imp_done } NOT = { has_country_flag = TFRKPHN_imp_ready } } set_country_flag = TFRKPHN_imp_ready clr_country_flag = TFRKPHN_imp_on country_event = { id = tfrkphn.7023 days = 7 } } }
 	}
 }
 country_event = {
@@ -150,6 +149,6 @@ country_event = {
 		add_stability = -0.05
 		add_dynamic_modifier = { modifier = TFRKPHN_hc_scar days = 365 }
 		custom_effect_tooltip = TFRKPHN_hc_fail_tt
-		hidden_effect = { set_country_flag = TFRKPHN_hc_failed set_temp_variable = { TFRKPHN_hc_d = 40 } TFRKPHN_hc_def = yes if = { limit = { NOT = { has_country_flag = TFRKPHN_imp_on } NOT = { has_country_flag = TFRKPHN_imp_done } } TFRKPHN_imp_start = yes } }
+		hidden_effect = { set_country_flag = TFRKPHN_hc_failed if = { limit = { NOT = { has_country_flag = TFRKPHN_imp_done } NOT = { has_country_flag = TFRKPHN_imp_ready } } set_country_flag = TFRKPHN_imp_ready clr_country_flag = TFRKPHN_imp_on country_event = { id = tfrkphn.7023 days = 7 } } }
 	}
 }

@@ -4,7 +4,10 @@
 #     출범 가지와 전쟁 가지의 중점이 균형을 옮긴다. 참전(b02_02) 닷새 뒤 7431 전시 내각.
 #  2) 출범 개혁 여섯(b01_03~08)이 법안 6~11이 된다. 원래 효과는 가결되어야 생긴다(tnoh/whole_pass.json 에 보관).
 #     민주당이 150석을 넘으면 첫 법안에서 필리버스터(7432).
-#  3) 「나락」(b05_01)부터 백일 위기(hc): 100일 안에 전국 지지도 40을 넘기면 버티고(7437), 못 넘기면 여당이 갈라진다(7438).
+#  3) 「나락」(b05_01)부터 백일 위기(hc): 패전하면 탄핵은 무조건 된다(사용자 2026-12-04 "홍준표 패전하면 탄핵은 무조건되게").
+#     위기 탭의 결정은 탄핵을 늦출 뿐이다(사용자 "100일 위기는 그저 늦춰주는 페이크결정"): 결정마다 남은 날을 5~15일 늘린다(모두 합쳐 60일까지).
+#     위기 동안에는 이탈표가 200을 넘어도 탄핵이 먼저 오지 않는다(TFRKPHN_imp_refresh 에 조건을 더한다).
+#     남은 날이 0이 되면 탄핵소추안이 표결에 오른다. 지지도 40을 넘기면 여당이 흩어지지 않은 채(7437), 못 넘기면 갈라진 채(7438) 맞는다.
 #     30일, 60일, 90일에 사건(7434~7436). 결정 여섯.
 # build.py 와 events.py 를 고치지 않는다: 법안 6~11은 whole_bills.py 를 build.py 가 읽어 붙인다. 다시 돌려도 된다 (# tnow 표시).
 import os, re, json
@@ -59,6 +62,14 @@ if MARK not in s:
     wr(fp, s)
 PASS = {int(k): v for k, v in json.load(open(PJ, encoding='utf-8')).items()}
 
+# 위기 동안에는 탄핵이 먼저 오지 않는다
+ip = 'common/scripted_effects/TFRKPHN_impeach_scripted_effects.txt'; it = rd(ip)
+a = 'limit = { check_variable = { TFRKPHN_imp_yes > 199.5 } NOT = { has_country_flag = TFRKPHN_imp_done }'
+if 'NOT = { has_country_flag = TFRKPHN_hc_on }' not in it:
+    assert it.count(a) == 1
+    it = it.replace(a, 'limit = { check_variable = { TFRKPHN_imp_yes > 199.5 } NOT = { has_country_flag = TFRKPHN_hc_on } NOT = { has_country_flag = TFRKPHN_imp_done }')
+    wr(ip, it)
+
 # build.py 가 읽을 법안 목록
 open(os.path.join(T_DIR, 'whole_bills.py'), 'w', encoding='utf-8', newline='\n').write(
     '# whole.py 가 만든다. build.py 가 읽어 법안 목록 끝에 붙인다.\nBILLS2 = ' + repr([(n, fid, base) for n, fid, nm, base in BILL2]) + '\nPASS2 = ' + repr(PASS) + '\n')
@@ -87,6 +98,7 @@ TFRKPHN_hc_start = {
 	set_country_flag = TFRKPHN_hc_on
 	set_variable = { TFRKPHN_hc_days = 100 }
 	set_variable = { TFRKPHN_hc_tick = 0 }
+	set_variable = { TFRKPHN_hc_delay = 0 }
 	if = { limit = { NOT = { has_variable = TFRKPHN_imp_def } } set_variable = { TFRKPHN_imp_def = 0 } }
 	add_dynamic_modifier = { modifier = TFRKPHN_hc_mod }
 }
@@ -172,12 +184,12 @@ def dec(key, cost, days, eff, avail='', icon='GFX_decision_generic_political_act
 def sup(d): return f'set_temp_variable = {{ TFRKPHN_support_delta = {d} }} TFRKPHN_hc_sup = yes'
 def dfx(d): return f'set_temp_variable = {{ TFRKPHN_hc_d = {d} }} TFRKPHN_hc_def = yes'
 D = HDR + 'TFRKPHN_hc_category = {\n'
-D += dec('TFRKPHN_hc_d_apology', 50, 30, f'\t\t\tcustom_effect_tooltip = TFRKPHN_hc_d_apology_tt\n\t\t\thidden_effect = {{ {sup(3)} }}\n', icon='GFX_decision_generic_speech')
-D += dec('TFRKPHN_hc_d_fire', 40, 0, f'\t\t\tadd_war_support = -0.03\n\t\t\tcustom_effect_tooltip = TFRKPHN_hc_d_fire_tt\n\t\t\thidden_effect = {{ {sup(2)} {dfx(-4)} }}\n', once=True)
-D += dec('TFRKPHN_hc_d_cabinet', 0, 0, f'\t\t\tadd_political_power = -50\n\t\t\tcustom_effect_tooltip = TFRKPHN_hc_d_cabinet_tt\n\t\t\tremove_ideas = TFRKPHN_lee_in_je_HM\n\t\t\thidden_effect = {{ {sup(5)} {dfx(-8)} set_country_flag = TFRKPHN_pq_lee_out clr_country_flag = TFRKPHN_pq_on remove_dynamic_modifier = {{ modifier = TFRKPHN_pq_mod }} }}\n', avail='has_idea = TFRKPHN_lee_in_je_HM', once=True)
-D += dec('TFRKPHN_hc_d_elders', 30, 20, f'\t\t\tcustom_effect_tooltip = TFRKPHN_hc_d_elders_tt\n\t\t\thidden_effect = {{ {dfx(-5)} }}\n')
-D += dec('TFRKPHN_hc_d_rally', 25, 30, f'\t\t\tadd_war_support = 0.02\n\t\t\tcustom_effect_tooltip = TFRKPHN_hc_d_rally_tt\n\t\t\thidden_effect = {{ {dfx(-3)} {sup(-1)} }}\n', icon='GFX_decision_generic_civil_support')
-D += dec('TFRKPHN_hc_d_summit', 60, 45, f'\t\t\tcustom_effect_tooltip = TFRKPHN_hc_d_summit_tt\n\t\t\thidden_effect = {{ {sup(2)} {dfx(-6)} if = {{ limit = {{ has_country_flag = TFRKPHN_pq_on }} set_temp_variable = {{ TFRKPHN_pq_d = 10 }} TFRKPHN_pq_shift = yes }} }}\n', icon='GFX_decision_generic_political_discourse')
+D += dec('TFRKPHN_hc_d_apology', 50, 30, f'\t\t\tcustom_effect_tooltip = TFRKPHN_hc_d_apology_tt\n\t\t\thidden_effect = {{ add_to_variable = {{ TFRKPHN_hc_days = 7 }} add_to_variable = {{ TFRKPHN_hc_delay = 7 }} {sup(3)} }}\n', icon='GFX_decision_generic_speech', avail='check_variable = { TFRKPHN_hc_delay < 60 }')
+D += dec('TFRKPHN_hc_d_fire', 40, 0, f'\t\t\tadd_war_support = -0.03\n\t\t\tcustom_effect_tooltip = TFRKPHN_hc_d_fire_tt\n\t\t\thidden_effect = {{ add_to_variable = {{ TFRKPHN_hc_days = 10 }} add_to_variable = {{ TFRKPHN_hc_delay = 10 }} {sup(2)} {dfx(-4)} }}\n', once=True, avail='check_variable = { TFRKPHN_hc_delay < 60 }')
+D += dec('TFRKPHN_hc_d_cabinet', 0, 0, f'\t\t\tadd_political_power = -50\n\t\t\tcustom_effect_tooltip = TFRKPHN_hc_d_cabinet_tt\n\t\t\tremove_ideas = TFRKPHN_lee_in_je_HM\n\t\t\thidden_effect = {{ add_to_variable = {{ TFRKPHN_hc_days = 15 }} add_to_variable = {{ TFRKPHN_hc_delay = 15 }} {sup(5)} {dfx(-8)} set_country_flag = TFRKPHN_pq_lee_out clr_country_flag = TFRKPHN_pq_on remove_dynamic_modifier = {{ modifier = TFRKPHN_pq_mod }} }}\n', avail='check_variable = { TFRKPHN_hc_delay < 60 } has_idea = TFRKPHN_lee_in_je_HM', once=True)
+D += dec('TFRKPHN_hc_d_elders', 30, 20, f'\t\t\tcustom_effect_tooltip = TFRKPHN_hc_d_elders_tt\n\t\t\thidden_effect = {{ add_to_variable = {{ TFRKPHN_hc_days = 5 }} add_to_variable = {{ TFRKPHN_hc_delay = 5 }} {dfx(-5)} }}\n', avail='check_variable = { TFRKPHN_hc_delay < 60 }')
+D += dec('TFRKPHN_hc_d_rally', 25, 30, f'\t\t\tadd_war_support = 0.02\n\t\t\tcustom_effect_tooltip = TFRKPHN_hc_d_rally_tt\n\t\t\thidden_effect = {{ add_to_variable = {{ TFRKPHN_hc_days = 5 }} add_to_variable = {{ TFRKPHN_hc_delay = 5 }} {dfx(-3)} {sup(-1)} }}\n', icon='GFX_decision_generic_civil_support', avail='check_variable = { TFRKPHN_hc_delay < 60 }')
+D += dec('TFRKPHN_hc_d_summit', 60, 45, f'\t\t\tcustom_effect_tooltip = TFRKPHN_hc_d_summit_tt\n\t\t\thidden_effect = {{ add_to_variable = {{ TFRKPHN_hc_days = 10 }} add_to_variable = {{ TFRKPHN_hc_delay = 10 }} {sup(2)} {dfx(-6)} if = {{ limit = {{ has_country_flag = TFRKPHN_pq_on }} set_temp_variable = {{ TFRKPHN_pq_d = 10 }} TFRKPHN_pq_shift = yes }} }}\n', icon='GFX_decision_generic_political_discourse', avail='check_variable = { TFRKPHN_hc_delay < 60 }')
 D += '}\n'
 wr('common/decisions/TFRKPHN_tnow_decisions.txt', D)
 wr('common/decisions/categories/TFRKPHN_tnow_categories.txt', HDR + '''TFRKPHN_hc_category = {
@@ -214,8 +226,8 @@ V += ev(7435, 'GFX_TFRKPHN_amend_assembly', [
 V += ev(7436, 'GFX_TFRKPHN_hong_press', [
     ('a', f'\t\tadd_political_power = -75\n\t\tcustom_effect_tooltip = TFRKPHN_hc_e3a_tt\n\t\thidden_effect = {{ {sup(3)} }}\n'),
     ('b', '\t\tcustom_effect_tooltip = TFRKPHN_hc_e3b_tt\n')])
-V += ev(7437, 'GFX_TFRKPHN_cabinet', [('a', f'\t\tadd_stability = 0.05\n\t\tadd_dynamic_modifier = {{ modifier = TFRKPHN_hc_held days = 365 }}\n\t\tcustom_effect_tooltip = TFRKPHN_hc_held_tt\n\t\thidden_effect = {{ set_country_flag = TFRKPHN_hc_survived {dfx(-25)} clr_country_flag = TFRKPHN_imp_on }}\n')])
-V += ev(7438, 'GFX_TFRKPHN_imp_gavel', [('a', f'\t\tadd_stability = -0.05\n\t\tadd_dynamic_modifier = {{ modifier = TFRKPHN_hc_scar days = 365 }}\n\t\tcustom_effect_tooltip = TFRKPHN_hc_fail_tt\n\t\thidden_effect = {{ set_country_flag = TFRKPHN_hc_failed {dfx(40)} if = {{ NOT = {{ has_country_flag = TFRKPHN_imp_on }} }} if = {{ limit = {{ NOT = {{ has_country_flag = TFRKPHN_imp_on }} NOT = {{ has_country_flag = TFRKPHN_imp_done }} }} TFRKPHN_imp_start = yes }} }}\n')])
+V += ev(7437, 'GFX_TFRKPHN_cabinet', [('a', f'\t\tadd_political_power = 50\n\t\tcustom_effect_tooltip = TFRKPHN_hc_held_tt\n\t\thidden_effect = {{ set_country_flag = TFRKPHN_hc_survived if = {{ limit = {{ NOT = {{ has_country_flag = TFRKPHN_imp_done }} NOT = {{ has_country_flag = TFRKPHN_imp_ready }} }} set_country_flag = TFRKPHN_imp_ready clr_country_flag = TFRKPHN_imp_on country_event = {{ id = tfrkphn.7023 days = 7 }} }} }}\n')])
+V += ev(7438, 'GFX_TFRKPHN_imp_gavel', [('a', f'\t\tadd_stability = -0.05\n\t\tadd_dynamic_modifier = {{ modifier = TFRKPHN_hc_scar days = 365 }}\n\t\tcustom_effect_tooltip = TFRKPHN_hc_fail_tt\n\t\thidden_effect = {{ set_country_flag = TFRKPHN_hc_failed if = {{ limit = {{ NOT = {{ has_country_flag = TFRKPHN_imp_done }} NOT = {{ has_country_flag = TFRKPHN_imp_ready }} }} set_country_flag = TFRKPHN_imp_ready clr_country_flag = TFRKPHN_imp_on country_event = {{ id = tfrkphn.7023 days = 7 }} }} }}\n')])
 V = V.replace('if = { NOT = { has_country_flag = TFRKPHN_imp_on } } ', '')
 wr('events/TFRKPHN_tnow_events.txt', V)
 print('ok', len(PASS))

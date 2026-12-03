@@ -4,10 +4,10 @@ TFRKPHN_hc_category = {
 		icon = GFX_decision_generic_speech
 		cost = 50
 		days_re_enable = 30
-		available = {  }
+		available = { check_variable = { TFRKPHN_hc_delay < 60 } }
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_hc_d_apology_tt
-			hidden_effect = { set_temp_variable = { TFRKPHN_support_delta = 3 } TFRKPHN_hc_sup = yes }
+			hidden_effect = { add_to_variable = { TFRKPHN_hc_days = 7 } add_to_variable = { TFRKPHN_hc_delay = 7 } set_temp_variable = { TFRKPHN_support_delta = 3 } TFRKPHN_hc_sup = yes }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -15,11 +15,11 @@ TFRKPHN_hc_category = {
 		icon = GFX_decision_generic_political_actions
 		cost = 40
 		fire_only_once = yes
-		available = {  }
+		available = { check_variable = { TFRKPHN_hc_delay < 60 } }
 		complete_effect = {
 			add_war_support = -0.03
 			custom_effect_tooltip = TFRKPHN_hc_d_fire_tt
-			hidden_effect = { set_temp_variable = { TFRKPHN_support_delta = 2 } TFRKPHN_hc_sup = yes set_temp_variable = { TFRKPHN_hc_d = -4 } TFRKPHN_hc_def = yes }
+			hidden_effect = { add_to_variable = { TFRKPHN_hc_days = 10 } add_to_variable = { TFRKPHN_hc_delay = 10 } set_temp_variable = { TFRKPHN_support_delta = 2 } TFRKPHN_hc_sup = yes set_temp_variable = { TFRKPHN_hc_d = -4 } TFRKPHN_hc_def = yes }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -27,12 +27,12 @@ TFRKPHN_hc_category = {
 		icon = GFX_decision_generic_political_actions
 		cost = 0
 		fire_only_once = yes
-		available = { has_idea = TFRKPHN_lee_in_je_HM }
+		available = { check_variable = { TFRKPHN_hc_delay < 60 } has_idea = TFRKPHN_lee_in_je_HM }
 		complete_effect = {
 			add_political_power = -50
 			custom_effect_tooltip = TFRKPHN_hc_d_cabinet_tt
 			remove_ideas = TFRKPHN_lee_in_je_HM
-			hidden_effect = { set_temp_variable = { TFRKPHN_support_delta = 5 } TFRKPHN_hc_sup = yes set_temp_variable = { TFRKPHN_hc_d = -8 } TFRKPHN_hc_def = yes set_country_flag = TFRKPHN_pq_lee_out clr_country_flag = TFRKPHN_pq_on remove_dynamic_modifier = { modifier = TFRKPHN_pq_mod } }
+			hidden_effect = { add_to_variable = { TFRKPHN_hc_days = 15 } add_to_variable = { TFRKPHN_hc_delay = 15 } set_temp_variable = { TFRKPHN_support_delta = 5 } TFRKPHN_hc_sup = yes set_temp_variable = { TFRKPHN_hc_d = -8 } TFRKPHN_hc_def = yes set_country_flag = TFRKPHN_pq_lee_out clr_country_flag = TFRKPHN_pq_on remove_dynamic_modifier = { modifier = TFRKPHN_pq_mod } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -40,10 +40,10 @@ TFRKPHN_hc_category = {
 		icon = GFX_decision_generic_political_actions
 		cost = 30
 		days_re_enable = 20
-		available = {  }
+		available = { check_variable = { TFRKPHN_hc_delay < 60 } }
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_hc_d_elders_tt
-			hidden_effect = { set_temp_variable = { TFRKPHN_hc_d = -5 } TFRKPHN_hc_def = yes }
+			hidden_effect = { add_to_variable = { TFRKPHN_hc_days = 5 } add_to_variable = { TFRKPHN_hc_delay = 5 } set_temp_variable = { TFRKPHN_hc_d = -5 } TFRKPHN_hc_def = yes }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -51,11 +51,11 @@ TFRKPHN_hc_category = {
 		icon = GFX_decision_generic_civil_support
 		cost = 25
 		days_re_enable = 30
-		available = {  }
+		available = { check_variable = { TFRKPHN_hc_delay < 60 } }
 		complete_effect = {
 			add_war_support = 0.02
 			custom_effect_tooltip = TFRKPHN_hc_d_rally_tt
-			hidden_effect = { set_temp_variable = { TFRKPHN_hc_d = -3 } TFRKPHN_hc_def = yes set_temp_variable = { TFRKPHN_support_delta = -1 } TFRKPHN_hc_sup = yes }
+			hidden_effect = { add_to_variable = { TFRKPHN_hc_days = 5 } add_to_variable = { TFRKPHN_hc_delay = 5 } set_temp_variable = { TFRKPHN_hc_d = -3 } TFRKPHN_hc_def = yes set_temp_variable = { TFRKPHN_support_delta = -1 } TFRKPHN_hc_sup = yes }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -63,10 +63,10 @@ TFRKPHN_hc_category = {
 		icon = GFX_decision_generic_political_discourse
 		cost = 60
 		days_re_enable = 45
-		available = {  }
+		available = { check_variable = { TFRKPHN_hc_delay < 60 } }
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_hc_d_summit_tt
-			hidden_effect = { set_temp_variable = { TFRKPHN_support_delta = 2 } TFRKPHN_hc_sup = yes set_temp_variable = { TFRKPHN_hc_d = -6 } TFRKPHN_hc_def = yes if = { limit = { has_country_flag = TFRKPHN_pq_on } set_temp_variable = { TFRKPHN_pq_d = 10 } TFRKPHN_pq_shift = yes } }
+			hidden_effect = { add_to_variable = { TFRKPHN_hc_days = 10 } add_to_variable = { TFRKPHN_hc_delay = 10 } set_temp_variable = { TFRKPHN_support_delta = 2 } TFRKPHN_hc_sup = yes set_temp_variable = { TFRKPHN_hc_d = -6 } TFRKPHN_hc_def = yes if = { limit = { has_country_flag = TFRKPHN_pq_on } set_temp_variable = { TFRKPHN_pq_d = 10 } TFRKPHN_pq_shift = yes } }
 		}
 		ai_will_do = { factor = 0 }
 	}
