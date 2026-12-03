@@ -1,0 +1,93 @@
+# [안내] 조원진 정부의 성적표 (7395~7398). tools/cho_legit.py 가 만든다. 글은 Claude 가 씀.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7395
+	title = tfrkphn.7395.t
+	desc = tfrkphn.7395.d
+	picture = GFX_TFRKPHN_ph_7269
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7395.a
+		add_stability = 0.05
+		add_war_support = 0.05
+		if = { limit = { has_variable = TFRKPHN_cr } custom_effect_tooltip = TFRKPHN_cho_cr10_tt hidden_effect = { add_to_variable = { TFRKPHN_cr = 10 } clamp_variable = { var = TFRKPHN_cr min = 0 max = 100 } TFRKPHN_cr_refresh = yes } }
+		hidden_effect = {
+			set_country_flag = TFRKPHN_cho_rec1
+			add_to_variable = { TFRKPHN_cho_rec = 1 }
+		}
+		custom_effect_tooltip = TFRKPHN_cho_rec_tt
+	}
+}
+country_event = {
+	id = tfrkphn.7396
+	title = tfrkphn.7396.t
+	desc = tfrkphn.7396.d
+	picture = GFX_TFRKPHN_ph_7273
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7396.a
+		add_stability = 0.03
+		add_political_power = 50
+		if = { limit = { has_variable = TFRKPHN_cr } custom_effect_tooltip = TFRKPHN_cho_cr5_tt hidden_effect = { add_to_variable = { TFRKPHN_cr = 5 } clamp_variable = { var = TFRKPHN_cr min = 0 max = 100 } TFRKPHN_cr_refresh = yes } }
+		hidden_effect = {
+			set_country_flag = TFRKPHN_cho_rec2
+			add_to_variable = { TFRKPHN_cho_rec = 1 }
+		}
+		custom_effect_tooltip = TFRKPHN_cho_rec_tt
+	}
+}
+country_event = {
+	id = tfrkphn.7397
+	title = tfrkphn.7397.t
+	desc = tfrkphn.7397.d
+	picture = GFX_TFRKPHN_ph_7274
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7397.a
+		add_stability = 0.03
+		set_temp_variable = { industrial_development_var_temp = 0.05 }
+		add_industrial_development = yes
+		random_owned_controlled_state = {
+			limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 1 include_locked = no } }
+			prioritize = { 870 }
+			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+		}
+		if = { limit = { has_variable = TFRKPHN_cr } custom_effect_tooltip = TFRKPHN_cho_cr5_tt hidden_effect = { add_to_variable = { TFRKPHN_cr = 5 } clamp_variable = { var = TFRKPHN_cr min = 0 max = 100 } TFRKPHN_cr_refresh = yes } }
+		hidden_effect = {
+			set_country_flag = TFRKPHN_cho_rec3
+			add_to_variable = { TFRKPHN_cho_rec = 1 }
+		}
+		custom_effect_tooltip = TFRKPHN_cho_rec_tt
+	}
+}
+country_event = {	# 물려받은 성적표: 권한대행이 들어서고 보름 뒤
+	id = tfrkphn.7398
+	title = tfrkphn.7398.t
+	desc = tfrkphn.7398.d
+	picture = GFX_TFRKPHN_ph_7283
+	is_triggered_only = yes
+	trigger = { check_variable = { TFRKPHN_cho_rec > 0 } }
+	option = {
+		name = tfrkphn.7398.a
+		if = {
+			limit = { has_country_flag = TFRKPHN_kp_init }
+			custom_effect_tooltip = TFRKPHN_cho_rec_kjt_tt
+			hidden_effect = {
+				set_temp_variable = { cho_rec_t = TFRKPHN_cho_rec }
+				multiply_temp_variable = { cho_rec_t = 4 }
+				add_to_variable = { TFRKPHN_kp_real = cho_rec_t }
+				divide_temp_variable = { cho_rec_t = 2 }
+				add_to_variable = { TFRKPHN_kp_show = cho_rec_t }
+				TFRKPHN_kp_refresh = yes
+			}
+		}
+		else = {
+			custom_effect_tooltip = TFRKPHN_cho_rec_kmu_tt
+			hidden_effect = {
+				if = { limit = { check_variable = { TFRKPHN_cho_rec > 2.5 } } add_stability = 0.06 }
+				else_if = { limit = { check_variable = { TFRKPHN_cho_rec > 1.5 } } add_stability = 0.04 }
+				else = { add_stability = 0.02 }
+			}
+		}
+	}
+}

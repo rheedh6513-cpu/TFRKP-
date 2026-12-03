@@ -141,6 +141,7 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.7173.a
+		hidden_effect = { country_event = { id = tfrkphn.7398 days = 15 } }	# cho_legit 물려받은 성적표 (cho_legit.py)
 		hidden_effect = { country_event = { id = tfrkphn.7272 days = 10 } }	# 포격 뒤 (motive_build.py)
 		add_stability = 0.05
 		custom_effect_tooltip = TFRKPHN_kjt_acting_tt
