@@ -31,6 +31,8 @@ focus_tree = {
 			hidden_effect = { country_event = { id = tfrkphn.513 days = 5 } }	# 유승민 이야기 (yoo_hong_build.py)
 			add_stability = 0.10
 			country_event = { id = tfrkphn.720 }
+			# tnow 청와대와 총리공관, 국회 본회의가 출범 때부터 열린다
+			hidden_effect = { country_event = { id = tfrkphn.7430 days = 3 } }
 		}
 	}
 
@@ -68,8 +70,10 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_hong_b01_02 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			# tnow 법안이 된다: 원래 효과는 TFRKPHN_bl_pass_6 로 옮겼다
 			hidden_effect = { country_event = { id = tfrkphn.585 days = 3 } }	# 야당의 얼굴 (opp_hong_build.py)
-			country_event = tfrkphn.778
+			TFRKPHN_bl_submit_6 = yes
+			effect_tooltip = { TFRKPHN_bl_pass_6 = yes }
 		}
 	}
 
@@ -82,7 +86,11 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_hong_b01_02 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			country_event = tfrkphn.782
+			# tnow 법안이 된다: 원래 효과는 TFRKPHN_bl_pass_7 로 옮겼다
+			TFRKPHN_bl_submit_7 = yes
+			effect_tooltip = { TFRKPHN_bl_pass_7 = yes }
+			# tnow
+			if = { limit = { has_country_flag = TFRKPHN_pq_on } custom_effect_tooltip = TFRKPHN_tnoh_pq_p5_tt hidden_effect = { set_temp_variable = { TFRKPHN_pq_d = 5 } TFRKPHN_pq_shift = yes } }
 		}
 	}
 
@@ -95,7 +103,9 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_hong_b01_02 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			country_event = tfrkphn.780
+			# tnow 법안이 된다: 원래 효과는 TFRKPHN_bl_pass_8 로 옮겼다
+			TFRKPHN_bl_submit_8 = yes
+			effect_tooltip = { TFRKPHN_bl_pass_8 = yes }
 		}
 	}
 
@@ -109,7 +119,9 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_hong_b01_04 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			country_event = tfrkphn.779
+			# tnow 법안이 된다: 원래 효과는 TFRKPHN_bl_pass_9 로 옮겼다
+			TFRKPHN_bl_submit_9 = yes
+			effect_tooltip = { TFRKPHN_bl_pass_9 = yes }
 		}
 	}
 
@@ -123,7 +135,11 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_hong_b01_04 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			country_event = tfrkphn.312
+			# tnow 법안이 된다: 원래 효과는 TFRKPHN_bl_pass_10 로 옮겼다
+			TFRKPHN_bl_submit_10 = yes
+			effect_tooltip = { TFRKPHN_bl_pass_10 = yes }
+			# tnow
+			if = { limit = { has_country_flag = TFRKPHN_pq_on } custom_effect_tooltip = TFRKPHN_tnoh_pq_m5_tt hidden_effect = { set_temp_variable = { TFRKPHN_pq_d = -5 } TFRKPHN_pq_shift = yes } }
 		}
 	}
 
@@ -137,7 +153,9 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_hong_b01_04 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			country_event = tfrkphn.783
+			# tnow 법안이 된다: 원래 효과는 TFRKPHN_bl_pass_11 로 옮겼다
+			TFRKPHN_bl_submit_11 = yes
+			effect_tooltip = { TFRKPHN_bl_pass_11 = yes }
 		}
 	}
 
@@ -154,6 +172,8 @@ focus_tree = {
 			hidden_effect = { country_event = { id = tfrkphn.574 days = 6 } }	# 오세훈 이야기 (oh_hong_build.py)
 			hidden_effect = { country_event = { id = tfrkphn.564 days = 10 } }	# 반대 한 표 (arc_build.py)
 			country_event = tfrkphn.81
+			# tnow
+			if = { limit = { has_country_flag = TFRKPHN_pq_on } custom_effect_tooltip = TFRKPHN_tnoh_pq_m5_tt hidden_effect = { set_temp_variable = { TFRKPHN_pq_d = -5 } TFRKPHN_pq_shift = yes } }
 		}
 	}
 
@@ -167,6 +187,8 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			country_event = tfrkphn.725
+			# tnow
+			if = { limit = { has_country_flag = TFRKPHN_pq_on } custom_effect_tooltip = TFRKPHN_tnoh_pq_p5_tt hidden_effect = { set_temp_variable = { TFRKPHN_pq_d = 5 } TFRKPHN_pq_shift = yes } }
 		}
 	}
 
@@ -180,6 +202,8 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			country_event = tfrkphn.726
+			# tnow
+			if = { limit = { has_country_flag = TFRKPHN_pq_on } custom_effect_tooltip = TFRKPHN_tnoh_pq_m5_tt hidden_effect = { set_temp_variable = { TFRKPHN_pq_d = -5 } TFRKPHN_pq_shift = yes } }
 		}
 	}
 
@@ -237,6 +261,8 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			country_event = tfrkphn.730	hidden_effect = { country_event = { id = tfrkphn.709 days = 60 } }	# 대만 파병 반대 시민대행진
+			# tnow 전시 내각
+			hidden_effect = { country_event = { id = tfrkphn.7431 days = 5 } }
 		}
 	}
 
@@ -483,6 +509,9 @@ focus_tree = {
 			add_stability = -0.10
 			add_war_support = -0.15
 			custom_effect_tooltip = TFRKPHN_defeat_sup_m8_tt hidden_effect = { set_temp_variable = { TFRKPHN_support_delta = -8 } TFRKPHN_support_add_all = yes }
+			# tnow 백일 위기
+			custom_effect_tooltip = TFRKPHN_hc_start_tt
+			hidden_effect = { country_event = { id = tfrkphn.7433 days = 2 } }
 		}
 	}
 	focus = {

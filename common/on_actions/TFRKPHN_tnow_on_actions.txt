@@ -1,0 +1,18 @@
+# [안내] 홍준표 루트 전체 TNO식 장치 (2026-12-04). tools/tnoh/whole.py 가 만든다.
+on_actions = {
+	on_daily_KOR = {
+		effect = {
+			# 승전 전에는 대통령-총리 장치를 다달이 따로 센다 (승전 뒤에는 청구서가 센다)
+			if = { limit = { has_country_flag = TFRKPHN_pq_on NOT = { has_country_flag = TFRKPHN_vb_on } }
+				add_to_variable = { TFRKPHN_tnow_tick = 1 }
+				if = { limit = { check_variable = { TFRKPHN_tnow_tick > 29.5 } } set_variable = { TFRKPHN_tnow_tick = 0 } TFRKPHN_pq_monthly = yes }
+			}
+			if = { limit = { has_country_flag = TFRKPHN_hc_on } TFRKPHN_hc_daily = yes }
+			# 민주당이 과반 가까이 쥐고 있으면 처음 토론하는 법안에 필리버스터
+			if = { limit = { has_country_flag = TFRKPHN_bl_on NOT = { has_country_flag = TFRKPHN_tnow_fb } has_variable = KOR_NatAsm_DP_seats check_variable = { KOR_NatAsm_DP_seats > 149.5 } check_variable = { TFRKPHN_bl_days < 35.5 } }
+				set_country_flag = TFRKPHN_tnow_fb
+				country_event = { id = tfrkphn.7432 }
+			}
+		}
+	}
+}

@@ -60,6 +60,14 @@ PASS = {
 ''',
 }
 
+# 홍준표 루트 전체(whole.py)의 법안 6~11
+try:
+    import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from whole_bills import BILLS2, PASS2
+    BILLS += BILLS2; PASS.update(PASS2)
+except ImportError:
+    pass
+
 eff = HDR
 # ---------------- 승리의 청구서
 eff += '''

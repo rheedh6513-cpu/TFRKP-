@@ -213,6 +213,48 @@ TFRKPHN_bl_pass_5 = {
 	custom_effect_tooltip = TFRKPHN_tnoh_gn_up5_tt
 	hidden_effect = { add_to_variable = { TFRKPHN_gn_voice = 5 } TFRKPHN_gn_refresh = yes }
 }
+TFRKPHN_bl_submit_6 = {
+	custom_effect_tooltip = TFRKPHN_bl_submit_6_tt
+	hidden_effect = { set_country_flag = TFRKPHN_bl_q6 set_country_flag = TFRKPHN_bl_open clr_country_flag = TFRKPHN_bl_fail6 TFRKPHN_bl_next = yes }
+}
+TFRKPHN_bl_pass_6 = {
+			country_event = tfrkphn.778
+}
+TFRKPHN_bl_submit_7 = {
+	custom_effect_tooltip = TFRKPHN_bl_submit_7_tt
+	hidden_effect = { set_country_flag = TFRKPHN_bl_q7 set_country_flag = TFRKPHN_bl_open clr_country_flag = TFRKPHN_bl_fail7 TFRKPHN_bl_next = yes }
+}
+TFRKPHN_bl_pass_7 = {
+			country_event = tfrkphn.782
+}
+TFRKPHN_bl_submit_8 = {
+	custom_effect_tooltip = TFRKPHN_bl_submit_8_tt
+	hidden_effect = { set_country_flag = TFRKPHN_bl_q8 set_country_flag = TFRKPHN_bl_open clr_country_flag = TFRKPHN_bl_fail8 TFRKPHN_bl_next = yes }
+}
+TFRKPHN_bl_pass_8 = {
+			country_event = tfrkphn.780
+}
+TFRKPHN_bl_submit_9 = {
+	custom_effect_tooltip = TFRKPHN_bl_submit_9_tt
+	hidden_effect = { set_country_flag = TFRKPHN_bl_q9 set_country_flag = TFRKPHN_bl_open clr_country_flag = TFRKPHN_bl_fail9 TFRKPHN_bl_next = yes }
+}
+TFRKPHN_bl_pass_9 = {
+			country_event = tfrkphn.779
+}
+TFRKPHN_bl_submit_10 = {
+	custom_effect_tooltip = TFRKPHN_bl_submit_10_tt
+	hidden_effect = { set_country_flag = TFRKPHN_bl_q10 set_country_flag = TFRKPHN_bl_open clr_country_flag = TFRKPHN_bl_fail10 TFRKPHN_bl_next = yes }
+}
+TFRKPHN_bl_pass_10 = {
+			country_event = tfrkphn.312
+}
+TFRKPHN_bl_submit_11 = {
+	custom_effect_tooltip = TFRKPHN_bl_submit_11_tt
+	hidden_effect = { set_country_flag = TFRKPHN_bl_q11 set_country_flag = TFRKPHN_bl_open clr_country_flag = TFRKPHN_bl_fail11 TFRKPHN_bl_next = yes }
+}
+TFRKPHN_bl_pass_11 = {
+			country_event = tfrkphn.783
+}
 TFRKPHN_bl_next = {
 	if = { limit = { NOT = { has_country_flag = TFRKPHN_bl_on } NOT = { check_variable = { TFRKPHN_bl_cur > 0 } } }
 		if = { limit = { has_country_flag = TFRKPHN_bl_q1 } clr_country_flag = TFRKPHN_bl_q1 set_variable = { TFRKPHN_bl_cur = 1 } set_variable = { TFRKPHN_bl_fPPP = 0.9 } set_variable = { TFRKPHN_bl_fDP = 0.05 } set_variable = { TFRKPHN_bl_fJP = 0.0 } set_variable = { TFRKPHN_bl_fPP = 0.5 } set_variable = { TFRKPHN_bl_fORP = 0.1 } set_variable = { TFRKPHN_bl_fInd = 0.3 } set_country_flag = TFRKPHN_bl_on set_variable = { TFRKPHN_bl_days = 45 } TFRKPHN_bl_count = yes }
@@ -220,6 +262,12 @@ TFRKPHN_bl_next = {
 		else_if = { limit = { has_country_flag = TFRKPHN_bl_q3 } clr_country_flag = TFRKPHN_bl_q3 set_variable = { TFRKPHN_bl_cur = 3 } set_variable = { TFRKPHN_bl_fPPP = 0.95 } set_variable = { TFRKPHN_bl_fDP = 0.1 } set_variable = { TFRKPHN_bl_fJP = 0.0 } set_variable = { TFRKPHN_bl_fPP = 0.6 } set_variable = { TFRKPHN_bl_fORP = 0.1 } set_variable = { TFRKPHN_bl_fInd = 0.3 } set_country_flag = TFRKPHN_bl_on set_variable = { TFRKPHN_bl_days = 45 } TFRKPHN_bl_count = yes }
 		else_if = { limit = { has_country_flag = TFRKPHN_bl_q4 } clr_country_flag = TFRKPHN_bl_q4 set_variable = { TFRKPHN_bl_cur = 4 } set_variable = { TFRKPHN_bl_fPPP = 0.8 } set_variable = { TFRKPHN_bl_fDP = 0.55 } set_variable = { TFRKPHN_bl_fJP = 0.6 } set_variable = { TFRKPHN_bl_fPP = 0.5 } set_variable = { TFRKPHN_bl_fORP = 0.4 } set_variable = { TFRKPHN_bl_fInd = 0.5 } set_country_flag = TFRKPHN_bl_on set_variable = { TFRKPHN_bl_days = 45 } TFRKPHN_bl_count = yes }
 		else_if = { limit = { has_country_flag = TFRKPHN_bl_q5 } clr_country_flag = TFRKPHN_bl_q5 set_variable = { TFRKPHN_bl_cur = 5 } set_variable = { TFRKPHN_bl_fPPP = 0.75 } set_variable = { TFRKPHN_bl_fDP = 0.1 } set_variable = { TFRKPHN_bl_fJP = 0.0 } set_variable = { TFRKPHN_bl_fPP = 0.3 } set_variable = { TFRKPHN_bl_fORP = 0.05 } set_variable = { TFRKPHN_bl_fInd = 0.3 } set_country_flag = TFRKPHN_bl_on set_variable = { TFRKPHN_bl_days = 45 } TFRKPHN_bl_count = yes }
+		else_if = { limit = { has_country_flag = TFRKPHN_bl_q6 } clr_country_flag = TFRKPHN_bl_q6 set_variable = { TFRKPHN_bl_cur = 6 } set_variable = { TFRKPHN_bl_fPPP = 0.85 } set_variable = { TFRKPHN_bl_fDP = 0.25 } set_variable = { TFRKPHN_bl_fJP = 0.1 } set_variable = { TFRKPHN_bl_fPP = 0.6 } set_variable = { TFRKPHN_bl_fORP = 0.5 } set_variable = { TFRKPHN_bl_fInd = 0.4 } set_country_flag = TFRKPHN_bl_on set_variable = { TFRKPHN_bl_days = 45 } TFRKPHN_bl_count = yes }
+		else_if = { limit = { has_country_flag = TFRKPHN_bl_q7 } clr_country_flag = TFRKPHN_bl_q7 set_variable = { TFRKPHN_bl_cur = 7 } set_variable = { TFRKPHN_bl_fPPP = 0.9 } set_variable = { TFRKPHN_bl_fDP = 0.05 } set_variable = { TFRKPHN_bl_fJP = 0.0 } set_variable = { TFRKPHN_bl_fPP = 0.5 } set_variable = { TFRKPHN_bl_fORP = 0.3 } set_variable = { TFRKPHN_bl_fInd = 0.3 } set_country_flag = TFRKPHN_bl_on set_variable = { TFRKPHN_bl_days = 45 } TFRKPHN_bl_count = yes }
+		else_if = { limit = { has_country_flag = TFRKPHN_bl_q8 } clr_country_flag = TFRKPHN_bl_q8 set_variable = { TFRKPHN_bl_cur = 8 } set_variable = { TFRKPHN_bl_fPPP = 0.7 } set_variable = { TFRKPHN_bl_fDP = 0.45 } set_variable = { TFRKPHN_bl_fJP = 0.5 } set_variable = { TFRKPHN_bl_fPP = 0.6 } set_variable = { TFRKPHN_bl_fORP = 0.1 } set_variable = { TFRKPHN_bl_fInd = 0.4 } set_country_flag = TFRKPHN_bl_on set_variable = { TFRKPHN_bl_days = 45 } TFRKPHN_bl_count = yes }
+		else_if = { limit = { has_country_flag = TFRKPHN_bl_q9 } clr_country_flag = TFRKPHN_bl_q9 set_variable = { TFRKPHN_bl_cur = 9 } set_variable = { TFRKPHN_bl_fPPP = 0.85 } set_variable = { TFRKPHN_bl_fDP = 0.35 } set_variable = { TFRKPHN_bl_fJP = 0.2 } set_variable = { TFRKPHN_bl_fPP = 0.6 } set_variable = { TFRKPHN_bl_fORP = 0.6 } set_variable = { TFRKPHN_bl_fInd = 0.5 } set_country_flag = TFRKPHN_bl_on set_variable = { TFRKPHN_bl_days = 45 } TFRKPHN_bl_count = yes }
+		else_if = { limit = { has_country_flag = TFRKPHN_bl_q10 } clr_country_flag = TFRKPHN_bl_q10 set_variable = { TFRKPHN_bl_cur = 10 } set_variable = { TFRKPHN_bl_fPPP = 0.8 } set_variable = { TFRKPHN_bl_fDP = 0.2 } set_variable = { TFRKPHN_bl_fJP = 0.1 } set_variable = { TFRKPHN_bl_fPP = 0.4 } set_variable = { TFRKPHN_bl_fORP = 0.5 } set_variable = { TFRKPHN_bl_fInd = 0.3 } set_country_flag = TFRKPHN_bl_on set_variable = { TFRKPHN_bl_days = 45 } TFRKPHN_bl_count = yes }
+		else_if = { limit = { has_country_flag = TFRKPHN_bl_q11 } clr_country_flag = TFRKPHN_bl_q11 set_variable = { TFRKPHN_bl_cur = 11 } set_variable = { TFRKPHN_bl_fPPP = 0.75 } set_variable = { TFRKPHN_bl_fDP = 0.02 } set_variable = { TFRKPHN_bl_fJP = 0.0 } set_variable = { TFRKPHN_bl_fPP = 0.3 } set_variable = { TFRKPHN_bl_fORP = 0.6 } set_variable = { TFRKPHN_bl_fInd = 0.2 } set_country_flag = TFRKPHN_bl_on set_variable = { TFRKPHN_bl_days = 45 } TFRKPHN_bl_count = yes }
 	}
 }
 TFRKPHN_bl_count = {
@@ -282,6 +330,12 @@ TFRKPHN_bl_resolve_pass = {
 	else_if = { limit = { check_variable = { TFRKPHN_bl_cur = 3 } } set_country_flag = TFRKPHN_bl_passed3 TFRKPHN_bl_pass_3 = yes }
 	else_if = { limit = { check_variable = { TFRKPHN_bl_cur = 4 } } set_country_flag = TFRKPHN_bl_passed4 TFRKPHN_bl_pass_4 = yes }
 	else_if = { limit = { check_variable = { TFRKPHN_bl_cur = 5 } } set_country_flag = TFRKPHN_bl_passed5 TFRKPHN_bl_pass_5 = yes }
+	else_if = { limit = { check_variable = { TFRKPHN_bl_cur = 6 } } set_country_flag = TFRKPHN_bl_passed6 TFRKPHN_bl_pass_6 = yes }
+	else_if = { limit = { check_variable = { TFRKPHN_bl_cur = 7 } } set_country_flag = TFRKPHN_bl_passed7 TFRKPHN_bl_pass_7 = yes }
+	else_if = { limit = { check_variable = { TFRKPHN_bl_cur = 8 } } set_country_flag = TFRKPHN_bl_passed8 TFRKPHN_bl_pass_8 = yes }
+	else_if = { limit = { check_variable = { TFRKPHN_bl_cur = 9 } } set_country_flag = TFRKPHN_bl_passed9 TFRKPHN_bl_pass_9 = yes }
+	else_if = { limit = { check_variable = { TFRKPHN_bl_cur = 10 } } set_country_flag = TFRKPHN_bl_passed10 TFRKPHN_bl_pass_10 = yes }
+	else_if = { limit = { check_variable = { TFRKPHN_bl_cur = 11 } } set_country_flag = TFRKPHN_bl_passed11 TFRKPHN_bl_pass_11 = yes }
 	set_variable = { TFRKPHN_bl_cur = 0 }
 	hidden_effect = { TFRKPHN_bl_next = yes }
 }
@@ -291,6 +345,12 @@ TFRKPHN_bl_resolve_fail = {
 	else_if = { limit = { check_variable = { TFRKPHN_bl_cur = 3 } } set_country_flag = TFRKPHN_bl_fail3 }
 	else_if = { limit = { check_variable = { TFRKPHN_bl_cur = 4 } } set_country_flag = TFRKPHN_bl_fail4 }
 	else_if = { limit = { check_variable = { TFRKPHN_bl_cur = 5 } } set_country_flag = TFRKPHN_bl_fail5 }
+	else_if = { limit = { check_variable = { TFRKPHN_bl_cur = 6 } } set_country_flag = TFRKPHN_bl_fail6 }
+	else_if = { limit = { check_variable = { TFRKPHN_bl_cur = 7 } } set_country_flag = TFRKPHN_bl_fail7 }
+	else_if = { limit = { check_variable = { TFRKPHN_bl_cur = 8 } } set_country_flag = TFRKPHN_bl_fail8 }
+	else_if = { limit = { check_variable = { TFRKPHN_bl_cur = 9 } } set_country_flag = TFRKPHN_bl_fail9 }
+	else_if = { limit = { check_variable = { TFRKPHN_bl_cur = 10 } } set_country_flag = TFRKPHN_bl_fail10 }
+	else_if = { limit = { check_variable = { TFRKPHN_bl_cur = 11 } } set_country_flag = TFRKPHN_bl_fail11 }
 	set_variable = { TFRKPHN_bl_cur = 0 }
 	hidden_effect = { TFRKPHN_bl_next = yes }
 }

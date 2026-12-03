@@ -1,0 +1,48 @@
+# [안내] 홍준표 루트 전체 TNO식 장치 (2026-12-04). tools/tnoh/whole.py 가 만든다.
+# 출범 때 장치를 연다 (승전의 TFRKPHN_tnoh_start 와 같은 깃발과 값을 쓴다. 승전 때는 이미 열려 있으면 건너뛴다)
+TFRKPHN_tnow_start = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_pq_on } NOT = { has_country_flag = TFRKPHN_pq_lee_out } has_idea = TFRKPHN_lee_in_je_HM }
+		set_country_flag = TFRKPHN_pq_on
+		set_variable = { TFRKPHN_pq_bal = 35 }
+		set_variable = { TFRKPHN_pq_rel = 65 }
+		add_dynamic_modifier = { modifier = TFRKPHN_pq_mod }
+		TFRKPHN_pq_refresh = yes
+	}
+	set_country_flag = TFRKPHN_bl_open
+	set_variable = { TFRKPHN_tnow_tick = 0 }
+}
+# 백일 위기: 남은 날, 전국 지지도(TFRKPHN_support_avg), 여당 이탈표(TFRKPHN_imp_def)
+TFRKPHN_hc_start = {
+	set_country_flag = TFRKPHN_hc_on
+	set_variable = { TFRKPHN_hc_days = 100 }
+	set_variable = { TFRKPHN_hc_tick = 0 }
+	if = { limit = { NOT = { has_variable = TFRKPHN_imp_def } } set_variable = { TFRKPHN_imp_def = 0 } }
+	add_dynamic_modifier = { modifier = TFRKPHN_hc_mod }
+}
+TFRKPHN_hc_sup = {	# TFRKPHN_support_delta 만큼 전국 지지도를 옮긴다
+	TFRKPHN_support_add_all = yes
+}
+TFRKPHN_hc_def = {	# TFRKPHN_hc_d 만큼 여당 이탈표를 옮긴다
+	add_to_variable = { TFRKPHN_imp_def = TFRKPHN_hc_d }
+	clamp_variable = { var = TFRKPHN_imp_def min = 0 max = 120 }
+	if = { limit = { has_country_flag = TFRKPHN_imp_on } TFRKPHN_imp_refresh = yes }
+}
+TFRKPHN_hc_daily = {
+	subtract_from_variable = { TFRKPHN_hc_days = 1 }
+	add_to_variable = { TFRKPHN_hc_tick = 1 }
+	if = { limit = { check_variable = { TFRKPHN_hc_tick > 9.5 } }
+		set_variable = { TFRKPHN_hc_tick = 0 }
+		# 지지도가 낮으면 열흘마다 여당 의원들이 흔들린다
+		if = { limit = { check_variable = { TFRKPHN_support_avg < 35 } } set_temp_variable = { TFRKPHN_hc_d = 3 } TFRKPHN_hc_def = yes }
+		else_if = { limit = { check_variable = { TFRKPHN_support_avg < 40 } } set_temp_variable = { TFRKPHN_hc_d = 1 } TFRKPHN_hc_def = yes }
+	}
+	if = { limit = { check_variable = { TFRKPHN_hc_days = 70 } } country_event = { id = tfrkphn.7434 } }
+	if = { limit = { check_variable = { TFRKPHN_hc_days = 40 } } country_event = { id = tfrkphn.7435 } }
+	if = { limit = { check_variable = { TFRKPHN_hc_days = 10 } } country_event = { id = tfrkphn.7436 } }
+	if = { limit = { check_variable = { TFRKPHN_hc_days < 0.5 } }
+		clr_country_flag = TFRKPHN_hc_on
+		remove_dynamic_modifier = { modifier = TFRKPHN_hc_mod }
+		if = { limit = { check_variable = { TFRKPHN_support_avg > 39.999 } } country_event = { id = tfrkphn.7437 } }
+		else = { country_event = { id = tfrkphn.7438 } }
+	}
+}
