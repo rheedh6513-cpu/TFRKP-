@@ -96,6 +96,8 @@ T = {
 '7393.a': '당이 품는다',
 '7393.b': '따로 가게 둔다',
 }
+import sys; sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__))); import tno_text
+for _k, _v in tno_text.NEW.items(): T[_k[len('tfrkphn.'):]] = tno_text.yml(_v)
 L = ['l_korean:', ' # [안내] 홍준표 승전 루트 TNO식 장치 (2026-12-03). 사건 글과 설명은 Claude 가 쓴 글. tnoh/events.py 가 만든다.']
 for k, v in T.items(): L.append(f' tfrkphn.{k}:0 "{v}"')
 X = {
