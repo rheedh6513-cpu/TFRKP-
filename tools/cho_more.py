@@ -6,6 +6,7 @@
 import os, re
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 MARK = '# cho_more'
+# 주의: 다시 돌린 뒤에는 tools/cho_buff.py 를 이어서 돌린다 (버프가 지워지므로).
 FOCUS = 'common/national_focus/TFRKPHN_cho_focus.txt'
 def rd(p): return open(R + p, encoding='utf-8-sig').read()
 def wr(p, s, bom=False): open(R + p, 'w', encoding='utf-8-sig' if bom else 'utf-8', newline='\n').write(s)

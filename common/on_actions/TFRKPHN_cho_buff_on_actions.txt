@@ -1,0 +1,9 @@
+# [안내] 광화문의 동력: 예전 저장에서도 켠다. tools/cho_buff.py 가 만든다.
+on_actions = {
+	on_monthly_KOR = {
+		effect = {
+			if = { limit = { has_completed_focus = TFRKPHN_cho_01 NOT = { has_country_flag = TFRKPHN_cb_on } NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } } TFRKPHN_cb_start = yes add_to_variable = { TFRKPHN_cb_stab = 0.02 } add_to_variable = { TFRKPHN_cb_pp = 0.02 } force_update_dynamic_modifier = yes }
+			if = { limit = { has_country_flag = TFRKPHN_cb_on OR = { has_country_flag = TFRKPHN_kjt_fallen has_country_flag = TFRKPHN_hjr_formed } } clr_country_flag = TFRKPHN_cb_on }
+		}
+	}
+}
