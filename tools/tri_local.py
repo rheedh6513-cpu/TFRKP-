@@ -26,9 +26,15 @@ JP_SEATS_SIM = set(JP) | {3, 15}	# 심상정 줄기에서 정의당 이름표
 JP_SEATS_AHN = {7, 16, 17}
 U = {3: '조원진', 15: '김재원'}
 # 연합 후보 얼굴: 자리 -> (그림 이름, 그림 파일, 안철수 줄기에서만인가)
-FACE_A = {3: ('ysm', 'gfx/leaders/KOR/TFRKPHN_yoo_seong_min.png', True), 9: ('kdy', 'gfx/leaders/PD1/PD1_kim_dong_yeon.png', False),
-          1: ('kts', 'gfx/leaders/KOR/TFRKPHN_kum_tae_sup.png', True), 2: ('lej', 'gfx/leaders/KOR/TFRKPHN_lee_eon_ju.png', True), 4: ('mbh', 'gfx/leaders/KOR/TFRKPHN_moon_byung_ho.png', True),
-          13: ('jdy', 'gfx/leaders/KOR/TFRKPHN_chung_dong_young.png', False), 14: ('pjw', 'gfx/leaders/KOR/TFRKPHN_park_jie_won.png', True)}
+# 연합 후보 얼굴: (자리, 그림 이름, 그림 파일, 줄기 'ahn' / 'sim' / 'both')
+K = 'gfx/leaders/KOR/TFRKPHN_'
+FACE_A = [(3, 'ysm', K + 'yoo_seong_min.png', 'ahn'), (9, 'kdy', 'gfx/leaders/PD1/PD1_kim_dong_yeon.png', 'both'),
+          (1, 'kts', K + 'kum_tae_sup.png', 'ahn'), (2, 'lej', K + 'lee_eon_ju.png', 'ahn'), (4, 'mbh', K + 'moon_byung_ho.png', 'ahn'),
+          (13, 'jdy', K + 'chung_dong_young.png', 'both'), (14, 'pjw', K + 'park_jie_won.png', 'ahn'),
+          # 정의당 일곱 (사용자 사진 2026-12-03 21시 44분)
+          (1, 'ksj', K + 'kwon_su_jeong.png', 'sim'), (2, 'ykk', K + 'yang_kyung_kyu.png', 'sim'), (4, 'ljm', K + 'lee_jeong_mi.png', 'sim'),
+          (7, 'kyk', K + 'kwon_young_kook.png', 'both'), (14, 'kem', K + 'kang_eun_mi.png', 'sim'), (16, 'yyk', K + 'yeo_young_kook.png', 'both'),
+          (17, 'ksa', K + 'kang_soon_ah.png', 'both')]
 # 단일화는 성향이 맞는 자리에서만 (사용자 17시 45분 "서로 성향이 전혀 다르면 안되게"). 안철수 줄기 후보 기준
 D_NO_AHN = {2, 3}	# 이언주, 유승민: 보수 쪽이라 민주당과는 단일화하지 않는다
 P_NO_AHN = {7, 9, 13, 14, 16, 17}	# 정의당 셋, 김동연, 정동영, 박지원: 진보 쪽이라 국민의힘과는 단일화하지 않는다	# 심상정 줄기 국민의힘 우위 지역의 우공 후보
@@ -92,7 +98,7 @@ GFX = '''	# 제3지대 루트 3파전 (tri_local.py)
 	spriteType = { name = "GFX_TFRKPHN_jt_barp" texturefile = "gfx/interface/TFRKPHN_le26/tri/barp.png" }
 	spriteType = { name = "GFX_TFRKPHN_jt_barr" texturefile = "gfx/interface/TFRKPHN_le26/tri/barr.png" noOfFrames = 21 }
 	spriteType = { name = "GFX_TFRKPHN_jt_barbu" texturefile = "gfx/interface/TFRKPHN_le26/tri/barbu.png" noOfFrames = 21 }
-''' + ''.join(f'	spriteType = {{ name = "GFX_TFRKPHN_jt_face_{k}" texturefile = "{f}" }}\n' for k, f, _ in FACE_A.values()) + '''	spriteType = { name = "GFX_TFRKPHN_jt_face_kjw" texturefile = "gfx/leaders/KOR/TFRKPHN_kim_jae_won.png" }
+''' + ''.join(f'	spriteType = {{ name = "GFX_TFRKPHN_jt_face_{k}" texturefile = "{f}" }}\n' for _, k, f, _ in FACE_A) + '''	spriteType = { name = "GFX_TFRKPHN_jt_face_kjw" texturefile = "gfx/leaders/KOR/TFRKPHN_kim_jae_won.png" }
 	spriteType = { name = "GFX_TFRKPHN_jt_ring_u" texturefile = "gfx/interface/TFRKPHN_le26/tri/ring_u.png" }
 '''
 
@@ -127,8 +133,8 @@ def gui_add():
     L.append('\t\ticonType = { name = "TFRKPHN_jt_panel" position = { x = 574 y = 118 } spriteType = "GFX_TFRKPHN_jt_panel" alwaystransparent = yes }')
     L.append('\t\ticonType = { name = "TFRKPHN_jt_pU" position = { x = 856 y = 124 } spriteType = "GFX_TFRKPHN_l6_noface" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioU" }')
     L.append('\t\ticonType = { name = "TFRKPHN_jt_pU15" position = { x = 856 y = 124 } spriteType = "GFX_TFRKPHN_jt_face_kjw" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioU" }')
-    for n, (k, f, ahn) in FACE_A.items():
-        L.append(f'\t\ticonType = {{ name = "TFRKPHN_jt_pA{n}" position = {{ x = 584 y = 124 }} spriteType = "GFX_TFRKPHN_jt_face_{k}" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioA" }}')
+    for n, k, f, ahn in FACE_A:
+        L.append(f'\t\ticonType = {{ name = "TFRKPHN_jt_pA{n}{k}" position = {{ x = 584 y = 124 }} spriteType = "GFX_TFRKPHN_jt_face_{k}" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioA" }}')
     L.append('\t\ticonType = { name = "TFRKPHN_jt_ringU" position = { x = 853 y = 121 } spriteType = "GFX_TFRKPHN_jt_ring_u" alwaystransparent = yes }')
     L.append('\t\ticonType = { name = "TFRKPHN_jt_pA" position = { x = 584 y = 124 } spriteType = "GFX_TFRKPHN_l6_noface" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioA" }')
     for n in SEATS:
@@ -158,9 +164,9 @@ def sg_trig():
     L.append(f'\t\t\tTFRKPHN_jt_barb_visible = {{ {TRI} check_variable = {{ TFRKPHN_jt_scons = 0 }} }}')
     AHN = 'NOT = { has_focus_tree = TFRKPHN_sim_tree }'
     conds = []
-    for n, (k, f, ahn) in FACE_A.items():
-        c = f'check_variable = {{ TFRKPHN_l6_sel = {n} }}' + (f' {AHN}' if ahn else '')
-        L.append(f'\t\t\tTFRKPHN_jt_pA{n}_visible = {{ {TRI} {c} }}')
+    for n, k, f, rt in FACE_A:
+        c = f'check_variable = {{ TFRKPHN_l6_sel = {n} }}' + {'ahn': f' {AHN}', 'sim': ' has_focus_tree = TFRKPHN_sim_tree', 'both': ''}[rt]
+        L.append(f'\t\t\tTFRKPHN_jt_pA{n}{k}_visible = {{ {TRI} {c} }}')
         conds.append(f'NOT = {{ AND = {{ {c} }} }}')
     L.append(f'\t\t\tTFRKPHN_jt_pA_visible = {{ {TRI} {" ".join(conds)} }}')
     L.append(f'\t\t\tTFRKPHN_jt_pU15_visible = {{ {TRI} check_variable = {{ TFRKPHN_jt_scons = 1 }} check_variable = {{ TFRKPHN_l6_sel = 15 }} }}')
