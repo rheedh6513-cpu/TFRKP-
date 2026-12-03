@@ -14,7 +14,7 @@ FOC = '''	focus = {	''' + MARK + ''' 도발에는 응징을
 		icon = GFX_goal_generic_military_sphere
 		x = 16
 		y = 7
-		cost = 9
+		cost = 5	# 35일 (2026-12-03 사용자)
 		prerequisite = { focus = TFRKPHN_cho_12 }
 		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 1 }
@@ -30,7 +30,7 @@ FOC = '''	focus = {	''' + MARK + ''' 도발에는 응징을
 		icon = GFX_goal_generic_intelligence_exchange
 		x = 16
 		y = 8
-		cost = 9
+		cost = 5	# 35일 (2026-12-03 사용자)
 		prerequisite = { focus = TFRKPHN_cho_s1 }
 		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 1 }
@@ -46,7 +46,7 @@ FOC = '''	focus = {	''' + MARK + ''' 도발에는 응징을
 		icon = GFX_goal_generic_construct_civ_factory
 		x = 16
 		y = 9
-		cost = 9
+		cost = 5	# 35일 (2026-12-03 사용자)
 		prerequisite = { focus = TFRKPHN_cho_s2 }
 		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 1 }
@@ -156,7 +156,7 @@ FOC2 = '''	focus = {	''' + MARK2 + ''' 해협을 잊지 않는다
 		icon = GFX_goal_generic_national_unity
 		x = 18
 		y = 7
-		cost = 9
+		cost = 5	# 35일 (2026-12-03 사용자)
 		prerequisite = { focus = TFRKPHN_cho_12 }
 		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 1 }
@@ -172,7 +172,7 @@ FOC2 = '''	focus = {	''' + MARK2 + ''' 해협을 잊지 않는다
 		icon = GFX_goal_generic_trade
 		x = 18
 		y = 8
-		cost = 9
+		cost = 5	# 35일 (2026-12-03 사용자)
 		prerequisite = { focus = TFRKPHN_cho_s4 }
 		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 1 }
@@ -238,7 +238,7 @@ FOC3 = '''	focus = {	''' + MARK3 + ''' 국산화 총력
 		icon = GFX_goal_generic_production
 		x = 18
 		y = 9
-		cost = 9
+		cost = 5	# 35일 (2026-12-03 사용자)
 		prerequisite = { focus = TFRKPHN_cho_s5 }
 		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 1 }
