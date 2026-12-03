@@ -188,7 +188,7 @@ TFRKPHN_jt_uni_d = {
 		}
 		round_variable = TFRKPHN_l6_v1 round_variable = TFRKPHN_jt_t1
 	}
-	if = { limit = { NOT = { has_country_flag = TFRKPHN_jt_cons2 } }
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_jt_cons2 } has_focus_tree = TFRKPHN_sim_tree }
 		set_temp_variable = { jt_o = 100 } subtract_from_temp_variable = { jt_o = TFRKPHN_l6_v2 } subtract_from_temp_variable = { jt_o = TFRKPHN_jt_t2 }
 		if = { limit = { check_variable = { TFRKPHN_l6_v2 > jt_o } }
 			set_temp_variable = { jt_x = jt_o } multiply_temp_variable = { jt_x = 0.7 } add_to_variable = { TFRKPHN_l6_v2 = jt_x }
@@ -200,7 +200,7 @@ TFRKPHN_jt_uni_d = {
 		}
 		round_variable = TFRKPHN_l6_v2 round_variable = TFRKPHN_jt_t2
 	}
-	if = { limit = { NOT = { has_country_flag = TFRKPHN_jt_cons3 } }
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_jt_cons3 } has_focus_tree = TFRKPHN_sim_tree }
 		set_temp_variable = { jt_o = 100 } subtract_from_temp_variable = { jt_o = TFRKPHN_l6_v3 } subtract_from_temp_variable = { jt_o = TFRKPHN_jt_t3 }
 		if = { limit = { check_variable = { TFRKPHN_l6_v3 > jt_o } }
 			set_temp_variable = { jt_x = jt_o } multiply_temp_variable = { jt_x = 0.7 } add_to_variable = { TFRKPHN_l6_v3 = jt_x }
@@ -419,15 +419,6 @@ TFRKPHN_jt_uni_p = {
 		set_variable = { TFRKPHN_l6_v6 = 0 } add_to_variable = { TFRKPHN_jt_uout = 1 }
 	}
 	round_variable = TFRKPHN_l6_v6 round_variable = TFRKPHN_jt_t6
-	if = { limit = { check_variable = { TFRKPHN_l6_v7 > TFRKPHN_jt_t7 } }
-		set_temp_variable = { jt_x = TFRKPHN_jt_t7 } multiply_temp_variable = { jt_x = 0.7 } add_to_variable = { TFRKPHN_l6_v7 = jt_x }
-		set_variable = { TFRKPHN_jt_t7 = 0 }
-	}
-	else = {
-		set_temp_variable = { jt_x = TFRKPHN_l6_v7 } multiply_temp_variable = { jt_x = 0.7 } add_to_variable = { TFRKPHN_jt_t7 = jt_x }
-		set_variable = { TFRKPHN_l6_v7 = 0 } add_to_variable = { TFRKPHN_jt_uout = 1 }
-	}
-	round_variable = TFRKPHN_l6_v7 round_variable = TFRKPHN_jt_t7
 	if = { limit = { check_variable = { TFRKPHN_l6_v8 > TFRKPHN_jt_t8 } }
 		set_temp_variable = { jt_x = TFRKPHN_jt_t8 } multiply_temp_variable = { jt_x = 0.7 } add_to_variable = { TFRKPHN_l6_v8 = jt_x }
 		set_variable = { TFRKPHN_jt_t8 = 0 }
@@ -437,15 +428,6 @@ TFRKPHN_jt_uni_p = {
 		set_variable = { TFRKPHN_l6_v8 = 0 } add_to_variable = { TFRKPHN_jt_uout = 1 }
 	}
 	round_variable = TFRKPHN_l6_v8 round_variable = TFRKPHN_jt_t8
-	if = { limit = { check_variable = { TFRKPHN_l6_v9 > TFRKPHN_jt_t9 } }
-		set_temp_variable = { jt_x = TFRKPHN_jt_t9 } multiply_temp_variable = { jt_x = 0.7 } add_to_variable = { TFRKPHN_l6_v9 = jt_x }
-		set_variable = { TFRKPHN_jt_t9 = 0 }
-	}
-	else = {
-		set_temp_variable = { jt_x = TFRKPHN_l6_v9 } multiply_temp_variable = { jt_x = 0.7 } add_to_variable = { TFRKPHN_jt_t9 = jt_x }
-		set_variable = { TFRKPHN_l6_v9 = 0 } add_to_variable = { TFRKPHN_jt_uout = 1 }
-	}
-	round_variable = TFRKPHN_l6_v9 round_variable = TFRKPHN_jt_t9
 	if = { limit = { check_variable = { TFRKPHN_l6_v10 > TFRKPHN_jt_t10 } }
 		set_temp_variable = { jt_x = TFRKPHN_jt_t10 } multiply_temp_variable = { jt_x = 0.7 } add_to_variable = { TFRKPHN_l6_v10 = jt_x }
 		set_variable = { TFRKPHN_jt_t10 = 0 }
@@ -473,24 +455,6 @@ TFRKPHN_jt_uni_p = {
 		set_variable = { TFRKPHN_l6_v12 = 0 } add_to_variable = { TFRKPHN_jt_uout = 1 }
 	}
 	round_variable = TFRKPHN_l6_v12 round_variable = TFRKPHN_jt_t12
-	if = { limit = { check_variable = { TFRKPHN_l6_v13 > TFRKPHN_jt_t13 } }
-		set_temp_variable = { jt_x = TFRKPHN_jt_t13 } multiply_temp_variable = { jt_x = 0.7 } add_to_variable = { TFRKPHN_l6_v13 = jt_x }
-		set_variable = { TFRKPHN_jt_t13 = 0 }
-	}
-	else = {
-		set_temp_variable = { jt_x = TFRKPHN_l6_v13 } multiply_temp_variable = { jt_x = 0.7 } add_to_variable = { TFRKPHN_jt_t13 = jt_x }
-		set_variable = { TFRKPHN_l6_v13 = 0 } add_to_variable = { TFRKPHN_jt_uout = 1 }
-	}
-	round_variable = TFRKPHN_l6_v13 round_variable = TFRKPHN_jt_t13
-	if = { limit = { check_variable = { TFRKPHN_l6_v14 > TFRKPHN_jt_t14 } }
-		set_temp_variable = { jt_x = TFRKPHN_jt_t14 } multiply_temp_variable = { jt_x = 0.7 } add_to_variable = { TFRKPHN_l6_v14 = jt_x }
-		set_variable = { TFRKPHN_jt_t14 = 0 }
-	}
-	else = {
-		set_temp_variable = { jt_x = TFRKPHN_l6_v14 } multiply_temp_variable = { jt_x = 0.7 } add_to_variable = { TFRKPHN_jt_t14 = jt_x }
-		set_variable = { TFRKPHN_l6_v14 = 0 } add_to_variable = { TFRKPHN_jt_uout = 1 }
-	}
-	round_variable = TFRKPHN_l6_v14 round_variable = TFRKPHN_jt_t14
 	if = { limit = { check_variable = { TFRKPHN_l6_v15 > TFRKPHN_jt_t15 } }
 		set_temp_variable = { jt_x = TFRKPHN_jt_t15 } multiply_temp_variable = { jt_x = 0.7 } add_to_variable = { TFRKPHN_l6_v15 = jt_x }
 		set_variable = { TFRKPHN_jt_t15 = 0 }
@@ -500,24 +464,6 @@ TFRKPHN_jt_uni_p = {
 		set_variable = { TFRKPHN_l6_v15 = 0 } add_to_variable = { TFRKPHN_jt_uout = 1 }
 	}
 	round_variable = TFRKPHN_l6_v15 round_variable = TFRKPHN_jt_t15
-	if = { limit = { check_variable = { TFRKPHN_l6_v16 > TFRKPHN_jt_t16 } }
-		set_temp_variable = { jt_x = TFRKPHN_jt_t16 } multiply_temp_variable = { jt_x = 0.7 } add_to_variable = { TFRKPHN_l6_v16 = jt_x }
-		set_variable = { TFRKPHN_jt_t16 = 0 }
-	}
-	else = {
-		set_temp_variable = { jt_x = TFRKPHN_l6_v16 } multiply_temp_variable = { jt_x = 0.7 } add_to_variable = { TFRKPHN_jt_t16 = jt_x }
-		set_variable = { TFRKPHN_l6_v16 = 0 } add_to_variable = { TFRKPHN_jt_uout = 1 }
-	}
-	round_variable = TFRKPHN_l6_v16 round_variable = TFRKPHN_jt_t16
-	if = { limit = { check_variable = { TFRKPHN_l6_v17 > TFRKPHN_jt_t17 } }
-		set_temp_variable = { jt_x = TFRKPHN_jt_t17 } multiply_temp_variable = { jt_x = 0.7 } add_to_variable = { TFRKPHN_l6_v17 = jt_x }
-		set_variable = { TFRKPHN_jt_t17 = 0 }
-	}
-	else = {
-		set_temp_variable = { jt_x = TFRKPHN_l6_v17 } multiply_temp_variable = { jt_x = 0.7 } add_to_variable = { TFRKPHN_jt_t17 = jt_x }
-		set_variable = { TFRKPHN_l6_v17 = 0 } add_to_variable = { TFRKPHN_jt_uout = 1 }
-	}
-	round_variable = TFRKPHN_l6_v17 round_variable = TFRKPHN_jt_t17
 	set_variable = { TFRKPHN_l6_v5 = TFRKPHN_l6_v14 } set_variable = { TFRKPHN_jt_t5 = TFRKPHN_jt_t14 }
 	TFRKPHN_l6_draw = yes
 }

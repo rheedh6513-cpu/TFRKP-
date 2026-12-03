@@ -24,7 +24,10 @@ A_SIM = {**JP, 9: '김동연', 13: '정동영', 3: '정의당 후보', 15: '정�
 A_AHN = {1: '금태섭', 2: '이언주', 3: '유승민', 4: '문병호', 7: '권영국', 9: '김동연', 13: '정동영', 14: '박지원', 16: '여영국', 17: '강순아'}
 JP_SEATS_SIM = set(JP) | {3, 15}	# 심상정 줄기에서 정의당 이름표
 JP_SEATS_AHN = {7, 16, 17}
-U = {3: '조원진', 15: '김재원'}	# 심상정 줄기 국민의힘 우위 지역의 우공 후보
+U = {3: '조원진', 15: '김재원'}
+# 단일화는 성향이 맞는 자리에서만 (사용자 17시 45분 "서로 성향이 전혀 다르면 안되게"). 안철수 줄기 후보 기준
+D_NO_AHN = {2, 3}	# 이언주, 유승민: 보수 쪽이라 민주당과는 단일화하지 않는다
+P_NO_AHN = {7, 9, 13, 14, 16, 17}	# 정의당 셋, 김동연, 정동영, 박지원: 진보 쪽이라 국민의힘과는 단일화하지 않는다	# 심상정 줄기 국민의힘 우위 지역의 우공 후보
 BIO = {
     '조원진': '제18, 19, 20대 국회의원 (대구 달서병)\\n우리공화당 대표', '김재원': '국회의원 (경북 상주 군위 의성 청송)\\n청와대 정무수석',
     '유승민': '국회의원 (대구 동구을)\\n새누리당 원내대표\\n바른정당 창당', '김동연': '국무조정실장\\n아주대학교 총장',
@@ -199,7 +202,7 @@ TFRKPHN_jt_setup = {
 # 단일화: 민주당과 (반국민의힘). 국민의힘 우위 지역의 3파전(민주당이 없는 곳)은 빼고, 연합과 민주당 가운데 약한 쪽이 물러난다. 물러난 쪽 표의 7할은 남은 후보, 3할은 국민의힘으로
 TFRKPHN_jt_uni_d = {
 	set_variable = { TFRKPHN_jt_uout = 0 }
-''' + per_seat(lambda n: f'''	if = {{ limit = {{ NOT = {{ has_country_flag = TFRKPHN_jt_cons{n} }} }}
+''' + per_seat(lambda n: f'''	if = {{ limit = {{ NOT = {{ has_country_flag = TFRKPHN_jt_cons{n} }}{" has_focus_tree = TFRKPHN_sim_tree" if n in D_NO_AHN else ""} }}
 		set_temp_variable = {{ jt_o = 100 }} subtract_from_temp_variable = {{ jt_o = TFRKPHN_l6_v{n} }} subtract_from_temp_variable = {{ jt_o = TFRKPHN_jt_t{n} }}
 		if = {{ limit = {{ check_variable = {{ TFRKPHN_l6_v{n} > jt_o }} }}
 			set_temp_variable = {{ jt_x = jt_o }} multiply_temp_variable = {{ jt_x = 0.7 }} add_to_variable = {{ TFRKPHN_l6_v{n} = jt_x }}
@@ -217,7 +220,7 @@ TFRKPHN_jt_uni_d = {
 # 단일화: 국민의힘과 (반민주당, 안철수 줄기만). 연합과 국민의힘 가운데 약한 쪽이 물러난다
 TFRKPHN_jt_uni_p = {
 	set_variable = { TFRKPHN_jt_uout = 0 }
-''' + per_seat(lambda n: f'''	if = {{ limit = {{ check_variable = {{ TFRKPHN_l6_v{n} > TFRKPHN_jt_t{n} }} }}
+''' + per_seat(lambda n: '' if n in P_NO_AHN else f'''	if = {{ limit = {{ check_variable = {{ TFRKPHN_l6_v{n} > TFRKPHN_jt_t{n} }} }}
 		set_temp_variable = {{ jt_x = TFRKPHN_jt_t{n} }} multiply_temp_variable = {{ jt_x = 0.7 }} add_to_variable = {{ TFRKPHN_l6_v{n} = jt_x }}
 		set_variable = {{ TFRKPHN_jt_t{n} = 0 }}
 	}}
@@ -365,6 +368,7 @@ def SL():
     s += dt('TFRKPHN_jt_bioU_dt', [(f'check_variable = {{ TFRKPHN_l6_sel = {n} }}', f'TFRKPHN_jt_bu{n}') for n in U], 'TFRKPHN_jt_u_name')
     s += dt('TFRKPHN_jt_sC_dt', [('check_variable = { TFRKPHN_jt_scons = 1 }', 'TFRKPHN_jt_sC_u')], 'TFRKPHN_jt_sC_d')
     s += dt('TFRKPHN_jt_foot3_dt', [('has_focus_tree = TFRKPHN_sim_tree', 'TFRKPHN_jt_foot3_sim')], 'TFRKPHN_jt_foot3_gen')
+    s += dt('TFRKPHN_jt_uni_d_no', [('NOT = { has_focus_tree = TFRKPHN_sim_tree }', 'TFRKPHN_jt_uni_d_no_ahn')], 'TFRKPHN_empty_rec')
     s += dt('TFRKPHN_jt_wu_dt', [('check_variable = { TFRKPHN_jt_wu > 0.5 }', 'TFRKPHN_jt_wu_line')], 'TFRKPHN_empty_rec')
     for k in 'AB':
         s += dt(f'TFRKPHN_jt_n{k}_dt', [(f'check_variable = {{ TFRKPHN_l6_sel = {n} }}', f'TFRKPHN_jt_n{k}{n}') for n in SEATS[:-1]], f'TFRKPHN_jt_n{k}{SEATS[-1]}')
@@ -430,8 +434,9 @@ def loc():
     T['tfrkphn.7409.a'] = '민주당과 한 줄로 선다.'
     T['tfrkphn.7409.b'] = '국민의힘과 한 줄로 선다.'
     T['tfrkphn.7409.c'] = '셋이 끝까지 간다.'
-    T['TFRKPHN_jt_uni_d_tt'] = '연합과 민주당이 맞서는 자리마다 약한 쪽이 물러납니다 (국민의힘 우위 지역의 3파전은 빼고).\\n물러난 쪽 표의 §G7할§!은 남은 후보에게, §R3할§!은 국민의힘으로 갑니다.\\n연합이 약한 자리에서는 §R연합 후보가 물러납니다§!.'
-    T['TFRKPHN_jt_uni_p_tt'] = '연합과 국민의힘 가운데 약한 쪽이 자리마다 물러납니다.\\n물러난 쪽 표의 §G7할§!은 남은 후보에게, §R3할§!은 민주당으로 갑니다.\\n연합이 약한 자리에서는 §R연합 후보가 물러납니다§!.'
+    T['TFRKPHN_jt_uni_d_tt'] = '연합과 민주당이 맞서는 자리마다 약한 쪽이 물러납니다 (국민의힘 우위 지역의 3파전은 빼고).\\n물러난 쪽 표의 §G7할§!은 남은 후보에게, §R3할§!은 국민의힘으로 갑니다.\\n연합이 약한 자리에서는 §R연합 후보가 물러납니다§!.\\n[TFRKPHN_jt_uni_d_no]'
+    T['TFRKPHN_jt_uni_d_no_ahn'] = '§Y성향이 맞지 않아 단일화하지 않는 자리§!: 부산(이언주), 대구(유승민)'
+    T['TFRKPHN_jt_uni_p_tt'] = '연합과 국민의힘 가운데 약한 쪽이 자리마다 물러납니다.\\n물러난 쪽 표의 §G7할§!은 남은 후보에게, §R3할§!은 민주당으로 갑니다.\\n연합이 약한 자리에서는 §R연합 후보가 물러납니다§!.\\n§Y성향이 맞지 않아 단일화하지 않는 자리§!: 울산, 경남, 제주(정의당), 경기(김동연), 전북(정동영), 전남광주(박지원)'
     return T
 
 def SL2():
