@@ -32,7 +32,8 @@ GRAY = (140, 140, 148)
 # 무소속 거물 얼굴: 본편이나 이 모드에 이미 있는 사진 (없는 사람은 빈 얼굴)
 IFACE = {2: 'GFX_TFRKPHN_le_pg2',	# 한동훈 (본편 KOR_han_dong_hoon.png)
          3: 'gfx/leaders/KOR/TFRKPHN_kwon_young_jin.png', 8: 'gfx/leaders/KOR/TFRKPHN_lee_choon_hee.png', 10: 'gfx/leaders/KOR/TFRKPHN_choi_moon_soon.png',
-         11: 'gfx/leaders/KOR/TFRKPHN_lee_si_jong.png', 12: 'gfx/leaders/KOR/TFRKPHN_yang_seung_jo.png', 13: 'gfx/leaders/KOR/TFRKPHN_song_ha_jin.png'}
+         11: 'gfx/leaders/KOR/TFRKPHN_lee_si_jong.png', 17: 'gfx/leaders/JEJ/Woo_Geun_min.dds',	# 우근민: 본편 제주 초상
+         12: 'gfx/leaders/KOR/TFRKPHN_yang_seung_jo.png', 13: 'gfx/leaders/KOR/TFRKPHN_song_ha_jin.png'}
 def iface(n): return IFACE[n] if IFACE[n].startswith('GFX_') else f'GFX_TFRKPHN_jt_iface{n}'
 # 연합 후보 얼굴: 자리 -> (그림 이름, 그림 파일, 안철수 줄기에서만인가)
 # 연합 후보 얼굴: (자리, 그림 이름, 그림 파일, 줄기 'ahn' / 'sim' / 'both')
