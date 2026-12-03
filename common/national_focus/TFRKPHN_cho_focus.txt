@@ -806,6 +806,7 @@ focus_tree = {
 		icon = GFX_goal_generic_military_sphere
 		x = 14	# shift6
 		y = 22
+		select_effect = { scoped_play_song = "one_minute_of_silence" scoped_play_song = "TFRKP_TFRKPHN_KJT_FALL" }	# 김진태 정권 몰락 엔딩 첫 중점을 고르는 순간 (사용자 2026-12-04)
 		cost = 5	# 35일 (cho_more.py 2차)
 		allow_branch = { has_country_flag = TFRKPHN_kjt_fall_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
 		available = { has_country_flag = TFRKPHN_kjt_fall_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
