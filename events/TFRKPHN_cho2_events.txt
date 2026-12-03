@@ -133,6 +133,8 @@ country_event = {
 		ai_chance = { factor = 50 }
 		add_political_power = 25
 		custom_effect_tooltip = TFRKPHN_kjt_route_tt
+		set_country_flag = TFRKPHN_kjt_route	# cho_more 김진태 가지를 연다
+		mark_focus_tree_layout_dirty = yes
 	}
 	option = {
 		name = tfrkphn.7172.b
@@ -154,6 +156,8 @@ country_event = {
 		add_stability = 0.05
 		custom_effect_tooltip = TFRKPHN_kjt_acting_tt
 		hidden_effect = {
+			set_country_flag = TFRKPHN_kjt_route	# cho_more
+			mark_focus_tree_layout_dirty = yes
 			set_country_flag = TFRKPHN_cho_heir_named	# cho_succ 조원진은 대선까지 대통령. 지도자는 선거 사건에서 바뀐다
 		}
 	}

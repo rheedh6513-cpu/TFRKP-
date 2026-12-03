@@ -181,7 +181,7 @@ focus_tree = {
 		icon = GFX_goal_generic_scales
 		x = 10	# shift6
 		y = 6
-		cost = 9	# 패전 루트 0.75배 (defeat_half.py)
+		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_10 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -195,7 +195,7 @@ focus_tree = {
 		icon = GFX_goal_generic_national_unity
 		x = 7	# shift6
 		y = 7
-		cost = 9	# 패전 루트 0.75배 (defeat_half.py)
+		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_12 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -211,7 +211,7 @@ focus_tree = {
 		icon = GFX_goal_generic_trade
 		x = 13	# shift6
 		y = 7
-		cost = 9	# 패전 루트 0.75배 (defeat_half.py)
+		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_12 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -230,7 +230,7 @@ focus_tree = {
 		icon = GFX_goal_generic_national_unity
 		x = 7	# shift6
 		y = 8
-		cost = 9	# 패전 루트 0.75배 (defeat_half.py)
+		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_13 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -249,7 +249,7 @@ focus_tree = {
 		icon = GFX_goal_generic_scales
 		x = 10	# shift6
 		y = 7
-		cost = 9	# 패전 루트 0.75배 (defeat_half.py)
+		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_12 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -263,7 +263,7 @@ focus_tree = {
 		icon = GFX_goal_generic_propaganda
 		x = 10	# shift6
 		y = 8
-		cost = 9	# 패전 루트 0.75배 (defeat_half.py)
+		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_16 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -280,7 +280,7 @@ focus_tree = {
 		icon = GFX_goal_generic_army_doctrines
 		x = 7	# shift6
 		y = 9
-		cost = 9	# 패전 루트 0.75배 (defeat_half.py)
+		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_15 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -296,7 +296,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 10	# shift6
 		y = 10
-		cost = 9	# 패전 루트 0.75배 (defeat_half.py)
+		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_17 }
 		prerequisite = { focus = TFRKPHN_cho_18 }
 		prerequisite = { focus = TFRKPHN_cho_14 }
@@ -312,7 +312,7 @@ focus_tree = {
 		icon = GFX_goal_generic_national_unity
 		x = 10	# shift6
 		y = 11
-		cost = 9	# 패전 루트 0.75배 (defeat_half.py)
+		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_19 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -326,8 +326,8 @@ focus_tree = {
 		icon = GFX_goal_generic_national_unity
 		x = 10	# shift6
 		y = 12
-		cost = 9	# 패전 루트 0.75배 (defeat_half.py)
-		allow_branch = { NOT = { has_country_flag = TFRKPHN_kmu_route } }	# 김문수를 고르면 숨는다 (kmu_build.py)
+		cost = 5	# 35일 (cho_more.py)
+		allow_branch = { OR = { has_country_flag = TFRKPHN_kjt_route AND = { has_country_flag = TFRKPHN_cho_heir_named NOT = { has_country_flag = TFRKPHN_kmu_route } } } }	# 김진태를 고른 뒤에만 보인다 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_20 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -343,7 +343,7 @@ focus_tree = {
 		icon = GFX_goal_generic_propaganda
 		x = 8	# shift6
 		y = 13
-		cost = 9	# 패전 루트 0.75배 (defeat_half.py)
+		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_21 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -361,7 +361,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 8	# shift6
 		y = 14
-		cost = 9	# 패전 루트 0.75배 (defeat_half.py)
+		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_22 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -377,7 +377,7 @@ focus_tree = {
 		icon = GFX_goal_generic_production
 		x = 12	# shift6
 		y = 13
-		cost = 9	# 패전 루트 0.75배 (defeat_half.py)
+		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_21 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -399,7 +399,7 @@ focus_tree = {
 		icon = GFX_goal_generic_scales
 		x = 10	# shift6
 		y = 15
-		cost = 9	# 패전 루트 0.75배 (defeat_half.py)
+		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_23 }
 		prerequisite = { focus = TFRKPHN_cho_24 }
 		ai_will_do = { factor = 1 }
@@ -415,7 +415,7 @@ focus_tree = {
 		icon = GFX_goal_generic_scales
 		x = 10	# shift6
 		y = 16
-		cost = 9	# 패전 루트 0.75배 (defeat_half.py)
+		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_25 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -431,7 +431,7 @@ focus_tree = {
 		icon = GFX_goal_generic_propaganda
 		x = 10	# shift6
 		y = 17
-		cost = 9	# 패전 루트 0.75배 (defeat_half.py)
+		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_26 }
 		available = { date > 2028.6.1 }	# 2028년 중반에 끝나게 (time_fix.py)
 		ai_will_do = { factor = 1 }
@@ -446,7 +446,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 23	# shift6
 		y = 12
-		cost = 9	# 패전 루트 0.75배 (defeat_half.py)
+		cost = 5	# 35일 (cho_more.py)
 		allow_branch = { has_country_flag = TFRKPHN_kmu_route }
 		available = { has_country_flag = TFRKPHN_kmu_route }
 		prerequisite = { focus = TFRKPHN_cho_20 }
@@ -460,7 +460,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 22	# shift6
 		y = 13
-		cost = 9	# 패전 루트 0.75배 (defeat_half.py)
+		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_k21 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -472,7 +472,7 @@ focus_tree = {
 		icon = GFX_goal_generic_propaganda
 		x = 24	# shift6
 		y = 13
-		cost = 9	# 패전 루트 0.75배 (defeat_half.py)
+		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_k21 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -484,7 +484,7 @@ focus_tree = {
 		icon = GFX_goal_generic_national_unity
 		x = 23	# shift6
 		y = 14
-		cost = 9	# 패전 루트 0.75배 (defeat_half.py)
+		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_k22 }
 		prerequisite = { focus = TFRKPHN_cho_k23 }
 		ai_will_do = { factor = 1 }
@@ -497,7 +497,7 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_infrastructure
 		x = 23	# shift6
 		y = 15
-		cost = 9	# 패전 루트 0.75배 (defeat_half.py)
+		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_k24 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -509,7 +509,7 @@ focus_tree = {
 		icon = GFX_goal_generic_military_sphere
 		x = 23	# shift6
 		y = 16
-		cost = 9	# 패전 루트 0.75배 (defeat_half.py)
+		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_k25 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -521,7 +521,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 23	# shift6
 		y = 17
-		cost = 9	# 패전 루트 0.75배 (defeat_half.py)
+		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_k26 }
 		available = { date > 2028.6.1 }	# 2028년 중반에 끝나게 (time_fix.py)
 		ai_will_do = { factor = 1 }
@@ -978,6 +978,273 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cho_s6_tt
 			hidden_effect = { country_event = { id = tfrkphn.7401 days = 5 } }
+		}
+	}
+	focus = {	# cho_more 참전 용사의 날
+		id = TFRKPHN_cho_j1
+		allow_branch = { has_country_flag = TFRKPHN_cho_shell_fired }
+		icon = GFX_goal_generic_military_sphere
+		x = 20
+		y = 7
+		cost = 5	# 35일
+		prerequisite = { focus = TFRKPHN_cho_12 }
+		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_more_ev_tt
+			hidden_effect = { country_event = { id = tfrkphn.7410 days = 3 } }
+		}
+	}
+	focus = {	# cho_more 향토예비군 재건
+		id = TFRKPHN_cho_j2
+		allow_branch = { has_country_flag = TFRKPHN_cho_shell_fired }
+		icon = GFX_goal_generic_army_doctrines
+		x = 20
+		y = 8
+		cost = 5	# 35일
+		prerequisite = { focus = TFRKPHN_cho_j1 }
+		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 15
+			add_manpower = 20000
+		}
+	}
+	focus = {	# cho_more 새 교과서
+		id = TFRKPHN_cho_j3
+		allow_branch = { has_country_flag = TFRKPHN_cho_shell_fired }
+		icon = GFX_goal_generic_propaganda
+		x = 20
+		y = 9
+		cost = 5	# 35일
+		prerequisite = { focus = TFRKPHN_cho_j2 }
+		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_more_ev_tt
+			hidden_effect = { country_event = { id = tfrkphn.7411 days = 3 } }
+		}
+	}
+	focus = {	# cho_more 돌아온 공장
+		id = TFRKPHN_cho_j4
+		allow_branch = { has_country_flag = TFRKPHN_cho_shell_fired }
+		icon = GFX_goal_generic_production
+		x = 22
+		y = 7
+		cost = 5	# 35일
+		prerequisite = { focus = TFRKPHN_cho_12 }
+		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+	focus = {	# cho_more 태극기 마을
+		id = TFRKPHN_cho_j5
+		allow_branch = { has_country_flag = TFRKPHN_cho_shell_fired }
+		icon = GFX_goal_generic_national_unity
+		x = 22
+		y = 8
+		cost = 5	# 35일
+		prerequisite = { focus = TFRKPHN_cho_j4 }
+		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_more_ev_tt
+			hidden_effect = { country_event = { id = tfrkphn.7412 days = 3 } }
+		}
+	}
+	focus = {	# cho_more 국방 성금
+		id = TFRKPHN_cho_j6
+		allow_branch = { has_country_flag = TFRKPHN_cho_shell_fired }
+		icon = GFX_goal_generic_more_war_support
+		x = 22
+		y = 9
+		cost = 5	# 35일
+		prerequisite = { focus = TFRKPHN_cho_j5 }
+		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_war_support = 0.03
+			add_political_power = 50
+		}
+	}
+	focus = {	# cho_more 검찰총장의 의자
+		id = TFRKPHN_cho_t1
+		allow_branch = { OR = { has_country_flag = TFRKPHN_kjt_route AND = { has_country_flag = TFRKPHN_cho_heir_named NOT = { has_country_flag = TFRKPHN_kmu_route } } } }
+		icon = GFX_goal_generic_political_pressure
+		x = 4
+		y = 13
+		cost = 5	# 35일
+		prerequisite = { focus = TFRKPHN_cho_21 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_more_ev_tt
+			hidden_effect = { country_event = { id = tfrkphn.7413 days = 3 } }
+		}
+	}
+	focus = {	# cho_more 재벌 세무조사
+		id = TFRKPHN_cho_t2
+		allow_branch = { OR = { has_country_flag = TFRKPHN_kjt_route AND = { has_country_flag = TFRKPHN_cho_heir_named NOT = { has_country_flag = TFRKPHN_kmu_route } } } }
+		icon = GFX_goal_generic_consumer_goods
+		x = 4
+		y = 14
+		cost = 5	# 35일
+		prerequisite = { focus = TFRKPHN_cho_t1 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 40
+			add_stability = -0.01
+		}
+	}
+	focus = {	# cho_more 밤길 안심
+		id = TFRKPHN_cho_t3
+		allow_branch = { OR = { has_country_flag = TFRKPHN_kjt_route AND = { has_country_flag = TFRKPHN_cho_heir_named NOT = { has_country_flag = TFRKPHN_kmu_route } } } }
+		icon = GFX_goal_generic_secret_police
+		x = 4
+		y = 15
+		cost = 5	# 35일
+		prerequisite = { focus = TFRKPHN_cho_t2 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_more_ev_tt
+			hidden_effect = { country_event = { id = tfrkphn.7414 days = 3 } }
+		}
+	}
+	focus = {	# cho_more 강원의 사람들
+		id = TFRKPHN_cho_t4
+		allow_branch = { OR = { has_country_flag = TFRKPHN_kjt_route AND = { has_country_flag = TFRKPHN_cho_heir_named NOT = { has_country_flag = TFRKPHN_kmu_route } } } }
+		icon = GFX_goal_generic_political_reform
+		x = 6
+		y = 13
+		cost = 5	# 35일
+		prerequisite = { focus = TFRKPHN_cho_21 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+	focus = {	# cho_more 국민 체력장
+		id = TFRKPHN_cho_t5
+		allow_branch = { OR = { has_country_flag = TFRKPHN_kjt_route AND = { has_country_flag = TFRKPHN_cho_heir_named NOT = { has_country_flag = TFRKPHN_kmu_route } } } }
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 6
+		y = 14
+		cost = 5	# 35일
+		prerequisite = { focus = TFRKPHN_cho_t4 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_more_ev_tt
+			hidden_effect = { country_event = { id = tfrkphn.7415 days = 3 } }
+		}
+	}
+	focus = {	# cho_more 동계 체전
+		id = TFRKPHN_cho_t6
+		allow_branch = { OR = { has_country_flag = TFRKPHN_kjt_route AND = { has_country_flag = TFRKPHN_cho_heir_named NOT = { has_country_flag = TFRKPHN_kmu_route } } } }
+		icon = GFX_goal_generic_national_unity
+		x = 6
+		y = 15
+		cost = 5	# 35일
+		prerequisite = { focus = TFRKPHN_cho_t5 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_stability = 0.02
+			add_political_power = 30
+		}
+	}
+	focus = {	# cho_more 공장 밥
+		id = TFRKPHN_cho_m1
+		allow_branch = { has_country_flag = TFRKPHN_kmu_route }
+		icon = GFX_goal_generic_consumer_goods
+		x = 26
+		y = 13
+		cost = 5	# 35일
+		prerequisite = { focus = TFRKPHN_cho_k21 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_more_ev_tt
+			hidden_effect = { country_event = { id = tfrkphn.7416 days = 3 } }
+		}
+	}
+	focus = {	# cho_more 노사정 대타협
+		id = TFRKPHN_cho_m2
+		allow_branch = { has_country_flag = TFRKPHN_kmu_route }
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 26
+		y = 14
+		cost = 5	# 35일
+		prerequisite = { focus = TFRKPHN_cho_m1 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+	focus = {	# cho_more 반값 아파트
+		id = TFRKPHN_cho_m3
+		allow_branch = { has_country_flag = TFRKPHN_kmu_route }
+		icon = GFX_goal_generic_construction
+		x = 26
+		y = 15
+		cost = 5	# 35일
+		prerequisite = { focus = TFRKPHN_cho_m2 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_more_ev_tt
+			hidden_effect = { country_event = { id = tfrkphn.7417 days = 3 } }
+		}
+	}
+	focus = {	# cho_more 야학의 부활
+		id = TFRKPHN_cho_m4
+		allow_branch = { has_country_flag = TFRKPHN_kmu_route }
+		icon = GFX_goal_generic_scientific_exchange
+		x = 28
+		y = 13
+		cost = 5	# 35일
+		prerequisite = { focus = TFRKPHN_cho_k21 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_stability = 0.01
+			add_political_power = 40
+		}
+	}
+	focus = {	# cho_more 경기의 길
+		id = TFRKPHN_cho_m5
+		allow_branch = { has_country_flag = TFRKPHN_kmu_route }
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 28
+		y = 14
+		cost = 5	# 35일
+		prerequisite = { focus = TFRKPHN_cho_m4 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 } }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 } }
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+	focus = {	# cho_more 청년 전역병
+		id = TFRKPHN_cho_m6
+		allow_branch = { has_country_flag = TFRKPHN_kmu_route }
+		icon = GFX_goal_generic_more_war_support
+		x = 28
+		y = 15
+		cost = 5	# 35일
+		prerequisite = { focus = TFRKPHN_cho_m5 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_more_ev_tt
+			hidden_effect = { country_event = { id = tfrkphn.7418 days = 3 } }
 		}
 	}
 	# Korea Plus 원본의 국방개혁 가지와 대아대전 가지 (cho_army.py). 국방개혁 가지는 조원진 20번 뒤에 열린다.

@@ -1,0 +1,108 @@
+# [안내] 조원진 트리에 더한 중점의 사건 (7410~7418). tools/cho_more.py 가 만든다. 글은 Claude 가 씀.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7410
+	title = tfrkphn.7410.t
+	desc = tfrkphn.7410.d
+	picture = GFX_TFRKPHN_ph_7076
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7410.a
+		add_war_support = 0.05
+		add_stability = 0.02
+	}
+}
+country_event = {
+	id = tfrkphn.7411
+	title = tfrkphn.7411.t
+	desc = tfrkphn.7411.d
+	picture = GFX_TFRKPHN_chop_7203
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7411.a
+		add_political_power = 40
+		add_war_support = 0.03
+		add_stability = -0.01
+	}
+}
+country_event = {
+	id = tfrkphn.7412
+	title = tfrkphn.7412.t
+	desc = tfrkphn.7412.d
+	picture = GFX_TFRKPHN_ph_7277
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7412.a
+		add_stability = 0.03
+	}
+}
+country_event = {
+	id = tfrkphn.7413
+	title = tfrkphn.7413.t
+	desc = tfrkphn.7413.d
+	picture = GFX_TFRKPHN_ph_7287
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7413.a
+		add_political_power = 60
+		if = { limit = { has_country_flag = TFRKPHN_kp_init NOT = { has_country_flag = TFRKPHN_kp_closed } } custom_effect_tooltip = TFRKPHN_more_kp_tt hidden_effect = { add_to_variable = { TFRKPHN_kp_real = 2 } add_to_variable = { TFRKPHN_kp_show = 4 } TFRKPHN_kp_refresh = yes } }
+	}
+}
+country_event = {
+	id = tfrkphn.7414
+	title = tfrkphn.7414.t
+	desc = tfrkphn.7414.d
+	picture = GFX_TFRKPHN_ph_7263
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7414.a
+		add_stability = 0.04
+	}
+}
+country_event = {
+	id = tfrkphn.7415
+	title = tfrkphn.7415.t
+	desc = tfrkphn.7415.d
+	picture = GFX_TFRKPHN_ph_7294
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7415.a
+		add_war_support = 0.04
+		add_manpower = 10000
+	}
+}
+country_event = {
+	id = tfrkphn.7416
+	title = tfrkphn.7416.t
+	desc = tfrkphn.7416.d
+	picture = GFX_TFRKPHN_ph_7300
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7416.a
+		add_stability = 0.03
+	}
+}
+country_event = {
+	id = tfrkphn.7417
+	title = tfrkphn.7417.t
+	desc = tfrkphn.7417.d
+	picture = GFX_TFRKPHN_ph_7275
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7417.a
+		add_stability = 0.04
+		add_political_power = -30
+	}
+}
+country_event = {
+	id = tfrkphn.7418
+	title = tfrkphn.7418.t
+	desc = tfrkphn.7418.d
+	picture = GFX_TFRKPHN_ph_7290
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7418.a
+		add_war_support = 0.03
+		add_manpower = 15000
+	}
+}
