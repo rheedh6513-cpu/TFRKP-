@@ -168,6 +168,48 @@ guiTypes = {
 		iconType = { name = "TFRKPHN_l6_cz17" position = { x = 122 y = 540 } spriteType = "GFX_TFRKPHN_l6_cz" alwaystransparent = yes }
 		iconType = { name = "TFRKPHN_l6_czm" position = { x = 151 y = 440 } spriteType = "GFX_TFRKPHN_l6_czm" alwaystransparent = yes }
 		iconType = { name = "TFRKPHN_l6_shine" position = { x = 656 y = 194 } spriteType = "GFX_TFRKPHN_l6_shine" alwaystransparent = yes }
+		# 우공 루트 3파전 (jo_local.py). 깃발 TFRKPHN_l6_jo 가 있을 때만 보인다.
+		iconType = { name = "TFRKPHN_jl_tb1" position = { x = 200 y = 140 } spriteType = "GFX_TFRKPHN_jl_tbox" alwaystransparent = yes }
+		instantTextBoxType = { name = "TFRKPHN_jl_t1" position = { x = 200 y = 141 } text = "TFRKPHN_jl_t1" font = "hoi_16mbs" format = right maxWidth = 25 maxHeight = 20 alwaystransparent = yes }
+		iconType = { name = "TFRKPHN_jl_tb2" position = { x = 459 y = 421 } spriteType = "GFX_TFRKPHN_jl_tbox" alwaystransparent = yes }
+		instantTextBoxType = { name = "TFRKPHN_jl_t2" position = { x = 459 y = 422 } text = "TFRKPHN_jl_t2" font = "hoi_16mbs" format = right maxWidth = 25 maxHeight = 20 alwaystransparent = yes }
+		iconType = { name = "TFRKPHN_jl_tb3" position = { x = 390 y = 332 } spriteType = "GFX_TFRKPHN_jl_tbox" alwaystransparent = yes }
+		instantTextBoxType = { name = "TFRKPHN_jl_t3" position = { x = 390 y = 333 } text = "TFRKPHN_jl_t3" font = "hoi_16mbs" format = right maxWidth = 25 maxHeight = 20 alwaystransparent = yes }
+		iconType = { name = "TFRKPHN_jl_legend" position = { x = 520 y = 8 } spriteType = "GFX_TFRKPHN_jl_legend" alwaystransparent = yes }
+		instantTextBoxType = { name = "TFRKPHN_jl_lg_cr" position = { x = 540 y = 16 } text = "TFRKPHN_jl_lg_cr" font = "hoi_16mbs" maxWidth = 92 maxHeight = 20 alwaystransparent = yes }
+		instantTextBoxType = { name = "TFRKPHN_jl_lg_cg" position = { x = 644 y = 16 } text = "TFRKPHN_jl_lg_cg" font = "hoi_16mbs" maxWidth = 92 maxHeight = 20 alwaystransparent = yes }
+		instantTextBoxType = { name = "TFRKPHN_jl_lg_cb" position = { x = 748 y = 16 } text = "TFRKPHN_jl_lg_cb" font = "hoi_16mbs" maxWidth = 92 maxHeight = 20 alwaystransparent = yes }
+		instantTextBoxType = { name = "TFRKPHN_jl_lg_ct" position = { x = 852 y = 16 } text = "TFRKPHN_jl_lg_ct" font = "hoi_16mbs" maxWidth = 92 maxHeight = 20 alwaystransparent = yes }
+		iconType = { name = "TFRKPHN_jl_footer" position = { x = 574 y = 536 } spriteType = "GFX_TFRKPHN_jl_footer" alwaystransparent = yes }
+		instantTextBoxType = { name = "TFRKPHN_jl_foot1" position = { x = 578 y = 580 } text = "TFRKPHN_jl_foot1" font = "hoi_16mbs" maxWidth = 400 maxHeight = 20 alwaystransparent = yes }
+		instantTextBoxType = { name = "TFRKPHN_jl_foot2" position = { x = 578 y = 598 } text = "TFRKPHN_jl_foot2" font = "hoi_16mbs" maxWidth = 400 maxHeight = 20 alwaystransparent = yes }
+		buttonType = { name = "TFRKPHN_jl_uni" position = { x = 578 y = 540 } spriteType = "GFX_TFRKPHN_jl_uni" pdx_tooltip = "TFRKPHN_jl_uni_tt" clicksound = click_default }
+		buttonType = { name = "TFRKPHN_jl_ral" position = { x = 772 y = 540 } spriteType = "GFX_TFRKPHN_jl_ral" pdx_tooltip = "TFRKPHN_jl_ral_tt" clicksound = click_default }
+		iconType = { name = "TFRKPHN_jl_cand10" position = { x = 656 y = 122 } spriteType = "GFX_TFRKPHN_jl_cand10" alwaystransparent = yes }
+		iconType = { name = "TFRKPHN_jl_pg10" position = { x = 578 y = 122 } spriteType = "GFX_TFRKPHN_jl_face_ksd" scale = 0.45 pdx_tooltip = "TFRKPHN_jl_bio_g10" }
+		iconType = { name = "TFRKPHN_jl_panel" position = { x = 574 y = 118 } spriteType = "GFX_TFRKPHN_jl_panel" alwaystransparent = yes }
+		iconType = { name = "TFRKPHN_jl_pA1" position = { x = 584 y = 124 } spriteType = "GFX_portrait_KOR_kim_moon_soo_char_civilian_large" scale = 0.38 pdx_tooltip = "TFRKPHN_jl_bio_a1" }
+		iconType = { name = "TFRKPHN_jl_pA2" position = { x = 584 y = 124 } spriteType = "GFX_TFRKPHN_jl_face_seo" scale = 0.38 pdx_tooltip = "TFRKPHN_jl_bio_a2" }
+		iconType = { name = "TFRKPHN_jl_pA3" position = { x = 584 y = 124 } spriteType = "GFX_TFRKPHN_jl_face_yyh" scale = 0.38 pdx_tooltip = "TFRKPHN_jl_bio_a3" }
+		instantTextBoxType = { name = "TFRKPHN_jl_nA" position = { x = 650 y = 126 } text = "TFRKPHN_jl_nA" font = "hoi_16mbs" maxWidth = 66 maxHeight = 20 alwaystransparent = yes }
+		instantTextBoxType = { name = "TFRKPHN_jl_qA" position = { x = 650 y = 146 } text = "TFRKPHN_jl_qA" font = "hoi_16mbs" maxWidth = 66 maxHeight = 20 alwaystransparent = yes }
+		instantTextBoxType = { name = "TFRKPHN_jl_sA" position = { x = 650 y = 168 } text = "TFRKPHN_jl_sA" font = "hoi_18mbs" maxWidth = 66 maxHeight = 22 alwaystransparent = yes }
+		iconType = { name = "TFRKPHN_jl_pB1" position = { x = 720 y = 124 } spriteType = "GFX_TFRKPHN_l6_pg1" scale = 0.38 pdx_tooltip = "TFRKPHN_jl_bio_b1" }
+		iconType = { name = "TFRKPHN_jl_pB2" position = { x = 720 y = 124 } spriteType = "GFX_TFRKPHN_l6_pg2" scale = 0.38 pdx_tooltip = "TFRKPHN_jl_bio_b2" }
+		iconType = { name = "TFRKPHN_jl_pB3" position = { x = 720 y = 124 } spriteType = "GFX_TFRKPHN_jl_face_ljs" scale = 0.38 pdx_tooltip = "TFRKPHN_jl_bio_b3" }
+		instantTextBoxType = { name = "TFRKPHN_jl_nB" position = { x = 786 y = 126 } text = "TFRKPHN_jl_nB" font = "hoi_16mbs" maxWidth = 66 maxHeight = 20 alwaystransparent = yes }
+		instantTextBoxType = { name = "TFRKPHN_jl_qB" position = { x = 786 y = 146 } text = "TFRKPHN_jl_qB" font = "hoi_16mbs" maxWidth = 66 maxHeight = 20 alwaystransparent = yes }
+		instantTextBoxType = { name = "TFRKPHN_jl_sB" position = { x = 786 y = 168 } text = "TFRKPHN_jl_sB" font = "hoi_18mbs" maxWidth = 66 maxHeight = 22 alwaystransparent = yes }
+		iconType = { name = "TFRKPHN_jl_pC1" position = { x = 856 y = 124 } spriteType = "GFX_TFRKPHN_l6_po1" scale = 0.38 pdx_tooltip = "TFRKPHN_l6_bio_o1" }
+		iconType = { name = "TFRKPHN_jl_pC2" position = { x = 856 y = 124 } spriteType = "GFX_TFRKPHN_l6_po2" scale = 0.38 pdx_tooltip = "TFRKPHN_l6_bio_o2" }
+		iconType = { name = "TFRKPHN_jl_pC3" position = { x = 856 y = 124 } spriteType = "GFX_TFRKPHN_l6_po3" scale = 0.38 pdx_tooltip = "TFRKPHN_l6_bio_o3" }
+		instantTextBoxType = { name = "TFRKPHN_jl_nC" position = { x = 922 y = 126 } text = "TFRKPHN_jl_nC" font = "hoi_16mbs" maxWidth = 66 maxHeight = 20 alwaystransparent = yes }
+		instantTextBoxType = { name = "TFRKPHN_jl_qC" position = { x = 922 y = 146 } text = "TFRKPHN_jl_qC" font = "hoi_16mbs" maxWidth = 66 maxHeight = 20 alwaystransparent = yes }
+		instantTextBoxType = { name = "TFRKPHN_jl_sC" position = { x = 922 y = 168 } text = "TFRKPHN_jl_sC" font = "hoi_18mbs" maxWidth = 66 maxHeight = 22 alwaystransparent = yes }
+		iconType = { name = "TFRKPHN_jl_barp" position = { x = 582 y = 212 } spriteType = "GFX_TFRKPHN_jl_barp" alwaystransparent = yes }
+		iconType = { name = "TFRKPHN_jl_barr" position = { x = 582 y = 212 } spriteType = "GFX_TFRKPHN_jl_barr" alwaystransparent = yes }
+		iconType = { name = "TFRKPHN_jl_barb" position = { x = 582 y = 212 } spriteType = "GFX_TFRKPHN_jl_barb" alwaystransparent = yes }
+		instantTextBoxType = { name = "TFRKPHN_jl_capt" position = { x = 582 y = 222 } text = "TFRKPHN_jl_capt" font = "hoi_16mbs" format = centre maxWidth = 400 maxHeight = 20 alwaystransparent = yes }
 		# 제3지대 루트 3파전 (tri_local.py). 깃발 TFRKPHN_l6_tri 가 있을 때만 보인다.
 		iconType = { name = "TFRKPHN_jt_tb1" position = { x = 200 y = 140 } spriteType = "GFX_TFRKPHN_jt_tbox" alwaystransparent = yes }
 		instantTextBoxType = { name = "TFRKPHN_jt_t1" position = { x = 200 y = 141 } text = "TFRKPHN_jt_t1" font = "hoi_16mbs" format = right maxWidth = 25 maxHeight = 20 alwaystransparent = yes }
@@ -228,6 +270,9 @@ guiTypes = {
 		iconType = { name = "TFRKPHN_jt_pA14kem" position = { x = 584 y = 124 } spriteType = "GFX_TFRKPHN_jt_face_kem" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioA" }
 		iconType = { name = "TFRKPHN_jt_pA16yyk" position = { x = 584 y = 124 } spriteType = "GFX_TFRKPHN_jt_face_yyk" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioA" }
 		iconType = { name = "TFRKPHN_jt_pA17ksa" position = { x = 584 y = 124 } spriteType = "GFX_TFRKPHN_jt_face_ksa" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioA" }
+		instantTextBoxType = { name = "TFRKPHN_jt_xA" position = { x = 584 y = 150 } text = "TFRKPHN_jt_xtxt" font = "hoi_16mbs" format = centre maxWidth = 60 maxHeight = 40 alwaystransparent = yes }
+		instantTextBoxType = { name = "TFRKPHN_jt_xB" position = { x = 720 y = 150 } text = "TFRKPHN_jt_xtxt" font = "hoi_16mbs" format = centre maxWidth = 60 maxHeight = 40 alwaystransparent = yes }
+		instantTextBoxType = { name = "TFRKPHN_jt_xC" position = { x = 856 y = 150 } text = "TFRKPHN_jt_xtxt" font = "hoi_16mbs" format = centre maxWidth = 60 maxHeight = 40 alwaystransparent = yes }
 		iconType = { name = "TFRKPHN_jt_ringU" position = { x = 853 y = 121 } spriteType = "GFX_TFRKPHN_jt_ring_u" alwaystransparent = yes }
 		iconType = { name = "TFRKPHN_jt_pA" position = { x = 584 y = 124 } spriteType = "GFX_TFRKPHN_l6_noface" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioA" }
 		iconType = { name = "TFRKPHN_jt_pB1" position = { x = 720 y = 124 } spriteType = "GFX_TFRKPHN_l6_pg1" scale = 0.38 pdx_tooltip = "TFRKPHN_l6_bio_g1" }
@@ -276,48 +321,6 @@ guiTypes = {
 		iconType = { name = "TFRKPHN_jt_barb" position = { x = 582 y = 212 } spriteType = "GFX_TFRKPHN_jl_barb" alwaystransparent = yes }
 		iconType = { name = "TFRKPHN_jt_barbu" position = { x = 582 y = 212 } spriteType = "GFX_TFRKPHN_jt_barbu" alwaystransparent = yes }
 		instantTextBoxType = { name = "TFRKPHN_jt_capt" position = { x = 582 y = 222 } text = "TFRKPHN_jt_capt" font = "hoi_16mbs" format = centre maxWidth = 400 maxHeight = 20 alwaystransparent = yes }
-		# 우공 루트 3파전 (jo_local.py). 깃발 TFRKPHN_l6_jo 가 있을 때만 보인다.
-		iconType = { name = "TFRKPHN_jl_tb1" position = { x = 200 y = 140 } spriteType = "GFX_TFRKPHN_jl_tbox" alwaystransparent = yes }
-		instantTextBoxType = { name = "TFRKPHN_jl_t1" position = { x = 200 y = 141 } text = "TFRKPHN_jl_t1" font = "hoi_16mbs" format = right maxWidth = 25 maxHeight = 20 alwaystransparent = yes }
-		iconType = { name = "TFRKPHN_jl_tb2" position = { x = 459 y = 421 } spriteType = "GFX_TFRKPHN_jl_tbox" alwaystransparent = yes }
-		instantTextBoxType = { name = "TFRKPHN_jl_t2" position = { x = 459 y = 422 } text = "TFRKPHN_jl_t2" font = "hoi_16mbs" format = right maxWidth = 25 maxHeight = 20 alwaystransparent = yes }
-		iconType = { name = "TFRKPHN_jl_tb3" position = { x = 390 y = 332 } spriteType = "GFX_TFRKPHN_jl_tbox" alwaystransparent = yes }
-		instantTextBoxType = { name = "TFRKPHN_jl_t3" position = { x = 390 y = 333 } text = "TFRKPHN_jl_t3" font = "hoi_16mbs" format = right maxWidth = 25 maxHeight = 20 alwaystransparent = yes }
-		iconType = { name = "TFRKPHN_jl_legend" position = { x = 520 y = 8 } spriteType = "GFX_TFRKPHN_jl_legend" alwaystransparent = yes }
-		instantTextBoxType = { name = "TFRKPHN_jl_lg_cr" position = { x = 540 y = 16 } text = "TFRKPHN_jl_lg_cr" font = "hoi_16mbs" maxWidth = 92 maxHeight = 20 alwaystransparent = yes }
-		instantTextBoxType = { name = "TFRKPHN_jl_lg_cg" position = { x = 644 y = 16 } text = "TFRKPHN_jl_lg_cg" font = "hoi_16mbs" maxWidth = 92 maxHeight = 20 alwaystransparent = yes }
-		instantTextBoxType = { name = "TFRKPHN_jl_lg_cb" position = { x = 748 y = 16 } text = "TFRKPHN_jl_lg_cb" font = "hoi_16mbs" maxWidth = 92 maxHeight = 20 alwaystransparent = yes }
-		instantTextBoxType = { name = "TFRKPHN_jl_lg_ct" position = { x = 852 y = 16 } text = "TFRKPHN_jl_lg_ct" font = "hoi_16mbs" maxWidth = 92 maxHeight = 20 alwaystransparent = yes }
-		iconType = { name = "TFRKPHN_jl_footer" position = { x = 574 y = 536 } spriteType = "GFX_TFRKPHN_jl_footer" alwaystransparent = yes }
-		instantTextBoxType = { name = "TFRKPHN_jl_foot1" position = { x = 578 y = 580 } text = "TFRKPHN_jl_foot1" font = "hoi_16mbs" maxWidth = 400 maxHeight = 20 alwaystransparent = yes }
-		instantTextBoxType = { name = "TFRKPHN_jl_foot2" position = { x = 578 y = 598 } text = "TFRKPHN_jl_foot2" font = "hoi_16mbs" maxWidth = 400 maxHeight = 20 alwaystransparent = yes }
-		buttonType = { name = "TFRKPHN_jl_uni" position = { x = 578 y = 540 } spriteType = "GFX_TFRKPHN_jl_uni" pdx_tooltip = "TFRKPHN_jl_uni_tt" clicksound = click_default }
-		buttonType = { name = "TFRKPHN_jl_ral" position = { x = 772 y = 540 } spriteType = "GFX_TFRKPHN_jl_ral" pdx_tooltip = "TFRKPHN_jl_ral_tt" clicksound = click_default }
-		iconType = { name = "TFRKPHN_jl_cand10" position = { x = 656 y = 122 } spriteType = "GFX_TFRKPHN_jl_cand10" alwaystransparent = yes }
-		iconType = { name = "TFRKPHN_jl_pg10" position = { x = 578 y = 122 } spriteType = "GFX_TFRKPHN_jl_face_ksd" scale = 0.45 pdx_tooltip = "TFRKPHN_jl_bio_g10" }
-		iconType = { name = "TFRKPHN_jl_panel" position = { x = 574 y = 118 } spriteType = "GFX_TFRKPHN_jl_panel" alwaystransparent = yes }
-		iconType = { name = "TFRKPHN_jl_pA1" position = { x = 584 y = 124 } spriteType = "GFX_portrait_KOR_kim_moon_soo_char_civilian_large" scale = 0.38 pdx_tooltip = "TFRKPHN_jl_bio_a1" }
-		iconType = { name = "TFRKPHN_jl_pA2" position = { x = 584 y = 124 } spriteType = "GFX_TFRKPHN_jl_face_seo" scale = 0.38 pdx_tooltip = "TFRKPHN_jl_bio_a2" }
-		iconType = { name = "TFRKPHN_jl_pA3" position = { x = 584 y = 124 } spriteType = "GFX_TFRKPHN_jl_face_yyh" scale = 0.38 pdx_tooltip = "TFRKPHN_jl_bio_a3" }
-		instantTextBoxType = { name = "TFRKPHN_jl_nA" position = { x = 650 y = 126 } text = "TFRKPHN_jl_nA" font = "hoi_16mbs" maxWidth = 66 maxHeight = 20 alwaystransparent = yes }
-		instantTextBoxType = { name = "TFRKPHN_jl_qA" position = { x = 650 y = 146 } text = "TFRKPHN_jl_qA" font = "hoi_16mbs" maxWidth = 66 maxHeight = 20 alwaystransparent = yes }
-		instantTextBoxType = { name = "TFRKPHN_jl_sA" position = { x = 650 y = 168 } text = "TFRKPHN_jl_sA" font = "hoi_18mbs" maxWidth = 66 maxHeight = 22 alwaystransparent = yes }
-		iconType = { name = "TFRKPHN_jl_pB1" position = { x = 720 y = 124 } spriteType = "GFX_TFRKPHN_l6_pg1" scale = 0.38 pdx_tooltip = "TFRKPHN_jl_bio_b1" }
-		iconType = { name = "TFRKPHN_jl_pB2" position = { x = 720 y = 124 } spriteType = "GFX_TFRKPHN_l6_pg2" scale = 0.38 pdx_tooltip = "TFRKPHN_jl_bio_b2" }
-		iconType = { name = "TFRKPHN_jl_pB3" position = { x = 720 y = 124 } spriteType = "GFX_TFRKPHN_jl_face_ljs" scale = 0.38 pdx_tooltip = "TFRKPHN_jl_bio_b3" }
-		instantTextBoxType = { name = "TFRKPHN_jl_nB" position = { x = 786 y = 126 } text = "TFRKPHN_jl_nB" font = "hoi_16mbs" maxWidth = 66 maxHeight = 20 alwaystransparent = yes }
-		instantTextBoxType = { name = "TFRKPHN_jl_qB" position = { x = 786 y = 146 } text = "TFRKPHN_jl_qB" font = "hoi_16mbs" maxWidth = 66 maxHeight = 20 alwaystransparent = yes }
-		instantTextBoxType = { name = "TFRKPHN_jl_sB" position = { x = 786 y = 168 } text = "TFRKPHN_jl_sB" font = "hoi_18mbs" maxWidth = 66 maxHeight = 22 alwaystransparent = yes }
-		iconType = { name = "TFRKPHN_jl_pC1" position = { x = 856 y = 124 } spriteType = "GFX_TFRKPHN_l6_po1" scale = 0.38 pdx_tooltip = "TFRKPHN_l6_bio_o1" }
-		iconType = { name = "TFRKPHN_jl_pC2" position = { x = 856 y = 124 } spriteType = "GFX_TFRKPHN_l6_po2" scale = 0.38 pdx_tooltip = "TFRKPHN_l6_bio_o2" }
-		iconType = { name = "TFRKPHN_jl_pC3" position = { x = 856 y = 124 } spriteType = "GFX_TFRKPHN_l6_po3" scale = 0.38 pdx_tooltip = "TFRKPHN_l6_bio_o3" }
-		instantTextBoxType = { name = "TFRKPHN_jl_nC" position = { x = 922 y = 126 } text = "TFRKPHN_jl_nC" font = "hoi_16mbs" maxWidth = 66 maxHeight = 20 alwaystransparent = yes }
-		instantTextBoxType = { name = "TFRKPHN_jl_qC" position = { x = 922 y = 146 } text = "TFRKPHN_jl_qC" font = "hoi_16mbs" maxWidth = 66 maxHeight = 20 alwaystransparent = yes }
-		instantTextBoxType = { name = "TFRKPHN_jl_sC" position = { x = 922 y = 168 } text = "TFRKPHN_jl_sC" font = "hoi_18mbs" maxWidth = 66 maxHeight = 22 alwaystransparent = yes }
-		iconType = { name = "TFRKPHN_jl_barp" position = { x = 582 y = 212 } spriteType = "GFX_TFRKPHN_jl_barp" alwaystransparent = yes }
-		iconType = { name = "TFRKPHN_jl_barr" position = { x = 582 y = 212 } spriteType = "GFX_TFRKPHN_jl_barr" alwaystransparent = yes }
-		iconType = { name = "TFRKPHN_jl_barb" position = { x = 582 y = 212 } spriteType = "GFX_TFRKPHN_jl_barb" alwaystransparent = yes }
-		instantTextBoxType = { name = "TFRKPHN_jl_capt" position = { x = 582 y = 222 } text = "TFRKPHN_jl_capt" font = "hoi_16mbs" format = centre maxWidth = 400 maxHeight = 20 alwaystransparent = yes }
 		buttonType = { name = "TFRKPHN_l6_close" position = { x = 956 y = 11 } spriteType = "GFX_TFRKPHN_l6_close" clicksound = click_default }
 	}
 }
