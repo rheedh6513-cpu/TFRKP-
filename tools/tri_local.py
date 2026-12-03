@@ -29,6 +29,11 @@ U = {3: '조원진', 15: '김재원'}
 IND = {1: '김영배', 2: '한동훈', 3: '권영진', 4: '안상수', 6: '박성효', 7: '박맹우', 8: '이춘희', 9: '염태영', 10: '최문순',
        11: '이시종', 12: '양승조', 13: '송하진', 14: '박광태', 15: '김관용', 16: '허성무', 17: '우근민'}
 GRAY = (140, 140, 148)
+# 무소속 거물 얼굴: 본편이나 이 모드에 이미 있는 사진 (없는 사람은 빈 얼굴)
+IFACE = {2: 'GFX_TFRKPHN_le_pg2',	# 한동훈 (본편 KOR_han_dong_hoon.png)
+         3: 'gfx/leaders/KOR/TFRKPHN_kwon_young_jin.png', 8: 'gfx/leaders/KOR/TFRKPHN_lee_choon_hee.png', 10: 'gfx/leaders/KOR/TFRKPHN_choi_moon_soon.png',
+         11: 'gfx/leaders/KOR/TFRKPHN_lee_si_jong.png', 12: 'gfx/leaders/KOR/TFRKPHN_yang_seung_jo.png', 13: 'gfx/leaders/KOR/TFRKPHN_song_ha_jin.png'}
+def iface(n): return IFACE[n] if IFACE[n].startswith('GFX_') else f'GFX_TFRKPHN_jt_iface{n}'
 # 연합 후보 얼굴: 자리 -> (그림 이름, 그림 파일, 안철수 줄기에서만인가)
 # 연합 후보 얼굴: (자리, 그림 이름, 그림 파일, 줄기 'ahn' / 'sim' / 'both')
 K = 'gfx/leaders/KOR/TFRKPHN_'
@@ -103,7 +108,7 @@ GFX = '''	# 제3지대 루트 3파전 (tri_local.py)
 	spriteType = { name = "GFX_TFRKPHN_jt_barp" texturefile = "gfx/interface/TFRKPHN_le26/tri/barp.png" }
 	spriteType = { name = "GFX_TFRKPHN_jt_barr" texturefile = "gfx/interface/TFRKPHN_le26/tri/barr.png" noOfFrames = 21 }
 	spriteType = { name = "GFX_TFRKPHN_jt_barbu" texturefile = "gfx/interface/TFRKPHN_le26/tri/barbu.png" noOfFrames = 21 }
-''' + ''.join(f'	spriteType = {{ name = "GFX_TFRKPHN_jt_face_{k}" texturefile = "{f}" }}\n' for _, k, f, _ in FACE_A) + '''	spriteType = { name = "GFX_TFRKPHN_jt_face_kjw" texturefile = "gfx/leaders/KOR/TFRKPHN_kim_jae_won.png" }
+''' + ''.join(f'	spriteType = {{ name = "GFX_TFRKPHN_jt_face_{k}" texturefile = "{f}" }}\n' for _, k, f, _ in FACE_A) + ''.join(f'	spriteType = {{ name = "GFX_TFRKPHN_jt_iface{n}" texturefile = "{f}" }}\n' for n, f in IFACE.items() if not f.startswith('GFX_')) + '''	spriteType = { name = "GFX_TFRKPHN_jt_face_kjw" texturefile = "gfx/leaders/KOR/TFRKPHN_kim_jae_won.png" }
 	spriteType = { name = "GFX_TFRKPHN_jt_ring_u" texturefile = "gfx/interface/TFRKPHN_le26/tri/ring_u.png" }
 '''
 
@@ -142,6 +147,8 @@ def gui_add():
         L.append(f'\t\ticonType = {{ name = "TFRKPHN_jt_pA{n}{k}" position = {{ x = 584 y = 124 }} spriteType = "GFX_TFRKPHN_jt_face_{k}" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioA" }}')
     for i, s_ in enumerate('ABC'):
         L.append(f'\t\ticonType = {{ name = "TFRKPHN_jt_x{s_}" position = {{ x = {584 + i * 136} y = 124 }} spriteType = "GFX_TFRKPHN_l6_noface" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioI" }}')
+        for n in IFACE:
+            L.append(f'\t\ticonType = {{ name = "TFRKPHN_jt_x{s_}{n}" position = {{ x = {584 + i * 136} y = 124 }} spriteType = "{iface(n)}" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioI" }}')
     L.append('\t\ticonType = { name = "TFRKPHN_jt_ringU" position = { x = 853 y = 121 } spriteType = "GFX_TFRKPHN_jt_ring_u" alwaystransparent = yes }')
     L.append('\t\ticonType = { name = "TFRKPHN_jt_pA" position = { x = 584 y = 124 } spriteType = "GFX_TFRKPHN_l6_noface" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioA" }')
     for n in SEATS:
@@ -177,7 +184,10 @@ def sg_trig():
         conds.append(f'NOT = {{ AND = {{ {c} }} }}')
     L.append(f'\t\t\tTFRKPHN_jt_pA_visible = {{ {TRI} {" ".join(conds)} NOT = {{ check_variable = {{ TFRKPHN_jt_sx = 1 }} }} }}')
     for i, s_ in enumerate('ABC'):
-        L.append(f'\t\t\tTFRKPHN_jt_x{s_}_visible = {{ {TRI} check_variable = {{ TFRKPHN_jt_sx = {i + 1} }} }}')
+        NF = ' '.join(f'NOT = {{ check_variable = {{ TFRKPHN_l6_sel = {n} }} }}' for n in IFACE)
+        L.append(f'\t\t\tTFRKPHN_jt_x{s_}_visible = {{ {TRI} check_variable = {{ TFRKPHN_jt_sx = {i + 1} }} {NF} }}')
+        for n in IFACE:
+            L.append(f'\t\t\tTFRKPHN_jt_x{s_}{n}_visible = {{ {TRI} check_variable = {{ TFRKPHN_jt_sx = {i + 1} }} check_variable = {{ TFRKPHN_l6_sel = {n} }} }}')
     L.append(f'\t\t\tTFRKPHN_jt_pU15_visible = {{ {TRI} check_variable = {{ TFRKPHN_jt_scons = 1 }} check_variable = {{ TFRKPHN_l6_sel = 15 }} }}')
     L.append(f'\t\t\tTFRKPHN_jt_pU_visible = {{ {TRI} check_variable = {{ TFRKPHN_jt_scons = 1 }} NOT = {{ check_variable = {{ TFRKPHN_l6_sel = 15 }} }} }}')
     for k in ('barbu', 'ringU'): L.append(f'\t\t\tTFRKPHN_jt_{k}_visible = {{ {TRI} check_variable = {{ TFRKPHN_jt_scons = 1 }} }}')
