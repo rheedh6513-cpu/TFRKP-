@@ -112,7 +112,7 @@ def gui_add():
     L.append('\t\ticonType = { name = "TFRKPHN_jl_cand10" position = { x = 656 y = 122 } spriteType = "GFX_TFRKPHN_jl_cand10" alwaystransparent = yes }')
     L.append('\t\ticonType = { name = "TFRKPHN_jl_pg10" position = { x = 578 y = 122 } spriteType = "GFX_TFRKPHN_jl_face_ksd" scale = 0.45 pdx_tooltip = "TFRKPHN_jl_bio_g10" }')
     L.append('\t\ticonType = { name = "TFRKPHN_jl_panel" position = { x = 574 y = 118 } spriteType = "GFX_TFRKPHN_jl_panel" alwaystransparent = yes }')
-    face = {'A': {1: 'GFX_TFRKPHN_l6_noface', 2: 'GFX_TFRKPHN_jl_face_seo', 3: 'GFX_TFRKPHN_jl_face_yyh'},
+    face = {'A': {1: 'GFX_portrait_TFRKPHN_kms', 2: 'GFX_TFRKPHN_jl_face_seo', 3: 'GFX_TFRKPHN_jl_face_yyh'},
             'B': {1: 'GFX_TFRKPHN_l6_pg1', 2: 'GFX_TFRKPHN_l6_pg2', 3: 'GFX_TFRKPHN_jl_face_ljs'},
             'C': {1: 'GFX_TFRKPHN_l6_po1', 2: 'GFX_TFRKPHN_l6_po2', 3: 'GFX_TFRKPHN_l6_po3'}}
     bio = {'A': {1: 'TFRKPHN_jl_bio_a1', 2: 'TFRKPHN_jl_bio_a2', 3: 'TFRKPHN_jl_bio_a3'},
