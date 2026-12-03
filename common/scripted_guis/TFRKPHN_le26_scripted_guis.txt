@@ -322,9 +322,12 @@ scripted_gui = {
 			TFRKPHN_jt_barb_visible = { has_country_flag = TFRKPHN_l6_tri check_variable = { TFRKPHN_jt_scons = 0 } }
 			TFRKPHN_jt_pA3_visible = { has_country_flag = TFRKPHN_l6_tri check_variable = { TFRKPHN_l6_sel = 3 } NOT = { has_focus_tree = TFRKPHN_sim_tree } }
 			TFRKPHN_jt_pA9_visible = { has_country_flag = TFRKPHN_l6_tri check_variable = { TFRKPHN_l6_sel = 9 } }
+			TFRKPHN_jt_pA1_visible = { has_country_flag = TFRKPHN_l6_tri check_variable = { TFRKPHN_l6_sel = 1 } NOT = { has_focus_tree = TFRKPHN_sim_tree } }
+			TFRKPHN_jt_pA2_visible = { has_country_flag = TFRKPHN_l6_tri check_variable = { TFRKPHN_l6_sel = 2 } NOT = { has_focus_tree = TFRKPHN_sim_tree } }
+			TFRKPHN_jt_pA4_visible = { has_country_flag = TFRKPHN_l6_tri check_variable = { TFRKPHN_l6_sel = 4 } NOT = { has_focus_tree = TFRKPHN_sim_tree } }
 			TFRKPHN_jt_pA13_visible = { has_country_flag = TFRKPHN_l6_tri check_variable = { TFRKPHN_l6_sel = 13 } }
 			TFRKPHN_jt_pA14_visible = { has_country_flag = TFRKPHN_l6_tri check_variable = { TFRKPHN_l6_sel = 14 } NOT = { has_focus_tree = TFRKPHN_sim_tree } }
-			TFRKPHN_jt_pA_visible = { has_country_flag = TFRKPHN_l6_tri NOT = { AND = { check_variable = { TFRKPHN_l6_sel = 3 } NOT = { has_focus_tree = TFRKPHN_sim_tree } } } NOT = { AND = { check_variable = { TFRKPHN_l6_sel = 9 } } } NOT = { AND = { check_variable = { TFRKPHN_l6_sel = 13 } } } NOT = { AND = { check_variable = { TFRKPHN_l6_sel = 14 } NOT = { has_focus_tree = TFRKPHN_sim_tree } } } }
+			TFRKPHN_jt_pA_visible = { has_country_flag = TFRKPHN_l6_tri NOT = { AND = { check_variable = { TFRKPHN_l6_sel = 3 } NOT = { has_focus_tree = TFRKPHN_sim_tree } } } NOT = { AND = { check_variable = { TFRKPHN_l6_sel = 9 } } } NOT = { AND = { check_variable = { TFRKPHN_l6_sel = 1 } NOT = { has_focus_tree = TFRKPHN_sim_tree } } } NOT = { AND = { check_variable = { TFRKPHN_l6_sel = 2 } NOT = { has_focus_tree = TFRKPHN_sim_tree } } } NOT = { AND = { check_variable = { TFRKPHN_l6_sel = 4 } NOT = { has_focus_tree = TFRKPHN_sim_tree } } } NOT = { AND = { check_variable = { TFRKPHN_l6_sel = 13 } } } NOT = { AND = { check_variable = { TFRKPHN_l6_sel = 14 } NOT = { has_focus_tree = TFRKPHN_sim_tree } } } }
 			TFRKPHN_jt_pU15_visible = { has_country_flag = TFRKPHN_l6_tri check_variable = { TFRKPHN_jt_scons = 1 } check_variable = { TFRKPHN_l6_sel = 15 } }
 			TFRKPHN_jt_pU_visible = { has_country_flag = TFRKPHN_l6_tri check_variable = { TFRKPHN_jt_scons = 1 } NOT = { check_variable = { TFRKPHN_l6_sel = 15 } } }
 			TFRKPHN_jt_barbu_visible = { has_country_flag = TFRKPHN_l6_tri check_variable = { TFRKPHN_jt_scons = 1 } }

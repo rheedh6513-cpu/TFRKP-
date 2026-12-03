@@ -27,6 +27,7 @@ JP_SEATS_AHN = {7, 16, 17}
 U = {3: '조원진', 15: '김재원'}
 # 연합 후보 얼굴: 자리 -> (그림 이름, 그림 파일, 안철수 줄기에서만인가)
 FACE_A = {3: ('ysm', 'gfx/leaders/KOR/TFRKPHN_yoo_seong_min.png', True), 9: ('kdy', 'gfx/leaders/PD1/PD1_kim_dong_yeon.png', False),
+          1: ('kts', 'gfx/leaders/KOR/TFRKPHN_kum_tae_sup.png', True), 2: ('lej', 'gfx/leaders/KOR/TFRKPHN_lee_eon_ju.png', True), 4: ('mbh', 'gfx/leaders/KOR/TFRKPHN_moon_byung_ho.png', True),
           13: ('jdy', 'gfx/leaders/KOR/TFRKPHN_chung_dong_young.png', False), 14: ('pjw', 'gfx/leaders/KOR/TFRKPHN_park_jie_won.png', True)}
 # 단일화는 성향이 맞는 자리에서만 (사용자 17시 45분 "서로 성향이 전혀 다르면 안되게"). 안철수 줄기 후보 기준
 D_NO_AHN = {2, 3}	# 이언주, 유승민: 보수 쪽이라 민주당과는 단일화하지 않는다
