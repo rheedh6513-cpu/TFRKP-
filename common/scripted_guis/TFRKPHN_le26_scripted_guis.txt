@@ -159,7 +159,7 @@ scripted_gui = {
 			TFRKPHN_l6_po8_visible = { check_variable = { TFRKPHN_l6_sel = 8 } NOT = { has_country_flag = TFRKPHN_l6_tri } }
 			TFRKPHN_l6_pg9_visible = { check_variable = { TFRKPHN_l6_sel = 9 } NOT = { has_country_flag = TFRKPHN_l6_tri } }
 			TFRKPHN_l6_po9_visible = { check_variable = { TFRKPHN_l6_sel = 9 } NOT = { has_country_flag = TFRKPHN_l6_tri } }
-			TFRKPHN_l6_pg10_visible = { check_variable = { TFRKPHN_l6_sel = 10 } NOT = { has_country_flag = TFRKPHN_l6_tri } }
+			TFRKPHN_l6_pg10_visible = { check_variable = { TFRKPHN_l6_sel = 10 } NOT = { has_country_flag = TFRKPHN_l6_jo } NOT = { has_country_flag = TFRKPHN_l6_tri } }
 			TFRKPHN_l6_po10_visible = { check_variable = { TFRKPHN_l6_sel = 10 } NOT = { has_country_flag = TFRKPHN_l6_tri } }
 			TFRKPHN_l6_pg11_visible = { check_variable = { TFRKPHN_l6_sel = 11 } NOT = { has_country_flag = TFRKPHN_l6_tri } }
 			TFRKPHN_l6_po11_visible = { check_variable = { TFRKPHN_l6_sel = 11 } NOT = { has_country_flag = TFRKPHN_l6_tri } }
@@ -194,6 +194,8 @@ scripted_gui = {
 			TFRKPHN_jl_t2_visible = { has_country_flag = TFRKPHN_l6_jo }
 			TFRKPHN_jl_tb3_visible = { has_country_flag = TFRKPHN_l6_jo }
 			TFRKPHN_jl_t3_visible = { has_country_flag = TFRKPHN_l6_jo }
+			TFRKPHN_jl_cand10_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel = 10 } }
+			TFRKPHN_jl_pg10_visible = { has_country_flag = TFRKPHN_l6_jo check_variable = { TFRKPHN_l6_sel = 10 } }
 			TFRKPHN_jl_legend_visible = { has_country_flag = TFRKPHN_l6_jo }
 			TFRKPHN_jl_lg_cr_visible = { has_country_flag = TFRKPHN_l6_jo }
 			TFRKPHN_jl_lg_cg_visible = { has_country_flag = TFRKPHN_l6_jo }
@@ -304,7 +306,6 @@ scripted_gui = {
 			TFRKPHN_jt_foot2_visible = { has_country_flag = TFRKPHN_l6_tri }
 			TFRKPHN_jt_foot3_visible = { has_country_flag = TFRKPHN_l6_tri }
 			TFRKPHN_jt_panel_visible = { has_country_flag = TFRKPHN_l6_tri }
-			TFRKPHN_jt_pA_visible = { has_country_flag = TFRKPHN_l6_tri }
 			TFRKPHN_jt_nA_visible = { has_country_flag = TFRKPHN_l6_tri }
 			TFRKPHN_jt_nB_visible = { has_country_flag = TFRKPHN_l6_tri }
 			TFRKPHN_jt_nC_visible = { has_country_flag = TFRKPHN_l6_tri }
@@ -319,8 +320,12 @@ scripted_gui = {
 			TFRKPHN_jt_capt_visible = { has_country_flag = TFRKPHN_l6_tri }
 			TFRKPHN_jt_lg_cu_visible = { has_country_flag = TFRKPHN_l6_tri }
 			TFRKPHN_jt_barb_visible = { has_country_flag = TFRKPHN_l6_tri check_variable = { TFRKPHN_jt_scons = 0 } }
+			TFRKPHN_jt_pA3_visible = { has_country_flag = TFRKPHN_l6_tri check_variable = { TFRKPHN_l6_sel = 3 } NOT = { has_focus_tree = TFRKPHN_sim_tree } }
+			TFRKPHN_jt_pA9_visible = { has_country_flag = TFRKPHN_l6_tri check_variable = { TFRKPHN_l6_sel = 9 } }
+			TFRKPHN_jt_pA_visible = { has_country_flag = TFRKPHN_l6_tri NOT = { check_variable = { TFRKPHN_l6_sel = 9 } } NOT = { AND = { check_variable = { TFRKPHN_l6_sel = 3 } NOT = { has_focus_tree = TFRKPHN_sim_tree } } } }
+			TFRKPHN_jt_pU15_visible = { has_country_flag = TFRKPHN_l6_tri check_variable = { TFRKPHN_jt_scons = 1 } check_variable = { TFRKPHN_l6_sel = 15 } }
+			TFRKPHN_jt_pU_visible = { has_country_flag = TFRKPHN_l6_tri check_variable = { TFRKPHN_jt_scons = 1 } NOT = { check_variable = { TFRKPHN_l6_sel = 15 } } }
 			TFRKPHN_jt_barbu_visible = { has_country_flag = TFRKPHN_l6_tri check_variable = { TFRKPHN_jt_scons = 1 } }
-			TFRKPHN_jt_pU_visible = { has_country_flag = TFRKPHN_l6_tri check_variable = { TFRKPHN_jt_scons = 1 } }
 			TFRKPHN_jt_ringU_visible = { has_country_flag = TFRKPHN_l6_tri check_variable = { TFRKPHN_jt_scons = 1 } }
 			TFRKPHN_l6_jp_line_visible = { NOT = { has_country_flag = TFRKPHN_l6_tri } }
 			TFRKPHN_l6_seoul_visible = { check_variable = { TFRKPHN_l6_sel = 1 } NOT = { has_country_flag = TFRKPHN_l6_jo } NOT = { has_country_flag = TFRKPHN_l6_tri } }

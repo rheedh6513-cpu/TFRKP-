@@ -185,9 +185,11 @@ guiTypes = {
 		instantTextBoxType = { name = "TFRKPHN_jl_foot2" position = { x = 578 y = 598 } text = "TFRKPHN_jl_foot2" font = "hoi_16mbs" maxWidth = 400 maxHeight = 20 alwaystransparent = yes }
 		buttonType = { name = "TFRKPHN_jl_uni" position = { x = 578 y = 540 } spriteType = "GFX_TFRKPHN_jl_uni" pdx_tooltip = "TFRKPHN_jl_uni_tt" clicksound = click_default }
 		buttonType = { name = "TFRKPHN_jl_ral" position = { x = 772 y = 540 } spriteType = "GFX_TFRKPHN_jl_ral" pdx_tooltip = "TFRKPHN_jl_ral_tt" clicksound = click_default }
+		iconType = { name = "TFRKPHN_jl_cand10" position = { x = 656 y = 122 } spriteType = "GFX_TFRKPHN_jl_cand10" alwaystransparent = yes }
+		iconType = { name = "TFRKPHN_jl_pg10" position = { x = 578 y = 122 } spriteType = "GFX_TFRKPHN_l6_noface" scale = 0.45 pdx_tooltip = "TFRKPHN_jl_bio_g10" }
 		iconType = { name = "TFRKPHN_jl_panel" position = { x = 574 y = 118 } spriteType = "GFX_TFRKPHN_jl_panel" alwaystransparent = yes }
 		iconType = { name = "TFRKPHN_jl_pA1" position = { x = 584 y = 124 } spriteType = "GFX_TFRKPHN_l6_noface" scale = 0.38 pdx_tooltip = "TFRKPHN_jl_bio_a1" }
-		iconType = { name = "TFRKPHN_jl_pA2" position = { x = 584 y = 124 } spriteType = "GFX_TFRKPHN_l6_noface" scale = 0.38 pdx_tooltip = "TFRKPHN_jl_bio_a2" }
+		iconType = { name = "TFRKPHN_jl_pA2" position = { x = 584 y = 124 } spriteType = "GFX_TFRKPHN_jl_face_seo" scale = 0.38 pdx_tooltip = "TFRKPHN_jl_bio_a2" }
 		iconType = { name = "TFRKPHN_jl_pA3" position = { x = 584 y = 124 } spriteType = "GFX_TFRKPHN_l6_noface" scale = 0.38 pdx_tooltip = "TFRKPHN_jl_bio_a3" }
 		instantTextBoxType = { name = "TFRKPHN_jl_nA" position = { x = 650 y = 126 } text = "TFRKPHN_jl_nA" font = "hoi_16mbs" maxWidth = 66 maxHeight = 20 alwaystransparent = yes }
 		instantTextBoxType = { name = "TFRKPHN_jl_qA" position = { x = 650 y = 146 } text = "TFRKPHN_jl_qA" font = "hoi_16mbs" maxWidth = 66 maxHeight = 20 alwaystransparent = yes }
@@ -252,9 +254,12 @@ guiTypes = {
 		instantTextBoxType = { name = "TFRKPHN_jt_foot2" position = { x = 578 y = 568 } text = "TFRKPHN_jt_foot2" font = "hoi_16mbs" maxWidth = 400 maxHeight = 20 alwaystransparent = yes }
 		instantTextBoxType = { name = "TFRKPHN_jt_foot3" position = { x = 578 y = 588 } text = "TFRKPHN_jt_foot3" font = "hoi_16mbs" maxWidth = 400 maxHeight = 20 alwaystransparent = yes }
 		iconType = { name = "TFRKPHN_jt_panel" position = { x = 574 y = 118 } spriteType = "GFX_TFRKPHN_jt_panel" alwaystransparent = yes }
-		iconType = { name = "TFRKPHN_jt_pU" position = { x = 856 y = 124 } spriteType = "GFX_TFRKPHN_l6_noface" scale = 0.38 alwaystransparent = yes }
+		iconType = { name = "TFRKPHN_jt_pU" position = { x = 856 y = 124 } spriteType = "GFX_TFRKPHN_l6_noface" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioU" }
+		iconType = { name = "TFRKPHN_jt_pU15" position = { x = 856 y = 124 } spriteType = "GFX_TFRKPHN_jt_face_kjw" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioU" }
+		iconType = { name = "TFRKPHN_jt_pA3" position = { x = 584 y = 124 } spriteType = "GFX_TFRKPHN_jt_face_ysm" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioA" }
+		iconType = { name = "TFRKPHN_jt_pA9" position = { x = 584 y = 124 } spriteType = "GFX_TFRKPHN_jt_face_kdy" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioA" }
 		iconType = { name = "TFRKPHN_jt_ringU" position = { x = 853 y = 121 } spriteType = "GFX_TFRKPHN_jt_ring_u" alwaystransparent = yes }
-		iconType = { name = "TFRKPHN_jt_pA" position = { x = 584 y = 124 } spriteType = "GFX_TFRKPHN_l6_noface" scale = 0.38 alwaystransparent = yes }
+		iconType = { name = "TFRKPHN_jt_pA" position = { x = 584 y = 124 } spriteType = "GFX_TFRKPHN_l6_noface" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioA" }
 		iconType = { name = "TFRKPHN_jt_pB1" position = { x = 720 y = 124 } spriteType = "GFX_TFRKPHN_l6_pg1" scale = 0.38 pdx_tooltip = "TFRKPHN_l6_bio_g1" }
 		iconType = { name = "TFRKPHN_jt_pC1" position = { x = 856 y = 124 } spriteType = "GFX_TFRKPHN_l6_po1" scale = 0.38 pdx_tooltip = "TFRKPHN_l6_bio_o1" }
 		iconType = { name = "TFRKPHN_jt_pB2" position = { x = 720 y = 124 } spriteType = "GFX_TFRKPHN_l6_pg2" scale = 0.38 pdx_tooltip = "TFRKPHN_l6_bio_g2" }

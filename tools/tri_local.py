@@ -19,6 +19,18 @@ TRI = 'has_country_flag = TFRKPHN_l6_tri'
 NAME = {1: '서울시장', 2: '부산시장', 3: '대구시장', 4: '인천시장', 6: '대전시장', 7: '울산시장', 8: '세종시장', 9: '경기도지사', 10: '강원특별자치도지사',
         11: '충북도지사', 12: '충남도지사', 13: '전북특별자치도지사', 14: '전남광주통합특별시장', 15: '경북도지사', 16: '경남도지사', 17: '제주도지사'}
 JP = {1: '권수정', 2: '양경규', 4: '이정미', 7: '권영국', 14: '강은미', 16: '여영국', 17: '강순아'}	# 심상정 줄기의 정의당 후보 (sim_le26)
+# 연합 후보 (사용자 17시 36분 "추천대로, 이미 있는 사진은 써")
+A_SIM = {**JP, 9: '김동연', 13: '정동영', 3: '정의당 후보', 15: '정의당 후보'}
+A_AHN = {1: '금태섭', 2: '이언주', 3: '유승민', 4: '문병호', 7: '권영국', 9: '김동연', 13: '정동영', 14: '박지원', 16: '여영국', 17: '강순아'}
+JP_SEATS_SIM = set(JP) | {3, 15}	# 심상정 줄기에서 정의당 이름표
+JP_SEATS_AHN = {7, 16, 17}
+U = {3: '조원진', 15: '김재원'}	# 심상정 줄기 국민의힘 우위 지역의 우공 후보
+BIO = {
+    '조원진': '제18, 19, 20대 국회의원 (대구 달서병)\\n우리공화당 대표', '김재원': '국회의원 (경북 상주 군위 의성 청송)\\n청와대 정무수석',
+    '유승민': '국회의원 (대구 동구을)\\n새누리당 원내대표\\n바른정당 창당', '김동연': '국무조정실장\\n아주대학교 총장',
+    '정동영': '열린우리당 의장\\n통일부 장관\\n제17대 대통령 선거 후보\\n국민의당', '박지원': '대통령 비서실장\\n국민의당 대표',
+    '문병호': '국회의원 (인천 부평갑)\\n국민의당', '이언주': '국회의원 (경기 광명을)\\n국민의당', '금태섭': '검사\\n국회의원 (서울 강서갑)',
+}
 
 FW = {1: 37, 2: 44, 3: 36, 4: 179, 5: 32, 6: 28, 7: 43, 8: 25, 9: 111, 10: 185, 11: 114, 12: 127, 13: 137, 14: 222, 15: 148, 16: 135, 17: 68}
 def recolor(src, col):
@@ -73,6 +85,9 @@ GFX = '''	# 제3지대 루트 3파전 (tri_local.py)
 	spriteType = { name = "GFX_TFRKPHN_jt_barp" texturefile = "gfx/interface/TFRKPHN_le26/tri/barp.png" }
 	spriteType = { name = "GFX_TFRKPHN_jt_barr" texturefile = "gfx/interface/TFRKPHN_le26/tri/barr.png" noOfFrames = 21 }
 	spriteType = { name = "GFX_TFRKPHN_jt_barbu" texturefile = "gfx/interface/TFRKPHN_le26/tri/barbu.png" noOfFrames = 21 }
+	spriteType = { name = "GFX_TFRKPHN_jt_face_ysm" texturefile = "gfx/leaders/KOR/TFRKPHN_yoo_seong_min.png" }
+	spriteType = { name = "GFX_TFRKPHN_jt_face_kdy" texturefile = "gfx/leaders/PD1/PD1_kim_dong_yeon.png" }
+	spriteType = { name = "GFX_TFRKPHN_jt_face_kjw" texturefile = "gfx/leaders/KOR/TFRKPHN_kim_jae_won.png" }
 	spriteType = { name = "GFX_TFRKPHN_jt_ring_u" texturefile = "gfx/interface/TFRKPHN_le26/tri/ring_u.png" }
 '''
 
@@ -105,9 +120,12 @@ def gui_add():
     L.append('\t\tinstantTextBoxType = { name = "TFRKPHN_jt_foot2" position = { x = 578 y = 568 } text = "TFRKPHN_jt_foot2" font = "hoi_16mbs" maxWidth = 400 maxHeight = 20 alwaystransparent = yes }')
     L.append('\t\tinstantTextBoxType = { name = "TFRKPHN_jt_foot3" position = { x = 578 y = 588 } text = "TFRKPHN_jt_foot3" font = "hoi_16mbs" maxWidth = 400 maxHeight = 20 alwaystransparent = yes }')
     L.append('\t\ticonType = { name = "TFRKPHN_jt_panel" position = { x = 574 y = 118 } spriteType = "GFX_TFRKPHN_jt_panel" alwaystransparent = yes }')
-    L.append('\t\ticonType = { name = "TFRKPHN_jt_pU" position = { x = 856 y = 124 } spriteType = "GFX_TFRKPHN_l6_noface" scale = 0.38 alwaystransparent = yes }')
+    L.append('\t\ticonType = { name = "TFRKPHN_jt_pU" position = { x = 856 y = 124 } spriteType = "GFX_TFRKPHN_l6_noface" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioU" }')
+    L.append('\t\ticonType = { name = "TFRKPHN_jt_pU15" position = { x = 856 y = 124 } spriteType = "GFX_TFRKPHN_jt_face_kjw" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioU" }')
+    L.append('\t\ticonType = { name = "TFRKPHN_jt_pA3" position = { x = 584 y = 124 } spriteType = "GFX_TFRKPHN_jt_face_ysm" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioA" }')
+    L.append('\t\ticonType = { name = "TFRKPHN_jt_pA9" position = { x = 584 y = 124 } spriteType = "GFX_TFRKPHN_jt_face_kdy" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioA" }')
     L.append('\t\ticonType = { name = "TFRKPHN_jt_ringU" position = { x = 853 y = 121 } spriteType = "GFX_TFRKPHN_jt_ring_u" alwaystransparent = yes }')
-    L.append('\t\ticonType = { name = "TFRKPHN_jt_pA" position = { x = 584 y = 124 } spriteType = "GFX_TFRKPHN_l6_noface" scale = 0.38 alwaystransparent = yes }')
+    L.append('\t\ticonType = { name = "TFRKPHN_jt_pA" position = { x = 584 y = 124 } spriteType = "GFX_TFRKPHN_l6_noface" scale = 0.38 pdx_tooltip = "TFRKPHN_jt_bioA" }')
     for n in SEATS:
         L.append(f'\t\ticonType = {{ name = "TFRKPHN_jt_pB{n}" position = {{ x = 720 y = 124 }} spriteType = "GFX_TFRKPHN_l6_pg{n}" scale = 0.38 pdx_tooltip = "TFRKPHN_l6_bio_g{n}" }}')
         L.append(f'\t\ticonType = {{ name = "TFRKPHN_jt_pC{n}" position = {{ x = 856 y = 124 }} spriteType = "GFX_TFRKPHN_l6_po{n}" scale = 0.38 pdx_tooltip = "TFRKPHN_l6_bio_o{n}" }}')
@@ -130,9 +148,16 @@ def sg_trig():
         L.append(f'\t\t\tTFRKPHN_jt_pB{n}_visible = {{ {TRI} check_variable = {{ TFRKPHN_l6_sel = {n} }} }}')
         L.append(f'\t\t\tTFRKPHN_jt_pC{n}_visible = {{ {TRI} check_variable = {{ TFRKPHN_l6_sel = {n} }} NOT = {{ has_country_flag = TFRKPHN_jt_cons{n} }} }}')
     for k in ('legend', 'lg_ct', 'lg_cg', 'lg_cr', 'lg_cb', 'footer', 'foot1', 'foot2', 'foot3', 'panel', 'pA', 'nA', 'nB', 'nC', 'qA', 'qB', 'qC', 'sA', 'sB', 'sC', 'barp', 'barr', 'capt', 'lg_cu'):
+        if k == 'pA': continue
         L.append(f'\t\t\tTFRKPHN_jt_{k}_visible = {{ {TRI} }}')
     L.append(f'\t\t\tTFRKPHN_jt_barb_visible = {{ {TRI} check_variable = {{ TFRKPHN_jt_scons = 0 }} }}')
-    for k in ('barbu', 'pU', 'ringU'): L.append(f'\t\t\tTFRKPHN_jt_{k}_visible = {{ {TRI} check_variable = {{ TFRKPHN_jt_scons = 1 }} }}')
+    AHN = 'NOT = { has_focus_tree = TFRKPHN_sim_tree }'
+    L.append(f'\t\t\tTFRKPHN_jt_pA3_visible = {{ {TRI} check_variable = {{ TFRKPHN_l6_sel = 3 }} {AHN} }}')
+    L.append(f'\t\t\tTFRKPHN_jt_pA9_visible = {{ {TRI} check_variable = {{ TFRKPHN_l6_sel = 9 }} }}')
+    L.append(f'\t\t\tTFRKPHN_jt_pA_visible = {{ {TRI} NOT = {{ check_variable = {{ TFRKPHN_l6_sel = 9 }} }} NOT = {{ AND = {{ check_variable = {{ TFRKPHN_l6_sel = 3 }} {AHN} }} }} }}')
+    L.append(f'\t\t\tTFRKPHN_jt_pU15_visible = {{ {TRI} check_variable = {{ TFRKPHN_jt_scons = 1 }} check_variable = {{ TFRKPHN_l6_sel = 15 }} }}')
+    L.append(f'\t\t\tTFRKPHN_jt_pU_visible = {{ {TRI} check_variable = {{ TFRKPHN_jt_scons = 1 }} NOT = {{ check_variable = {{ TFRKPHN_l6_sel = 15 }} }} }}')
+    for k in ('barbu', 'ringU'): L.append(f'\t\t\tTFRKPHN_jt_{k}_visible = {{ {TRI} check_variable = {{ TFRKPHN_jt_scons = 1 }} }}')
     L.append(f'\t\t\tTFRKPHN_l6_jp_line_visible = {{ NOT = {{ {TRI} }} }}')
     return '\n'.join(L) + '\n'
 
@@ -270,9 +295,11 @@ def names():
 
 def SL():
     s = '# [안내] 제3지대 루트 지방선거 3파전의 글. tools/tri_local.py 가 만든다.\n'
-    s += dt('TFRKPHN_jt_nC_dt', [('check_variable = { TFRKPHN_jt_scons = 1 }', 'TFRKPHN_jt_u_name')] + [(f'check_variable = {{ TFRKPHN_l6_sel = {n} }}', f'TFRKPHN_jt_nC{n}') for n in SEATS[:-1]], f'TFRKPHN_jt_nC{SEATS[-1]}')
+    s += dt('TFRKPHN_jt_nC_dt', [(f'check_variable = {{ TFRKPHN_jt_scons = 1 }} check_variable = {{ TFRKPHN_l6_sel = {n} }}', f'TFRKPHN_jt_un{n}') for n in U] + [('check_variable = { TFRKPHN_jt_scons = 1 }', 'TFRKPHN_jt_u_name')] + [(f'check_variable = {{ TFRKPHN_l6_sel = {n} }}', f'TFRKPHN_jt_nC{n}') for n in SEATS[:-1]], f'TFRKPHN_jt_nC{SEATS[-1]}')
     s += dt('TFRKPHN_jt_qC_dt', [('check_variable = { TFRKPHN_jt_scons = 1 }', 'TFRKPHN_jt_u_party')], 'TFRKPHN_jt_d_party')
-    s += dt('TFRKPHN_jt_qA_dt', [('has_focus_tree = TFRKPHN_sim_tree', 'TFRKPHN_jt_a_party_sim')], 'TFRKPHN_jt_a_party')
+    s += dt('TFRKPHN_jt_qA_dt', [(f'has_focus_tree = TFRKPHN_sim_tree check_variable = {{ TFRKPHN_l6_sel = {n} }}', 'TFRKPHN_jt_a_party_sim') for n in sorted(JP_SEATS_SIM)] + [(f'NOT = {{ has_focus_tree = TFRKPHN_sim_tree }} check_variable = {{ TFRKPHN_l6_sel = {n} }}', 'TFRKPHN_jt_a_party_sim') for n in sorted(JP_SEATS_AHN)], 'TFRKPHN_jt_a_party')
+    s += dt('TFRKPHN_jt_bioA_dt', [(f'has_focus_tree = TFRKPHN_sim_tree check_variable = {{ TFRKPHN_l6_sel = {n} }}', f'TFRKPHN_jt_bas{n}') for n in A_SIM] + [(f'check_variable = {{ TFRKPHN_l6_sel = {n} }}', f'TFRKPHN_jt_bah{n}') for n in A_AHN], 'TFRKPHN_jt_a_gen')
+    s += dt('TFRKPHN_jt_bioU_dt', [(f'check_variable = {{ TFRKPHN_l6_sel = {n} }}', f'TFRKPHN_jt_bu{n}') for n in U], 'TFRKPHN_jt_u_name')
     s += dt('TFRKPHN_jt_sC_dt', [('check_variable = { TFRKPHN_jt_scons = 1 }', 'TFRKPHN_jt_sC_u')], 'TFRKPHN_jt_sC_d')
     s += dt('TFRKPHN_jt_foot3_dt', [('has_focus_tree = TFRKPHN_sim_tree', 'TFRKPHN_jt_foot3_sim')], 'TFRKPHN_jt_foot3_gen')
     s += dt('TFRKPHN_jt_wu_dt', [('check_variable = { TFRKPHN_jt_wu > 0.5 }', 'TFRKPHN_jt_wu_line')], 'TFRKPHN_empty_rec')
@@ -283,7 +310,7 @@ def SL():
     # 칩 풍선말: 3지대면 세 사람, 우공 3파전이면 그쪽(1~3), 아니면 원래 글
     for n in range(1, 18):
         cases = [(f'has_country_flag = TFRKPHN_l6_tri has_country_flag = TFRKPHN_jt_cons{n}', f'TFRKPHN_jt_chip{n}_tric'), ('has_country_flag = TFRKPHN_l6_tri', f'TFRKPHN_jt_chip{n}_tri')] if n in SEATS else []
-        if n <= 3: cases.append(('has_country_flag = TFRKPHN_l6_jo', f'TFRKPHN_jl_chip{n}_jo'))
+        if n <= 3 or n == 10: cases.append(('has_country_flag = TFRKPHN_l6_jo', f'TFRKPHN_jl_chip{n}_jo'))
         s += dt(f'TFRKPHN_jt_chip{n}_dt', cases, f'TFRKPHN_jt_chip{n}_base')
     return s
 
@@ -296,11 +323,11 @@ def loc():
         T[f'TFRKPHN_l6_chip{n}_tt'] = f'[TFRKPHN_jt_chip{n}_dt]'
     for n in SEATS:
         a = JP.get(n, '연합 후보')
-        T[f'TFRKPHN_jt_nA{n}'] = f'[TFRKPHN_jt_a{n}_dt]' if n in JP else '연합 후보'
+        T[f'TFRKPHN_jt_nA{n}'] = f'[TFRKPHN_jt_nA{n}_s]'
         T[f'TFRKPHN_jt_nB{n}'] = N.get(f'g{n}', '국민의힘 후보')
         T[f'TFRKPHN_jt_nC{n}'] = N.get(f'o{n}', '민주당 후보')
         T[f'TFRKPHN_jt_t{n}'] = f'[?TFRKPHN_jt_t{n}|0]'
-        T[f'TFRKPHN_jt_chip{n}_tric'] = f'§Y{NAME[n]}§!  §Y3파전§! (국민의힘 우위 지역)\\n§O정의당§! [TFRKPHN_jt_nA{n}_s] [?TFRKPHN_l6_v{n}|0]\\n§R국민의힘§! {T[f"TFRKPHN_jt_nB{n}"]} [?TFRKPHN_jt_t{n}|0]\\n우리공화당 우공 후보 [?TFRKPHN_jt_o{n}|0]\\n누르면 이 자리를 고릅니다.'
+        T[f'TFRKPHN_jt_chip{n}_tric'] = f'§Y{NAME[n]}§!  §Y3파전§! (국민의힘 우위 지역)\\n§O정의당§! [TFRKPHN_jt_nA{n}_s] [?TFRKPHN_l6_v{n}|0]\\n§R국민의힘§! {T[f"TFRKPHN_jt_nB{n}"]} [?TFRKPHN_jt_t{n}|0]\\n우리공화당 {U.get(n, "우공 후보")} [?TFRKPHN_jt_o{n}|0]\\n누르면 이 자리를 고릅니다.'
         T[f'TFRKPHN_jt_chip{n}_tri'] = f'§Y{NAME[n]}§!  §Y3파전§!\\n§O연합§! [TFRKPHN_jt_nA{n}_s] [?TFRKPHN_l6_v{n}|0]\\n§R국민의힘§! {T[f"TFRKPHN_jt_nB{n}"]} [?TFRKPHN_jt_t{n}|0]\\n§B민주당§! {T[f"TFRKPHN_jt_nC{n}"]} [?TFRKPHN_jt_o{n}|0]\\n누르면 이 자리를 고릅니다.'
     for k in 'ABC': T[f'TFRKPHN_jt_n{k}'] = f'[TFRKPHN_jt_n{k}_dt]'
     T['TFRKPHN_jt_qA'] = '[TFRKPHN_jt_qA_dt]'; T['TFRKPHN_jt_qB'] = '국민의힘'; T['TFRKPHN_jt_qC'] = '[TFRKPHN_jt_qC_dt]'
@@ -319,8 +346,15 @@ def loc():
     T['TFRKPHN_jt_foot3'] = '[TFRKPHN_jt_foot3_dt]'
     T['TFRKPHN_jt_foot3_sim'] = '국민의힘 우위 지역은 민주당 대신 §Y우공§!이 나옵니다.'
     T['TFRKPHN_jt_foot3_gen'] = '행동은 연합 후보의 지지를 올립니다.'
-    for n, nm in JP.items():
-        T[f'TFRKPHN_jt_a{n}_jp'] = nm
+    def bio(nm, party):
+        return f'§Y{nm}§!  {party}' + (f'\\n§Y이력:§!\\n{BIO[nm]}' if nm in BIO else '')
+    for n, nm in A_SIM.items():
+        T[f'TFRKPHN_jt_as{n}'] = nm; T[f'TFRKPHN_jt_bas{n}'] = bio(nm, '정의당' if n in JP_SEATS_SIM else '제3지대 연합')
+    for n, nm in A_AHN.items():
+        T[f'TFRKPHN_jt_ah{n}'] = nm; T[f'TFRKPHN_jt_bah{n}'] = bio(nm, '정의당' if n in JP_SEATS_AHN else '제3지대 연합')
+    for n, nm in U.items():
+        T[f'TFRKPHN_jt_un{n}'] = nm; T[f'TFRKPHN_jt_bu{n}'] = bio(nm, '우리공화당')
+    T['TFRKPHN_jt_bioA'] = '[TFRKPHN_jt_bioA_dt]'; T['TFRKPHN_jt_bioU'] = '[TFRKPHN_jt_bioU_dt]'
     T['TFRKPHN_jt_a_gen'] = '연합 후보'
     T['tfrkphn.7406.t'] = '세 가지 색'
     T['tfrkphn.7406.d'] = '개표 방송은 세 갈래 막대로 시작됐다. 방송사들은 처음으로 지도를 두 가지가 아니라 세 가지 색으로 칠했다. 날이 밝을 무렵 열여섯 곳의 색이 모두 정해졌다. 연합 [?TFRKPHN_jt_wa|0]곳, 국민의힘 [?TFRKPHN_jt_wp|0]곳, 민주당 [?TFRKPHN_jt_wd|0]곳.[TFRKPHN_jt_wu_dt]\\n\\n[TFRKPHN_jt_res_dt]\\n\\n개표가 끝난 뒤 연합 상황실 벽의 지도에는 주황 스티커가 [?TFRKPHN_jt_wa|0]장 붙었다. 상황실장은 쓰지 않은 스티커를 세어 보다가 상자째 서랍에 넣었다.'
@@ -332,37 +366,39 @@ def loc():
 
 def SL2():
     s = ''
-    for n in JP:
-        s += dt(f'TFRKPHN_jt_a{n}_dt', [('has_focus_tree = TFRKPHN_sim_tree', f'TFRKPHN_jt_a{n}_jp')], 'TFRKPHN_jt_a_gen')
     for n in SEATS:
-        s += dt(f'TFRKPHN_jt_nA{n}_s', [('has_focus_tree = TFRKPHN_sim_tree', f'TFRKPHN_jt_a{n}_jp')] if n in JP else [], 'TFRKPHN_jt_a_gen')
+        cases = []
+        if n in A_SIM: cases.append(('has_focus_tree = TFRKPHN_sim_tree', f'TFRKPHN_jt_as{n}'))
+        if n in A_AHN: cases.append(('NOT = { has_focus_tree = TFRKPHN_sim_tree }', f'TFRKPHN_jt_ah{n}'))
+        s += dt(f'TFRKPHN_jt_nA{n}_s', cases, 'TFRKPHN_jt_a_gen')
     return s
 
 if __name__ == '__main__':
     pics()
     p = 'interface/TFRKPHN_le26.gfx'; s = rd(p)
-    if 'tri_local.py' not in s:
-        for n in range(1, 18):
-            s = re.sub(rf'(name = "GFX_TFRKPHN_l6_r{n}" texturefile = "[^"]+" noOfFrames = )1[23]\b', r'\g<1>14', s)
-        s = s.replace('texturefile = "gfx/interface/TFRKPHN_le26/TFRKPHN_l6_stripe.png" noOfFrames = 4', 'texturefile = "gfx/interface/TFRKPHN_le26/TFRKPHN_l6_stripe.png" noOfFrames = 5')
-        i = s.rindex('}'); s = s[:i] + GFX + s[i:]
-        wr(p, s)
+    for n in range(1, 18):
+        s = re.sub(rf'(name = "GFX_TFRKPHN_l6_r{n}" texturefile = "[^"]+" noOfFrames = )1[23]\b', r'\g<1>14', s)
+    s = s.replace('texturefile = "gfx/interface/TFRKPHN_le26/TFRKPHN_l6_stripe.png" noOfFrames = 4', 'texturefile = "gfx/interface/TFRKPHN_le26/TFRKPHN_l6_stripe.png" noOfFrames = 5')
+    s = re.sub(r'^.*GFX_TFRKPHN_jt_.*\n|^\t# 제3지대 루트 3파전 \(tri_local.py\)\n', '', s, flags=re.M)
+    i = s.rindex('}'); s = s[:i] + GFX + s[i:]
+    wr(p, s)
     p = 'interface/TFRKPHN_le26.gui'; s = rd(p)
-    if 'TFRKPHN_jt_' not in s:
-        a = '\t\tbuttonType = { name = "TFRKPHN_l6_close"'
-        s = s.replace(a, gui_add() + a); wr(p, s)
+    s = re.sub(r'^.*"TFRKPHN_jt_.*\n|^\t\t# 제3지대 루트 3파전 \(tri_local.py\).*\n', '', s, flags=re.M)
+    a = '\t\tbuttonType = { name = "TFRKPHN_l6_close"'
+    s = s.replace(a, gui_add() + a); wr(p, s)
     p = 'common/scripted_guis/TFRKPHN_le26_scripted_guis.txt'; s = rd(p)
-    if MARK not in s:
-        a = '\t\t\tTFRKPHN_l6_bar = { frame = TFRKPHN_l6_barf }\n'
-        s = s.replace(a, a + f'\t\t\tTFRKPHN_jt_barr = {{ frame = TFRKPHN_jt_rf }}\t{MARK}\n\t\t\tTFRKPHN_jt_barb = {{ frame = TFRKPHN_jt_bf }}\n\t\t\tTFRKPHN_jt_barbu = {{ frame = TFRKPHN_jt_bf }}\n')
+    s = re.sub(r'^.*TFRKPHN_jt_.*\n|^\t\t\t# 제3지대 루트 3파전 \(tri_local.py\)\n|^\t\t\tTFRKPHN_l6_jp_line_visible.*\n', '', s, flags=re.M)
+    a = '\t\t\tTFRKPHN_l6_bar = { frame = TFRKPHN_l6_barf }\n'
+    s = s.replace(a, a + f'\t\t\tTFRKPHN_jt_barr = {{ frame = TFRKPHN_jt_rf }}\t{MARK}\n\t\t\tTFRKPHN_jt_barb = {{ frame = TFRKPHN_jt_bf }}\n\t\t\tTFRKPHN_jt_barbu = {{ frame = TFRKPHN_jt_bf }}\n')
+    a = '\t\t\tTFRKPHN_l6_seoul_visible'
+    s = s.replace(a, sg_trig() + a, 1)
+    if f'NOT = {{ {TRI} }} }}\n' not in s.split('TFRKPHN_l6_seoul_visible')[1][:200]:
         s = s.replace('OR = { has_country_flag = TFRKPHN_l6_jo NOT = { check_variable = { TFRKPHN_l6_sel = 1 } } }', f'OR = {{ has_country_flag = TFRKPHN_l6_jo {TRI} NOT = {{ check_variable = {{ TFRKPHN_l6_sel = 1 }} }} }}')
         s = s.replace('TFRKPHN_l6_seoul_visible = { check_variable = { TFRKPHN_l6_sel = 1 } NOT = { has_country_flag = TFRKPHN_l6_jo } }', f'TFRKPHN_l6_seoul_visible = {{ check_variable = {{ TFRKPHN_l6_sel = 1 }} NOT = {{ has_country_flag = TFRKPHN_l6_jo }} NOT = {{ {TRI} }} }}')
         for n in range(1, 18):
             for g in 'go':
                 s = re.sub(rf'(TFRKPHN_l6_p{g}{n}_visible = \{{ check_variable = \{{ TFRKPHN_l6_sel = {n} \}})', rf'\1 NOT = {{ {TRI} }}', s)
-        a = '\t\t\tTFRKPHN_l6_seoul_visible'
-        s = s.replace(a, sg_trig() + a, 1)
-        wr(p, s)
+    wr(p, s)
     p = 'common/scripted_effects/TFRKPHN_le26_scripted_effects.txt'; s = rd(p)
     if MARK not in s:
         a = '\tif = { limit = { NOT = { has_country_flag = TFRKPHN_l6_jo } } set_variable = { TFRKPHN_l6_v1 = 51 } }'
