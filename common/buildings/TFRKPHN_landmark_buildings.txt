@@ -221,8 +221,7 @@ buildings = {
 		country_modifiers = {
 			enable_for_controllers = { KOR }
 			modifiers = {
-				supply_consumption_factor = -0.03
-				air_mission_efficiency = 0.03
+				research_speed_factor = 0.02
 			}
 		}
 	}
@@ -274,8 +273,7 @@ buildings = {
 			enable_for_controllers = { KOR }
 			modifiers = {
 				industrial_capacity_dockyard = 0.05
-				navy_org_factor = 0.03
-				naval_damage_factor = 0.02
+				production_speed_dockyard_factor = 0.05
 			}
 		}
 	}
@@ -326,7 +324,7 @@ buildings = {
 			enable_for_controllers = { KOR }
 			modifiers = {
 				fuel_gain_factor = 0.10
-				production_speed_synthetic_refinery_factor = 0.10
+				production_speed_fuel_silo_factor = 0.10
 			}
 		}
 	}

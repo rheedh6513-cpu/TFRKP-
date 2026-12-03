@@ -17,7 +17,8 @@ country_event = {
 			set_country_flag = TFRKPHN_kjt_pres
 			TFRKPHN_kjt_cabinet_appoint = yes	# kjt_kmu_cab 새 내각
 			if = { limit = { NOT = { has_character = KOR_TFRKPHN_kim_jin_tae_char } } recruit_character = KOR_TFRKPHN_kim_jin_tae_char }
-			KOR_TFRKPHN_kim_jin_tae_char = { promote_character = ultra_conservatism }
+			if = { limit = { has_character = KOR_TFRKPHN_kim_jin_tae_char } KOR_TFRKPHN_kim_jin_tae_char = { promote_character = ultra_conservatism } }
+			if = { limit = { NOT = { has_character = KOR_TFRKPHN_kim_jin_tae_char } NOT = { has_country_flag = TFRKPHN_kjt_made } } set_country_flag = TFRKPHN_kjt_made log = "[TFRKPHN] kjt character missing, create_country_leader" create_country_leader = { name = KOR_TFRKPHN_kim_jin_tae_char desc = TFRKPHN_kjt_desc picture = GFX_portrait_TFRKPHN_kim_jin_tae expire = "2065.1.1" ideology = ultra_conservatism traits = { TFRKPHN_trait_leader_kjt } } }	# kjt_leader_fix
 			country_event = { id = tfrkphn.7169 days = 45 }
 		}
 		hidden_effect = { country_event = { id = tfrkphn.7402 days = 75 } }	# kjt_pride 같은 이름 (kjt_pride.py)
