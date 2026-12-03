@@ -712,6 +712,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 8	# shift6
 		y = 18
+		select_effect = { scoped_play_song = "one_minute_of_silence" scoped_play_song = "TFRKP_TFRKPHN_KJT_END" }	# 엔딩 첫 중점을 고르는 순간 엔딩곡 (사용자 2026-12-03)
 		cost = 1.5	# 패전 루트 0.75배 (defeat_half.py)
 		allow_branch = { has_country_flag = TFRKPHN_kjt_hold_path }
 		available = { has_country_flag = TFRKPHN_kjt_hold_path }

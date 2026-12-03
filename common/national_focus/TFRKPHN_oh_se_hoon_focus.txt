@@ -936,13 +936,13 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 16
 		y = 11
+		select_effect = { scoped_play_song = "one_minute_of_silence" scoped_play_song = "TFRKP_TFRKPHN_OH_END" }	# 엔딩 첫 중점을 고르는 순간 엔딩곡 (사용자 2026-12-03)
 		cost = 2
 		allow_branch = { OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 뒤의 깃발은 시험용 이벤트 tfrkphn.599 가 세운다
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			country_event = { id = tfrkphn.6787 }
-			hidden_effect = { scoped_play_song = "one_minute_of_silence" scoped_play_song = "TFRKP_TFRKPHN_OH_END" }	# 사용자가 준 엔딩곡 (music_add.py, 2026-11-20)
 		}
 	}
 
