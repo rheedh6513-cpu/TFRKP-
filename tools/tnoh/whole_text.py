@@ -104,7 +104,7 @@ X = {
  'TFRKPHN_hc_mod': '백일 위기', 'TFRKPHN_hc_scar': '갈라진 여당', 'TFRKPHN_hc_held': '버텨 낸 백 일',
  'TFRKPHN_hc_d_apology': '대국민 사과', 'TFRKPHN_hc_d_apology_desc': '대통령이 패전의 책임을 말합니다.', 'TFRKPHN_hc_d_apology_tt': '탄핵 표결이 §Y7일§! 늦어집니다.\\n전국 지지도 §G+3§!',
  'TFRKPHN_hc_d_fire': '국방부 장관 경질', 'TFRKPHN_hc_d_fire_desc': '서랍 속의 사표를 받습니다. 군은 서운해합니다.', 'TFRKPHN_hc_d_fire_tt': '탄핵 표결이 §Y10일§! 늦어집니다.\\n전국 지지도 §G+2§!, 여당 이탈표 §G-4§!',
- 'TFRKPHN_hc_d_cabinet': '내각 총사퇴', 'TFRKPHN_hc_d_cabinet_desc': '총리와 국무위원이 함께 물러납니다. 이인제는 다시 돌아오지 않습니다.', 'TFRKPHN_hc_d_cabinet_tt': '탄핵 표결이 §Y15일§! 늦어집니다.\\n§R이인제 총리가 물러납니다.§!\\n전국 지지도 §G+5§!, 여당 이탈표 §G-8§!',
+ 'TFRKPHN_hc_d_cabinet': '내각 총사퇴', 'TFRKPHN_hc_d_cabinet_desc': '국무위원 전원이 사표를 냅니다. 총리만 남아 뒷일을 맡습니다.', 'TFRKPHN_hc_d_cabinet_tt': '탄핵 표결이 §Y15일§! 늦어집니다.\\n장관 전원이 물러나고 총리만 남습니다.\\n전국 지지도 §G+5§!, 여당 이탈표 §G-8§!',
  'TFRKPHN_hc_d_elders': '여당 중진 만찬', 'TFRKPHN_hc_d_elders_desc': '다선 의원들을 관저로 불러 저녁을 함께합니다.', 'TFRKPHN_hc_d_elders_tt': '탄핵 표결이 §Y5일§! 늦어집니다.\\n여당 이탈표 §G-5§!',
  'TFRKPHN_hc_d_rally': '보수 결집 집회', 'TFRKPHN_hc_d_rally_desc': '지지층을 광장으로 부릅니다. 중도층은 등을 돌립니다.', 'TFRKPHN_hc_d_rally_tt': '탄핵 표결이 §Y5일§! 늦어집니다.\\n여당 이탈표 §G-3§!, 전국 지지도 §R-1§!',
  'TFRKPHN_hc_d_summit': '야당 대표와 영수 회담', 'TFRKPHN_hc_d_summit_desc': '야당 대표를 청와대로 부릅니다. 국정의 일부를 총리와 국회에 넘기는 조건입니다.', 'TFRKPHN_hc_d_summit_tt': '탄핵 표결이 §Y10일§! 늦어집니다.\\n전국 지지도 §G+2§!, 여당 이탈표 §G-6§!\\n힘의 균형 총리 쪽으로 §Y10§!',

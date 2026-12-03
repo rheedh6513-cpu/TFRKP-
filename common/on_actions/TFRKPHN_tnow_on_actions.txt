@@ -8,6 +8,11 @@ on_actions = {
 				if = { limit = { check_variable = { TFRKPHN_tnow_tick > 29.5 } } set_variable = { TFRKPHN_tnow_tick = 0 } TFRKPHN_pq_monthly = yes }
 			}
 			if = { limit = { has_country_flag = TFRKPHN_hc_on } TFRKPHN_hc_daily = yes }
+			# 패전했는데 첫 패전 중점을 미뤄도 60일 뒤에는 백일 위기가 시작된다 (패전하면 탄핵은 무조건)
+			if = { limit = { has_global_flag = PRC_taiwan_war_won has_completed_focus = TFRKPHN_hong_b02_02 NOT = { has_country_flag = TFRKPHN_hc_begun } NOT = { has_country_flag = TFRKPHN_imp_done } NOT = { has_country_flag = TFRKPHN_imp_ready } }
+				add_to_variable = { TFRKPHN_hc_wait = 1 }
+				if = { limit = { check_variable = { TFRKPHN_hc_wait > 59.5 } } country_event = { id = tfrkphn.7433 } }
+			}
 			# 민주당이 과반 가까이 쥐고 있으면 처음 토론하는 법안에 필리버스터
 			if = { limit = { has_country_flag = TFRKPHN_bl_on NOT = { has_country_flag = TFRKPHN_tnow_fb } has_variable = KOR_NatAsm_DP_seats check_variable = { KOR_NatAsm_DP_seats > 149.5 } check_variable = { TFRKPHN_bl_days < 35.5 } }
 				set_country_flag = TFRKPHN_tnow_fb

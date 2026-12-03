@@ -99,6 +99,7 @@ TFRKPHN_hc_start = {
 	set_variable = { TFRKPHN_hc_days = 100 }
 	set_variable = { TFRKPHN_hc_tick = 0 }
 	set_variable = { TFRKPHN_hc_delay = 0 }
+	set_country_flag = TFRKPHN_hc_begun
 	if = { limit = { NOT = { has_variable = TFRKPHN_imp_def } } set_variable = { TFRKPHN_imp_def = 0 } }
 	add_dynamic_modifier = { modifier = TFRKPHN_hc_mod }
 }
@@ -110,6 +111,15 @@ TFRKPHN_hc_def = {	# TFRKPHN_hc_d 만큼 여당 이탈표를 옮긴다
 	clamp_variable = { var = TFRKPHN_imp_def min = 0 max = 120 }
 	if = { limit = { has_country_flag = TFRKPHN_imp_on } TFRKPHN_imp_refresh = yes }
 }
+TFRKPHN_hc_push = {	# 표결을 TFRKPHN_hc_add 일 늦춘다. 모두 합쳐 60일을 넘지 않는다
+	set_temp_variable = { TFRKPHN_hc_room = 60 }
+	subtract_from_temp_variable = { TFRKPHN_hc_room = TFRKPHN_hc_delay }
+	if = { limit = { check_variable = { TFRKPHN_hc_add > TFRKPHN_hc_room } } set_temp_variable = { TFRKPHN_hc_add = TFRKPHN_hc_room } }
+	if = { limit = { check_variable = { TFRKPHN_hc_add > 0 } }
+		add_to_variable = { TFRKPHN_hc_days = TFRKPHN_hc_add }
+		add_to_variable = { TFRKPHN_hc_delay = TFRKPHN_hc_add }
+	}
+}
 TFRKPHN_hc_daily = {
 	subtract_from_variable = { TFRKPHN_hc_days = 1 }
 	add_to_variable = { TFRKPHN_hc_tick = 1 }
@@ -119,9 +129,9 @@ TFRKPHN_hc_daily = {
 		if = { limit = { check_variable = { TFRKPHN_support_avg < 35 } } set_temp_variable = { TFRKPHN_hc_d = 3 } TFRKPHN_hc_def = yes }
 		else_if = { limit = { check_variable = { TFRKPHN_support_avg < 40 } } set_temp_variable = { TFRKPHN_hc_d = 1 } TFRKPHN_hc_def = yes }
 	}
-	if = { limit = { check_variable = { TFRKPHN_hc_days = 70 } } country_event = { id = tfrkphn.7434 } }
-	if = { limit = { check_variable = { TFRKPHN_hc_days = 40 } } country_event = { id = tfrkphn.7435 } }
-	if = { limit = { check_variable = { TFRKPHN_hc_days = 10 } } country_event = { id = tfrkphn.7436 } }
+	if = { limit = { check_variable = { TFRKPHN_hc_days < 70.5 } NOT = { has_country_flag = TFRKPHN_hc_e70 } } set_country_flag = TFRKPHN_hc_e70 country_event = { id = tfrkphn.7434 } }
+	if = { limit = { check_variable = { TFRKPHN_hc_days < 40.5 } NOT = { has_country_flag = TFRKPHN_hc_e40 } } set_country_flag = TFRKPHN_hc_e40 country_event = { id = tfrkphn.7435 } }
+	if = { limit = { check_variable = { TFRKPHN_hc_days < 10.5 } NOT = { has_country_flag = TFRKPHN_hc_e10 } } set_country_flag = TFRKPHN_hc_e10 country_event = { id = tfrkphn.7436 } }
 	if = { limit = { check_variable = { TFRKPHN_hc_days < 0.5 } }
 		clr_country_flag = TFRKPHN_hc_on
 		remove_dynamic_modifier = { modifier = TFRKPHN_hc_mod }
@@ -158,6 +168,11 @@ wr('common/on_actions/TFRKPHN_tnow_on_actions.txt', HDR + '''on_actions = {
 				if = { limit = { check_variable = { TFRKPHN_tnow_tick > 29.5 } } set_variable = { TFRKPHN_tnow_tick = 0 } TFRKPHN_pq_monthly = yes }
 			}
 			if = { limit = { has_country_flag = TFRKPHN_hc_on } TFRKPHN_hc_daily = yes }
+			# 패전했는데 첫 패전 중점을 미뤄도 60일 뒤에는 백일 위기가 시작된다 (패전하면 탄핵은 무조건)
+			if = { limit = { has_global_flag = PRC_taiwan_war_won has_completed_focus = TFRKPHN_hong_b02_02 NOT = { has_country_flag = TFRKPHN_hc_begun } NOT = { has_country_flag = TFRKPHN_imp_done } NOT = { has_country_flag = TFRKPHN_imp_ready } }
+				add_to_variable = { TFRKPHN_hc_wait = 1 }
+				if = { limit = { check_variable = { TFRKPHN_hc_wait > 59.5 } } country_event = { id = tfrkphn.7433 } }
+			}
 			# 민주당이 과반 가까이 쥐고 있으면 처음 토론하는 법안에 필리버스터
 			if = { limit = { has_country_flag = TFRKPHN_bl_on NOT = { has_country_flag = TFRKPHN_tnow_fb } has_variable = KOR_NatAsm_DP_seats check_variable = { KOR_NatAsm_DP_seats > 149.5 } check_variable = { TFRKPHN_bl_days < 35.5 } }
 				set_country_flag = TFRKPHN_tnow_fb
@@ -184,12 +199,12 @@ def dec(key, cost, days, eff, avail='', icon='GFX_decision_generic_political_act
 def sup(d): return f'set_temp_variable = {{ TFRKPHN_support_delta = {d} }} TFRKPHN_hc_sup = yes'
 def dfx(d): return f'set_temp_variable = {{ TFRKPHN_hc_d = {d} }} TFRKPHN_hc_def = yes'
 D = HDR + 'TFRKPHN_hc_category = {\n'
-D += dec('TFRKPHN_hc_d_apology', 50, 30, f'\t\t\tcustom_effect_tooltip = TFRKPHN_hc_d_apology_tt\n\t\t\thidden_effect = {{ add_to_variable = {{ TFRKPHN_hc_days = 7 }} add_to_variable = {{ TFRKPHN_hc_delay = 7 }} {sup(3)} }}\n', icon='GFX_decision_generic_speech', avail='check_variable = { TFRKPHN_hc_delay < 60 }')
-D += dec('TFRKPHN_hc_d_fire', 40, 0, f'\t\t\tadd_war_support = -0.03\n\t\t\tcustom_effect_tooltip = TFRKPHN_hc_d_fire_tt\n\t\t\thidden_effect = {{ add_to_variable = {{ TFRKPHN_hc_days = 10 }} add_to_variable = {{ TFRKPHN_hc_delay = 10 }} {sup(2)} {dfx(-4)} }}\n', once=True, avail='check_variable = { TFRKPHN_hc_delay < 60 }')
-D += dec('TFRKPHN_hc_d_cabinet', 0, 0, f'\t\t\tadd_political_power = -50\n\t\t\tcustom_effect_tooltip = TFRKPHN_hc_d_cabinet_tt\n\t\t\tremove_ideas = TFRKPHN_lee_in_je_HM\n\t\t\thidden_effect = {{ add_to_variable = {{ TFRKPHN_hc_days = 15 }} add_to_variable = {{ TFRKPHN_hc_delay = 15 }} {sup(5)} {dfx(-8)} set_country_flag = TFRKPHN_pq_lee_out clr_country_flag = TFRKPHN_pq_on remove_dynamic_modifier = {{ modifier = TFRKPHN_pq_mod }} }}\n', avail='check_variable = { TFRKPHN_hc_delay < 60 } has_idea = TFRKPHN_lee_in_je_HM', once=True)
-D += dec('TFRKPHN_hc_d_elders', 30, 20, f'\t\t\tcustom_effect_tooltip = TFRKPHN_hc_d_elders_tt\n\t\t\thidden_effect = {{ add_to_variable = {{ TFRKPHN_hc_days = 5 }} add_to_variable = {{ TFRKPHN_hc_delay = 5 }} {dfx(-5)} }}\n', avail='check_variable = { TFRKPHN_hc_delay < 60 }')
-D += dec('TFRKPHN_hc_d_rally', 25, 30, f'\t\t\tadd_war_support = 0.02\n\t\t\tcustom_effect_tooltip = TFRKPHN_hc_d_rally_tt\n\t\t\thidden_effect = {{ add_to_variable = {{ TFRKPHN_hc_days = 5 }} add_to_variable = {{ TFRKPHN_hc_delay = 5 }} {dfx(-3)} {sup(-1)} }}\n', icon='GFX_decision_generic_civil_support', avail='check_variable = { TFRKPHN_hc_delay < 60 }')
-D += dec('TFRKPHN_hc_d_summit', 60, 45, f'\t\t\tcustom_effect_tooltip = TFRKPHN_hc_d_summit_tt\n\t\t\thidden_effect = {{ add_to_variable = {{ TFRKPHN_hc_days = 10 }} add_to_variable = {{ TFRKPHN_hc_delay = 10 }} {sup(2)} {dfx(-6)} if = {{ limit = {{ has_country_flag = TFRKPHN_pq_on }} set_temp_variable = {{ TFRKPHN_pq_d = 10 }} TFRKPHN_pq_shift = yes }} }}\n', icon='GFX_decision_generic_political_discourse', avail='check_variable = { TFRKPHN_hc_delay < 60 }')
+D += dec('TFRKPHN_hc_d_apology', 50, 30, f'\t\t\tcustom_effect_tooltip = TFRKPHN_hc_d_apology_tt\n\t\t\thidden_effect = {{ set_temp_variable = {{ TFRKPHN_hc_add = 7 }} TFRKPHN_hc_push = yes {sup(3)} }}\n', icon='GFX_decision_generic_speech', avail='check_variable = { TFRKPHN_hc_delay < 60 }')
+D += dec('TFRKPHN_hc_d_fire', 40, 0, f'\t\t\tadd_war_support = -0.03\n\t\t\tcustom_effect_tooltip = TFRKPHN_hc_d_fire_tt\n\t\t\thidden_effect = {{ set_temp_variable = {{ TFRKPHN_hc_add = 10 }} TFRKPHN_hc_push = yes {sup(2)} {dfx(-4)} }}\n', once=True, avail='check_variable = { TFRKPHN_hc_delay < 60 }')
+D += dec('TFRKPHN_hc_d_cabinet', 0, 0, f'\t\t\tadd_political_power = -50\n\t\t\tcustom_effect_tooltip = TFRKPHN_hc_d_cabinet_tt\n\t\t\thidden_effect = {{ set_temp_variable = {{ TFRKPHN_hc_add = 15 }} TFRKPHN_hc_push = yes {sup(5)} {dfx(-8)} }}\n', avail='check_variable = { TFRKPHN_hc_delay < 60 }', once=True)
+D += dec('TFRKPHN_hc_d_elders', 30, 20, f'\t\t\tcustom_effect_tooltip = TFRKPHN_hc_d_elders_tt\n\t\t\thidden_effect = {{ set_temp_variable = {{ TFRKPHN_hc_add = 5 }} TFRKPHN_hc_push = yes {dfx(-5)} }}\n', avail='check_variable = { TFRKPHN_hc_delay < 60 }')
+D += dec('TFRKPHN_hc_d_rally', 25, 30, f'\t\t\tadd_war_support = 0.02\n\t\t\tcustom_effect_tooltip = TFRKPHN_hc_d_rally_tt\n\t\t\thidden_effect = {{ set_temp_variable = {{ TFRKPHN_hc_add = 5 }} TFRKPHN_hc_push = yes {dfx(-3)} {sup(-1)} }}\n', icon='GFX_decision_generic_civil_support', avail='check_variable = { TFRKPHN_hc_delay < 60 }')
+D += dec('TFRKPHN_hc_d_summit', 60, 45, f'\t\t\tcustom_effect_tooltip = TFRKPHN_hc_d_summit_tt\n\t\t\thidden_effect = {{ set_temp_variable = {{ TFRKPHN_hc_add = 10 }} TFRKPHN_hc_push = yes {sup(2)} {dfx(-6)} if = {{ limit = {{ has_country_flag = TFRKPHN_pq_on }} set_temp_variable = {{ TFRKPHN_pq_d = 10 }} TFRKPHN_pq_shift = yes }} }}\n', icon='GFX_decision_generic_political_discourse', avail='check_variable = { TFRKPHN_hc_delay < 60 }')
 D += '}\n'
 wr('common/decisions/TFRKPHN_tnow_decisions.txt', D)
 wr('common/decisions/categories/TFRKPHN_tnow_categories.txt', HDR + '''TFRKPHN_hc_category = {
@@ -216,7 +231,7 @@ V += ev(7431, 'GFX_TFRKPHN_hong_press', [
 V += ev(7432, 'GFX_TFRKPHN_assembly_vote', [
     ('a', '\t\tcustom_effect_tooltip = TFRKPHN_tnow_fb_wait_tt\n\t\thidden_effect = { add_to_variable = { TFRKPHN_bl_days = 15 } }\n\t\tadd_political_power = 25\n'),
     ('b', '\t\tadd_political_power = -40\n\t\tadd_stability = -0.01\n\t\tcustom_effect_tooltip = TFRKPHN_tnow_fb_cut_tt\n\t\thidden_effect = { add_to_variable = { TFRKPHN_bl_days = 5 } add_to_variable = { TFRKPHN_bl_fDP = -0.05 } add_to_variable = { TFRKPHN_bl_fPPP = 0.05 } TFRKPHN_bl_count = yes }\n')])
-V += ev(7433, 'GFX_TFRKPHN_angry_rally', [('a', '\t\tcustom_effect_tooltip = TFRKPHN_hc_open_tt\n')], immediate='hidden_effect = { TFRKPHN_hc_start = yes }')
+V += ev(7433, 'GFX_TFRKPHN_angry_rally', [('a', '\t\tcustom_effect_tooltip = TFRKPHN_hc_open_tt\n')], immediate='hidden_effect = { if = { limit = { NOT = { has_country_flag = TFRKPHN_hc_begun } NOT = { has_country_flag = TFRKPHN_imp_done } NOT = { has_country_flag = TFRKPHN_imp_ready } } TFRKPHN_hc_start = yes } }')
 V += ev(7434, 'GFX_TFRKPHN_angry_rally', [
     ('a', f'\t\tadd_political_power = -30\n\t\tcustom_effect_tooltip = TFRKPHN_hc_e1a_tt\n\t\thidden_effect = {{ {sup(2)} }}\n'),
     ('b', f'\t\tadd_war_support = 0.02\n\t\tcustom_effect_tooltip = TFRKPHN_hc_e1b_tt\n\t\thidden_effect = {{ {sup(-2)} {dfx(-2)} }}\n')])
