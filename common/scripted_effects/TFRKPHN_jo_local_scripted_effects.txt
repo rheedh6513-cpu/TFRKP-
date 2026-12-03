@@ -1,0 +1,190 @@
+# [안내] 우공 루트 지방선거 3파전의 계산. tools/jo_local.py 가 만든다.
+# 자리 1 서울, 2 부산, 3 대구. TFRKPHN_l6_v# = 우공 지지, TFRKPHN_jl_t# = 셋째(무소속) 지지, 야당 = 100 - 둘.
+TFRKPHN_jl_start = {
+	TFRKPHN_l6_start = yes
+	set_country_flag = TFRKPHN_l6_jo
+	set_variable = { TFRKPHN_l6_sign = 1 }
+	set_variable = { TFRKPHN_l6_neg = -1 }
+	set_country_flag = TFRKPHN_l6_ppp_rules
+	set_variable = { TFRKPHN_l6_sel = 1 }
+	set_variable = { TFRKPHN_l6_v1 = 32 } set_variable = { TFRKPHN_jl_t1 = 30 }
+	set_variable = { TFRKPHN_l6_v2 = 33 } set_variable = { TFRKPHN_jl_t2 = 31 }
+	set_variable = { TFRKPHN_l6_v3 = 42 } set_variable = { TFRKPHN_jl_t3 = 14 }
+	set_variable = { TFRKPHN_l6_n1 = 0 } set_variable = { TFRKPHN_l6_n2 = 0 } set_variable = { TFRKPHN_l6_n3 = 0 }
+	set_variable = { TFRKPHN_jl_uni1 = 0 } set_variable = { TFRKPHN_jl_uni2 = 0 } set_variable = { TFRKPHN_jl_uni3 = 0 }
+	set_variable = { TFRKPHN_jl_ral1 = 0 } set_variable = { TFRKPHN_jl_ral2 = 0 } set_variable = { TFRKPHN_jl_ral3 = 0 }
+	# 조원진 정부의 성적표: 한 줄마다 3파전 자리에서 셋째 표 1.5가 우공으로, 다른 자리는 우공 +0.5
+	if = { limit = { has_variable = TFRKPHN_cho_rec }
+		set_temp_variable = { jl_r = TFRKPHN_cho_rec } multiply_temp_variable = { jl_r = 1.5 }
+		add_to_variable = { TFRKPHN_l6_v1 = jl_r } subtract_from_variable = { TFRKPHN_jl_t1 = jl_r }
+		add_to_variable = { TFRKPHN_l6_v2 = jl_r } subtract_from_variable = { TFRKPHN_jl_t2 = jl_r }
+		add_to_variable = { TFRKPHN_l6_v3 = jl_r } subtract_from_variable = { TFRKPHN_jl_t3 = jl_r }
+		set_temp_variable = { jl_a = TFRKPHN_cho_rec } multiply_temp_variable = { jl_a = 0.5 }
+		TFRKPHN_jl_all = yes
+	}
+	# 보궐선거 대승(7403)
+	if = { limit = { has_country_flag = TFRKPHN_cho_byelec_won } set_temp_variable = { jl_a = 2 } TFRKPHN_jl_all = yes add_to_variable = { TFRKPHN_l6_v1 = 2 } add_to_variable = { TFRKPHN_l6_v2 = 2 } add_to_variable = { TFRKPHN_l6_v3 = 2 } }
+	# 광장 열기: 50에서 10마다 1
+	if = { limit = { has_variable = TFRKPHN_cr }
+		set_temp_variable = { jl_a = TFRKPHN_cr } subtract_from_temp_variable = { jl_a = 50 } divide_temp_variable = { jl_a = 10 }
+		TFRKPHN_jl_all = yes
+		add_to_variable = { TFRKPHN_l6_v1 = jl_a } add_to_variable = { TFRKPHN_l6_v2 = jl_a } add_to_variable = { TFRKPHN_l6_v3 = jl_a }
+	}
+	round_variable = TFRKPHN_l6_v1 round_variable = TFRKPHN_l6_v2 round_variable = TFRKPHN_l6_v3
+	round_variable = TFRKPHN_jl_t1 round_variable = TFRKPHN_jl_t2 round_variable = TFRKPHN_jl_t3
+	TFRKPHN_l6_draw = yes
+}
+TFRKPHN_jl_all = {	# 3파전이 아닌 자리 모두에 jl_a 를 더한다
+	add_to_variable = { TFRKPHN_l6_v4 = jl_a } round_variable = TFRKPHN_l6_v4
+	add_to_variable = { TFRKPHN_l6_v5 = jl_a } round_variable = TFRKPHN_l6_v5
+	add_to_variable = { TFRKPHN_l6_v6 = jl_a } round_variable = TFRKPHN_l6_v6
+	add_to_variable = { TFRKPHN_l6_v7 = jl_a } round_variable = TFRKPHN_l6_v7
+	add_to_variable = { TFRKPHN_l6_v8 = jl_a } round_variable = TFRKPHN_l6_v8
+	add_to_variable = { TFRKPHN_l6_v9 = jl_a } round_variable = TFRKPHN_l6_v9
+	add_to_variable = { TFRKPHN_l6_v10 = jl_a } round_variable = TFRKPHN_l6_v10
+	add_to_variable = { TFRKPHN_l6_v11 = jl_a } round_variable = TFRKPHN_l6_v11
+	add_to_variable = { TFRKPHN_l6_v12 = jl_a } round_variable = TFRKPHN_l6_v12
+	add_to_variable = { TFRKPHN_l6_v13 = jl_a } round_variable = TFRKPHN_l6_v13
+	add_to_variable = { TFRKPHN_l6_v14 = jl_a } round_variable = TFRKPHN_l6_v14
+	add_to_variable = { TFRKPHN_l6_v15 = jl_a } round_variable = TFRKPHN_l6_v15
+	add_to_variable = { TFRKPHN_l6_v16 = jl_a } round_variable = TFRKPHN_l6_v16
+	add_to_variable = { TFRKPHN_l6_v17 = jl_a } round_variable = TFRKPHN_l6_v17
+}
+# 기존 계산(TFRKPHN_l6_draw) 끝에 불린다: 3파전 자리의 땅 색, 띠 색, 판세 수를 다시 셈한다
+TFRKPHN_jl_draw = {
+	set_variable = { TFRKPHN_l6_ct = 0 }
+	set_variable = { TFRKPHN_jl_tsel = 0 } set_variable = { TFRKPHN_jl_unisel = 1 } set_variable = { TFRKPHN_jl_ralsel = 9 }
+	clamp_variable = { var = TFRKPHN_jl_t1 min = 0 max = 60 }
+	set_variable = { TFRKPHN_jl_o1 = 100 } subtract_from_variable = { TFRKPHN_jl_o1 = TFRKPHN_l6_v1 } subtract_from_variable = { TFRKPHN_jl_o1 = TFRKPHN_jl_t1 }
+	if = { limit = { check_variable = { TFRKPHN_l6_c1 = 1 } } add_to_variable = { TFRKPHN_l6_cr = -1 } }
+	if = { limit = { check_variable = { TFRKPHN_l6_c1 = 2 } } add_to_variable = { TFRKPHN_l6_cg = -1 } }
+	if = { limit = { check_variable = { TFRKPHN_l6_c1 = 3 } } add_to_variable = { TFRKPHN_l6_cb = -1 } }
+	if = { limit = { check_variable = { TFRKPHN_jl_t1 > TFRKPHN_l6_v1 } check_variable = { TFRKPHN_jl_t1 > TFRKPHN_jl_o1 } }
+		set_variable = { TFRKPHN_l6_f1 = 13 } set_variable = { TFRKPHN_l6_c1 = 4 } add_to_variable = { TFRKPHN_l6_ct = 1 }
+	}
+	else = {
+		set_temp_variable = { jl_d = TFRKPHN_l6_v1 } subtract_from_temp_variable = { jl_d = TFRKPHN_jl_o1 }
+		set_temp_variable = { jl_k = jl_d } if = { limit = { check_variable = { jl_k < 0 } } multiply_temp_variable = { jl_k = -1 } }
+		divide_temp_variable = { jl_k = 4 } round_temp_variable = jl_k clamp_temp_variable = { var = jl_k min = 0 max = 5 }
+		if = { limit = { check_variable = { jl_d > 0 } } set_variable = { TFRKPHN_l6_f1 = 7 } add_to_variable = { TFRKPHN_l6_f1 = jl_k } }
+		else = { set_variable = { TFRKPHN_l6_f1 = 6 } subtract_from_variable = { TFRKPHN_l6_f1 = jl_k } }
+		if = { limit = { check_variable = { jl_d > 2.5 } } set_variable = { TFRKPHN_l6_c1 = 1 } add_to_variable = { TFRKPHN_l6_cr = 1 } }
+		else_if = { limit = { check_variable = { jl_d < -2.5 } } set_variable = { TFRKPHN_l6_c1 = 3 } add_to_variable = { TFRKPHN_l6_cb = 1 } }
+		else = { set_variable = { TFRKPHN_l6_c1 = 2 } add_to_variable = { TFRKPHN_l6_cg = 1 } }
+	}
+	if = { limit = { check_variable = { TFRKPHN_l6_sel = 1 } }
+		set_variable = { TFRKPHN_jl_sv = TFRKPHN_l6_v1 } set_variable = { TFRKPHN_jl_st = TFRKPHN_jl_t1 } set_variable = { TFRKPHN_jl_so = TFRKPHN_jl_o1 }
+		set_variable = { TFRKPHN_jl_tsel = TFRKPHN_jl_t1 } set_variable = { TFRKPHN_jl_unisel = TFRKPHN_jl_uni1 } set_variable = { TFRKPHN_jl_ralsel = TFRKPHN_jl_ral1 }
+	}
+	clamp_variable = { var = TFRKPHN_jl_t2 min = 0 max = 60 }
+	set_variable = { TFRKPHN_jl_o2 = 100 } subtract_from_variable = { TFRKPHN_jl_o2 = TFRKPHN_l6_v2 } subtract_from_variable = { TFRKPHN_jl_o2 = TFRKPHN_jl_t2 }
+	if = { limit = { check_variable = { TFRKPHN_l6_c2 = 1 } } add_to_variable = { TFRKPHN_l6_cr = -1 } }
+	if = { limit = { check_variable = { TFRKPHN_l6_c2 = 2 } } add_to_variable = { TFRKPHN_l6_cg = -1 } }
+	if = { limit = { check_variable = { TFRKPHN_l6_c2 = 3 } } add_to_variable = { TFRKPHN_l6_cb = -1 } }
+	if = { limit = { check_variable = { TFRKPHN_jl_t2 > TFRKPHN_l6_v2 } check_variable = { TFRKPHN_jl_t2 > TFRKPHN_jl_o2 } }
+		set_variable = { TFRKPHN_l6_f2 = 13 } set_variable = { TFRKPHN_l6_c2 = 4 } add_to_variable = { TFRKPHN_l6_ct = 1 }
+	}
+	else = {
+		set_temp_variable = { jl_d = TFRKPHN_l6_v2 } subtract_from_temp_variable = { jl_d = TFRKPHN_jl_o2 }
+		set_temp_variable = { jl_k = jl_d } if = { limit = { check_variable = { jl_k < 0 } } multiply_temp_variable = { jl_k = -1 } }
+		divide_temp_variable = { jl_k = 4 } round_temp_variable = jl_k clamp_temp_variable = { var = jl_k min = 0 max = 5 }
+		if = { limit = { check_variable = { jl_d > 0 } } set_variable = { TFRKPHN_l6_f2 = 7 } add_to_variable = { TFRKPHN_l6_f2 = jl_k } }
+		else = { set_variable = { TFRKPHN_l6_f2 = 6 } subtract_from_variable = { TFRKPHN_l6_f2 = jl_k } }
+		if = { limit = { check_variable = { jl_d > 2.5 } } set_variable = { TFRKPHN_l6_c2 = 1 } add_to_variable = { TFRKPHN_l6_cr = 1 } }
+		else_if = { limit = { check_variable = { jl_d < -2.5 } } set_variable = { TFRKPHN_l6_c2 = 3 } add_to_variable = { TFRKPHN_l6_cb = 1 } }
+		else = { set_variable = { TFRKPHN_l6_c2 = 2 } add_to_variable = { TFRKPHN_l6_cg = 1 } }
+	}
+	if = { limit = { check_variable = { TFRKPHN_l6_sel = 2 } }
+		set_variable = { TFRKPHN_jl_sv = TFRKPHN_l6_v2 } set_variable = { TFRKPHN_jl_st = TFRKPHN_jl_t2 } set_variable = { TFRKPHN_jl_so = TFRKPHN_jl_o2 }
+		set_variable = { TFRKPHN_jl_tsel = TFRKPHN_jl_t2 } set_variable = { TFRKPHN_jl_unisel = TFRKPHN_jl_uni2 } set_variable = { TFRKPHN_jl_ralsel = TFRKPHN_jl_ral2 }
+	}
+	clamp_variable = { var = TFRKPHN_jl_t3 min = 0 max = 60 }
+	set_variable = { TFRKPHN_jl_o3 = 100 } subtract_from_variable = { TFRKPHN_jl_o3 = TFRKPHN_l6_v3 } subtract_from_variable = { TFRKPHN_jl_o3 = TFRKPHN_jl_t3 }
+	if = { limit = { check_variable = { TFRKPHN_l6_c3 = 1 } } add_to_variable = { TFRKPHN_l6_cr = -1 } }
+	if = { limit = { check_variable = { TFRKPHN_l6_c3 = 2 } } add_to_variable = { TFRKPHN_l6_cg = -1 } }
+	if = { limit = { check_variable = { TFRKPHN_l6_c3 = 3 } } add_to_variable = { TFRKPHN_l6_cb = -1 } }
+	if = { limit = { check_variable = { TFRKPHN_jl_t3 > TFRKPHN_l6_v3 } check_variable = { TFRKPHN_jl_t3 > TFRKPHN_jl_o3 } }
+		set_variable = { TFRKPHN_l6_f3 = 13 } set_variable = { TFRKPHN_l6_c3 = 4 } add_to_variable = { TFRKPHN_l6_ct = 1 }
+	}
+	else = {
+		set_temp_variable = { jl_d = TFRKPHN_l6_v3 } subtract_from_temp_variable = { jl_d = TFRKPHN_jl_o3 }
+		set_temp_variable = { jl_k = jl_d } if = { limit = { check_variable = { jl_k < 0 } } multiply_temp_variable = { jl_k = -1 } }
+		divide_temp_variable = { jl_k = 4 } round_temp_variable = jl_k clamp_temp_variable = { var = jl_k min = 0 max = 5 }
+		if = { limit = { check_variable = { jl_d > 0 } } set_variable = { TFRKPHN_l6_f3 = 7 } add_to_variable = { TFRKPHN_l6_f3 = jl_k } }
+		else = { set_variable = { TFRKPHN_l6_f3 = 6 } subtract_from_variable = { TFRKPHN_l6_f3 = jl_k } }
+		if = { limit = { check_variable = { jl_d > 2.5 } } set_variable = { TFRKPHN_l6_c3 = 1 } add_to_variable = { TFRKPHN_l6_cr = 1 } }
+		else_if = { limit = { check_variable = { jl_d < -2.5 } } set_variable = { TFRKPHN_l6_c3 = 3 } add_to_variable = { TFRKPHN_l6_cb = 1 } }
+		else = { set_variable = { TFRKPHN_l6_c3 = 2 } add_to_variable = { TFRKPHN_l6_cg = 1 } }
+	}
+	if = { limit = { check_variable = { TFRKPHN_l6_sel = 3 } }
+		set_variable = { TFRKPHN_jl_sv = TFRKPHN_l6_v3 } set_variable = { TFRKPHN_jl_st = TFRKPHN_jl_t3 } set_variable = { TFRKPHN_jl_so = TFRKPHN_jl_o3 }
+		set_variable = { TFRKPHN_jl_tsel = TFRKPHN_jl_t3 } set_variable = { TFRKPHN_jl_unisel = TFRKPHN_jl_uni3 } set_variable = { TFRKPHN_jl_ralsel = TFRKPHN_jl_ral3 }
+	}
+	set_variable = { TFRKPHN_jl_sum = TFRKPHN_jl_sv } add_to_variable = { TFRKPHN_jl_sum = TFRKPHN_jl_st }
+	set_variable = { TFRKPHN_jl_rf = TFRKPHN_jl_sv } divide_variable = { TFRKPHN_jl_rf = 5 } round_variable = TFRKPHN_jl_rf add_to_variable = { TFRKPHN_jl_rf = 1 } clamp_variable = { var = TFRKPHN_jl_rf min = 1 max = 21 }
+	set_variable = { TFRKPHN_jl_bf = TFRKPHN_jl_so } divide_variable = { TFRKPHN_jl_bf = 5 } round_variable = TFRKPHN_jl_bf add_to_variable = { TFRKPHN_jl_bf = 1 } clamp_variable = { var = TFRKPHN_jl_bf min = 1 max = 21 }
+}
+# 단일화 협상: 열에 여섯은 셋째 표의 육 할이 우공으로 온다. 깨지면 셋째가 버틴다
+TFRKPHN_jl_uni = {
+	if = { limit = { check_variable = { TFRKPHN_l6_sel = 1 } }
+		set_variable = { TFRKPHN_jl_uni1 = 1 }
+		random_list = {
+			60 = { set_temp_variable = { jl_m = TFRKPHN_jl_t1 } multiply_temp_variable = { jl_m = 0.6 } round_temp_variable = jl_m add_to_variable = { TFRKPHN_l6_v1 = jl_m } subtract_from_variable = { TFRKPHN_jl_t1 = jl_m } set_country_flag = TFRKPHN_jl_uni_ok1 custom_effect_tooltip = TFRKPHN_jl_uni_ok_tt }
+			40 = { add_to_variable = { TFRKPHN_jl_t1 = 2 } add_to_variable = { TFRKPHN_l6_v1 = -1 } custom_effect_tooltip = TFRKPHN_jl_uni_fail_tt }
+		}
+	}
+	if = { limit = { check_variable = { TFRKPHN_l6_sel = 2 } }
+		set_variable = { TFRKPHN_jl_uni2 = 1 }
+		random_list = {
+			60 = { set_temp_variable = { jl_m = TFRKPHN_jl_t2 } multiply_temp_variable = { jl_m = 0.6 } round_temp_variable = jl_m add_to_variable = { TFRKPHN_l6_v2 = jl_m } subtract_from_variable = { TFRKPHN_jl_t2 = jl_m } set_country_flag = TFRKPHN_jl_uni_ok2 custom_effect_tooltip = TFRKPHN_jl_uni_ok_tt }
+			40 = { add_to_variable = { TFRKPHN_jl_t2 = 2 } add_to_variable = { TFRKPHN_l6_v2 = -1 } custom_effect_tooltip = TFRKPHN_jl_uni_fail_tt }
+		}
+	}
+	if = { limit = { check_variable = { TFRKPHN_l6_sel = 3 } }
+		set_variable = { TFRKPHN_jl_uni3 = 1 }
+		random_list = {
+			60 = { set_temp_variable = { jl_m = TFRKPHN_jl_t3 } multiply_temp_variable = { jl_m = 0.6 } round_temp_variable = jl_m add_to_variable = { TFRKPHN_l6_v3 = jl_m } subtract_from_variable = { TFRKPHN_jl_t3 = jl_m } set_country_flag = TFRKPHN_jl_uni_ok3 custom_effect_tooltip = TFRKPHN_jl_uni_ok_tt }
+			40 = { add_to_variable = { TFRKPHN_jl_t3 = 2 } add_to_variable = { TFRKPHN_l6_v3 = -1 } custom_effect_tooltip = TFRKPHN_jl_uni_fail_tt }
+		}
+	}
+	TFRKPHN_l6_draw = yes
+}
+# 보수 결집 호소: 광장 열기 10을 쓴다. 셋째 -3, 우공 +2 (나머지 1은 야당으로)
+TFRKPHN_jl_ral = {
+	add_to_variable = { TFRKPHN_cr = -10 } TFRKPHN_cr_refresh = yes
+	if = { limit = { check_variable = { TFRKPHN_l6_sel = 1 } } add_to_variable = { TFRKPHN_jl_ral1 = 1 } add_to_variable = { TFRKPHN_jl_t1 = -3 } add_to_variable = { TFRKPHN_l6_v1 = 2 } }
+	if = { limit = { check_variable = { TFRKPHN_l6_sel = 2 } } add_to_variable = { TFRKPHN_jl_ral2 = 1 } add_to_variable = { TFRKPHN_jl_t2 = -3 } add_to_variable = { TFRKPHN_l6_v2 = 2 } }
+	if = { limit = { check_variable = { TFRKPHN_l6_sel = 3 } } add_to_variable = { TFRKPHN_jl_ral3 = 1 } add_to_variable = { TFRKPHN_jl_t3 = -3 } add_to_variable = { TFRKPHN_l6_v3 = 2 } }
+	TFRKPHN_l6_draw = yes
+}
+# 개표 (날짜가 아니라 남은 날이 0이 되면)
+TFRKPHN_jl_count = {
+	set_country_flag = TFRKPHN_l6_done
+	clr_country_flag = TFRKPHN_l6_on
+	TFRKPHN_l6_draw = yes
+	set_variable = { TFRKPHN_jl_wg = 0 } set_variable = { TFRKPHN_jl_wt = 0 } set_variable = { TFRKPHN_jl_wo = 0 }
+	if = { limit = { check_variable = { TFRKPHN_l6_c1 = 4 } } set_country_flag = TFRKPHN_jl_w1_t add_to_variable = { TFRKPHN_jl_wt = 1 } }
+	else_if = { limit = { check_variable = { TFRKPHN_l6_v1 > TFRKPHN_jl_o1 } } set_country_flag = TFRKPHN_jl_w1_g add_to_variable = { TFRKPHN_jl_wg = 1 } }
+	else = { set_country_flag = TFRKPHN_jl_w1_o add_to_variable = { TFRKPHN_jl_wo = 1 } }
+	if = { limit = { check_variable = { TFRKPHN_l6_c2 = 4 } } set_country_flag = TFRKPHN_jl_w2_t add_to_variable = { TFRKPHN_jl_wt = 1 } }
+	else_if = { limit = { check_variable = { TFRKPHN_l6_v2 > TFRKPHN_jl_o2 } } set_country_flag = TFRKPHN_jl_w2_g add_to_variable = { TFRKPHN_jl_wg = 1 } }
+	else = { set_country_flag = TFRKPHN_jl_w2_o add_to_variable = { TFRKPHN_jl_wo = 1 } }
+	if = { limit = { check_variable = { TFRKPHN_l6_c3 = 4 } } set_country_flag = TFRKPHN_jl_w3_t add_to_variable = { TFRKPHN_jl_wt = 1 } }
+	else_if = { limit = { check_variable = { TFRKPHN_l6_v3 > TFRKPHN_jl_o3 } } set_country_flag = TFRKPHN_jl_w3_g add_to_variable = { TFRKPHN_jl_wg = 1 } }
+	else = { set_country_flag = TFRKPHN_jl_w3_o add_to_variable = { TFRKPHN_jl_wo = 1 } }
+	if = { limit = { check_variable = { TFRKPHN_l6_v4 > 49.9 } } add_to_variable = { TFRKPHN_jl_wg = 1 } } else = { add_to_variable = { TFRKPHN_jl_wo = 1 } }
+	if = { limit = { check_variable = { TFRKPHN_l6_v6 > 49.9 } } add_to_variable = { TFRKPHN_jl_wg = 1 } } else = { add_to_variable = { TFRKPHN_jl_wo = 1 } }
+	if = { limit = { check_variable = { TFRKPHN_l6_v7 > 49.9 } } add_to_variable = { TFRKPHN_jl_wg = 1 } } else = { add_to_variable = { TFRKPHN_jl_wo = 1 } }
+	if = { limit = { check_variable = { TFRKPHN_l6_v8 > 49.9 } } add_to_variable = { TFRKPHN_jl_wg = 1 } } else = { add_to_variable = { TFRKPHN_jl_wo = 1 } }
+	if = { limit = { check_variable = { TFRKPHN_l6_v9 > 49.9 } } add_to_variable = { TFRKPHN_jl_wg = 1 } } else = { add_to_variable = { TFRKPHN_jl_wo = 1 } }
+	if = { limit = { check_variable = { TFRKPHN_l6_v10 > 49.9 } } add_to_variable = { TFRKPHN_jl_wg = 1 } } else = { add_to_variable = { TFRKPHN_jl_wo = 1 } }
+	if = { limit = { check_variable = { TFRKPHN_l6_v11 > 49.9 } } add_to_variable = { TFRKPHN_jl_wg = 1 } } else = { add_to_variable = { TFRKPHN_jl_wo = 1 } }
+	if = { limit = { check_variable = { TFRKPHN_l6_v12 > 49.9 } } add_to_variable = { TFRKPHN_jl_wg = 1 } } else = { add_to_variable = { TFRKPHN_jl_wo = 1 } }
+	if = { limit = { check_variable = { TFRKPHN_l6_v13 > 49.9 } } add_to_variable = { TFRKPHN_jl_wg = 1 } } else = { add_to_variable = { TFRKPHN_jl_wo = 1 } }
+	if = { limit = { check_variable = { TFRKPHN_l6_v14 > 49.9 } } add_to_variable = { TFRKPHN_jl_wg = 1 } } else = { add_to_variable = { TFRKPHN_jl_wo = 1 } }
+	if = { limit = { check_variable = { TFRKPHN_l6_v15 > 49.9 } } add_to_variable = { TFRKPHN_jl_wg = 1 } } else = { add_to_variable = { TFRKPHN_jl_wo = 1 } }
+	if = { limit = { check_variable = { TFRKPHN_l6_v16 > 49.9 } } add_to_variable = { TFRKPHN_jl_wg = 1 } } else = { add_to_variable = { TFRKPHN_jl_wo = 1 } }
+	if = { limit = { check_variable = { TFRKPHN_l6_v17 > 49.9 } } add_to_variable = { TFRKPHN_jl_wg = 1 } } else = { add_to_variable = { TFRKPHN_jl_wo = 1 } }
+	set_variable = { TFRKPHN_l6_wins = TFRKPHN_jl_wg }
+	country_event = { id = tfrkphn.7405 }
+}

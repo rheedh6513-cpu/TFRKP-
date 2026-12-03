@@ -1,0 +1,40 @@
+# [안내] 우공 루트 지방선거 (7404 공고, 7405 개표 방송). tools/jo_local.py 가 만든다. 글은 Claude 가 씀.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7404
+	title = tfrkphn.7404.t
+	desc = tfrkphn.7404.d
+	picture = GFX_TFRKPHN_le26_6751
+	is_triggered_only = yes
+	trigger = { NOT = { has_country_flag = TFRKPHN_l6_started } NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
+	option = {
+		name = tfrkphn.7404.a
+		custom_effect_tooltip = TFRKPHN_jl_start_tt
+		hidden_effect = { TFRKPHN_jl_start = yes }
+	}
+}
+country_event = {
+	id = tfrkphn.7405
+	title = tfrkphn.7405.t
+	desc = tfrkphn.7405.d
+	picture = GFX_TFRKPHN_le26_count_anim
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7405.a
+		if = {
+			limit = { check_variable = { TFRKPHN_jl_wg > 10.5 } }
+			add_stability = 0.05
+			add_political_power = 100
+			if = { limit = { has_variable = TFRKPHN_cr } custom_effect_tooltip = TFRKPHN_cho_cr10_tt hidden_effect = { add_to_variable = { TFRKPHN_cr = 10 } clamp_variable = { var = TFRKPHN_cr min = 0 max = 100 } TFRKPHN_cr_refresh = yes } }
+		}
+		else_if = {
+			limit = { check_variable = { TFRKPHN_jl_wg > 7.5 } }
+			add_stability = 0.02
+			add_political_power = 50
+		}
+		else = {
+			add_stability = -0.04
+			if = { limit = { has_variable = TFRKPHN_cr } custom_effect_tooltip = TFRKPHN_jl_cr_m10_tt hidden_effect = { add_to_variable = { TFRKPHN_cr = -10 } clamp_variable = { var = TFRKPHN_cr min = 0 max = 100 } TFRKPHN_cr_refresh = yes } }
+		}
+	}
+}

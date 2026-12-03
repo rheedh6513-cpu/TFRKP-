@@ -1,0 +1,479 @@
+# 우공 루트 지방선거 3파전 (2026-12-03, 사용자 "이렇게 하자": 기존 지방선거 상황실에 셋째 후보를 얹는다).
+# 기존 2026 지방선거 상황실(le26)을 그대로 쓰고, 깃발 TFRKPHN_l6_jo 가 있을 때만 서울, 부산, 대구가 3파전이 된다.
+#   셋째 후보 지지 TFRKPHN_jl_t1~3. 야당 = 100 - 여당 - 셋째. 3파전 자리는 셋 가운데 가장 많이 얻은 사람이 이긴다.
+#   딱지 띠 넷째 칸(보라) = 셋째 우세, 땅 그림 13번째 칸(보라) = 셋째 우세.
+# 사건 7404(공고, 「두 번째 임기」 20일 뒤), 7405(개표 방송). 한 번만 고친다 (# jo_local 표시).
+import os, re
+from PIL import Image, ImageDraw, ImageFont
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
+MARK = '# jo_local'
+def rd(p): return open(R + p, encoding='utf-8-sig').read()
+def wr(p, s, bom=False): open(R + p, 'w', encoding='utf-8-sig' if bom else 'utf-8', newline='\n').write(s)
+G = 'gfx/interface/TFRKPHN_le26/'
+PURPLE = (150, 90, 190)
+FONT = '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
+def F(n): return ImageFont.truetype(FONT, n, index=1)
+
+# ---------------------------------------------------------------- 그림
+def pics():
+    # 땅 그림 서울, 부산, 대구에 13번째 칸(보라)을 붙인다
+    for n in (1, 2, 3):
+        p = R + G + f'TFRKPHN_l6_r{n}.png'
+        im = Image.open(p).convert('RGBA')
+        fw = im.width // 12 if im.width % 13 else im.width // 13
+        if im.width == fw * 13: continue
+        src = im.crop((6 * fw, 0, 7 * fw, im.height))
+        lum = src.convert('L')
+        new = Image.new('RGBA', src.size)
+        px, lp, sp = new.load(), lum.load(), src.load()
+        for y in range(src.height):
+            for x in range(src.width):
+                a = sp[x, y][3]
+                k = 0.55 + 0.45 * lp[x, y] / 255
+                px[x, y] = (int(PURPLE[0] * k), int(PURPLE[1] * k), int(PURPLE[2] * k), a)
+        out = Image.new('RGBA', (fw * 13, im.height)); out.paste(im, (0, 0)); out.paste(new, (fw * 12, 0))
+        out.save(p)
+    # 딱지 띠 넷째 칸
+    p = R + G + 'TFRKPHN_l6_stripe.png'
+    im = Image.open(p).convert('RGBA')
+    if im.width == 12:
+        out = Image.new('RGBA', (16, im.height)); out.paste(im, (0, 0))
+        ImageDraw.Draw(out).rectangle((12, 0, 15, im.height - 1), fill=PURPLE + (255,))
+        out.save(p)
+    os.makedirs(R + G + 'jo', exist_ok=True)
+    def save(img, name): img.save(R + G + 'jo/' + name + '.png')
+    # 셋째 숫자 상자
+    im = Image.new('RGBA', (28, 20), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, 27, 19), 3, fill=(50, 44, 60, 255), outline=PURPLE + (255,), width=1); save(im, 'tbox')
+    # 위쪽 범례 덮개
+    im = Image.new('RGBA', (424, 36), (24, 26, 32, 255)); d = ImageDraw.Draw(im)
+    for i, c in enumerate([(200, 40, 40), (130, 130, 138), (40, 90, 200), PURPLE]):
+        x = 8 + i * 104; d.rectangle((x, 8, x + 6, 28), fill=c + (255,))
+    save(im, 'legend')
+    # 아래쪽 안내 덮개
+    save(Image.new('RGBA', (404, 80), (24, 26, 32, 255)), 'footer')
+    # 오른쪽 후보 칸 (세 사람)
+    im = Image.new('RGBA', (416, 124), (20, 22, 28, 255)); d = ImageDraw.Draw(im)
+    for i, c in enumerate([(200, 40, 40), PURPLE, (40, 90, 200)]):
+        x0 = 8 + i * 136; d.rectangle((x0, 4, x0 + 62, 88), fill=(45, 45, 52, 255), outline=c + (255,), width=2)
+    save(im, 'panel')
+    # 세 갈래 막대: 보라 바탕 + 왼쪽부터 빨강(21칸) + 오른쪽부터 파랑(21칸)
+    save(Image.new('RGBA', (400, 8), PURPLE + (255,)), 'barp')
+    r = Image.new('RGBA', (400 * 21, 8), (0, 0, 0, 0)); b = Image.new('RGBA', (400 * 21, 8), (0, 0, 0, 0))
+    dr, db = ImageDraw.Draw(r), ImageDraw.Draw(b)
+    for k in range(21):
+        w = 20 * k
+        if w: dr.rectangle((k * 400, 0, k * 400 + w - 1, 7), fill=(200, 40, 40, 255)); db.rectangle((k * 400 + 400 - w, 0, k * 400 + 399, 7), fill=(40, 90, 200, 255))
+    save(r, 'barr'); save(b, 'barb')
+    # 행동 단추 둘 (글자를 그림에 넣는다, 기존 행동 단추와 같은 방식)
+    for name, t1, t2 in (('uni', '단일화 협상', '정치력 40, 셋째 표 일부를 우공으로'), ('ral', '보수 결집 호소', '광장 열기 10, 셋째 -3 / 우공 +2')):
+        im = Image.new('RGBA', (188 * 2, 36), (0, 0, 0, 0))
+        for k, (fill, out) in enumerate((((70, 55, 30), (220, 180, 90)), ((95, 75, 40), (255, 215, 120)))):
+            d = ImageDraw.Draw(im); x = k * 188
+            d.rounded_rectangle((x, 0, x + 187, 35), 4, fill=fill + (255,), outline=out + (255,), width=2)
+            d.text((x + 8, 1), t1, font=F(13), fill=(255, 225, 150)); d.text((x + 8, 18), t2, font=F(10), fill=(225, 225, 225))
+        save(im, name)
+
+# ---------------------------------------------------------------- 화면
+GFX = '''	# 우공 루트 3파전 (jo_local.py)
+	spriteType = { name = "GFX_TFRKPHN_jl_tbox" texturefile = "gfx/interface/TFRKPHN_le26/jo/tbox.png" }
+	spriteType = { name = "GFX_TFRKPHN_jl_legend" texturefile = "gfx/interface/TFRKPHN_le26/jo/legend.png" }
+	spriteType = { name = "GFX_TFRKPHN_jl_footer" texturefile = "gfx/interface/TFRKPHN_le26/jo/footer.png" }
+	spriteType = { name = "GFX_TFRKPHN_jl_panel" texturefile = "gfx/interface/TFRKPHN_le26/jo/panel.png" }
+	spriteType = { name = "GFX_TFRKPHN_jl_barp" texturefile = "gfx/interface/TFRKPHN_le26/jo/barp.png" }
+	spriteType = { name = "GFX_TFRKPHN_jl_barr" texturefile = "gfx/interface/TFRKPHN_le26/jo/barr.png" noOfFrames = 21 }
+	spriteType = { name = "GFX_TFRKPHN_jl_barb" texturefile = "gfx/interface/TFRKPHN_le26/jo/barb.png" noOfFrames = 21 }
+	spriteType = { name = "GFX_TFRKPHN_jl_uni" texturefile = "gfx/interface/TFRKPHN_le26/jo/uni.png" noOfFrames = 2 }
+	spriteType = { name = "GFX_TFRKPHN_jl_ral" texturefile = "gfx/interface/TFRKPHN_le26/jo/ral.png" noOfFrames = 2 }
+'''
+CHIP = {1: (100, 139), 2: (359, 420), 3: (290, 331)}
+def gui_add():
+    L = ['\t\t# 우공 루트 3파전 (jo_local.py). 깃발 TFRKPHN_l6_jo 가 있을 때만 보인다.']
+    for n, (x, y) in CHIP.items():
+        L.append(f'\t\ticonType = {{ name = "TFRKPHN_jl_tb{n}" position = {{ x = {x + 100} y = {y + 1} }} spriteType = "GFX_TFRKPHN_jl_tbox" alwaystransparent = yes }}')
+        L.append(f'\t\tinstantTextBoxType = {{ name = "TFRKPHN_jl_t{n}" position = {{ x = {x + 100} y = {y + 2} }} text = "TFRKPHN_jl_t{n}" font = "hoi_16mbs" format = right maxWidth = 25 maxHeight = 20 alwaystransparent = yes }}')
+    L.append('\t\ticonType = { name = "TFRKPHN_jl_legend" position = { x = 520 y = 8 } spriteType = "GFX_TFRKPHN_jl_legend" alwaystransparent = yes }')
+    for i, k in enumerate(('cr', 'cg', 'cb', 'ct')):
+        L.append(f'\t\tinstantTextBoxType = {{ name = "TFRKPHN_jl_lg_{k}" position = {{ x = {520 + 8 + i * 104 + 12} y = 16 }} text = "TFRKPHN_jl_lg_{k}" font = "hoi_16mbs" maxWidth = 92 maxHeight = 20 alwaystransparent = yes }}')
+    L.append('\t\ticonType = { name = "TFRKPHN_jl_footer" position = { x = 574 y = 536 } spriteType = "GFX_TFRKPHN_jl_footer" alwaystransparent = yes }')
+    L.append('\t\tinstantTextBoxType = { name = "TFRKPHN_jl_foot1" position = { x = 578 y = 580 } text = "TFRKPHN_jl_foot1" font = "hoi_16mbs" maxWidth = 400 maxHeight = 20 alwaystransparent = yes }')
+    L.append('\t\tinstantTextBoxType = { name = "TFRKPHN_jl_foot2" position = { x = 578 y = 598 } text = "TFRKPHN_jl_foot2" font = "hoi_16mbs" maxWidth = 400 maxHeight = 20 alwaystransparent = yes }')
+    L.append('\t\tbuttonType = { name = "TFRKPHN_jl_uni" position = { x = 578 y = 540 } spriteType = "GFX_TFRKPHN_jl_uni" pdx_tooltip = "TFRKPHN_jl_uni_tt" clicksound = click_default }')
+    L.append('\t\tbuttonType = { name = "TFRKPHN_jl_ral" position = { x = 772 y = 540 } spriteType = "GFX_TFRKPHN_jl_ral" pdx_tooltip = "TFRKPHN_jl_ral_tt" clicksound = click_default }')
+    L.append('\t\ticonType = { name = "TFRKPHN_jl_panel" position = { x = 574 y = 118 } spriteType = "GFX_TFRKPHN_jl_panel" alwaystransparent = yes }')
+    face = {'A': {1: 'GFX_TFRKPHN_l6_noface', 2: 'GFX_TFRKPHN_l6_noface', 3: 'GFX_TFRKPHN_l6_noface'},
+            'B': {1: 'GFX_TFRKPHN_l6_pg1', 2: 'GFX_TFRKPHN_l6_pg2', 3: 'GFX_TFRKPHN_l6_noface'},
+            'C': {1: 'GFX_TFRKPHN_l6_po1', 2: 'GFX_TFRKPHN_l6_po2', 3: 'GFX_TFRKPHN_l6_po3'}}
+    bio = {'A': {1: 'TFRKPHN_jl_bio_a1', 2: 'TFRKPHN_jl_bio_a2', 3: 'TFRKPHN_jl_bio_a3'},
+           'B': {1: 'TFRKPHN_l6_bio_g1', 2: 'TFRKPHN_l6_bio_g2', 3: 'TFRKPHN_jl_bio_b3'},
+           'C': {1: 'TFRKPHN_l6_bio_o1', 2: 'TFRKPHN_l6_bio_o2', 3: 'TFRKPHN_l6_bio_o3'}}
+    for i, s in enumerate('ABC'):
+        x0 = 582 + i * 136
+        for n in (1, 2, 3):
+            L.append(f'\t\ticonType = {{ name = "TFRKPHN_jl_p{s}{n}" position = {{ x = {x0 + 2} y = 124 }} spriteType = "{face[s][n]}" scale = 0.38 pdx_tooltip = "{bio[s][n]}" }}')
+        L.append(f'\t\tinstantTextBoxType = {{ name = "TFRKPHN_jl_n{s}" position = {{ x = {x0 + 68} y = 126 }} text = "TFRKPHN_jl_n{s}" font = "hoi_16mbs" maxWidth = 66 maxHeight = 20 alwaystransparent = yes }}')
+        L.append(f'\t\tinstantTextBoxType = {{ name = "TFRKPHN_jl_q{s}" position = {{ x = {x0 + 68} y = 146 }} text = "TFRKPHN_jl_q{s}" font = "hoi_16mbs" maxWidth = 66 maxHeight = 20 alwaystransparent = yes }}')
+        L.append(f'\t\tinstantTextBoxType = {{ name = "TFRKPHN_jl_s{s}" position = {{ x = {x0 + 68} y = 168 }} text = "TFRKPHN_jl_s{s}" font = "hoi_18mbs" maxWidth = 66 maxHeight = 22 alwaystransparent = yes }}')
+    L.append('\t\ticonType = { name = "TFRKPHN_jl_barp" position = { x = 582 y = 212 } spriteType = "GFX_TFRKPHN_jl_barp" alwaystransparent = yes }')
+    L.append('\t\ticonType = { name = "TFRKPHN_jl_barr" position = { x = 582 y = 212 } spriteType = "GFX_TFRKPHN_jl_barr" alwaystransparent = yes }')
+    L.append('\t\ticonType = { name = "TFRKPHN_jl_barb" position = { x = 582 y = 212 } spriteType = "GFX_TFRKPHN_jl_barb" alwaystransparent = yes }')
+    L.append('\t\tinstantTextBoxType = { name = "TFRKPHN_jl_capt" position = { x = 582 y = 222 } text = "TFRKPHN_jl_capt" font = "hoi_16mbs" format = centre maxWidth = 400 maxHeight = 20 alwaystransparent = yes }')
+    return '\n'.join(L) + '\n'
+
+SG_PROPS = '''			TFRKPHN_jl_barr = { frame = TFRKPHN_jl_rf }	''' + MARK + '''
+			TFRKPHN_jl_barb = { frame = TFRKPHN_jl_bf }
+'''
+SG_EFF = '''			TFRKPHN_jl_uni_click = { add_political_power = -40 TFRKPHN_jl_uni = yes }	''' + MARK + '''
+			TFRKPHN_jl_ral_click = { TFRKPHN_jl_ral = yes }
+'''
+J = 'has_country_flag = TFRKPHN_l6_jo'
+SEL3 = 'check_variable = { TFRKPHN_l6_sel < 3.5 }'
+def sg_trig():
+    L = [f'\t\t\t# 우공 루트 3파전 (jo_local.py)']
+    for n in (1, 2, 3):
+        L.append(f'\t\t\tTFRKPHN_jl_tb{n}_visible = {{ {J} }}')
+        L.append(f'\t\t\tTFRKPHN_jl_t{n}_visible = {{ {J} }}')
+    for k in ('legend', 'lg_cr', 'lg_cg', 'lg_cb', 'lg_ct', 'footer', 'foot1', 'foot2'):
+        L.append(f'\t\t\tTFRKPHN_jl_{k}_visible = {{ {J} }}')
+    for k in ('panel', 'nA', 'nB', 'nC', 'qA', 'qB', 'qC', 'sA', 'sB', 'sC', 'barp', 'barr', 'barb', 'capt', 'uni', 'ral'):
+        L.append(f'\t\t\tTFRKPHN_jl_{k}_visible = {{ {J} {SEL3} }}')
+    for s in 'ABC':
+        for n in (1, 2, 3):
+            L.append(f'\t\t\tTFRKPHN_jl_p{s}{n}_visible = {{ {J} check_variable = {{ TFRKPHN_l6_sel = {n} }} }}')
+    L.append(f'\t\t\tTFRKPHN_jl_uni_click_enabled = {{ NOT = {{ has_country_flag = TFRKPHN_l6_done }} has_political_power > 39.9 check_variable = {{ TFRKPHN_jl_tsel > 3.9 }} check_variable = {{ TFRKPHN_jl_unisel = 0 }} }}')
+    L.append(f'\t\t\tTFRKPHN_jl_ral_click_enabled = {{ NOT = {{ has_country_flag = TFRKPHN_l6_done }} has_variable = TFRKPHN_cr check_variable = {{ TFRKPHN_cr > 9.9 }} check_variable = {{ TFRKPHN_jl_tsel > 0.9 }} check_variable = {{ TFRKPHN_jl_ralsel < 1.5 }} }}')
+    return '\n'.join(L) + '\n'
+
+# ---------------------------------------------------------------- 계산
+def per(n, body): return ''.join(body.replace('#', str(n)) for _ in [0])
+SE = '''# [안내] 우공 루트 지방선거 3파전의 계산. tools/jo_local.py 가 만든다.
+# 자리 1 서울, 2 부산, 3 대구. TFRKPHN_l6_v# = 우공 지지, TFRKPHN_jl_t# = 셋째(무소속) 지지, 야당 = 100 - 둘.
+TFRKPHN_jl_start = {
+	TFRKPHN_l6_start = yes
+	set_country_flag = TFRKPHN_l6_jo
+	set_variable = { TFRKPHN_l6_sign = 1 }
+	set_variable = { TFRKPHN_l6_neg = -1 }
+	set_country_flag = TFRKPHN_l6_ppp_rules
+	set_variable = { TFRKPHN_l6_sel = 1 }
+	set_variable = { TFRKPHN_l6_v1 = 32 } set_variable = { TFRKPHN_jl_t1 = 30 }
+	set_variable = { TFRKPHN_l6_v2 = 33 } set_variable = { TFRKPHN_jl_t2 = 31 }
+	set_variable = { TFRKPHN_l6_v3 = 42 } set_variable = { TFRKPHN_jl_t3 = 14 }
+	set_variable = { TFRKPHN_l6_n1 = 0 } set_variable = { TFRKPHN_l6_n2 = 0 } set_variable = { TFRKPHN_l6_n3 = 0 }
+	set_variable = { TFRKPHN_jl_uni1 = 0 } set_variable = { TFRKPHN_jl_uni2 = 0 } set_variable = { TFRKPHN_jl_uni3 = 0 }
+	set_variable = { TFRKPHN_jl_ral1 = 0 } set_variable = { TFRKPHN_jl_ral2 = 0 } set_variable = { TFRKPHN_jl_ral3 = 0 }
+	# 조원진 정부의 성적표: 한 줄마다 3파전 자리에서 셋째 표 1.5가 우공으로, 다른 자리는 우공 +0.5
+	if = { limit = { has_variable = TFRKPHN_cho_rec }
+		set_temp_variable = { jl_r = TFRKPHN_cho_rec } multiply_temp_variable = { jl_r = 1.5 }
+		add_to_variable = { TFRKPHN_l6_v1 = jl_r } subtract_from_variable = { TFRKPHN_jl_t1 = jl_r }
+		add_to_variable = { TFRKPHN_l6_v2 = jl_r } subtract_from_variable = { TFRKPHN_jl_t2 = jl_r }
+		add_to_variable = { TFRKPHN_l6_v3 = jl_r } subtract_from_variable = { TFRKPHN_jl_t3 = jl_r }
+		set_temp_variable = { jl_a = TFRKPHN_cho_rec } multiply_temp_variable = { jl_a = 0.5 }
+		TFRKPHN_jl_all = yes
+	}
+	# 보궐선거 대승(7403)
+	if = { limit = { has_country_flag = TFRKPHN_cho_byelec_won } set_temp_variable = { jl_a = 2 } TFRKPHN_jl_all = yes add_to_variable = { TFRKPHN_l6_v1 = 2 } add_to_variable = { TFRKPHN_l6_v2 = 2 } add_to_variable = { TFRKPHN_l6_v3 = 2 } }
+	# 광장 열기: 50에서 10마다 1
+	if = { limit = { has_variable = TFRKPHN_cr }
+		set_temp_variable = { jl_a = TFRKPHN_cr } subtract_from_temp_variable = { jl_a = 50 } divide_temp_variable = { jl_a = 10 }
+		TFRKPHN_jl_all = yes
+		add_to_variable = { TFRKPHN_l6_v1 = jl_a } add_to_variable = { TFRKPHN_l6_v2 = jl_a } add_to_variable = { TFRKPHN_l6_v3 = jl_a }
+	}
+	round_variable = TFRKPHN_l6_v1 round_variable = TFRKPHN_l6_v2 round_variable = TFRKPHN_l6_v3
+	round_variable = TFRKPHN_jl_t1 round_variable = TFRKPHN_jl_t2 round_variable = TFRKPHN_jl_t3
+	TFRKPHN_l6_draw = yes
+}
+TFRKPHN_jl_all = {	# 3파전이 아닌 자리 모두에 jl_a 를 더한다
+''' + ''.join(f'\tadd_to_variable = {{ TFRKPHN_l6_v{n} = jl_a }} round_variable = TFRKPHN_l6_v{n}\n' for n in range(4, 18)) + '''}
+# 기존 계산(TFRKPHN_l6_draw) 끝에 불린다: 3파전 자리의 땅 색, 띠 색, 판세 수를 다시 셈한다
+TFRKPHN_jl_draw = {
+	set_variable = { TFRKPHN_l6_ct = 0 }
+	set_variable = { TFRKPHN_jl_tsel = 0 } set_variable = { TFRKPHN_jl_unisel = 1 } set_variable = { TFRKPHN_jl_ralsel = 9 }
+''' + ''.join(f'''	clamp_variable = {{ var = TFRKPHN_jl_t{n} min = 0 max = 60 }}
+	set_variable = {{ TFRKPHN_jl_o{n} = 100 }} subtract_from_variable = {{ TFRKPHN_jl_o{n} = TFRKPHN_l6_v{n} }} subtract_from_variable = {{ TFRKPHN_jl_o{n} = TFRKPHN_jl_t{n} }}
+	if = {{ limit = {{ check_variable = {{ TFRKPHN_l6_c{n} = 1 }} }} add_to_variable = {{ TFRKPHN_l6_cr = -1 }} }}
+	if = {{ limit = {{ check_variable = {{ TFRKPHN_l6_c{n} = 2 }} }} add_to_variable = {{ TFRKPHN_l6_cg = -1 }} }}
+	if = {{ limit = {{ check_variable = {{ TFRKPHN_l6_c{n} = 3 }} }} add_to_variable = {{ TFRKPHN_l6_cb = -1 }} }}
+	if = {{ limit = {{ check_variable = {{ TFRKPHN_jl_t{n} > TFRKPHN_l6_v{n} }} check_variable = {{ TFRKPHN_jl_t{n} > TFRKPHN_jl_o{n} }} }}
+		set_variable = {{ TFRKPHN_l6_f{n} = 13 }} set_variable = {{ TFRKPHN_l6_c{n} = 4 }} add_to_variable = {{ TFRKPHN_l6_ct = 1 }}
+	}}
+	else = {{
+		set_temp_variable = {{ jl_d = TFRKPHN_l6_v{n} }} subtract_from_temp_variable = {{ jl_d = TFRKPHN_jl_o{n} }}
+		set_temp_variable = {{ jl_k = jl_d }} if = {{ limit = {{ check_variable = {{ jl_k < 0 }} }} multiply_temp_variable = {{ jl_k = -1 }} }}
+		divide_temp_variable = {{ jl_k = 4 }} round_temp_variable = jl_k clamp_temp_variable = {{ var = jl_k min = 0 max = 5 }}
+		if = {{ limit = {{ check_variable = {{ jl_d > 0 }} }} set_variable = {{ TFRKPHN_l6_f{n} = 7 }} add_to_variable = {{ TFRKPHN_l6_f{n} = jl_k }} }}
+		else = {{ set_variable = {{ TFRKPHN_l6_f{n} = 6 }} subtract_from_variable = {{ TFRKPHN_l6_f{n} = jl_k }} }}
+		if = {{ limit = {{ check_variable = {{ jl_d > 2.5 }} }} set_variable = {{ TFRKPHN_l6_c{n} = 1 }} add_to_variable = {{ TFRKPHN_l6_cr = 1 }} }}
+		else_if = {{ limit = {{ check_variable = {{ jl_d < -2.5 }} }} set_variable = {{ TFRKPHN_l6_c{n} = 3 }} add_to_variable = {{ TFRKPHN_l6_cb = 1 }} }}
+		else = {{ set_variable = {{ TFRKPHN_l6_c{n} = 2 }} add_to_variable = {{ TFRKPHN_l6_cg = 1 }} }}
+	}}
+	if = {{ limit = {{ check_variable = {{ TFRKPHN_l6_sel = {n} }} }}
+		set_variable = {{ TFRKPHN_jl_sv = TFRKPHN_l6_v{n} }} set_variable = {{ TFRKPHN_jl_st = TFRKPHN_jl_t{n} }} set_variable = {{ TFRKPHN_jl_so = TFRKPHN_jl_o{n} }}
+		set_variable = {{ TFRKPHN_jl_tsel = TFRKPHN_jl_t{n} }} set_variable = {{ TFRKPHN_jl_unisel = TFRKPHN_jl_uni{n} }} set_variable = {{ TFRKPHN_jl_ralsel = TFRKPHN_jl_ral{n} }}
+	}}
+''' for n in (1, 2, 3)) + '''	set_variable = { TFRKPHN_jl_sum = TFRKPHN_jl_sv } add_to_variable = { TFRKPHN_jl_sum = TFRKPHN_jl_st }
+	set_variable = { TFRKPHN_jl_rf = TFRKPHN_jl_sv } divide_variable = { TFRKPHN_jl_rf = 5 } round_variable = TFRKPHN_jl_rf add_to_variable = { TFRKPHN_jl_rf = 1 } clamp_variable = { var = TFRKPHN_jl_rf min = 1 max = 21 }
+	set_variable = { TFRKPHN_jl_bf = TFRKPHN_jl_so } divide_variable = { TFRKPHN_jl_bf = 5 } round_variable = TFRKPHN_jl_bf add_to_variable = { TFRKPHN_jl_bf = 1 } clamp_variable = { var = TFRKPHN_jl_bf min = 1 max = 21 }
+}
+# 단일화 협상: 열에 여섯은 셋째 표의 육 할이 우공으로 온다. 깨지면 셋째가 버틴다
+TFRKPHN_jl_uni = {
+''' + ''.join(f'''	if = {{ limit = {{ check_variable = {{ TFRKPHN_l6_sel = {n} }} }}
+		set_variable = {{ TFRKPHN_jl_uni{n} = 1 }}
+		random_list = {{
+			60 = {{ set_temp_variable = {{ jl_m = TFRKPHN_jl_t{n} }} multiply_temp_variable = {{ jl_m = 0.6 }} round_temp_variable = jl_m add_to_variable = {{ TFRKPHN_l6_v{n} = jl_m }} subtract_from_variable = {{ TFRKPHN_jl_t{n} = jl_m }} set_country_flag = TFRKPHN_jl_uni_ok{n} custom_effect_tooltip = TFRKPHN_jl_uni_ok_tt }}
+			40 = {{ add_to_variable = {{ TFRKPHN_jl_t{n} = 2 }} add_to_variable = {{ TFRKPHN_l6_v{n} = -1 }} custom_effect_tooltip = TFRKPHN_jl_uni_fail_tt }}
+		}}
+	}}
+''' for n in (1, 2, 3)) + '''	TFRKPHN_l6_draw = yes
+}
+# 보수 결집 호소: 광장 열기 10을 쓴다. 셋째 -3, 우공 +2 (나머지 1은 야당으로)
+TFRKPHN_jl_ral = {
+	add_to_variable = { TFRKPHN_cr = -10 } TFRKPHN_cr_refresh = yes
+''' + ''.join(f'''	if = {{ limit = {{ check_variable = {{ TFRKPHN_l6_sel = {n} }} }} add_to_variable = {{ TFRKPHN_jl_ral{n} = 1 }} add_to_variable = {{ TFRKPHN_jl_t{n} = -3 }} add_to_variable = {{ TFRKPHN_l6_v{n} = 2 }} }}
+''' for n in (1, 2, 3)) + '''	TFRKPHN_l6_draw = yes
+}
+# 개표 (날짜가 아니라 남은 날이 0이 되면)
+TFRKPHN_jl_count = {
+	set_country_flag = TFRKPHN_l6_done
+	clr_country_flag = TFRKPHN_l6_on
+	TFRKPHN_l6_draw = yes
+	set_variable = { TFRKPHN_jl_wg = 0 } set_variable = { TFRKPHN_jl_wt = 0 } set_variable = { TFRKPHN_jl_wo = 0 }
+''' + ''.join(f'''	if = {{ limit = {{ check_variable = {{ TFRKPHN_l6_c{n} = 4 }} }} set_country_flag = TFRKPHN_jl_w{n}_t add_to_variable = {{ TFRKPHN_jl_wt = 1 }} }}
+	else_if = {{ limit = {{ check_variable = {{ TFRKPHN_l6_v{n} > TFRKPHN_jl_o{n} }} }} set_country_flag = TFRKPHN_jl_w{n}_g add_to_variable = {{ TFRKPHN_jl_wg = 1 }} }}
+	else = {{ set_country_flag = TFRKPHN_jl_w{n}_o add_to_variable = {{ TFRKPHN_jl_wo = 1 }} }}
+''' for n in (1, 2, 3)) + ''.join(f'''	if = {{ limit = {{ check_variable = {{ TFRKPHN_l6_v{n} > 49.9 }} }} add_to_variable = {{ TFRKPHN_jl_wg = 1 }} }} else = {{ add_to_variable = {{ TFRKPHN_jl_wo = 1 }} }}
+''' for n in (4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17)) + '''	set_variable = { TFRKPHN_l6_wins = TFRKPHN_jl_wg }
+	country_event = { id = tfrkphn.7405 }
+}
+'''
+
+ON = '''# [안내] 우공 루트 지방선거 3파전: 남은 날이 0이 되면 개표. tools/jo_local.py 가 만든다.
+on_actions = {
+	on_daily_KOR = {
+		effect = {
+			if = { limit = { has_country_flag = TFRKPHN_l6_jo has_variable = TFRKPHN_l6_days check_variable = { TFRKPHN_l6_days < 0.5 } NOT = { has_country_flag = TFRKPHN_l6_done } } TFRKPHN_jl_count = yes }
+		}
+	}
+}
+'''
+
+EV = '''# [안내] 우공 루트 지방선거 (7404 공고, 7405 개표 방송). tools/jo_local.py 가 만든다. 글은 Claude 가 씀.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7404
+	title = tfrkphn.7404.t
+	desc = tfrkphn.7404.d
+	picture = GFX_TFRKPHN_le26_6751
+	is_triggered_only = yes
+	trigger = { NOT = { has_country_flag = TFRKPHN_l6_started } NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
+	option = {
+		name = tfrkphn.7404.a
+		custom_effect_tooltip = TFRKPHN_jl_start_tt
+		hidden_effect = { TFRKPHN_jl_start = yes }
+	}
+}
+country_event = {
+	id = tfrkphn.7405
+	title = tfrkphn.7405.t
+	desc = tfrkphn.7405.d
+	picture = GFX_TFRKPHN_le26_count_anim
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7405.a
+		if = {
+			limit = { check_variable = { TFRKPHN_jl_wg > 10.5 } }
+			add_stability = 0.05
+			add_political_power = 100
+			if = { limit = { has_variable = TFRKPHN_cr } custom_effect_tooltip = TFRKPHN_cho_cr10_tt hidden_effect = { add_to_variable = { TFRKPHN_cr = 10 } clamp_variable = { var = TFRKPHN_cr min = 0 max = 100 } TFRKPHN_cr_refresh = yes } }
+		}
+		else_if = {
+			limit = { check_variable = { TFRKPHN_jl_wg > 7.5 } }
+			add_stability = 0.02
+			add_political_power = 50
+		}
+		else = {
+			add_stability = -0.04
+			if = { limit = { has_variable = TFRKPHN_cr } custom_effect_tooltip = TFRKPHN_jl_cr_m10_tt hidden_effect = { add_to_variable = { TFRKPHN_cr = -10 } clamp_variable = { var = TFRKPHN_cr min = 0 max = 100 } TFRKPHN_cr_refresh = yes } }
+		}
+	}
+}
+'''
+
+def dt(name, cases, default):
+    s = f'defined_text = {{ name = {name}'
+    for trig, key in cases: s += f' text = {{ trigger = {{ {trig} }} localization_key = {key} }}'
+    return s + f' text = {{ localization_key = {default} }} }}\n'
+def SL():
+    s = '# [안내] 우공 루트 지방선거 3파전의 글. tools/jo_local.py 가 만든다.\n'
+    for slot in 'ABC':
+        for kind in 'nq':
+            s += dt(f'TFRKPHN_jl_{kind}{slot}_dt', [(f'check_variable = {{ TFRKPHN_l6_sel = {n} }}', f'TFRKPHN_jl_{kind}{slot}{n}') for n in (1, 2)], f'TFRKPHN_jl_{kind}{slot}3')
+    s += dt('TFRKPHN_jl_capt_dt', [('check_variable = { TFRKPHN_jl_st > TFRKPHN_jl_sv } check_variable = { TFRKPHN_jl_st > TFRKPHN_jl_so }', 'TFRKPHN_jl_capt_t'),
+                                    ('check_variable = { TFRKPHN_jl_so > TFRKPHN_jl_sv } check_variable = { TFRKPHN_jl_sum > 50 }', 'TFRKPHN_jl_capt_split'),
+                                    ('check_variable = { TFRKPHN_jl_so > TFRKPHN_jl_sv }', 'TFRKPHN_jl_capt_o')], 'TFRKPHN_jl_capt_g')
+    for n in (1, 2, 3):
+        s += dt(f'TFRKPHN_jl_chip{n}_dt', [('has_country_flag = TFRKPHN_l6_jo', f'TFRKPHN_jl_chip{n}_jo')], f'TFRKPHN_jl_chip{n}_base')
+        s += dt(f'TFRKPHN_jl_res{n}_dt', [(f'has_country_flag = TFRKPHN_jl_w{n}_g', f'TFRKPHN_jl_res{n}_g'), (f'has_country_flag = TFRKPHN_jl_w{n}_t', f'TFRKPHN_jl_res{n}_t')], f'TFRKPHN_jl_res{n}_o')
+    return s
+
+NAMES = {
+    'nA1': '김문수', 'qA1': '우공', 'nB1': '오세훈', 'qB1': '무소속', 'nC1': '정원오', 'qC1': '민주당',
+    'nA2': '우공 후보', 'qA2': '우공', 'nB2': '박형준', 'qB2': '무소속', 'nC2': '전재수', 'qC2': '민주당',
+    'nA3': '유영하', 'qA3': '우공', 'nB3': '이진숙', 'qB3': '무소속', 'nC3': '김부겸', 'qC3': '민주당',
+}
+BASE = {1: ('서울시장', '오세훈', '정원오'), 2: ('부산시장', '박형준', '전재수'), 3: ('대구시장', '추경호', '김부겸')}
+
+def loc():
+    T = {}
+    for k, v in NAMES.items(): T['TFRKPHN_jl_' + k] = v
+    for s in 'ABC':
+        T[f'TFRKPHN_jl_n{s}'] = f'[TFRKPHN_jl_n{s}_dt]'
+        T[f'TFRKPHN_jl_q{s}'] = f'[TFRKPHN_jl_q{s}_dt]'
+    T['TFRKPHN_jl_sA'] = '§R[?TFRKPHN_jl_sv|0]§!'
+    T['TFRKPHN_jl_sB'] = '[?TFRKPHN_jl_st|0]'
+    T['TFRKPHN_jl_sC'] = '§B[?TFRKPHN_jl_so|0]§!'
+    for n in (1, 2, 3): T[f'TFRKPHN_jl_t{n}'] = f'[?TFRKPHN_jl_t{n}|0]'
+    T['TFRKPHN_jl_capt'] = '[TFRKPHN_jl_capt_dt]'
+    T['TFRKPHN_jl_capt_g'] = '우공 후보가 앞섭니다'
+    T['TFRKPHN_jl_capt_t'] = '무소속 후보가 앞섭니다'
+    T['TFRKPHN_jl_capt_o'] = '야당 후보가 앞섭니다'
+    T['TFRKPHN_jl_capt_split'] = '보수 표는 과반, 그러나 갈려서 야당 후보가 앞섭니다'
+    T['TFRKPHN_jl_lg_cr'] = '우공 우세 [?TFRKPHN_l6_cr|0]'
+    T['TFRKPHN_jl_lg_cg'] = '경합 [?TFRKPHN_l6_cg|0]'
+    T['TFRKPHN_jl_lg_cb'] = '야당 우세 [?TFRKPHN_l6_cb|0]'
+    T['TFRKPHN_jl_lg_ct'] = '셋째 우세 [?TFRKPHN_l6_ct|0]'
+    T['TFRKPHN_jl_foot1'] = '§Y서울, 부산, 대구는 3파전§!: 최다 득표가 이깁니다.'
+    T['TFRKPHN_jl_foot2'] = '다른 자리는 보수 단일 후보, 50을 넘기면 이깁니다.'
+    T['TFRKPHN_jl_uni_tt'] = '§Y단일화 협상§!\\n정치력 §Y40§!\\n열에 여섯은 무소속 후보 표의 §G6할§!이 우공 후보에게 옵니다.\\n열에 넷은 협상이 깨져 무소속 §R+2§!, 우공 §R-1§!.\\n자리마다 한 번, 무소속 지지가 4 이상일 때만.'
+    T['TFRKPHN_jl_ral_tt'] = '§Y보수 결집 호소§!\\n광장 열기 §Y10§!\\n무소속 §G-3§!, 우공 §G+2§!. 빠진 표 하나는 야당으로 갑니다.\\n자리마다 두 번까지.'
+    T['TFRKPHN_jl_uni_ok_tt'] = '단일화가 이루어졌습니다.'
+    T['TFRKPHN_jl_uni_fail_tt'] = '협상이 깨졌습니다.'
+    T['TFRKPHN_jl_start_tt'] = '§Y지방선거 상황실§!이 열립니다. 서울, 부산, 대구는 우공, 무소속, 야당의 §Y3파전§!입니다.\\n조원진 정부의 성적표, 보궐선거 결과, 광장 열기가 출발선을 바꿉니다.'
+    T['TFRKPHN_jl_cr_m10_tt'] = '광장 열기 §R-10§!'
+    T['TFRKPHN_jl_bio_a1'] = '£GFX_KOR_PPP_texticon §Y김문수§!  우리공화당\\n§Y출생:§! 1951년, 경상북도 영천\\n§Y학력:§! 서울대학교 경영학과\\n§Y이력:§!\\n노동운동가\\n제15, 16, 17대 국회의원 (경기 부천 소사)\\n경기도지사 (2006~2014)'
+    T['TFRKPHN_jl_bio_a2'] = '§Y우공 후보§!  우리공화당\\n당이 부산에 처음 내세운 신인 후보입니다.'
+    T['TFRKPHN_jl_bio_a3'] = '£GFX_KOR_PPP_texticon §Y유영하§!  우리공화당\\n§Y이력:§!\\n변호사\\n박근혜 전 대통령의 변호인'
+    T['TFRKPHN_jl_bio_b3'] = '§Y이진숙§!  무소속\\n§Y이력:§!\\nMBC 기자, 보도본부장\\n대전MBC 사장'
+    for n, (seat, b, o) in BASE.items():
+        a, bb, c = NAMES[f'nA{n}'], NAMES[f'nB{n}'], NAMES[f'nC{n}']
+        T[f'TFRKPHN_jl_chip{n}_jo'] = f'§Y{seat}§!  §Y3파전§!\\n§R우공§! {a} [?TFRKPHN_l6_v{n}|0]\\n무소속 {bb} [?TFRKPHN_jl_t{n}|0]\\n§B야당§! {c} [?TFRKPHN_jl_o{n}|0]\\n누르면 이 자리를 고릅니다.'
+        T[f'TFRKPHN_l6_chip{n}_tt'] = f'[TFRKPHN_jl_chip{n}_dt]'
+    return T
+
+# 기존 글을 옮겨 둔다 (덮어쓰기 파일이 원래 키를 [TFRKPHN_jl_chip#_dt] 로 바꾸므로)
+def base_tips():
+    src = rd('localisation/korean/TFRKPHN_le26_l_korean.yml')
+    out = {}
+    for n in (1, 2, 3):
+        m = re.search(rf'^ TFRKPHN_l6_chip{n}_tt:0 "(.*)"$', src, re.M)
+        out[f'TFRKPHN_jl_chip{n}_base'] = m.group(1)
+    return out
+
+E = {}
+E['7404.t'] = '벽보 세 장'
+E['7404.d'] = """중앙선거관리위원회가 전국동시지방선거 일정을 공고한 날, 여당 사무총장실 칠판에는 지역 이름 열일곱 개가 적혀 있었다. 열네 곳 옆에는 보수 단일 후보라는 글자가 붙었다. 국회 포격 뒤에도 여당과 손을 놓지 않은 옛 보수 정당 사람들과 나눠 낸 후보였다. 남은 세 곳은 비어 있었다. 서울, 부산, 대구였다.
+
+서울과 부산의 현직 시장은 연대를 거절했다. 두 사람은 포격 뒤 여당과 거리를 둔 몇 안 되는 보수 단체장이었고, 여당 공천 없이 무소속으로 나가겠다고 했다. 대구에서는 여당이 박근혜 전 대통령의 변호인을 내세우자, 방송사 간부 출신이 더 강한 보수를 내걸고 무소속으로 등록했다.
+
+야당은 오히려 웃었다. 보수 표가 셋으로 갈리면 사십 퍼센트로도 이길 수 있었다. 서울에는 구청장 출신이, 부산에는 부산에서 내리 이긴 국회의원이, 대구에는 대구에서 여러 번 지고도 다시 돌아온 야당 중진이 나섰다.
+
+서울의 여당 후보는 김문수였다. 노동운동가에서 경기도지사를 거친 그는 출마 회견을 구로공단 옛터에서 했다.
+
+대통령은 사무총장의 보고를 듣고 세 곳의 이름 옆에 동그라미를 쳤다. 그는 연대를 거절한 두 시장을 설득하라고 하지 않았다. 대신 선거 상황실을 차리라고 했다.
+
+며칠 뒤 서울의 한 동네 벽보 게시판에 서울시장 후보 벽보가 세 장 나란히 붙었다. 셋 가운데 둘은 같은 빨간 넥타이를 매고 있었다."""
+E['7404.a'] = '세 곳을 이기면 나라를 이긴다.'
+E['7405.t'] = '개표 방송'
+E['7405.d'] = '개표 방송은 새벽 두 시까지 이어졌다. 출구조사가 나오는 순간 여당 상황실은 조용했다. 날이 밝을 무렵 화면 아래 숫자가 멈췄다. 열여섯 곳 가운데 여당 [?TFRKPHN_jl_wg|0]곳, 야당 [?TFRKPHN_jl_wo|0]곳, 무소속 [?TFRKPHN_jl_wt|0]곳.\\n\\n[TFRKPHN_jl_res1_dt][TFRKPHN_jl_res2_dt][TFRKPHN_jl_res3_dt]대통령은 개표가 끝날 때까지 상황실을 떠나지 않았다. 마지막 결과가 뜨자 그는 지도 위의 세 곳을 한 번씩 손가락으로 짚고, 불을 끄라고 했다.'
+E['7405.a'] = '표는 셌다. 이제 나라를 센다.'
+RES = {
+    'TFRKPHN_jl_res1_g': '서울에서는 김문수가 이겼다. 무소속 현직 시장이 보수 표를 갈랐지만 끝내 여당 후보를 넘지 못했다. 구로의 선거 사무소에서 그는 한참 동안 개표 화면 앞에 서 있었다.\\n\\n',
+    'TFRKPHN_jl_res1_t': '서울에서는 무소속 현직 시장이 다시 이겼다. 여당 후보는 셋째였다. 당선 소감에서 시장은 여당의 이름을 한 번도 부르지 않았다.\\n\\n',
+    'TFRKPHN_jl_res1_o': '서울에서는 야당 후보가 이겼다. 보수 후보 둘의 표를 합치면 과반이 넘었다. 여당 상황실의 누군가가 계산기를 두드리다가 그만두었다.\\n\\n',
+    'TFRKPHN_jl_res2_g': '부산에서는 여당 후보가 이겼다. 해협 전쟁 유족이 많이 사는 바닷가 동네에서 표가 몰렸다.\\n\\n',
+    'TFRKPHN_jl_res2_t': '부산에서는 무소속 현직 시장이 버텼다. 당선이 확정되자 그는 부산항 부두로 가서 사진을 찍었다.\\n\\n',
+    'TFRKPHN_jl_res2_o': '부산에서는 야당 후보가 이겼다. 득표율은 사십 퍼센트를 조금 넘었다.\\n\\n',
+    'TFRKPHN_jl_res3_g': '대구에서는 박근혜 전 대통령의 변호인이 이겼다. 달성의 사저 앞에 밤늦게까지 꽃바구니가 쌓였다.\\n\\n',
+    'TFRKPHN_jl_res3_t': '대구에서는 더 강한 보수를 내건 무소속 후보가 이겼다. 여당 안에서도 그 결과를 웃어넘기는 사람은 없었다.\\n\\n',
+    'TFRKPHN_jl_res3_o': '대구에서는 야당 중진이 이겼다. 보수 후보 둘이 나눠 가진 표가 그를 시청으로 보냈다. 대구에서 야당 시장이 나온 것은 처음이었다.\\n\\n',
+}
+
+def y(s): return '\\n\\n'.join(p.strip().replace('\n', ' ') for p in s.strip().split('\n\n')).replace('"', '\\"')
+
+if __name__ == '__main__':
+    pics()
+    # gfx
+    p = 'interface/TFRKPHN_le26.gfx'; s = rd(p)
+    if MARK not in s and 'jo_local.py' not in s:
+        for n in (1, 2, 3):
+            a = f'name = "GFX_TFRKPHN_l6_r{n}" texturefile = "gfx/interface/TFRKPHN_le26/TFRKPHN_l6_r{n}.png" noOfFrames = 12'
+            assert s.count(a) == 1; s = s.replace(a, a[:-2] + '13')
+        a = 'name = "GFX_TFRKPHN_l6_stripe" texturefile = "gfx/interface/TFRKPHN_le26/TFRKPHN_l6_stripe.png" noOfFrames = 3'
+        assert s.count(a) == 1; s = s.replace(a, a[:-1] + '4')
+        i = s.rindex('}'); s = s[:i] + GFX + s[i:]
+        wr(p, s)
+    # gui: 창 맨 끝(닫기 단추 앞)에 얹는다
+    p = 'interface/TFRKPHN_le26.gui'; s = rd(p)
+    if 'TFRKPHN_jl_' not in s:
+        a = '\t\tbuttonType = { name = "TFRKPHN_l6_close"'
+        assert s.count(a) == 1; s = s.replace(a, gui_add() + a)
+        wr(p, s)
+    # scripted gui
+    p = 'common/scripted_guis/TFRKPHN_le26_scripted_guis.txt'; s = rd(p)
+    if MARK not in s:
+        a = '\t\t\tTFRKPHN_l6_bar = { frame = TFRKPHN_l6_barf }\n'
+        assert s.count(a) == 1; s = s.replace(a, a + SG_PROPS)
+        a = '\t\t\tTFRKPHN_l6_close_click = { clr_country_flag = TFRKPHN_l6_on }\n'
+        assert s.count(a) == 1; s = s.replace(a, a + SG_EFF)
+        # 서울은 실제 결과로 막혀 있다: 우공 루트에서는 연다
+        s = s.replace('NOT = { check_variable = { TFRKPHN_l6_sel = 1 } } has_political_power', 'OR = { has_country_flag = TFRKPHN_l6_jo NOT = { check_variable = { TFRKPHN_l6_sel = 1 } } } has_political_power')
+        for k in range(1, 7):
+            s = s.replace(f'TFRKPHN_l6_act{k}_visible = {{ NOT = {{ check_variable = {{ TFRKPHN_l6_sel = 1 }} }} }}', f'TFRKPHN_l6_act{k}_visible = {{ OR = {{ has_country_flag = TFRKPHN_l6_jo NOT = {{ check_variable = {{ TFRKPHN_l6_sel = 1 }} }} }} }}')
+        s = s.replace('TFRKPHN_l6_seoul_visible = { check_variable = { TFRKPHN_l6_sel = 1 } }', 'TFRKPHN_l6_seoul_visible = { check_variable = { TFRKPHN_l6_sel = 1 } NOT = { has_country_flag = TFRKPHN_l6_jo } }')
+        for n in (1, 2, 3):
+            for g in 'go':
+                s = s.replace(f'TFRKPHN_l6_p{g}{n}_visible = {{ check_variable = {{ TFRKPHN_l6_sel = {n} }} }}', f'TFRKPHN_l6_p{g}{n}_visible = {{ check_variable = {{ TFRKPHN_l6_sel = {n} }} NOT = {{ has_country_flag = TFRKPHN_l6_jo }} }}')
+        a = '\t\t\tTFRKPHN_l6_seoul_visible'
+        s = s.replace(a, sg_trig() + a, 1)
+        wr(p, s)
+    # 기존 계산에 끼워 넣기
+    p = 'common/scripted_effects/TFRKPHN_le26_scripted_effects.txt'; s = rd(p)
+    if MARK not in s:
+        a = '\tset_variable = { TFRKPHN_l6_v1 = 51 }	# 서울은 실제 결과(오세훈 재선)대로\n'
+        assert s.count(a) == 1
+        s = s.replace(a, '\tif = { limit = { NOT = { has_country_flag = TFRKPHN_l6_jo } } set_variable = { TFRKPHN_l6_v1 = 51 } }	# 서울은 실제 결과(오세훈 재선)대로. 우공 루트 3파전은 빼고 (' + MARK[2:] + '.py)\n')
+        # draw 끝
+        i = s.index('TFRKPHN_l6_draw = {'); j = s.index('\n}\n', i)
+        s = s[:j] + f'\n\tif = {{ limit = {{ has_country_flag = TFRKPHN_l6_jo }} TFRKPHN_jl_draw = yes }}\t{MARK}' + s[j:]
+        # add: 서울(1번)도 받는다
+        a = 'TFRKPHN_l6_add = {\n\tset_temp_variable = { le_ds = 0 }\n'
+        assert s.count(a) == 1
+        s = s.replace(a, a + f'''	if = {{ limit = {{ check_variable = {{ le_i = 1 }} has_country_flag = TFRKPHN_l6_jo }}	{MARK} 우공 루트에서는 서울도 움직인다
+		if = {{ limit = {{ check_variable = {{ le_cap = 1 }} }} set_temp_variable = {{ le_room = 8 }} subtract_from_temp_variable = {{ le_room = TFRKPHN_l6_g1 }} if = {{ limit = {{ check_variable = {{ le_d > le_room }} }} set_temp_variable = {{ le_d = le_room }} }} add_to_variable = {{ TFRKPHN_l6_g1 = le_d }} }}
+		set_temp_variable = {{ le_ds = le_d }} multiply_temp_variable = {{ le_ds = TFRKPHN_l6_sign }} add_to_variable = {{ TFRKPHN_l6_v1 = le_ds }}
+	}}
+''')
+        wr(p, s)
+    # 날짜 개표가 우공 루트 선거를 건드리지 않게
+    p = 'common/on_actions/TFRKPHN_on_actions.txt'; s = rd(p)
+    a = 'if = { limit = { has_country_flag = TFRKPHN_l6_started has_variable = TFRKPHN_l6_days date > 2026.6.2 NOT = { has_country_flag = TFRKPHN_l6_done } } TFRKPHN_l6_count = yes }'
+    if MARK not in s:
+        assert s.count(a) == 1
+        s = s.replace(a, a.replace('NOT = { has_country_flag = TFRKPHN_l6_done } }', 'NOT = { has_country_flag = TFRKPHN_l6_done } NOT = { has_country_flag = TFRKPHN_l6_jo } }') + f'\t{MARK}')
+        wr(p, s)
+    # 「두 번째 임기」 20일 뒤 공고
+    p = 'common/national_focus/TFRKPHN_cho_focus.txt'; s = rd(p)
+    if MARK not in s:
+        a = '\t\t\thidden_effect = { country_event = { id = tfrkphn.7170 days = 1 } }\n'
+        assert s.count(a) == 1
+        s = s.replace(a, a + f'\t\t\thidden_effect = {{ country_event = {{ id = tfrkphn.7404 days = 20 }} }}\t{MARK} 지방선거 3파전\n')
+        wr(p, s)
+    wr('common/scripted_effects/TFRKPHN_jo_local_scripted_effects.txt', SE)
+    wr('common/on_actions/TFRKPHN_jo_local_on_actions.txt', ON)
+    wr('events/TFRKPHN_jo_local_events.txt', EV)
+    wr('common/scripted_localisation/TFRKPHN_jo_local_scripted_localisation.txt', SL())
+    T = loc(); T.update(base_tips()); T.update(RES)
+    L = ['l_korean:', ' # [안내] 우공 루트 지방선거 3파전 (2026-12-03). Claude 가 쓴 글. tools/jo_local.py 가 만든다. 칩 풍선말 세 개는 원래 글을 TFRKPHN_jl_chip#_base 로 옮겨 두고 덮어쓴다.']
+    for k, v in T.items(): L.append(f' {k}:0 "{v}"')
+    for k, v in E.items(): L.append(f' tfrkphn.{k}:0 "{y(v) if k.endswith(".d") and "[" not in v else v}"')
+    wr('localisation/korean/replace/zzzzzzzzzz_TFRKPHN_jo_local_l_korean.yml', '\n'.join(L) + '\n', bom=True)
+    print('ok')
