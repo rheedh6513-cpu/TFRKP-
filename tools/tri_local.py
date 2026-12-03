@@ -33,7 +33,7 @@ GRAY = (140, 140, 148)
 IFACE = {2: 'GFX_TFRKPHN_le_pg2',	# 한동훈 (본편 KOR_han_dong_hoon.png)
          3: 'gfx/leaders/KOR/TFRKPHN_kwon_young_jin.png', 8: 'gfx/leaders/KOR/TFRKPHN_lee_choon_hee.png', 10: 'gfx/leaders/KOR/TFRKPHN_choi_moon_soon.png',
          11: 'gfx/leaders/KOR/TFRKPHN_lee_si_jong.png',
-        1: 'gfx/leaders/KOR/TFRKPHN_kim_young_bae.png', 4: 'gfx/leaders/KOR/TFRKPHN_ahn_sang_soo.png', 6: 'gfx/leaders/KOR/TFRKPHN_park_sung_hyo.png', 7: 'gfx/leaders/KOR/TFRKPHN_park_maeng_woo.png', 9: 'gfx/leaders/KOR/TFRKPHN_yeom_tae_young.png', 14: 'gfx/leaders/KOR/TFRKPHN_park_kwang_tae.png', 15: 'gfx/leaders/KOR/TFRKPHN_kim_kwan_yong.png', 16: 'gfx/leaders/KOR/TFRKPHN_heo_seong_mu.png',
+        1: 'gfx/leaders/KOR/TFRKPHN_kim_young_bae.png', 4: 'gfx/leaders/KOR/TFRKPHN_ahn_sang_soo.png', 6: 'gfx/leaders/KOR/TFRKPHN_park_sung_hyo.png', 7: 'gfx/leaders/KOR/TFRKPHN_park_maeng_woo.png', 9: 'gfx/leaders/KOR/TFRKPHN_yeom_tae_young.png', 14: 'gfx/leaders/KOR/TFRKPHN_park_kwang_tae.png', 15: 'gfx/leaders/KOR/TFRKPHN_kim_kwan_yong.png', 16: 'gfx/leaders/KOR/TFRKPHN_heo_seong_mu.png', 17: 'gfx/leaders/KOR/TFRKPHN_woo_keun_min.png',
          12: 'gfx/leaders/KOR/TFRKPHN_yang_seung_jo.png', 13: 'gfx/leaders/KOR/TFRKPHN_song_ha_jin.png'}
 def iface(n): return IFACE[n] if IFACE[n].startswith('GFX_') else f'GFX_TFRKPHN_jt_iface{n}'
 # 연합 후보 얼굴: 자리 -> (그림 이름, 그림 파일, 안철수 줄기에서만인가)
