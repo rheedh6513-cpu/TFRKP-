@@ -84,7 +84,8 @@ country_event = {	# 물려받은 성적표: 권한대행이 들어서고 보름 
 		else = {
 			custom_effect_tooltip = TFRKPHN_cho_rec_kmu_tt
 			hidden_effect = {
-				if = { limit = { check_variable = { TFRKPHN_cho_rec > 4.5 } } add_stability = 0.10 }
+				if = { limit = { check_variable = { TFRKPHN_cho_rec > 5.5 } } add_stability = 0.12 }
+				else_if = { limit = { check_variable = { TFRKPHN_cho_rec > 4.5 } } add_stability = 0.10 }
 				else_if = { limit = { check_variable = { TFRKPHN_cho_rec > 3.5 } } add_stability = 0.08 }
 				else_if = { limit = { check_variable = { TFRKPHN_cho_rec > 2.5 } } add_stability = 0.06 }
 				else_if = { limit = { check_variable = { TFRKPHN_cho_rec > 1.5 } } add_stability = 0.04 }
@@ -128,6 +129,25 @@ country_event = {
 		if = { limit = { has_variable = TFRKPHN_cr } custom_effect_tooltip = TFRKPHN_cho_cr5_tt hidden_effect = { add_to_variable = { TFRKPHN_cr = 5 } clamp_variable = { var = TFRKPHN_cr min = 0 max = 100 } TFRKPHN_cr_refresh = yes } }
 		hidden_effect = {
 			set_country_flag = TFRKPHN_cho_rec5
+			add_to_variable = { TFRKPHN_cho_rec = 1 }
+		}
+		custom_effect_tooltip = TFRKPHN_cho_rec_tt
+	}
+}
+country_event = {
+	id = tfrkphn.7401
+	title = tfrkphn.7401.t
+	desc = tfrkphn.7401.d
+	picture = GFX_TFRKPHN_ph_7274
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7401.a
+		add_ideas = TFRKPHN_cho_kuksan
+		set_temp_variable = { industrial_development_var_temp = 0.04 }
+		add_industrial_development = yes
+		if = { limit = { has_variable = TFRKPHN_cr } custom_effect_tooltip = TFRKPHN_cho_cr5_tt hidden_effect = { add_to_variable = { TFRKPHN_cr = 5 } clamp_variable = { var = TFRKPHN_cr min = 0 max = 100 } TFRKPHN_cr_refresh = yes } }
+		hidden_effect = {
+			set_country_flag = TFRKPHN_cho_rec6
 			add_to_variable = { TFRKPHN_cho_rec = 1 }
 		}
 		custom_effect_tooltip = TFRKPHN_cho_rec_tt

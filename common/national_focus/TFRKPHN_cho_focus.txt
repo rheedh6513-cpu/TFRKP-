@@ -962,6 +962,21 @@ focus_tree = {
 			hidden_effect = { country_event = { id = tfrkphn.7400 days = 5 } }
 		}
 	}
+	focus = {	# cho_legit3 국산화 총력
+		id = TFRKPHN_cho_s6
+		allow_branch = { has_country_flag = TFRKPHN_cho_shell_fired }
+		icon = GFX_goal_generic_production
+		x = 18
+		y = 9
+		cost = 9
+		prerequisite = { focus = TFRKPHN_cho_s5 }
+		available = { NOT = { has_completed_focus = TFRKPHN_cho_20 } }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_cho_s6_tt
+			hidden_effect = { country_event = { id = tfrkphn.7401 days = 5 } }
+		}
+	}
 	# Korea Plus 원본의 국방개혁 가지와 대아대전 가지 (cho_army.py). 국방개혁 가지는 조원진 20번 뒤에 열린다.
 	shared_focus = KOR_yoon_army_upper
 	shared_focus = KOR_gwr_reserve_forces

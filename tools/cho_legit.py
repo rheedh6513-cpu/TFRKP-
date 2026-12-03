@@ -135,7 +135,8 @@ country_event = {	# 물려받은 성적표: 권한대행이 들어서고 보름 
 		else = {
 			custom_effect_tooltip = TFRKPHN_cho_rec_kmu_tt
 			hidden_effect = {
-				if = { limit = { check_variable = { TFRKPHN_cho_rec > 4.5 } } add_stability = 0.10 }
+				if = { limit = { check_variable = { TFRKPHN_cho_rec > 5.5 } } add_stability = 0.12 }
+				else_if = { limit = { check_variable = { TFRKPHN_cho_rec > 4.5 } } add_stability = 0.10 }
 				else_if = { limit = { check_variable = { TFRKPHN_cho_rec > 3.5 } } add_stability = 0.08 }
 				else_if = { limit = { check_variable = { TFRKPHN_cho_rec > 2.5 } } add_stability = 0.06 }
 				else_if = { limit = { check_variable = { TFRKPHN_cho_rec > 1.5 } } add_stability = 0.04 }
@@ -228,11 +229,60 @@ country_event = {
 
 EV = EV + EV2
 
+# 국산화 총력 (사용자 2026-12-03 14시 34분: "국산화 총력 느낌의 이벤도")
+MARK3 = '# cho_legit3'
+FOC3 = '''	focus = {	''' + MARK3 + ''' 국산화 총력
+		id = TFRKPHN_cho_s6
+		allow_branch = { has_country_flag = TFRKPHN_cho_shell_fired }
+		icon = GFX_goal_generic_production
+		x = 18
+		y = 9
+		cost = 9
+		prerequisite = { focus = TFRKPHN_cho_s5 }
+		available = { NOT = { has_completed_focus = TFRKPHN_cho_20 } }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_cho_s6_tt
+			hidden_effect = { country_event = { id = tfrkphn.7401 days = 5 } }
+		}
+	}
+'''
+IDEA = IDEA.replace('''	}
+}
+''', '''		TFRKPHN_cho_kuksan = {
+			picture = TFRKP_placehold_idea
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.05
+				research_speed_factor = 0.03
+				consumer_goods_factor = 0.02
+			}
+		}
+	}
+}
+''', 1)
+EV = EV + '''country_event = {
+	id = tfrkphn.7401
+	title = tfrkphn.7401.t
+	desc = tfrkphn.7401.d
+	picture = GFX_TFRKPHN_ph_7274
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7401.a
+		add_ideas = TFRKPHN_cho_kuksan
+		set_temp_variable = { industrial_development_var_temp = 0.04 }
+		add_industrial_development = yes
+''' + CR(5) + REC(6) + '''	}
+}
+'''
+
 SL = '''# [안내] 7398 성적표의 문단 셋: 조원진이 해낸 일만 나온다. tools/cho_legit.py 가 만든다.
 defined_text = { name = TFRKPHN_cho_rec_l1 text = { trigger = { has_country_flag = TFRKPHN_cho_rec1 } localization_key = TFRKPHN_cho_rec_p1 } text = { localization_key = TFRKPHN_empty_rec } }
 defined_text = { name = TFRKPHN_cho_rec_l2 text = { trigger = { has_country_flag = TFRKPHN_cho_rec2 } localization_key = TFRKPHN_cho_rec_p2 } text = { localization_key = TFRKPHN_empty_rec } }
 defined_text = { name = TFRKPHN_cho_rec_l3 text = { trigger = { has_country_flag = TFRKPHN_cho_rec3 } localization_key = TFRKPHN_cho_rec_p3 } text = { localization_key = TFRKPHN_empty_rec } }
 defined_text = { name = TFRKPHN_cho_rec_l4 text = { trigger = { has_country_flag = TFRKPHN_cho_rec4 } localization_key = TFRKPHN_cho_rec_p4 } text = { localization_key = TFRKPHN_empty_rec } }
+defined_text = { name = TFRKPHN_cho_rec_l6 text = { trigger = { has_country_flag = TFRKPHN_cho_rec6 } localization_key = TFRKPHN_cho_rec_p6 } text = { localization_key = TFRKPHN_empty_rec } }
 defined_text = { name = TFRKPHN_cho_rec_l5 text = { trigger = { has_country_flag = TFRKPHN_cho_rec5 } localization_key = TFRKPHN_cho_rec_p5 } text = { localization_key = TFRKPHN_empty_rec } }
 '''
 
@@ -246,7 +296,7 @@ T['TFRKPHN_cho_s3_desc'] = '안보가 서야 돈이 돌아옵니다. 미뤄 둔 
 T['TFRKPHN_cho_s1_tt'] = '북쪽의 도발이 온다. §Y응징§!의 결과는 §Y조원진 정부의 성적표§!에 남습니다.'
 T['TFRKPHN_cho_s2_tt'] = '방첩 수사의 결과는 §Y조원진 정부의 성적표§!에 남습니다.'
 T['TFRKPHN_cho_s3_tt'] = '§G민간 공장 2개§!, §G산업 발전도 +0.05§!. 성장의 결과는 §Y조원진 정부의 성적표§!에 남습니다.'
-T['TFRKPHN_cho_rec_tt'] = '§Y조원진 정부의 성적표§!에 한 줄이 더해집니다. 후계자는 한 줄마다 김진태라면 §G실제 민심 +4§!, 김문수라면 §G안정도 +2%§!를 물려받습니다. (최대 다섯 줄)'
+T['TFRKPHN_cho_rec_tt'] = '§Y조원진 정부의 성적표§!에 한 줄이 더해집니다. 후계자는 한 줄마다 김진태라면 §G실제 민심 +4§!, 김문수라면 §G안정도 +2%§!를 물려받습니다. (최대 여섯 줄)'
 T['TFRKPHN_cho_cr10_tt'] = '광장 열기 §G+10§!'
 T['TFRKPHN_cho_cr5_tt'] = '광장 열기 §G+5§!'
 T['TFRKPHN_cho_rec_kjt_tt'] = '성적표 한 줄마다 실제 민심 §G+4§!, 발표 지지율 §G+2§!'
@@ -297,7 +347,7 @@ E['7397.d'] = '''한국은행이 분기 경제 성장률을 발표하는 날 아
 E['7397.a'] = '안보가 서야 돈이 돌아온다.'
 
 E['7398.t'] = '물려받은 것'
-E['7398.d'] = '''여당 중앙당사 4층 여론분석실에서 연구원 둘이 밤늦게 표를 만들고 있었다. 권한대행이 들어선 지 보름째였다. 질문은 하나였다. 국회를 쏜 정부의 당을, 사람들은 왜 아직 찍겠다고 하는가.\\n\\n[TFRKPHN_cho_rec_l1][TFRKPHN_cho_rec_l2][TFRKPHN_cho_rec_l3][TFRKPHN_cho_rec_l4][TFRKPHN_cho_rec_l5]연구원들은 표 아래에 반대쪽 답도 적었다. 그을린 국회, 광장의 완장, 바뀐 헌법. 그렇게 답한 사람도 적지 않았다. 다만 그들 가운데 상당수는 그래서 누구를 찍겠느냐는 물음에 답하지 않았다. 대안을 묻는 칸은 절반이 비어 있었다.\\n\\n보고서는 다음 날 아침 권한대행에게 올라갔다. 제목은 물려받은 것이었다. 권한대행은 첫 장을 오래 읽었고, 반대쪽 답이 적힌 마지막 장은 접어서 서류철 맨 뒤에 꽂았다.'''
+E['7398.d'] = '''여당 중앙당사 4층 여론분석실에서 연구원 둘이 밤늦게 표를 만들고 있었다. 권한대행이 들어선 지 보름째였다. 질문은 하나였다. 국회를 쏜 정부의 당을, 사람들은 왜 아직 찍겠다고 하는가.\\n\\n[TFRKPHN_cho_rec_l1][TFRKPHN_cho_rec_l2][TFRKPHN_cho_rec_l3][TFRKPHN_cho_rec_l4][TFRKPHN_cho_rec_l5][TFRKPHN_cho_rec_l6]연구원들은 표 아래에 반대쪽 답도 적었다. 그을린 국회, 광장의 완장, 바뀐 헌법. 그렇게 답한 사람도 적지 않았다. 다만 그들 가운데 상당수는 그래서 누구를 찍겠느냐는 물음에 답하지 않았다. 대안을 묻는 칸은 절반이 비어 있었다.\\n\\n보고서는 다음 날 아침 권한대행에게 올라갔다. 제목은 물려받은 것이었다. 권한대행은 첫 장을 오래 읽었고, 반대쪽 답이 적힌 마지막 장은 접어서 서류철 맨 뒤에 꽂았다.'''
 E['7398.a'] = '사람들은 이 정부가 해낸 일을 기억한다.'
 T['TFRKPHN_cho_rec_p1'] = '서해를 꼽은 답이 많았다. 북쪽이 연평도에 포를 쐈을 때 스무 분 만에 저쪽을 조용하게 만든 정부라는 것이다. 국회 포격이 잘못이었다고 답한 사람 가운데서도 서해의 대응은 잘했다고 답한 사람이 절반을 넘었다.\\n\\n'
 T['TFRKPHN_cho_rec_p2'] = '진해의 간첩 사건을 꼽은 답도 많았다. 법정 화면에 난수표가 뜨던 장면을 기억한다는 답이 많았다. 적어도 이 정부는 말로만이 아니라 증거로 간첩을 잡았다는 것이다.\\n\\n'
@@ -340,6 +390,26 @@ E['7400.d'] = """산업부 공급망 대책반 사무실 벽에는 큰 표가 �
 한 해가 지나자 대책반 벽의 표에는 빨간 줄이 여든세 개 그어졌다. 대책반장은 남은 품목을 세어 보고 표를 새것으로 바꾸지 않았다. 마지막 줄을 긋는 날까지 그 표를 그대로 걸어 두기로 했다."""
 E['7400.a'] = '다시는 목줄을 남의 손에 쥐여 주지 않는다.'
 
+T['TFRKPHN_cho_s6'] = '국산화 총력'
+T['TFRKPHN_cho_s6_desc'] = '사 오던 것을 우리 손으로 만듭니다. 백열두 개 품목을 회사마다 하나씩 맡기고, 개발비의 절반은 나라가 댑니다. 매달 첫 월요일, 시제품이 청와대 탁자에 오릅니다.'
+T['TFRKPHN_cho_s6_tt'] = '국가정신 §Y국산화 총력§! (공장 생산량 §G+5%§!, 연구 속도 §G+3%§!, 소비재 공장 §R+2%§!), §G산업 발전도 +0.04§!. 결과는 §Y조원진 정부의 성적표§!에 남습니다.'
+T['TFRKPHN_cho_kuksan'] = '국산화 총력'
+T['TFRKPHN_cho_kuksan_desc'] = '공공기관과 대기업은 처음 삼 년 동안 국산 부품을 먼저 삽니다. 값은 비싸고 불량도 나오지만, 공장마다 우리 손으로 만든 첫 출하 현수막이 걸립니다.'
+T['TFRKPHN_cho_rec_p6'] = '국산화를 꼽은 답도 있었다. 창원과 시화의 부품 공장에서 일하는 응답자들은, 처음으로 자기 공장 물건이 중국산 대신 쓰이는 것을 보았다고 답했다.\\n\\n'
+E['7401.t'] = '셋째 시제품'
+E['7401.d'] = """경남 창원의 한 공작기계 부품 회사 회의실 벽에 달력이 걸려 있었다. 날짜마다 빨간 동그라미가 쳐져 있었는데, 정부가 정한 국산화 납기였다. 이 회사가 맡은 것은 공장 로봇에 들어가는 감속기였다. 전쟁 전까지 국내 공장들은 이 부품을 거의 다 중국과 일본에서 사 왔다.
+
+정부는 국산화 총력이라는 이름으로 백열두 개 품목을 골라 회사마다 하나씩 맡겼다. 개발비의 절반은 나라가 대고, 처음 삼 년 동안은 공공기관과 대기업이 국산품을 먼저 사도록 했다. 대통령은 매달 첫 월요일 청와대 대회의실에서 국산화 점검 회의를 열었다. 탁자에는 그달 나온 시제품이 하나씩 올라왔고, 대통령은 그것을 직접 들어 보고 무게와 값을 물었다.
+
+창원 회사의 첫 시제품은 넉 달 만에 나왔다. 시험대에서 이천 시간을 버티지 못하고 기어가 갈렸다. 둘째도 그랬다. 개발팀장은 그 무렵 공장 숙직실에서 잤고, 직원 열네 명 가운데 셋이 그만두었다. 납품을 약속한 대기업 구매 담당자는 회의 때마다 중국산 가격표를 탁자 위에 올려 두었다.
+
+셋째 시제품은 일곱 달째에 나왔다. 오천 시간을 넘겼다. 개발팀장은 시험대 앞에 한참 서 있다가 휴대폰으로 기어 사진을 찍어 아내에게 보냈다.
+
+다음 달 점검 회의 탁자에 그 감속기가 올랐다. 대통령은 그것을 두 손으로 들어 보고 생각보다 무겁다고 했다. 회의가 끝나고 산업부는 국산화를 마친 품목이 서른한 개라고 발표했다. 나머지 여든하나 가운데 열다섯은 개발을 접었고, 그 회사들 가운데 몇은 문을 닫았다.
+
+창원 공장 정문에 현수막이 걸렸다. 우리 손으로 만든 감속기 첫 출하. 글씨는 직원 하나가 붓으로 썼다."""
+E['7401.a'] = '사 오던 것을 우리 손으로 만든다.'
+
 def y(s): return '\\n\\n'.join(p.strip().replace('\n', ' ') for p in s.strip().split('\n\n')).replace('"', '\\"')
 
 if __name__ == '__main__':
@@ -354,6 +424,11 @@ if __name__ == '__main__':
         a = '\t# Korea Plus 원본의 국방개혁 가지'
         assert s.count(a) == 1
         s = s.replace(a, FOC2 + a)
+        wr(fp, s)
+    if MARK3 not in s:
+        a = '\t# Korea Plus 원본의 국방개혁 가지'
+        assert s.count(a) == 1
+        s = s.replace(a, FOC3 + a)
         wr(fp, s)
     wr('common/ideas/TFRKPHN_cho_legit_ideas.txt', IDEA)
     wr('events/TFRKPHN_cho_legit_events.txt', EV)
