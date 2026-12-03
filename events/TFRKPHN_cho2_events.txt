@@ -34,16 +34,10 @@ country_event = {
 	option = {
 		name = tfrkphn.7166.a
 		hidden_effect = { country_event = { id = tfrkphn.7271 days = 40 } }	# 포격 뒤 (motive_build.py)
-		if = {	# 해산된 민주당의 궐석은 같은 날 총선에서 민주당 출신 무소속으로 채워진다 (2026-12-03 사용자)
-			limit = { check_variable = { TFRKPHN_dpk_vac > 0 } }
-			custom_effect_tooltip = TFRKPHN_7166_ind_tt
-			hidden_effect = {
-				if = { limit = { NOT = { has_variable = KOR_NatAsm_Ind_seats } } set_variable = { KOR_NatAsm_Ind_seats = 0 } }
-				add_to_variable = { KOR_NatAsm_Ind_seats = TFRKPHN_dpk_vac }
-				set_variable = { TFRKPHN_dpk_vac = 0 }
-				KOR_rerender_NatAsm = yes
-			}
-		}
+		# 같은 날 총선 (2026-12-03 사용자 "의회선거 고쳐 우공이 최소 3분의 1은 먹게", "의회선거 결과도 반영안됨", "민주당은 계속 해산됨으로 뜨고")
+		# 우리공화당은 적어도 100석(3분의 1). 해산된 민주당의 남은 궐석은 민주계 무소속 연대로 채워져 국회 탭의 민주당 칸에 의석으로 나온다
+		custom_effect_tooltip = TFRKPHN_7166_seat_tt
+		hidden_effect = { TFRKPHN_ge7166 = yes }
 		add_stability = 0.05
 	}
 }

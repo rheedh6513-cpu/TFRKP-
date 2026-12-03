@@ -260,6 +260,12 @@ TFRKPHN_jl_dcheck = {
 TFRKPHN_jl_count = {
 	set_country_flag = TFRKPHN_l6_done
 	clr_country_flag = TFRKPHN_l6_on
+	TFRKPHN_jl_tally = yes
+}
+# 승패를 세고 개표 방송을 띄운다. 개표가 다른 길로 끝나 방송이 안 뜬 경우에도 on_action 이 이것을 다시 부른다 (2026-12-03 사용자 "지방선거 결과가 안뜨는 버그")
+TFRKPHN_jl_tally = {
+	set_country_flag = TFRKPHN_jl_res_sent
+	log = "[TFRKPHN] jo_local tally: v1=[?TFRKPHN_l6_v1] t1=[?TFRKPHN_jl_t1] days=[?TFRKPHN_l6_days]"
 	TFRKPHN_l6_draw = yes
 	set_variable = { TFRKPHN_jl_wg = 0 } set_variable = { TFRKPHN_jl_wt = 0 } set_variable = { TFRKPHN_jl_wo = 0 }
 ''' + ''.join(f'''	if = {{ limit = {{ check_variable = {{ TFRKPHN_l6_c{n} = 4 }} }} set_country_flag = TFRKPHN_jl_w{n}_t add_to_variable = {{ TFRKPHN_jl_wt = 1 }} }}
@@ -276,6 +282,7 @@ on_actions = {
 	on_daily_KOR = {
 		effect = {
 			if = { limit = { has_country_flag = TFRKPHN_l6_jo has_variable = TFRKPHN_l6_days check_variable = { TFRKPHN_l6_days < 0.5 } NOT = { has_country_flag = TFRKPHN_l6_done } } TFRKPHN_jl_count = yes }
+			if = { limit = { has_country_flag = TFRKPHN_l6_jo has_country_flag = TFRKPHN_l6_done NOT = { has_country_flag = TFRKPHN_jl_res_sent } NOT = { has_variable = TFRKPHN_jl_wg } } clr_country_flag = TFRKPHN_l6_on TFRKPHN_jl_tally = yes }	# 다른 길로 개표가 끝났으면 우공 개표 방송을 띄운다
 			if = { limit = { has_country_flag = TFRKPHN_l6_jo has_variable = TFRKPHN_l6_days check_variable = { TFRKPHN_l6_days < 20.5 } NOT = { has_country_flag = TFRKPHN_jl_dchecked } NOT = { has_country_flag = TFRKPHN_l6_done } } TFRKPHN_jl_dcheck = yes }	# 무소속과 민주당의 단일화
 		}
 	}

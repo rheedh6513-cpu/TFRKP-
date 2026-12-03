@@ -178,11 +178,20 @@ T = {}
 T['TFRKPHN_pe_kjt_tt'] = '§Y대통령 선거 후보§!\\n \\n§Y김진태§! (우리공화당) §G당선, 53%§!\\n' + wrap('1964년 강원 춘천에서 태어났습니다. 검사를 거쳐 강원 춘천에서 두 번 국회의원에 당선됐습니다. 조원진 정부의 총리로 법대로를 내걸고 나섰습니다.') + '\\n \\n' + KBG
 T['TFRKPHN_pe_kmu_tt'] = '§Y대통령 선거 후보§!\\n \\n§Y김문수§! (우리공화당) §G당선, 58%§!\\n' + wrap('1951년 경북 영천에서 태어났습니다. 노동운동가에서 3선 국회의원과 두 차례 경기도지사가 됐습니다. 조원진 정부의 총리로 공장과 시장을 돌며 표를 모았습니다.') + '\\n \\n' + KBG + '\\n \\n' + wrap('야권은 일곱 갈래로 갈라져 끝내 후보를 하나로 모으지 못했습니다.')
 
-T['TFRKPHN_7166_ind_tt'] = '해산된 민주당의 빈자리 §Y[?TFRKPHN_dpk_vac|0]§!석을 민주당 출신 §Y무소속§!이 차지합니다. 국회의 무소속 의석이 그만큼 늘어납니다.'
+T['TFRKPHN_7166_seat_tt'] = '§Y우리공화당§!이 적어도 의석 §Y3분의 1(100석)§!을 얻습니다. 해산된 민주당의 남은 빈자리는 §Y민주계 무소속 연대§!가 차지해 국회 탭의 민주당 칸에 의석으로 나옵니다.\\n이 뒤로는 다른 선거가 있어도 우리공화당이 100석 아래로 내려가지 않습니다.'
+T['TFRKPHN_dpk_indbloc_party'] = '민주계 무소속 연대'
+T['TFRKPHN_dpk_indbloc_party_long'] = '민주계 무소속 연대\\n해산된 더불어민주당 출신 의원들이 무소속으로 당선된 뒤 국회 안에서 함께 움직이는 모임입니다. 법으로는 정당이 아니어서 당의 이름과 강령을 쓸 수 없습니다.'
+
 
 def q(s): return s.replace('"', '\\"')
 
 if __name__ == '__main__':
+    import glob as _g, re as _re
+    _src = open(R + 'localisation/korean/replace/zzzzzzz_TFRKPHN_gemini_l_korean.yml', encoding='utf-8-sig').read()
+    _m = _re.search(r'^ tfrkphn\.7166\.d:0 "(.*)"$', _src, _re.M)
+    _old = '우리공화당이 의석 3분의 1도 얻지 못한 사이 해산된 민주당 출신들이 무소속으로 대거 당선됐고'
+    assert _m and _old in _m.group(1)
+    T['tfrkphn.7166.d'] = _m.group(1).replace(_old, '우리공화당은 의석 3분의 1을 겨우 넘겼을 뿐 과반에는 한참 못 미쳤다. 해산된 민주당 출신들은 무소속으로 대거 당선돼 국회 안에서 한 덩어리로 움직이기 시작했고').replace('\\"', '"')
     L = ['l_korean:', ' # [안내] 후보·지도자 설명 (2026-12-03). Claude 가 쓴 글. tools/zbios.py 가 만든다.']
     for k, v in {**B, **T}.items(): L.append(f' {k}:0 "{q(v)}"')
     for k, v in D.items(): L.append(f' {k}:0 "{q(v.strip()).replace(chr(10), chr(92) + "n")}"')
