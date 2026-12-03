@@ -244,6 +244,18 @@ TFRKPHN_jl_ral = {
 ''' + ''.join(f'''	if = {{ limit = {{ check_variable = {{ TFRKPHN_l6_sel = {n} }} }} add_to_variable = {{ TFRKPHN_jl_ral{n} = 1 }} add_to_variable = {{ TFRKPHN_jl_t{n} = -3 }} add_to_variable = {{ TFRKPHN_l6_v{n} = 2 }} }}
 ''' for n in (1, 2, 3)) + '''	TFRKPHN_l6_draw = yes
 }
+# 무소속과 민주당의 단일화 (2026-12-03 사용자 "오세훈 이진숙 박형준이 표가 너무 낮을경우 민주당과 단일화 이벤트, 35퍼 아래면").
+# 선거 20일 전에 한 번 본다. 우공과 단일화하지 않은 자리에서 무소속이 35 아래면 물러나고, 그 표의 7할은 민주당, 3할은 우공으로
+TFRKPHN_jl_dcheck = {
+	set_country_flag = TFRKPHN_jl_dchecked
+	set_variable = { TFRKPHN_jl_dn = 0 }
+''' + ''.join(f'''	if = {{ limit = {{ NOT = {{ has_country_flag = TFRKPHN_jl_uni_ok{n} }} check_variable = {{ TFRKPHN_jl_t{n} < 35 }} check_variable = {{ TFRKPHN_jl_t{n} > 0.5 }} }}
+		set_temp_variable = {{ jl_m = TFRKPHN_jl_t{n} }} multiply_temp_variable = {{ jl_m = 0.3 }} round_temp_variable = jl_m add_to_variable = {{ TFRKPHN_l6_v{n} = jl_m }}
+		set_variable = {{ TFRKPHN_jl_t{n} = 0 }} set_country_flag = TFRKPHN_jl_dun{n} add_to_variable = {{ TFRKPHN_jl_dn = 1 }}
+	}}
+''' for n in (1, 2, 3)) + '''	TFRKPHN_l6_draw = yes
+	if = { limit = { check_variable = { TFRKPHN_jl_dn > 0.5 } } country_event = { id = tfrkphn.7419 } }
+}
 # 개표 (날짜가 아니라 남은 날이 0이 되면)
 TFRKPHN_jl_count = {
 	set_country_flag = TFRKPHN_l6_done
@@ -264,6 +276,7 @@ on_actions = {
 	on_daily_KOR = {
 		effect = {
 			if = { limit = { has_country_flag = TFRKPHN_l6_jo has_variable = TFRKPHN_l6_days check_variable = { TFRKPHN_l6_days < 0.5 } NOT = { has_country_flag = TFRKPHN_l6_done } } TFRKPHN_jl_count = yes }
+			if = { limit = { has_country_flag = TFRKPHN_l6_jo has_variable = TFRKPHN_l6_days check_variable = { TFRKPHN_l6_days < 20.5 } NOT = { has_country_flag = TFRKPHN_jl_dchecked } NOT = { has_country_flag = TFRKPHN_l6_done } } TFRKPHN_jl_dcheck = yes }	# 무소속과 민주당의 단일화
 		}
 	}
 }
@@ -300,6 +313,14 @@ country_event = {	# 단일화 결렬
 	is_triggered_only = yes
 	option = { name = tfrkphn.7408.a }
 }
+country_event = {	# 무소속과 민주당의 단일화 (선거 20일 전)
+	id = tfrkphn.7419
+	title = tfrkphn.7419.t
+	desc = tfrkphn.7419.d
+	picture = GFX_TFRKPHN_le26_6751
+	is_triggered_only = yes
+	option = { name = tfrkphn.7419.a custom_effect_tooltip = TFRKPHN_jl_dun_tt }
+}
 country_event = {
 	id = tfrkphn.7405
 	title = tfrkphn.7405.t
@@ -335,15 +356,19 @@ def SL():
     s = '# [안내] 우공 루트 지방선거 3파전의 글. tools/jo_local.py 가 만든다.\n'
     for slot in 'ABC':
         for kind in 'nq':
+            if slot + kind == 'Bq': continue
             s += dt(f'TFRKPHN_jl_{kind}{slot}_dt', [(f'check_variable = {{ TFRKPHN_l6_sel = {n} }}', f'TFRKPHN_jl_{kind}{slot}{n}') for n in (1, 2)], f'TFRKPHN_jl_{kind}{slot}3')
     s += dt('TFRKPHN_jl_capt_dt', [('check_variable = { TFRKPHN_jl_st > TFRKPHN_jl_sv } check_variable = { TFRKPHN_jl_st > TFRKPHN_jl_so }', 'TFRKPHN_jl_capt_t'),
                                     ('check_variable = { TFRKPHN_jl_so > TFRKPHN_jl_sv } check_variable = { TFRKPHN_jl_sum > 50 }', 'TFRKPHN_jl_capt_split'),
                                     ('check_variable = { TFRKPHN_jl_so > TFRKPHN_jl_sv }', 'TFRKPHN_jl_capt_o')], 'TFRKPHN_jl_capt_g')
+    for n in (1, 2, 3):
+        s += dt(f'TFRKPHN_jl_dun{n}_dt', [(f'has_country_flag = TFRKPHN_jl_dun{n}', f'TFRKPHN_jl_dun{n}')], 'TFRKPHN_empty_rec')
+    s += dt('TFRKPHN_jl_qB_dt', [(f'check_variable = {{ TFRKPHN_l6_sel = {n} }} has_country_flag = TFRKPHN_jl_dun{n}', 'TFRKPHN_jl_qBd') for n in (1, 2, 3)] + [(f'check_variable = {{ TFRKPHN_l6_sel = {n} }}', f'TFRKPHN_jl_qB{n}') for n in (1, 2)], 'TFRKPHN_jl_qB3')
     s += dt('TFRKPHN_jl_uok_dt', [(f'check_variable = {{ TFRKPHN_jl_useat = {n} }}', f'TFRKPHN_jl_uok{n}') for n in (1, 2)], 'TFRKPHN_jl_uok3')
     s += dt('TFRKPHN_jl_ufail_dt', [(f'check_variable = {{ TFRKPHN_jl_useat = {n} }}', f'TFRKPHN_jl_ufail{n}') for n in (1, 2)], 'TFRKPHN_jl_ufail3')
     for n in (1, 2, 3):
         s += dt(f'TFRKPHN_jl_chip{n}_dt', [('has_country_flag = TFRKPHN_l6_jo', f'TFRKPHN_jl_chip{n}_jo')], f'TFRKPHN_jl_chip{n}_base')
-        s += dt(f'TFRKPHN_jl_res{n}_dt', [(f'has_country_flag = TFRKPHN_jl_w{n}_g', f'TFRKPHN_jl_res{n}_g'), (f'has_country_flag = TFRKPHN_jl_w{n}_t', f'TFRKPHN_jl_res{n}_t')], f'TFRKPHN_jl_res{n}_o')
+        s += dt(f'TFRKPHN_jl_res{n}_dt', [(f'has_country_flag = TFRKPHN_jl_w{n}_o has_country_flag = TFRKPHN_jl_dun{n}', f'TFRKPHN_jl_res{n}_od'), (f'has_country_flag = TFRKPHN_jl_w{n}_g', f'TFRKPHN_jl_res{n}_g'), (f'has_country_flag = TFRKPHN_jl_w{n}_t', f'TFRKPHN_jl_res{n}_t')], f'TFRKPHN_jl_res{n}_o')
     return s
 
 NAMES = {
@@ -426,6 +451,9 @@ E['7407.a'] = '보수는 하나다.'
 E['7408.t'] = '문항 하나'
 E['7408.d'] = '협상은 사흘째 새벽에 깨졌다. 쟁점은 여론조사 문항 하나였다. 보수 단일 후보로 누가 적합한지를 물을지, 야당 후보와 맞붙으면 누가 이기는지를 물을지. 앞의 문항은 여당 후보에게, 뒤의 문항은 무소속 후보에게 유리했다. 두 캠프는 사흘 동안 그 한 줄을 두고 열한 번 문안을 바꿨다.\\n\\n[TFRKPHN_jl_ufail_dt]\\n\\n무소속 캠프의 사무장은 기자들에게 문항이 문제가 아니라 믿음이 문제였다고 말했다. 여당 쪽 실무자는 같은 질문에 답하지 않고 엘리베이터에 탔다. 호텔 회의실 탁자에는 사흘 동안 쌓인 도시락 상자와 빨간 줄이 그어진 문안 뭉치가 남았다. 청소하러 들어온 직원은 문안 뭉치를 분리수거함의 종이 칸에 넣었다. 맨 위 장에는 누군가 볼펜으로 내일 다시라고 적어 두었지만, 내일 그 방을 예약한 사람은 없었다.\\n\\n이튿날 아침 보수 성향 신문 두 곳이 같은 제목의 사설을 실었다. 이대로면 진다. 사설은 어느 쪽에 물러나라고 하지 않았다. 두 캠프는 각자 그 사설을 자기 쪽 단체 대화방에 올렸다.\\n\\n결렬 소식이 나간 뒤 야당 후보 캠프의 단체 대화방에는 웃는 얼굴 그림이 줄줄이 올라왔다. 여당 상황실장은 그날 오후 협상 실무자를 불러 문안 열한 개를 모두 출력해 오라고 했다. 실무자는 열두 번째 문안도 함께 가져왔다. 아무도 꺼내 보지 않은 안이었다.'
 E['7408.a'] = '셋이 끝까지 간다.'
+E['7419.t'] = '두 번째 단일화'
+E['7419.d'] = '선거를 스무 날 앞두고 후보 등록 변경 마감일이 왔다. 그날 오후 여론조사 회사 세 곳이 동시에 새 숫자를 냈다. 무소속 후보들의 숫자는 석 달 내내 제자리였다. 셋이 끝까지 가면 우공이 이긴다는 계산이 어느 신문에나 실렸다.\\n\\n[TFRKPHN_jl_dun1_dt][TFRKPHN_jl_dun2_dt][TFRKPHN_jl_dun3_dt]여당 상황실은 그날 저녁 긴급 회의를 열었다. 보수 표를 갈라 먹던 상대가 사라지자 셈이 단순해졌다. 우공 후보 하나와 민주당 후보 하나, 그리고 물러난 사람의 지지자들. 상황실장은 지지자들의 표가 어디로 갈지 묻는 조사를 다시 돌리라고 했다. 결과는 이튿날 아침에 나왔고, 열에 일곱이 민주당 쪽이었다.\\n\\n대통령은 그 숫자를 보고 오래 말이 없었다. 그는 상황실 벽 지도에서 해당 지역의 무소속 스티커를 떼어 내라고 했다. 막내 행정관이 스티커를 떼자 그 자리에 하얀 자국이 남았다. 아무도 그 자리에 새 스티커를 붙이지 않았다.\\n\\n야당 당사 앞에서는 그날 밤 작은 환호가 있었다. 오래 서로를 비판해 온 사람들이 같은 연단에 서는 것은 어색한 일이었다. 연단 위의 두 사람은 악수를 하고, 사진 기자들의 요청에 한 번 더 악수를 했다.'
+E['7419.a'] = '셋이 둘이 되었다.'
 UNI = {
     'TFRKPHN_jl_uok1': '서울에서는 무소속 현직 시장이 물러났다. 그는 짧은 회견에서 보수가 갈라져 서울을 내줄 수는 없다고 밝히고 김문수 후보와 손을 맞잡았다. 사진 기자들이 손을 한 번 더 들어 달라고 했지만, 시장은 손을 한 번만 들었다.',
     'TFRKPHN_jl_uok2': '부산에서는 무소속 현직 시장이 물러났다. 사퇴 회견은 오 분 만에 끝났고, 그는 서병수 후보의 이름을 한 번만 불렀다. 그날 저녁 두 캠프 사람들이 해운대의 한 횟집에서 처음으로 같은 상에 앉았다.',
@@ -433,6 +461,16 @@ UNI = {
     'TFRKPHN_jl_ufail1': '서울의 무소속 현직 시장 캠프는 협상장을 나오자마자 완주를 선언하는 회견을 열었다. 같은 시각 김문수 캠프는 구로에서 지지자 집회를 열었다. 두 회견장은 지하철로 네 정거장 떨어져 있었다.',
     'TFRKPHN_jl_ufail2': '부산의 무소속 현직 시장 캠프는 완주를 선언했다. 서병수 캠프는 협상 결렬의 책임을 상대에게 돌리는 보도자료를 냈고, 한 시간 뒤 상대 캠프도 같은 형식의 보도자료를 냈다.',
     'TFRKPHN_jl_ufail3': '대구의 무소속 후보 캠프는 완주를 선언했다. 그날 밤 유영하 캠프와 무소속 캠프의 지지자들이 서문시장 앞에서 마주쳤고, 경찰이 두 집회 사이에 줄을 쳤다.',
+}
+DUN = {
+    'TFRKPHN_jl_dun1': '서울에서는 오세훈 시장이 후보 등록을 철회했다. 그는 짧은 회견에서 서울을 우공에 내줄 수는 없다며 민주당 정원오 후보를 돕겠다고 밝혔다. 시청 기자실에서는 한동안 아무도 질문하지 않았다.\\n\\n',
+    'TFRKPHN_jl_dun2': '부산에서는 박형준 시장이 물러났다. 그는 민주당 전재수 후보와 손을 맞잡지는 않았지만, 지지자들에게 우공에는 표를 주지 말아 달라고 했다. 그 말이 무엇을 뜻하는지 모르는 사람은 없었다.\\n\\n',
+    'TFRKPHN_jl_dun3': '대구에서는 이진숙 후보가 등록을 철회했다. 그는 김부겸 후보의 이름을 끝내 입에 올리지 않았다. 다음 날 아침 그의 캠프에서 일하던 사람 몇이 김부겸 캠프의 회의실에 앉아 있었다.\\n\\n',
+    'TFRKPHN_jl_qBd': '사퇴',
+    'TFRKPHN_jl_dun_tt': '무소속 후보가 물러난 자리에서는 그 표의 §R7할§!이 민주당 후보에게, §G3할§!이 우공 후보에게 갑니다.',
+    'TFRKPHN_jl_res1_od': '서울에서는 민주당 정원오가 이겼다. 물러난 현직 시장의 표가 그쪽으로 몰렸다. 김문수 캠프는 마지막 주에 그 표를 되찾으려 했지만 시간이 모자랐다.\\n\\n',
+    'TFRKPHN_jl_res2_od': '부산에서는 민주당 전재수가 이겼다. 현직 시장이 물러난 자리를 그가 차지했다. 우공 후보의 득표는 지난 여론조사와 거의 같았다.\\n\\n',
+    'TFRKPHN_jl_res3_od': '대구에서는 김부겸이 이겼다. 대구에서 민주당 후보가 시장에 오른 것은 처음이었다. 물러난 무소속 후보의 표가 어디로 갔는지를 두고 우공 대구시당은 밤새 회의를 했다.\\n\\n',
 }
 RES = {
     'TFRKPHN_jl_res1_g': '서울에서는 김문수가 이겼다. 무소속 현직 시장이 보수 표를 갈랐지만 끝내 여당 후보를 넘지 못했다. 구로의 선거 사무소에서 그는 한참 동안 개표 화면 앞에 서 있었다.\\n\\n',
@@ -525,7 +563,7 @@ if __name__ == '__main__':
     wr('common/on_actions/TFRKPHN_jo_local_on_actions.txt', ON)
     wr('events/TFRKPHN_jo_local_events.txt', EV)
     wr('common/scripted_localisation/TFRKPHN_jo_local_scripted_localisation.txt', SL())
-    T = loc(); T.update(base_tips()); T.update(RES); T.update(UNI)
+    T = loc(); T.update(base_tips()); T.update(RES); T.update(UNI); T.update(DUN); T['TFRKPHN_jl_qB'] = '[TFRKPHN_jl_qB_dt]'
     L = ['l_korean:', ' # [안내] 우공 루트 지방선거 3파전 (2026-12-03). Claude 가 쓴 글. tools/jo_local.py 가 만든다. 칩 풍선말 세 개는 원래 글을 TFRKPHN_jl_chip#_base 로 옮겨 두고 덮어쓴다.']
     for k, v in T.items(): L.append(f' {k}:0 "{v}"')
     for k, v in E.items(): L.append(f' tfrkphn.{k}:0 "{y(v) if k.endswith(".d") and "[" not in v else v}"')

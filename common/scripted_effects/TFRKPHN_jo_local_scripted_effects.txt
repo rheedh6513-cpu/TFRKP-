@@ -157,6 +157,26 @@ TFRKPHN_jl_ral = {
 	if = { limit = { check_variable = { TFRKPHN_l6_sel = 3 } } add_to_variable = { TFRKPHN_jl_ral3 = 1 } add_to_variable = { TFRKPHN_jl_t3 = -3 } add_to_variable = { TFRKPHN_l6_v3 = 2 } }
 	TFRKPHN_l6_draw = yes
 }
+# 무소속과 민주당의 단일화 (2026-12-03 사용자 "오세훈 이진숙 박형준이 표가 너무 낮을경우 민주당과 단일화 이벤트, 35퍼 아래면").
+# 선거 20일 전에 한 번 본다. 우공과 단일화하지 않은 자리에서 무소속이 35 아래면 물러나고, 그 표의 7할은 민주당, 3할은 우공으로
+TFRKPHN_jl_dcheck = {
+	set_country_flag = TFRKPHN_jl_dchecked
+	set_variable = { TFRKPHN_jl_dn = 0 }
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_jl_uni_ok1 } check_variable = { TFRKPHN_jl_t1 < 35 } check_variable = { TFRKPHN_jl_t1 > 0.5 } }
+		set_temp_variable = { jl_m = TFRKPHN_jl_t1 } multiply_temp_variable = { jl_m = 0.3 } round_temp_variable = jl_m add_to_variable = { TFRKPHN_l6_v1 = jl_m }
+		set_variable = { TFRKPHN_jl_t1 = 0 } set_country_flag = TFRKPHN_jl_dun1 add_to_variable = { TFRKPHN_jl_dn = 1 }
+	}
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_jl_uni_ok2 } check_variable = { TFRKPHN_jl_t2 < 35 } check_variable = { TFRKPHN_jl_t2 > 0.5 } }
+		set_temp_variable = { jl_m = TFRKPHN_jl_t2 } multiply_temp_variable = { jl_m = 0.3 } round_temp_variable = jl_m add_to_variable = { TFRKPHN_l6_v2 = jl_m }
+		set_variable = { TFRKPHN_jl_t2 = 0 } set_country_flag = TFRKPHN_jl_dun2 add_to_variable = { TFRKPHN_jl_dn = 1 }
+	}
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_jl_uni_ok3 } check_variable = { TFRKPHN_jl_t3 < 35 } check_variable = { TFRKPHN_jl_t3 > 0.5 } }
+		set_temp_variable = { jl_m = TFRKPHN_jl_t3 } multiply_temp_variable = { jl_m = 0.3 } round_temp_variable = jl_m add_to_variable = { TFRKPHN_l6_v3 = jl_m }
+		set_variable = { TFRKPHN_jl_t3 = 0 } set_country_flag = TFRKPHN_jl_dun3 add_to_variable = { TFRKPHN_jl_dn = 1 }
+	}
+	TFRKPHN_l6_draw = yes
+	if = { limit = { check_variable = { TFRKPHN_jl_dn > 0.5 } } country_event = { id = tfrkphn.7419 } }
+}
 # 개표 (날짜가 아니라 남은 날이 0이 되면)
 TFRKPHN_jl_count = {
 	set_country_flag = TFRKPHN_l6_done

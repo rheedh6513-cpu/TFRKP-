@@ -29,6 +29,14 @@ country_event = {	# 단일화 결렬
 	is_triggered_only = yes
 	option = { name = tfrkphn.7408.a }
 }
+country_event = {	# 무소속과 민주당의 단일화 (선거 20일 전)
+	id = tfrkphn.7419
+	title = tfrkphn.7419.t
+	desc = tfrkphn.7419.d
+	picture = GFX_TFRKPHN_le26_6751
+	is_triggered_only = yes
+	option = { name = tfrkphn.7419.a custom_effect_tooltip = TFRKPHN_jl_dun_tt }
+}
 country_event = {
 	id = tfrkphn.7405
 	title = tfrkphn.7405.t
