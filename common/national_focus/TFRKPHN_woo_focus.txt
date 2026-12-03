@@ -294,7 +294,7 @@ focus_tree = {
 		y = 7
 		cost = 1.5	# 패전 루트 0.75배 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_woo_19 }
-		available = { date > 2028.4.1 }
+		available = { date > 2028.4.1 OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_woo_end_tt
