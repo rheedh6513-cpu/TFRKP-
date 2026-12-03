@@ -53,7 +53,7 @@ TFRKPHN_hc_daily = {
 	if = { limit = { check_variable = { TFRKPHN_hc_days < 0.5 } }
 		clr_country_flag = TFRKPHN_hc_on
 		remove_dynamic_modifier = { modifier = TFRKPHN_hc_mod }
-		if = { limit = { check_variable = { TFRKPHN_support_avg > 39.999 } } country_event = { id = tfrkphn.7437 } }
+		if = { limit = { check_variable = { TFRKPHN_support_avg > 39.999 } } country_event = { id = tfrkphn.7439 } }
 		else = { country_event = { id = tfrkphn.7438 } }
 	}
 }

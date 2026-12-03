@@ -135,7 +135,7 @@ TFRKPHN_hc_daily = {
 	if = { limit = { check_variable = { TFRKPHN_hc_days < 0.5 } }
 		clr_country_flag = TFRKPHN_hc_on
 		remove_dynamic_modifier = { modifier = TFRKPHN_hc_mod }
-		if = { limit = { check_variable = { TFRKPHN_support_avg > 39.999 } } country_event = { id = tfrkphn.7437 } }
+		if = { limit = { check_variable = { TFRKPHN_support_avg > 39.999 } } country_event = { id = tfrkphn.7439 } }
 		else = { country_event = { id = tfrkphn.7438 } }
 	}
 }
@@ -241,6 +241,8 @@ V += ev(7435, 'GFX_TFRKPHN_amend_assembly', [
 V += ev(7436, 'GFX_TFRKPHN_hong_press', [
     ('a', f'\t\tadd_political_power = -75\n\t\tcustom_effect_tooltip = TFRKPHN_hc_e3a_tt\n\t\thidden_effect = {{ {sup(3)} }}\n'),
     ('b', '\t\tcustom_effect_tooltip = TFRKPHN_hc_e3b_tt\n')])
+# 페이크를 넘겨도 탄핵: 지지도 40을 지키고 백일을 버티면 자서전 대목이 다시 불거진다 (2026-12-04 사용자 "강제로 100일을 했다치면 돼지발정제 나오게")
+V += ev(7439, 'GFX_TFRKPHN_hong_press', [('a', f'\t\tadd_political_power = -50\n\t\tadd_stability = -0.05\n\t\tcustom_effect_tooltip = TFRKPHN_hc_pig_tt\n\t\thidden_effect = {{ set_country_flag = TFRKPHN_hc_survived set_country_flag = TFRKPHN_hc_pig set_temp_variable = {{ TFRKPHN_support_delta = -10 }} TFRKPHN_support_add_all = yes if = {{ limit = {{ NOT = {{ has_country_flag = TFRKPHN_imp_done }} NOT = {{ has_country_flag = TFRKPHN_imp_ready }} }} set_country_flag = TFRKPHN_imp_ready clr_country_flag = TFRKPHN_imp_on country_event = {{ id = tfrkphn.7023 days = 7 }} }} }}\n')])
 V += ev(7437, 'GFX_TFRKPHN_cabinet', [('a', f'\t\tadd_political_power = 50\n\t\tcustom_effect_tooltip = TFRKPHN_hc_held_tt\n\t\thidden_effect = {{ set_country_flag = TFRKPHN_hc_survived if = {{ limit = {{ NOT = {{ has_country_flag = TFRKPHN_imp_done }} NOT = {{ has_country_flag = TFRKPHN_imp_ready }} }} set_country_flag = TFRKPHN_imp_ready clr_country_flag = TFRKPHN_imp_on country_event = {{ id = tfrkphn.7023 days = 7 }} }} }}\n')])
 V += ev(7438, 'GFX_TFRKPHN_imp_gavel', [('a', f'\t\tadd_stability = -0.05\n\t\tadd_dynamic_modifier = {{ modifier = TFRKPHN_hc_scar days = 365 }}\n\t\tcustom_effect_tooltip = TFRKPHN_hc_fail_tt\n\t\thidden_effect = {{ set_country_flag = TFRKPHN_hc_failed if = {{ limit = {{ NOT = {{ has_country_flag = TFRKPHN_imp_done }} NOT = {{ has_country_flag = TFRKPHN_imp_ready }} }} set_country_flag = TFRKPHN_imp_ready clr_country_flag = TFRKPHN_imp_on country_event = {{ id = tfrkphn.7023 days = 7 }} }} }}\n')])
 V = V.replace('if = { NOT = { has_country_flag = TFRKPHN_imp_on } } ', '')
