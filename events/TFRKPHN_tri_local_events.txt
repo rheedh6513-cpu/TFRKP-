@@ -1,5 +1,34 @@
 # [안내] 제3지대 루트 지방선거 개표 (7406). tools/tri_local.py 가 만든다. 글은 Claude 가 씀.
 add_namespace = tfrkphn
+country_event = {	# 단일화 제안 (상황실이 열리고 28일 뒤)
+	id = tfrkphn.7409
+	title = tfrkphn.7409.t
+	desc = tfrkphn.7409.d
+	picture = GFX_TFRKPHN_le26_6751
+	is_triggered_only = yes
+	trigger = { has_country_flag = TFRKPHN_l6_tri NOT = { has_country_flag = TFRKPHN_l6_done } }
+	option = {
+		name = tfrkphn.7409.a
+		custom_effect_tooltip = TFRKPHN_jt_uni_d_tt
+		hidden_effect = { TFRKPHN_jt_uni_d = yes set_country_flag = TFRKPHN_jt_uni_dem }
+		add_stability = -0.01
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = tfrkphn.7409.b
+		trigger = { NOT = { has_focus_tree = TFRKPHN_sim_tree } }
+		custom_effect_tooltip = TFRKPHN_jt_uni_p_tt
+		hidden_effect = { TFRKPHN_jt_uni_p = yes set_country_flag = TFRKPHN_jt_uni_ppp }
+		add_stability = -0.01
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = tfrkphn.7409.c
+		add_political_power = 30
+		add_stability = 0.02
+		ai_chance = { factor = 1 }
+	}
+}
 country_event = {
 	id = tfrkphn.7406
 	title = tfrkphn.7406.t

@@ -129,22 +129,22 @@ TFRKPHN_jl_uni = {
 	if = { limit = { check_variable = { TFRKPHN_l6_sel = 1 } }
 		set_variable = { TFRKPHN_jl_uni1 = 1 }
 		random_list = {
-			60 = { set_temp_variable = { jl_m = TFRKPHN_jl_t1 } multiply_temp_variable = { jl_m = 0.6 } round_temp_variable = jl_m add_to_variable = { TFRKPHN_l6_v1 = jl_m } subtract_from_variable = { TFRKPHN_jl_t1 = jl_m } set_country_flag = TFRKPHN_jl_uni_ok1 custom_effect_tooltip = TFRKPHN_jl_uni_ok_tt }
-			40 = { add_to_variable = { TFRKPHN_jl_t1 = 2 } add_to_variable = { TFRKPHN_l6_v1 = -1 } custom_effect_tooltip = TFRKPHN_jl_uni_fail_tt }
+			60 = { set_temp_variable = { jl_m = TFRKPHN_jl_t1 } multiply_temp_variable = { jl_m = 0.6 } round_temp_variable = jl_m add_to_variable = { TFRKPHN_l6_v1 = jl_m } subtract_from_variable = { TFRKPHN_jl_t1 = jl_m } set_country_flag = TFRKPHN_jl_uni_ok1 custom_effect_tooltip = TFRKPHN_jl_uni_ok_tt set_variable = { TFRKPHN_jl_useat = 1 } country_event = tfrkphn.7407 }
+			40 = { add_to_variable = { TFRKPHN_jl_t1 = 2 } add_to_variable = { TFRKPHN_l6_v1 = -1 } custom_effect_tooltip = TFRKPHN_jl_uni_fail_tt set_variable = { TFRKPHN_jl_useat = 1 } country_event = tfrkphn.7408 }
 		}
 	}
 	if = { limit = { check_variable = { TFRKPHN_l6_sel = 2 } }
 		set_variable = { TFRKPHN_jl_uni2 = 1 }
 		random_list = {
-			60 = { set_temp_variable = { jl_m = TFRKPHN_jl_t2 } multiply_temp_variable = { jl_m = 0.6 } round_temp_variable = jl_m add_to_variable = { TFRKPHN_l6_v2 = jl_m } subtract_from_variable = { TFRKPHN_jl_t2 = jl_m } set_country_flag = TFRKPHN_jl_uni_ok2 custom_effect_tooltip = TFRKPHN_jl_uni_ok_tt }
-			40 = { add_to_variable = { TFRKPHN_jl_t2 = 2 } add_to_variable = { TFRKPHN_l6_v2 = -1 } custom_effect_tooltip = TFRKPHN_jl_uni_fail_tt }
+			60 = { set_temp_variable = { jl_m = TFRKPHN_jl_t2 } multiply_temp_variable = { jl_m = 0.6 } round_temp_variable = jl_m add_to_variable = { TFRKPHN_l6_v2 = jl_m } subtract_from_variable = { TFRKPHN_jl_t2 = jl_m } set_country_flag = TFRKPHN_jl_uni_ok2 custom_effect_tooltip = TFRKPHN_jl_uni_ok_tt set_variable = { TFRKPHN_jl_useat = 2 } country_event = tfrkphn.7407 }
+			40 = { add_to_variable = { TFRKPHN_jl_t2 = 2 } add_to_variable = { TFRKPHN_l6_v2 = -1 } custom_effect_tooltip = TFRKPHN_jl_uni_fail_tt set_variable = { TFRKPHN_jl_useat = 2 } country_event = tfrkphn.7408 }
 		}
 	}
 	if = { limit = { check_variable = { TFRKPHN_l6_sel = 3 } }
 		set_variable = { TFRKPHN_jl_uni3 = 1 }
 		random_list = {
-			60 = { set_temp_variable = { jl_m = TFRKPHN_jl_t3 } multiply_temp_variable = { jl_m = 0.6 } round_temp_variable = jl_m add_to_variable = { TFRKPHN_l6_v3 = jl_m } subtract_from_variable = { TFRKPHN_jl_t3 = jl_m } set_country_flag = TFRKPHN_jl_uni_ok3 custom_effect_tooltip = TFRKPHN_jl_uni_ok_tt }
-			40 = { add_to_variable = { TFRKPHN_jl_t3 = 2 } add_to_variable = { TFRKPHN_l6_v3 = -1 } custom_effect_tooltip = TFRKPHN_jl_uni_fail_tt }
+			60 = { set_temp_variable = { jl_m = TFRKPHN_jl_t3 } multiply_temp_variable = { jl_m = 0.6 } round_temp_variable = jl_m add_to_variable = { TFRKPHN_l6_v3 = jl_m } subtract_from_variable = { TFRKPHN_jl_t3 = jl_m } set_country_flag = TFRKPHN_jl_uni_ok3 custom_effect_tooltip = TFRKPHN_jl_uni_ok_tt set_variable = { TFRKPHN_jl_useat = 3 } country_event = tfrkphn.7407 }
+			40 = { add_to_variable = { TFRKPHN_jl_t3 = 2 } add_to_variable = { TFRKPHN_l6_v3 = -1 } custom_effect_tooltip = TFRKPHN_jl_uni_fail_tt set_variable = { TFRKPHN_jl_useat = 3 } country_event = tfrkphn.7408 }
 		}
 	}
 	TFRKPHN_l6_draw = yes

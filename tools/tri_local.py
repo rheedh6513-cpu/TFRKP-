@@ -194,6 +194,40 @@ TFRKPHN_jt_setup = {
 	set_variable = {{ TFRKPHN_l6_n{n} = 0 }}
 ''') + '''	set_variable = { TFRKPHN_l6_v5 = TFRKPHN_l6_v14 } set_variable = { TFRKPHN_jt_t5 = TFRKPHN_jt_t14 }
 	TFRKPHN_l6_draw = yes
+	country_event = { id = tfrkphn.7409 days = 28 }	# 단일화 제안
+}
+# 단일화: 민주당과 (반국민의힘). 국민의힘 우위 지역의 3파전(민주당이 없는 곳)은 빼고, 연합과 민주당 가운데 약한 쪽이 물러난다. 물러난 쪽 표의 7할은 남은 후보, 3할은 국민의힘으로
+TFRKPHN_jt_uni_d = {
+	set_variable = { TFRKPHN_jt_uout = 0 }
+''' + per_seat(lambda n: f'''	if = {{ limit = {{ NOT = {{ has_country_flag = TFRKPHN_jt_cons{n} }} }}
+		set_temp_variable = {{ jt_o = 100 }} subtract_from_temp_variable = {{ jt_o = TFRKPHN_l6_v{n} }} subtract_from_temp_variable = {{ jt_o = TFRKPHN_jt_t{n} }}
+		if = {{ limit = {{ check_variable = {{ TFRKPHN_l6_v{n} > jt_o }} }}
+			set_temp_variable = {{ jt_x = jt_o }} multiply_temp_variable = {{ jt_x = 0.7 }} add_to_variable = {{ TFRKPHN_l6_v{n} = jt_x }}
+			set_temp_variable = {{ jt_x = jt_o }} multiply_temp_variable = {{ jt_x = 0.3 }} add_to_variable = {{ TFRKPHN_jt_t{n} = jt_x }}
+		}}
+		else = {{
+			set_temp_variable = {{ jt_x = TFRKPHN_l6_v{n} }} multiply_temp_variable = {{ jt_x = 0.3 }} add_to_variable = {{ TFRKPHN_jt_t{n} = jt_x }}
+			set_variable = {{ TFRKPHN_l6_v{n} = 0 }} add_to_variable = {{ TFRKPHN_jt_uout = 1 }}
+		}}
+		round_variable = TFRKPHN_l6_v{n} round_variable = TFRKPHN_jt_t{n}
+	}}
+''') + '''	set_variable = { TFRKPHN_l6_v5 = TFRKPHN_l6_v14 }
+	TFRKPHN_l6_draw = yes
+}
+# 단일화: 국민의힘과 (반민주당, 안철수 줄기만). 연합과 국민의힘 가운데 약한 쪽이 물러난다
+TFRKPHN_jt_uni_p = {
+	set_variable = { TFRKPHN_jt_uout = 0 }
+''' + per_seat(lambda n: f'''	if = {{ limit = {{ check_variable = {{ TFRKPHN_l6_v{n} > TFRKPHN_jt_t{n} }} }}
+		set_temp_variable = {{ jt_x = TFRKPHN_jt_t{n} }} multiply_temp_variable = {{ jt_x = 0.7 }} add_to_variable = {{ TFRKPHN_l6_v{n} = jt_x }}
+		set_variable = {{ TFRKPHN_jt_t{n} = 0 }}
+	}}
+	else = {{
+		set_temp_variable = {{ jt_x = TFRKPHN_l6_v{n} }} multiply_temp_variable = {{ jt_x = 0.7 }} add_to_variable = {{ TFRKPHN_jt_t{n} = jt_x }}
+		set_variable = {{ TFRKPHN_l6_v{n} = 0 }} add_to_variable = {{ TFRKPHN_jt_uout = 1 }}
+	}}
+	round_variable = TFRKPHN_l6_v{n} round_variable = TFRKPHN_jt_t{n}
+''') + '''	set_variable = { TFRKPHN_l6_v5 = TFRKPHN_l6_v14 } set_variable = { TFRKPHN_jt_t5 = TFRKPHN_jt_t14 }
+	TFRKPHN_l6_draw = yes
 }
 # 기존 계산(TFRKPHN_l6_draw) 끝에 불린다: 열여섯 곳의 땅 색, 띠 색, 판세 수를 다시 셈한다
 TFRKPHN_jt_draw = {
@@ -268,6 +302,35 @@ on_actions = {
 
 EV = '''# [안내] 제3지대 루트 지방선거 개표 (7406). tools/tri_local.py 가 만든다. 글은 Claude 가 씀.
 add_namespace = tfrkphn
+country_event = {	# 단일화 제안 (상황실이 열리고 28일 뒤)
+	id = tfrkphn.7409
+	title = tfrkphn.7409.t
+	desc = tfrkphn.7409.d
+	picture = GFX_TFRKPHN_le26_6751
+	is_triggered_only = yes
+	trigger = { has_country_flag = TFRKPHN_l6_tri NOT = { has_country_flag = TFRKPHN_l6_done } }
+	option = {
+		name = tfrkphn.7409.a
+		custom_effect_tooltip = TFRKPHN_jt_uni_d_tt
+		hidden_effect = { TFRKPHN_jt_uni_d = yes set_country_flag = TFRKPHN_jt_uni_dem }
+		add_stability = -0.01
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = tfrkphn.7409.b
+		trigger = { NOT = { has_focus_tree = TFRKPHN_sim_tree } }
+		custom_effect_tooltip = TFRKPHN_jt_uni_p_tt
+		hidden_effect = { TFRKPHN_jt_uni_p = yes set_country_flag = TFRKPHN_jt_uni_ppp }
+		add_stability = -0.01
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = tfrkphn.7409.c
+		add_political_power = 30
+		add_stability = 0.02
+		ai_chance = { factor = 1 }
+	}
+}
 country_event = {
 	id = tfrkphn.7406
 	title = tfrkphn.7406.t
@@ -362,6 +425,13 @@ def loc():
     T['TFRKPHN_jt_res_mid'] = '연합은 몇 곳을 가져갔지만 지도의 대부분은 여전히 두 거대 정당의 색이었다. 그래도 양당이 번갈아 이기던 자리 몇 곳에 주황색이 박혔다.'
     T['TFRKPHN_jt_res_low'] = '연합은 거의 이기지 못했다. 집권 연합의 이름으로 치른 첫 지방선거에서 표는 다시 두 거대 정당으로 돌아갔다. 연합 후보들은 대부분 셋째에 머물렀다.'
     T['tfrkphn.7406.a'] = '셋째 색은 지워지지 않았다.'
+    T['tfrkphn.7409.t'] = '세 가지 발표문'
+    T['tfrkphn.7409.d'] = '선거를 한 달 앞두고 국회 의원회관의 한 사무실로 전화가 왔다. 민주당 사무총장이었다. 용건은 짧았다. 열여섯 곳 가운데 연합과 민주당이 표를 나눠 국민의힘에 자리를 내주게 생긴 곳이 여럿이라는 것이었다. 한 줄로 서자는 이야기였다.\\n\\n같은 주에 국민의힘 쪽에서도 다른 셈법을 들고 찾아온 사람이 있었다. 민주당을 막으려면 이번만큼은 손을 잡자는 것이었다.\\n\\n연합 상황실의 반응은 갈렸다. 한쪽은 지방 권력을 나눠 받는 것도 연합의 성과라고 했고, 다른 쪽은 제3지대가 어느 한쪽과 손을 잡는 순간 더는 제3지대가 아니라고 했다. 셈도 간단하지 않았다. 어느 쪽과 손을 잡든 연합이 더 약한 자리에서는 연합 후보가 물러나야 했다. 이미 현수막을 걸고 명함을 찍은 후보들이었다.\\n\\n연합 안에서도 셈은 달랐다. 정의당 출신 후보들은 민주당과 손잡는 쪽을, 국민의당 출신 후보들은 국민의힘과 손잡는 쪽을 조용히 바랐다. 같은 연합의 두 날개가 서로 다른 전화를 기다리고 있었다.\\n\\n대통령은 상황실 회의에서 지도 위의 주황 스티커를 한참 보았다. 스티커는 아직 몇 장 되지 않았다.\\n\\n그날 밤 연합 대변인실은 발표문 세 가지를 모두 써 두었다. 막내 행정관이 세 장을 나란히 출력해 상황실장 책상에 올렸고, 상황실장은 셋 가운데 하나만 남기고 나머지 두 장을 파쇄기에 넣었다.'
+    T['tfrkphn.7409.a'] = '민주당과 한 줄로 선다.'
+    T['tfrkphn.7409.b'] = '국민의힘과 한 줄로 선다.'
+    T['tfrkphn.7409.c'] = '셋이 끝까지 간다.'
+    T['TFRKPHN_jt_uni_d_tt'] = '연합과 민주당이 맞서는 자리마다 약한 쪽이 물러납니다 (국민의힘 우위 지역의 3파전은 빼고).\\n물러난 쪽 표의 §G7할§!은 남은 후보에게, §R3할§!은 국민의힘으로 갑니다.\\n연합이 약한 자리에서는 §R연합 후보가 물러납니다§!.'
+    T['TFRKPHN_jt_uni_p_tt'] = '연합과 국민의힘 가운데 약한 쪽이 자리마다 물러납니다.\\n물러난 쪽 표의 §G7할§!은 남은 후보에게, §R3할§!은 민주당으로 갑니다.\\n연합이 약한 자리에서는 §R연합 후보가 물러납니다§!.'
     return T
 
 def SL2():

@@ -229,8 +229,8 @@ TFRKPHN_jl_uni = {
 ''' + ''.join(f'''	if = {{ limit = {{ check_variable = {{ TFRKPHN_l6_sel = {n} }} }}
 		set_variable = {{ TFRKPHN_jl_uni{n} = 1 }}
 		random_list = {{
-			60 = {{ set_temp_variable = {{ jl_m = TFRKPHN_jl_t{n} }} multiply_temp_variable = {{ jl_m = 0.6 }} round_temp_variable = jl_m add_to_variable = {{ TFRKPHN_l6_v{n} = jl_m }} subtract_from_variable = {{ TFRKPHN_jl_t{n} = jl_m }} set_country_flag = TFRKPHN_jl_uni_ok{n} custom_effect_tooltip = TFRKPHN_jl_uni_ok_tt }}
-			40 = {{ add_to_variable = {{ TFRKPHN_jl_t{n} = 2 }} add_to_variable = {{ TFRKPHN_l6_v{n} = -1 }} custom_effect_tooltip = TFRKPHN_jl_uni_fail_tt }}
+			60 = {{ set_temp_variable = {{ jl_m = TFRKPHN_jl_t{n} }} multiply_temp_variable = {{ jl_m = 0.6 }} round_temp_variable = jl_m add_to_variable = {{ TFRKPHN_l6_v{n} = jl_m }} subtract_from_variable = {{ TFRKPHN_jl_t{n} = jl_m }} set_country_flag = TFRKPHN_jl_uni_ok{n} custom_effect_tooltip = TFRKPHN_jl_uni_ok_tt set_variable = {{ TFRKPHN_jl_useat = {n} }} country_event = tfrkphn.7407 }}
+			40 = {{ add_to_variable = {{ TFRKPHN_jl_t{n} = 2 }} add_to_variable = {{ TFRKPHN_l6_v{n} = -1 }} custom_effect_tooltip = TFRKPHN_jl_uni_fail_tt set_variable = {{ TFRKPHN_jl_useat = {n} }} country_event = tfrkphn.7408 }}
 		}}
 	}}
 ''' for n in (1, 2, 3)) + '''	TFRKPHN_l6_draw = yes
@@ -281,6 +281,22 @@ country_event = {
 		hidden_effect = { TFRKPHN_jl_start = yes }
 	}
 }
+country_event = {	# 단일화 성사 (단일화 협상 단추)
+	id = tfrkphn.7407
+	title = tfrkphn.7407.t
+	desc = tfrkphn.7407.d
+	picture = GFX_TFRKPHN_le26_6751
+	is_triggered_only = yes
+	option = { name = tfrkphn.7407.a }
+}
+country_event = {	# 단일화 결렬
+	id = tfrkphn.7408
+	title = tfrkphn.7408.t
+	desc = tfrkphn.7408.d
+	picture = GFX_TFRKPHN_le26_6751
+	is_triggered_only = yes
+	option = { name = tfrkphn.7408.a }
+}
 country_event = {
 	id = tfrkphn.7405
 	title = tfrkphn.7405.t
@@ -320,6 +336,8 @@ def SL():
     s += dt('TFRKPHN_jl_capt_dt', [('check_variable = { TFRKPHN_jl_st > TFRKPHN_jl_sv } check_variable = { TFRKPHN_jl_st > TFRKPHN_jl_so }', 'TFRKPHN_jl_capt_t'),
                                     ('check_variable = { TFRKPHN_jl_so > TFRKPHN_jl_sv } check_variable = { TFRKPHN_jl_sum > 50 }', 'TFRKPHN_jl_capt_split'),
                                     ('check_variable = { TFRKPHN_jl_so > TFRKPHN_jl_sv }', 'TFRKPHN_jl_capt_o')], 'TFRKPHN_jl_capt_g')
+    s += dt('TFRKPHN_jl_uok_dt', [(f'check_variable = {{ TFRKPHN_jl_useat = {n} }}', f'TFRKPHN_jl_uok{n}') for n in (1, 2)], 'TFRKPHN_jl_uok3')
+    s += dt('TFRKPHN_jl_ufail_dt', [(f'check_variable = {{ TFRKPHN_jl_useat = {n} }}', f'TFRKPHN_jl_ufail{n}') for n in (1, 2)], 'TFRKPHN_jl_ufail3')
     for n in (1, 2, 3):
         s += dt(f'TFRKPHN_jl_chip{n}_dt', [('has_country_flag = TFRKPHN_l6_jo', f'TFRKPHN_jl_chip{n}_jo')], f'TFRKPHN_jl_chip{n}_base')
         s += dt(f'TFRKPHN_jl_res{n}_dt', [(f'has_country_flag = TFRKPHN_jl_w{n}_g', f'TFRKPHN_jl_res{n}_g'), (f'has_country_flag = TFRKPHN_jl_w{n}_t', f'TFRKPHN_jl_res{n}_t')], f'TFRKPHN_jl_res{n}_o')
@@ -397,6 +415,20 @@ E['7404.a'] = '세 곳을 이기면 나라를 이긴다.'
 E['7405.t'] = '개표 방송'
 E['7405.d'] = '개표 방송은 새벽 두 시까지 이어졌다. 출구조사가 나오는 순간 여당 상황실은 조용했다. 날이 밝을 무렵 화면 아래 숫자가 멈췄다. 열여섯 곳 가운데 여당 [?TFRKPHN_jl_wg|0]곳, 야당 [?TFRKPHN_jl_wo|0]곳, 무소속 [?TFRKPHN_jl_wt|0]곳.\\n\\n[TFRKPHN_jl_res1_dt][TFRKPHN_jl_res2_dt][TFRKPHN_jl_res3_dt]대통령은 개표가 끝날 때까지 상황실을 떠나지 않았다. 마지막 결과가 뜨자 그는 지도 위의 세 곳을 한 번씩 손가락으로 짚고, 불을 끄라고 했다.'
 E['7405.a'] = '표는 셌다. 이제 나라를 센다.'
+E['7407.t'] = '소수점 첫째 자리'
+E['7407.d'] = '여의도의 한 호텔 회의실에서 두 캠프 실무자가 마주 앉은 것은 밤 열한 시였다. 탁자 위에는 여론조사 회사 세 곳의 결과지와 식은 커피가 놓여 있었다. 방식은 하루 만에 정해졌다. 휴대전화 여론조사 두 곳의 평균을 내고, 소수점 첫째 자리까지 본다. 진 쪽이 물러난다.\\n\\n[TFRKPHN_jl_uok_dt]\\n\\n그날 오후부터 물러난 후보의 선거 사무소 앞에서는 현수막을 떼는 작업이 시작됐다. 사다리를 잡고 있던 자원봉사자 하나는 현수막을 접다가, 후보 얼굴이 안쪽으로 가게 다시 접었다. 사무소 안에는 다 돌리지 못한 명함 상자가 쌓여 있었다. 여당 캠프는 물러난 후보의 공약 가운데 세 가지를 그대로 받겠다고 발표했다.\\n\\n여당 상황실에서는 박수가 나왔지만 오래가지 않았다. 물러난 후보의 지지자 가운데 상당수는 여당 후보에게 오지 않을 것이라는 분석이 같은 날 밤 올라왔다. 협상장을 나서던 실무자 하나는 결과지를 접어 주머니에 넣었다. 두 후보의 차이는 소수점 첫째 자리에서 갈렸다.'
+E['7407.a'] = '보수는 하나다.'
+E['7408.t'] = '문항 하나'
+E['7408.d'] = '협상은 사흘째 새벽에 깨졌다. 쟁점은 여론조사 문항 하나였다. 보수 단일 후보로 누가 적합한지를 물을지, 야당 후보와 맞붙으면 누가 이기는지를 물을지. 앞의 문항은 여당 후보에게, 뒤의 문항은 무소속 후보에게 유리했다. 두 캠프는 사흘 동안 그 한 줄을 두고 열한 번 문안을 바꿨다.\\n\\n[TFRKPHN_jl_ufail_dt]\\n\\n이튿날 아침 보수 성향 신문 두 곳이 같은 제목의 사설을 실었다. 이대로면 진다. 사설은 어느 쪽에 물러나라고 하지 않았다. 두 캠프는 각자 그 사설을 자기 쪽 단체 대화방에 올렸다.\\n\\n결렬 소식이 나간 뒤 야당 후보 캠프의 단체 대화방에는 웃는 얼굴 그림이 줄줄이 올라왔다. 여당 상황실장은 그날 오후 협상 실무자를 불러 문안 열한 개를 모두 출력해 오라고 했다. 실무자는 열두 번째 문안도 함께 가져왔다. 아무도 꺼내 보지 않은 안이었다.'
+E['7408.a'] = '셋이 끝까지 간다.'
+UNI = {
+    'TFRKPHN_jl_uok1': '서울에서는 무소속 현직 시장이 물러났다. 그는 짧은 회견에서 보수가 갈라져 서울을 내줄 수는 없다고 밝히고 김문수 후보와 손을 맞잡았다. 사진 기자들이 손을 한 번 더 들어 달라고 했지만, 시장은 손을 한 번만 들었다.',
+    'TFRKPHN_jl_uok2': '부산에서는 무소속 현직 시장이 물러났다. 사퇴 회견은 오 분 만에 끝났고, 그는 서병수 후보의 이름을 한 번만 불렀다. 그날 저녁 두 캠프 사람들이 해운대의 한 횟집에서 처음으로 같은 상에 앉았다.',
+    'TFRKPHN_jl_uok3': '대구에서는 무소속 후보가 물러났다. 더 강한 보수를 내걸었던 그는 유영하 후보의 손을 들어 주었고, 그 장면은 달성의 사저 앞을 비추던 유튜브 생중계로 그대로 나갔다.',
+    'TFRKPHN_jl_ufail1': '서울의 무소속 현직 시장 캠프는 협상장을 나오자마자 완주를 선언하는 회견을 열었다. 같은 시각 김문수 캠프는 구로에서 지지자 집회를 열었다. 두 회견장은 지하철로 네 정거장 떨어져 있었다.',
+    'TFRKPHN_jl_ufail2': '부산의 무소속 현직 시장 캠프는 완주를 선언했다. 서병수 캠프는 협상 결렬의 책임을 상대에게 돌리는 보도자료를 냈고, 한 시간 뒤 상대 캠프도 같은 형식의 보도자료를 냈다.',
+    'TFRKPHN_jl_ufail3': '대구의 무소속 후보 캠프는 완주를 선언했다. 그날 밤 유영하 캠프와 무소속 캠프의 지지자들이 서문시장 앞에서 마주쳤고, 경찰이 두 집회 사이에 줄을 쳤다.',
+}
 RES = {
     'TFRKPHN_jl_res1_g': '서울에서는 김문수가 이겼다. 무소속 현직 시장이 보수 표를 갈랐지만 끝내 여당 후보를 넘지 못했다. 구로의 선거 사무소에서 그는 한참 동안 개표 화면 앞에 서 있었다.\\n\\n',
     'TFRKPHN_jl_res1_t': '서울에서는 무소속 현직 시장이 다시 이겼다. 여당 후보는 셋째였다. 당선 소감에서 시장은 여당의 이름을 한 번도 부르지 않았다.\\n\\n',
@@ -488,7 +520,7 @@ if __name__ == '__main__':
     wr('common/on_actions/TFRKPHN_jo_local_on_actions.txt', ON)
     wr('events/TFRKPHN_jo_local_events.txt', EV)
     wr('common/scripted_localisation/TFRKPHN_jo_local_scripted_localisation.txt', SL())
-    T = loc(); T.update(base_tips()); T.update(RES)
+    T = loc(); T.update(base_tips()); T.update(RES); T.update(UNI)
     L = ['l_korean:', ' # [안내] 우공 루트 지방선거 3파전 (2026-12-03). Claude 가 쓴 글. tools/jo_local.py 가 만든다. 칩 풍선말 세 개는 원래 글을 TFRKPHN_jl_chip#_base 로 옮겨 두고 덮어쓴다.']
     for k, v in T.items(): L.append(f' {k}:0 "{v}"')
     for k, v in E.items(): L.append(f' tfrkphn.{k}:0 "{y(v) if k.endswith(".d") and "[" not in v else v}"')

@@ -13,6 +13,22 @@ country_event = {
 		hidden_effect = { TFRKPHN_jl_start = yes }
 	}
 }
+country_event = {	# 단일화 성사 (단일화 협상 단추)
+	id = tfrkphn.7407
+	title = tfrkphn.7407.t
+	desc = tfrkphn.7407.d
+	picture = GFX_TFRKPHN_le26_6751
+	is_triggered_only = yes
+	option = { name = tfrkphn.7407.a }
+}
+country_event = {	# 단일화 결렬
+	id = tfrkphn.7408
+	title = tfrkphn.7408.t
+	desc = tfrkphn.7408.d
+	picture = GFX_TFRKPHN_le26_6751
+	is_triggered_only = yes
+	option = { name = tfrkphn.7408.a }
+}
 country_event = {
 	id = tfrkphn.7405
 	title = tfrkphn.7405.t
