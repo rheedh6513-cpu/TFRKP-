@@ -135,7 +135,9 @@ country_event = {	# 물려받은 성적표: 권한대행이 들어서고 보름 
 		else = {
 			custom_effect_tooltip = TFRKPHN_cho_rec_kmu_tt
 			hidden_effect = {
-				if = { limit = { check_variable = { TFRKPHN_cho_rec > 2.5 } } add_stability = 0.06 }
+				if = { limit = { check_variable = { TFRKPHN_cho_rec > 4.5 } } add_stability = 0.10 }
+				else_if = { limit = { check_variable = { TFRKPHN_cho_rec > 3.5 } } add_stability = 0.08 }
+				else_if = { limit = { check_variable = { TFRKPHN_cho_rec > 2.5 } } add_stability = 0.06 }
 				else_if = { limit = { check_variable = { TFRKPHN_cho_rec > 1.5 } } add_stability = 0.04 }
 				else = { add_stability = 0.02 }
 			}
@@ -144,10 +146,94 @@ country_event = {	# 물려받은 성적표: 권한대행이 들어서고 보름 
 }
 '''
 
+# 반중으로 국민 통합 (사용자 2026-12-03 14시 31분: "중국에게 패전했으니 강력한 반중으로 국민통합도")
+MARK2 = '# cho_legit2'
+FOC2 = '''	focus = {	''' + MARK2 + ''' 해협을 잊지 않는다
+		id = TFRKPHN_cho_s4
+		allow_branch = { has_country_flag = TFRKPHN_cho_shell_fired }
+		icon = GFX_goal_generic_national_unity
+		x = 18
+		y = 7
+		cost = 9
+		prerequisite = { focus = TFRKPHN_cho_12 }
+		available = { NOT = { has_completed_focus = TFRKPHN_cho_20 } }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 25
+			custom_effect_tooltip = TFRKPHN_cho_s4_tt
+			hidden_effect = { country_event = { id = tfrkphn.7399 days = 5 } }
+		}
+	}
+	focus = {	''' + MARK2 + ''' 중국 없는 공급망
+		id = TFRKPHN_cho_s5
+		allow_branch = { has_country_flag = TFRKPHN_cho_shell_fired }
+		icon = GFX_goal_generic_trade
+		x = 18
+		y = 8
+		cost = 9
+		prerequisite = { focus = TFRKPHN_cho_s4 }
+		available = { NOT = { has_completed_focus = TFRKPHN_cho_20 } }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_cho_s5_tt
+			hidden_effect = { country_event = { id = tfrkphn.7400 days = 5 } }
+		}
+	}
+'''
+IDEA = '''# [안내] 해협의 날 (조원진 정부, 반중 국민 통합). tools/cho_legit.py 가 만든다. 값은 임시.
+ideas = {
+	country = {
+		TFRKPHN_cho_strait = {
+			picture = TFRKP_placehold_idea
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				war_support_factor = 0.08
+				political_power_factor = 0.05
+			}
+		}
+	}
+}
+'''
+EV2 = '''country_event = {
+	id = tfrkphn.7399
+	title = tfrkphn.7399.t
+	desc = tfrkphn.7399.d
+	picture = GFX_TFRKPHN_ph_7283
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7399.a
+		add_ideas = TFRKPHN_cho_strait
+''' + CR(10) + REC(4) + '''	}
+}
+country_event = {
+	id = tfrkphn.7400
+	title = tfrkphn.7400.t
+	desc = tfrkphn.7400.d
+	picture = GFX_TFRKPHN_ph_7274
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7400.a
+		add_stability = 0.02
+		set_temp_variable = { industrial_development_var_temp = 0.03 }
+		add_industrial_development = yes
+		random_owned_controlled_state = {
+			limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = no } }
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+''' + CR(5) + REC(5) + '''	}
+}
+'''
+
+EV = EV + EV2
+
 SL = '''# [안내] 7398 성적표의 문단 셋: 조원진이 해낸 일만 나온다. tools/cho_legit.py 가 만든다.
 defined_text = { name = TFRKPHN_cho_rec_l1 text = { trigger = { has_country_flag = TFRKPHN_cho_rec1 } localization_key = TFRKPHN_cho_rec_p1 } text = { localization_key = TFRKPHN_empty_rec } }
 defined_text = { name = TFRKPHN_cho_rec_l2 text = { trigger = { has_country_flag = TFRKPHN_cho_rec2 } localization_key = TFRKPHN_cho_rec_p2 } text = { localization_key = TFRKPHN_empty_rec } }
 defined_text = { name = TFRKPHN_cho_rec_l3 text = { trigger = { has_country_flag = TFRKPHN_cho_rec3 } localization_key = TFRKPHN_cho_rec_p3 } text = { localization_key = TFRKPHN_empty_rec } }
+defined_text = { name = TFRKPHN_cho_rec_l4 text = { trigger = { has_country_flag = TFRKPHN_cho_rec4 } localization_key = TFRKPHN_cho_rec_p4 } text = { localization_key = TFRKPHN_empty_rec } }
+defined_text = { name = TFRKPHN_cho_rec_l5 text = { trigger = { has_country_flag = TFRKPHN_cho_rec5 } localization_key = TFRKPHN_cho_rec_p5 } text = { localization_key = TFRKPHN_empty_rec } }
 '''
 
 T = {}
@@ -160,7 +246,7 @@ T['TFRKPHN_cho_s3_desc'] = '안보가 서야 돈이 돌아옵니다. 미뤄 둔 
 T['TFRKPHN_cho_s1_tt'] = '북쪽의 도발이 온다. §Y응징§!의 결과는 §Y조원진 정부의 성적표§!에 남습니다.'
 T['TFRKPHN_cho_s2_tt'] = '방첩 수사의 결과는 §Y조원진 정부의 성적표§!에 남습니다.'
 T['TFRKPHN_cho_s3_tt'] = '§G민간 공장 2개§!, §G산업 발전도 +0.05§!. 성장의 결과는 §Y조원진 정부의 성적표§!에 남습니다.'
-T['TFRKPHN_cho_rec_tt'] = '§Y조원진 정부의 성적표§!에 한 줄이 더해집니다. 후계자는 한 줄마다 김진태라면 §G실제 민심 +4§!, 김문수라면 §G안정도 +2%§!를 물려받습니다.'
+T['TFRKPHN_cho_rec_tt'] = '§Y조원진 정부의 성적표§!에 한 줄이 더해집니다. 후계자는 한 줄마다 김진태라면 §G실제 민심 +4§!, 김문수라면 §G안정도 +2%§!를 물려받습니다. (최대 다섯 줄)'
 T['TFRKPHN_cho_cr10_tt'] = '광장 열기 §G+10§!'
 T['TFRKPHN_cho_cr5_tt'] = '광장 열기 §G+5§!'
 T['TFRKPHN_cho_rec_kjt_tt'] = '성적표 한 줄마다 실제 민심 §G+4§!, 발표 지지율 §G+2§!'
@@ -211,11 +297,48 @@ E['7397.d'] = '''한국은행이 분기 경제 성장률을 발표하는 날 아
 E['7397.a'] = '안보가 서야 돈이 돌아온다.'
 
 E['7398.t'] = '물려받은 것'
-E['7398.d'] = '''여당 중앙당사 4층 여론분석실에서 연구원 둘이 밤늦게 표를 만들고 있었다. 권한대행이 들어선 지 보름째였다. 질문은 하나였다. 국회를 쏜 정부의 당을, 사람들은 왜 아직 찍겠다고 하는가.\\n\\n[TFRKPHN_cho_rec_l1][TFRKPHN_cho_rec_l2][TFRKPHN_cho_rec_l3]연구원들은 표 아래에 반대쪽 답도 적었다. 그을린 국회, 광장의 완장, 바뀐 헌법. 그렇게 답한 사람도 적지 않았다. 다만 그들 가운데 상당수는 그래서 누구를 찍겠느냐는 물음에 답하지 않았다. 대안을 묻는 칸은 절반이 비어 있었다.\\n\\n보고서는 다음 날 아침 권한대행에게 올라갔다. 제목은 물려받은 것이었다. 권한대행은 첫 장을 오래 읽었고, 반대쪽 답이 적힌 마지막 장은 접어서 서류철 맨 뒤에 꽂았다.'''
+E['7398.d'] = '''여당 중앙당사 4층 여론분석실에서 연구원 둘이 밤늦게 표를 만들고 있었다. 권한대행이 들어선 지 보름째였다. 질문은 하나였다. 국회를 쏜 정부의 당을, 사람들은 왜 아직 찍겠다고 하는가.\\n\\n[TFRKPHN_cho_rec_l1][TFRKPHN_cho_rec_l2][TFRKPHN_cho_rec_l3][TFRKPHN_cho_rec_l4][TFRKPHN_cho_rec_l5]연구원들은 표 아래에 반대쪽 답도 적었다. 그을린 국회, 광장의 완장, 바뀐 헌법. 그렇게 답한 사람도 적지 않았다. 다만 그들 가운데 상당수는 그래서 누구를 찍겠느냐는 물음에 답하지 않았다. 대안을 묻는 칸은 절반이 비어 있었다.\\n\\n보고서는 다음 날 아침 권한대행에게 올라갔다. 제목은 물려받은 것이었다. 권한대행은 첫 장을 오래 읽었고, 반대쪽 답이 적힌 마지막 장은 접어서 서류철 맨 뒤에 꽂았다.'''
 E['7398.a'] = '사람들은 이 정부가 해낸 일을 기억한다.'
-T['TFRKPHN_cho_rec_p1'] = '가장 많은 답은 서해였다. 북쪽이 연평도에 포를 쐈을 때 스무 분 만에 저쪽을 조용하게 만든 정부라는 것이다. 국회 포격이 잘못이었다고 답한 사람 가운데서도 서해의 대응은 잘했다고 답한 사람이 절반을 넘었다.\\n\\n'
-T['TFRKPHN_cho_rec_p2'] = '다음은 진해의 간첩 사건이었다. 법정 화면에 난수표가 뜨던 장면을 기억한다는 답이 많았다. 적어도 이 정부는 말로만이 아니라 증거로 간첩을 잡았다는 것이다.\\n\\n'
-T['TFRKPHN_cho_rec_p3'] = '셋째는 월급이었다. 구미와 창원, 울산의 공단 지역에서는 일자리가 늘었다는 답이 다른 무엇보다 많았다. 스무 살 남짓한 응답자들은 처음 받은 월급 이야기를 했다.\\n\\n'
+T['TFRKPHN_cho_rec_p1'] = '서해를 꼽은 답이 많았다. 북쪽이 연평도에 포를 쐈을 때 스무 분 만에 저쪽을 조용하게 만든 정부라는 것이다. 국회 포격이 잘못이었다고 답한 사람 가운데서도 서해의 대응은 잘했다고 답한 사람이 절반을 넘었다.\\n\\n'
+T['TFRKPHN_cho_rec_p2'] = '진해의 간첩 사건을 꼽은 답도 많았다. 법정 화면에 난수표가 뜨던 장면을 기억한다는 답이 많았다. 적어도 이 정부는 말로만이 아니라 증거로 간첩을 잡았다는 것이다.\\n\\n'
+T['TFRKPHN_cho_rec_p3'] = '월급을 꼽은 답도 있었다. 구미와 창원, 울산의 공단 지역에서는 일자리가 늘었다는 답이 다른 무엇보다 많았다. 스무 살 남짓한 응답자들은 처음 받은 월급 이야기를 했다.\\n\\n'
+
+T['TFRKPHN_cho_s4'] = '해협을 잊지 않는다'
+T['TFRKPHN_cho_s4_desc'] = '우리는 해협에서 졌습니다. 그러나 남의 섬을 빼앗으려 한 것은 베이징이었습니다. 진 전쟁을 부끄러워하지 않고, 돌아오지 못한 이들의 이름을 나라가 함께 기억합니다.'
+T['TFRKPHN_cho_s4_tt'] = '패전일이 §Y해협의 날§!이 됩니다. 국가정신 §Y해협의 날§! (안정도 §G+5%§!, 전쟁 지지도 §G+8%§!, 정치력 획득 §G+5%§!). 결과는 §Y조원진 정부의 성적표§!에 남습니다.'
+T['TFRKPHN_cho_strait'] = '해협의 날'
+T['TFRKPHN_cho_strait_desc'] = '해마다 패전일이면 광화문에서 해협에서 돌아오지 못한 장병의 이름을 하나씩 읽습니다. 여당과 야당이 같은 마이크 앞에 서는 몇 안 되는 날입니다.'
+T['TFRKPHN_cho_s5'] = '중국 없는 공급망'
+T['TFRKPHN_cho_s5_desc'] = '전쟁 때 베이징은 요소수와 희토류를 끊어 우리 공장을 세웠습니다. 값이 오르더라도 다시는 목줄을 남의 손에 쥐여 주지 않습니다.'
+T['TFRKPHN_cho_s5_tt'] = '§G민간 공장 1개§!, §G산업 발전도 +0.03§!. 결과는 §Y조원진 정부의 성적표§!에 남습니다.'
+T['TFRKPHN_cho_rec_p4'] = '해협의 날을 꼽은 답도 많았다. 광화문의 이름 읽기를 보았다는 사람들은, 적어도 이 정부는 진 전쟁을 부끄러워하지 않았다고 답했다. 이 답에서는 여당 지지층과 야당 지지층의 차이가 거의 없었다.\\n\\n'
+T['TFRKPHN_cho_rec_p5'] = '군산의 요소 공장을 꼽은 답도 있었다. 그 겨울 휴게소에 멈춰 선 화물차를 기억하는 사람들은, 값이 올라도 다시는 베이징에 목줄을 잡히지 않겠다는 정부를 믿는다고 답했다.\\n\\n'
+
+E['7399.t'] = '이름 읽기'
+E['7399.d'] = """패전 일 년째 되는 날, 광화문 광장에 의자 사천여 개가 놓였다. 대만해협에서 돌아오지 못한 장병 한 사람에 하나씩이었다. 의자마다 이름표와 생일이 붙었고, 아침 아홉 시부터 이름 읽기가 시작되었다.
+
+첫 이름은 대통령이 읽었다. 다음은 국회의장, 그다음은 야당 대표였다. 국회 포격 뒤 한 번도 같은 자리에 서지 않았던 사람들이 같은 마이크 앞에 줄을 섰다. 야당 대표는 행사 전날 당 회의에서 정부와 싸울 일은 하루 미루겠다고 했다.
+
+대통령은 추모사에서 그 전쟁을 일으킨 것은 베이징이었다고 말했다. 남의 섬을 빼앗으려 한 나라에 맞서 배를 보낸 일은 부끄러운 일이 아니며, 진 것은 힘이 모자랐기 때문이지 옳지 않았기 때문이 아니라고 했다. 그는 이날을 해협의 날로 정하고 해마다 이름을 읽겠다고 했다. 광장에서는 박수 대신 긴 침묵이 이어졌다.
+
+그 주 여론조사에서 중국을 가장 위협적인 나라로 꼽은 사람은 여든두 퍼센트였다. 여당 지지층과 야당 지지층의 차이가 처음으로 열 포인트 안으로 좁혀졌고, 지역별 차이도 거의 없었다. 광장의 태극기 집회에 처음 나왔다는 이십 대가 부쩍 늘었다.
+
+그늘도 있었다. 같은 주 서울 대림동의 중국 음식점 두 곳 유리창에 붉은 글씨가 칠해졌다. 대통령은 다음 날 국무회의에서 우리가 맞선 것은 베이징의 정부이지 이웃 가게 주인이 아니라고 했고, 경찰은 그 동네에 순찰을 늘렸다. 붙잡힌 사람 하나는 스무 살 대학생이었다.
+
+이름 읽기는 밤 열한 시가 넘어 끝났다. 마지막 이름을 읽은 사람은 해협에서 아들을 잃은 어머니였다. 그는 이름을 읽고 나서 의자 위의 이름표를 떼어 가방에 넣었다."""
+E['7399.a'] = '진 것은 힘이 모자라서였지, 옳지 않아서가 아니다.'
+
+E['7400.t'] = '빨간 줄'
+E['7400.d'] = """산업부 공급망 대책반 사무실 벽에는 큰 표가 붙어 있었다. 반도체 소재와 배터리 원료, 의약품 원료, 요소수까지, 중국 한 나라에서 절반 넘게 들여오는 품목 이백십 개였다. 대책반장은 품목 하나를 해결할 때마다 빨간 줄을 그었다. 첫 달에 그은 줄은 일곱 개였다.
+
+해협 전쟁 때 베이징은 요소수와 희토류 수출을 하루아침에 멈췄다. 화물차가 서고 공장 라인이 섰다. 사람들은 그 겨울을 잊지 않았고, 대통령은 그 기억을 정책으로 바꾸었다. 오스트레일리아의 희토류 광산에 지분을 넣고, 베트남과 인도네시아에 요소 공장을 짓고, 국내로 돌아오는 공장에는 세금을 깎았다. 그는 국무회의에서 다시는 남의 손에 목줄을 쥐여 주지 않겠다고 했다.
+
+값은 비쌌다. 새 공급처의 원료는 중국산보다 이삼십 퍼센트 비쌌고 생활용품 값이 따라 올랐다. 중국에 공장을 둔 중소기업 몇 곳은 철수 비용을 감당하지 못해 문을 닫았다. 야당은 속도를 늦추자고 했지만, 이번에는 야당 안에서도 방향 자체에 반대하는 목소리는 크지 않았다. 값이 올라도 중국 의존을 줄여야 한다는 답은 여론조사에서 일흔 퍼센트를 넘었다.
+
+전북 군산의 문 닫았던 조선소 부지에 요소 공장이 들어섰다. 첫 출하 날 공장 앞에 화물차 기사들이 줄을 섰다. 그중 한 사람은 그 겨울 요소수가 없어 고속도로 휴게소에 열흘을 서 있었다고 했다. 그는 첫 통을 받아 들고 사진을 한 장 찍었다.
+
+한 해가 지나자 대책반 벽의 표에는 빨간 줄이 여든세 개 그어졌다. 대책반장은 남은 품목을 세어 보고 표를 새것으로 바꾸지 않았다. 마지막 줄을 긋는 날까지 그 표를 그대로 걸어 두기로 했다."""
+E['7400.a'] = '다시는 목줄을 남의 손에 쥐여 주지 않는다.'
 
 def y(s): return '\\n\\n'.join(p.strip().replace('\n', ' ') for p in s.strip().split('\n\n')).replace('"', '\\"')
 
@@ -227,6 +350,12 @@ if __name__ == '__main__':
         assert s.count(a) == 1
         s = s.replace(a, FOC + a)
         wr(fp, s)
+    if MARK2 not in s:
+        a = '\t# Korea Plus 원본의 국방개혁 가지'
+        assert s.count(a) == 1
+        s = s.replace(a, FOC2 + a)
+        wr(fp, s)
+    wr('common/ideas/TFRKPHN_cho_legit_ideas.txt', IDEA)
     wr('events/TFRKPHN_cho_legit_events.txt', EV)
     wr('common/scripted_localisation/TFRKPHN_cho_legit_scripted_localisation.txt', SL)
     L = ['l_korean:', ' # [안내] 조원진 정부의 성적표 (2026-12-03). Claude 가 쓴 글. tools/cho_legit.py 가 만든다.']
