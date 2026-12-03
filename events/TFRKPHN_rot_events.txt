@@ -24,9 +24,9 @@ country_event = {
 		add_political_power = 25
 		add_stability = 0.01
 		hidden_effect = {
-			if = { limit = { check_variable = { TFRKPHN_rot_i = 1 } } set_variable = { TFRKPHN_rot_i = 2 } if = { limit = { NOT = { has_character = KOR_TFRKPHN_kdy_char } } recruit_character = KOR_TFRKPHN_kdy_char } KOR_TFRKPHN_kdy_char = { promote_character = yes } set_politics = { ruling_party = social_liberal elections_allowed = no } TFRKPHN_parl_recoal = yes }
-			else_if = { limit = { check_variable = { TFRKPHN_rot_i = 2 } } set_variable = { TFRKPHN_rot_i = 3 } if = { limit = { NOT = { has_character = KOR_TFRKPHN_kms_char } } recruit_character = KOR_TFRKPHN_kms_char } KOR_TFRKPHN_kms_char = { promote_character = yes } set_politics = { ruling_party = conservative elections_allowed = no } TFRKPHN_parl_recoal = yes }
-			else_if = { limit = { check_variable = { TFRKPHN_rot_i = 3 } } set_variable = { TFRKPHN_rot_i = 1 } if = { limit = { NOT = { has_character = KOR_TFRKPHN_kbg_char } } recruit_character = KOR_TFRKPHN_kbg_char } KOR_TFRKPHN_kbg_char = { promote_character = yes } set_politics = { ruling_party = social_liberal elections_allowed = no } TFRKPHN_parl_recoal = yes }
+			if = { limit = { check_variable = { TFRKPHN_rot_i = 1 } } set_variable = { TFRKPHN_rot_i = 2 } TFRKPHN_lead_kdy_char = yes set_politics = { ruling_party = social_liberal elections_allowed = no } TFRKPHN_parl_recoal = yes }
+			else_if = { limit = { check_variable = { TFRKPHN_rot_i = 2 } } set_variable = { TFRKPHN_rot_i = 3 } TFRKPHN_lead_kms_char = yes set_politics = { ruling_party = conservative elections_allowed = no } TFRKPHN_parl_recoal = yes }
+			else_if = { limit = { check_variable = { TFRKPHN_rot_i = 3 } } set_variable = { TFRKPHN_rot_i = 1 } TFRKPHN_lead_kbg_char = yes set_politics = { ruling_party = social_liberal elections_allowed = no } TFRKPHN_parl_recoal = yes }
 			country_event = { id = tfrkphn.7191 days = 487 }
 		}
 	}

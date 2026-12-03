@@ -347,7 +347,7 @@ country_event = {
 		news_event = { id = tfrkphn.7261 days = 1 }	# 전 세계 뉴스, major라 한 번만 보내도 모든 나라에 뜬다 (world_news.py)
 		set_country_flag = TFRKPHN_cho_suspended	# 탄핵소추로 직무정지 (hmj_build.py)
 		custom_effect_tooltip = TFRKPHN_cho_suspended_tt
-		hidden_effect = { if = { limit = { NOT = { has_character = KOR_TFRKPHN_hmj_char } } recruit_character = KOR_TFRKPHN_hmj_char } KOR_TFRKPHN_hmj_char = { promote_character = ultra_conservatism } }
+		hidden_effect = { TFRKPHN_lead_hmj_char = yes }
 		hidden_effect = { country_event = { id = tfrkphn.7043 days = 60 } }
 	}
 }

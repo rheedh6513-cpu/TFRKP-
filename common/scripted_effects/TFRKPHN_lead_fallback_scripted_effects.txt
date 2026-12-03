@@ -1,0 +1,65 @@
+# [안내] 우리 모드 지도자 인물의 우회로: 인물이 있으면 올리고, 게임이 인물을 못 찾으면 한 번만 지도자를 새로 만든다. tools/lead_fallback.py 가 만든다.
+TFRKPHN_lead_hmj_char = {
+	if = { limit = { has_country_flag = TFRKPHN_made_hmj_char } }
+	else = {
+		if = { limit = { NOT = { has_character = KOR_TFRKPHN_hmj_char } } recruit_character = KOR_TFRKPHN_hmj_char }
+		if = { limit = { has_character = KOR_TFRKPHN_hmj_char } KOR_TFRKPHN_hmj_char = { promote_character = ultra_conservatism } }
+		else = { set_country_flag = TFRKPHN_made_hmj_char log = "[TFRKPHN] character missing: KOR_TFRKPHN_hmj_char" create_country_leader = { name = KOR_TFRKPHN_hmj_char desc = TFRKPHN_hmj_desc picture = GFX_portrait_TFRKPHN_hong_moon_jong expire = "2065.1.1" ideology = ultra_conservatism traits = { TFRKPHN_trait_orp_coleader } } }
+	}
+}
+TFRKPHN_lead_hng_char = {
+	if = { limit = { has_country_flag = TFRKPHN_made_hng_char } }
+	else = {
+		if = { limit = { NOT = { has_character = KOR_TFRKPHN_hng_char } } recruit_character = KOR_TFRKPHN_hng_char }
+		if = { limit = { has_character = KOR_TFRKPHN_hng_char } KOR_TFRKPHN_hng_char = { promote_character = centrist } }
+		else = { set_country_flag = TFRKPHN_made_hng_char log = "[TFRKPHN] character missing: KOR_TFRKPHN_hng_char" create_country_leader = { name = KOR_TFRKPHN_hng_char desc = TFRKPHN_hng_desc picture = GFX_portrait_TFRKPHN_hng expire = "2065.1.1" ideology = centrist traits = { TFRKPHN_trait_leader_hng } } }
+	}
+}
+TFRKPHN_lead_kbg_char = {
+	if = { limit = { has_country_flag = TFRKPHN_made_kbg_char } }
+	else = {
+		if = { limit = { NOT = { has_character = KOR_TFRKPHN_kbg_char } } recruit_character = KOR_TFRKPHN_kbg_char }
+		if = { limit = { has_character = KOR_TFRKPHN_kbg_char } KOR_TFRKPHN_kbg_char = { promote_character = centrist } }
+		else = { set_country_flag = TFRKPHN_made_kbg_char log = "[TFRKPHN] character missing: KOR_TFRKPHN_kbg_char" create_country_leader = { name = KOR_TFRKPHN_kbg_char desc = TFRKPHN_kbg_desc picture = GFX_portrait_TFRKPHN_kbg expire = "2065.1.1" ideology = centrist traits = { TFRKPHN_trait_leader_kbg } } }
+	}
+}
+TFRKPHN_lead_kdy_char = {
+	if = { limit = { has_country_flag = TFRKPHN_made_kdy_char } }
+	else = {
+		if = { limit = { NOT = { has_character = KOR_TFRKPHN_kdy_char } } recruit_character = KOR_TFRKPHN_kdy_char }
+		if = { limit = { has_character = KOR_TFRKPHN_kdy_char } KOR_TFRKPHN_kdy_char = { promote_character = centrist } }
+		else = { set_country_flag = TFRKPHN_made_kdy_char log = "[TFRKPHN] character missing: KOR_TFRKPHN_kdy_char" create_country_leader = { name = KOR_TFRKPHN_kdy_char desc = TFRKPHN_kdy_desc picture = GFX_portrait_TFRKPHN_kdy expire = "2065.1.1" ideology = centrist traits = { TFRKPHN_trait_leader_kdy } } }
+	}
+}
+TFRKPHN_lead_kim_jin_tae_char = {
+	if = { limit = { has_country_flag = TFRKPHN_made_kim_jin_tae_char } }
+	else = {
+		if = { limit = { NOT = { has_character = KOR_TFRKPHN_kim_jin_tae_char } } recruit_character = KOR_TFRKPHN_kim_jin_tae_char }
+		if = { limit = { has_character = KOR_TFRKPHN_kim_jin_tae_char } KOR_TFRKPHN_kim_jin_tae_char = { promote_character = ultra_conservatism } }
+		else = { set_country_flag = TFRKPHN_made_kim_jin_tae_char log = "[TFRKPHN] character missing: KOR_TFRKPHN_kim_jin_tae_char" create_country_leader = { name = KOR_TFRKPHN_kim_jin_tae_char desc = TFRKPHN_kjt_desc picture = GFX_portrait_TFRKPHN_kim_jin_tae expire = "2065.1.1" ideology = ultra_conservatism traits = { TFRKPHN_trait_leader_kjt } } }
+	}
+}
+TFRKPHN_lead_kms_char = {
+	if = { limit = { has_country_flag = TFRKPHN_made_kms_char } }
+	else = {
+		if = { limit = { NOT = { has_character = KOR_TFRKPHN_kms_char } } recruit_character = KOR_TFRKPHN_kms_char }
+		if = { limit = { has_character = KOR_TFRKPHN_kms_char } KOR_TFRKPHN_kms_char = { promote_character = korean_neoconservatism } }
+		else = { set_country_flag = TFRKPHN_made_kms_char log = "[TFRKPHN] character missing: KOR_TFRKPHN_kms_char" create_country_leader = { name = KOR_TFRKPHN_kms_char desc = TFRKPHN_kms_desc picture = GFX_portrait_TFRKPHN_kms expire = "2065.1.1" ideology = korean_neoconservatism traits = { TFRKPHN_trait_leader_kms } } }
+	}
+}
+TFRKPHN_lead_kys_char = {
+	if = { limit = { has_country_flag = TFRKPHN_made_kys_char } }
+	else = {
+		if = { limit = { NOT = { has_character = KOR_TFRKPHN_kys_char } } recruit_character = KOR_TFRKPHN_kys_char }
+		if = { limit = { has_character = KOR_TFRKPHN_kys_char } KOR_TFRKPHN_kys_char = { promote_character = korean_neoconservatism } }
+		else = { set_country_flag = TFRKPHN_made_kys_char log = "[TFRKPHN] character missing: KOR_TFRKPHN_kys_char" create_country_leader = { name = KOR_TFRKPHN_kys_char desc = TFRKPHN_kys_desc picture = GFX_portrait_TFRKPHN_kys expire = "2065.1.1" ideology = korean_neoconservatism traits = { TFRKPHN_trait_leader_kys } } }
+	}
+}
+TFRKPHN_lead_woo_won_shik_char = {
+	if = { limit = { has_country_flag = TFRKPHN_made_woo_won_shik_char } }
+	else = {
+		if = { limit = { NOT = { has_character = KOR_TFRKPHN_woo_won_shik_char } } recruit_character = KOR_TFRKPHN_woo_won_shik_char }
+		if = { limit = { has_character = KOR_TFRKPHN_woo_won_shik_char } KOR_TFRKPHN_woo_won_shik_char = { promote_character = cooperative_democracy_liberal } }
+		else = { set_country_flag = TFRKPHN_made_woo_won_shik_char log = "[TFRKPHN] character missing: KOR_TFRKPHN_woo_won_shik_char" create_country_leader = { name = KOR_TFRKPHN_woo_won_shik_char desc = TFRKPHN_woo_desc picture = GFX_portrait_TFRKPHN_woo_won_shik expire = "2065.1.1" ideology = cooperative_democracy_liberal traits = { TFRKPHN_trait_leader_woo } } }
+	}
+}
