@@ -9,6 +9,7 @@ TFRKPHN_sim_def_step = {
 		custom_effect_tooltip = TFRKPHN_sim_rock_up_tt
 		TFRKPHN_sim_rf_pace = yes
 		set_country_flag = TFRKPHN_sim_def_passed
+		country_event = { id = tfrkphn.7394 days = 3 }	# 비오는 날 (사용자 2026-12-03)
 		clr_country_flag = TFRKPHN_sim_rf_running
 		add_to_variable = { TFRKPHN_sim_rock = 1 }
 		clamp_variable = { var = TFRKPHN_sim_rock min = 0 max = 10 }
