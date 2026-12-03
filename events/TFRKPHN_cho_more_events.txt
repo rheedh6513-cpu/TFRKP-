@@ -106,3 +106,99 @@ country_event = {
 		add_manpower = 15000
 	}
 }
+country_event = {
+	id = tfrkphn.7420
+	title = tfrkphn.7420.t
+	desc = tfrkphn.7420.d
+	picture = GFX_TFRKPHN_ph_7301
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7420.a
+		add_stability = 0.02
+		add_political_power = 30
+	}
+}
+country_event = {
+	id = tfrkphn.7421
+	title = tfrkphn.7421.t
+	desc = tfrkphn.7421.d
+	picture = GFX_TFRKPHN_ph_7303
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7421.a
+		add_political_power = 50
+		if = { limit = { has_country_flag = TFRKPHN_kp_init NOT = { has_country_flag = TFRKPHN_kp_closed } } custom_effect_tooltip = TFRKPHN_more_kp_tt hidden_effect = { add_to_variable = { TFRKPHN_kp_real = 2 } add_to_variable = { TFRKPHN_kp_show = 4 } TFRKPHN_kp_refresh = yes } }
+	}
+}
+country_event = {
+	id = tfrkphn.7422
+	title = tfrkphn.7422.t
+	desc = tfrkphn.7422.d
+	picture = GFX_TFRKPHN_ph_7295
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7422.a
+		add_stability = 0.03
+		add_manpower = 5000
+	}
+}
+country_event = {
+	id = tfrkphn.7423
+	title = tfrkphn.7423.t
+	desc = tfrkphn.7423.d
+	picture = GFX_TFRKPHN_ph_7296
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7423.a
+		add_stability = 0.05
+		if = { limit = { has_country_flag = TFRKPHN_kp_init NOT = { has_country_flag = TFRKPHN_kp_closed } } custom_effect_tooltip = TFRKPHN_more_kp_tt hidden_effect = { add_to_variable = { TFRKPHN_kp_real = 2 } add_to_variable = { TFRKPHN_kp_show = 4 } TFRKPHN_kp_refresh = yes } }
+	}
+}
+country_event = {
+	id = tfrkphn.7424
+	title = tfrkphn.7424.t
+	desc = tfrkphn.7424.d
+	picture = GFX_TFRKPHN_ph_7289
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7424.a
+		add_stability = 0.03
+		add_political_power = -20
+	}
+}
+country_event = {
+	id = tfrkphn.7425
+	title = tfrkphn.7425.t
+	desc = tfrkphn.7425.d
+	picture = GFX_TFRKPHN_ph_7285
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7425.a
+		add_stability = 0.02
+		add_political_power = 40
+	}
+}
+country_event = {
+	id = tfrkphn.7426
+	title = tfrkphn.7426.t
+	desc = tfrkphn.7426.d
+	picture = GFX_TFRKPHN_ph_7264
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7426.a
+		add_war_support = 0.03
+		add_stability = 0.01
+	}
+}
+country_event = {
+	id = tfrkphn.7427
+	title = tfrkphn.7427.t
+	desc = tfrkphn.7427.d
+	picture = GFX_TFRKPHN_ph_7298
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7427.a
+		add_stability = 0.04
+		add_political_power = 30
+	}
+}
