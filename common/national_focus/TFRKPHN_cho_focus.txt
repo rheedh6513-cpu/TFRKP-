@@ -328,6 +328,7 @@ focus_tree = {
 		y = 12
 		cost = 5	# 35일 (cho_more.py)
 		allow_branch = { OR = { has_country_flag = TFRKPHN_kjt_route AND = { has_country_flag = TFRKPHN_cho_heir_named NOT = { has_country_flag = TFRKPHN_kmu_route } } } }	# 김진태를 고른 뒤에만 보인다 (cho_more.py)
+		available = { always = no }	# pe_auto 선거일(3월 3일)에 저절로 끝난다
 		prerequisite = { focus = TFRKPHN_cho_20 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -448,7 +449,7 @@ focus_tree = {
 		y = 12
 		cost = 5	# 35일 (cho_more.py)
 		allow_branch = { has_country_flag = TFRKPHN_kmu_route }
-		available = { has_country_flag = TFRKPHN_kmu_route }
+		available = { always = no }	# pe_auto 선거일(3월 3일)에 저절로 끝난다
 		prerequisite = { focus = TFRKPHN_cho_20 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {

@@ -1,0 +1,13 @@
+# [안내] 우공 루트: 대통령 선거 중점을 선거일(3월 3일)에 저절로 끝낸다. tools/pe_auto.py 가 만든다.
+on_actions = {
+	on_daily_KOR = {
+		effect = {
+			if = { limit = { has_country_flag = TFRKPHN_cho_heir_named NOT = { has_country_flag = TFRKPHN_pe_set } } TFRKPHN_pe_set = yes }
+			if = { limit = { has_country_flag = TFRKPHN_pe_set NOT = { has_country_flag = TFRKPHN_pe_done } NOT = { has_completed_focus = TFRKPHN_cho_21 } NOT = { has_completed_focus = TFRKPHN_cho_k21 } has_completed_focus = TFRKPHN_cho_20 OR = { AND = { has_country_flag = TFRKPHN_pe_2026 date > 2026.3.2 } AND = { has_country_flag = TFRKPHN_pe_2027 date > 2027.3.2 } AND = { has_country_flag = TFRKPHN_pe_2028 date > 2028.3.2 } AND = { has_country_flag = TFRKPHN_pe_2029 date > 2029.3.2 } AND = { has_country_flag = TFRKPHN_pe_2030 date > 2030.3.2 } AND = { has_country_flag = TFRKPHN_pe_2031 date > 2031.3.2 } AND = { has_country_flag = TFRKPHN_pe_2032 date > 2032.3.2 } AND = { has_country_flag = TFRKPHN_pe_2033 date > 2033.3.2 } AND = { has_country_flag = TFRKPHN_pe_2034 date > 2034.3.2 } AND = { has_country_flag = TFRKPHN_pe_2035 date > 2035.3.2 } AND = { has_country_flag = TFRKPHN_pe_2036 date > 2036.3.2 } AND = { has_country_flag = TFRKPHN_pe_2037 date > 2037.3.2 } AND = { has_country_flag = TFRKPHN_pe_2038 date > 2038.3.2 } AND = { has_country_flag = TFRKPHN_pe_2039 date > 2039.3.2 } AND = { has_country_flag = TFRKPHN_pe_2040 date > 2040.3.2 } } }
+				set_country_flag = TFRKPHN_pe_done
+				if = { limit = { has_country_flag = TFRKPHN_kmu_route } complete_national_focus = TFRKPHN_cho_k21 }
+				else = { complete_national_focus = TFRKPHN_cho_21 }
+			}
+		}
+	}
+}

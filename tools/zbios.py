@@ -191,6 +191,12 @@ if __name__ == '__main__':
     _m = _re.search(r'^ tfrkphn\.7166\.d:0 "(.*)"$', _src, _re.M)
     _old = '우리공화당이 의석 3분의 1도 얻지 못한 사이 해산된 민주당 출신들이 무소속으로 대거 당선됐고'
     assert _m and _old in _m.group(1)
+    # 대통령 선거 중점은 선거일에 저절로 끝난다 (pe_auto.py)
+    _eff = {}
+    for _f in sorted(_g.glob(R + 'localisation/korean/*.yml')) + sorted(_g.glob(R + 'localisation/korean/replace/*.yml')):
+        if 'TFRKP_HN_l_korean' in _f or 'zbios' in _f: continue
+        for _mm in _re.finditer(r'^ (TFRKPHN_cho_(?:21|k21)_desc):\d* "(.*)"\s*$', open(_f, encoding='utf-8-sig').read(), _re.M): _eff[_mm.group(1)] = _mm.group(2)
+    for _k, _v in _eff.items(): T[_k] = _v + '\\n\\n§Y이 중점은 손으로 고를 수 없습니다.§! 조원진이 불출마를 밝힌 뒤 처음 오는 §Y3월 3일§!, 선거일에 저절로 끝납니다.'
     T['tfrkphn.7166.d'] = _m.group(1).replace(_old, '우리공화당은 의석 3분의 1을 겨우 넘겼을 뿐 과반에는 한참 못 미쳤다. 해산된 민주당 출신들은 무소속으로 대거 당선돼 국회 안에서 한 덩어리로 움직이기 시작했고').replace('\\"', '"')
     L = ['l_korean:', ' # [안내] 후보·지도자 설명 (2026-12-03). Claude 가 쓴 글. tools/zbios.py 가 만든다.']
     for k, v in {**B, **T}.items(): L.append(f' {k}:0 "{q(v)}"')
