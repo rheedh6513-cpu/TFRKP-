@@ -28,6 +28,7 @@ country_event = {
 		name = tfrkphn.7396.a
 		add_stability = 0.03
 		add_political_power = 50
+		hidden_effect = { country_event = { id = tfrkphn.7403 days = 90 } }	# 열네 곳
 		if = { limit = { has_variable = TFRKPHN_cr } custom_effect_tooltip = TFRKPHN_cho_cr5_tt hidden_effect = { add_to_variable = { TFRKPHN_cr = 5 } clamp_variable = { var = TFRKPHN_cr min = 0 max = 100 } TFRKPHN_cr_refresh = yes } }
 		hidden_effect = {
 			set_country_flag = TFRKPHN_cho_rec2
@@ -151,5 +152,19 @@ country_event = {
 			add_to_variable = { TFRKPHN_cho_rec = 1 }
 		}
 		custom_effect_tooltip = TFRKPHN_cho_rec_tt
+	}
+}
+country_event = {
+	id = tfrkphn.7403
+	title = tfrkphn.7403.t
+	desc = tfrkphn.7403.d
+	picture = GFX_TFRKPHN_ph_7283
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7403.a
+		add_stability = 0.04
+		add_political_power = 100
+		set_country_flag = TFRKPHN_cho_byelec_won
+		if = { limit = { has_variable = TFRKPHN_cr } custom_effect_tooltip = TFRKPHN_cho_cr10_tt hidden_effect = { add_to_variable = { TFRKPHN_cr = 10 } clamp_variable = { var = TFRKPHN_cr min = 0 max = 100 } TFRKPHN_cr_refresh = yes } }
 	}
 }

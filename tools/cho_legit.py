@@ -91,6 +91,7 @@ country_event = {
 		name = tfrkphn.7396.a
 		add_stability = 0.03
 		add_political_power = 50
+		hidden_effect = { country_event = { id = tfrkphn.7403 days = 90 } }	# 열네 곳
 ''' + CR(5) + REC(2) + '''	}
 }
 country_event = {
@@ -277,6 +278,22 @@ EV = EV + '''country_event = {
 }
 '''
 
+# 간첩 사건 뒤 보궐선거 대승 (사용자 2026-12-03 14시 57분)
+EV = EV + '''country_event = {
+	id = tfrkphn.7403
+	title = tfrkphn.7403.t
+	desc = tfrkphn.7403.d
+	picture = GFX_TFRKPHN_ph_7283
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7403.a
+		add_stability = 0.04
+		add_political_power = 100
+		set_country_flag = TFRKPHN_cho_byelec_won
+''' + CR(10) + '''	}
+}
+'''
+
 SL = '''# [안내] 7398 성적표의 문단 셋: 조원진이 해낸 일만 나온다. tools/cho_legit.py 가 만든다.
 defined_text = { name = TFRKPHN_cho_rec_l1 text = { trigger = { has_country_flag = TFRKPHN_cho_rec1 } localization_key = TFRKPHN_cho_rec_p1 } text = { localization_key = TFRKPHN_empty_rec } }
 defined_text = { name = TFRKPHN_cho_rec_l2 text = { trigger = { has_country_flag = TFRKPHN_cho_rec2 } localization_key = TFRKPHN_cho_rec_p2 } text = { localization_key = TFRKPHN_empty_rec } }
@@ -411,6 +428,20 @@ E['7401.d'] = """경남 창원의 한 공작기계 부품 회사 회의실 벽�
 
 창원 공장 정문에 현수막이 걸렸다. 우리 손으로 만든 감속기 첫 출하. 글씨는 직원 하나가 붓으로 썼다."""
 E['7401.a'] = '사 오던 것을 우리 손으로 만든다.'
+
+E['7403.t'] = '열네 곳'
+E['7403.d'] = """보궐선거는 열네 곳에서 치러졌다. 극좌 야당의 두 석은 간첩 사건 뒤 그 당 의원 둘이 함께 물러나면서 비었고, 나머지 열두 곳은 국회 포격 뒤 의원직을 내려놓은 사람들의 자리였다. 선거 전 여론조사는 여당이 다섯 곳쯤 가져갈 것으로 보았다.
+
+선거운동 마지막 주, 여당 후보들의 현수막에는 같은 사진이 붙었다. 법정 화면에 떴던 해독표였다. 제1야당은 간첩 사건을 선거에 쓰지 말라고 했지만, 그 말을 하는 동안에도 지역구마다 지난 총선 때 극좌 야당과 후보를 단일화하며 찍은 사진이 돌았다.
+
+개표 방송은 밤 열한 시에 사실상 끝났다. 여당이 열네 곳 가운데 열세 곳을 가져갔다. 극좌 야당이 두 번 내리 이겼던 공단 지역구에서는 여당 후보가 이십 포인트 넘게 앞섰고, 제1야당이 사십 년 동안 진 적 없던 지역구 하나도 넘어갔다. 여당은 새 헌법 뒤 처음으로 국회 단독 과반을 넘겼다.
+
+대통령은 당사에 나오지 않았다. 그는 관저에서 개표 방송을 끝까지 보고 나서, 내일 국무회의 안건을 하나도 바꾸지 말라고 비서실장에게 일렀다. 과반이 생겼다고 서두르는 모습을 보이지 말라는 뜻이었다.
+
+투표율은 사십일 퍼센트였다. 진 쪽은 그 숫자를 붙들었다. 제1야당 대변인은 열 명 가운데 여섯이 투표하지 않은 선거를 민심이라 부를 수 없다고 했다. 극좌 야당은 다음 날 당을 해산할지 논의하는 전당대회 날짜를 잡았다.
+
+공단 지역구의 한 투표소 참관인은 개표가 끝난 뒤 투표함 봉인 딱지를 떼어 수첩에 붙였다. 그는 지난 총선 때 극좌 야당의 참관인이었고, 이번에는 여당의 참관인이었다."""
+E['7403.a'] = '표가 말했다.'
 
 def y(s): return '\\n\\n'.join(p.strip().replace('\n', ' ') for p in s.strip().split('\n\n')).replace('"', '\\"')
 
