@@ -8,6 +8,7 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.7174.a
+		hidden_effect = { country_event = { id = tfrkphn.7402 days = 75 } }	# kjt_pride 같은 이름 (kjt_pride.py)
 		hidden_effect = { country_event = { id = tfrkphn.7204 days = 25 } }	# 삼김 사건
 		hidden_effect = { country_event = { id = tfrkphn.7184 days = 55 } }	# 삼김 사건
 		add_stability = 0.05

@@ -1,0 +1,19 @@
+# [안내] 김진태가 지지를 얻은 까닭: 자부심의 상징 (7402). tools/kjt_pride.py 가 만든다. 글은 Claude 가 씀.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7402
+	title = tfrkphn.7402.t
+	desc = tfrkphn.7402.d
+	picture = GFX_TFRKPHN_ph_7269
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7402.a
+		add_stability = 0.03
+		add_war_support = 0.05
+		if = {
+			limit = { has_country_flag = TFRKPHN_kp_init NOT = { has_country_flag = TFRKPHN_kp_closed } }
+			custom_effect_tooltip = TFRKPHN_kjt_pride_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_kp_real = 5 } add_to_variable = { TFRKPHN_kp_show = 3 } TFRKPHN_kp_refresh = yes }
+		}
+	}
+}
