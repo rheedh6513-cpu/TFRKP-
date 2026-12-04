@@ -377,5 +377,5 @@ L2 = [' TFRKPHN_ljh_nec_so_category:0 "마흔닷새 (위원회)"',
       ' TFRKPHN_ljh_nec_so_category_desc:0 "나라가 둘로 갈라졌습니다. 우리는 서울의 국가비상위원회이고, 동아시아 방위조약에 들었습니다. 부산의 반동 장성들은 태평양방위조약기구에 매달렸습니다. §R마흔닷새가 지나면 선전포고를 하고 대아대전이 터집니다.§!"',
       ' TFRKPHN_ljh_pick_nec_tt:0 "§R나라가 둘로 갈라지고, 우리는 위원회(서울)를 맡습니다.§! 지도자는 권영길, 동아시아 방위조약에 듭니다.\\n결정 탭 §Y마흔닷새 (위원회)§!가 열리고, 마흔닷새 뒤 대아대전이 터집니다."']
 for k, tt in TT2.items(): L2 += [f' {k}:0 "{NM2[k]}"', f' {k}_tt:0 "{tt}"']
-for i, (t, pic, d, opts) in T2.items(): L2 += [f' tfrkphn.{i}.t:0 "{t}"', f' tfrkphn.{i}.d:0 "{d}"', f' tfrkphn.{i}.a:0 "{opts[0][0]}"']
+for i, (t, pic, d, opts) in T2.items(): L2 += [f' tfrkphn.{i}.t:0 "{t}"', f' tfrkphn.{i}.d:0 "{esc(d)}"', f' tfrkphn.{i}.a:0 "{opts[0][0]}"']
 open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'a', encoding='utf-8', newline='\n').write('\n'.join(L2) + '\n')
