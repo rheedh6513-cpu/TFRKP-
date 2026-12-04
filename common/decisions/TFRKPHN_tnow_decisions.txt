@@ -31,7 +31,7 @@ TFRKPHN_hc_category = {
 		complete_effect = {
 			add_political_power = -50
 			custom_effect_tooltip = TFRKPHN_hc_d_cabinet_tt
-			hidden_effect = { set_temp_variable = { TFRKPHN_hc_add = 15 } TFRKPHN_hc_push = yes set_temp_variable = { TFRKPHN_support_delta = 5 } TFRKPHN_hc_sup = yes set_temp_variable = { TFRKPHN_hc_d = -8 } TFRKPHN_hc_def = yes }
+			hidden_effect = { TFRKPHN_clear_foreign_minister = yes TFRKPHN_clear_economic_minister = yes TFRKPHN_clear_interior_minister = yes TFRKPHN_clear_intelligence_minister = yes TFRKPHN_clear_theorist_minister = yes set_temp_variable = { TFRKPHN_hc_add = 15 } TFRKPHN_hc_push = yes set_temp_variable = { TFRKPHN_support_delta = 5 } TFRKPHN_hc_sup = yes set_temp_variable = { TFRKPHN_hc_d = -8 } TFRKPHN_hc_def = yes }
 		}
 		ai_will_do = { factor = 0 }
 	}
