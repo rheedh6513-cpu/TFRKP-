@@ -685,7 +685,7 @@ _se = open(R + 'common/scripted_effects/TFRKPHN_ljh_nec_scripted_effects.txt', e
 if 'TFRKPHN_rok_nk_generals' not in _se:
     _se += NKG_EFF; open(R + 'common/scripted_effects/TFRKPHN_ljh_nec_scripted_effects.txt', 'w', encoding='utf-8', newline='\n').write(_se)
 _cw = open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', encoding='utf-8').read()
-if 'TFRKPHN_rokg_kang_tae_o' not in _cw:
+if False and 'TFRKPHN_rokg_kang_tae_o' not in _cw:	# 가상 인물은 뺀다 (사용자 2시 16분)
     _cw = _cw.replace('\t\t\tcreate_country_leader = { name = TFRKPHN_rok_kwon',
         f'\t\t\tcreate_corps_commander = {{ name = TFRKPHN_rokg_kang_tae_o picture = "{UNK}" traits = {{ trait_reckless }} skill = 3 attack_skill = 4 defense_skill = 1 planning_skill = 2 logistics_skill = 1 }}\t# 유신회 대표 (가상 인물)\n'
         '\t\t\tcreate_country_leader = { name = TFRKPHN_rok_kwon', 1)
@@ -699,6 +699,6 @@ _ev = _ev.replace("\t\tset_global_flag = TFRKPHN_nk_talk\n\t\tROK = {", "\t\tset
 open(R + 'events/TFRKPHN_ljh_cw_events.txt', 'w', encoding='utf-8', newline='\n').write(_ev)
 _l = open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', encoding='utf-8-sig').read()
 L8 = [f' TFRKPHN_rokg_{k}:0 "{n}"' for k, n, *_ in NKG if f' TFRKPHN_rokg_{k}:0' not in _l]
-if ' TFRKPHN_rokg_kang_tae_o:0' not in _l: L8.append(' TFRKPHN_rokg_kang_tae_o:0 "강태오"')
+pass
 _l = _l.replace('북쪽의 군사 고문단이 유신회 부대에 들어옵니다.', '북쪽의 군사 고문단이 유신회 부대에 들어옵니다. 조선인민군 장성 다섯이 위원회군을 맡습니다.')
 open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write(_l.rstrip('\n') + ('\n' + '\n'.join(L8) if L8 else '') + '\n')
