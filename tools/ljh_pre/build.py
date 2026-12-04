@@ -55,7 +55,8 @@ T[7472] = ('불이 번지는 밤', 'GFX_TFRKPHN_angry_rally',
  "계룡의 첫 성명은 이 분 십 초짜리였다. 위원회는 그 방송을 막지 못했다. 방송 차량이 쓴 것은 예비군 훈련용 주파수였고, 그 주파수를 아는 사람은 전국에 수십만 명이 있었다.\n\n"
  "창원 공단에서 먼저 움직였다. 석 달째 월급이 밀린 공장 노동자들이 예비군 동원 훈련장의 무기고 앞에 모였다. 무기고를 지키던 병사 둘은 총을 내려놓고 함께 줄을 섰다. 거제에서는 조선소 크레인에 누군가 태극기를 걸었다. 광주에서는 대학생들이 도청 앞 분수대에 모였다. 그들은 계룡의 장군들을 좋아하지 않았다. 다만 위원회를 더 싫어했다.\n\n"
  "부대 안에서도 불이 붙었다. 유신회 소속 위관들이 대대장과 연대장을 사무실에 가두고 부대를 위원회 쪽으로 돌리려 했다. 어떤 부대에서는 부사관들이 그 위관들을 막았고, 어떤 부대에서는 막지 못했다. 같은 막사에서 자던 사람들이 다음 날 아침 서로 다른 깃발 아래 섰다.\n\n"
- "장군 가운데에도 돌아오지 못한 사람이 있었다. 인제의 과학화전투훈련단에서는 박재열 장군이 부대를 위원회에 넘기라는 요구를 거절했다. 이튿날 새벽 유신회 위관들이 그를 차에 태워 갔고, 그 뒤로 그를 본 사람은 없었다. 특전사의 김현태 장군은 707특수임무단을 이끌고 남쪽으로 빠져나가려 했다. 한강 다리 앞에서 유신회 부대가 길을 막았고, 밤새 이어진 교전 끝에 부대원 대부분은 다리를 건넜다. 그는 건너지 못했다.\n\n"
+ "장군 가운데에도 돌아오지 못한 사람이 있었다. 철원의 3사단에서는 손식 장군이 부대를 위원회에 넘기라는 요구를 거절했다. 인제의 과학화전투훈련단에서는 박재열 장군이 같은 대답을 했다. 이튿날 새벽 유신회 위관들이 두 사람을 차에 태워 갔고, 그 뒤로 그들을 본 사람은 없었다. 특전사의 김현태 장군은 707특수임무단을 이끌고 남쪽으로 빠져나가려 했다. 한강 다리 앞에서 유신회 부대가 길을 막았고, 밤새 이어진 교전 끝에 부대원 대부분은 다리를 건넜다. 그는 건너지 못했다. 인천의 17사단장 곽종근 장군은 배를 구해 바다로 나가려다 부두에서 총에 맞았다.\n\n"
+ "양구의 장광선, 홍천의 강신철, 그리고 기갑여단의 이진우 장군은 각자의 사령부에 갇혔다. 유신회는 그들을 아직 데려가지 않았다. 계룡의 장교들은 그 이유를 알았다. 전쟁이 시작되는 날 데려갈 것이었다.\n\n"
  "아무도 이들을 지휘하지 않았다. 구국군은 이틀 동안 계룡 밖으로 한 발짝도 나가지 않았다. 도청마다 자치 위원회가 섰고, 위원회마다 요구가 달랐다. 어떤 곳은 헌법을 돌려 달라고 했고, 어떤 곳은 밀린 월급부터 달라고 했다.\n\n"
  "사흘째 아침, 계룡의 작전참모는 상황판에 붉은 핀을 꽂다가 손을 멈췄다. 핀이 모자랐다. 그는 남영신에게 보고했다. 우리가 시작한 일이 아닙니다. 남영신은 상황판을 오래 보다가 대답했다. 이제는 우리가 끝내야 하는 일이다.",
  [('모두 우리 깃발 아래로 부른다.', 'add_political_power = 50', 0, 0), ('따로 싸우게 둔다.', 'add_stability = 0.03', 0, 0)])
@@ -712,6 +713,12 @@ open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'w', encoding='utf-
 #   정진팔 합참 전략기획부장(서울) (사용자 "이세계에선 계엄 없으니", "정진팔을 더해 9명으로").
 # 남영신, 윤의철, 12.3 계엄에 얽힌 장성 가운데 남쪽 보직인 박안수, 문상호, 여인형은 남긴다.
 # 넘어간 장군은 지휘만 맡고 숙청과 폭발 사건 글에는 이름이 나오지 않는다.
+# 숙청과 전사 (사용자 "숙청,전사하고 디시전으로 탈출할수있게"): 박재열(인제) 손식(철원 3사단) 숙청, 김현태(707) 곽종근(인천 17사단) 전사.
+DEAD = ['KOR_park_jae_yeol_char', 'KOR_kim_heun_tee_char', 'KOR_son_sik_char', 'KOR_kuak_jong_kun_char']
+# 갇힌 셋: 갈리는 날 위원회 손에 들어가고, 대한민국 결정으로 빼낼 수 있다. 45일째 전쟁이 터질 때 남아 있으면 숙청된다.
+HELD = [('KOR_chang_kwang_sun_char', 'chang', '장광선을 양구에서 빼낸다', '양구의 사단 사령부에 갇힌 장광선 장군을 빼냅니다.', 'add_manpower = 5000'),
+        ('KOR_kang_shin_cheol_char', 'kang', '강신철을 홍천에서 빼낸다', '홍천의 기계화사단 사령부에 갇힌 강신철 장군을 빼냅니다. 그를 따르는 기계화 부대 일부도 함께 내려옵니다.', 'army_experience = 15'),
+        ('KOR_lee_jin_woo_char', 'lee', '이진우를 기갑여단에서 빼낸다', '기갑여단 사령부에 갇힌 이진우 장군을 빼냅니다.', 'add_manpower = 3000 army_experience = 5')]
 TO_ROK = ['KOR_kim_do_gyun_char', 'KOR_kang_Ho_pill_char', 'KOR_jeon_dong_jin_char', 'KOR_park_jeong_hwan_char',
           'KOR_an_jun_suck_char', 'KOR_eom_yong_jin_char', 'KOR_lee_doo_hee_char', 'KOR_lee_gu_jun_char',
           'KOR_jung_jin_pal_char']
@@ -721,7 +728,38 @@ _cw = _re.sub(r'\t\tif = \{ limit = \{ has_character = KOR_\w+ \} (KOR_\w+ = \{ 
 if 'set_nationality = ROK' not in _cw:
     mv = ''.join(f'\t\tif = {{ limit = {{ has_character = {c} }} {c} = {{ set_nationality = ROK }} }}\n' for c in TO_ROK)
     # 박재열은 유신회에 끌려가 숙청, 김현태는 한강 다리에서 전사 (사용자 "박재열과 김현태는 그럼 숙청이나 전사한걸로", 7472 글)
-    mv += ''.join(f'\t\tif = {{ limit = {{ has_character = {c} }} retire_character = {c} }}\n' for c in ['KOR_park_jae_yeol_char', 'KOR_kim_heun_tee_char'])
+    mv += ''.join(f'\t\tif = {{ limit = {{ has_character = {c} }} retire_character = {c} }}\n' for c in DEAD)
+    mv += ''.join(f'\t\tif = {{ limit = {{ has_character = {c} }} {c} = {{ set_nationality = ROK }} }}\n' for c, *_ in HELD)
     i = _cw.rindex('\t}\n}\n')
     _cw = _cw[:i] + mv + _cw[i:]
     open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', 'w', encoding='utf-8', newline='\n').write(_cw)
+
+# 갇힌 장군 빼내기 결정 (대한민국, 마흔닷새 탭). 7일 걸리는 작전, 끝나면 대한민국으로 돌아온다.
+_d = open(R + 'common/decisions/TFRKPHN_ljh_nec_decisions.txt', encoding='utf-8').read()
+add = ''
+for c, k, nm, tt, bonus in HELD:
+    key = f'TFRKPHN_ljh_esc_{k}'
+    if f'\t{key} = {{' in _d: continue
+    add += (f'\t{key} = {{\n\t\ticon = GFX_decision_generic_military\n\t\tcost = 30\n\t\tfire_only_once = yes\n\t\tdays_remove = 7\n'
+            f'\t\tvisible = {{ has_country_flag = TFRKPHN_ljh_standoff country_exists = ROK ROK = {{ has_character = {c} }} }}\n'
+            f'\t\tcomplete_effect = {{ custom_effect_tooltip = {key}_tt }}\n'
+            f'\t\tremove_effect = {{\n\t\t\tcustom_effect_tooltip = TFRKPHN_ljh_esc_done_tt\n\t\t\thidden_effect = {{ if = {{ limit = {{ country_exists = ROK ROK = {{ has_character = {c} }} }} {c} = {{ set_nationality = KOR }} {bonus} }} }}\n\t\t}}\n'
+            f'\t\tai_will_do = {{ factor = 5 }}\n\t}}\n')
+if add:
+    _d = _d.replace('TFRKPHN_ljh_standoff_category = {\n', 'TFRKPHN_ljh_standoff_category = {\n' + add, 1)
+    open(R + 'common/decisions/TFRKPHN_ljh_nec_decisions.txt', 'w', encoding='utf-8', newline='\n').write(_d)
+# 45일째(7483) 빠져나오지 못한 장군은 숙청
+_ev = open(R + 'events/TFRKPHN_ljh_cw_events.txt', encoding='utf-8').read()
+purge = ' '.join(f'if = {{ limit = {{ has_character = {c} }} retire_character = {c} }}' for c, *_ in HELD)
+a = 'immediate = { clr_country_flag = TFRKPHN_ljh_standoff '
+if purge not in _ev:
+    _ev = _ev.replace(a, a + f'if = {{ limit = {{ country_exists = ROK }} ROK = {{ {purge} }} }} ', 1)
+    open(R + 'events/TFRKPHN_ljh_cw_events.txt', 'w', encoding='utf-8', newline='\n').write(_ev)
+_l = open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', encoding='utf-8-sig').read()
+L9 = []
+for c, k, nm, tt, bonus in HELD:
+    key = f'TFRKPHN_ljh_esc_{k}'
+    if f' {key}:0' not in _l:
+        L9 += [f' {key}:0 "{nm}"', f' {key}_tt:0 "{tt}\\n7일 뒤 장군이 §G대한민국군으로 돌아옵니다§!.\\n§R전쟁이 터지는 날까지 빼내지 못하면 유신회에 숙청됩니다.§!"']
+if ' TFRKPHN_ljh_esc_done_tt:0' not in _l: L9.append(' TFRKPHN_ljh_esc_done_tt:0 "장군이 남쪽으로 빠져나왔습니다."')
+if L9: open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write(_l.rstrip('\n') + '\n' + '\n'.join(L9) + '\n')

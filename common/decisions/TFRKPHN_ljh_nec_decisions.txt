@@ -46,6 +46,45 @@ TFRKPHN_ljh_nec_category = {
 	}
 }
 TFRKPHN_ljh_standoff_category = {
+	TFRKPHN_ljh_esc_chang = {
+		icon = GFX_decision_generic_military
+		cost = 30
+		fire_only_once = yes
+		days_remove = 7
+		visible = { has_country_flag = TFRKPHN_ljh_standoff country_exists = ROK ROK = { has_character = KOR_chang_kwang_sun_char } }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_ljh_esc_chang_tt }
+		remove_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_esc_done_tt
+			hidden_effect = { if = { limit = { country_exists = ROK ROK = { has_character = KOR_chang_kwang_sun_char } } KOR_chang_kwang_sun_char = { set_nationality = KOR } add_manpower = 5000 } }
+		}
+		ai_will_do = { factor = 5 }
+	}
+	TFRKPHN_ljh_esc_kang = {
+		icon = GFX_decision_generic_military
+		cost = 30
+		fire_only_once = yes
+		days_remove = 7
+		visible = { has_country_flag = TFRKPHN_ljh_standoff country_exists = ROK ROK = { has_character = KOR_kang_shin_cheol_char } }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_ljh_esc_kang_tt }
+		remove_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_esc_done_tt
+			hidden_effect = { if = { limit = { country_exists = ROK ROK = { has_character = KOR_kang_shin_cheol_char } } KOR_kang_shin_cheol_char = { set_nationality = KOR } army_experience = 15 } }
+		}
+		ai_will_do = { factor = 5 }
+	}
+	TFRKPHN_ljh_esc_lee = {
+		icon = GFX_decision_generic_military
+		cost = 30
+		fire_only_once = yes
+		days_remove = 7
+		visible = { has_country_flag = TFRKPHN_ljh_standoff country_exists = ROK ROK = { has_character = KOR_lee_jin_woo_char } }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_ljh_esc_lee_tt }
+		remove_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_esc_done_tt
+			hidden_effect = { if = { limit = { country_exists = ROK ROK = { has_character = KOR_lee_jin_woo_char } } KOR_lee_jin_woo_char = { set_nationality = KOR } add_manpower = 3000 army_experience = 5 } }
+		}
+		ai_will_do = { factor = 5 }
+	}
 	TFRKPHN_ljh_so_generals = {
 		icon = GFX_decision_generic_military
 		cost = 40
