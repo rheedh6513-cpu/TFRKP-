@@ -1,0 +1,58 @@
+# [안내] 이정현 이야기 앞 이야기 (이낙연 정부 패전 뒤). tools/ljh_pre/build.py 가 만든다.
+TFRKPHN_ljh_nec_so_category = {
+	TFRKPHN_ljh_ns_eadi = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { has_global_flag = TFRKPHN_ljh_play_nec }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_ns_eadi_tt
+			hidden_effect = { add_war_support = 0.03 add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = PRC } add_equipment_to_stockpile = { type = artillery_equipment amount = 200 producer = PRC } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_ljh_ns_mob = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 25
+		fire_only_once = yes
+		visible = { has_global_flag = TFRKPHN_ljh_play_nec }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_ns_mob_tt
+			hidden_effect = { add_manpower = 30000 add_stability = -0.05 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_ljh_ns_yusin = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 40
+		fire_only_once = yes
+		visible = { has_global_flag = TFRKPHN_ljh_play_nec }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_ns_yusin_tt
+			hidden_effect = { army_experience = 30 add_dynamic_modifier = { modifier = TFRKPHN_ljh_rush days = 120 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_ljh_ns_shake = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { has_global_flag = TFRKPHN_ljh_play_nec }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_ns_shake_tt
+			hidden_effect = { KOR = { add_manpower = -15000 add_stability = -0.05 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_ljh_ns_units = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 75
+		fire_only_once = yes
+		visible = { has_global_flag = TFRKPHN_ljh_play_nec }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_ns_units_tt
+			hidden_effect = { KOR = { transfer_units_fraction = { target = ROK size = 0.1 army_ratio = 0.12 } } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

@@ -103,6 +103,11 @@ country_event = {
 		add_manpower = 5000 custom_effect_tooltip = TFRKPHN_ljh_cw_tt hidden_effect = { TFRKPHN_ljh_cw_start = yes }
 		hidden_effect = { country_event = { id = tfrkphn.7472 days = 2 } }
 	}
+	option = {
+		name = tfrkphn.7471.c
+		custom_effect_tooltip = TFRKPHN_ljh_pick_nec_tt hidden_effect = { set_global_flag = TFRKPHN_ljh_play_nec TFRKPHN_ljh_cw_start = yes ROK = { change_tag_from = KOR } }
+		hidden_effect = { country_event = { id = tfrkphn.7472 days = 2 } }
+	}
 }
 country_event = {
 	id = tfrkphn.7472

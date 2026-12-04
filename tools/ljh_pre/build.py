@@ -50,7 +50,7 @@ T[7471] = ('두 번째 명단', 'GFX_TFRKPHN_imp_gavel',
  "오전 여섯 시, 남영신은 지휘통제실에 장성들을 불러 모았다. 그는 명단을 탁자 위에 올려놓고 오래 말이 없었다. 누군가 서울로 올라가 조사에 응하자고 했다. 법이 아직 남아 있다면 해명할 기회가 있을 것이라고 했다. 그 말이 끝나기도 전에 윤의철이 웃었다. 저 애들은 우리가 가르친 애들이라고 했다. 법보다 총이 빠르다는 것도 우리가 가르쳤다고 했다.\n\n"
  "정오가 되기 전에 계룡대의 탄약고가 열렸다. 오후에는 영관 장교들이 유서를 썼다. 부대마다 이발병 앞에 줄이 섰다. 아무도 명령하지 않았는데 다들 머리를 밀었다.\n\n"
  "저녁 여섯 시, 계룡의 방송 차량이 첫 성명을 읽었다. 대한민국 헌정을 지키기 위해 구국군을 결성한다는 내용이었다. 성명을 쓴 중령은 방송이 끝나자 담배를 물고 말했다. 헌정이라는 말은 그럴듯하지 않느냐고. 사실은 다들 끌려가기 싫었던 것뿐이라고. 그 말을 들은 장교들 가운데 웃은 사람은 없었다. 다들 알고 있었기 때문이다.",
- [('서서 죽는다.', 'add_war_support = 0.05 custom_effect_tooltip = TFRKPHN_ljh_cw_tt hidden_effect = { TFRKPHN_ljh_cw_start = yes }', 0, 0), ('아직 끌려가지 않았다.', 'add_manpower = 5000 custom_effect_tooltip = TFRKPHN_ljh_cw_tt hidden_effect = { TFRKPHN_ljh_cw_start = yes }', 0, 0)])
+ [('서서 죽는다.', 'add_war_support = 0.05 custom_effect_tooltip = TFRKPHN_ljh_cw_tt hidden_effect = { TFRKPHN_ljh_cw_start = yes }', 0, 0), ('아직 끌려가지 않았다.', 'add_manpower = 5000 custom_effect_tooltip = TFRKPHN_ljh_cw_tt hidden_effect = { TFRKPHN_ljh_cw_start = yes }', 0, 0), ('위원회의 편에 선다.', 'custom_effect_tooltip = TFRKPHN_ljh_pick_nec_tt hidden_effect = { set_global_flag = TFRKPHN_ljh_play_nec TFRKPHN_ljh_cw_start = yes ROK = { change_tag_from = KOR } }', 0, 0)])
 T[7472] = ('불이 번지는 밤', 'GFX_TFRKPHN_angry_rally',
  "계룡의 첫 성명은 이 분 십 초짜리였다. 위원회는 그 방송을 막지 못했다. 방송 차량이 쓴 것은 예비군 훈련용 주파수였고, 그 주파수를 아는 사람은 전국에 수십만 명이 있었다.\n\n"
  "창원 공단에서 먼저 움직였다. 석 달째 월급이 밀린 공장 노동자들이 예비군 동원 훈련장의 무기고 앞에 모였다. 무기고를 지키던 병사 둘은 총을 내려놓고 함께 줄을 섰다. 거제에서는 조선소 크레인에 누군가 태극기를 걸었다. 광주에서는 대학생들이 도청 앞 분수대에 모였다. 그들은 계룡의 장군들을 좋아하지 않았다. 다만 위원회를 더 싫어했다.\n\n"
@@ -333,3 +333,49 @@ if 'TFRKPHN_ljh_lead = yes' not in s:
 open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'a', encoding='utf-8', newline='\n').write(
     ' KOR_TFRKPHN_lee_jung_hyun_char:0 "이정현"\n'
     ' KOR_TFRKPHN_lee_jung_hyun_desc:0 "출생: 1958년 대한민국 전라남도 곡성\\n\\n이력: 대한민국의 대통령\\n이정현은 박근혜 정부에서 청와대 정무수석과 홍보수석을 지냈습니다. 2014년 보궐선거에서 전라남도 순천 곡성에 보수정당 후보로 당선되어 지역주의의 벽을 넘었고, 2016년 다시 당선된 뒤 새누리당 대표가 되었습니다.\\n\\n여의도가 무너진 뒤 남영신이 그를 찾아왔습니다. 그는 자기가 이런 큰일에 어울리지 않는다는 것을 압니다. 그래도 그가 하지 않으면 맡을 사람이 없습니다."\n')
+
+# 플레이어가 고른다 (사용자 1시 49분 "플레이어가 위원회 아니면 구국군중 선택할수있게"):
+# 「두 번째 명단」의 셋째 선택지 「위원회의 편에 선다」를 고르면 나라가 갈린 뒤 플레이어가 위원회(ROK)를 맡는다.
+# 위원회 쪽 결정 탭 「마흔닷새 (위원회)」, 플레이어가 위원회면 대한민국(AI)도 PDTO 지원을 받는다, 위원회가 이기면 7484 「붉은 반도」.
+T2 = {7484: ('붉은 반도', 'GFX_TFRKPHN_imp_gavel',
+ "부산항의 마지막 배가 떠난 것은 새벽 네 시였다. 구국군 장성 몇과 가족들, 그리고 끝까지 남았던 사단 참모들이 일본으로 가는 화물선에 올랐다. 부두에 남은 병사들은 총을 내려놓고 줄을 섰다. 그들을 맞은 것은 계급장 없는 군복의 젊은 장교들이었다.\n\n"
+ "위원회는 그날 정오 전쟁이 끝났다고 발표했다. 발표문에는 승리라는 낱말이 세 번 나왔다. 광장에는 붉은 조끼를 입은 사람들이 모였지만, 지난해 토요일만큼 많지는 않았다. 사람들은 이제 무엇을 들고 나가야 하는지 알지 못했다.\n\n"
+ "한 달 뒤 위원회는 새 헌법 초안을 내놓았다. 국회는 없었다. 초안을 검토한 것은 위원회 상임위원들이었고, 그 뒤에는 유신회 장교들이 앉아 있었다. 그들은 이제 서른을 갓 넘긴 대령이었다.\n\n"
+ "부산의 임시 청사였던 건물에는 위원회의 붉은 깃발이 올라갔다. 건물 앞을 지나던 사람들은 고개를 들지 않았다. 나라는 하나로 돌아왔다. 다만 그것이 누구의 나라인지는 아무도 소리 내어 묻지 않았다.",
+ [('나라는 하나가 되었다.', 'add_stability = 0.05', 0, 0)])}
+_ev = open(R + 'events/TFRKPHN_ljh_cw_events.txt', encoding='utf-8').read()
+for i, (t, pic, d, opts) in T2.items():
+    if f'id = tfrkphn.{i}' not in _ev:
+        _ev += f'country_event = {{\n\tid = tfrkphn.{i}\n\ttitle = tfrkphn.{i}.t\n\tdesc = tfrkphn.{i}.d\n\tpicture = {pic}\n\tis_triggered_only = yes\n\tfire_only_once = yes\n\toption = {{ name = tfrkphn.{i}.a {opts[0][1]} }}\n}}\n'
+# 플레이어가 위원회면 대한민국(AI)도 PDTO 지원을 받는다 (10일, 25일)
+_ev = _ev.replace("country_event = { id = tfrkphn.7481 hidden = yes is_triggered_only = yes fire_only_once = yes\n\timmediate = {",
+                  "country_event = { id = tfrkphn.7481 hidden = yes is_triggered_only = yes fire_only_once = yes\n\timmediate = { if = { limit = { has_global_flag = TFRKPHN_ljh_play_nec } add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = JAP } add_manpower = 15000 }", 1)
+open(R + 'events/TFRKPHN_ljh_cw_events.txt', 'w', encoding='utf-8', newline='\n').write(_ev)
+_oa = open(R + 'common/on_actions/TFRKPHN_ljh_cw_on_actions.txt', encoding='utf-8').read()
+if 'on_daily_ROK' not in _oa:
+    _oa = _oa.rstrip().rstrip('}') + ('\ton_daily_ROK = { effect = { if = { limit = { has_global_flag = TFRKPHN_ljh_play_nec NOT = { has_global_flag = TFRKPHN_ljh_nec_won } NOT = { country_exists = KOR } } '
+                                     'set_global_flag = TFRKPHN_ljh_nec_won country_event = { id = tfrkphn.7484 days = 3 } } } }\n}\n')
+    open(R + 'common/on_actions/TFRKPHN_ljh_cw_on_actions.txt', 'w', encoding='utf-8', newline='\n').write(_oa)
+# 위원회 쪽 마흔닷새
+TT2 = {}
+def dec2(key, pp, eff, tt):
+    TT2[key] = tt
+    return (f'\t{key} = {{\n\t\ticon = GFX_decision_generic_political_discourse\n\t\tcost = {pp}\n\t\tfire_only_once = yes\n\t\tvisible = {{ has_global_flag = TFRKPHN_ljh_play_nec }}\n'
+            f'\t\tcomplete_effect = {{\n\t\t\tcustom_effect_tooltip = {key}_tt\n\t\t\thidden_effect = {{ {eff} }}\n\t\t}}\n\t\tai_will_do = {{ factor = 0 }}\n\t}}\n')
+D2 = HDR + 'TFRKPHN_ljh_nec_so_category = {\n'
+D2 += dec2('TFRKPHN_ljh_ns_eadi', 50, 'add_war_support = 0.03 add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = PRC } add_equipment_to_stockpile = { type = artillery_equipment amount = 200 producer = PRC }', 'EADI에 지원을 요청합니다.\\n보병 장비 §G+2000§!, 포 §G+200§!, 전쟁 지지도 §G+3%§!')
+D2 += dec2('TFRKPHN_ljh_ns_mob', 25, 'add_manpower = 30000 add_stability = -0.05', '수도권에 총동원령을 내립니다.\\n인력 §G+30000§!, 안정도 §R-5%§!')
+D2 += dec2('TFRKPHN_ljh_ns_yusin', 40, 'army_experience = 30 add_dynamic_modifier = { modifier = TFRKPHN_ljh_rush days = 120 }', '유신회 청년 장교들에게 돌격 부대를 맡깁니다.\\n육군 경험치 §G+30§!, 120일 동안 공격 §G+15%§!, 이동 속도 §G+10%§!, 안정도 §R-5%§!')
+D2 += dec2('TFRKPHN_ljh_ns_shake', 50, 'KOR = { add_manpower = -15000 add_stability = -0.05 }', '부산의 장성들 사이에 이탈을 부추깁니다.\\n대한민국 인력 §G-15000§!, 대한민국 안정도 §G-5%§!')
+D2 += dec2('TFRKPHN_ljh_ns_units', 75, 'KOR = { transfer_units_fraction = { target = ROK size = 0.1 army_ratio = 0.12 } }', '한강 이남에 남은 부대를 설득해 끌어옵니다.\\n대한민국 육군의 §G12%§!가 넘어옵니다.')
+D2 += '}\n'
+open(R + 'common/decisions/TFRKPHN_ljh_nec_so_decisions.txt', 'w', encoding='utf-8', newline='\n').write(D2)
+open(R + 'common/decisions/categories/TFRKPHN_ljh_nec_so_category.txt', 'w', encoding='utf-8', newline='\n').write(HDR +
+    'TFRKPHN_ljh_nec_so_category = {\n\ticon = generic_military\n\tpriority = 233\n\tallowed = { original_tag = ROK }\n\tvisible = { has_global_flag = TFRKPHN_ljh_play_nec country_exists = KOR KOR = { has_country_flag = TFRKPHN_ljh_standoff } }\n}\n')
+NM2 = {'TFRKPHN_ljh_ns_eadi': 'EADI에 지원을 요청한다', 'TFRKPHN_ljh_ns_mob': '수도권 총동원령', 'TFRKPHN_ljh_ns_yusin': '유신회에 돌격 부대를 맡긴다', 'TFRKPHN_ljh_ns_shake': '부산을 흔든다', 'TFRKPHN_ljh_ns_units': '한강 이남 부대를 끌어온다'}
+L2 = [' TFRKPHN_ljh_nec_so_category:0 "마흔닷새 (위원회)"',
+      ' TFRKPHN_ljh_nec_so_category_desc:0 "나라가 둘로 갈라졌습니다. 우리는 서울의 국가비상위원회이고, 동아시아 방위조약에 들었습니다. 부산의 반동 장성들은 태평양방위조약기구에 매달렸습니다. §R마흔닷새가 지나면 선전포고를 하고 대아대전이 터집니다.§!"',
+      ' TFRKPHN_ljh_pick_nec_tt:0 "§R나라가 둘로 갈라지고, 우리는 위원회(서울)를 맡습니다.§! 지도자는 권영길, 동아시아 방위조약에 듭니다.\\n결정 탭 §Y마흔닷새 (위원회)§!가 열리고, 마흔닷새 뒤 대아대전이 터집니다."']
+for k, tt in TT2.items(): L2 += [f' {k}:0 "{NM2[k]}"', f' {k}_tt:0 "{tt}"']
+for i, (t, pic, d, opts) in T2.items(): L2 += [f' tfrkphn.{i}.t:0 "{t}"', f' tfrkphn.{i}.d:0 "{d}"', f' tfrkphn.{i}.a:0 "{opts[0][0]}"']
+open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'a', encoding='utf-8', newline='\n').write('\n'.join(L2) + '\n')
