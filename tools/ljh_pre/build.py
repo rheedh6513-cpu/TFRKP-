@@ -50,7 +50,7 @@ T[7471] = ('두 번째 명단', 'GFX_TFRKPHN_imp_gavel',
  "오전 여섯 시, 남영신은 지휘통제실에 장성들을 불러 모았다. 그는 명단을 탁자 위에 올려놓고 오래 말이 없었다. 누군가 서울로 올라가 조사에 응하자고 했다. 법이 아직 남아 있다면 해명할 기회가 있을 것이라고 했다. 그 말이 끝나기도 전에 윤의철이 웃었다. 저 애들은 우리가 가르친 애들이라고 했다. 법보다 총이 빠르다는 것도 우리가 가르쳤다고 했다.\n\n"
  "정오가 되기 전에 계룡대의 탄약고가 열렸다. 오후에는 영관 장교들이 유서를 썼다. 부대마다 이발병 앞에 줄이 섰다. 아무도 명령하지 않았는데 다들 머리를 밀었다.\n\n"
  "저녁 여섯 시, 계룡의 방송 차량이 첫 성명을 읽었다. 대한민국 헌정을 지키기 위해 구국군을 결성한다는 내용이었다. 성명을 쓴 중령은 방송이 끝나자 담배를 물고 말했다. 헌정이라는 말은 그럴듯하지 않느냐고. 사실은 다들 끌려가기 싫었던 것뿐이라고. 그 말을 들은 장교들 가운데 웃은 사람은 없었다. 다들 알고 있었기 때문이다.",
- [('서서 죽는다.', 'add_war_support = 0.05', 0, 0), ('아직 끌려가지 않았다.', 'add_manpower = 5000', 0, 0)])
+ [('서서 죽는다.', 'add_war_support = 0.05 custom_effect_tooltip = TFRKPHN_ljh_cw_tt hidden_effect = { TFRKPHN_ljh_cw_start = yes }', 0, 0), ('아직 끌려가지 않았다.', 'add_manpower = 5000 custom_effect_tooltip = TFRKPHN_ljh_cw_tt hidden_effect = { TFRKPHN_ljh_cw_start = yes }', 0, 0)])
 T[7472] = ('불이 번지는 밤', 'GFX_TFRKPHN_angry_rally',
  "계룡의 첫 성명은 이 분 십 초짜리였다. 위원회는 그 방송을 막지 못했다. 방송 차량이 쓴 것은 예비군 훈련용 주파수였고, 그 주파수를 아는 사람은 전국에 수십만 명이 있었다.\n\n"
  "창원 공단에서 먼저 움직였다. 석 달째 월급이 밀린 공장 노동자들이 예비군 동원 훈련장의 무기고 앞에 모였다. 무기고를 지키던 병사 둘은 총을 내려놓고 함께 줄을 섰다. 거제에서는 조선소 크레인에 누군가 태극기를 걸었다. 광주에서는 대학생들이 도청 앞 분수대에 모였다. 그들은 계룡의 장군들을 좋아하지 않았다. 다만 위원회를 더 싫어했다.\n\n"
@@ -70,7 +70,7 @@ T[7480] = ('작전 회의', 'GFX_TFRKPHN_imp_gavel',
  "윤의철은 물러서지 않았다. 열흘 걸릴 진군을 사흘에 끝내자고 했다. 유신회가 숨을 고를 틈을 주면 안 된다고 했다. 남영신은 행렬 뒤를 따르는 사람들을 떠올리라고 했다. 우리 병사 절반은 예비군 훈련복을 입은 노동자들이다. 그렇게 밀면 그들부터 죽는다.\n\n"
  "마지막 안건은 한강 다리였다. 윤의철은 다리를 모두 막아 위원회 쪽 사람이 섞여 내려오지 못하게 하자고 했다. 남영신은 지도 위의 다리들을 한참 내려다보았다. 그러면 서울 사람들이 갇힌다고 했다. 우리가 구하러 가는 사람들이 바로 그들이라고 했다.\n\n"
  "회의실은 조용해졌다. 대량살상무기는 어떤 경우에도 쓰지 않는다. 그것만은 둘 다 처음부터 같은 생각이었다. 나머지는 사령관이 정해야 했다.",
- [('사람을 지키며 간다.', 'add_stability = 0.03 add_manpower = -2000', 0, 0), ('빨리, 세게 간다.', 'add_war_support = 0.05 add_stability = -0.05 add_manpower = -8000', 0, 0)])
+ [('사람을 지키며 간다.', 'add_dynamic_modifier = { modifier = TFRKPHN_ljh_careful days = 180 } set_country_flag = TFRKPHN_ljh_meet', 0, 0), ('빨리, 세게 간다.', 'add_war_support = 0.05 add_dynamic_modifier = { modifier = TFRKPHN_ljh_rush days = 120 } set_country_flag = TFRKPHN_ljh_meet', 0, 0)])
 T[7474] = ('북진', 'GFX_TFRKPHN_angry_rally',
  "천안에서 출발한 행렬은 하루에 이십 킬로미터를 넘지 못했다. 맨 앞에는 구국군의 전차 넉 대가 섰고, 그 뒤로 트럭과 버스와 경운기가 따랐다. 군복을 입은 사람보다 입지 않은 사람이 많았다. 누가 누구의 명령을 듣는지는 아무도 몰랐다. 평택에서 하루를 묵을지는 창원에서 올라온 노동자 대표와 사단 참모가 길바닥에서 언성을 높여 정했다.\n\n"
  "위원회의 부대는 수원 남쪽에서 한 번 버텼다. 반나절이었다. 그 뒤로는 버티는 부대가 없었다. 버려진 공병 대대 막사에서 구국군 정보장교가 서류철 하나를 들고 나왔다. 폭약 반출 대장이었다. 여의도가 무너지기 사흘 전, 고성능 폭약 열두 상자가 반출되었다. 반출을 승인한 서명은 유신회 소속 중위의 것이었다. 그 중위는 어디에서도 찾을 수 없었다.\n\n"
@@ -103,8 +103,8 @@ NEXT = {7466: 'country_event = { id = tfrkphn.7467 days = 40 }',
         7471: 'country_event = { id = tfrkphn.7472 days = 2 }',
         7472: 'country_event = { id = tfrkphn.7473 days = 30 }',
         7473: 'country_event = { id = tfrkphn.7480 days = 5 }',
-        7480: 'country_event = { id = tfrkphn.7474 days = 10 }',
-        7474: 'country_event = { id = tfrkphn.7475 days = 30 }',
+        7480: '',	# 북진은 서울(1041)을 되찾은 날 (TFRKPHN_ljh_cw_on_actions)
+        7474: '',	# 혁명 다음 날은 내전이 끝난 뒤
         7475: 'country_event = { id = tfrkphn.7337 days = 10 }',
         7476: ''}
 GATES = {7477: ('OR = { NOT = { has_variable = TFRKPHN_nak_ms } check_variable = { TFRKPHN_nak_ms < 25 } }', 7468),
@@ -120,7 +120,7 @@ if __name__ == '__main__':
             o = 'abcd'[k]
             ev += f'\toption = {{\n\t\tname = tfrkphn.{i}.{o}\n\t\t{eff}\n'
             if g or m: ev += f'\t\tcustom_effect_tooltip = tfrkphn.{i}.{o}.tt\n\t\thidden_effect = {{ {HIT.format(g=g, m=m)} }}\n'
-            nx = NEXT[i].replace('days = 10', 'days = 3') if (i == 7480 and k == 1) else NEXT[i]  # 빨리, 세게: 북진이 사흘 뒤
+            nx = NEXT[i]
             if nx: ev += f'\t\thidden_effect = {{ {nx} }}\n'
             if i == 7476: ev += '\t\thidden_effect = { set_country_flag = TFRKPHN_ljh_pre_held }\n'
             ev += '\t}\n'
@@ -150,3 +150,47 @@ if __name__ == '__main__':
                   '이낙연 정부 패전 뒤 아홉 사건(7466~7475, 관문 셋)을 거쳐 최악의 상황에서만 뜬다 (tools/ljh_pre/build.py).')
     open(p, 'w', encoding='utf-8', newline='').write(s)
     for i, (t, pic, d, o) in T.items(): print(i, t, len(d))
+
+# 내전 (사용자 2026-12-05 1시 24분 "이게 내전 루트니 나라를 2개로 나누면 좋을거같아"):
+# 「두 번째 명단」에서 구국군이 일어나면 나라가 둘로 갈린다. 플레이어(KOR)는 구국군 쪽 대한민국으로 남고 수도를 계룡(충청 525)으로 옮긴다.
+# 수도권(1041)은 국가비상위원회(새 나라, 이념 totalitarian_socialist, 집권당 이름 민중민주당, 겉이름 TFRKPHN_nec_ct)로 넘어간다.
+# 「북진」은 서울(1041)을 되찾은 날, 「혁명 다음 날」은 내전이 끝난 뒤에 뜬다.
+from PIL import Image as _I, ImageDraw as _D
+CW = ('# [안내] 이정현 이야기 앞 이야기의 내전. tools/ljh_pre/build.py 가 만든다.\n'
+      'TFRKPHN_ljh_cw_start = {\n'
+      '\tif = { limit = { NOT = { has_country_flag = TFRKPHN_ljh_cw } }\n'
+      '\t\tset_country_flag = TFRKPHN_ljh_cw\n'
+      '\t\tset_capital = { state = 525 }\n'
+      '\t\tset_party_name = { ideology = totalitarian_socialist name = TFRKPHN_nec_party long_name = TFRKPHN_nec_party_long }\n'
+      '\t\tstart_civil_war = { ideology = totalitarian_socialist size = 0.45 states = { 1041 } }\n'
+      '\t\trandom_country = { limit = { original_tag = KOR NOT = { tag = KOR } has_government = totalitarian_socialist }\n'
+      '\t\t\tsave_global_event_target_as = TFRKPHN_nec\n'
+      '\t\t\tset_cosmetic_tag = TFRKPHN_nec_ct\n'
+      '\t\t\tset_party_name = { ideology = totalitarian_socialist name = TFRKPHN_nec_party long_name = TFRKPHN_nec_party_long }\n'
+      '\t\t}\n'
+      '\t}\n}\n')
+open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', 'w', encoding='utf-8', newline='\n').write(CW)
+open(R + 'common/on_actions/TFRKPHN_ljh_cw_on_actions.txt', 'w', encoding='utf-8', newline='\n').write(
+    '# [안내] 내전: 서울을 되찾으면 북진, 내전이 끝나면 혁명 다음 날. tools/ljh_pre/build.py 가 만든다.\n'
+    'on_actions = {\n\ton_daily_KOR = { effect = {\n'
+    '\t\tif = { limit = { has_country_flag = TFRKPHN_ljh_cw has_country_flag = TFRKPHN_ljh_meet NOT = { has_country_flag = TFRKPHN_ljh_seoul } controls_state = 1041 } set_country_flag = TFRKPHN_ljh_seoul country_event = { id = tfrkphn.7474 days = 1 } }\n'
+    '\t\tif = { limit = { has_country_flag = TFRKPHN_ljh_seoul NOT = { has_country_flag = TFRKPHN_ljh_cw_won } has_civil_war = no } set_country_flag = TFRKPHN_ljh_cw_won country_event = { id = tfrkphn.7475 days = 7 } }\n'
+    '\t} }\n}\n')
+open(R + 'common/dynamic_modifiers/TFRKPHN_ljh_cw_dynamic_modifiers.txt', 'w', encoding='utf-8', newline='\n').write(
+    '# [안내] 작전 회의의 두 길. tools/ljh_pre/build.py 가 만든다.\n'
+    'TFRKPHN_ljh_careful = {\n\ticon = GFX_idea_TFRKP_placehold_idea\n\tstability_factor = 0.03\n\tarmy_defence_factor = 0.10\n}\n'
+    'TFRKPHN_ljh_rush = {\n\ticon = GFX_idea_TFRKP_placehold_idea\n\tstability_factor = -0.05\n\tarmy_attack_factor = 0.15\n\tarmy_speed_factor = 0.10\n}\n')
+# 위원회 깃발: 짙은 붉은 바탕에 흰 가로띠와 흰 원 (특정 나라 깃발을 닮지 않게)
+def flag(w, h):
+    im = _I.new('RGBA', (w, h), (140, 20, 25, 255)); d = _D.Draw(im)
+    d.rectangle((0, int(h * 0.42), w, int(h * 0.58)), fill=(240, 240, 235, 255))
+    r = int(h * 0.22); cx, cy = int(w * 0.28), h // 2
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(240, 240, 235, 255), outline=(140, 20, 25, 255), width=max(1, h // 26))
+    return im
+for sub, (w, h) in (('', (82, 52)), ('medium/', (41, 26)), ('small/', (10, 7))):
+    flag(w, h).save(R + f'gfx/flags/{sub}TFRKPHN_nec_ct.tga')
+open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'a', encoding='utf-8', newline='\n').write(
+    ' TFRKPHN_nec_ct:0 "국가비상위원회"\n TFRKPHN_nec_ct_DEF:0 "국가비상위원회"\n TFRKPHN_nec_ct_ADJ:0 "위원회"\n'
+    ' TFRKPHN_nec_party:0 "민중민주당"\n TFRKPHN_nec_party_long:0 "민중민주당"\n'
+    ' TFRKPHN_ljh_careful:0 "사람을 지키는 진군"\n TFRKPHN_ljh_rush:0 "강행 돌파"\n'
+    ' TFRKPHN_ljh_cw_tt:0 "§R나라가 둘로 갈라집니다.§! 수도권은 §Y국가비상위원회§!로 넘어가고, 수도는 계룡으로 옮깁니다.\\n서울을 되찾으면 북진이 시작됩니다."\n')
