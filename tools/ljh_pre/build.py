@@ -702,3 +702,15 @@ L8 = [f' TFRKPHN_rokg_{k}:0 "{n}"' for k, n, *_ in NKG if f' TFRKPHN_rokg_{k}:0'
 pass
 _l = _l.replace('북쪽의 군사 고문단이 유신회 부대에 들어옵니다.', '북쪽의 군사 고문단이 유신회 부대에 들어옵니다. 조선인민군 장성 다섯이 위원회군을 맡습니다.')
 open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write(_l.rstrip('\n') + ('\n' + '\n'.join(L8) if L8 else '') + '\n')
+
+# 본편 한국 장군 8명은 위원회(유신회 쪽)로 (사용자 2시 16분 "31명 모두 대한민국에 남기지 말고 7,8명 정도는 유신회에 넘겨"):
+# 갈리는 날 대한민국에 있으면 set_nationality 로 위원회에 넘긴다. 남영신, 윤의철, 12.3 계엄에 얽힌 장성은 고르지 않았다.
+# 넘어간 장군은 지휘만 맡고 숙청과 폭발 사건 글에는 이름이 나오지 않는다.
+TO_ROK = ['KOR_an_jun_suck_char', 'KOR_chang_kwang_sun_char', 'KOR_eom_yong_jin_char', 'KOR_ho_kang_soo_char',
+          'KOR_jeon_dong_jin_char', 'KOR_jung_jin_pal_char', 'KOR_kim_heun_tee_char', 'KOR_lee_doo_hee_char']
+_cw = open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', encoding='utf-8').read()
+if 'set_nationality = ROK' not in _cw:
+    mv = ''.join(f'\t\tif = {{ limit = {{ has_character = {c} }} {c} = {{ set_nationality = ROK }} }}\n' for c in TO_ROK)
+    i = _cw.rindex('\t}\n}\n')
+    _cw = _cw[:i] + mv + _cw[i:]
+    open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', 'w', encoding='utf-8', newline='\n').write(_cw)
