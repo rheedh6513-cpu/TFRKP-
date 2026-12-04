@@ -1,0 +1,23 @@
+# [안내] 성적표를 대통령 선거로 잇는다. tools/rc_link.py 가 만든다.
+TFRKPHN_rc_carry = {
+	set_temp_variable = { TFRKPHN_rc_n = 0 }
+	if = { limit = { has_completed_focus = TFRKPHN_cho_s1 } add_to_temp_variable = { TFRKPHN_rc_n = 1 } }
+	if = { limit = { has_completed_focus = TFRKPHN_cho_s2 } add_to_temp_variable = { TFRKPHN_rc_n = 1 } }
+	if = { limit = { has_completed_focus = TFRKPHN_cho_s3 } add_to_temp_variable = { TFRKPHN_rc_n = 1 } }
+	if = { limit = { has_completed_focus = TFRKPHN_cho_s4 } add_to_temp_variable = { TFRKPHN_rc_n = 1 } }
+	if = { limit = { has_completed_focus = TFRKPHN_cho_s5 } add_to_temp_variable = { TFRKPHN_rc_n = 1 } }
+	if = { limit = { has_completed_focus = TFRKPHN_cho_s6 } add_to_temp_variable = { TFRKPHN_rc_n = 1 } }
+	if = { limit = { has_completed_focus = TFRKPHN_cho_j1 } add_to_temp_variable = { TFRKPHN_rc_n = 1 } }
+	if = { limit = { has_completed_focus = TFRKPHN_cho_j2 } add_to_temp_variable = { TFRKPHN_rc_n = 1 } }
+	if = { limit = { has_completed_focus = TFRKPHN_cho_j3 } add_to_temp_variable = { TFRKPHN_rc_n = 1 } }
+	if = { limit = { has_completed_focus = TFRKPHN_cho_j4 } add_to_temp_variable = { TFRKPHN_rc_n = 1 } }
+	if = { limit = { has_completed_focus = TFRKPHN_cho_j5 } add_to_temp_variable = { TFRKPHN_rc_n = 1 } }
+	if = { limit = { has_completed_focus = TFRKPHN_cho_j6 } add_to_temp_variable = { TFRKPHN_rc_n = 1 } }
+	set_temp_variable = { TFRKPHN_rc_pp = TFRKPHN_rc_n }
+	multiply_temp_variable = { TFRKPHN_rc_pp = 15 }
+	set_temp_variable = { TFRKPHN_rc_st = TFRKPHN_rc_n }
+	multiply_temp_variable = { TFRKPHN_rc_st = 0.01 }
+	add_political_power = TFRKPHN_rc_pp
+	add_stability = TFRKPHN_rc_st
+	set_variable = { TFRKPHN_rc_carried = TFRKPHN_rc_n }
+}

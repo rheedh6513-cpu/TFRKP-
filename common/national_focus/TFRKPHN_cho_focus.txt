@@ -370,8 +370,11 @@ focus_tree = {
 		allow_branch = { OR = { has_country_flag = TFRKPHN_kjt_route AND = { has_country_flag = TFRKPHN_cho_heir_named NOT = { has_country_flag = TFRKPHN_kmu_route } } } }	# 김진태를 고른 뒤에만 보인다 (cho_more.py)
 		available = { always = no }	# pe_auto 선거일(3월 3일)에 저절로 끝난다
 		prerequisite = { focus = TFRKPHN_cho_20 }
+		prerequisite = { focus = TFRKPHN_cho_20 focus = TFRKPHN_cho_s3 focus = TFRKPHN_cho_s6 focus = TFRKPHN_cho_j3 focus = TFRKPHN_cho_j6 }	# rc_link 성적표 가지에서 선이 내려온다 (20이 들어 있어 막지 않음)
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_rc_carry_tt	# rc_link
+			hidden_effect = { TFRKPHN_rc_carry = yes }
 			custom_effect_tooltip = TFRKPHN_cb_21_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_stab = 0.02 } force_update_dynamic_modifier = yes } }
 			add_political_power = 50
@@ -506,8 +509,11 @@ focus_tree = {
 		allow_branch = { has_country_flag = TFRKPHN_kmu_route }
 		available = { always = no }	# pe_auto 선거일(3월 3일)에 저절로 끝난다
 		prerequisite = { focus = TFRKPHN_cho_20 }
+		prerequisite = { focus = TFRKPHN_cho_20 focus = TFRKPHN_cho_s3 focus = TFRKPHN_cho_s6 focus = TFRKPHN_cho_j3 focus = TFRKPHN_cho_j6 }	# rc_link 성적표 가지에서 선이 내려온다 (20이 들어 있어 막지 않음)
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_rc_carry_tt	# rc_link
+			hidden_effect = { TFRKPHN_rc_carry = yes }
 			custom_effect_tooltip = TFRKPHN_cb_k21_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_stab = 0.02 } add_to_variable = { TFRKPHN_cb_pp = 0.02 } force_update_dynamic_modifier = yes } }
 			hidden_effect = { country_event = { id = tfrkphn.7285 hours = 6 } }
