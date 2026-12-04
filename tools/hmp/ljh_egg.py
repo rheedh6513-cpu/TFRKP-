@@ -48,7 +48,7 @@ country_event = {
 		hidden_effect = {
 			every_state = {
 				limit = { OR = { is_owned_by = PRC is_owned_by = PRK } }
-				ROOT = { launch_nuke = { state = PREV nuke_type = thermonuclear_bomb } }
+				ROOT = { launch_nuke = { state = PREV nuke_type = thermonuclear_bomb } } TFRKPHN_lm_nuked = yes
 			}
 		}
 	}
