@@ -4,6 +4,10 @@ TFRKPHN_lead_lee_in_je = {
 	else = {
 		if = { limit = { NOT = { has_character = KOR_lee_in_je_char } } recruit_character = KOR_lee_in_je_char }
 		if = { limit = { has_character = KOR_lee_in_je_char } KOR_lee_in_je_char = { promote_character = korean_neoconservatism } }
-		else = { set_country_flag = TFRKPHN_made_lee_in_je log = "[TFRKPHN] character missing: KOR_lee_in_je_char" create_country_leader = { name = KOR_lee_in_je_char desc = KOR_lee_in_je_char_desc picture = GFX_portrait_KOR_lee_in_je expire = "2065.1.1" ideology = korean_neoconservatism traits = { TFRKPHN_trait_leader_phoenix } } }
+		if = { limit = { has_government = conservative NOT = { has_country_leader = { character = KOR_lee_in_je_char ruling_only = yes } } }
+			set_country_flag = TFRKPHN_made_lee_in_je
+			log = "[TFRKPHN] character missing or not promoted: KOR_lee_in_je_char"
+			create_country_leader = { name = KOR_lee_in_je_char desc = KOR_lee_in_je_char_desc picture = GFX_portrait_KOR_lee_in_je expire = "2065.1.1" ideology = korean_neoconservatism traits = { TFRKPHN_trait_leader_phoenix } }
+		}
 	}
 }

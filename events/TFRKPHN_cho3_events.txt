@@ -120,7 +120,8 @@ country_event = {
 	option = {
 		name = tfrkphn.7180.b
 		trigger = { NOT = { TFRKPHN_ru_hold = yes } }
-		custom_effect_tooltip = TFRKPHN_ru_fall_tt
+		if = { limit = { check_variable = { TFRKPHN_kp_show > 139.5 } } custom_effect_tooltip = TFRKPHN_ru_fall140_tt }	# 140이 꽉 찼을 때
+		else = { custom_effect_tooltip = TFRKPHN_ru_fall_tt }
 		custom_effect_tooltip = TFRKPHN_kjt_fall_tt
 		custom_effect_tooltip = TFRKPHN_kjt_fall_path_tt
 		set_country_flag = TFRKPHN_kjt_fall_path

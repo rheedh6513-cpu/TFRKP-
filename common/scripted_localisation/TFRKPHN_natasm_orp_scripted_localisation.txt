@@ -5,6 +5,7 @@ defined_text = {
 	text = { trigger = { check_variable = { KOR_NatAsm_faction = 2 } has_country_flag = TFRKPHN_hjr_formed } localization_key = TFRKPHN_NA_hjr_name }	# 헌정회복연대
 	text = { trigger = { check_variable = { KOR_NatAsm_faction = 1 } has_country_flag = TFRKPHN_dpk_dissolved check_variable = { KOR_NatAsm_DP_seats < 1 } } localization_key = TFRKPHN_NA_dp_gone_name }	# 민주당 해산됨
 	text = { trigger = { check_variable = { KOR_NatAsm_faction = 6 } } localization_key = TFRKPHN_NA_orp_name }
+	text = { trigger = { check_variable = { KOR_NatAsm_faction = 1 } has_country_flag = TFRKPHN_dpk_indbloc NOT = { has_country_flag = TFRKPHN_snd_formed } } localization_key = TFRKPHN_NA_ind_name }	# natasm_ind
 	text = { localization_key = TFRKPHN_NA_kp_name }
 }
 defined_text = {
@@ -13,6 +14,7 @@ defined_text = {
 	text = { trigger = { check_variable = { KOR_NatAsm_faction = 2 } has_country_flag = TFRKPHN_hjr_formed } localization_key = TFRKPHN_NA_hjr_desc }
 	text = { trigger = { check_variable = { KOR_NatAsm_faction = 1 } has_country_flag = TFRKPHN_dpk_dissolved check_variable = { KOR_NatAsm_DP_seats < 1 } } localization_key = TFRKPHN_dpk_dissolved_party_long }
 	text = { trigger = { check_variable = { KOR_NatAsm_faction = 6 } } localization_key = TFRKPHN_NA_orp_desc }
+	text = { trigger = { check_variable = { KOR_NatAsm_faction = 1 } has_country_flag = TFRKPHN_dpk_indbloc NOT = { has_country_flag = TFRKPHN_snd_formed } } localization_key = TFRKPHN_NA_ind_desc }	# natasm_ind
 	text = { localization_key = TFRKPHN_NA_kp_desc }
 }
 defined_text = {
@@ -29,6 +31,7 @@ defined_text = {
 	name = TFRKPHN_NA_dp_line	# 원내 구성 툴팁의 민주당계 줄
 	text = { trigger = { has_country_flag = TFRKPHN_snd_formed } localization_key = TFRKPHN_NA_dp_line_snd }
 	text = { trigger = { has_country_flag = TFRKPHN_dpk_dissolved check_variable = { KOR_NatAsm_DP_seats < 1 } } localization_key = TFRKPHN_NA_dp_line_gone }
+	text = { trigger = { has_country_flag = TFRKPHN_dpk_indbloc NOT = { has_country_flag = TFRKPHN_snd_formed } } localization_key = TFRKPHN_NA_dp_line_ind }	# natasm_ind
 	text = { localization_key = TFRKPHN_NA_dp_line_on }
 }
 defined_text = {

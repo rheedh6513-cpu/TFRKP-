@@ -30,7 +30,8 @@ scripted_gui = {
 			}
 		}
 		triggers = {
-			NatAsm_member_icon_visible = { NOT = { AND = { check_variable = { KOR_NatAsm_faction = 1 } has_country_flag = TFRKPHN_snd_formed } } NOT = { AND = { check_variable = { KOR_NatAsm_faction = 2 } has_country_flag = TFRKPHN_hjr_formed } } }	# TFRKPHN 새 당 아이콘
+			NatAsm_member_icon_visible = { NOT = { AND = { check_variable = { KOR_NatAsm_faction = 1 } has_country_flag = TFRKPHN_snd_formed } } NOT = { AND = { check_variable = { KOR_NatAsm_faction = 1 } has_country_flag = TFRKPHN_dpk_indbloc NOT = { has_country_flag = TFRKPHN_snd_formed } } } NOT = { AND = { check_variable = { KOR_NatAsm_faction = 2 } has_country_flag = TFRKPHN_hjr_formed } } }	# TFRKPHN 새 당 아이콘
+			NatAsm_member_icon_ind_visible = { check_variable = { KOR_NatAsm_faction = 1 } has_country_flag = TFRKPHN_dpk_indbloc NOT = { has_country_flag = TFRKPHN_snd_formed } }	# natasm_ind
 			NatAsm_member_icon_snd_visible = { check_variable = { KOR_NatAsm_faction = 1 } has_country_flag = TFRKPHN_snd_formed }
 			NatAsm_member_icon_hjr_visible = { check_variable = { KOR_NatAsm_faction = 2 } has_country_flag = TFRKPHN_hjr_formed }
 			NatAsm_DIS_bar_visible = { has_country_flag = TFRKPHN_dpk_dissolved check_variable = { TFRKPHN_dis_display > 0 } }	# TFRKPHN 궐석

@@ -8,7 +8,7 @@ import os
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 MARK = '# zbios'
 OUT = 'localisation/korean/replace/zzzzzzzzzz_TFRKPHN_zbios_l_korean.yml'
-W = 34
+W = 24	# 상황실 후보 풍선말은 스물다섯 자쯤에서 다시 접힌다 (2026-12-04 사용자 화면). 그보다 좁게 미리 접는다
 
 ORP, PPP, DP, JP = '£GFX_KOR_ORP_texticon ', '£GFX_KOR_PPP_texticon ', '£GFX_KOR_DemocraticParty_texticon ', '£GFX_KOR_JP_texticon '
 
@@ -42,7 +42,7 @@ B['TFRKPHN_jl_bio_a2'] = bio(ORP, '서병수', '우리공화당', '1952년, 부�
     None,
     '국민의힘이 무너진 뒤 우리공화당으로 옮겨 부산시장 자리를 되찾으려 합니다. 현직 박형준과 같은 보수 표를 나눠 가져야 합니다.')
 B['TFRKPHN_jl_bio_a3'] = bio(ORP, '유영하', '우리공화당', None, None,
-    '검사로 일하다 변호사가 됐습니다. 국가인권위원회 상임위원을 지냈습니다. 2017년부터 탄핵된 박근혜 전 대통령의 변호를 맡았고,',
+    '검사로 일하다 변호사가 됐습니다. 국가인권위원회 상임위원을 지냈습니다. 2017년부터 탄핵된 박근혜 전 대통령의 변호를 맡았습니다.',
     None,
     '박근혜 전 대통령의 사람이라는 이름표를 달고 우리공화당의 대구시장 후보로 나섰습니다. 태극기 집회의 오랜 얼굴들이 그의 선거 사무소를 지킵니다.')
 B['TFRKPHN_jl_bio_b3'] = bio('', '이진숙', '무소속', '1961년, 경상북도 성주', '신명여자고등학교, 경북대학교 영어교육과',

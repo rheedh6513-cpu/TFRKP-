@@ -7,13 +7,19 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 def rd(p): return open(R + p, encoding='utf-8-sig').read()
 def wr(p, s): open(R + p, 'w', encoding='utf-8', newline='\n').write(s)
 X = 'KOR_lee_in_je_char'
+# 2026-12-04 사용자 화면: 탄핵 가결 뒤 지도자가 김재섭, 이념이 윤석열주의가 됐다. 인물이 있어도 올리기가 안 먹는 경우까지 막는다:
+# 올린 뒤에도 이인제가 지도자가 아니면(보수 정부일 때만) 지도자를 새로 만든다.
 SE = f'''# [안내] 권한대행 이인제 우회로. tools/acting_lee.py 가 만든다.
 TFRKPHN_lead_lee_in_je = {{
 	if = {{ limit = {{ has_country_flag = TFRKPHN_made_lee_in_je }} }}
 	else = {{
 		if = {{ limit = {{ NOT = {{ has_character = {X} }} }} recruit_character = {X} }}
 		if = {{ limit = {{ has_character = {X} }} {X} = {{ promote_character = korean_neoconservatism }} }}
-		else = {{ set_country_flag = TFRKPHN_made_lee_in_je log = "[TFRKPHN] character missing: {X}" create_country_leader = {{ name = {X} desc = KOR_lee_in_je_char_desc picture = GFX_portrait_KOR_lee_in_je expire = "2065.1.1" ideology = korean_neoconservatism traits = {{ TFRKPHN_trait_leader_phoenix }} }} }}
+		if = {{ limit = {{ has_government = conservative NOT = {{ has_country_leader = {{ character = {X} ruling_only = yes }} }} }}
+			set_country_flag = TFRKPHN_made_lee_in_je
+			log = "[TFRKPHN] character missing or not promoted: {X}"
+			create_country_leader = {{ name = {X} desc = KOR_lee_in_je_char_desc picture = GFX_portrait_KOR_lee_in_je expire = "2065.1.1" ideology = korean_neoconservatism traits = {{ TFRKPHN_trait_leader_phoenix }} }}
+		}}
 	}}
 }}
 '''
