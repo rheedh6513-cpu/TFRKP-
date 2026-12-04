@@ -420,7 +420,7 @@ def loc():
     T['TFRKPHN_jl_bio_b3'] = '§Y이진숙§!  무소속\\n§Y이력:§!\\nMBC 기자, 보도본부장\\n대전MBC 사장'
     for n, (seat, b, o) in BASE.items():
         a, bb, c = NAMES[f'nA{n}'], NAMES[f'nB{n}'], NAMES[f'nC{n}']
-        T[f'TFRKPHN_jl_chip{n}_jo'] = f'§Y{seat}§!  §Y3파전§!\\n§R우공§! {a} [?TFRKPHN_l6_v{n}|0]\\n무소속 {bb} [?TFRKPHN_jl_t{n}|0]\\n§B야당§! {c} [?TFRKPHN_jl_o{n}|0]\\n누르면 이 자리를 고릅니다.'
+        T[f'TFRKPHN_jl_chip{n}_jo'] = f'§Y{seat}§!  §Y3파전§!\\n§G우공§! {a} [?TFRKPHN_l6_v{n}|0]\\n무소속 {bb} [?TFRKPHN_jl_t{n}|0]\\n§B야당§! {c} [?TFRKPHN_jl_o{n}|0]\\n누르면 이 자리를 고릅니다.'
         T[f'TFRKPHN_l6_chip{n}_tt'] = f'[TFRKPHN_jl_chip{n}_dt]'
     return T
 

@@ -446,6 +446,7 @@ TFRKPHN_l6_draw = {
 	clamp_variable = { var = TFRKPHN_l6_barf min = 1 max = 21 }
 	if = { limit = { has_country_flag = TFRKPHN_l6_jo } TFRKPHN_jl_draw = yes }
 	if = { limit = { has_country_flag = TFRKPHN_l6_tri } TFRKPHN_jt_draw = yes }	# tri_local	# jo_local
+	TFRKPHN_orp_green = yes	# orp_green 우공이 앞서는 자리는 초록
 }
 # 자리 le_i에 le_d만큼 더한다. le_cap = 1이면 행동으로 올린 지지에 넣어 센다 (자리마다 8까지).
 TFRKPHN_l6_add = {

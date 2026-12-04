@@ -1,0 +1,78 @@
+# [안내] 지방선거 상황실: 우리공화당이 앞서는 자리는 초록. tools/orp_green.py 가 만든다.
+# 땅 그림 16~21째 칸 = 초록(빨강 7~12와 같은 진하기), 딱지 띠 6째 칸 = 초록.
+TFRKPHN_orp_green = {
+	if = { limit = { has_country_flag = TFRKPHN_l6_jo }
+		if = { limit = { check_variable = { TFRKPHN_l6_f1 > 6.5 } check_variable = { TFRKPHN_l6_f1 < 12.5 } } add_to_variable = { TFRKPHN_l6_f1 = 9 } }
+		if = { limit = { check_variable = { TFRKPHN_l6_c1 = 1 } } set_variable = { TFRKPHN_l6_c1 = 6 } }
+		if = { limit = { check_variable = { TFRKPHN_l6_f2 > 6.5 } check_variable = { TFRKPHN_l6_f2 < 12.5 } } add_to_variable = { TFRKPHN_l6_f2 = 9 } }
+		if = { limit = { check_variable = { TFRKPHN_l6_c2 = 1 } } set_variable = { TFRKPHN_l6_c2 = 6 } }
+		if = { limit = { check_variable = { TFRKPHN_l6_f3 > 6.5 } check_variable = { TFRKPHN_l6_f3 < 12.5 } } add_to_variable = { TFRKPHN_l6_f3 = 9 } }
+		if = { limit = { check_variable = { TFRKPHN_l6_c3 = 1 } } set_variable = { TFRKPHN_l6_c3 = 6 } }
+	}
+	if = { limit = { has_country_flag = TFRKPHN_l6_tri }
+		if = { limit = { has_country_flag = TFRKPHN_jt_cons1 }
+			if = { limit = { check_variable = { TFRKPHN_l6_f1 = 13 } } set_variable = { TFRKPHN_l6_f1 = 19 } }
+			if = { limit = { check_variable = { TFRKPHN_l6_c1 = 4 } } set_variable = { TFRKPHN_l6_c1 = 6 } }
+		}
+		if = { limit = { has_country_flag = TFRKPHN_jt_cons2 }
+			if = { limit = { check_variable = { TFRKPHN_l6_f2 = 13 } } set_variable = { TFRKPHN_l6_f2 = 19 } }
+			if = { limit = { check_variable = { TFRKPHN_l6_c2 = 4 } } set_variable = { TFRKPHN_l6_c2 = 6 } }
+		}
+		if = { limit = { has_country_flag = TFRKPHN_jt_cons3 }
+			if = { limit = { check_variable = { TFRKPHN_l6_f3 = 13 } } set_variable = { TFRKPHN_l6_f3 = 19 } }
+			if = { limit = { check_variable = { TFRKPHN_l6_c3 = 4 } } set_variable = { TFRKPHN_l6_c3 = 6 } }
+		}
+		if = { limit = { has_country_flag = TFRKPHN_jt_cons4 }
+			if = { limit = { check_variable = { TFRKPHN_l6_f4 = 13 } } set_variable = { TFRKPHN_l6_f4 = 19 } }
+			if = { limit = { check_variable = { TFRKPHN_l6_c4 = 4 } } set_variable = { TFRKPHN_l6_c4 = 6 } }
+		}
+		if = { limit = { has_country_flag = TFRKPHN_jt_cons6 }
+			if = { limit = { check_variable = { TFRKPHN_l6_f6 = 13 } } set_variable = { TFRKPHN_l6_f6 = 19 } }
+			if = { limit = { check_variable = { TFRKPHN_l6_c6 = 4 } } set_variable = { TFRKPHN_l6_c6 = 6 } }
+		}
+		if = { limit = { has_country_flag = TFRKPHN_jt_cons7 }
+			if = { limit = { check_variable = { TFRKPHN_l6_f7 = 13 } } set_variable = { TFRKPHN_l6_f7 = 19 } }
+			if = { limit = { check_variable = { TFRKPHN_l6_c7 = 4 } } set_variable = { TFRKPHN_l6_c7 = 6 } }
+		}
+		if = { limit = { has_country_flag = TFRKPHN_jt_cons8 }
+			if = { limit = { check_variable = { TFRKPHN_l6_f8 = 13 } } set_variable = { TFRKPHN_l6_f8 = 19 } }
+			if = { limit = { check_variable = { TFRKPHN_l6_c8 = 4 } } set_variable = { TFRKPHN_l6_c8 = 6 } }
+		}
+		if = { limit = { has_country_flag = TFRKPHN_jt_cons9 }
+			if = { limit = { check_variable = { TFRKPHN_l6_f9 = 13 } } set_variable = { TFRKPHN_l6_f9 = 19 } }
+			if = { limit = { check_variable = { TFRKPHN_l6_c9 = 4 } } set_variable = { TFRKPHN_l6_c9 = 6 } }
+		}
+		if = { limit = { has_country_flag = TFRKPHN_jt_cons10 }
+			if = { limit = { check_variable = { TFRKPHN_l6_f10 = 13 } } set_variable = { TFRKPHN_l6_f10 = 19 } }
+			if = { limit = { check_variable = { TFRKPHN_l6_c10 = 4 } } set_variable = { TFRKPHN_l6_c10 = 6 } }
+		}
+		if = { limit = { has_country_flag = TFRKPHN_jt_cons11 }
+			if = { limit = { check_variable = { TFRKPHN_l6_f11 = 13 } } set_variable = { TFRKPHN_l6_f11 = 19 } }
+			if = { limit = { check_variable = { TFRKPHN_l6_c11 = 4 } } set_variable = { TFRKPHN_l6_c11 = 6 } }
+		}
+		if = { limit = { has_country_flag = TFRKPHN_jt_cons12 }
+			if = { limit = { check_variable = { TFRKPHN_l6_f12 = 13 } } set_variable = { TFRKPHN_l6_f12 = 19 } }
+			if = { limit = { check_variable = { TFRKPHN_l6_c12 = 4 } } set_variable = { TFRKPHN_l6_c12 = 6 } }
+		}
+		if = { limit = { has_country_flag = TFRKPHN_jt_cons13 }
+			if = { limit = { check_variable = { TFRKPHN_l6_f13 = 13 } } set_variable = { TFRKPHN_l6_f13 = 19 } }
+			if = { limit = { check_variable = { TFRKPHN_l6_c13 = 4 } } set_variable = { TFRKPHN_l6_c13 = 6 } }
+		}
+		if = { limit = { has_country_flag = TFRKPHN_jt_cons14 }
+			if = { limit = { check_variable = { TFRKPHN_l6_f14 = 13 } } set_variable = { TFRKPHN_l6_f14 = 19 } }
+			if = { limit = { check_variable = { TFRKPHN_l6_c14 = 4 } } set_variable = { TFRKPHN_l6_c14 = 6 } }
+		}
+		if = { limit = { has_country_flag = TFRKPHN_jt_cons15 }
+			if = { limit = { check_variable = { TFRKPHN_l6_f15 = 13 } } set_variable = { TFRKPHN_l6_f15 = 19 } }
+			if = { limit = { check_variable = { TFRKPHN_l6_c15 = 4 } } set_variable = { TFRKPHN_l6_c15 = 6 } }
+		}
+		if = { limit = { has_country_flag = TFRKPHN_jt_cons16 }
+			if = { limit = { check_variable = { TFRKPHN_l6_f16 = 13 } } set_variable = { TFRKPHN_l6_f16 = 19 } }
+			if = { limit = { check_variable = { TFRKPHN_l6_c16 = 4 } } set_variable = { TFRKPHN_l6_c16 = 6 } }
+		}
+		if = { limit = { has_country_flag = TFRKPHN_jt_cons17 }
+			if = { limit = { check_variable = { TFRKPHN_l6_f17 = 13 } } set_variable = { TFRKPHN_l6_f17 = 19 } }
+			if = { limit = { check_variable = { TFRKPHN_l6_c17 = 4 } } set_variable = { TFRKPHN_l6_c17 = 6 } }
+		}
+	}
+}
