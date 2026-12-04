@@ -1,4 +1,4 @@
-# [안내] 이스터에그: 중절모의 사내. tools/hmp/ljh_egg.py 가 만든다.
+# [안내] 이스터에그: 중절모의 사내. 콘솔 event tfrkphn.7460 으로만 뜬다. tools/hmp/ljh_egg.py 가 만든다.
 add_namespace = tfrkphn
 country_event = {
 	id = tfrkphn.7460
@@ -6,8 +6,11 @@ country_event = {
 	desc = tfrkphn.7460.d
 	picture = GFX_TFRKPHN_egg_jhw
 	is_triggered_only = yes
-	fire_only_once = yes
-	trigger = { has_country_flag = TFRKPHN_ljh_pm_open }	# 아직 총리를 못 정했을 때만
+	option = {
+		name = tfrkphn.7460.c
+		custom_effect_tooltip = TFRKPHN_egg_jhw_tt
+		hidden_effect = { set_country_flag = TFRKPHN_egg_jhw_pm country_event = { id = tfrkphn.7461 days = 1 } }
+	}
 	option = {
 		name = tfrkphn.7460.a
 		add_political_power = 10
@@ -17,4 +20,20 @@ country_event = {
 		name = tfrkphn.7460.b
 		add_stability = 0.01
 	}
+}
+country_event = {
+	id = tfrkphn.7461
+	title = tfrkphn.7461.t
+	desc = tfrkphn.7461.d
+	picture = GFX_report_event_nukeend_1
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			every_state = {
+				limit = { OR = { is_owned_by = PRC is_owned_by = PRK } }
+				ROOT = { launch_nuke = { state = PREV nuke_type = thermonuclear_bomb } }
+			}
+		}
+	}
+	option = { name = tfrkphn.7461.a }
 }
