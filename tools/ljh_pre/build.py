@@ -704,15 +704,17 @@ pass
 _l = _l.replace('북쪽의 군사 고문단이 유신회 부대에 들어옵니다.', '북쪽의 군사 고문단이 유신회 부대에 들어옵니다. 조선인민군 장성 다섯이 위원회군을 맡습니다.')
 open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write(_l.rstrip('\n') + ('\n' + '\n'.join(L8) if L8 else '') + '\n')
 
-# 본편 한국 장군 8명은 위원회(유신회 쪽)로 (사용자 "31명 모두 대한민국에 남기지 말고 7,8명 정도는 유신회에 넘겨", "실제 행적들 조사해서 어울리는 사람으로"):
+# 본편 한국 장군 9명은 위원회(유신회 쪽)로 (사용자 "31명 모두 대한민국에 남기지 말고 7,8명 정도는 유신회에 넘겨", "실제 행적들 조사해서 어울리는 사람으로"):
 # 본편 설명(2021년 무렵 보직) 기준으로 서울, 경기 북부, 강원에 있던 장군을 고른다. 갈리는 날 그 부대가 위원회 땅에 있다.
 #   김도균 수도방위사령관(서울), 강호필 합참 작전1처장(서울, 수방사 1경비단장 출신), 전동진 3군단장(강원),
 #   박정환 2군단장(강원 춘천), 안준석 5군단장(경기 북부), 엄용진 5사단장(연천, 수방사 참모장 출신),
-#   이두희 28사단장(연천), 이규준 17사단장(인천, 연합사 작전참모차장).
-# 남영신, 윤의철, 12.3 계엄에 얽힌 장성(박안수, 이진우, 곽종근, 여인형, 문상호, 정진팔, 김현태)은 고르지 않았다.
+#   이두희 28사단장(연천), 이규준 17사단장(인천, 연합사 작전참모차장),
+#   정진팔 합참 전략기획부장(서울) (사용자 "이세계에선 계엄 없으니", "정진팔을 더해 9명으로").
+# 남영신, 윤의철, 12.3 계엄에 얽힌 장성 가운데 남쪽 보직인 박안수, 문상호, 여인형은 남긴다.
 # 넘어간 장군은 지휘만 맡고 숙청과 폭발 사건 글에는 이름이 나오지 않는다.
 TO_ROK = ['KOR_kim_do_gyun_char', 'KOR_kang_Ho_pill_char', 'KOR_jeon_dong_jin_char', 'KOR_park_jeong_hwan_char',
-          'KOR_an_jun_suck_char', 'KOR_eom_yong_jin_char', 'KOR_lee_doo_hee_char', 'KOR_lee_gu_jun_char']
+          'KOR_an_jun_suck_char', 'KOR_eom_yong_jin_char', 'KOR_lee_doo_hee_char', 'KOR_lee_gu_jun_char',
+          'KOR_jung_jin_pal_char']
 _cw = open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', encoding='utf-8').read()
 import re as _re
 _cw = _re.sub(r'\t\tif = \{ limit = \{ has_character = KOR_\w+ \} (KOR_\w+ = \{ set_nationality = ROK \}|retire_character = KOR_\w+) \}\n', '', _cw)
