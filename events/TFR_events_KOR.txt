@@ -5069,6 +5069,7 @@ country_event = { # 주한미군
 	}
 	after = {
 		hidden_effect = {
+			country_event = { id = tfrkphn.7462 days = 3 }	# usaf 7462
 			1041 = { remove_dynamic_modifier = { modifier = KOR_USFK_dynamic } }
 			1041 = { add_dynamic_modifier = { modifier = KOR_USFK_vacant_dynamic } }
 		}

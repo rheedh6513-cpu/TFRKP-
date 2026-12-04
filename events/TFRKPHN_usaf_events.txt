@@ -1,0 +1,21 @@
+# [안내] 미 7공군 편입. tools/usaf/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7462
+	title = tfrkphn.7462.t
+	desc = tfrkphn.7462.d
+	picture = GFX_report_event_f35_come
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7462.a
+		if = { limit = { has_dlc = "By Blood Alone" } add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 60 producer = USA } add_equipment_to_stockpile = { type = small_plane_cas_airframe_1 amount = 24 producer = USA } } else = { add_equipment_to_stockpile = { type = fighter_equipment_2 amount = 60 producer = USA } add_equipment_to_stockpile = { type = CAS_equipment_2 amount = 24 producer = USA } }
+		air_experience = 25
+	}
+	option = {
+		name = tfrkphn.7462.b
+		if = { limit = { has_dlc = "By Blood Alone" } add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 36 producer = USA } add_equipment_to_stockpile = { type = small_plane_cas_airframe_1 amount = 12 producer = USA } } else = { add_equipment_to_stockpile = { type = fighter_equipment_2 amount = 36 producer = USA } add_equipment_to_stockpile = { type = CAS_equipment_2 amount = 12 producer = USA } }
+		add_manpower = 6000
+		air_experience = 50
+	}
+}
