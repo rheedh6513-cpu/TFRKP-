@@ -22,4 +22,9 @@ country_event = {
 		custom_effect_tooltip = TFRKPHN_ljh_ksy_tt
 		hidden_effect = { set_country_flag = TFRKPHN_ljh_ksy if = { limit = { NOT = { has_idea = TFRKPHN_kang_sun_young_HM } } add_ideas = TFRKPHN_kang_sun_young_HM } }
 	}
+	option = {	# 사용자 2026-12-04 19시 30분 "김병주도 추가"
+		name = tfrkphn.7457.e
+		custom_effect_tooltip = TFRKPHN_ljh_kbj_tt
+		hidden_effect = { set_country_flag = TFRKPHN_ljh_kbj if = { limit = { NOT = { has_idea = TFRKPHN_kim_byung_joo_HM } } add_ideas = TFRKPHN_kim_byung_joo_HM } }
+	}
 }
