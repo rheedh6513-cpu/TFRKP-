@@ -379,3 +379,65 @@ L2 = [' TFRKPHN_ljh_nec_so_category:0 "마흔닷새 (위원회)"',
 for k, tt in TT2.items(): L2 += [f' {k}:0 "{NM2[k]}"', f' {k}_tt:0 "{tt}"']
 for i, (t, pic, d, opts) in T2.items(): L2 += [f' tfrkphn.{i}.t:0 "{t}"', f' tfrkphn.{i}.d:0 "{esc(d)}"', f' tfrkphn.{i}.a:0 "{opts[0][0]}"']
 open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'a', encoding='utf-8', newline='\n').write('\n'.join(L2) + '\n')
+
+# 충청 쟁탈 (사용자 1시 51분 "45일간의 기간중 충청도를 두고 서로 교전하는 디시전, 기간은 30일로 하고 더 디시전 누른쪽이 가져가도록"):
+# 갈리는 날부터 30일 동안 양쪽이 충청 결정을 누를 때마다 점수가 쌓인다 (전역 변수 TFRKPHN_cc_k 대한민국, TFRKPHN_cc_r 위원회).
+# AI 쪽은 사흘마다 1점씩 저절로 쌓인다. 30일째 위원회 점수가 더 높으면 충청(525)이 위원회로 넘어간다. 같으면 지금 가진 쪽(대한민국)이 지킨다.
+CC_START = ('\t\tset_global_variable = { TFRKPHN_cc_k = 0 }\n\t\tset_global_variable = { TFRKPHN_cc_r = 0 }\n\t\tset_global_flag = TFRKPHN_cc_open\n'
+            '\t\tcountry_event = { id = tfrkphn.7485 days = 30 }\n')
+_cw = open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', encoding='utf-8').read()
+if 'TFRKPHN_cc_open' not in _cw:
+    _cw = _cw.replace('\t\tset_country_flag = TFRKPHN_ljh_standoff\n', '\t\tset_country_flag = TFRKPHN_ljh_standoff\n' + CC_START, 1)
+    open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', 'w', encoding='utf-8', newline='\n').write(_cw)
+def ccdec(key, side, pp, pts, cd, tt):
+    var = 'TFRKPHN_cc_k' if side == 'k' else 'TFRKPHN_cc_r'
+    vis = 'has_global_flag = TFRKPHN_cc_open' + ('' if side == 'k' else ' has_global_flag = TFRKPHN_ljh_play_nec')
+    return (f'\t{key} = {{\n\t\ticon = GFX_decision_generic_military\n\t\tcost = {pp}\n\t\tdays_re_enable = {cd}\n\t\tvisible = {{ {vis} }}\n'
+            f'\t\tcomplete_effect = {{\n\t\t\tcustom_effect_tooltip = {key}_tt\n\t\t\thidden_effect = {{ add_to_global_variable = {{ {var} = {pts} }} }}\n\t\t}}\n\t\tai_will_do = {{ factor = 0 }}\n\t}}\n')
+CCK = ccdec('TFRKPHN_cc_k1', 'k', 15, 1, 3, '충청 전선에 부대를 보냅니다.\\n충청 쟁탈 §G+1§! (사흘마다 다시)') + ccdec('TFRKPHN_cc_k2', 'k', 25, 2, 7, '대전과 청주의 시민을 설득합니다.\\n충청 쟁탈 §G+2§! (이레마다 다시)')
+CCR = ccdec('TFRKPHN_cc_r1', 'r', 15, 1, 3, '충청 전선에 유신회 부대를 보냅니다.\\n충청 쟁탈 §G+1§! (사흘마다 다시)') + ccdec('TFRKPHN_cc_r2', 'r', 25, 2, 7, '대전과 청주에 위원회 선전대를 보냅니다.\\n충청 쟁탈 §G+2§! (이레마다 다시)')
+_d = open(R + 'common/decisions/TFRKPHN_ljh_nec_decisions.txt', encoding='utf-8').read()
+if 'TFRKPHN_cc_k1' not in _d:
+    _d = _d.replace('TFRKPHN_ljh_standoff_category = {\n', 'TFRKPHN_ljh_standoff_category = {\n' + CCK, 1)
+    open(R + 'common/decisions/TFRKPHN_ljh_nec_decisions.txt', 'w', encoding='utf-8', newline='\n').write(_d)
+_d = open(R + 'common/decisions/TFRKPHN_ljh_nec_so_decisions.txt', encoding='utf-8').read()
+if 'TFRKPHN_cc_r1' not in _d:
+    _d = _d.replace('TFRKPHN_ljh_nec_so_category = {\n', 'TFRKPHN_ljh_nec_so_category = {\n' + CCR, 1)
+    open(R + 'common/decisions/TFRKPHN_ljh_nec_so_decisions.txt', 'w', encoding='utf-8', newline='\n').write(_d)
+# AI 쪽 점수
+_oa = open(R + 'common/on_actions/TFRKPHN_ljh_cw_on_actions.txt', encoding='utf-8').read()
+if 'TFRKPHN_cc_ai' not in _oa:
+    _oa = _oa.replace('\ton_daily_KOR = { effect = {\n', '\ton_daily_KOR = { effect = {\n'
+        '\t\tif = { limit = { is_ai = yes has_global_flag = TFRKPHN_cc_open NOT = { has_country_flag = TFRKPHN_cc_ai } } set_country_flag = { flag = TFRKPHN_cc_ai days = 3 value = 1 } add_to_global_variable = { TFRKPHN_cc_k = 1 } }\n', 1)
+    _oa = _oa.replace('\ton_daily_ROK = { effect = { ', '\ton_daily_ROK = { effect = { '
+        'if = { limit = { is_ai = yes has_global_flag = TFRKPHN_cc_open NOT = { has_country_flag = TFRKPHN_cc_ai } } set_country_flag = { flag = TFRKPHN_cc_ai days = 3 value = 1 } add_to_global_variable = { TFRKPHN_cc_r = 1 } } ', 1)
+    open(R + 'common/on_actions/TFRKPHN_ljh_cw_on_actions.txt', 'w', encoding='utf-8', newline='\n').write(_oa)
+# 30일째 판가름 (KOR 범위에서 뜬다)
+T3 = {7486: ('충청을 지켰다', 'GFX_TFRKPHN_angry_rally',
+  "서른 날 동안 충청은 주인이 없었다. 대전역 광장에는 낮에는 구국군의 태극기가, 밤에는 위원회의 붉은 깃발이 걸렸다. 청주의 도청 앞에서는 두 쪽 선전 차량이 같은 시각에 확성기를 틀었다.\\n\\n"
+  "서른하루째 아침, 대전 둔산의 위원회 선전대 사무실은 비어 있었다. 유신회 부대는 밤사이 천안 북쪽으로 물러났다. 계룡에서 내려온 구국군 연대가 대전 시청에 들어갔을 때, 시청 직원들은 평소처럼 출근해 있었다. 그들은 어느 쪽이 들어오든 출근하기로 이미 마음먹고 있었다.\\n\\n"
+  "충청은 대한민국에 남았다. 계룡의 상황판에서 붉은 핀 몇 개가 빠졌다."),
+  7487: ('충청을 잃었다', 'GFX_TFRKPHN_angry_rally',
+  "서른 날 동안 충청은 주인이 없었다. 대전역 광장에는 낮에는 구국군의 태극기가, 밤에는 위원회의 붉은 깃발이 걸렸다. 청주의 도청 앞에서는 두 쪽 선전 차량이 같은 시각에 확성기를 틀었다.\\n\\n"
+  "서른하루째 새벽, 계룡의 사령부는 짐을 쌌다. 충청 전선의 연대들은 차례로 대구 쪽으로 물러났다. 대전 시청에는 위원회의 감독관이 들어왔고, 시청 직원들은 평소처럼 출근해 있었다. 그들은 어느 쪽이 들어오든 출근하기로 이미 마음먹고 있었다.\\n\\n"
+  "충청은 위원회로 넘어갔다. 구국군은 계룡을 잃었고, 지휘부는 부산으로 내려갔다.")}
+_ev = open(R + 'events/TFRKPHN_ljh_cw_events.txt', encoding='utf-8').read()
+if 'id = tfrkphn.7485' not in _ev:
+    _ev += ('country_event = { id = tfrkphn.7485 hidden = yes is_triggered_only = yes fire_only_once = yes\n'
+            '\timmediate = { clr_global_flag = TFRKPHN_cc_open\n'
+            '\t\tif = { limit = { check_variable = { global.TFRKPHN_cc_r > global.TFRKPHN_cc_k } country_exists = ROK 525 = { is_owned_by = KOR } } ROK = { transfer_state = 525 } country_event = { id = tfrkphn.7487 } if = { limit = { country_exists = ROK } ROK = { country_event = { id = tfrkphn.7487 } } } }\n'
+            '\t\telse = { country_event = { id = tfrkphn.7486 } if = { limit = { country_exists = ROK } ROK = { country_event = { id = tfrkphn.7486 } } } }\n'
+            '\t}\n}\n')
+    for i, (t, pic, d) in T3.items():
+        _ev += f'country_event = {{\n\tid = tfrkphn.{i}\n\ttitle = tfrkphn.{i}.t\n\tdesc = tfrkphn.{i}.d\n\tpicture = {pic}\n\tis_triggered_only = yes\n\toption = {{ name = tfrkphn.{i}.a }}\n}}\n'
+    open(R + 'events/TFRKPHN_ljh_cw_events.txt', 'w', encoding='utf-8', newline='\n').write(_ev)
+L3 = [' TFRKPHN_cc_k1:0 "충청 전선에 부대를 보낸다"', ' TFRKPHN_cc_k2:0 "대전과 청주의 시민을 설득한다"',
+      ' TFRKPHN_cc_r1:0 "충청 전선에 유신회 부대를 보낸다"', ' TFRKPHN_cc_r2:0 "대전과 청주에 선전대를 보낸다"',
+      ' TFRKPHN_cc_k1_tt:0 "충청 전선에 부대를 보냅니다.\\n충청 쟁탈 §G+1§! (사흘마다 다시)\\n지금 대한민국 §Y[?global.TFRKPHN_cc_k|0]§! 대 위원회 §R[?global.TFRKPHN_cc_r|0]§!"',
+      ' TFRKPHN_cc_k2_tt:0 "대전과 청주의 시민을 설득합니다.\\n충청 쟁탈 §G+2§! (이레마다 다시)\\n지금 대한민국 §Y[?global.TFRKPHN_cc_k|0]§! 대 위원회 §R[?global.TFRKPHN_cc_r|0]§!"',
+      ' TFRKPHN_cc_r1_tt:0 "충청 전선에 유신회 부대를 보냅니다.\\n충청 쟁탈 §G+1§! (사흘마다 다시)\\n지금 위원회 §Y[?global.TFRKPHN_cc_r|0]§! 대 대한민국 §R[?global.TFRKPHN_cc_k|0]§!"',
+      ' TFRKPHN_cc_r2_tt:0 "대전과 청주에 위원회 선전대를 보냅니다.\\n충청 쟁탈 §G+2§! (이레마다 다시)\\n지금 위원회 §Y[?global.TFRKPHN_cc_r|0]§! 대 대한민국 §R[?global.TFRKPHN_cc_k|0]§!"']
+for i, (t, pic, d) in T3.items(): L3 += [f' tfrkphn.{i}.t:0 "{t}"', f' tfrkphn.{i}.d:0 "{d}"', f' tfrkphn.{i}.a:0 "알겠다."']
+_l = open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', encoding='utf-8-sig').read()
+_l = '\n'.join(x for x in _l.split('\n') if not x.startswith((' TFRKPHN_cc_k1_tt', ' TFRKPHN_cc_k2_tt', ' TFRKPHN_cc_r1_tt', ' TFRKPHN_cc_r2_tt')))
+open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write(_l.rstrip('\n') + '\n' + '\n'.join(L3) + '\n')

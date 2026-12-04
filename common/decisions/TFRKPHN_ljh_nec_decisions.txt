@@ -46,6 +46,28 @@ TFRKPHN_ljh_nec_category = {
 	}
 }
 TFRKPHN_ljh_standoff_category = {
+	TFRKPHN_cc_k1 = {
+		icon = GFX_decision_generic_military
+		cost = 15
+		days_re_enable = 3
+		visible = { has_global_flag = TFRKPHN_cc_open }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_cc_k1_tt
+			hidden_effect = { add_to_global_variable = { TFRKPHN_cc_k = 1 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_cc_k2 = {
+		icon = GFX_decision_generic_military
+		cost = 25
+		days_re_enable = 7
+		visible = { has_global_flag = TFRKPHN_cc_open }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_cc_k2_tt
+			hidden_effect = { add_to_global_variable = { TFRKPHN_cc_k = 2 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
 	TFRKPHN_ljh_standoff_m = {
 		icon = generic_military
 		allowed = { original_tag = KOR }

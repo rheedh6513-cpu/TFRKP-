@@ -18,3 +18,25 @@ country_event = {
 	fire_only_once = yes
 	option = { name = tfrkphn.7484.a add_stability = 0.05 }
 }
+country_event = { id = tfrkphn.7485 hidden = yes is_triggered_only = yes fire_only_once = yes
+	immediate = { clr_global_flag = TFRKPHN_cc_open
+		if = { limit = { check_variable = { global.TFRKPHN_cc_r > global.TFRKPHN_cc_k } country_exists = ROK 525 = { is_owned_by = KOR } } ROK = { transfer_state = 525 } country_event = { id = tfrkphn.7487 } if = { limit = { country_exists = ROK } ROK = { country_event = { id = tfrkphn.7487 } } } }
+		else = { country_event = { id = tfrkphn.7486 } if = { limit = { country_exists = ROK } ROK = { country_event = { id = tfrkphn.7486 } } } }
+	}
+}
+country_event = {
+	id = tfrkphn.7486
+	title = tfrkphn.7486.t
+	desc = tfrkphn.7486.d
+	picture = GFX_TFRKPHN_angry_rally
+	is_triggered_only = yes
+	option = { name = tfrkphn.7486.a }
+}
+country_event = {
+	id = tfrkphn.7487
+	title = tfrkphn.7487.t
+	desc = tfrkphn.7487.d
+	picture = GFX_TFRKPHN_angry_rally
+	is_triggered_only = yes
+	option = { name = tfrkphn.7487.a }
+}

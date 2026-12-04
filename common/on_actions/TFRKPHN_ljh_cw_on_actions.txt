@@ -1,8 +1,9 @@
 # [안내] 내전: 서울을 되찾으면 북진, 내전이 끝나면 혁명 다음 날. tools/ljh_pre/build.py 가 만든다.
 on_actions = {
 	on_daily_KOR = { effect = {
+		if = { limit = { is_ai = yes has_global_flag = TFRKPHN_cc_open NOT = { has_country_flag = TFRKPHN_cc_ai } } set_country_flag = { flag = TFRKPHN_cc_ai days = 3 value = 1 } add_to_global_variable = { TFRKPHN_cc_k = 1 } }
 		if = { limit = { has_country_flag = TFRKPHN_ljh_cw has_country_flag = TFRKPHN_ljh_meet NOT = { has_country_flag = TFRKPHN_ljh_seoul } controls_state = 1041 } set_country_flag = TFRKPHN_ljh_seoul country_event = { id = tfrkphn.7474 days = 1 } }
 		if = { limit = { has_country_flag = TFRKPHN_ljh_seoul NOT = { has_country_flag = TFRKPHN_ljh_cw_won } NOT = { country_exists = ROK } } set_country_flag = TFRKPHN_ljh_cw_won country_event = { id = tfrkphn.7475 days = 7 } }
 	} }
-	on_daily_ROK = { effect = { if = { limit = { has_global_flag = TFRKPHN_ljh_play_nec NOT = { has_global_flag = TFRKPHN_ljh_nec_won } NOT = { country_exists = KOR } } set_global_flag = TFRKPHN_ljh_nec_won country_event = { id = tfrkphn.7484 days = 3 } } } }
+	on_daily_ROK = { effect = { if = { limit = { is_ai = yes has_global_flag = TFRKPHN_cc_open NOT = { has_country_flag = TFRKPHN_cc_ai } } set_country_flag = { flag = TFRKPHN_cc_ai days = 3 value = 1 } add_to_global_variable = { TFRKPHN_cc_r = 1 } } if = { limit = { has_global_flag = TFRKPHN_ljh_play_nec NOT = { has_global_flag = TFRKPHN_ljh_nec_won } NOT = { country_exists = KOR } } set_global_flag = TFRKPHN_ljh_nec_won country_event = { id = tfrkphn.7484 days = 3 } } } }
 }

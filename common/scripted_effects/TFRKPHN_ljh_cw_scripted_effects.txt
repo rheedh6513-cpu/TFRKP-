@@ -16,6 +16,10 @@ TFRKPHN_ljh_cw_start = {
 			KOR_add_to_pdto_effect = yes
 		}
 		set_country_flag = TFRKPHN_ljh_standoff
+		set_global_variable = { TFRKPHN_cc_k = 0 }
+		set_global_variable = { TFRKPHN_cc_r = 0 }
+		set_global_flag = TFRKPHN_cc_open
+		country_event = { id = tfrkphn.7485 days = 30 }
 		activate_mission = TFRKPHN_ljh_standoff_m
 		country_event = { id = tfrkphn.7481 days = 10 }
 		country_event = { id = tfrkphn.7482 days = 25 }
