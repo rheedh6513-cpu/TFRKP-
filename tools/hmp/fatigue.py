@@ -19,8 +19,8 @@ sub1('common/scripted_triggers/TFRKPHN_lij_triggers.txt',
      'has_country_leader = { character = KOR_lee_in_je_char ruling_only = yes } }',
      'OR = { has_country_leader = { character = KOR_lee_in_je_char ruling_only = yes } AND = { has_country_flag = TFRKPHN_hmp_pres has_country_leader = { character = KOR_TFRKPHN_hong_moon_pyo_char ruling_only = yes } } } }\t' + M, M)
 sub1('common/scripted_effects/TFRKPHN_lij_scripted_effects.txt',
-     'country_event = { id = tfrkphn.7077 days = 1 }',
-     'if = { limit = { has_country_flag = TFRKPHN_hmp_pres } country_event = { id = tfrkphn.7444 days = 1 } } else = { country_event = { id = tfrkphn.7077 days = 1 } }\t' + M, M)
+     'country_event = { id = tfrkphn.7077 days = 1 } }',
+     'if = { limit = { has_country_flag = TFRKPHN_hmp_pres } country_event = { id = tfrkphn.7444 days = 1 } } else = { country_event = { id = tfrkphn.7077 days = 1 } } }\t' + M, M)
 sub1('events/TFRKPHN_lij_events.txt',
      '\t\t\tKOR_lee_in_je_char = { retire = yes }',
      '\t\t\tif = { limit = { has_country_flag = TFRKPHN_hmp_pres } KOR_TFRKPHN_hong_moon_pyo_char = { retire = yes } } else = { KOR_lee_in_je_char = { retire = yes } }\t' + M, M)
