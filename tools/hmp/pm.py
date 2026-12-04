@@ -75,7 +75,7 @@ wr('localisation/korean/TFRKPHN_hmp_pm_l_korean.yml', '\n'.join(out) + '\n', bom
 
 # 6. 사표 안내 문구
 p = 'localisation/korean/replace/zzzzzzzzzzz_TFRKPHN_hmp_pm_l_korean.yml'
-wr(p, 'l_korean:\n # [안내] tools/hmp/pm.py 가 만든다.\n TFRKPHN_tnoh_lee_out_tt:0 "§R이인제 총리가 물러납니다.§! 2027년 전당대회에서 이인제는 후보가 될 수 없습니다.\\n§Y홍문표§!가 국무총리가 되고, 청와대와 총리공관 탭은 닫힙니다. 탄핵이 가결되면 홍문표가 대통령 권한대행을 맡습니다."\n', bom=True)
+wr(p, 'l_korean:\n # [안내] tools/hmp/pm.py 가 만든다.\n TFRKPHN_tnoh_lee_out_tt:0 "§R이인제 총리가 물러납니다.§! 2027년 전당대회에서 이인제는 후보가 될 수 없고, 지지도가 50 이상이면 §Y홍문표§!가 대신 후보가 됩니다.\\n홍문표가 국무총리가 되고, 청와대와 총리공관 탭은 닫힙니다. 탄핵이 가결되면 홍문표가 대통령 권한대행을 맡습니다."\n', bom=True)
 print('ok')
 
 # 7. 정권 지킴이: 사표 뒤 대행 기간에는 홍문표를 지킨다 (이인제를 다시 불러오지 않게)

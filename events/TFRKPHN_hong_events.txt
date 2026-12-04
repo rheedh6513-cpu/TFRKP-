@@ -104,7 +104,8 @@ country_event = {
 country_event = {
 	id = tfrkphn.501
 	title = tfrkphn.501.t
-	desc = tfrkphn.501.merged	# 뒷 장 tfrkphn.8156 를 합침
+	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_hmp_pres } } text = tfrkphn.501.merged }
+	desc = { trigger = { has_country_flag = TFRKPHN_hmp_pres } text = tfrkphn.501.merged.hmp }	# hmp_ev	# 뒷 장 tfrkphn.8156 를 합침
 	picture = GFX_TFRKPHN_hong_blame
 	is_triggered_only = yes
 	fire_only_once = yes
@@ -124,8 +125,10 @@ country_event = {
 	id = tfrkphn.502
 	title = { text = tfrkphn.502.t_pm trigger = { OR = { has_completed_focus = TFRKPHN_lee_in_je_a2 has_completed_focus = TFRKPHN_hmp_a2 } } }
 	title = { text = tfrkphn.502.t_st trigger = { NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_a2 has_completed_focus = TFRKPHN_hmp_a2 } } } }
-	desc = { text = tfrkphn.502.d_pm trigger = { OR = { has_completed_focus = TFRKPHN_lee_in_je_a2 has_completed_focus = TFRKPHN_hmp_a2 } } }
-	desc = { text = tfrkphn.502.d_st trigger = { NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_a2 has_completed_focus = TFRKPHN_hmp_a2 } } } }
+	desc = { text = tfrkphn.502.d_pm trigger = { OR = { has_completed_focus = TFRKPHN_lee_in_je_a2 has_completed_focus = TFRKPHN_hmp_a2 } NOT = { has_country_flag = TFRKPHN_hmp_pres } } }
+	desc = { text = tfrkphn.502.d_pm.hmp trigger = { OR = { has_completed_focus = TFRKPHN_lee_in_je_a2 has_completed_focus = TFRKPHN_hmp_a2 } has_country_flag = TFRKPHN_hmp_pres } }	# hmp_ev
+	desc = { text = tfrkphn.502.d_st trigger = { NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_a2 has_completed_focus = TFRKPHN_hmp_a2 } } NOT = { has_country_flag = TFRKPHN_hmp_pres } } }
+	desc = { text = tfrkphn.502.d_st.hmp trigger = { NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_a2 has_completed_focus = TFRKPHN_hmp_a2 } } has_country_flag = TFRKPHN_hmp_pres } }	# hmp_ev
 	picture = GFX_TFRKPHN_hong_neutral
 	is_triggered_only = yes
 	fire_only_once = yes
@@ -145,7 +148,8 @@ country_event = {
 country_event = {
 	id = tfrkphn.503
 	title = tfrkphn.503.t
-	desc = tfrkphn.503.merged	# 뒷 장 tfrkphn.8157 를 합침
+	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_hmp_pres } } text = tfrkphn.503.merged }
+	desc = { trigger = { has_country_flag = TFRKPHN_hmp_pres } text = tfrkphn.503.merged.hmp }	# hmp_ev	# 뒷 장 tfrkphn.8157 를 합침
 	picture = GFX_TFRKPHN_hong_neutral
 	is_triggered_only = yes
 	fire_only_once = yes

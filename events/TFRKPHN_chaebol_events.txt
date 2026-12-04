@@ -5,7 +5,8 @@ add_namespace = tfrkphn
 country_event = {
 	id = tfrkphn.466
 	title = tfrkphn.466.t
-	desc = tfrkphn.466.merged	# 뒷 장 tfrkphn.8184 를 합침
+	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_hmp_pres } } text = tfrkphn.466.merged }
+	desc = { trigger = { has_country_flag = TFRKPHN_hmp_pres } text = tfrkphn.466.merged.hmp }	# hmp_ev	# 뒷 장 tfrkphn.8184 를 합침
 	picture = GFX_TFRKPHN_yoo_lee
 	is_triggered_only = yes
 	fire_only_once = yes
@@ -29,7 +30,8 @@ country_event = {
 country_event = {
 	id = tfrkphn.469
 	title = tfrkphn.469.t
-	desc = tfrkphn.469.merged	# 뒷 장 tfrkphn.8186 를 합침
+	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_hmp_pres } } text = tfrkphn.469.merged }
+	desc = { trigger = { has_country_flag = TFRKPHN_hmp_pres } text = tfrkphn.469.merged.hmp }	# hmp_ev	# 뒷 장 tfrkphn.8186 를 합침
 	picture = GFX_TFRKPHN_yoo_lee
 	is_triggered_only = yes
 	fire_only_once = yes

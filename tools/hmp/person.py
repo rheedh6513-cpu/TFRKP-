@@ -89,7 +89,7 @@ characters = {
 '''
 IDEAS = '''# [안내] 홍문표 국무총리 (이인제 사표 뒤). tools/hmp/person.py 가 만든다.
 ideas = {
-	head_of_government = {
+	head_minister = {
 		TFRKPHN_hong_moon_pyo_HM = {
 			picture = TFRKPHN_hong_moon_pyo
 			allowed = { original_tag = KOR }

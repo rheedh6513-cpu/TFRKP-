@@ -8,7 +8,8 @@ country_event = {
 	id = tfrkphn.876
 	fire_only_once = yes	# 합치기 전 뒷 장에 있던 한 번만 조건 (2026-12-02)
 	title = tfrkphn.476.t
-	desc = tfrkphn.876.merged	# 뒷 장 tfrkphn.476 를 합침
+	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_hmp_pres } } text = tfrkphn.876.merged }
+	desc = { trigger = { has_country_flag = TFRKPHN_hmp_pres } text = tfrkphn.876.merged.hmp }	# hmp_ev	# 뒷 장 tfrkphn.476 를 합침
 	picture = GFX_TFRKPHN_four_months
 	is_triggered_only = yes
 	option = {
@@ -19,7 +20,8 @@ country_event = {
 country_event = {
 	id = tfrkphn.476
 	title = tfrkphn.476.t
-	desc = tfrkphn.476.kp2
+	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_hmp_pres } } text = tfrkphn.476.kp2 }
+	desc = { trigger = { has_country_flag = TFRKPHN_hmp_pres } text = tfrkphn.476.kp2.hmp }	# hmp_ev
 	picture = GFX_TFRKPHN_four_months
 	is_triggered_only = yes
 	fire_only_once = yes
@@ -46,7 +48,8 @@ country_event = {
 country_event = {
 	id = tfrkphn.477
 	title = tfrkphn.477.t
-	desc = tfrkphn.477.merged	# 뒷 장 tfrkphn.8088 를 합침
+	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_hmp_pres } } text = tfrkphn.477.merged }
+	desc = { trigger = { has_country_flag = TFRKPHN_hmp_pres } text = tfrkphn.477.merged.hmp }	# hmp_ev	# 뒷 장 tfrkphn.8088 를 합침
 	picture = GFX_TFRKPHN_unemployment
 	is_triggered_only = yes
 	fire_only_once = yes

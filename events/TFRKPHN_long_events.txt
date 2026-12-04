@@ -1231,7 +1231,8 @@ country_event = {
 country_event = {
 	id = tfrkphn.8184
 	title = tfrkphn.466.t
-	desc = TFRKPHN_lg_466_b
+	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_hmp_pres } } text = TFRKPHN_lg_466_b }
+	desc = { trigger = { has_country_flag = TFRKPHN_hmp_pres } text = TFRKPHN_lg_466_b.hmp }	# hmp_ev
 	picture = GFX_TFRKPHN_yoo_lee
 	is_triggered_only = yes
 	option = {
@@ -1609,7 +1610,8 @@ country_event = {
 country_event = {
 	id = tfrkphn.8157
 	title = tfrkphn.503.t
-	desc = TFRKPHN_lg_503_b
+	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_hmp_pres } } text = TFRKPHN_lg_503_b }
+	desc = { trigger = { has_country_flag = TFRKPHN_hmp_pres } text = TFRKPHN_lg_503_b.hmp }	# hmp_ev
 	picture = GFX_TFRKPHN_hong_neutral
 	is_triggered_only = yes
 	option = {
@@ -2178,7 +2180,8 @@ country_event = {
 country_event = {
 	id = tfrkphn.8205
 	title = tfrkphn.588.t
-	desc = TFRKPHN_lg_588_b
+	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_hmp_pres } } text = TFRKPHN_lg_588_b }
+	desc = { trigger = { has_country_flag = TFRKPHN_hmp_pres } text = TFRKPHN_lg_588_b.hmp }	# hmp_ev
 	picture = GFX_TFRKPHN_jcr_smile
 	is_triggered_only = yes
 	option = {
