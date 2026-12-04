@@ -30,3 +30,7 @@ if __name__ == '__main__':
     if b not in t:
         assert t.count(a) == 1; t = t.replace(a, b); open(R + p, 'w', encoding='utf-8', newline='').write(t)
     print('ok', len(''.join(PARAS)))
+
+import subprocess, sys as _sys
+def _filter(paths): subprocess.run([_sys.executable, R + 'tools/event_filter.py', '--force'] + [R + p for p in paths], check=True)  # 사용자 이벤트 사진 필터 (그림_규칙)
+_filter(['gfx/event_pictures/TFRKPHN_kjt_split.png'])

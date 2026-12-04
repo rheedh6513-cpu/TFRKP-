@@ -3,6 +3,7 @@
 # 한 번 얹은 파일은 tools/event_filter_done.txt에 적어 두 번 얹지 않는다.
 # 쓰는 법: python3 tools/event_filter.py            (gfx/event_pictures 아래 500x250과 애니메이션 전부)
 #          python3 tools/event_filter.py 파일...    (새 사진만)
+#          python3 tools/event_filter.py --force 파일... (방금 다시 만든 사진: 목록에서 빼고 다시 얹는다)
 import os, sys
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -33,6 +34,9 @@ def apply(path):
 
 if __name__ == '__main__':
     files = sys.argv[1:]
+    if files and files[0] == '--force':
+        files = files[1:]
+        for f in files: done.discard(os.path.relpath(os.path.abspath(f), ROOT).replace(os.sep, '/'))
     if not files:
         for d, _, fs in os.walk(os.path.join(ROOT, 'gfx/event_pictures')):
             files += [os.path.join(d, f) for f in fs if f.lower().endswith('.png')]

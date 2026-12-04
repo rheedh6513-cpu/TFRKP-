@@ -38,3 +38,7 @@ im = ImageEnhance.Color(im).enhance(0.35); im = ImageEnhance.Brightness(im).enha
 im.save(R + 'gfx/event_pictures/TFRKPHN_hmp_tired.png')
 open(R + 'interface/TFRKPHN_hmp_fat.gfx', 'w', encoding='utf-8', newline='\n').write('spriteTypes = {\n\tspriteType = { name = "GFX_TFRKPHN_hmp_tired" texturefile = "gfx/event_pictures/TFRKPHN_hmp_tired.png" }\n}\n')
 print('ok')
+
+import subprocess, sys as _sys
+def _filter(paths): subprocess.run([_sys.executable, R + 'tools/event_filter.py', '--force'] + [R + p for p in paths], check=True)  # 사용자 이벤트 사진 필터 (그림_규칙)
+_filter(['gfx/event_pictures/TFRKPHN_hmp_tired.png'])

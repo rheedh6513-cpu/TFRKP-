@@ -39,9 +39,6 @@ def make(name, spec):
     a, b = int(W * x0), int(W * x1); h = (b - a) // 2; t = min(int(H * y0), H - h)
     im = im.crop((a, t, b, t + h)).resize((500, 250), Image.LANCZOS)
     if sat != 1.0: im = ImageEnhance.Color(im).enhance(sat); im = ImageEnhance.Brightness(im).enhance(0.8)
-    # 다른 사건 그림처럼 가장자리를 살짝 어둡게
-    v = Image.new('L', (500, 250), 0); d = ImageDraw.Draw(v); d.ellipse((-60, -50, 560, 300), fill=255); v = v.filter(ImageFilter.GaussianBlur(40))
-    im = Image.composite(im, ImageEnhance.Brightness(im).enhance(0.55), v)
     im.save(R + f'gfx/event_pictures/TFRKPHN_hmpp_{name}.png')
 
 def rd(p): return open(R + p, encoding='utf-8-sig', newline='').read()
@@ -81,3 +78,7 @@ if __name__ == '__main__':
         t = rd(p); nl = '\r\n' if '\r\n' in t else '\n'; aa = a.replace('\n', nl)
         if aa in t: wr(p, t.replace(aa, aa.rsplit('GFX_', 1)[0] + b))
     print('ok', len(DUP), 'dups,', n, 'files call-patched')
+
+import subprocess, sys as _sys
+def _filter(paths): subprocess.run([_sys.executable, R + 'tools/event_filter.py', '--force'] + [R + p for p in paths], check=True)  # 사용자 이벤트 사진 필터 (그림_규칙)
+_filter([f'gfx/event_pictures/TFRKPHN_hmpp_{n}.png' for n in PICS])

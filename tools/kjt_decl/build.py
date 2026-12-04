@@ -47,3 +47,7 @@ if __name__ == '__main__':
         blk = blk.replace(a, f'\t\t\thidden_effect = {{ country_event = {{ id = tfrkphn.{ID} hours = 6 }} }}\t{MARK} 시국특별선언이 먼저, 그 뒤에 7182')
         wr(p, t[:m.start()] + blk + t[e:])
     print('ok', len(BODY.replace('\n', '')))
+
+import subprocess, sys as _sys
+def _filter(paths): subprocess.run([_sys.executable, R + 'tools/event_filter.py', '--force'] + [R + p for p in paths], check=True)  # 사용자 이벤트 사진 필터 (그림_규칙)
+_filter(['gfx/event_pictures/TFRKPHN_kjt_decl.png'])

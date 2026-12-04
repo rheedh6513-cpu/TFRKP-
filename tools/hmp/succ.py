@@ -132,3 +132,7 @@ fg = ph.resize((188, 250)); bg.paste(fg, (290, 0))
 bg.save(R + 'gfx/event_pictures/TFRKPHN_hmp_conv.png')
 wr('interface/TFRKPHN_hmp_succ.gfx', 'spriteTypes = {\n\tspriteType = { name = "GFX_TFRKPHN_hmp_conv" texturefile = "gfx/event_pictures/TFRKPHN_hmp_conv.png" }\n}\n')
 print('ok', len(T42.replace('\n', '')), len(T43.replace('\n', '')))
+
+import subprocess, sys as _sys
+def _filter(paths): subprocess.run([_sys.executable, R + 'tools/event_filter.py', '--force'] + [R + p for p in paths], check=True)  # 사용자 이벤트 사진 필터 (그림_규칙)
+_filter(['gfx/event_pictures/TFRKPHN_hmp_conv.png'])
