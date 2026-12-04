@@ -73,7 +73,7 @@ OPT = {
     7417: 'add_stability = 0.04\n\t\tadd_political_power = -30',
     7418: 'add_war_support = 0.03\n\t\tadd_manpower = 15000',
 }
-PIC = {7410: 'GFX_TFRKPHN_ph_7076', 7411: 'GFX_TFRKPHN_chop_7203', 7412: 'GFX_TFRKPHN_ph_7277', 7413: 'GFX_TFRKPHN_ph_7287',
+PIC = {7410: 'GFX_TFRKPHN_ph_7076', 7411: 'GFX_TFRKPHN_chop_7203', 7412: 'GFX_TFRKPHN_ph_7412', 7413: 'GFX_TFRKPHN_ph_7287',
        7414: 'GFX_TFRKPHN_ph_7263', 7415: 'GFX_TFRKPHN_ph_7294', 7416: 'GFX_TFRKPHN_ph_7300', 7417: 'GFX_TFRKPHN_ph_7275', 7418: 'GFX_TFRKPHN_ph_7290'}
 
 E = {}
