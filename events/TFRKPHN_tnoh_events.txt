@@ -21,6 +21,7 @@ country_event = {
 	fire_only_once = yes
 	option = {
 		name = tfrkphn.7381.a
+		trigger = { always = no }	# keep_lee 사표는 받지 않는다
 		add_stability = -0.02
 		custom_effect_tooltip = TFRKPHN_tnoh_lee_out_tt
 		remove_ideas = TFRKPHN_lee_in_je_HM
