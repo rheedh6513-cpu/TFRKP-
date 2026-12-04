@@ -1,14 +1,20 @@
-# [안내] 이정현 이야기 앞 이야기의 내전. tools/ljh_pre/build.py 가 만든다.
+# [안내] 이정현 이야기 앞 이야기의 내전. 위원회는 전용 국가코드 ROK (기본 내전의 동적 코드와 꼬이지 않게, 사용자 1시 28분). tools/ljh_pre/build.py 가 만든다.
 TFRKPHN_ljh_cw_start = {
 	if = { limit = { NOT = { has_country_flag = TFRKPHN_ljh_cw } }
 		set_country_flag = TFRKPHN_ljh_cw
 		set_capital = { state = 1409 }
-		set_party_name = { ideology = totalitarian_socialist name = TFRKPHN_nec_party long_name = TFRKPHN_nec_party_long }
-		start_civil_war = { ideology = totalitarian_socialist size = 0.45 states = { 1041 } }
-		random_country = { limit = { original_tag = KOR NOT = { tag = KOR } has_government = totalitarian_socialist }
-			save_global_event_target_as = TFRKPHN_nec
-			set_cosmetic_tag = TFRKPHN_nec_ct
-			set_party_name = { ideology = totalitarian_socialist name = TFRKPHN_nec_party long_name = TFRKPHN_nec_party_long }
+		ROK = { add_state_core = 1041 }
+		1041 = { if = { limit = { is_owned_by = KOR } ROK = { transfer_state = 1041 } } }
+		transfer_units_fraction = { target = ROK size = 0.45 stockpile_ratio = 0.4 army_ratio = 0.45 navy_ratio = 0.3 air_ratio = 0.4 }
+		ROK = {
+			inherit_technology = KOR
+			set_politics = { ruling_party = totalitarian_socialist elections_allowed = no }
+			set_popularities = { totalitarian_socialist = 60 nationalist = 25 social_democrat = 15 }
+			set_capital = { state = 1041 }
+			add_manpower = 40000
+			division_template = { name = "Yusinhoe Bobyeong Yeondae" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } } }
+			1041 = { create_unit = { division = "division_template = \"Yusinhoe Bobyeong Yeondae\" start_experience_factor = 0.4 start_equipment_factor = 0.8" owner = ROK count = 4 } }
+			declare_war_on = { target = KOR type = civil_war }
 		}
 	}
 }

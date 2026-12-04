@@ -2,6 +2,6 @@
 on_actions = {
 	on_daily_KOR = { effect = {
 		if = { limit = { has_country_flag = TFRKPHN_ljh_cw has_country_flag = TFRKPHN_ljh_meet NOT = { has_country_flag = TFRKPHN_ljh_seoul } controls_state = 1041 } set_country_flag = TFRKPHN_ljh_seoul country_event = { id = tfrkphn.7474 days = 1 } }
-		if = { limit = { has_country_flag = TFRKPHN_ljh_seoul NOT = { has_country_flag = TFRKPHN_ljh_cw_won } has_civil_war = no } set_country_flag = TFRKPHN_ljh_cw_won country_event = { id = tfrkphn.7475 days = 7 } }
+		if = { limit = { has_country_flag = TFRKPHN_ljh_seoul NOT = { has_country_flag = TFRKPHN_ljh_cw_won } NOT = { country_exists = ROK } } set_country_flag = TFRKPHN_ljh_cw_won country_event = { id = tfrkphn.7475 days = 7 } }
 	} }
 }

@@ -153,20 +153,26 @@ if __name__ == '__main__':
 
 # 내전 (사용자 2026-12-05 1시 24분 "이게 내전 루트니 나라를 2개로 나누면 좋을거같아"):
 # 「두 번째 명단」에서 구국군이 일어나면 나라가 둘로 갈린다. 플레이어(KOR)는 구국군 쪽 대한민국으로 남고 수도를 임시수도 부산(1409)으로 옮긴다.
-# 수도권(1041)은 국가비상위원회(새 나라, 이념 totalitarian_socialist, 집권당 이름 민중민주당, 겉이름 TFRKPHN_nec_ct)로 넘어간다.
+# 수도권(1041)은 국가비상위원회(전용 국가코드 ROK, 이념 totalitarian_socialist, 집권당 민중민주당)로 넘어간다. 내전 끝 = ROK가 사라짐.
 # 「북진」은 서울(1041)을 되찾은 날, 「혁명 다음 날」은 내전이 끝난 뒤에 뜬다.
 from PIL import Image as _I, ImageDraw as _D
-CW = ('# [안내] 이정현 이야기 앞 이야기의 내전. tools/ljh_pre/build.py 가 만든다.\n'
+CW = ('# [안내] 이정현 이야기 앞 이야기의 내전. 위원회는 전용 국가코드 ROK (기본 내전의 동적 코드와 꼬이지 않게, 사용자 1시 28분). tools/ljh_pre/build.py 가 만든다.\n'
       'TFRKPHN_ljh_cw_start = {\n'
       '\tif = { limit = { NOT = { has_country_flag = TFRKPHN_ljh_cw } }\n'
       '\t\tset_country_flag = TFRKPHN_ljh_cw\n'
       '\t\tset_capital = { state = 1409 }\n'
-      '\t\tset_party_name = { ideology = totalitarian_socialist name = TFRKPHN_nec_party long_name = TFRKPHN_nec_party_long }\n'
-      '\t\tstart_civil_war = { ideology = totalitarian_socialist size = 0.45 states = { 1041 } }\n'
-      '\t\trandom_country = { limit = { original_tag = KOR NOT = { tag = KOR } has_government = totalitarian_socialist }\n'
-      '\t\t\tsave_global_event_target_as = TFRKPHN_nec\n'
-      '\t\t\tset_cosmetic_tag = TFRKPHN_nec_ct\n'
-      '\t\t\tset_party_name = { ideology = totalitarian_socialist name = TFRKPHN_nec_party long_name = TFRKPHN_nec_party_long }\n'
+      '\t\tROK = { add_state_core = 1041 }\n'
+      '\t\t1041 = { if = { limit = { is_owned_by = KOR } ROK = { transfer_state = 1041 } } }\n'
+      '\t\ttransfer_units_fraction = { target = ROK size = 0.45 stockpile_ratio = 0.4 army_ratio = 0.45 navy_ratio = 0.3 air_ratio = 0.4 }\n'
+      '\t\tROK = {\n'
+      '\t\t\tinherit_technology = KOR\n'
+      '\t\t\tset_politics = { ruling_party = totalitarian_socialist elections_allowed = no }\n'
+      '\t\t\tset_popularities = { totalitarian_socialist = 60 nationalist = 25 social_democrat = 15 }\n'
+      '\t\t\tset_capital = { state = 1041 }\n'
+      '\t\t\tadd_manpower = 40000\n'
+      '\t\t\tdivision_template = { name = "Yusinhoe Bobyeong Yeondae" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } } }\n'
+      '\t\t\t1041 = { create_unit = { division = "division_template = \\"Yusinhoe Bobyeong Yeondae\\" start_experience_factor = 0.4 start_equipment_factor = 0.8" owner = ROK count = 4 } }\n'
+      '\t\t\tdeclare_war_on = { target = KOR type = civil_war }\n'
       '\t\t}\n'
       '\t}\n}\n')
 open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', 'w', encoding='utf-8', newline='\n').write(CW)
@@ -174,7 +180,7 @@ open(R + 'common/on_actions/TFRKPHN_ljh_cw_on_actions.txt', 'w', encoding='utf-8
     '# [안내] 내전: 서울을 되찾으면 북진, 내전이 끝나면 혁명 다음 날. tools/ljh_pre/build.py 가 만든다.\n'
     'on_actions = {\n\ton_daily_KOR = { effect = {\n'
     '\t\tif = { limit = { has_country_flag = TFRKPHN_ljh_cw has_country_flag = TFRKPHN_ljh_meet NOT = { has_country_flag = TFRKPHN_ljh_seoul } controls_state = 1041 } set_country_flag = TFRKPHN_ljh_seoul country_event = { id = tfrkphn.7474 days = 1 } }\n'
-    '\t\tif = { limit = { has_country_flag = TFRKPHN_ljh_seoul NOT = { has_country_flag = TFRKPHN_ljh_cw_won } has_civil_war = no } set_country_flag = TFRKPHN_ljh_cw_won country_event = { id = tfrkphn.7475 days = 7 } }\n'
+    '\t\tif = { limit = { has_country_flag = TFRKPHN_ljh_seoul NOT = { has_country_flag = TFRKPHN_ljh_cw_won } NOT = { country_exists = ROK } } set_country_flag = TFRKPHN_ljh_cw_won country_event = { id = tfrkphn.7475 days = 7 } }\n'
     '\t} }\n}\n')
 open(R + 'common/dynamic_modifiers/TFRKPHN_ljh_cw_dynamic_modifiers.txt', 'w', encoding='utf-8', newline='\n').write(
     '# [안내] 작전 회의의 두 길. tools/ljh_pre/build.py 가 만든다.\n'
@@ -188,9 +194,22 @@ def flag(w, h):
     d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(240, 240, 235, 255), outline=(140, 20, 25, 255), width=max(1, h // 26))
     return im
 for sub, (w, h) in (('', (82, 52)), ('medium/', (41, 26)), ('small/', (10, 7))):
-    flag(w, h).save(R + f'gfx/flags/{sub}TFRKPHN_nec_ct.tga')
+    flag(w, h).save(R + f'gfx/flags/{sub}ROK.tga')
 open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'a', encoding='utf-8', newline='\n').write(
-    ' TFRKPHN_nec_ct:0 "국가비상위원회"\n TFRKPHN_nec_ct_DEF:0 "국가비상위원회"\n TFRKPHN_nec_ct_ADJ:0 "위원회"\n'
+    ' ROK:0 "국가비상위원회"\n ROK_DEF:0 "국가비상위원회"\n ROK_ADJ:0 "위원회"\n ROK_totalitarian_socialist_party:0 "민중민주당"\n ROK_totalitarian_socialist_party_long:0 "민중민주당"\n'
     ' TFRKPHN_nec_party:0 "민중민주당"\n TFRKPHN_nec_party_long:0 "민중민주당"\n'
     ' TFRKPHN_ljh_careful:0 "사람을 지키는 진군"\n TFRKPHN_ljh_rush:0 "강행 돌파"\n'
     ' TFRKPHN_ljh_cw_tt:0 "§R나라가 둘로 갈라집니다.§! 수도권은 §Y국가비상위원회§!로 넘어가고, 수도는 임시수도 부산으로 옮깁니다.\\n서울을 되찾으면 북진이 시작됩니다."\n')
+
+# 전용 국가코드 ROK 등록 (CPK와 같은 방식)
+_t = R + 'common/country_tags/TFRKPHN_countries.txt'; _s = open(_t, encoding='utf-8', newline='').read()
+if '\nROK = ' not in _s:
+    _nl = '\r\n' if '\r\n' in _s else '\n'
+    _s = _s.rstrip('\r\n') + _nl + 'ROK = "countries/TFRKPHN_National_Emergency_Committee.txt"' + _nl
+    open(_t, 'w', encoding='utf-8', newline='').write(_s)
+open(R + 'common/countries/TFRKPHN_National_Emergency_Committee.txt', 'w', encoding='utf-8', newline='\n').write(
+    'graphical_culture = asian_gfx\ngraphical_culture_2d = asian_2d\n\ncolor = { 150 30 35 }\n')
+open(R + 'history/countries/ROK - National Emergency Committee.txt', 'w', encoding='utf-8', newline='\n').write(
+    '# 국가비상위원회 (이정현 이야기 앞 이야기의 내전 때 생김, tools/ljh_pre/build.py)\ncapital = 1041\n\nset_research_slots = 3\nset_stability = 0.4\nset_war_support = 0.7\n\n'
+    'set_politics = {\n\truling_party = totalitarian_socialist\n\tlast_election = "2020.1.1"\n\telection_frequency = 48\n\telections_allowed = no\n}\n'
+    'set_popularities = {\n\ttotalitarian_socialist = 60\n\tnationalist = 25\n\tsocial_democrat = 15\n}\n')
