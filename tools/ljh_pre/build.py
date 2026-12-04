@@ -152,7 +152,7 @@ if __name__ == '__main__':
     for i, (t, pic, d, o) in T.items(): print(i, t, len(d))
 
 # 내전 (사용자 2026-12-05 1시 24분 "이게 내전 루트니 나라를 2개로 나누면 좋을거같아"):
-# 「두 번째 명단」에서 구국군이 일어나면 나라가 둘로 갈린다. 플레이어(KOR)는 구국군 쪽 대한민국으로 남고 수도를 계룡(충청 525)으로 옮긴다.
+# 「두 번째 명단」에서 구국군이 일어나면 나라가 둘로 갈린다. 플레이어(KOR)는 구국군 쪽 대한민국으로 남고 수도를 임시수도 부산(1409)으로 옮긴다.
 # 수도권(1041)은 국가비상위원회(새 나라, 이념 totalitarian_socialist, 집권당 이름 민중민주당, 겉이름 TFRKPHN_nec_ct)로 넘어간다.
 # 「북진」은 서울(1041)을 되찾은 날, 「혁명 다음 날」은 내전이 끝난 뒤에 뜬다.
 from PIL import Image as _I, ImageDraw as _D
@@ -160,7 +160,7 @@ CW = ('# [안내] 이정현 이야기 앞 이야기의 내전. tools/ljh_pre/bui
       'TFRKPHN_ljh_cw_start = {\n'
       '\tif = { limit = { NOT = { has_country_flag = TFRKPHN_ljh_cw } }\n'
       '\t\tset_country_flag = TFRKPHN_ljh_cw\n'
-      '\t\tset_capital = { state = 525 }\n'
+      '\t\tset_capital = { state = 1409 }\n'
       '\t\tset_party_name = { ideology = totalitarian_socialist name = TFRKPHN_nec_party long_name = TFRKPHN_nec_party_long }\n'
       '\t\tstart_civil_war = { ideology = totalitarian_socialist size = 0.45 states = { 1041 } }\n'
       '\t\trandom_country = { limit = { original_tag = KOR NOT = { tag = KOR } has_government = totalitarian_socialist }\n'
@@ -193,4 +193,4 @@ open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'a', encoding='utf-
     ' TFRKPHN_nec_ct:0 "국가비상위원회"\n TFRKPHN_nec_ct_DEF:0 "국가비상위원회"\n TFRKPHN_nec_ct_ADJ:0 "위원회"\n'
     ' TFRKPHN_nec_party:0 "민중민주당"\n TFRKPHN_nec_party_long:0 "민중민주당"\n'
     ' TFRKPHN_ljh_careful:0 "사람을 지키는 진군"\n TFRKPHN_ljh_rush:0 "강행 돌파"\n'
-    ' TFRKPHN_ljh_cw_tt:0 "§R나라가 둘로 갈라집니다.§! 수도권은 §Y국가비상위원회§!로 넘어가고, 수도는 계룡으로 옮깁니다.\\n서울을 되찾으면 북진이 시작됩니다."\n')
+    ' TFRKPHN_ljh_cw_tt:0 "§R나라가 둘로 갈라집니다.§! 수도권은 §Y국가비상위원회§!로 넘어가고, 수도는 임시수도 부산으로 옮깁니다.\\n서울을 되찾으면 북진이 시작됩니다."\n')
