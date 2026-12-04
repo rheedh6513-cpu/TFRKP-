@@ -60,5 +60,7 @@ TFRKPHN_ljh_cw_start = {
 		if = { limit = { has_character = KOR_eom_yong_jin_char } KOR_eom_yong_jin_char = { set_nationality = ROK } }
 		if = { limit = { has_character = KOR_lee_doo_hee_char } KOR_lee_doo_hee_char = { set_nationality = ROK } }
 		if = { limit = { has_character = KOR_lee_gu_jun_char } KOR_lee_gu_jun_char = { set_nationality = ROK } }
+		if = { limit = { has_character = KOR_park_jae_yeol_char } retire_character = KOR_park_jae_yeol_char }
+		if = { limit = { has_character = KOR_kim_heun_tee_char } retire_character = KOR_kim_heun_tee_char }
 	}
 }

@@ -55,6 +55,7 @@ T[7472] = ('불이 번지는 밤', 'GFX_TFRKPHN_angry_rally',
  "계룡의 첫 성명은 이 분 십 초짜리였다. 위원회는 그 방송을 막지 못했다. 방송 차량이 쓴 것은 예비군 훈련용 주파수였고, 그 주파수를 아는 사람은 전국에 수십만 명이 있었다.\n\n"
  "창원 공단에서 먼저 움직였다. 석 달째 월급이 밀린 공장 노동자들이 예비군 동원 훈련장의 무기고 앞에 모였다. 무기고를 지키던 병사 둘은 총을 내려놓고 함께 줄을 섰다. 거제에서는 조선소 크레인에 누군가 태극기를 걸었다. 광주에서는 대학생들이 도청 앞 분수대에 모였다. 그들은 계룡의 장군들을 좋아하지 않았다. 다만 위원회를 더 싫어했다.\n\n"
  "부대 안에서도 불이 붙었다. 유신회 소속 위관들이 대대장과 연대장을 사무실에 가두고 부대를 위원회 쪽으로 돌리려 했다. 어떤 부대에서는 부사관들이 그 위관들을 막았고, 어떤 부대에서는 막지 못했다. 같은 막사에서 자던 사람들이 다음 날 아침 서로 다른 깃발 아래 섰다.\n\n"
+ "장군 가운데에도 돌아오지 못한 사람이 있었다. 인제의 과학화전투훈련단에서는 박재열 장군이 부대를 위원회에 넘기라는 요구를 거절했다. 이튿날 새벽 유신회 위관들이 그를 차에 태워 갔고, 그 뒤로 그를 본 사람은 없었다. 특전사의 김현태 장군은 707특수임무단을 이끌고 남쪽으로 빠져나가려 했다. 한강 다리 앞에서 유신회 부대가 길을 막았고, 밤새 이어진 교전 끝에 부대원 대부분은 다리를 건넜다. 그는 건너지 못했다.\n\n"
  "아무도 이들을 지휘하지 않았다. 구국군은 이틀 동안 계룡 밖으로 한 발짝도 나가지 않았다. 도청마다 자치 위원회가 섰고, 위원회마다 요구가 달랐다. 어떤 곳은 헌법을 돌려 달라고 했고, 어떤 곳은 밀린 월급부터 달라고 했다.\n\n"
  "사흘째 아침, 계룡의 작전참모는 상황판에 붉은 핀을 꽂다가 손을 멈췄다. 핀이 모자랐다. 그는 남영신에게 보고했다. 우리가 시작한 일이 아닙니다. 남영신은 상황판을 오래 보다가 대답했다. 이제는 우리가 끝내야 하는 일이다.",
  [('모두 우리 깃발 아래로 부른다.', 'add_political_power = 50', 0, 0), ('따로 싸우게 둔다.', 'add_stability = 0.03', 0, 0)])
@@ -714,9 +715,11 @@ TO_ROK = ['KOR_kim_do_gyun_char', 'KOR_kang_Ho_pill_char', 'KOR_jeon_dong_jin_ch
           'KOR_an_jun_suck_char', 'KOR_eom_yong_jin_char', 'KOR_lee_doo_hee_char', 'KOR_lee_gu_jun_char']
 _cw = open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', encoding='utf-8').read()
 import re as _re
-_cw = _re.sub(r'\t\tif = \{ limit = \{ has_character = KOR_\w+ \} KOR_\w+ = \{ set_nationality = ROK \} \}\n', '', _cw)
+_cw = _re.sub(r'\t\tif = \{ limit = \{ has_character = KOR_\w+ \} (KOR_\w+ = \{ set_nationality = ROK \}|retire_character = KOR_\w+) \}\n', '', _cw)
 if 'set_nationality = ROK' not in _cw:
     mv = ''.join(f'\t\tif = {{ limit = {{ has_character = {c} }} {c} = {{ set_nationality = ROK }} }}\n' for c in TO_ROK)
+    # 박재열은 유신회에 끌려가 숙청, 김현태는 한강 다리에서 전사 (사용자 "박재열과 김현태는 그럼 숙청이나 전사한걸로", 7472 글)
+    mv += ''.join(f'\t\tif = {{ limit = {{ has_character = {c} }} retire_character = {c} }}\n' for c in ['KOR_park_jae_yeol_char', 'KOR_kim_heun_tee_char'])
     i = _cw.rindex('\t}\n}\n')
     _cw = _cw[:i] + mv + _cw[i:]
     open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', 'w', encoding='utf-8', newline='\n').write(_cw)
