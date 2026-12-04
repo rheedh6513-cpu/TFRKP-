@@ -17,3 +17,8 @@ TFRKPHN_ljh_gaw_start = {
 		PRC = { unlock_national_focus = PRC_support_the_korean_way unlock_national_focus = PRC_finilize_korean_revolution remove_mission = PRC_korean_war_joining country_event = { id = china.1008 hours = 6 } if = { limit = { country_exists = JAP NOT = { has_war_with = JAP } } declare_war_on = { target = JAP type = annex_everything } } PRC_gaw_start = yes }
 	}
 }
+TFRKPHN_rok_nk_generals = {
+	if = { limit = { country_exists = ROK NOT = { has_global_flag = TFRKPHN_rok_nkg } } set_global_flag = TFRKPHN_rok_nkg
+		ROK = { create_field_marshal = { name = TFRKPHN_rokg_pak_jong_chon picture = "gfx/leaders/leader_unknown.dds" traits = { career_officer } skill = 4 attack_skill = 4 defense_skill = 3 planning_skill = 3 logistics_skill = 3 } create_corps_commander = { name = TFRKPHN_rokg_ri_yong_gil picture = "gfx/leaders/leader_unknown.dds" traits = { career_officer } skill = 4 attack_skill = 3 defense_skill = 4 planning_skill = 3 logistics_skill = 3 } create_corps_commander = { name = TFRKPHN_rokg_rim_kwang_il picture = "gfx/leaders/leader_unknown.dds" traits = { commando } skill = 3 attack_skill = 3 defense_skill = 2 planning_skill = 3 logistics_skill = 2 } create_corps_commander = { name = TFRKPHN_rokg_ri_thae_sop picture = "gfx/leaders/leader_unknown.dds" traits = { career_officer } skill = 3 attack_skill = 3 defense_skill = 3 planning_skill = 2 logistics_skill = 3 } create_corps_commander = { name = TFRKPHN_rokg_kang_sun_nam picture = "gfx/leaders/leader_unknown.dds" traits = { career_officer } skill = 3 attack_skill = 2 defense_skill = 3 planning_skill = 3 logistics_skill = 3 } }
+	}
+}

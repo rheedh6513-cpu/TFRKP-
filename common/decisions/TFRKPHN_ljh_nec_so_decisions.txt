@@ -20,7 +20,7 @@ TFRKPHN_ljh_nec_so_category = {
 		available = { has_global_flag = TFRKPHN_nk_talk }
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_nk_r2_tt
-			hidden_effect = { ROK = { army_experience = 40 add_dynamic_modifier = { modifier = TFRKPHN_nk_adv days = 180 } } }
+			hidden_effect = { ROK = { army_experience = 40 add_dynamic_modifier = { modifier = TFRKPHN_nk_adv days = 180 } } TFRKPHN_rok_nk_generals = yes }
 		}
 		ai_will_do = { factor = 0 }
 	}
