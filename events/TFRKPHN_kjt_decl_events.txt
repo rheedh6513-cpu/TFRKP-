@@ -1,0 +1,13 @@
+# [안내] 김진태 시국특별선언 (몰락 엔딩). tools/kjt_decl/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7441
+	title = tfrkphn.7441.t
+	desc = tfrkphn.7441.d
+	picture = GFX_TFRKPHN_kjt_decl
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7441.a
+		hidden_effect = { country_event = { id = tfrkphn.7182 hours = 6 } }	# 이어서 「걸어서」
+	}
+}
