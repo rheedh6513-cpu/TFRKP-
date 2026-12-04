@@ -1,6 +1,7 @@
 # 백일 위기(탄핵 초읽기) 탭 그림판 (2026-12-04 사용자 "100일위기 탭 이런식으로 만들수있어", TNO 브라질 백일 위기처럼).
 # 네 칸 사진 + 가운데 국회 300석 고리. 고리는 시계 방향으로 민주당, 정의당, 여당 이탈표(여기까지 탄핵 찬성),
 # 200석 금, 여당 잔류, 나머지(회색). 고리 칸마다 0~300석을 5석 단위 61장 프레임으로 그리고 겹쳐 쌓는다.
+# 여당 이탈은 회색(사용자 21시 15분 "색 회색으로"), 나머지 의석은 짙은 회색.
 # 사진: tools/hc_gui/photos/src_{dp,jp,def,hong}.png 가 있으면 쓰고, 없으면 빈 칸(색만)으로 둔다.
 import os, re, math
 from PIL import Image, ImageDraw, ImageOps, ImageFilter
@@ -9,7 +10,7 @@ T = R + 'tools/hc_gui/'
 G = 'gfx/interface/TFRKPHN_hcg/'
 os.makedirs(R + G, exist_ok=True)
 
-COL = {'dp': (40, 110, 215), 'jp': (240, 195, 20), 'def': (240, 135, 45), 'rem': (205, 40, 45), 'etc': (105, 108, 115)}
+COL = {'dp': (40, 110, 215), 'jp': (240, 195, 20), 'def': (170, 174, 182), 'rem': (205, 40, 45), 'etc': (62, 65, 72)}
 N = 61                       # 0, 5, 10 ... 300석
 RS = 200                     # 고리 그림 한 변
 RO, RI = 97, 68              # 바깥, 안쪽 반지름
@@ -122,8 +123,8 @@ if __name__ == '__main__':
     L = ['l_korean:', ' # [안내] 백일 위기 탭 그림판. tools/hc_gui/build.py 가 만든다.',
          ' TFRKPHN_hcg_days:0 "[?TFRKPHN_hc_days|0]"',
          ' TFRKPHN_hcg_days_l:0 "남은 날"',
-         ' TFRKPHN_hcg_board_tt:0 "§R홍준표 정부와 여당 잔류파§!, §B민주당§!, §O여당 이탈파§!, §Y정의당§!"',
-         ' TFRKPHN_hcg_ring_tt:0 "§Y국회 300석§!\\n§B민주당§! [?KOR_NatAsm_DP_seats|0]석\\n§Y정의당§! [?KOR_NatAsm_JP_seats|0]석\\n§O여당 이탈§! [?TFRKPHN_hcg_dv|0]석\\n탄핵 찬성 §R[?TFRKPHN_imp_yes|0]§! / 200\\n\\n§R여당 잔류§! [?TFRKPHN_hcg_rm|0]석\\n그 밖의 의석 [?TFRKPHN_hcg_etc|0]석\\n\\n흰 금이 200석입니다. 찬성 쪽 고리가 흰 금에 닿으면 탄핵소추안이 가결됩니다."']
+         ' TFRKPHN_hcg_board_tt:0 "§R홍준표 정부와 여당 잔류파§!, §B민주당§!, §g여당 이탈파§!, §Y정의당§!"',
+         ' TFRKPHN_hcg_ring_tt:0 "§Y국회 300석§!\\n§B민주당§! [?KOR_NatAsm_DP_seats|0]석\\n§Y정의당§! [?KOR_NatAsm_JP_seats|0]석\\n§g여당 이탈§! [?TFRKPHN_hcg_dv|0]석\\n탄핵 찬성 §R[?TFRKPHN_imp_yes|0]§! / 200\\n\\n§R여당 잔류§! [?TFRKPHN_hcg_rm|0]석\\n그 밖의 의석 [?TFRKPHN_hcg_etc|0]석\\n\\n흰 금이 200석입니다. 찬성 쪽 고리가 흰 금에 닿으면 탄핵소추안이 가결됩니다."']
     wr('localisation/korean/TFRKPHN_hcg_l_korean.yml', '\n'.join(L) + '\n', bom=True)
     # 탭에 그림판을 붙인다 (whole.py 가 다시 써도 붙도록 whole.py 에도)
     for p in ('tools/tnoh/whole.py', 'common/decisions/categories/TFRKPHN_tnow_categories.txt'):
