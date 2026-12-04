@@ -123,7 +123,7 @@ if __name__ == '__main__':
     L = ['l_korean:', ' # [안내] 백일 위기 탭 그림판. tools/hc_gui/build.py 가 만든다.',
          ' TFRKPHN_hcg_days:0 "[?TFRKPHN_hc_days|0]"',
          ' TFRKPHN_hcg_days_l:0 "남은 날"',
-         ' TFRKPHN_hcg_board_tt:0 "§R홍준표 정부와 여당 잔류파§!, §B민주당§!, §g여당 이탈파§!, §Y정의당§!"',
+         ' TFRKPHN_hcg_board_tt:0 "§R홍준표 정부와 여당 잔류파§!, §B민주당§!, §g여당 이탈파§!, §Y제3지대 연합§!"',
          ' TFRKPHN_hcg_ring_tt:0 "§Y국회 300석§!\\n§B민주당§! [?KOR_NatAsm_DP_seats|0]석\\n§Y정의당§! [?KOR_NatAsm_JP_seats|0]석\\n§g여당 이탈§! [?TFRKPHN_hcg_dv|0]석\\n탄핵 찬성 §R[?TFRKPHN_imp_yes|0]§! / 200\\n\\n§R여당 잔류§! [?TFRKPHN_hcg_rm|0]석\\n그 밖의 의석 [?TFRKPHN_hcg_etc|0]석\\n\\n흰 금이 200석입니다. 찬성 쪽 고리가 흰 금에 닿으면 탄핵소추안이 가결됩니다."']
     wr('localisation/korean/TFRKPHN_hcg_l_korean.yml', '\n'.join(L) + '\n', bom=True)
     # 탭에 그림판을 붙인다 (whole.py 가 다시 써도 붙도록 whole.py 에도)
