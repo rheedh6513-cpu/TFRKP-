@@ -46,6 +46,84 @@ TFRKPHN_ljh_nec_category = {
 	}
 }
 TFRKPHN_ljh_standoff_category = {
+	TFRKPHN_nv_k1 = {
+		icon = GFX_decision_generic_military
+		cost = 30
+		days_re_enable = 7
+		visible = { has_global_flag = TFRKPHN_cc_open }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_nv_k1_tt
+			
+			hidden_effect = { add_to_global_variable = { TFRKPHN_nv_k = 2 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_nv_k2 = {
+		icon = GFX_decision_generic_military
+		cost = 40
+		days_re_enable = 10
+		visible = { has_global_flag = TFRKPHN_cc_open }
+		available = { country_exists = JAP }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_nv_k2_tt
+			
+			hidden_effect = { add_to_global_variable = { TFRKPHN_nv_k = 3 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_nv_k3 = {
+		icon = GFX_decision_generic_military
+		cost = 20
+		days_re_enable = 5
+		visible = { has_global_flag = TFRKPHN_cc_open }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_nv_k3_tt
+			set_temp_variable = { income_var_temp = -10 } add_income_with_inflation = yes
+			hidden_effect = { add_to_global_variable = { TFRKPHN_nv_k = 1 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_gd_k1 = {
+		icon = GFX_decision_generic_military
+		cost = 40
+		days_re_enable = 10
+		visible = { has_global_flag = TFRKPHN_cc_open }
+		available = { country_exists = JAP }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_gd_k1_tt
+			
+			hidden_effect = { add_to_global_variable = { TFRKPHN_gd_k = 3 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_gd_k2 = {
+		icon = GFX_decision_generic_military
+		cost = 30
+		days_re_enable = 7
+		visible = { has_global_flag = TFRKPHN_cc_open }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_gd_k2_tt
+			
+			hidden_effect = { add_to_global_variable = { TFRKPHN_gd_k = 2 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_gd_k3 = {
+		icon = GFX_decision_generic_military
+		cost = 20
+		days_re_enable = 5
+		visible = { has_global_flag = TFRKPHN_cc_open }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_gd_k3_tt
+			add_stability = -0.01
+			hidden_effect = { add_to_global_variable = { TFRKPHN_gd_k = 1 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
 	TFRKPHN_cc_k3 = {
 		icon = GFX_decision_generic_military
 		cost = 40

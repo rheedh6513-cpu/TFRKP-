@@ -7,7 +7,7 @@ country_event = { id = tfrkphn.7482 hidden = yes is_triggered_only = yes fire_on
 	immediate = { if = { limit = { country_exists = ROK } transfer_units_fraction = { target = ROK size = 0.05 army_ratio = 0.06 } ROK = { add_stability = 0.05 } } }
 }
 country_event = { id = tfrkphn.7483 hidden = yes is_triggered_only = yes fire_only_once = yes
-	immediate = { clr_country_flag = TFRKPHN_ljh_standoff if = { limit = { country_exists = ROK } ROK = { declare_war_on = { target = KOR type = annex_everything } } TFRKPHN_ljh_gaw_start = yes } }
+	immediate = { clr_country_flag = TFRKPHN_ljh_standoff if = { limit = { country_exists = ROK } ROK = { declare_war_on = { target = KOR type = annex_everything } } TFRKPHN_ljh_gaw_start = yes if = { limit = { country_exists = PRK NOT = { has_war_with = PRK } } PRK = { declare_war_on = { target = KOR type = annex_everything } } } country_event = { id = tfrkphn.7489 days = 1 } ROK = { country_event = { id = tfrkphn.7489 days = 1 } } } }
 }
 country_event = {
 	id = tfrkphn.7484
@@ -39,4 +39,34 @@ country_event = {
 	picture = GFX_TFRKPHN_angry_rally
 	is_triggered_only = yes
 	option = { name = tfrkphn.7487.a }
+}
+country_event = { id = tfrkphn.7488 hidden = yes is_triggered_only = yes fire_only_once = yes
+	immediate = {
+		if = { limit = { country_exists = ROK }
+			if = { limit = { check_variable = { global.TFRKPHN_nv_r > global.TFRKPHN_nv_k } } set_global_flag = TFRKPHN_nv_rok transfer_units_fraction = { target = ROK size = 0.01 stockpile_ratio = 0 army_ratio = 0 air_ratio = 0 navy_ratio = 0.6 } }
+			else = { ROK = { transfer_units_fraction = { target = KOR size = 0.01 stockpile_ratio = 0 army_ratio = 0 air_ratio = 0 navy_ratio = 0.6 } } }
+			if = { limit = { check_variable = { global.TFRKPHN_gd_r > global.TFRKPHN_gd_k } } set_global_flag = TFRKPHN_gd_rok ROK = { set_temp_variable = { income_var_temp = 60 } add_income_with_inflation = yes } set_temp_variable = { income_var_temp = -30 } add_income_with_inflation = yes }
+			else = { set_temp_variable = { income_var_temp = 60 } add_income_with_inflation = yes ROK = { set_temp_variable = { income_var_temp = -30 } add_income_with_inflation = yes } }
+			country_event = { id = tfrkphn.7490 } ROK = { country_event = { id = tfrkphn.7490 } }
+		}
+	}
+}
+country_event = {
+	id = tfrkphn.7490
+	title = tfrkphn.7490.t
+	desc = { trigger = { has_global_flag = TFRKPHN_nv_rok has_global_flag = TFRKPHN_gd_rok } text = tfrkphn.7490.d_rr }
+	desc = { trigger = { has_global_flag = TFRKPHN_nv_rok NOT = { has_global_flag = TFRKPHN_gd_rok } } text = tfrkphn.7490.d_rk }
+	desc = { trigger = { NOT = { has_global_flag = TFRKPHN_nv_rok } has_global_flag = TFRKPHN_gd_rok } text = tfrkphn.7490.d_kr }
+	desc = { trigger = { NOT = { has_global_flag = TFRKPHN_nv_rok } NOT = { has_global_flag = TFRKPHN_gd_rok } } text = tfrkphn.7490.d_kk }
+	picture = GFX_TFRKPHN_imp_gavel
+	is_triggered_only = yes
+	option = { name = tfrkphn.7490.a }
+}
+country_event = {
+	id = tfrkphn.7489
+	title = tfrkphn.7489.t
+	desc = tfrkphn.7489.d
+	picture = GFX_TFRKPHN_angry_rally
+	is_triggered_only = yes
+	option = { name = tfrkphn.7489.a }
 }

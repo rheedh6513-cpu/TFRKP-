@@ -19,6 +19,11 @@ TFRKPHN_ljh_cw_start = {
 		set_global_variable = { TFRKPHN_cc_k = 0 }
 		set_global_variable = { TFRKPHN_cc_r = 0 }
 		set_global_flag = TFRKPHN_cc_open
+		set_global_variable = { TFRKPHN_nv_k = 0 }
+		set_global_variable = { TFRKPHN_nv_r = 0 }
+		set_global_variable = { TFRKPHN_gd_k = 0 }
+		set_global_variable = { TFRKPHN_gd_r = 0 }
+		country_event = { id = tfrkphn.7488 days = 30 }
 		country_event = { id = tfrkphn.7485 days = 30 }
 		activate_mission = TFRKPHN_ljh_standoff_m
 		country_event = { id = tfrkphn.7481 days = 10 }

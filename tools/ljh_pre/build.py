@@ -470,3 +470,83 @@ for k, (side, nm, pp, pts, cd, ex, desc, need) in CC2.items():
     me, you = (('대한민국', 'TFRKPHN_cc_k'), ('위원회', 'TFRKPHN_cc_r')) if side == 'k' else (('위원회', 'TFRKPHN_cc_r'), ('대한민국', 'TFRKPHN_cc_k'))
     L4 += [f' {k}:0 "{nm}"', f' {k}_tt:0 "{desc}\\n충청 쟁탈 §G+{pts}§! ({cd}일마다 다시)\\n지금 {me[0]} §Y[?global.{me[1]}|0]§! 대 {you[0]} §R[?global.{you[1]}|0]§!"']
 if L4: open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write(_l.rstrip('\n') + '\n' + '\n'.join(L4) + '\n')
+
+# 함대 쟁탈과 한국은행 금고 (사용자 1시 58분 "1번과 3번도"), 북한은 무조건 끼어든다 ("북한은 무조건 끼어들게").
+# 두 쟁탈도 갈린 날부터 30일, 충청과 같은 방식 (전역 변수 TFRKPHN_nv_k/r 함대, TFRKPHN_gd_k/r 금고). 30일째 7488이 가른다.
+# 함대: 이긴 쪽이 진 쪽 해군의 60%를 가져온다. 금고: 이긴 쪽 유동성 +60, 진 쪽 -30 (같으면 대한민국).
+# 북한: 45일째 선전포고 때 북한이 있으면 반드시 대한민국에 선전포고한다 (위원회와는 싸우지 않는다). 양쪽에 7489 「휴전선이 열렸다」.
+CC3 = {
+ 'TFRKPHN_nv_k1': ('k', 'nv', '진해 함대 사령부를 찾아간다', 30, 2, 7, '', '진해의 해군작전사령부 지휘관들을 직접 만납니다.', ''),
+ 'TFRKPHN_nv_k2': ('k', 'nv', 'PDTO 함대와 연합 훈련을 연다', 40, 3, 10, '', '대한해협에서 PDTO 함대와 연합 훈련을 엽니다. 함장들은 누가 진짜 동맹인지 봅니다.', 'country_exists = JAP'),
+ 'TFRKPHN_nv_k3': ('k', 'nv', '수병들에게 밀린 봉급을 준다', 20, 1, 5, 'set_temp_variable = { income_var_temp = -10 } add_income_with_inflation = yes', '밀린 봉급을 부산에서 먼저 줍니다.\\n유동성 §R-10§!', ''),
+ 'TFRKPHN_nv_r1': ('r', 'nv', '평택 2함대를 찾아간다', 30, 2, 7, '', '평택의 2함대 지휘관들을 위원회로 부릅니다.', ''),
+ 'TFRKPHN_nv_r2': ('r', 'nv', 'EADI 함대와 연합 훈련을 연다', 40, 3, 10, '', '서해에서 EADI 함대와 연합 훈련을 엽니다.', 'country_exists = PRC'),
+ 'TFRKPHN_nv_r3': ('r', 'nv', '함정마다 정치 장교를 태운다', 20, 1, 5, 'add_stability = -0.01', '유신회 위관들을 함정마다 정치 장교로 태웁니다.\\n안정도 §R-1%§!', ''),
+ 'TFRKPHN_gd_k1': ('k', 'gd', '해외 예치금 동결을 요청한다', 40, 3, 10, '', '도쿄와 싱가포르에 맡긴 외환을 서울이 꺼내지 못하게 PDTO 나라들에 동결을 요청합니다.', 'country_exists = JAP'),
+ 'TFRKPHN_gd_k2': ('k', 'gd', '부산 지점을 본점으로 선포한다', 30, 2, 7, '', '한국은행 부산 지점을 임시 본점으로 선포하고 새 지폐 인쇄를 준비합니다.', ''),
+ 'TFRKPHN_gd_k3': ('k', 'gd', '시중 은행 전산을 끊는다', 20, 1, 5, 'add_stability = -0.01', '서울 본점과 연결된 시중 은행 전산을 끊습니다.\\n안정도 §R-1%§!', ''),
+ 'TFRKPHN_gd_r1': ('r', 'gd', '본점 금고를 연다', 30, 2, 7, '', '서울 본점 지하 금고를 위원회가 직접 엽니다.', ''),
+ 'TFRKPHN_gd_r2': ('r', 'gd', 'EADI에 외환을 맡긴다', 40, 3, 10, '', '동결되기 전에 외환을 EADI 나라 은행으로 옮깁니다.', 'country_exists = PRC'),
+ 'TFRKPHN_gd_r3': ('r', 'gd', '예금 인출을 막는다', 20, 1, 5, 'add_stability = -0.01', '시중 은행 예금 인출을 막고 위원회 채권으로 바꿉니다.\\n안정도 §R-1%§!', ''),
+}
+NAME3 = {'nv': '함대 쟁탈', 'gd': '금고 쟁탈'}
+def ccdec3(key, side, kind, pp, pts, cd, extra, need):
+    var = f'TFRKPHN_{kind}_{side}'
+    vis = 'has_global_flag = TFRKPHN_cc_open' + ('' if side == 'k' else ' has_global_flag = TFRKPHN_ljh_play_nec')
+    return (f'\t{key} = {{\n\t\ticon = GFX_decision_generic_military\n\t\tcost = {pp}\n\t\tdays_re_enable = {cd}\n\t\tvisible = {{ {vis} }}\n\t\tavailable = {{ {need} }}\n'
+            f'\t\tcomplete_effect = {{\n\t\t\tcustom_effect_tooltip = {key}_tt\n\t\t\t{extra}\n\t\t\thidden_effect = {{ add_to_global_variable = {{ {var} = {pts} }} }}\n\t\t}}\n\t\tai_will_do = {{ factor = 0 }}\n\t}}\n')
+for side, fn, cat in (('k', 'common/decisions/TFRKPHN_ljh_nec_decisions.txt', 'TFRKPHN_ljh_standoff_category = {\n'),
+                      ('r', 'common/decisions/TFRKPHN_ljh_nec_so_decisions.txt', 'TFRKPHN_ljh_nec_so_category = {\n')):
+    _d = open(R + fn, encoding='utf-8').read()
+    add = ''.join(ccdec3(k, v[0], v[1], v[3], v[4], v[5], v[6], v[8]) for k, v in CC3.items() if v[0] == side and f'\t{k} = {{' not in _d)
+    if add: _d = _d.replace(cat, cat + add, 1); open(R + fn, 'w', encoding='utf-8', newline='\n').write(_d)
+_cw = open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', encoding='utf-8').read()
+if 'TFRKPHN_nv_k' not in _cw:
+    _cw = _cw.replace('\t\tset_global_flag = TFRKPHN_cc_open\n', '\t\tset_global_flag = TFRKPHN_cc_open\n'
+        '\t\tset_global_variable = { TFRKPHN_nv_k = 0 }\n\t\tset_global_variable = { TFRKPHN_nv_r = 0 }\n\t\tset_global_variable = { TFRKPHN_gd_k = 0 }\n\t\tset_global_variable = { TFRKPHN_gd_r = 0 }\n'
+        '\t\tcountry_event = { id = tfrkphn.7488 days = 30 }\n', 1)
+    open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', 'w', encoding='utf-8', newline='\n').write(_cw)
+_oa = open(R + 'common/on_actions/TFRKPHN_ljh_cw_on_actions.txt', encoding='utf-8').read()
+_oa = _oa.replace('add_to_global_variable = { TFRKPHN_cc_k = 1 } }', 'add_to_global_variable = { TFRKPHN_cc_k = 1 } add_to_global_variable = { TFRKPHN_nv_k = 1 } add_to_global_variable = { TFRKPHN_gd_k = 1 } }')
+_oa = _oa.replace('add_to_global_variable = { TFRKPHN_cc_r = 1 } }', 'add_to_global_variable = { TFRKPHN_cc_r = 1 } add_to_global_variable = { TFRKPHN_nv_r = 1 } add_to_global_variable = { TFRKPHN_gd_r = 1 } }')
+open(R + 'common/on_actions/TFRKPHN_ljh_cw_on_actions.txt', 'w', encoding='utf-8', newline='\n').write(_oa)
+_ev = open(R + 'events/TFRKPHN_ljh_cw_events.txt', encoding='utf-8').read()
+if 'id = tfrkphn.7488' not in _ev:
+    _ev += ('country_event = { id = tfrkphn.7488 hidden = yes is_triggered_only = yes fire_only_once = yes\n\timmediate = {\n'
+            '\t\tif = { limit = { country_exists = ROK }\n'
+            '\t\t\tif = { limit = { check_variable = { global.TFRKPHN_nv_r > global.TFRKPHN_nv_k } } set_global_flag = TFRKPHN_nv_rok transfer_units_fraction = { target = ROK size = 0.01 stockpile_ratio = 0 army_ratio = 0 air_ratio = 0 navy_ratio = 0.6 } }\n'
+            '\t\t\telse = { ROK = { transfer_units_fraction = { target = KOR size = 0.01 stockpile_ratio = 0 army_ratio = 0 air_ratio = 0 navy_ratio = 0.6 } } }\n'
+            '\t\t\tif = { limit = { check_variable = { global.TFRKPHN_gd_r > global.TFRKPHN_gd_k } } set_global_flag = TFRKPHN_gd_rok ROK = { set_temp_variable = { income_var_temp = 60 } add_income_with_inflation = yes } set_temp_variable = { income_var_temp = -30 } add_income_with_inflation = yes }\n'
+            '\t\t\telse = { set_temp_variable = { income_var_temp = 60 } add_income_with_inflation = yes ROK = { set_temp_variable = { income_var_temp = -30 } add_income_with_inflation = yes } }\n'
+            '\t\t\tcountry_event = { id = tfrkphn.7490 } ROK = { country_event = { id = tfrkphn.7490 } }\n'
+            '\t\t}\n\t}\n}\n')
+    _ev += ('country_event = {\n\tid = tfrkphn.7490\n\ttitle = tfrkphn.7490.t\n\tdesc = { trigger = { has_global_flag = TFRKPHN_nv_rok has_global_flag = TFRKPHN_gd_rok } text = tfrkphn.7490.d_rr }\n'
+            '\tdesc = { trigger = { has_global_flag = TFRKPHN_nv_rok NOT = { has_global_flag = TFRKPHN_gd_rok } } text = tfrkphn.7490.d_rk }\n'
+            '\tdesc = { trigger = { NOT = { has_global_flag = TFRKPHN_nv_rok } has_global_flag = TFRKPHN_gd_rok } text = tfrkphn.7490.d_kr }\n'
+            '\tdesc = { trigger = { NOT = { has_global_flag = TFRKPHN_nv_rok } NOT = { has_global_flag = TFRKPHN_gd_rok } } text = tfrkphn.7490.d_kk }\n'
+            '\tpicture = GFX_TFRKPHN_imp_gavel\n\tis_triggered_only = yes\n\toption = { name = tfrkphn.7490.a }\n}\n')
+    _ev += ('country_event = {\n\tid = tfrkphn.7489\n\ttitle = tfrkphn.7489.t\n\tdesc = tfrkphn.7489.d\n\tpicture = GFX_TFRKPHN_angry_rally\n\tis_triggered_only = yes\n\toption = { name = tfrkphn.7489.a }\n}\n')
+    # 45일째: 북한은 반드시 대한민국에 선전포고
+    _ev = _ev.replace('ROK = { declare_war_on = { target = KOR type = annex_everything } } TFRKPHN_ljh_gaw_start = yes',
+        'ROK = { declare_war_on = { target = KOR type = annex_everything } } TFRKPHN_ljh_gaw_start = yes '
+        'if = { limit = { country_exists = PRK NOT = { has_war_with = PRK } } PRK = { declare_war_on = { target = KOR type = annex_everything } } } '
+        'country_event = { id = tfrkphn.7489 days = 1 } ROK = { country_event = { id = tfrkphn.7489 days = 1 } }')
+    open(R + 'events/TFRKPHN_ljh_cw_events.txt', 'w', encoding='utf-8', newline='\n').write(_ev)
+_l = open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', encoding='utf-8-sig').read()
+L5 = []
+for k, (side, kind, nm, pp, pts, cd, ex, desc, need) in CC3.items():
+    if f' {k}:0' in _l: continue
+    me, you = ('대한민국', '위원회') if side == 'k' else ('위원회', '대한민국')
+    ov = 'r' if side == 'k' else 'k'
+    L5 += [f' {k}:0 "{nm}"', f' {k}_tt:0 "{desc}\\n{NAME3[kind]} §G+{pts}§! ({cd}일마다 다시)\\n지금 {me} §Y[?global.TFRKPHN_{kind}_{side}|0]§! 대 {you} §R[?global.TFRKPHN_{kind}_{ov}|0]§!"']
+if ' tfrkphn.7489.t:0' not in _l:
+    L5 += [' tfrkphn.7489.t:0 "휴전선이 열렸다"',
+      ' tfrkphn.7489.d:0 "부산과 서울이 서로에게 선전포고를 한 이튿날 새벽, 휴전선 너머에서 포성이 울렸다. 북쪽은 성명을 내지 않았다. 대신 개성과 철원 쪽에서 전차 행렬이 내려오기 시작했다.\\n\\n남쪽 사람들은 그 순간을 오래 기다려 왔다고 생각했다. 그러나 그 순간이 이런 모습일 줄은 몰랐다. 휴전선을 지키던 사단 절반은 이미 충청과 경상으로 내려가 있었고, 남은 절반은 어느 편인지 스스로도 확실히 말하지 못했다.\\n\\n서울의 위원회는 북쪽의 움직임에 대해 아무 말도 하지 않았다. 부산의 방송은 북쪽이 서울과 손을 잡았다고 했다. 서울의 방송은 그 말을 부인하지 않았다. 바다 건너에서는 해협을 사이에 둔 두 동맹이 서로에게 총구를 돌렸다. 반도의 전쟁은 더 이상 반도만의 전쟁이 아니었다."',
+      ' tfrkphn.7489.a:0 "세 갈래의 전쟁이다."',
+      ' tfrkphn.7490.t:0 "배와 금고"',
+      ' tfrkphn.7490.d_kk:0 "서른 날이 지났다. 진해와 평택의 함장들은 대부분 부산의 깃발을 달았다. 평택에 남은 것은 작은 경비정 몇 척뿐이었다. 한국은행의 해외 예치금은 도쿄와 싱가포르에서 동결되었고, 부산 지점은 새 지폐를 찍기 시작했다. 서울 본점 금고에는 금괴가 남아 있었지만, 그것으로 살 수 있는 물건은 하루하루 줄어들었다."',
+      ' tfrkphn.7490.d_rk:0 "서른 날이 지났다. 평택의 2함대는 위원회의 붉은 깃발을 달았고, 진해의 함정 절반도 밤사이 북쪽으로 올라갔다. 부산에 남은 함대는 항구를 지키기에도 빠듯했다. 다만 돈줄은 부산이 쥐었다. 해외 예치금은 동결되었고, 위원회가 찍은 채권은 시장에서 반값에 돌았다."',
+      ' tfrkphn.7490.d_kr:0 "서른 날이 지났다. 진해와 평택의 함장들은 대부분 부산의 깃발을 달았다. 바다는 부산의 것이었다. 그러나 돈은 서울에 있었다. 외환은 동결되기 전에 EADI 나라 은행으로 옮겨졌고, 부산 지점의 새 지폐는 아무도 받으려 하지 않았다."',
+      ' tfrkphn.7490.d_rr:0 "서른 날이 지났다. 평택의 2함대는 위원회의 붉은 깃발을 달았고, 진해의 함정 절반도 밤사이 북쪽으로 올라갔다. 외환은 동결되기 전에 EADI 나라 은행으로 옮겨졌다. 부산에는 배도 돈도 남지 않았다. 남은 것은 사람들뿐이었다."',
+      ' tfrkphn.7490.a:0 "알겠다."']
+if L5: open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write(_l.rstrip('\n') + '\n' + '\n'.join(L5) + '\n')
