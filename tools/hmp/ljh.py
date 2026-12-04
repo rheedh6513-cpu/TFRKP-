@@ -24,10 +24,6 @@ country_event = {
 		custom_effect_tooltip = TFRKPHN_ljh_hmp_tt
 		hidden_effect = { set_country_flag = TFRKPHN_ljh_hmp if = { limit = { NOT = { has_idea = TFRKPHN_hong_moon_pyo_HM } } add_ideas = TFRKPHN_hong_moon_pyo_HM } }
 	}
-	option = {
-		name = tfrkphn.7457.b
-		add_political_power = 50
-	}
 }
 ''')
 D = """계룡 임시 청사의 회의실에는 의자가 남아돌았다. 국회에서 살아 나온 사람은 손가락으로 셀 만큼이었고, 그나마 절반은 회의에 나오지 않았다.
@@ -47,6 +43,5 @@ open(R + 'localisation/korean/TFRKPHN_hmp_ljh_l_korean.yml', 'w', encoding='utf-
  ' tfrkphn.7457.t:0 "계룡의 노인"\n'
  f' tfrkphn.7457.d:0 "{esc(D)}"\n'
  ' tfrkphn.7457.a:0 "서류는 노인에게 맡긴다."\n'
- ' tfrkphn.7457.b:0 "혼자 짊어진다."\n'
  ' TFRKPHN_ljh_hmp_tt:0 "§Y홍문표§!가 국무총리가 됩니다. 대통령 자리는 맡지 않습니다."\n')
 print('ok', len(D.replace('\n', '')))
