@@ -145,12 +145,12 @@ BIO = ('출생: 1944년 대한민국 충청북도 음성\\n\\n이력: 대한민�
 def esc(s): return s.replace('"', '\\"').replace('\n', '\\n')
 L = ['l_korean:', ' # [안내] 계룡 총리 인선과 반기문. tools/hmp/ljh_wait.py 가 만든다.',
      ' tfrkphn.7457.w:0 "아직 정하지 않는다."',
-     ' TFRKPHN_ljh_wait_tt:0 "결정 탭 §Y계룡 총리 인선§!이 열립니다. §R3주 안에 아무도 임명하지 않으면 PDTO 연합군과 함께 돌아온 반기문이 총리가 됩니다.§!"',
+     ' TFRKPHN_ljh_wait_tt:0 "결정 탭 §Y계룡 총리 인선§!이 열립니다. §R3주 안에 정하지 않으면 PDTO가 개입합니다.§!"',
      ' TFRKPHN_ljh_pm_category:0 "계룡 총리 인선"',
-     ' TFRKPHN_ljh_pm_category_desc:0 "계룡에 모인 사람들은 아직 총리를 정하지 못했습니다. 동맹국들은 누구와 이야기해야 하는지 묻고 있습니다. 3주 안에 정하지 못하면 바깥에서 누군가 정해 줄 것입니다."',
+     ' TFRKPHN_ljh_pm_category_desc:0 "계룡에 모인 사람들은 아직 총리를 정하지 못했습니다. 동맹국들은 누구와 이야기해야 하는지 묻고 있습니다. §R3주 안에 정하지 않으면 PDTO가 개입합니다.§!"',
      ' TFRKPHN_ljh_pm_wait:0 "총리 없는 정부"',
-     ' TFRKPHN_ljh_pm_wait_desc:0 "3주 안에 국무총리를 임명하지 않으면 일본으로 망명했던 반기문이 PDTO 연합군과 함께 돌아옵니다."',
-     ' TFRKPHN_ljh_ban_tt:0 "§Y반기문§!이 PDTO 연합군과 함께 돌아와 국무총리가 됩니다."',
+     ' TFRKPHN_ljh_pm_wait_desc:0 "3주 안에 정하지 않으면 PDTO가 개입합니다."',
+     ' TFRKPHN_ljh_ban_tt:0 "§RPDTO가 개입합니다.§!"',
      ' tfrkphn.7458.t:0 "돌아온 사무총장"', f' tfrkphn.7458.d:0 "{esc(T58)}"', ' tfrkphn.7458.a:0 "활주로로 마중을 나간다."',
      ' TFRKPHN_ban_ki_moon_HM:0 "반기문"', f' TFRKPHN_ban_ki_moon_HM_desc:0 "{BIO}"', ' TFRKPHN_trait_ban_un:0 "돌아온 사무총장"']
 def obj(n): return n + ('을' if (ord(n[-1]) - 0xAC00) % 28 else '를')
