@@ -1,0 +1,8 @@
+# [안내] 류호정 갤러리 인사글. tools/ryu/build.py 가 만든다.
+on_actions = {
+	on_daily_KOR = {
+		effect = {
+			if = { limit = { date > 2021.12.13 NOT = { has_global_flag = TFRKPHN_ryu_post } } set_global_flag = TFRKPHN_ryu_post country_event = { id = tfrkphn.7440 } }
+		}
+	}
+}
