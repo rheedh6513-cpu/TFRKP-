@@ -32,7 +32,7 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = TFRKPHN_ljh_01 }
 		ai_will_do = { factor = 1 }
-		completion_reward = { add_political_power = 25 }	# 임시
+		completion_reward = { add_political_power = 25 country_event = { id = tfrkphn.7459 days = 1 } }	# ljh_gen	# 임시
 	}
 	focus = {
 		id = TFRKPHN_ljh_04
