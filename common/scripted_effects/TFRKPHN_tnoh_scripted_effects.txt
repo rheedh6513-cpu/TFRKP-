@@ -315,6 +315,14 @@ TFRKPHN_bl_add = {
 	TFRKPHN_bl_count = yes
 }
 TFRKPHN_bl_daily = {
+	# 찬성이 180석을 넘으면 토론을 기다리지 않고 바로 가결 (2026-12-04 사용자 "국회본회의 180석 넘으면 자동으로 통과되게")
+	TFRKPHN_bl_count = yes
+	if = { limit = { check_variable = { TFRKPHN_bl_yes > 179.5 } }
+		set_variable = { TFRKPHN_bl_days = 0 }
+		clr_country_flag = TFRKPHN_bl_on
+		country_event = { id = tfrkphn.7385 }
+	}
+	else = {
 	subtract_from_variable = { TFRKPHN_bl_days = 1 }
 	if = { limit = { check_variable = { TFRKPHN_bl_days < 0.5 } }
 		TFRKPHN_bl_count = yes
@@ -322,6 +330,7 @@ TFRKPHN_bl_daily = {
 		if = { limit = { check_variable = { TFRKPHN_bl_yes > TFRKPHN_bl_need } } country_event = { id = tfrkphn.7385 } }
 		else_if = { limit = { check_variable = { TFRKPHN_bl_yes = TFRKPHN_bl_need } } country_event = { id = tfrkphn.7385 } }
 		else = { country_event = { id = tfrkphn.7384 } }
+	}
 	}
 }
 TFRKPHN_bl_resolve_pass = {
