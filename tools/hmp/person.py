@@ -1,0 +1,146 @@
+# 홍문표: 인물, 초상화, 총리 카드, 약력 (2026-12-04 사용자 "정진석말고 홍문표", "홍문표로가고").
+# 사진: tools/hmp/photo.png 가 있으면 그걸로, 없으면 임시 그림. 사진을 넣고 다시 돌리면 그림만 바뀐다.
+import os
+from PIL import Image, ImageDraw, ImageFont
+R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + '/'
+def wr(p, s, bom=False):
+    os.makedirs(os.path.dirname(R + p), exist_ok=True)
+    open(R + p, 'w', encoding='utf-8-sig' if bom else 'utf-8', newline='\n').write(s)
+FONT = '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
+
+def placeholder(w, h):
+    im = Image.new('RGB', (w, h), (58, 62, 70)); d = ImageDraw.Draw(im)
+    cx = w // 2; r = int(w * 0.2)
+    d.ellipse((cx - r, int(h * 0.22), cx + r, int(h * 0.22) + 2 * r), fill=(120, 126, 136))
+    d.rounded_rectangle((cx - int(w * 0.38), int(h * 0.58), cx + int(w * 0.38), h + 20), radius=int(w * 0.2), fill=(120, 126, 136))
+    if w > 100:
+        f = ImageFont.truetype(FONT, 22); t = '홍문표'
+        tw = d.textlength(t, font=f); d.text(((w - tw) / 2, h - 34), t, font=f, fill=(235, 235, 235))
+    return im
+
+def stylize():
+    # 사용자 사진(초록 배경)을 다른 지도자 초상화처럼 보라 배경과 가로줄로 바꾼다
+    import numpy as np, colorsys
+    src = R + 'tools/hmp/src_photo.png'
+    if not os.path.exists(src): return
+    im = Image.open(src).convert('RGB'); a = np.asarray(im).astype(float) / 255
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    gness = g - np.maximum(r, b)                       # 초록 정도
+    alpha = np.clip(1 - (gness - 0.12) / 0.18, 0, 1)    # 0: 배경, 1: 사람
+    # 가장자리 초록 번짐 빼기
+    g2 = np.minimum(g, np.maximum(r, b) + 0.02); a2 = np.stack([r, np.where(alpha < 1, g2, g), b], -1)
+    H, W = alpha.shape
+    yy, xx = np.mgrid[0:H, 0:W]
+    t = yy / H; lx = xx / W
+    top = np.array([0.42, 0.34, 0.54]); bot = np.array([0.33, 0.25, 0.43])
+    bg = top * (1 - t)[..., None] + bot * t[..., None]
+    bg = bg + (0.25 * np.clip(lx - 0.6, 0, 1))[..., None] * np.array([1.0, 1.0, 1.0])   # 오른쪽이 밝다
+    out = a2 * alpha[..., None] + bg * (1 - alpha[..., None])
+    line = (yy // max(1, H // 210 * 2)) % 2 == 0
+    out = out * np.where(line, 1.0, 0.93)[..., None]
+    Image.fromarray((np.clip(out, 0, 1) * 255).astype('uint8')).save(R + 'tools/hmp/photo.png')
+
+def face(w, h, zoom=1.0):
+    p = R + 'tools/hmp/photo.png'
+    if not os.path.exists(p): return placeholder(w, h)
+    im = Image.open(p).convert('RGB'); W, H = im.size
+    if zoom != 1.0:
+        cw = int(W / zoom); im = im.crop(((W - cw) // 2, int(H * 0.05), (W - cw) // 2 + cw, H)); W, H = im.size
+    # 세로 w:h 비율로 위쪽 가운데를 자른다
+    if W / H > w / h: nw = int(H * w / h); im = im.crop(((W - nw) // 2, 0, (W - nw) // 2 + nw, H))
+    else:
+        nh = int(W * h / w); top = int(H * 0.04); im = im.crop((0, top, W, top + nh))
+    return im.resize((w, h), Image.LANCZOS)
+
+def build_images():
+    face(156, 210).save(R + 'gfx/leaders/KOR/TFRKPHN_hong_moon_pyo.png')
+    # 총리 카드: 같은 액자를 쓰는 카드들에서 사진 자리(행마다 왼쪽 끝~오른쪽 끝)를 구해 그 안만 바꾼다
+    import numpy as np, glob
+    ref = np.asarray(Image.open(R + 'gfx/interface/ideas/TFRKPHN_chung_jin_suk.png').convert('RGBA')).astype(int)
+    ring = np.zeros(ref.shape[:2], bool); ring[:5] = ring[-5:] = True; ring[:, :5] = ring[:, -5:] = True
+    same = []
+    for f in glob.glob(R + 'gfx/interface/ideas/TFRKPHN_*.png'):
+        if 'hong_moon_pyo' in f: continue
+        x = np.asarray(Image.open(f).convert('RGBA')).astype(int)
+        if x.shape == ref.shape and np.abs(x - ref)[ring].mean() < 1: same.append(x)
+    m = np.stack(same)[..., :3].std(0).mean(-1) > 8
+    rows = [y for y in range(m.shape[0]) if m[y].sum() > 20]
+    y0, y1 = rows[0], rows[-1] + 1
+    xs0 = min(np.where(m[y])[0].min() for y in rows); xs1 = max(np.where(m[y])[0].max() for y in rows) + 1
+    inner = np.asarray(face(xs1 - xs0, y1 - y0, zoom=1.35).convert('RGBA')).astype(int)
+    out = ref.copy()
+    for y in rows:
+        xx = np.where(m[y])[0]; a0, a1 = xx.min(), xx.max() + 1
+        out[y, a0:a1] = inner[y - y0, a0 - xs0:a1 - xs0]
+    Image.fromarray(out.astype('uint8'), 'RGBA').save(R + 'gfx/interface/ideas/TFRKPHN_hong_moon_pyo.png')
+
+GFX = '''spriteTypes = {
+	spriteType = { name = "GFX_portrait_TFRKPHN_hong_moon_pyo" texturefile = "gfx/leaders/KOR/TFRKPHN_hong_moon_pyo.png" }
+	spriteType = { name = "GFX_idea_TFRKPHN_hong_moon_pyo" texturefile = "gfx/interface/ideas/TFRKPHN_hong_moon_pyo.png" }
+}
+'''
+CHAR = '''# [안내] 홍문표. tools/hmp/person.py 가 만든다.
+characters = {
+	KOR_TFRKPHN_hong_moon_pyo_char = {
+		name = KOR_TFRKPHN_hong_moon_pyo_char
+		portraits = { civilian = { large = GFX_portrait_TFRKPHN_hong_moon_pyo small = GFX_idea_TFRKPHN_hong_moon_pyo } }
+	}
+}
+'''
+IDEAS = '''# [안내] 홍문표 국무총리 (이인제 사표 뒤). tools/hmp/person.py 가 만든다.
+ideas = {
+	head_of_government = {
+		TFRKPHN_hong_moon_pyo_HM = {
+			picture = TFRKPHN_hong_moon_pyo
+			allowed = { original_tag = KOR }
+			allowed_to_remove = { head_minister_trigger = yes }
+			available = { }
+			visible = { has_idea = TFRKPHN_hong_moon_pyo_HM }
+			traits = {
+				KOR_faction_PPP
+				TFRKPHN_trait_hmp_farm
+			}
+		}
+	}
+}
+'''
+TRAIT = '''# [안내] 홍문표 특성. tools/hmp/person.py 가 만든다.
+leader_traits = {
+	# 홍문표 (국무총리): 농어촌공사 사장, 농해수위
+	TFRKPHN_trait_hmp_farm = {
+		random = no
+		stability_factor = 0.04
+		consumer_goods_factor = -0.02
+	}
+	# 홍문표 (대통령)
+	TFRKPHN_trait_leader_hmp = {
+		random = no
+		stability_factor = 0.08
+		political_power_factor = 0.20
+		consumer_goods_factor = -0.03
+		production_speed_buildings_factor = 0.03
+		ai_will_do = { factor = 1 }
+	}
+}
+'''
+BIO_HM = ('출생: 1947년 대한민국 충청남도 홍성\\n\\n이력: 대한민국의 국무총리\\n'
+  '홍문표는 고향 홍성과 예산을 지역구로 네 번 국회의원에 당선되었습니다. 제17대 국회에서 처음 의원이 되었고, 제18대 총선에서 떨어진 뒤 2008년부터 2011년까지 한국농어촌공사 사장을 지냈습니다. '
+  '제19대부터 제21대까지 내리 당선되었고, 국회의원으로 일한 시간의 대부분을 농림축산식품해양수산위원회에서 보냈습니다. 2021년에는 국민의힘 당대표 경선에 나섰습니다.\\n\\n'
+  '이인제 총리가 사표를 던지고 나간 자리에 대통령은 같은 충남 출신의 홍문표를 앉혔습니다. 큰 그림을 그리는 사람보다 예산서를 끝까지 읽는 사람이 필요하다는 이유였습니다.')
+BIO_ACT = ('홍문표는 충남 홍성 출신으로 네 번 국회의원을 지냈고, 한국농어촌공사 사장을 거쳤습니다. 이인제 총리가 물러난 자리를 이어받은 그는 대통령이 탄핵소추되자 헌법에 따라 대통령의 권한을 대행하게 됐습니다.\\n\\n'
+  '그는 대통령이 앉던 자리에 앉지 않습니다. 선거를 공정하게 치르고, 흔들리는 정부를 다음 사람에게 넘기는 것이 권한대행의 일입니다.')
+BIO_PRES = ('홍문표는 충남 홍성 출신으로 네 번 국회의원을 지냈고, 한국농어촌공사 사장과 국무총리를 거쳤습니다. 국회의원 시절 대부분을 농림축산식품해양수산위원회에서 보냈습니다.\\n\\n'
+  '이인제 총리가 사표를 던진 뒤 홍준표 정부의 마지막 총리를 맡았고, 2027년 전당대회에서 후계자로 뽑혔습니다. 화려한 연설가는 아니지만, 그를 아는 사람들은 그가 맡은 일을 끝까지 들고 간다는 데 이견이 없습니다.')
+LOC = ('l_korean:\n # [안내] 홍문표. tools/hmp/person.py 가 만든다.\n'
+  f' KOR_TFRKPHN_hong_moon_pyo_char:0 "홍문표"\n TFRKPHN_hong_moon_pyo_HM:0 "홍문표"\n TFRKPHN_hong_moon_pyo_HM_desc:0 "{BIO_HM}"\n'
+  f' TFRKPHN_hmp_acting_desc:0 "{BIO_ACT}"\n TFRKPHN_hmp_pres_desc:0 "{BIO_PRES}"\n'
+  ' TFRKPHN_trait_hmp_farm:0 "들녘의 예산통"\n TFRKPHN_trait_leader_hmp:0 "끝까지 들고 가는 사람"\n')
+if __name__ == '__main__':
+    stylize()
+    build_images()
+    wr('interface/TFRKPHN_hmp.gfx', GFX)
+    wr('common/characters/TFRKPHN_hmp_characters.txt', CHAR)
+    wr('common/ideas/TFRKPHN_hmp_ideas.txt', IDEAS)
+    wr('common/country_leader/TFRKPHN_hmp_traits.txt', TRAIT)
+    wr('localisation/korean/TFRKPHN_hmp_person_l_korean.yml', LOC, bom=True)
+    print('ok', 'photo' if os.path.exists(R + 'tools/hmp/photo.png') else 'placeholder')

@@ -1,0 +1,15 @@
+# [안내] 이인제 사표 뒤 권한대행 홍문표. tools/hmp/pm.py 가 만든다.
+TFRKPHN_lead_acting_pm = {
+	if = { limit = { has_country_flag = TFRKPHN_hmp_pm }
+		if = { limit = { has_idea = TFRKPHN_hong_moon_pyo_HM } remove_ideas = TFRKPHN_hong_moon_pyo_HM }
+		if = { limit = { NOT = { has_character = KOR_TFRKPHN_hong_moon_pyo_char } } recruit_character = KOR_TFRKPHN_hong_moon_pyo_char }
+		if = { limit = { has_character = KOR_TFRKPHN_hong_moon_pyo_char }
+			KOR_TFRKPHN_hong_moon_pyo_char = { add_country_leader_role = { country_leader = { desc = TFRKPHN_hmp_acting_desc ideology = korean_neoconservatism expire = "2065.1.1" } promote_leader = yes } }
+		}
+		if = { limit = { NOT = { has_country_leader = { character = KOR_TFRKPHN_hong_moon_pyo_char ruling_only = yes } } }
+			log = "[TFRKPHN] hong_moon_pyo not promoted"
+			create_country_leader = { name = KOR_TFRKPHN_hong_moon_pyo_char desc = TFRKPHN_hmp_acting_desc picture = GFX_portrait_TFRKPHN_hong_moon_pyo expire = "2065.1.1" ideology = korean_neoconservatism traits = { } }
+		}
+	}
+	else = { TFRKPHN_lead_lee_in_je = yes }
+}
