@@ -109,7 +109,7 @@ def pic(src, dst):
     if w / h > 2: nw = int(h * 2); a = (w - nw) // 2; im = im.crop((a, 0, a + nw, h))
     else: nh = int(w / 2); t = (h - nh) // 2; im = im.crop((0, t, w, t + nh))
     im.resize((500, 250), Image.LANCZOS).save(R + dst)
-P = {'kor': 'gfx/event_pictures/TFRKPHN_usaf_kor.png', 'jap': 'gfx/event_pictures/TFRKPHN_usaf_jap.png', 'opcon': 'gfx/event_pictures/TFRKPHN_usaf_opcon.png'}
+P = {'kor': 'gfx/event_pictures/TFRKPHN_usaf_kor.png', 'jap': 'gfx/event_pictures/TFRKPHN_usaf_jap.png', 'opcon': 'gfx/event_pictures/TFRKPHN_usaf_opcon.png', 'stay': 'gfx/event_pictures/TFRKPHN_usaf_stay.png'}
 for k, d in P.items(): pic(R + f'tools/usaf/photos/src_{k}.jpg', d)
 subprocess.run([sys.executable, R + 'tools/event_filter.py', '--force'] + [R + d for d in P.values()], check=True)
 open(R + 'interface/TFRKPHN_usaf.gfx', 'w', encoding='utf-8', newline='\n').write('spriteTypes = {\n' + ''.join(f'\tspriteType = {{ name = "GFX_TFRKPHN_usaf_{k}" texturefile = "{d}" }}\n' for k, d in P.items()) + '}\n')
@@ -181,7 +181,7 @@ country_event = {
 	id = tfrkphn.7465
 	title = tfrkphn.7465.t
 	desc = tfrkphn.7465.d
-	picture = GFX_report_event_USFK
+	picture = GFX_TFRKPHN_usaf_stay
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
