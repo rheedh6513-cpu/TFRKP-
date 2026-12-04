@@ -1,0 +1,42 @@
+# [안내] 8군 편입 뒤 전작권과 남은 미국인. tools/usaf/build.py 가 만든다.
+ideas = {
+	country = {
+		TFRKPHN_opcon_rush = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = -0.1
+				planning_speed = -0.15
+			}
+		}
+		TFRKPHN_opcon_own = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.05
+				planning_speed = 0.05
+			}
+		}
+		TFRKPHN_usk_stay = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.02
+				production_speed_buildings_factor = 0.03
+			}
+		}
+		TFRKPHN_usk_natural = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.03
+				production_speed_buildings_factor = 0.03
+				stability_factor = -0.02
+			}
+		}
+	}
+}

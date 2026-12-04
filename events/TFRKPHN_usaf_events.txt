@@ -38,3 +38,45 @@ country_event = {
 		air_experience = 50
 	}
 }
+country_event = {
+	id = tfrkphn.7464
+	title = tfrkphn.7464.t
+	desc = tfrkphn.7464.d
+	picture = GFX_report_event_USFK
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7464.a
+		add_political_power = 50
+		add_timed_idea = { idea = TFRKPHN_opcon_rush days = 180 }
+		add_ideas = TFRKPHN_opcon_own
+	}
+	option = {
+		name = tfrkphn.7464.b
+		add_political_power = -50
+		add_ideas = TFRKPHN_opcon_own
+	}
+}
+country_event = {
+	id = tfrkphn.7465
+	title = tfrkphn.7465.t
+	desc = tfrkphn.7465.d
+	picture = GFX_report_event_USFK
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7465.a
+		add_political_power = -25
+		add_ideas = TFRKPHN_usk_stay
+	}
+	option = {
+		name = tfrkphn.7465.b
+		add_political_power = -50
+		add_manpower = 3000
+		add_ideas = TFRKPHN_usk_natural
+	}
+	option = {
+		name = tfrkphn.7465.c
+		add_stability = 0.01
+	}
+}

@@ -142,3 +142,80 @@ if '# usaf abrams' not in s:
     nl = '\r\n' if s[e - 2] == '\r' else '\n'
     s = s[:e] + '\t\t\tif = { limit = { NOT = { has_character = KOR_TFRKPHN_robert_abrams } } recruit_character = KOR_TFRKPHN_robert_abrams }\t# usaf abrams' + nl + s[e:]
     open(p, 'w', encoding='utf-8', newline='').write(s)
+
+# 8군 편입 뒤 이어지는 두 사건 (사용자 2026-12-05 0시 "1번과 7번으로"): 7464 전작권, 7465 남은 사람들. 합니다체(본편처럼).
+D64 = ("8군과 7공군이 한국군 지휘 아래로 들어온 지 열흘째, 합동참모본부 지하 상황실에는 서류 상자가 쌓였습니다. 평택의 한미연합군사령부에서 넘어온 상자들이었습니다. 전시 작전 계획과 표적 목록, 연합 훈련 일정표가 들어 있었습니다.\n\n"
+       "한국은 수십 년 동안 전시작전통제권을 되찾겠다고 말해 왔습니다. 정부가 바뀔 때마다 전환 시점이 정해졌다가 다시 미뤄졌습니다. 이제 그 시점은 누구의 결정도 없이 와 버렸습니다. 연합사의 미군 참모들은 대부분 평택에 남았지만, 그들이 따르던 지휘 계통은 더 이상 존재하지 않습니다.\n\n"
+       "합참의장은 두 가지 안을 보고받았습니다. 하나는 합참이 오늘부터 연합사의 모든 기능을 넘겨받는 안입니다. 작전 계획을 다시 짤 시간은 없지만 지휘 계통은 하루 만에 하나가 됩니다. 다른 하나는 남아 있는 연합사 참모들과 함께 반년에 걸쳐 차근차근 넘겨받는 안입니다. 그동안 한국군은 미군 출신 장교들의 손을 빌려야 합니다.\n\n"
+       "상황실 벽에는 아직 연합사 문장이 걸려 있습니다. 누구도 그것을 떼라고 지시하지 않았습니다.")
+D65 = ("평택 캠프 험프리스 정문 앞에는 매일 아침 줄이 늘어섰습니다. 군인이 아니라 그 가족들이었습니다. 본토의 내전이 시작된 뒤 미국으로 가는 정기 항공편은 끊겼고, 남은 전세기는 어느 쪽 정부가 보냈는지에 따라 탈 수 있는 사람이 달랐습니다.\n\n"
+       "주한미군과 함께 한국에 와 있던 가족과 군무원, 계약업체 직원은 수만 명이었습니다. 아이들은 기지 안 학교에 다니고 있었고, 배우자 가운데 상당수는 한국인이었습니다. 송탄과 안정리의 상인들은 이들이 떠나면 동네가 무너진다고 걱정했습니다. 반대로 서울에서는 미국인들에게 왜 특혜를 주느냐는 목소리도 나왔습니다.\n\n"
+       "법무부는 세 가지 안을 올렸습니다. 체류 자격을 주어 지금처럼 살게 하는 안, 원하는 사람에게 귀화의 길을 열어 주는 안, 그리고 정부가 배를 마련해 본토로 돌려보내는 안입니다. 기지의 정비사와 통신 기술자, 의료진 가운데 상당수가 한국에 남기를 바란다는 조사 결과도 함께 올라왔습니다.\n\n"
+       "험프리스의 학교는 그 주에도 문을 열었습니다. 교사들은 출석부에서 빠진 이름을 지우지 않았습니다.")
+IDE = {
+    'TFRKPHN_opcon_rush': ('전작권 혼란', {'army_org_factor': -0.10, 'planning_speed': -0.15}, '연합사의 기능을 하루 만에 넘겨받았습니다. 작전 계획은 낡았고, 참모들은 처음 보는 서류와 씨름하고 있습니다.'),
+    'TFRKPHN_opcon_own': ('홀로 선 지휘 체계', {'army_org_factor': 0.05, 'planning_speed': 0.05}, '전시작전통제권은 이제 한국군의 것입니다. 명령은 평택이 아니라 합참에서 나옵니다.'),
+    'TFRKPHN_usk_stay': ('평택의 미국인들', {'research_speed_factor': 0.02, 'production_speed_buildings_factor': 0.03}, '기지의 정비사와 통신 기술자, 의료진이 한국에 남았습니다.'),
+    'TFRKPHN_usk_natural': ('새 국민', {'research_speed_factor': 0.03, 'production_speed_buildings_factor': 0.03, 'stability_factor': -0.02}, '귀화를 택한 미국인들이 한국 국적을 얻었습니다. 모두가 반긴 것은 아닙니다.'),
+}
+EV2 = '''country_event = {
+	id = tfrkphn.7464
+	title = tfrkphn.7464.t
+	desc = tfrkphn.7464.d
+	picture = GFX_report_event_USFK
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7464.a
+		add_political_power = 50
+		add_timed_idea = { idea = TFRKPHN_opcon_rush days = 180 }
+		add_ideas = TFRKPHN_opcon_own
+	}
+	option = {
+		name = tfrkphn.7464.b
+		add_political_power = -50
+		add_ideas = TFRKPHN_opcon_own
+	}
+}
+country_event = {
+	id = tfrkphn.7465
+	title = tfrkphn.7465.t
+	desc = tfrkphn.7465.d
+	picture = GFX_report_event_USFK
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7465.a
+		add_political_power = -25
+		add_ideas = TFRKPHN_usk_stay
+	}
+	option = {
+		name = tfrkphn.7465.b
+		add_political_power = -50
+		add_manpower = 3000
+		add_ideas = TFRKPHN_usk_natural
+	}
+	option = {
+		name = tfrkphn.7465.c
+		add_stability = 0.01
+	}
+}
+'''
+open(R + 'events/TFRKPHN_usaf_events.txt', 'a', encoding='utf-8', newline='\n').write(EV2)
+idt = '# [안내] 8군 편입 뒤 전작권과 남은 미국인. tools/usaf/build.py 가 만든다.\nideas = {\n\tcountry = {\n'
+for iid, (nm, mods, d) in IDE.items():
+    idt += f'\t\t{iid} = {{\n\t\t\tpicture = generic_production_bonus\n\t\t\tallowed = {{ always = no }}\n\t\t\tremoval_cost = -1\n\t\t\tmodifier = {{\n' + ''.join(f'\t\t\t\t{a} = {b}\n' for a, b in mods.items()) + '\t\t\t}\n\t\t}\n'
+open(R + 'common/ideas/TFRKPHN_usaf_ideas.txt', 'w', encoding='utf-8', newline='\n').write(idt + '\t}\n}\n')
+L2 = [' tfrkphn.7464.t:0 "전작권"', f' tfrkphn.7464.d:0 "{esc(D64)}"',
+      ' tfrkphn.7464.a:0 "오늘부터 합참이 모두 넘겨받는다."', ' tfrkphn.7464.b:0 "연합사 참모들과 함께 반년에 걸쳐 넘겨받는다."',
+      ' tfrkphn.7465.t:0 "남은 사람들"', f' tfrkphn.7465.d:0 "{esc(D65)}"',
+      ' tfrkphn.7465.a:0 "체류 자격을 주고 머물게 한다."', ' tfrkphn.7465.b:0 "원하는 사람에게 귀화의 길을 연다."', ' tfrkphn.7465.c:0 "배를 마련해 본토로 돌려보낸다."']
+for iid, (nm, mods, d) in IDE.items(): L2 += [f' {iid}:0 "{nm}"', f' {iid}_desc:0 "{esc(d)}"']
+open(R + 'localisation/korean/TFRKPHN_usaf_l_korean.yml', 'a', encoding='utf-8', newline='\n').write('\n'.join(L2) + '\n')
+p = R + 'events/TFR_events_KOR.txt'; s = open(p, encoding='utf-8', newline='').read()
+if '# usaf 7464' not in s:
+    i = s.index('# usaf 7462'); e = s.index('\n', i) + 1
+    nl = '\r\n' if s[e - 2] == '\r' else '\n'
+    s = s[:e] + '\t\t\tcountry_event = { id = tfrkphn.7464 days = 10 }\t# usaf 7464' + nl + '\t\t\tcountry_event = { id = tfrkphn.7465 days = 20 }\t# usaf 7465' + nl + s[e:]
+    open(p, 'w', encoding='utf-8', newline='').write(s)
+print(len(D64), len(D65))

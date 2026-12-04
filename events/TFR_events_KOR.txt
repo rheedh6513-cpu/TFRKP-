@@ -5070,6 +5070,8 @@ country_event = { # 주한미군
 	after = {
 		hidden_effect = {
 			country_event = { id = tfrkphn.7462 days = 3 }	# usaf 7462
+			country_event = { id = tfrkphn.7464 days = 10 }	# usaf 7464
+			country_event = { id = tfrkphn.7465 days = 20 }	# usaf 7465
 			if = { limit = { NOT = { has_character = KOR_TFRKPHN_robert_abrams } } recruit_character = KOR_TFRKPHN_robert_abrams }	# usaf abrams
 			if = { limit = { country_exists = JAP } JAP = { country_event = { id = tfrkphn.7463 days = 4 } } }	# usaf 7463
 			1041 = { remove_dynamic_modifier = { modifier = KOR_USFK_dynamic } }
