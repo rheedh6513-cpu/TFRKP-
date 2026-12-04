@@ -27,7 +27,7 @@ TFRKPHN_hc_sup = {	# TFRKPHN_support_delta 만큼 전국 지지도를 옮긴다
 TFRKPHN_hc_def = {	# TFRKPHN_hc_d 만큼 여당 이탈표를 옮긴다
 	add_to_variable = { TFRKPHN_imp_def = TFRKPHN_hc_d }
 	clamp_variable = { var = TFRKPHN_imp_def min = 0 max = 120 }
-	if = { limit = { has_country_flag = TFRKPHN_imp_on } TFRKPHN_imp_refresh = yes }
+	if = { limit = { OR = { has_country_flag = TFRKPHN_imp_on has_country_flag = TFRKPHN_hc_on } } TFRKPHN_imp_refresh = yes }
 }
 TFRKPHN_hc_push = {	# 표결을 TFRKPHN_hc_add 일 늦춘다. 모두 합쳐 60일을 넘지 않는다
 	set_temp_variable = { TFRKPHN_hc_room = 60 }
@@ -39,6 +39,14 @@ TFRKPHN_hc_push = {	# 표결을 TFRKPHN_hc_add 일 늦춘다. 모두 합쳐 60�
 	}
 }
 TFRKPHN_hc_daily = {
+	# 200석이 넘어 탄핵이 먼저 왔으면 위기를 조용히 닫는다
+	if = { limit = { OR = { has_country_flag = TFRKPHN_imp_ready has_country_flag = TFRKPHN_imp_done } }
+		clr_country_flag = TFRKPHN_hc_on
+		remove_dynamic_modifier = { modifier = TFRKPHN_hc_mod }
+	}
+	else = {
+	# 위기 중에는 매일 찬성 표를 센다 (200을 넘으면 imp_refresh 가 탄핵을 부른다)
+	TFRKPHN_imp_refresh = yes
 	subtract_from_variable = { TFRKPHN_hc_days = 1 }
 	add_to_variable = { TFRKPHN_hc_tick = 1 }
 	if = { limit = { check_variable = { TFRKPHN_hc_tick > 9.5 } }
@@ -55,5 +63,6 @@ TFRKPHN_hc_daily = {
 		remove_dynamic_modifier = { modifier = TFRKPHN_hc_mod }
 		if = { limit = { check_variable = { TFRKPHN_support_avg > 39.999 } } country_event = { id = tfrkphn.7439 } }
 		else = { country_event = { id = tfrkphn.7438 } }
+	}
 	}
 }
