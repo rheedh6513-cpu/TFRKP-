@@ -1,5 +1,6 @@
 # 핵이 떨어진 주의 랜드마크를 무너뜨린다 (사용자 2026-12-05 0시 26분 "평양에 핵이터져도 랜드마크가 안부서짐").
-# 랜드마크는 damage_factor = 0 이라 폭격과 핵에 상하지 않는다. on_nuke_drop(FROM = 핵을 맞은 주)에서 그 주의 랜드마크를 지운다.
+# 랜드마크마다 무너지는 모형(_destroyed, 폭발 효과)이 이미 있다(gfx/entities/TFRKPHN_landmarks.asset). 건물이 상해야 그 모형이 나오므로
+# damage_factor 를 0에서 1로 올리고, on_nuke_drop(FROM = 핵을 맞은 주)에서 그 주의 랜드마크를 완전히 상하게 한다(지우지 않는다).
 # 무너진 랜드마크는 전역 깃발 TFRKPHN_lm_gone_<이름> 을 세운다. 류경호텔, 백두산의 한국 보너스도 깃발이 서면 끊는다.
 import os
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + '/'
@@ -12,16 +13,16 @@ LM = [  # 주, 칸, 이름
 LM.append((1411, 14234, 'daegu83'))
 
 def eff():
-    s = '# [안내] 핵이 떨어진 주의 랜드마크를 지운다. tools/lm_nuke/build.py 가 만든다.\n# 주 범위에서 부른다.\nTFRKPHN_lm_nuked = {\n'
+    s = '# [안내] 핵이 떨어진 주의 랜드마크를 무너뜨린다. tools/lm_nuke/build.py 가 만든다.\n# 주 범위에서 부른다.\nTFRKPHN_lm_nuked = {\n'
     for st, pv, nm in LM:
         s += (f'\tif = {{ limit = {{ state = {st} NOT = {{ has_global_flag = TFRKPHN_lm_gone_{nm} }} }} '
-              f'remove_building = {{ type = landmark_tfrkphn_{nm} level = 1 province = {pv} }} set_global_flag = TFRKPHN_lm_gone_{nm} }}\n')
+              f'damage_building = {{ type = landmark_tfrkphn_{nm} damage = 1 province = {pv} }} set_global_flag = TFRKPHN_lm_gone_{nm} }}\n')
     return s + '}\n'
 
 if __name__ == '__main__':
     open(R + 'common/scripted_effects/TFRKPHN_lm_nuke_scripted_effects.txt', 'w', encoding='utf-8', newline='\n').write(eff())
     open(R + 'common/on_actions/TFRKPHN_lm_nuke_on_actions.txt', 'w', encoding='utf-8', newline='\n').write(
-        '# [안내] 핵이 떨어진 주의 랜드마크를 지운다 (ROOT = 핵을 쏜 나라, FROM = 핵을 맞은 주). tools/lm_nuke/build.py 가 만든다.\n'
+        '# [안내] 핵이 떨어진 주의 랜드마크를 무너뜨린다 (ROOT = 핵을 쏜 나라, FROM = 핵을 맞은 주). tools/lm_nuke/build.py 가 만든다.\n'
         'on_actions = {\n\ton_nuke_drop = { effect = { FROM = { TFRKPHN_lm_nuked = yes } } }\n}\n')
     # 류경호텔, 백두산 보너스: 무너졌으면 붙이지 않고 떼어 낸다
     p = R + 'common/on_actions/TFRKPHN_landmark_nk_on_actions.txt'; s = open(p, encoding='utf-8', newline='').read()

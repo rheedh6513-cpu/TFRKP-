@@ -1,19 +1,19 @@
-# [안내] 핵이 떨어진 주의 랜드마크를 지운다. tools/lm_nuke/build.py 가 만든다.
+# [안내] 핵이 떨어진 주의 랜드마크를 무너뜨린다. tools/lm_nuke/build.py 가 만든다.
 # 주 범위에서 부른다.
 TFRKPHN_lm_nuked = {
-	if = { limit = { state = 1041 NOT = { has_global_flag = TFRKPHN_lm_gone_namsan_tower } } remove_building = { type = landmark_tfrkphn_namsan_tower level = 1 province = 13692 } set_global_flag = TFRKPHN_lm_gone_namsan_tower }
-	if = { limit = { state = 1041 NOT = { has_global_flag = TFRKPHN_lm_gone_gyeongbokgung } } remove_building = { type = landmark_tfrkphn_gyeongbokgung level = 1 province = 14245 } set_global_flag = TFRKPHN_lm_gone_gyeongbokgung }
-	if = { limit = { state = 1041 NOT = { has_global_flag = TFRKPHN_lm_gone_icn_tower } } remove_building = { type = landmark_tfrkphn_icn_tower level = 1 province = 13691 } set_global_flag = TFRKPHN_lm_gone_icn_tower }
-	if = { limit = { state = 1041 NOT = { has_global_flag = TFRKPHN_lm_gone_neatt } } remove_building = { type = landmark_tfrkphn_neatt level = 1 province = 14244 } set_global_flag = TFRKPHN_lm_gone_neatt }
-	if = { limit = { state = 1409 NOT = { has_global_flag = TFRKPHN_lm_gone_busan_tower } } remove_building = { type = landmark_tfrkphn_busan_tower level = 1 province = 4056 } set_global_flag = TFRKPHN_lm_gone_busan_tower }
-	if = { limit = { state = 1410 NOT = { has_global_flag = TFRKPHN_lm_gone_gwangan_bridge } } remove_building = { type = landmark_tfrkphn_gwangan_bridge level = 1 province = 14235 } set_global_flag = TFRKPHN_lm_gone_gwangan_bridge }
-	if = { limit = { state = 1410 NOT = { has_global_flag = TFRKPHN_lm_gone_goliath } } remove_building = { type = landmark_tfrkphn_goliath level = 1 province = 14235 } set_global_flag = TFRKPHN_lm_gone_goliath }
-	if = { limit = { state = 525 NOT = { has_global_flag = TFRKPHN_lm_gone_hanbit } } remove_building = { type = landmark_tfrkphn_hanbit level = 1 province = 11977 } set_global_flag = TFRKPHN_lm_gone_hanbit }
-	if = { limit = { state = 525 NOT = { has_global_flag = TFRKPHN_lm_gone_sejong } } remove_building = { type = landmark_tfrkphn_sejong level = 1 province = 14238 } set_global_flag = TFRKPHN_lm_gone_sejong }
-	if = { limit = { state = 869 NOT = { has_global_flag = TFRKPHN_lm_gone_acc } } remove_building = { type = landmark_tfrkphn_acc level = 1 province = 14228 } set_global_flag = TFRKPHN_lm_gone_acc }
-	if = { limit = { state = 869 NOT = { has_global_flag = TFRKPHN_lm_gone_yeosu } } remove_building = { type = landmark_tfrkphn_yeosu level = 1 province = 12085 } set_global_flag = TFRKPHN_lm_gone_yeosu }
-	if = { limit = { state = 870 NOT = { has_global_flag = TFRKPHN_lm_gone_posco } } remove_building = { type = landmark_tfrkphn_posco level = 1 province = 14237 } set_global_flag = TFRKPHN_lm_gone_posco }
-	if = { limit = { state = 1043 NOT = { has_global_flag = TFRKPHN_lm_gone_ryugyong } } remove_building = { type = landmark_tfrkphn_ryugyong level = 1 province = 13705 } set_global_flag = TFRKPHN_lm_gone_ryugyong }
-	if = { limit = { state = 872 NOT = { has_global_flag = TFRKPHN_lm_gone_paektu } } remove_building = { type = landmark_tfrkphn_paektu level = 1 province = 3860 } set_global_flag = TFRKPHN_lm_gone_paektu }
-	if = { limit = { state = 1411 NOT = { has_global_flag = TFRKPHN_lm_gone_daegu83 } } remove_building = { type = landmark_tfrkphn_daegu83 level = 1 province = 14234 } set_global_flag = TFRKPHN_lm_gone_daegu83 }
+	if = { limit = { state = 1041 NOT = { has_global_flag = TFRKPHN_lm_gone_namsan_tower } } damage_building = { type = landmark_tfrkphn_namsan_tower damage = 1 province = 13692 } set_global_flag = TFRKPHN_lm_gone_namsan_tower }
+	if = { limit = { state = 1041 NOT = { has_global_flag = TFRKPHN_lm_gone_gyeongbokgung } } damage_building = { type = landmark_tfrkphn_gyeongbokgung damage = 1 province = 14245 } set_global_flag = TFRKPHN_lm_gone_gyeongbokgung }
+	if = { limit = { state = 1041 NOT = { has_global_flag = TFRKPHN_lm_gone_icn_tower } } damage_building = { type = landmark_tfrkphn_icn_tower damage = 1 province = 13691 } set_global_flag = TFRKPHN_lm_gone_icn_tower }
+	if = { limit = { state = 1041 NOT = { has_global_flag = TFRKPHN_lm_gone_neatt } } damage_building = { type = landmark_tfrkphn_neatt damage = 1 province = 14244 } set_global_flag = TFRKPHN_lm_gone_neatt }
+	if = { limit = { state = 1409 NOT = { has_global_flag = TFRKPHN_lm_gone_busan_tower } } damage_building = { type = landmark_tfrkphn_busan_tower damage = 1 province = 4056 } set_global_flag = TFRKPHN_lm_gone_busan_tower }
+	if = { limit = { state = 1410 NOT = { has_global_flag = TFRKPHN_lm_gone_gwangan_bridge } } damage_building = { type = landmark_tfrkphn_gwangan_bridge damage = 1 province = 14235 } set_global_flag = TFRKPHN_lm_gone_gwangan_bridge }
+	if = { limit = { state = 1410 NOT = { has_global_flag = TFRKPHN_lm_gone_goliath } } damage_building = { type = landmark_tfrkphn_goliath damage = 1 province = 14235 } set_global_flag = TFRKPHN_lm_gone_goliath }
+	if = { limit = { state = 525 NOT = { has_global_flag = TFRKPHN_lm_gone_hanbit } } damage_building = { type = landmark_tfrkphn_hanbit damage = 1 province = 11977 } set_global_flag = TFRKPHN_lm_gone_hanbit }
+	if = { limit = { state = 525 NOT = { has_global_flag = TFRKPHN_lm_gone_sejong } } damage_building = { type = landmark_tfrkphn_sejong damage = 1 province = 14238 } set_global_flag = TFRKPHN_lm_gone_sejong }
+	if = { limit = { state = 869 NOT = { has_global_flag = TFRKPHN_lm_gone_acc } } damage_building = { type = landmark_tfrkphn_acc damage = 1 province = 14228 } set_global_flag = TFRKPHN_lm_gone_acc }
+	if = { limit = { state = 869 NOT = { has_global_flag = TFRKPHN_lm_gone_yeosu } } damage_building = { type = landmark_tfrkphn_yeosu damage = 1 province = 12085 } set_global_flag = TFRKPHN_lm_gone_yeosu }
+	if = { limit = { state = 870 NOT = { has_global_flag = TFRKPHN_lm_gone_posco } } damage_building = { type = landmark_tfrkphn_posco damage = 1 province = 14237 } set_global_flag = TFRKPHN_lm_gone_posco }
+	if = { limit = { state = 1043 NOT = { has_global_flag = TFRKPHN_lm_gone_ryugyong } } damage_building = { type = landmark_tfrkphn_ryugyong damage = 1 province = 13705 } set_global_flag = TFRKPHN_lm_gone_ryugyong }
+	if = { limit = { state = 872 NOT = { has_global_flag = TFRKPHN_lm_gone_paektu } } damage_building = { type = landmark_tfrkphn_paektu damage = 1 province = 3860 } set_global_flag = TFRKPHN_lm_gone_paektu }
+	if = { limit = { state = 1411 NOT = { has_global_flag = TFRKPHN_lm_gone_daegu83 } } damage_building = { type = landmark_tfrkphn_daegu83 damage = 1 province = 14234 } set_global_flag = TFRKPHN_lm_gone_daegu83 }
 }
