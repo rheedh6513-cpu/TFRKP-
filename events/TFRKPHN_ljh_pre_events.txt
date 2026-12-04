@@ -1,0 +1,200 @@
+# [안내] 이정현 이야기 앞 이야기 (이낙연 정부 패전 뒤). tools/ljh_pre/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7466
+	title = tfrkphn.7466.t
+	desc = tfrkphn.7466.d
+	picture = GFX_TFRKPHN_angry_rally
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7466.a
+		add_stability = -0.05
+		custom_effect_tooltip = tfrkphn.7466.a.tt
+		hidden_effect = { if = { limit = { NOT = { has_variable = TFRKPHN_nak_gov } } set_variable = { TFRKPHN_nak_gov = 50 } } if = { limit = { NOT = { has_variable = TFRKPHN_nak_ms } } set_variable = { TFRKPHN_nak_ms = 50 } } add_to_variable = { TFRKPHN_nak_gov = -15 } add_to_variable = { TFRKPHN_nak_ms = -5 } TFRKPHN_nak_ms_refresh = yes }
+		hidden_effect = { country_event = { id = tfrkphn.7467 days = 40 } }
+	}
+	option = {
+		name = tfrkphn.7466.b
+		add_political_power = -50
+		custom_effect_tooltip = tfrkphn.7466.b.tt
+		hidden_effect = { if = { limit = { NOT = { has_variable = TFRKPHN_nak_gov } } set_variable = { TFRKPHN_nak_gov = 50 } } if = { limit = { NOT = { has_variable = TFRKPHN_nak_ms } } set_variable = { TFRKPHN_nak_ms = 50 } } add_to_variable = { TFRKPHN_nak_gov = -10 } add_to_variable = { TFRKPHN_nak_ms = -5 } TFRKPHN_nak_ms_refresh = yes }
+		hidden_effect = { country_event = { id = tfrkphn.7467 days = 40 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7467
+	title = tfrkphn.7467.t
+	desc = tfrkphn.7467.d
+	picture = GFX_TFRKPHN_angry_rally
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7467.a
+		add_political_power = -50
+		custom_effect_tooltip = tfrkphn.7467.a.tt
+		hidden_effect = { if = { limit = { NOT = { has_variable = TFRKPHN_nak_gov } } set_variable = { TFRKPHN_nak_gov = 50 } } if = { limit = { NOT = { has_variable = TFRKPHN_nak_ms } } set_variable = { TFRKPHN_nak_ms = 50 } } add_to_variable = { TFRKPHN_nak_gov = 5 } add_to_variable = { TFRKPHN_nak_ms = 0 } TFRKPHN_nak_ms_refresh = yes }
+		hidden_effect = { country_event = { id = tfrkphn.7477 days = 60 } }
+	}
+	option = {
+		name = tfrkphn.7467.b
+		add_political_power = -30
+		custom_effect_tooltip = tfrkphn.7467.b.tt
+		hidden_effect = { if = { limit = { NOT = { has_variable = TFRKPHN_nak_gov } } set_variable = { TFRKPHN_nak_gov = 50 } } if = { limit = { NOT = { has_variable = TFRKPHN_nak_ms } } set_variable = { TFRKPHN_nak_ms = 50 } } add_to_variable = { TFRKPHN_nak_gov = 0 } add_to_variable = { TFRKPHN_nak_ms = 5 } TFRKPHN_nak_ms_refresh = yes }
+		hidden_effect = { country_event = { id = tfrkphn.7477 days = 60 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7468
+	title = tfrkphn.7468.t
+	desc = tfrkphn.7468.d
+	picture = GFX_TFRKPHN_angry_rally
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7468.a
+		add_stability = -0.05
+		custom_effect_tooltip = tfrkphn.7468.a.tt
+		hidden_effect = { if = { limit = { NOT = { has_variable = TFRKPHN_nak_gov } } set_variable = { TFRKPHN_nak_gov = 50 } } if = { limit = { NOT = { has_variable = TFRKPHN_nak_ms } } set_variable = { TFRKPHN_nak_ms = 50 } } add_to_variable = { TFRKPHN_nak_gov = -5 } add_to_variable = { TFRKPHN_nak_ms = 0 } TFRKPHN_nak_ms_refresh = yes }
+		hidden_effect = { country_event = { id = tfrkphn.7478 days = 20 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7469
+	title = tfrkphn.7469.t
+	desc = tfrkphn.7469.d
+	picture = GFX_TFRKPHN_imp_gavel
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7469.a
+		add_stability = -0.05
+		hidden_effect = { country_event = { id = tfrkphn.7479 days = 11 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7470
+	title = tfrkphn.7470.t
+	desc = tfrkphn.7470.d
+	picture = GFX_TFRKPHN_imp_gavel
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7470.a
+		add_stability = -0.05
+		custom_effect_tooltip = tfrkphn.7470.a.tt
+		hidden_effect = { if = { limit = { NOT = { has_variable = TFRKPHN_nak_gov } } set_variable = { TFRKPHN_nak_gov = 50 } } if = { limit = { NOT = { has_variable = TFRKPHN_nak_ms } } set_variable = { TFRKPHN_nak_ms = 50 } } add_to_variable = { TFRKPHN_nak_gov = -5 } add_to_variable = { TFRKPHN_nak_ms = -5 } TFRKPHN_nak_ms_refresh = yes }
+		hidden_effect = { country_event = { id = tfrkphn.7471 days = 14 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7471
+	title = tfrkphn.7471.t
+	desc = tfrkphn.7471.d
+	picture = GFX_TFRKPHN_imp_gavel
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7471.a
+		add_war_support = 0.05
+		hidden_effect = { country_event = { id = tfrkphn.7472 days = 2 } }
+	}
+	option = {
+		name = tfrkphn.7471.b
+		add_manpower = 5000
+		hidden_effect = { country_event = { id = tfrkphn.7472 days = 2 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7472
+	title = tfrkphn.7472.t
+	desc = tfrkphn.7472.d
+	picture = GFX_TFRKPHN_angry_rally
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7472.a
+		add_political_power = 50
+		hidden_effect = { country_event = { id = tfrkphn.7473 days = 30 } }
+	}
+	option = {
+		name = tfrkphn.7472.b
+		add_stability = 0.03
+		hidden_effect = { country_event = { id = tfrkphn.7473 days = 30 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7473
+	title = tfrkphn.7473.t
+	desc = tfrkphn.7473.d
+	picture = GFX_TFRKPHN_imp_gavel
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7473.a
+		add_stability = -0.1
+		hidden_effect = { country_event = { id = tfrkphn.7474 days = 10 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7474
+	title = tfrkphn.7474.t
+	desc = tfrkphn.7474.d
+	picture = GFX_TFRKPHN_angry_rally
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7474.a
+		add_war_support = 0.05
+		hidden_effect = { country_event = { id = tfrkphn.7475 days = 30 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7475
+	title = tfrkphn.7475.t
+	desc = tfrkphn.7475.d
+	picture = GFX_TFRKPHN_imp_gavel
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7475.a
+		add_stability = 0.05
+		hidden_effect = { country_event = { id = tfrkphn.7337 days = 10 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7476
+	title = tfrkphn.7476.t
+	desc = tfrkphn.7476.d
+	picture = GFX_TFRKPHN_angry_rally
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7476.a
+		add_stability = 0.05
+		custom_effect_tooltip = tfrkphn.7476.a.tt
+		hidden_effect = { if = { limit = { NOT = { has_variable = TFRKPHN_nak_gov } } set_variable = { TFRKPHN_nak_gov = 50 } } if = { limit = { NOT = { has_variable = TFRKPHN_nak_ms } } set_variable = { TFRKPHN_nak_ms = 50 } } add_to_variable = { TFRKPHN_nak_gov = 5 } add_to_variable = { TFRKPHN_nak_ms = 5 } TFRKPHN_nak_ms_refresh = yes }
+		hidden_effect = { set_country_flag = TFRKPHN_ljh_pre_held }
+	}
+}
+country_event = {
+	id = tfrkphn.7477
+	hidden = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+	immediate = { if = { limit = { OR = { NOT = { has_variable = TFRKPHN_nak_ms } check_variable = { TFRKPHN_nak_ms < 25 } } } country_event = { id = tfrkphn.7468 } } else = { country_event = { id = tfrkphn.7476 } } }
+}
+country_event = {
+	id = tfrkphn.7478
+	hidden = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+	immediate = { if = { limit = { OR = { NOT = { has_variable = TFRKPHN_nak_gov } check_variable = { TFRKPHN_nak_gov < 25 } } } country_event = { id = tfrkphn.7469 } } else = { country_event = { id = tfrkphn.7476 } } }
+}
+country_event = {
+	id = tfrkphn.7479
+	hidden = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+	immediate = { if = { limit = { has_stability < 0.3 } country_event = { id = tfrkphn.7470 } } else = { country_event = { id = tfrkphn.7476 } } }
+}

@@ -1,8 +1,6 @@
-# [안내] 이정현 이야기의 문: 이낙연 정부 최악의 상황에서만 연다. tools/ljh_gate/build.py 가 만든다.
+# [안내] 이정현 이야기 앞 이야기의 문. tools/ljh_pre/build.py 가 만든다.
+# 최악의 상황은 사건 사이의 관문 셋이 가른다 (민생 25 미만, 정부 지지율 25 미만, 안정도 30% 미만).
 TFRKPHN_ljh_worst_case = {
 	has_country_flag = TFRKP_HN_DPK_lee_nakyeon
 	has_country_flag = KOR_lee_taiwan_war_defeat_supported
-	OR = { NOT = { has_variable = TFRKPHN_nak_gov } check_variable = { TFRKPHN_nak_gov < 25 } }
-	OR = { NOT = { has_variable = TFRKPHN_nak_ms } check_variable = { TFRKPHN_nak_ms < 25 } }
-	has_stability < 0.3
 }
