@@ -100,3 +100,20 @@ if key2 not in s:
     s = s[:e + len(nl)] + '\t\t\tif = { limit = { country_exists = JAP } JAP = { country_event = { id = tfrkphn.7463 days = 4 } } }\t' + key2 + nl + s[e + len(nl):]
     open(p, 'w', encoding='utf-8', newline='').write(s)
 print(len(DJ))
+
+# 그림 (사용자 2026-12-04 23시 52분: 왼쪽 오산 F-16 = 한국, 오른쪽 미일 국기 앞 사열 = 일본). 500x250으로 자르고 사용자 필터.
+import subprocess, sys
+from PIL import Image
+def pic(src, dst):
+    im = Image.open(src).convert('RGB'); w, h = im.size
+    if w / h > 2: nw = int(h * 2); a = (w - nw) // 2; im = im.crop((a, 0, a + nw, h))
+    else: nh = int(w / 2); t = (h - nh) // 2; im = im.crop((0, t, w, t + nh))
+    im.resize((500, 250), Image.LANCZOS).save(R + dst)
+P = {'kor': 'gfx/event_pictures/TFRKPHN_usaf_kor.png', 'jap': 'gfx/event_pictures/TFRKPHN_usaf_jap.png'}
+for k, d in P.items(): pic(R + f'tools/usaf/photos/src_{k}.jpg', d)
+subprocess.run([sys.executable, R + 'tools/event_filter.py', '--force'] + [R + d for d in P.values()], check=True)
+open(R + 'interface/TFRKPHN_usaf.gfx', 'w', encoding='utf-8', newline='\n').write('spriteTypes = {\n' + ''.join(f'\tspriteType = {{ name = "GFX_TFRKPHN_usaf_{k}" texturefile = "{d}" }}\n' for k, d in P.items()) + '}\n')
+ev = open(R + 'events/TFRKPHN_usaf_events.txt', encoding='utf-8').read()
+ev = ev.replace('id = tfrkphn.7462\n\ttitle = tfrkphn.7462.t\n\tdesc = tfrkphn.7462.d\n\tpicture = GFX_report_event_f35_come', 'id = tfrkphn.7462\n\ttitle = tfrkphn.7462.t\n\tdesc = tfrkphn.7462.d\n\tpicture = GFX_TFRKPHN_usaf_kor')
+ev = ev.replace('id = tfrkphn.7463\n\ttitle = tfrkphn.7463.t\n\tdesc = tfrkphn.7463.d\n\tpicture = GFX_report_event_f35_come', 'id = tfrkphn.7463\n\ttitle = tfrkphn.7463.t\n\tdesc = tfrkphn.7463.d\n\tpicture = GFX_TFRKPHN_usaf_jap')
+open(R + 'events/TFRKPHN_usaf_events.txt', 'w', encoding='utf-8', newline='\n').write(ev)
