@@ -53,11 +53,11 @@ country_event = {
 			end_coalition = yes	# 권한대행 정부는 연립 없음 (taiwan_fix.py)
 			if = { limit = { has_idea = TFRKPHN_lee_in_je_HM } remove_ideas = TFRKPHN_lee_in_je_HM }	# 국무총리 칸에서 빼고 대통령 권한대행으로 (2026-11-21 20시 06분)
 			set_politics = { ruling_party = conservative elections_allowed = yes }
-			TFRKPHN_lead_lee_in_je = yes	# acting_lee.py
+			TFRKPHN_lead_acting_pm = yes	# acting_lee.py, # chung_pm 사표 뒤면 정진석
 			mark_focus_tree_layout_dirty = yes
 			activate_mission = TFRKPHN_imp_elec_mission activate_shine_on_focus = TFRKPHN_hong_b05_10 set_variable = { TFRKPHN_imp_elec_cd = 70 }	# 원본처럼 임무로 70일 (autofocus_days.py)
 			country_event = { id = tfrkphn.7027 days = 10 }
-			country_event = { id = tfrkphn.7321 days = 7 }	# 옆자리: 김무성과 권한대행 이인제 (hk_build.py)
+			if = { limit = { NOT = { has_country_flag = TFRKPHN_chung_pm } } country_event = { id = tfrkphn.7321 days = 7 } }	# chung_pm	# 옆자리: 김무성과 권한대행 이인제 (hk_build.py)
 			country_event = { id = tfrkphn.7032 days = 25 }	# 사실상 4파전 (2026-11-20 23시 47분)	# 무너진 양당 (2026-11-20 23시 43분)	# 70일 뒤 제21대 대통령 선거 중점 완료 (2026-11-20 23시 41분)
 		}
 	}
@@ -69,7 +69,8 @@ country_event = {
 country_event = {
 	id = tfrkphn.7123
 	title = tfrkphn.7023.t
-	desc = tfrkphn.7123.d
+	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_chung_pm } } text = tfrkphn.7123.d }
+	desc = { trigger = { has_country_flag = TFRKPHN_chung_pm } text = tfrkphn.7123.dc }	# chung_pm
 	picture = GFX_TFRKPHN_imp_ev
 	is_triggered_only = yes
 	option = {
@@ -184,7 +185,8 @@ country_event = {
 country_event = {
 	id = tfrkphn.7030
 	title = tfrkphn.7030.t
-	desc = tfrkphn.7030.d
+	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_chung_pm } } text = tfrkphn.7030.d }
+	desc = { trigger = { has_country_flag = TFRKPHN_chung_pm } text = tfrkphn.7030.dc }	# chung_pm
 	picture = GFX_TFRKPHN_ph_7030
 	is_triggered_only = yes
 	immediate = {
@@ -212,7 +214,8 @@ country_event = {
 country_event = {
 	id = tfrkphn.7031
 	title = tfrkphn.7031.t
-	desc = tfrkphn.7031.d
+	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_chung_pm } } text = tfrkphn.7031.d }
+	desc = { trigger = { has_country_flag = TFRKPHN_chung_pm } text = tfrkphn.7031.dc }	# chung_pm
 	picture = GFX_TFRKPHN_ph_7031
 	is_triggered_only = yes
 	immediate = {
@@ -257,7 +260,8 @@ country_event = {
 country_event = {
 	id = tfrkphn.7034
 	title = tfrkphn.7034.t
-	desc = tfrkphn.7034.d
+	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_chung_pm } } text = tfrkphn.7034.d }
+	desc = { trigger = { has_country_flag = TFRKPHN_chung_pm } text = tfrkphn.7034.dc }	# chung_pm
 	picture = GFX_TFRKPHN_ph_7034
 	is_triggered_only = yes
 	immediate = {

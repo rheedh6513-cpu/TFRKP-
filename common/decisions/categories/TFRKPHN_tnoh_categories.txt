@@ -10,7 +10,7 @@ TFRKPHN_pq_category = {
 	icon = generic_political_actions
 	priority = 239
 	allowed = { original_tag = KOR }
-	visible = { has_country_flag = TFRKPHN_pq_on }
+	visible = { has_country_flag = TFRKPHN_pq_on NOT = { has_country_flag = TFRKPHN_pq_lee_out } }	# chung_pm
 	visible_when_empty = yes
 }
 TFRKPHN_bl_category = {
