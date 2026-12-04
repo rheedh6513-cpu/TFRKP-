@@ -12,4 +12,9 @@ country_event = {
 		custom_effect_tooltip = TFRKPHN_ljh_hmp_tt
 		hidden_effect = { set_country_flag = TFRKPHN_ljh_hmp if = { limit = { NOT = { has_idea = TFRKPHN_hong_moon_pyo_HM } } add_ideas = TFRKPHN_hong_moon_pyo_HM } }
 	}
+	option = {	# 사용자 2026-12-04 19시 26분 "다른 국무총리면" "인요한"
+		name = tfrkphn.7457.c
+		custom_effect_tooltip = TFRKPHN_ljh_iyh_tt
+		hidden_effect = { set_country_flag = TFRKPHN_ljh_iyh if = { limit = { NOT = { has_idea = TFRKPHN_in_yo_han_HM } } add_ideas = TFRKPHN_in_yo_han_HM } }
+	}
 }
