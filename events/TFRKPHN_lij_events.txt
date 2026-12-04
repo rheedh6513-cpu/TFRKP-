@@ -15,7 +15,8 @@ country_event = {
 country_event = {
 	id = tfrkphn.7078
 	title = tfrkphn.7078.t
-	desc = tfrkphn.7078.d
+	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_hmp_pres } } text = tfrkphn.7078.d }
+	desc = { trigger = { has_country_flag = TFRKPHN_hmp_pres } text = tfrkphn.7078.d.hmp }	# hmp_ev
 	picture = GFX_TFRKPHN_ph_7078
 	is_triggered_only = yes
 	option = {
@@ -39,7 +40,7 @@ country_event = {
 			if = { limit = { has_idea = TFRKPHN_chung_jin_suk_HM } remove_ideas = TFRKPHN_chung_jin_suk_HM }
 			if = { limit = { NOT = { has_character = KOR_chung_jin_suk_char } } recruit_character = KOR_chung_jin_suk_char }
 			KOR_chung_jin_suk_char = { add_country_leader_role = { country_leader = { desc = TFRKPHN_chung_acting_desc ideology = korean_neoconservatism expire = "2065.1.1" } promote_leader = yes } }
-			KOR_lee_in_je_char = { retire = yes }
+			if = { limit = { has_country_flag = TFRKPHN_hmp_pres } KOR_TFRKPHN_hong_moon_pyo_char = { retire = yes } } else = { KOR_lee_in_je_char = { retire = yes } }	# hmp_fat
 			load_focus_tree = { tree = TFRKPHN_chung_acting_tree keep_completed = no }
 			mark_focus_tree_layout_dirty = yes
 		}
@@ -54,7 +55,8 @@ country_event = {
 news_event = {
 	id = tfrkphn.7080
 	title = tfrkphn.7080.t
-	desc = tfrkphn.7080.d
+	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_hmp_pres } } text = tfrkphn.7080.d }
+	desc = { trigger = { has_country_flag = TFRKPHN_hmp_pres } text = tfrkphn.7080.d.hmp }	# hmp_ev
 	picture = GFX_TFRKPHN_ph_7080
 	is_triggered_only = yes
 	major = no
@@ -62,5 +64,17 @@ news_event = {
 		name = tfrkphn.7080.a
 		add_stability = 0.05
 		add_political_power = 50
+	}
+}
+country_event = {	# hmp_fat 홍문표 판 첫 쓰러짐 (그림만 다르다)
+	id = tfrkphn.7444
+	title = tfrkphn.7077.t
+	desc = tfrkphn.7077.d
+	picture = GFX_TFRKPHN_hmp_tired
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7077.a
+		add_timed_idea = { idea = TFRKPHN_lij_dizzy days = 30 }
+		custom_effect_tooltip = TFRKPHN_lij_c1_tt
 	}
 }
