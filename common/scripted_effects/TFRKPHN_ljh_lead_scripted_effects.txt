@@ -1,0 +1,7 @@
+# [안내] 이정현이 구국군 쪽 대한민국의 지도자가 된다 (7337). tools/ljh_pre/build.py 가 만든다.
+TFRKPHN_ljh_lead = {
+	if = { limit = { has_character = KOR_nam_young_sin_char } KOR_nam_young_sin_char = { remove_country_leader_role = { ideology = military_junta } } }
+	if = { limit = { NOT = { has_character = KOR_TFRKPHN_lee_jung_hyun_char } } recruit_character = KOR_TFRKPHN_lee_jung_hyun_char }
+	set_politics = { ruling_party = conservative elections_allowed = no }
+	KOR_TFRKPHN_lee_jung_hyun_char = { add_country_leader_role = { country_leader = { ideology = constitutionalist desc = KOR_TFRKPHN_lee_jung_hyun_desc expire = "2070.1.1" } promote_leader = yes } }
+}

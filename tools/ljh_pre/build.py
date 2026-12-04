@@ -312,3 +312,24 @@ NM = {'TFRKPHN_ljh_nec_chaebol': '재벌 자산을 몰수한다', 'TFRKPHN_ljh_n
       'TFRKPHN_ljh_so_shake': '유신회를 흔든다', 'TFRKPHN_ljh_so_rail': '경부선을 먼저 잡는다', 'TFRKPHN_ljh_so_units': '한강 이남 부대를 끌어온다', 'TFRKPHN_ljh_so_road': '남쪽으로 내려오는 길을 연다'}
 for k, tt in TT.items(): LL += [f' {k}:0 "{NM[k]}"', f' {k}_tt:0 "{tt}"']
 open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'a', encoding='utf-8', newline='\n').write('\n'.join(LL) + '\n')
+
+# 구국군 쪽 지도자 (사용자 1시 38분 "처음에는 남영신 이후 이정현"): 갈라질 때 남영신, 7337 이정현 이야기에서 이정현으로 바뀐다.
+open(R + 'common/characters/TFRKPHN_ljh_lee_characters.txt', 'w', encoding='utf-8', newline='\n').write(
+    '# [안내] 이정현 (본편에 없는 인물). 초상화는 지선 판에서 쓰던 그림. tools/ljh_pre/build.py 가 만든다.\ncharacters = {\n'
+    '\tKOR_TFRKPHN_lee_jung_hyun_char = {\n\t\tname = KOR_TFRKPHN_lee_jung_hyun_char\n'
+    '\t\tportraits = { civilian = { large = "gfx/leaders/KOR/TFRKPHN_lee_jung_hyun.png" } }\n\t}\n}\n')
+open(R + 'common/scripted_effects/TFRKPHN_ljh_lead_scripted_effects.txt', 'w', encoding='utf-8', newline='\n').write(
+    '# [안내] 이정현이 구국군 쪽 대한민국의 지도자가 된다 (7337). tools/ljh_pre/build.py 가 만든다.\n'
+    'TFRKPHN_ljh_lead = {\n'
+    '\tif = { limit = { has_character = KOR_nam_young_sin_char } KOR_nam_young_sin_char = { remove_country_leader_role = { ideology = military_junta } } }\n'
+    '\tif = { limit = { NOT = { has_character = KOR_TFRKPHN_lee_jung_hyun_char } } recruit_character = KOR_TFRKPHN_lee_jung_hyun_char }\n'
+    '\tset_politics = { ruling_party = conservative elections_allowed = no }\n'
+    '\tKOR_TFRKPHN_lee_jung_hyun_char = { add_country_leader_role = { country_leader = { ideology = constitutionalist desc = KOR_TFRKPHN_lee_jung_hyun_desc expire = "2070.1.1" } promote_leader = yes } }\n'
+    '}\n')
+p = R + 'events/TFRKPHN_ljh_events.txt'; s = open(p, encoding='utf-8', newline='').read()
+a = 'set_country_flag = TFRKPHN_ljh_route'
+if 'TFRKPHN_ljh_lead = yes' not in s:
+    s = s.replace(a, a + ' TFRKPHN_ljh_lead = yes', 1); open(p, 'w', encoding='utf-8', newline='').write(s)
+open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'a', encoding='utf-8', newline='\n').write(
+    ' KOR_TFRKPHN_lee_jung_hyun_char:0 "이정현"\n'
+    ' KOR_TFRKPHN_lee_jung_hyun_desc:0 "출생: 1958년 대한민국 전라남도 곡성\\n\\n이력: 대한민국의 대통령\\n이정현은 박근혜 정부에서 청와대 정무수석과 홍보수석을 지냈습니다. 2014년 보궐선거에서 전라남도 순천 곡성에 보수정당 후보로 당선되어 지역주의의 벽을 넘었고, 2016년 다시 당선된 뒤 새누리당 대표가 되었습니다.\\n\\n여의도가 무너진 뒤 남영신이 그를 찾아왔습니다. 그는 자기가 이런 큰일에 어울리지 않는다는 것을 압니다. 그래도 그가 하지 않으면 맡을 사람이 없습니다."\n')

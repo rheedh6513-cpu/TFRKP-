@@ -9,7 +9,7 @@ country_event = {
 	fire_only_once = yes
 	option = {
 		name = tfrkphn.7337.a
-		set_country_flag = TFRKPHN_ljh_route
+		set_country_flag = TFRKPHN_ljh_route TFRKPHN_ljh_lead = yes
 		custom_effect_tooltip = TFRKPHN_ljh_open_tt
 		hidden_effect = { load_focus_tree = { tree = TFRKPHN_ljh_tree keep_completed = no } mark_focus_tree_layout_dirty = yes }
 	}
