@@ -29,6 +29,11 @@ country_event = {
 		custom_effect_tooltip = TFRKPHN_ljh_iyh_tt
 		hidden_effect = { set_country_flag = TFRKPHN_ljh_iyh if = { limit = { NOT = { has_idea = TFRKPHN_in_yo_han_HM } } add_ideas = TFRKPHN_in_yo_han_HM } }
 	}
+	option = {	# 사용자 2026-12-04 19시 28분 "그리고 강선영도"
+		name = tfrkphn.7457.d
+		custom_effect_tooltip = TFRKPHN_ljh_ksy_tt
+		hidden_effect = { set_country_flag = TFRKPHN_ljh_ksy if = { limit = { NOT = { has_idea = TFRKPHN_kang_sun_young_HM } } add_ideas = TFRKPHN_kang_sun_young_HM } }
+	}
 }
 ''')
 D = """계룡 임시 청사의 회의실에는 의자가 남아돌았다. 국회에서 살아 나온 사람은 손가락으로 셀 만큼이었고, 그나마 절반은 회의에 나오지 않았다.
@@ -50,36 +55,53 @@ open(R + 'localisation/korean/TFRKPHN_hmp_ljh_l_korean.yml', 'w', encoding='utf-
  ' tfrkphn.7457.a:0 "서류는 노인에게 맡긴다."\n'
  ' tfrkphn.7457.c:0 \"순천의 의사에게 맡긴다.\"\n'
  ' TFRKPHN_ljh_iyh_tt:0 \"§Y인요한§!이 국무총리가 됩니다. 홍문표는 충청에 남아 이정현을 돕습니다.\"\n'
+ ' tfrkphn.7457.d:0 \"헬기 사령관에게 맡긴다.\"\n'
+ ' TFRKPHN_ljh_ksy_tt:0 \"§Y강선영§!이 국무총리가 됩니다. 군이 정부 한가운데로 들어옵니다. 홍문표는 충청에 남아 이정현을 돕습니다.\"\n'
  ' TFRKPHN_ljh_hmp_tt:0 "§Y홍문표§!가 국무총리가 됩니다. 대통령 자리는 맡지 않습니다."\n')
-# 인요한 총리 카드 (사진이 오기 전까지 임시 그림: tools/hmp/photos/iyh.png 가 있으면 그것)
+# 총리 카드 그림: tools/hmp/photos/<줄기>.png 가 있으면 그 사진, 없으면 임시 그림. 정진석 카드와 같은 액자.
 from PIL import Image, ImageDraw
-import numpy as np
-fr = np.asarray(Image.open(R + 'gfx/interface/ideas/TFRKPHN_hong_moon_pyo.png').convert('RGBA')).astype(int)
-ref = np.asarray(Image.open(R + 'gfx/interface/ideas/TFRKPHN_chung_jin_suk.png').convert('RGBA')).astype(int)
-src = R + 'tools/hmp/photos/iyh.png'
-if os.path.exists(src):
-    ph = Image.open(src).convert('RGB'); W, H = ph.size; cw = int(W / 1.35); ph = ph.crop(((W - cw) // 2, int(H * 0.05), (W - cw) // 2 + cw, H))
-else:
-    ph = Image.new('RGB', (60, 80), (70, 74, 84)); d = ImageDraw.Draw(ph); d.ellipse((18, 14, 42, 40), fill=(130, 136, 146)); d.rounded_rectangle((8, 44, 52, 100), 12, fill=(130, 136, 146))
-same = []
-for f in __import__('glob').glob(R + 'gfx/interface/ideas/TFRKPHN_*.png'):
-    x = np.asarray(Image.open(f).convert('RGBA')).astype(int)
+import numpy as np, glob as _glob
+def card(stem):
+    ref = np.asarray(Image.open(R + 'gfx/interface/ideas/TFRKPHN_chung_jin_suk.png').convert('RGBA')).astype(int)
+    src = R + f'tools/hmp/photos/{stem}.png'
+    if os.path.exists(src):
+        ph = Image.open(src).convert('RGB'); W, H = ph.size; cw = int(W / 1.35); ph = ph.crop(((W - cw) // 2, int(H * 0.05), (W - cw) // 2 + cw, H))
+    else:
+        ph = Image.new('RGB', (60, 80), (70, 74, 84)); d = ImageDraw.Draw(ph); d.ellipse((18, 14, 42, 40), fill=(130, 136, 146)); d.rounded_rectangle((8, 44, 52, 100), 12, fill=(130, 136, 146))
     ring = np.zeros(ref.shape[:2], bool); ring[:5] = ring[-5:] = True; ring[:, :5] = ring[:, -5:] = True
-    if x.shape == ref.shape and np.abs(x - ref)[ring].mean() < 1 and 'in_yo_han' not in f and 'hong_moon' not in f: same.append(x)
-m = np.stack(same)[..., :3].std(0).mean(-1) > 8
-rows = [y for y in range(m.shape[0]) if m[y].sum() > 20]; y0, y1 = rows[0], rows[-1] + 1
-xs0 = min(np.where(m[y])[0].min() for y in rows); xs1 = max(np.where(m[y])[0].max() for y in rows) + 1
-w, h = xs1 - xs0, y1 - y0; W, H = ph.size
-if W / H > w / h: nw = int(H * w / h); ph = ph.crop(((W - nw) // 2, 0, (W - nw) // 2 + nw, H))
-else: ph = ph.crop((0, 0, W, int(W * h / w)))
-inner = np.asarray(ph.resize((w, h), Image.LANCZOS).convert('RGBA')).astype(int); out = ref.copy()
-for y in rows:
-    xx = np.where(m[y])[0]; a0, a1 = xx.min(), xx.max() + 1; out[y, a0:a1] = inner[y - y0, a0 - xs0:a1 - xs0]
-Image.fromarray(out.astype('uint8'), 'RGBA').save(R + 'gfx/interface/ideas/TFRKPHN_in_yo_han.png')
-open(R + 'interface/TFRKPHN_iyh.gfx', 'w', encoding='utf-8', newline='\n').write('spriteTypes = {\n\tspriteType = { name = "GFX_idea_TFRKPHN_in_yo_han" texturefile = "gfx/interface/ideas/TFRKPHN_in_yo_han.png" }\n}\n')
+    same = []
+    for f in _glob.glob(R + 'gfx/interface/ideas/TFRKPHN_*.png'):
+        if any(k in f for k in ('in_yo_han', 'hong_moon', 'kang_sun_young')): continue
+        x = np.asarray(Image.open(f).convert('RGBA')).astype(int)
+        if x.shape == ref.shape and np.abs(x - ref)[ring].mean() < 1: same.append(x)
+    m = np.stack(same)[..., :3].std(0).mean(-1) > 8
+    rows = [y for y in range(m.shape[0]) if m[y].sum() > 20]; y0, y1 = rows[0], rows[-1] + 1
+    xs0 = min(np.where(m[y])[0].min() for y in rows); xs1 = max(np.where(m[y])[0].max() for y in rows) + 1
+    w, h = xs1 - xs0, y1 - y0; W, H = ph.size
+    if W / H > w / h: nw = int(H * w / h); ph = ph.crop(((W - nw) // 2, 0, (W - nw) // 2 + nw, H))
+    else: ph = ph.crop((0, 0, W, int(W * h / w)))
+    inner = np.asarray(ph.resize((w, h), Image.LANCZOS).convert('RGBA')).astype(int); out = ref.copy()
+    for y in rows:
+        xx = np.where(m[y])[0]; a0, a1 = xx.min(), xx.max() + 1; out[y, a0:a1] = inner[y - y0, a0 - xs0:a1 - xs0]
+    names = {'iyh': 'in_yo_han', 'ksy': 'kang_sun_young'}
+    Image.fromarray(out.astype('uint8'), 'RGBA').save(R + f'gfx/interface/ideas/TFRKPHN_{names[stem]}.png')
+    return 'photo' if os.path.exists(src) else 'placeholder'
+st = {k: card(k) for k in ('iyh', 'ksy')}
+open(R + 'interface/TFRKPHN_iyh.gfx', 'w', encoding='utf-8', newline='\n').write('spriteTypes = {\n\tspriteType = { name = "GFX_idea_TFRKPHN_in_yo_han" texturefile = "gfx/interface/ideas/TFRKPHN_in_yo_han.png" }\n\tspriteType = { name = "GFX_idea_TFRKPHN_kang_sun_young" texturefile = "gfx/interface/ideas/TFRKPHN_kang_sun_young.png" }\n}\n')
 open(R + 'common/ideas/TFRKPHN_iyh_ideas.txt', 'w', encoding='utf-8', newline='\n').write("""# [안내] 인요한 국무총리 (이정현 이야기). tools/hmp/ljh.py 가 만든다.
 ideas = {
 	head_minister = {
+		TFRKPHN_kang_sun_young_HM = {
+			picture = TFRKPHN_kang_sun_young
+			allowed = { original_tag = KOR }
+			allowed_to_remove = { head_minister_trigger = yes }
+			available = { }
+			visible = { has_idea = TFRKPHN_kang_sun_young_HM }
+			traits = {
+				KOR_faction_PPP
+				TFRKPHN_trait_ksy_heli
+			}
+		}
 		TFRKPHN_in_yo_han_HM = {
 			picture = TFRKPHN_in_yo_han
 			allowed = { original_tag = KOR }
@@ -96,6 +118,12 @@ ideas = {
 """)
 open(R + 'common/country_leader/TFRKPHN_iyh_traits.txt', 'w', encoding='utf-8', newline='\n').write("""# [안내] 인요한 특성. tools/hmp/ljh.py 가 만든다.
 leader_traits = {
+	TFRKPHN_trait_ksy_heli = {
+		random = no
+		army_org_factor = 0.03
+		stability_factor = 0.02
+		war_support_factor = 0.03
+	}
 	TFRKPHN_trait_iyh_doctor = {
 		random = no
 		stability_factor = 0.03
@@ -109,7 +137,12 @@ BIO = ('출생: 1959년 대한민국 전라북도 전주\\n\\n이력: 대한민�
  '연세대학교 의과대학을 나와 세브란스병원 국제진료센터 소장으로 일했고, 한국형 구급차를 보급하는 데 앞장섰습니다. 1990년대부터 여러 차례 북한을 찾아 결핵 환자 치료를 도왔습니다. '
  '2012년 특별귀화 제1호로 한국 국적을 얻었습니다.\\n\\n'
  '국회 폭발 뒤 그는 계룡에서 부상자들을 돌보고 있었습니다. 그가 자란 순천은 이정현이 보수 정당 깃발로 처음 당선된 곳이기도 합니다.')
+BIO_K = ('출생: 1966년 대한민국 전라남도 여수\\n\\n이력: 대한민국의 국무총리\\n'
+ '강선영은 1990년 육군 소위로 임관했습니다. 1993년 육군항공학교 헬기 조종 과정을 수석으로 마쳤고, 특수전 부대에서 여군으로는 처음인 기록을 여럿 남겼습니다. '
+ '항공단장과 육군항공학교장을 거쳐 2019년 11월 소장으로 진급하면서 한국군 최초의 여성 2성 장군이 되었고, 최초의 여성 육군항공작전사령관을 지냈습니다. 2021년 군복을 벗었습니다.\\n\\n'
+ '국회가 무너진 뒤 그는 다시 군복을 입고 계룡에서 헬기로 부상자와 피란민을 실어 날랐습니다. 살아남은 사람들 가운데 하늘길을 아는 사람은 많지 않았습니다.')
 open(R + 'localisation/korean/TFRKPHN_iyh_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write(
  'l_korean:\n # [안내] 인요한 (이정현 이야기). tools/hmp/ljh.py 가 만든다.\n'
- f' TFRKPHN_in_yo_han_HM:0 "인요한"\n TFRKPHN_in_yo_han_HM_desc:0 "{BIO}"\n TFRKPHN_trait_iyh_doctor:0 "순천의 의사"\n')
-print('ok', len(D.replace('\n', '')), 'iyh', 'photo' if os.path.exists(src) else 'placeholder')
+ f' TFRKPHN_in_yo_han_HM:0 "인요한"\n TFRKPHN_in_yo_han_HM_desc:0 "{BIO}"\n TFRKPHN_trait_iyh_doctor:0 "순천의 의사"\n'
+ f' TFRKPHN_kang_sun_young_HM:0 "강선영"\n TFRKPHN_kang_sun_young_HM_desc:0 "{BIO_K}"\n TFRKPHN_trait_ksy_heli:0 "헬기 사령관"\n')
+print('ok', len(D.replace('\n', '')), st)

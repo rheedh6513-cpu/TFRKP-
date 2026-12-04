@@ -1,6 +1,17 @@
 # [안내] 인요한 국무총리 (이정현 이야기). tools/hmp/ljh.py 가 만든다.
 ideas = {
 	head_minister = {
+		TFRKPHN_kang_sun_young_HM = {
+			picture = TFRKPHN_kang_sun_young
+			allowed = { original_tag = KOR }
+			allowed_to_remove = { head_minister_trigger = yes }
+			available = { }
+			visible = { has_idea = TFRKPHN_kang_sun_young_HM }
+			traits = {
+				KOR_faction_PPP
+				TFRKPHN_trait_ksy_heli
+			}
+		}
 		TFRKPHN_in_yo_han_HM = {
 			picture = TFRKPHN_in_yo_han
 			allowed = { original_tag = KOR }
