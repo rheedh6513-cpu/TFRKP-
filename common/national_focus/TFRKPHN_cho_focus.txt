@@ -413,6 +413,8 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_cho_22 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_gov_orp_tt	# gov_orp
+			hidden_effect = { TFRKPHN_gov_orp_apply = yes }
 			custom_effect_tooltip = TFRKPHN_cb_23_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_con = 0.03 } force_update_dynamic_modifier = yes } }
 			add_political_power = 50

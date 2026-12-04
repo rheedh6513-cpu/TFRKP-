@@ -1,0 +1,77 @@
+# [안내] 우공 루트의 시장, 도지사 칸. tools/gov_orp.py 가 만든다.
+TFRKPHN_gov_seoul_kms = {	# 서울시장 김문수 (본편의 김재섭 칸을 빌린다)
+	KOR_seoul_city_mayor_reset_effect = yes clr_country_flag = TFRKPHN_mayor_chung clr_country_flag = TFRKPHN_mayor_yoon clr_country_flag = TFRKPHN_mayor_kimbm clr_country_flag = TFRKPHN_mayor_na clr_country_flag = TFRKPHN_mayor_kms
+	set_country_flag = KOR_seoul_mayor_kim_jaesub
+	set_country_flag = TFRKPHN_mayor_kms
+}
+TFRKPHN_gov_busan_seo = {	# 부산시장 서병수 (본편의 조경태 칸을 빌린다)
+	KOR_busan_city_mayor_reset_effect = yes clr_country_flag = TFRKPHN_busan_han clr_country_flag = TFRKPHN_busan_seo
+	set_country_flag = KOR_busan_mayor_cho_gyeongtae
+	set_country_flag = TFRKPHN_busan_seo
+}
+# 시도지사 임명제: 열일곱 시도를 우리공화당 사람으로
+TFRKPHN_gov_orp_apply = {
+	set_country_flag = TFRKPHN_gov_orp
+	TFRKPHN_gov_seoul_kms = yes
+	TFRKPHN_gov_busan_seo = yes
+}
+# 정권이 무너지면 임명된 사람들이 물러난다. 서울과 부산은 선거로 뽑혔던 무소속 시장 칸으로 돌린다
+TFRKPHN_gov_orp_end = {
+	clr_country_flag = TFRKPHN_gov_orp
+	set_country_flag = TFRKPHN_gov_orp_off
+	KOR_seoul_city_mayor_reset_effect = yes clr_country_flag = TFRKPHN_mayor_chung clr_country_flag = TFRKPHN_mayor_yoon clr_country_flag = TFRKPHN_mayor_kimbm clr_country_flag = TFRKPHN_mayor_na clr_country_flag = TFRKPHN_mayor_kms
+	set_country_flag = KOR_seoul_mayor_oh_sehoon
+	KOR_busan_city_mayor_reset_effect = yes clr_country_flag = TFRKPHN_busan_han clr_country_flag = TFRKPHN_busan_seo
+	set_country_flag = KOR_busan_mayor_park_hyeongjoon
+}
+# 우공 루트 지방선거(서울 부산 대구 3파전, 나머지는 보수 단일 후보 대 민주당) 결과를 상자에 적는다
+TFRKPHN_gov_jl_apply = {
+	set_country_flag = TFRKPHN_gov_jl_done
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_gov_orp } }
+		if = { limit = { has_country_flag = TFRKPHN_jl_w1_g } TFRKPHN_gov_seoul_kms = yes }
+		else_if = { limit = { has_country_flag = TFRKPHN_jl_w1_t } KOR_seoul_city_mayor_reset_effect = yes clr_country_flag = TFRKPHN_mayor_chung clr_country_flag = TFRKPHN_mayor_yoon clr_country_flag = TFRKPHN_mayor_kimbm clr_country_flag = TFRKPHN_mayor_na clr_country_flag = TFRKPHN_mayor_kms set_country_flag = KOR_seoul_mayor_oh_sehoon }
+		else = { KOR_seoul_city_mayor_reset_effect = yes clr_country_flag = TFRKPHN_mayor_chung clr_country_flag = TFRKPHN_mayor_yoon clr_country_flag = TFRKPHN_mayor_kimbm clr_country_flag = TFRKPHN_mayor_na clr_country_flag = TFRKPHN_mayor_kms set_country_flag = KOR_seoul_mayor_jeong_wonoh }
+		if = { limit = { has_country_flag = TFRKPHN_jl_w2_g } TFRKPHN_gov_busan_seo = yes }
+		else_if = { limit = { has_country_flag = TFRKPHN_jl_w2_t } KOR_busan_city_mayor_reset_effect = yes clr_country_flag = TFRKPHN_busan_han clr_country_flag = TFRKPHN_busan_seo set_country_flag = KOR_busan_mayor_park_hyeongjoon }
+		else = { KOR_busan_city_mayor_reset_effect = yes clr_country_flag = TFRKPHN_busan_han clr_country_flag = TFRKPHN_busan_seo set_country_flag = KOR_busan_mayor_jeon_jaesoo }
+	}
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_g6_4_p } NOT = { has_country_flag = TFRKPHN_g6_4_d } }
+		if = { limit = { check_variable = { TFRKPHN_l6_v4 > 49.9 } } set_country_flag = TFRKPHN_g6_4_p } else = { set_country_flag = TFRKPHN_g6_4_d }
+	}
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_g6_6_p } NOT = { has_country_flag = TFRKPHN_g6_6_d } }
+		if = { limit = { check_variable = { TFRKPHN_l6_v6 > 49.9 } } set_country_flag = TFRKPHN_g6_6_p } else = { set_country_flag = TFRKPHN_g6_6_d }
+	}
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_g6_7_p } NOT = { has_country_flag = TFRKPHN_g6_7_d } }
+		if = { limit = { check_variable = { TFRKPHN_l6_v7 > 49.9 } } set_country_flag = TFRKPHN_g6_7_p } else = { set_country_flag = TFRKPHN_g6_7_d }
+	}
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_g6_8_p } NOT = { has_country_flag = TFRKPHN_g6_8_d } }
+		if = { limit = { check_variable = { TFRKPHN_l6_v8 > 49.9 } } set_country_flag = TFRKPHN_g6_8_p } else = { set_country_flag = TFRKPHN_g6_8_d }
+	}
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_g6_9_p } NOT = { has_country_flag = TFRKPHN_g6_9_d } }
+		if = { limit = { check_variable = { TFRKPHN_l6_v9 > 49.9 } } set_country_flag = TFRKPHN_g6_9_p } else = { set_country_flag = TFRKPHN_g6_9_d }
+	}
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_g6_10_p } NOT = { has_country_flag = TFRKPHN_g6_10_d } }
+		if = { limit = { check_variable = { TFRKPHN_l6_v10 > 49.9 } } set_country_flag = TFRKPHN_g6_10_p } else = { set_country_flag = TFRKPHN_g6_10_d }
+	}
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_g6_11_p } NOT = { has_country_flag = TFRKPHN_g6_11_d } }
+		if = { limit = { check_variable = { TFRKPHN_l6_v11 > 49.9 } } set_country_flag = TFRKPHN_g6_11_p } else = { set_country_flag = TFRKPHN_g6_11_d }
+	}
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_g6_12_p } NOT = { has_country_flag = TFRKPHN_g6_12_d } }
+		if = { limit = { check_variable = { TFRKPHN_l6_v12 > 49.9 } } set_country_flag = TFRKPHN_g6_12_p } else = { set_country_flag = TFRKPHN_g6_12_d }
+	}
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_g6_13_p } NOT = { has_country_flag = TFRKPHN_g6_13_d } }
+		if = { limit = { check_variable = { TFRKPHN_l6_v13 > 49.9 } } set_country_flag = TFRKPHN_g6_13_p } else = { set_country_flag = TFRKPHN_g6_13_d }
+	}
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_g6_14_p } NOT = { has_country_flag = TFRKPHN_g6_14_d } }
+		if = { limit = { check_variable = { TFRKPHN_l6_v14 > 49.9 } } set_country_flag = TFRKPHN_g6_14_p } else = { set_country_flag = TFRKPHN_g6_14_d }
+	}
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_g6_15_p } NOT = { has_country_flag = TFRKPHN_g6_15_d } }
+		if = { limit = { check_variable = { TFRKPHN_l6_v15 > 49.9 } } set_country_flag = TFRKPHN_g6_15_p } else = { set_country_flag = TFRKPHN_g6_15_d }
+	}
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_g6_16_p } NOT = { has_country_flag = TFRKPHN_g6_16_d } }
+		if = { limit = { check_variable = { TFRKPHN_l6_v16 > 49.9 } } set_country_flag = TFRKPHN_g6_16_p } else = { set_country_flag = TFRKPHN_g6_16_d }
+	}
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_g6_17_p } NOT = { has_country_flag = TFRKPHN_g6_17_d } }
+		if = { limit = { check_variable = { TFRKPHN_l6_v17 > 49.9 } } set_country_flag = TFRKPHN_g6_17_p } else = { set_country_flag = TFRKPHN_g6_17_d }
+	}
+}
