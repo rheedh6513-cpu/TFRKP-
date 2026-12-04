@@ -626,3 +626,11 @@ if 'PDTO Hanbando' not in _cw:
 _l = open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', encoding='utf-8-sig').read()
 _l = _l.replace('§R마흔닷새 뒤 전쟁이 시작되고 대아대전이 터집니다.§!"', '일본 원정군이 부산에, 중국 원정군이 서울에 들어옵니다.\\n§R마흔닷새 뒤 전쟁이 시작되고 대아대전이 터집니다.§!"')
 open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write(_l)
+
+# 북한도 EADI (사용자 2시 8분 "위원회랑 북한이 같은 eadi 소속 맞지"): 45일째 북한이 선전포고하기 전에 EADI(중국 동맹)에 넣는다.
+_ev = open(R + 'events/TFRKPHN_ljh_cw_events.txt', encoding='utf-8').read()
+a = 'if = { limit = { country_exists = PRK NOT = { has_war_with = PRK } } PRK = { declare_war_on = { target = KOR type = annex_everything } } }'
+b = ('if = { limit = { country_exists = PRK country_exists = PRC PRC = { is_faction_leader = yes } NOT = { PRK = { is_in_faction_with = PRC } } } '
+     'PRK = { if = { limit = { is_in_faction = yes } leave_faction = yes } } PRC = { add_to_faction = PRK } } ' + a)
+if b not in _ev:
+    _ev = _ev.replace(a, b, 1); open(R + 'events/TFRKPHN_ljh_cw_events.txt', 'w', encoding='utf-8', newline='\n').write(_ev)
