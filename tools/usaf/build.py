@@ -248,7 +248,7 @@ if 'scott_pleus' not in g:
                                  '\tspriteType = { name = "GFX_idea_TFRKPHN_adv_scott_pleus" texturefile = "gfx/leaders/KOR/TFRKPHN_adv_scott_pleus.png" }\n}\n')
     open(R + 'interface/TFRKPHN_usaf.gfx', 'w', encoding='utf-8', newline='\n').write(g)
 PL = ('출생: 미합중국\\n\\n이력: 미합중국 공군 중장\\n스콧 플로이스는 2020년 6월부터 주한미군 부사령관 겸 제7공군 사령관을 맡아 오산에서 한반도의 하늘을 지켰습니다. '
-      '북한의 도발이 이어질 때마다 B-52와 B-1B, F-22 같은 전략 자산의 한반도 전개를 이끌었고, 2022년 대한민국 공군이 뽑은 「공군을 빛낸 인물」 특별 부문에 선정되었습니다.\\n\\n'
+      '북한의 도발이 이어질 때마다 B-52와 B-1B, F-22 같은 전략 자산의 한반도 전개를 이끌었고, 2022년 대한민국 공군이 뽑은 공군을 빛낸 인물 특별 부문에 선정되었습니다.\\n\\n'
       '본토가 갈라진 뒤 그는 오산과 군산의 비행단을 한국군에 넘기는 협상을 직접 이끌었습니다. 이제 그는 한국 공군의 참모로 같은 활주로를 지킵니다.')
 open(R + 'localisation/korean/TFRKPHN_usaf_l_korean.yml', 'a', encoding='utf-8', newline='\n').write(
     f' KOR_TFRKPHN_scott_pleus:0 "스콧 플로이스"\n KOR_TFRKPHN_scott_pleus_desc:0 "{PL}"\n TFRKPHN_scott_pleus_air_chief:0 "스콧 플로이스"\n')
