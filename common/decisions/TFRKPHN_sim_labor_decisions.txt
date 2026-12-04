@@ -1,0 +1,115 @@
+# [안내] 심상정 정부 주4일제 로드맵과 신노동법. tools/sim_labor/build.py 가 만든다.
+TFRKPHN_sim_fd_category = {
+	TFRKPHN_sim_fd_1 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 30	# 임시
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_fd_1_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 5 } set_country_flag = TFRKPHN_sim_fd_1_done TFRKPHN_sim_fd_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_fd_2 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50	# 임시
+		fire_only_once = yes
+		visible = { always = yes }
+		available = { has_country_flag = TFRKPHN_sim_fd_1_done }
+		days_remove = 180
+		complete_effect = { }
+		remove_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_fd_2_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 5 } TFRKPHN_sim_dem_minus3 = yes add_stability = 0.02 set_country_flag = TFRKPHN_sim_fd_2_done TFRKPHN_sim_fd_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_fd_3 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 75	# 임시
+		fire_only_once = yes
+		visible = { always = yes }
+		available = { has_country_flag = TFRKPHN_sim_fd_2_done }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_fd_3_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 5 } set_country_flag = TFRKPHN_sim_fd_3_done TFRKPHN_sim_fd_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
+TFRKPHN_sim_lb_category = {
+	TFRKPHN_sim_lb_1 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50	# 임시
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_lb_1_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 5 } TFRKPHN_sim_dem_minus3 = yes add_to_variable = { TFRKPHN_sc = 3 } clamp_variable = { var = TFRKPHN_sc min = 0 max = 100 } set_country_flag = TFRKPHN_sim_lb_1_done TFRKPHN_sim_lb_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_lb_2 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50	# 임시
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_lb_2_tt
+			hidden_effect = { add_stability = 0.02 add_to_variable = { TFRKPHN_sc = 3 } clamp_variable = { var = TFRKPHN_sc min = 0 max = 100 } set_country_flag = TFRKPHN_sim_lb_2_done TFRKPHN_sim_lb_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_lb_3 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 40	# 임시
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_lb_3_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 3 } add_to_variable = { TFRKPHN_sc = 3 } clamp_variable = { var = TFRKPHN_sc min = 0 max = 100 } set_country_flag = TFRKPHN_sim_lb_3_done TFRKPHN_sim_lb_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_lb_4 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 40	# 임시
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_lb_4_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 3 } set_country_flag = TFRKPHN_sim_lb_4_done TFRKPHN_sim_lb_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_lb_5 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50	# 임시
+		fire_only_once = yes
+		visible = { always = yes }
+		available = { has_country_flag = TFRKPHN_sim_lb_4_done }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_lb_5_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 4 } TFRKPHN_sim_dem_minus3 = yes add_to_variable = { TFRKPHN_sc = 3 } clamp_variable = { var = TFRKPHN_sc min = 0 max = 100 } set_country_flag = TFRKPHN_sim_lb_5_done TFRKPHN_sim_lb_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_lb_6 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 75	# 임시
+		fire_only_once = yes
+		visible = { always = yes }
+		available = { has_country_flag = TFRKPHN_sim_lb_5_done }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_lb_6_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 8 } add_stability = -0.02 add_to_variable = { TFRKPHN_sc = 5 } clamp_variable = { var = TFRKPHN_sc min = 0 max = 100 } set_country_flag = TFRKPHN_sim_lb_6_done TFRKPHN_sim_lb_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

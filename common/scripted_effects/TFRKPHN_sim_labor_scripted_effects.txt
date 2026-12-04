@@ -1,0 +1,35 @@
+# [안내] 심상정 정부 주4일제 로드맵과 신노동법. tools/sim_labor/build.py 가 만든다.
+TFRKPHN_sim_fd_step = {
+	add_to_variable = { TFRKPHN_sim_fd_n = 1 }
+	clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 }
+	clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 }
+	TFRKPHN_sim_seats_calc = yes
+	if = { limit = { check_variable = { TFRKPHN_sim_fd_n > 2.5 } }
+		custom_effect_tooltip = TFRKPHN_sim_rock_up_tt
+		TFRKPHN_sim_rf_pace = yes
+		set_country_flag = TFRKPHN_sim_fd_passed
+		add_ideas = TFRKPHN_sim_idea_4day
+		clr_country_flag = TFRKPHN_sim_rf_running
+		add_to_variable = { TFRKPHN_sim_rock = 1 }
+		clamp_variable = { var = TFRKPHN_sim_rock min = 0 max = 10 }
+		set_variable = { TFRKPHN_sim_rock_f = TFRKPHN_sim_rock }
+		add_to_variable = { TFRKPHN_sim_rock_f = 1 }
+	}
+}
+TFRKPHN_sim_lb_step = {
+	add_to_variable = { TFRKPHN_sim_lb_n = 1 }
+	clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 }
+	clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 }
+	TFRKPHN_sim_seats_calc = yes
+	if = { limit = { check_variable = { TFRKPHN_sim_lb_n > 5.5 } }
+		custom_effect_tooltip = TFRKPHN_sim_rock_up_tt
+		TFRKPHN_sim_rf_pace = yes
+		set_country_flag = TFRKPHN_sim_lb_passed
+		add_ideas = TFRKPHN_sim_idea_labor
+		clr_country_flag = TFRKPHN_sim_rf_running
+		add_to_variable = { TFRKPHN_sim_rock = 1 }
+		clamp_variable = { var = TFRKPHN_sim_rock min = 0 max = 10 }
+		set_variable = { TFRKPHN_sim_rock_f = TFRKPHN_sim_rock }
+		add_to_variable = { TFRKPHN_sim_rock_f = 1 }
+	}
+}
