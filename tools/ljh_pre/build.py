@@ -164,7 +164,7 @@ CW = ('# [안내] 이정현 이야기 앞 이야기의 내전. 위원회는 전�
       '\t\tROK = { add_state_core = 1041 add_state_core = 871 }\n'
       '\t\t1041 = { if = { limit = { is_owned_by = KOR } ROK = { transfer_state = 1041 } } }\n'
       '\t\t871 = { if = { limit = { is_owned_by = KOR } ROK = { transfer_state = 871 } } }\t# 강원도 위원회 (사용자 2시 2분)\n'
-      '\t\ttransfer_units_fraction = { target = ROK size = 0.45 stockpile_ratio = 0.4 army_ratio = 0.45 navy_ratio = 0.3 air_ratio = 0.4 }\n'
+      '\t\ttransfer_units_fraction = { target = ROK size = 0.4 stockpile_ratio = 0.4 army_ratio = 0.4 navy_ratio = 0.2 air_ratio = 0.4 }\t# 사단 60:40, 해군 80:20 (장성과 주요 해군 기지는 대한민국 쪽, 사용자 2시 10분)\n'
       '\t\tROK = {\n'
       '\t\t\tinherit_technology = KOR\n'
       '\t\t\tset_politics = { ruling_party = totalitarian_socialist elections_allowed = no }\n'
@@ -634,3 +634,31 @@ b = ('if = { limit = { country_exists = PRK country_exists = PRC PRC = { is_fact
      'PRK = { if = { limit = { is_in_faction = yes } leave_faction = yes } } PRC = { add_to_faction = PRK } } ' + a)
 if b not in _ev:
     _ev = _ev.replace(a, b, 1); open(R + 'events/TFRKPHN_ljh_cw_events.txt', 'w', encoding='utf-8', newline='\n').write(_ev)
+
+# 대한민국 결정 더 (사용자 2시 10분 "디시전도 좀 추가하고"): 장성과 해군 기지를 쥔 쪽의 강점.
+KD = {
+ 'TFRKPHN_ljh_so_generals': ('장성들을 전선에 세운다', 40, 'army_experience = 30 add_dynamic_modifier = { modifier = TFRKPHN_ljh_generals days = 180 }', '계룡에서 내려온 군단장과 사단장들이 직접 전선 지휘를 맡습니다.\\n육군 경험치 §G+30§!, 180일 동안 계획 속도 §G+15%§!, 방어 §G+10%§!'),
+ 'TFRKPHN_ljh_so_reserve': ('예비역 장교를 소집한다', 25, 'army_experience = 20 add_manpower = 10000', '전역한 영관과 위관 장교들을 다시 부릅니다.\\n육군 경험치 §G+20§!, 인력 §G+10000§!'),
+ 'TFRKPHN_ljh_so_marine': ('해병대를 부산으로 모은다', 35, 'division_template = { name = "Guguk Haebyeong Sadan" regiments = { marine = { x = 0 y = 0 } marine = { x = 0 y = 1 } marine = { x = 0 y = 2 } marine = { x = 1 y = 0 } marine = { x = 1 y = 1 } } } 1409 = { create_unit = { division = "division_template = \\"Guguk Haebyeong Sadan\\" start_experience_factor = 0.5 start_equipment_factor = 0.9" owner = KOR count = 2 } }', '포항과 김포에서 빠져나온 해병대를 부산에 모읍니다.\\n해병 사단 §G2개§!'),
+ 'TFRKPHN_ljh_so_blockade': ('인천항을 봉쇄한다', 50, 'ROK = { add_stability = -0.05 set_temp_variable = { income_var_temp = -20 } add_income_with_inflation = yes } add_to_global_variable = { TFRKPHN_nv_k = 2 }', '진해와 목포의 함정이 인천항 앞바다를 막습니다.\\n위원회 안정도 §G-5%§!, 위원회 유동성 §G-20§!, 함대 쟁탈 §G+2§!'),
+ 'TFRKPHN_ljh_so_westsea': ('동해 함대를 서해로 돌린다', 40, 'add_war_support = 0.03 add_to_global_variable = { TFRKPHN_nv_k = 3 }', '동해의 1함대를 서해로 돌려 평택 앞바다를 누릅니다.\\n전쟁 지지도 §G+3%§!, 함대 쟁탈 §G+3%§!'.replace('§G+3%§!', '§G+3§!', 1) if False else '동해의 1함대를 서해로 돌려 평택 앞바다를 누릅니다.\\n전쟁 지지도 §G+3%§!, 함대 쟁탈 §G+3§!'),
+}
+_d = open(R + 'common/decisions/TFRKPHN_ljh_nec_decisions.txt', encoding='utf-8').read()
+add = ''
+for k, (nm, pp, eff, tt) in KD.items():
+    if f'\t{k} = {{' in _d: continue
+    add += (f'\t{k} = {{\n\t\ticon = GFX_decision_generic_military\n\t\tcost = {pp}\n\t\tfire_only_once = yes\n\t\tvisible = {{ has_country_flag = TFRKPHN_ljh_standoff }}\n'
+            f'\t\tcomplete_effect = {{\n\t\t\tcustom_effect_tooltip = {k}_tt\n\t\t\thidden_effect = {{ {eff} }}\n\t\t}}\n\t\tai_will_do = {{ factor = 0 }}\n\t}}\n')
+if add:
+    _d = _d.replace('TFRKPHN_ljh_standoff_category = {\n', 'TFRKPHN_ljh_standoff_category = {\n' + add, 1)
+    open(R + 'common/decisions/TFRKPHN_ljh_nec_decisions.txt', 'w', encoding='utf-8', newline='\n').write(_d)
+dm = open(R + 'common/dynamic_modifiers/TFRKPHN_ljh_cw_dynamic_modifiers.txt', encoding='utf-8').read()
+if 'TFRKPHN_ljh_generals' not in dm:
+    dm += 'TFRKPHN_ljh_generals = {\n\ticon = GFX_idea_TFRKP_placehold_idea\n\tplanning_speed = 0.15\n\tarmy_defence_factor = 0.10\n}\n'
+    open(R + 'common/dynamic_modifiers/TFRKPHN_ljh_cw_dynamic_modifiers.txt', 'w', encoding='utf-8', newline='\n').write(dm)
+_l = open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', encoding='utf-8-sig').read()
+L7 = []
+for k, (nm, pp, eff, tt) in KD.items():
+    if f' {k}:0' not in _l: L7 += [f' {k}:0 "{nm}"', f' {k}_tt:0 "{tt}"']
+if ' TFRKPHN_ljh_generals:0' not in _l: L7.append(' TFRKPHN_ljh_generals:0 "장성들의 전선"')
+if L7: open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write(_l.rstrip('\n') + '\n' + '\n'.join(L7) + '\n')

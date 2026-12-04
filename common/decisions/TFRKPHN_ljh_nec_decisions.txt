@@ -46,6 +46,61 @@ TFRKPHN_ljh_nec_category = {
 	}
 }
 TFRKPHN_ljh_standoff_category = {
+	TFRKPHN_ljh_so_generals = {
+		icon = GFX_decision_generic_military
+		cost = 40
+		fire_only_once = yes
+		visible = { has_country_flag = TFRKPHN_ljh_standoff }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_so_generals_tt
+			hidden_effect = { army_experience = 30 add_dynamic_modifier = { modifier = TFRKPHN_ljh_generals days = 180 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_ljh_so_reserve = {
+		icon = GFX_decision_generic_military
+		cost = 25
+		fire_only_once = yes
+		visible = { has_country_flag = TFRKPHN_ljh_standoff }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_so_reserve_tt
+			hidden_effect = { army_experience = 20 add_manpower = 10000 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_ljh_so_marine = {
+		icon = GFX_decision_generic_military
+		cost = 35
+		fire_only_once = yes
+		visible = { has_country_flag = TFRKPHN_ljh_standoff }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_so_marine_tt
+			hidden_effect = { division_template = { name = "Guguk Haebyeong Sadan" regiments = { marine = { x = 0 y = 0 } marine = { x = 0 y = 1 } marine = { x = 0 y = 2 } marine = { x = 1 y = 0 } marine = { x = 1 y = 1 } } } 1409 = { create_unit = { division = "division_template = \"Guguk Haebyeong Sadan\" start_experience_factor = 0.5 start_equipment_factor = 0.9" owner = KOR count = 2 } } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_ljh_so_blockade = {
+		icon = GFX_decision_generic_military
+		cost = 50
+		fire_only_once = yes
+		visible = { has_country_flag = TFRKPHN_ljh_standoff }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_so_blockade_tt
+			hidden_effect = { ROK = { add_stability = -0.05 set_temp_variable = { income_var_temp = -20 } add_income_with_inflation = yes } add_to_global_variable = { TFRKPHN_nv_k = 2 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_ljh_so_westsea = {
+		icon = GFX_decision_generic_military
+		cost = 40
+		fire_only_once = yes
+		visible = { has_country_flag = TFRKPHN_ljh_standoff }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_so_westsea_tt
+			hidden_effect = { add_war_support = 0.03 add_to_global_variable = { TFRKPHN_nv_k = 3 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
 	TFRKPHN_nv_k1 = {
 		icon = GFX_decision_generic_military
 		cost = 30
