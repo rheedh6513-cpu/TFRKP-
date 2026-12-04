@@ -58,7 +58,8 @@ TFRKPHN_hc_daily = {
 	if = { limit = { check_variable = { TFRKPHN_hc_days < 70.5 } NOT = { has_country_flag = TFRKPHN_hc_e70 } } set_country_flag = TFRKPHN_hc_e70 country_event = { id = tfrkphn.7434 } }
 	if = { limit = { check_variable = { TFRKPHN_hc_days < 40.5 } NOT = { has_country_flag = TFRKPHN_hc_e40 } } set_country_flag = TFRKPHN_hc_e40 country_event = { id = tfrkphn.7435 } }
 	if = { limit = { check_variable = { TFRKPHN_hc_days < 10.5 } NOT = { has_country_flag = TFRKPHN_hc_e10 } } set_country_flag = TFRKPHN_hc_e10 country_event = { id = tfrkphn.7436 } }
-	if = { limit = { check_variable = { TFRKPHN_hc_days < 0.5 } }
+	# 마지막 날에 200석을 넘겼으면 탄핵이 먼저다: 백일째 사건은 띄우지 않는다
+	if = { limit = { check_variable = { TFRKPHN_hc_days < 0.5 } NOT = { has_country_flag = TFRKPHN_imp_ready } }
 		clr_country_flag = TFRKPHN_hc_on
 		remove_dynamic_modifier = { modifier = TFRKPHN_hc_mod }
 		if = { limit = { check_variable = { TFRKPHN_support_avg > 39.999 } } country_event = { id = tfrkphn.7439 } }
