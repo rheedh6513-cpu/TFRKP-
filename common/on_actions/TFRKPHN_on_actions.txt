@@ -143,7 +143,7 @@ if = { limit = { OR = { has_country_flag = TFRKPHN_successor_oh_se_hoon has_coun
 if = { limit = { OR = { has_country_flag = TFRKPHN_successor_oh_se_hoon has_country_flag = TFRKPHN_sd_lee_by } has_country_flag = TFRKPHN_sd_by_done has_country_flag = TFRKPHN_by_count_done has_country_flag = TFRKPHN_sd_mayor_gov check_variable = { TFRKPHN_by_redev > 0.5 } NOT = { has_country_flag = TFRKPHN_by_promise_kept } } TFRKPHN_by_keep_promise = yes }
 # <<< 보궐선거 탭
 # >>> 이인제 총선과 귀향 (lee_ge2028_build.py)
-if = { limit = { has_country_flag = TFRKPHN_successor_lee_in_je date > 2028.3.10 date < 2028.4.10 NOT = { has_country_flag = TFRKPHN_lge28_nom } } set_country_flag = TFRKPHN_lge28_nom country_event = { id = tfrkphn.7008 } }
+if = { limit = { has_country_flag = TFRKPHN_successor_lee_in_je date > 2028.3.10 date < 2028.4.10 NOT = { has_country_flag = TFRKPHN_lge28_nom } } set_country_flag = TFRKPHN_lge28_nom if = { limit = { has_country_flag = TFRKPHN_hmp_pres } country_event = { id = tfrkphn.7455 } } else = { country_event = { id = tfrkphn.7008 } } }
 if = { limit = { has_country_flag = TFRKPHN_successor_lee_in_je date > 2028.4.12 NOT = { has_country_flag = TFRKPHN_lge28_done } } TFRKPHN_lge28_run = yes }
 if = { limit = { has_country_flag = TFRKPHN_successor_lee_in_je NOT = { has_country_flag = TFRKPHN_lee_home } OR = { has_completed_focus = TFRKPHN_lee_in_je_g4 date > 2032.3.1 } } set_country_flag = TFRKPHN_lee_home country_event = { id = tfrkphn.7012 days = 20 } }
 # <<< 이인제 총선과 귀향

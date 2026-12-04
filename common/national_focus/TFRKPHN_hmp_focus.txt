@@ -41,7 +41,7 @@ focus_tree = {
 		completion_reward = {
 			TFRKPHN_lij_tire_focus = yes
 			add_political_power = 50	# 버프 (buff_build.py)
-			country_event = { id = tfrkphn.861 }
+			if = { limit = { has_country_flag = TFRKPHN_hmp_pres } country_event = { id = tfrkphn.7451 } } else = { country_event = { id = tfrkphn.861 } }
 			custom_effect_tooltip = TFRKPHN_dept_start_tt	# 임기를 함께하는 내각 탭과 국무회의가 열린다
 			add_stability = 0.04
 			add_popularity = { ideology = conservative popularity = 0.03 }
@@ -63,7 +63,7 @@ focus_tree = {
 			hidden_effect = { country_event = { id = tfrkphn.581 days = 4 } }	# 야당의 얼굴 (opp_lee_build.py)
 			add_to_variable = { TFRKPHN_lee_stab = 0.02 } add_political_power = 50 TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_a2_tt	# 버프 (buff_build.py)
 			hidden_effect = { country_event = { id = tfrkphn.502 days = 2 } }	# 홍준표 이야기 (hong_build.py)
-			country_event = { id = tfrkphn.863 }
+			if = { limit = { has_country_flag = TFRKPHN_hmp_pres } country_event = { id = tfrkphn.7453 } } else = { country_event = { id = tfrkphn.863 } }
 			add_to_variable = { TFRKPHN_lee_stab = 0.03 }
 			TFRKPHN_lee_gov_init = yes
 			custom_effect_tooltip = TFRKPHN_lee_tt_stab3
@@ -84,7 +84,7 @@ focus_tree = {
 			TFRKPHN_lij_tire_focus = yes
 			add_to_variable = { TFRKPHN_lee_pp = 0.05 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_a2b_tt	# 버프 (buff_build.py)
 			hidden_effect = { country_event = { id = tfrkphn.502 days = 2 } }	# 홍준표 이야기 (hong_build.py)
-			country_event = { id = tfrkphn.864 }
+			if = { limit = { has_country_flag = TFRKPHN_hmp_pres } country_event = { id = tfrkphn.7454 } } else = { country_event = { id = tfrkphn.864 } }
 			add_to_variable = { TFRKPHN_lee_pp = 0.05 }
 			TFRKPHN_lee_gov_init = yes
 			custom_effect_tooltip = TFRKPHN_lee_tt_pp5
@@ -201,7 +201,7 @@ focus_tree = {
 		completion_reward = {
 			TFRKPHN_lij_tire_focus = yes
 			add_to_variable = { TFRKPHN_lee_res = 0.03 } add_to_variable = { TFRKPHN_lee_pers = 0.01 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_b1_tt	# 버프 (buff_build.py)
-			country_event = { id = tfrkphn.862 }
+			if = { limit = { has_country_flag = TFRKPHN_hmp_pres } country_event = { id = tfrkphn.7452 } } else = { country_event = { id = tfrkphn.862 } }
 			add_political_power = 75
 		}
 	}
@@ -721,7 +721,7 @@ focus_tree = {
 			TFRKPHN_pdto_sure = yes	# PDTO 확정 가입 (gaw_sure.py)
 			TFRKPHN_lij_tire_focus = yes
 			add_to_variable = { TFRKPHN_lee_army = 0.03 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_h1_tt	# 버프 (buff_build.py)
-			country_event = { id = tfrkphn.547 }	# 외정은 대통령이 (sec_build.py)
+			if = { limit = { has_country_flag = TFRKPHN_hmp_pres } country_event = { id = tfrkphn.7445 } } else = { country_event = { id = tfrkphn.547 } }	# 외정은 대통령이 (sec_build.py)
 			TFRKPHN_mil_start = yes	# 전후 군 재편: 탭 열기 (mil_build.py)
 			add_command_power = 30
 			army_experience = 20
@@ -938,7 +938,7 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			TFRKPHN_lij_tire_focus = yes
-			country_event = { id = tfrkphn.562 }
+			if = { limit = { has_country_flag = TFRKPHN_hmp_pres } country_event = { id = tfrkphn.7450 } } else = { country_event = { id = tfrkphn.562 } }
 			hidden_effect = { country_event = { id = tfrkphn.591 days = 10 } }	# 정청래 이야기 「당원의 선택」. 불러 주는 곳이 없어 한 번도 뜨지 않았다 (2026-12-02 고침)
 		}
 	}
@@ -969,7 +969,7 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			TFRKPHN_lij_tire_focus = yes
-			country_event = { id = tfrkphn.556 }
+			if = { limit = { has_country_flag = TFRKPHN_hmp_pres } country_event = { id = tfrkphn.7446 } } else = { country_event = { id = tfrkphn.556 } }
 		}
 	}
 
@@ -984,7 +984,7 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			TFRKPHN_lij_tire_focus = yes
-			country_event = { id = tfrkphn.558 }
+			if = { limit = { has_country_flag = TFRKPHN_hmp_pres } country_event = { id = tfrkphn.7447 } } else = { country_event = { id = tfrkphn.558 } }
 		}
 	}
 
@@ -1032,7 +1032,7 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			TFRKPHN_lij_tire_focus = yes
-			country_event = { id = tfrkphn.561 }
+			if = { limit = { has_country_flag = TFRKPHN_hmp_pres } country_event = { id = tfrkphn.7448 } } else = { country_event = { id = tfrkphn.561 } }
 			add_ideas = KOR_economic_bubble_idea2
 		}
 	}

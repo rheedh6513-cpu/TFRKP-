@@ -27,7 +27,7 @@ TFRKPHN_lge28_run = {
 	set_variable = { KOR_NatAsm_Ind_seats = 2 }
 	KOR_rerender_NatAsm = yes
 	if = { limit = { check_variable = { TFRKPHN_lge28 > 199.5 } } country_event = { id = tfrkphn.7013 } }
-	else_if = { limit = { check_variable = { TFRKPHN_lge28 > 179.5 } } country_event = { id = tfrkphn.7009 } }
+	else_if = { limit = { check_variable = { TFRKPHN_lge28 > 179.5 } } if = { limit = { has_country_flag = TFRKPHN_hmp_pres } country_event = { id = tfrkphn.7456 } } else = { country_event = { id = tfrkphn.7009 } } }
 	else_if = { limit = { check_variable = { TFRKPHN_lge28 > 150.5 } } country_event = { id = tfrkphn.7010 } }
 	else = { country_event = { id = tfrkphn.7011 } }
 }
