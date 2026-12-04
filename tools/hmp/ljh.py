@@ -39,6 +39,16 @@ country_event = {
 		custom_effect_tooltip = TFRKPHN_ljh_kbj_tt
 		hidden_effect = { set_country_flag = TFRKPHN_ljh_kbj if = { limit = { NOT = { has_idea = TFRKPHN_kim_byung_joo_HM } } add_ideas = TFRKPHN_kim_byung_joo_HM } }
 	}
+	option = {	# 사용자 2026-12-04 19시 34분 "전재수나 박형준으로"
+		name = tfrkphn.7457.f
+		custom_effect_tooltip = TFRKPHN_ljh_jjs_tt
+		hidden_effect = { set_country_flag = TFRKPHN_ljh_jjs if = { limit = { NOT = { has_idea = TFRKPHN_jeon_jae_soo_HM } } add_ideas = TFRKPHN_jeon_jae_soo_HM } }
+	}
+	option = {
+		name = tfrkphn.7457.g
+		custom_effect_tooltip = TFRKPHN_ljh_phj_tt
+		hidden_effect = { set_country_flag = TFRKPHN_ljh_phj if = { limit = { NOT = { has_idea = TFRKPHN_park_heong_joon_HM } } add_ideas = TFRKPHN_park_heong_joon_HM } }
+	}
 }
 ''')
 D = """계룡 임시 청사의 회의실에는 의자가 남아돌았다. 국회에서 살아 나온 사람은 손가락으로 셀 만큼이었고, 그나마 절반은 회의에 나오지 않았다.
@@ -64,6 +74,10 @@ open(R + 'localisation/korean/TFRKPHN_hmp_ljh_l_korean.yml', 'w', encoding='utf-
  ' TFRKPHN_ljh_ksy_tt:0 \"§Y강선영§!이 국무총리가 됩니다. 군이 정부 한가운데로 들어옵니다. 홍문표는 충청에 남아 이정현을 돕습니다.\"\n'
  ' tfrkphn.7457.e:0 \"민주당의 4성 장군에게 맡긴다.\"\n'
  ' TFRKPHN_ljh_kbj_tt:0 \"§Y김병주§!가 국무총리가 됩니다. 민주당 출신이 정부에 들어와 진영을 넘은 내각이 됩니다. 홍문표는 충청에 남아 이정현을 돕습니다.\"\n'
+ ' tfrkphn.7457.f:0 \"세 번 떨어진 부산 사람에게 맡긴다.\"\n'
+ ' TFRKPHN_ljh_jjs_tt:0 \"§Y전재수§!가 국무총리가 됩니다. 부산에서 세 번 떨어지고 네 번째에 당선된 민주당 의원입니다. 호남의 보수와 영남의 민주당이 한 정부에 앉습니다. 홍문표는 충청에 남아 이정현을 돕습니다.\"\n'
+ ' tfrkphn.7457.g:0 \"부산시장에게 맡긴다.\"\n'
+ ' TFRKPHN_ljh_phj_tt:0 \"§Y박형준§!이 국무총리가 됩니다. 국회 밖에서 시청을 지키던 사람이라 숙청과 폭발을 피했습니다. 홍문표는 충청에 남아 이정현을 돕습니다.\"\n'
  ' TFRKPHN_ljh_hmp_tt:0 "§Y홍문표§!가 국무총리가 됩니다. 대통령 자리는 맡지 않습니다."\n')
 # 총리 카드 그림: tools/hmp/photos/<줄기>.png 가 있으면 그 사진, 없으면 임시 그림. 정진석 카드와 같은 액자.
 from PIL import Image, ImageDraw
@@ -90,14 +104,36 @@ def card(stem):
     inner = np.asarray(ph.resize((w, h), Image.LANCZOS).convert('RGBA')).astype(int); out = ref.copy()
     for y in rows:
         xx = np.where(m[y])[0]; a0, a1 = xx.min(), xx.max() + 1; out[y, a0:a1] = inner[y - y0, a0 - xs0:a1 - xs0]
-    names = {'iyh': 'in_yo_han', 'ksy': 'kang_sun_young', 'kbj': 'kim_byung_joo'}
+    names = {'iyh': 'in_yo_han', 'ksy': 'kang_sun_young', 'kbj': 'kim_byung_joo', 'jjs': 'jeon_jae_soo', 'phj': 'park_heong_joon'}
     Image.fromarray(out.astype('uint8'), 'RGBA').save(R + f'gfx/interface/ideas/TFRKPHN_{names[stem]}.png')
     return 'photo' if os.path.exists(src) else 'placeholder'
-st = {k: card(k) for k in ('iyh', 'ksy', 'kbj')}
-open(R + 'interface/TFRKPHN_iyh.gfx', 'w', encoding='utf-8', newline='\n').write('spriteTypes = {\n\tspriteType = { name = "GFX_idea_TFRKPHN_in_yo_han" texturefile = "gfx/interface/ideas/TFRKPHN_in_yo_han.png" }\n\tspriteType = { name = "GFX_idea_TFRKPHN_kang_sun_young" texturefile = "gfx/interface/ideas/TFRKPHN_kang_sun_young.png" }\n\tspriteType = { name = "GFX_idea_TFRKPHN_kim_byung_joo" texturefile = "gfx/interface/ideas/TFRKPHN_kim_byung_joo.png" }\n}\n')
+st = {k: card(k) for k in ('iyh', 'ksy', 'kbj', 'jjs', 'phj')}
+open(R + 'interface/TFRKPHN_iyh.gfx', 'w', encoding='utf-8', newline='\n').write('spriteTypes = {\n\tspriteType = { name = "GFX_idea_TFRKPHN_in_yo_han" texturefile = "gfx/interface/ideas/TFRKPHN_in_yo_han.png" }\n\tspriteType = { name = "GFX_idea_TFRKPHN_kang_sun_young" texturefile = "gfx/interface/ideas/TFRKPHN_kang_sun_young.png" }\n\tspriteType = { name = "GFX_idea_TFRKPHN_kim_byung_joo" texturefile = "gfx/interface/ideas/TFRKPHN_kim_byung_joo.png" }\n\tspriteType = { name = "GFX_idea_TFRKPHN_jeon_jae_soo" texturefile = "gfx/interface/ideas/TFRKPHN_jeon_jae_soo.png" }\n\tspriteType = { name = "GFX_idea_TFRKPHN_park_heong_joon" texturefile = "gfx/interface/ideas/TFRKPHN_park_heong_joon.png" }\n}\n')
 open(R + 'common/ideas/TFRKPHN_iyh_ideas.txt', 'w', encoding='utf-8', newline='\n').write("""# [안내] 인요한 국무총리 (이정현 이야기). tools/hmp/ljh.py 가 만든다.
 ideas = {
 	head_minister = {
+		TFRKPHN_jeon_jae_soo_HM = {
+			picture = TFRKPHN_jeon_jae_soo
+			allowed = { original_tag = KOR }
+			allowed_to_remove = { head_minister_trigger = yes }
+			available = { }
+			visible = { has_idea = TFRKPHN_jeon_jae_soo_HM }
+			traits = {
+				KOR_faction_DPK
+				TFRKPHN_trait_jjs_fourth
+			}
+		}
+		TFRKPHN_park_heong_joon_HM = {
+			picture = TFRKPHN_park_heong_joon
+			allowed = { original_tag = KOR }
+			allowed_to_remove = { head_minister_trigger = yes }
+			available = { }
+			visible = { has_idea = TFRKPHN_park_heong_joon_HM }
+			traits = {
+				KOR_faction_PPP
+				TFRKPHN_trait_phj_mayor
+			}
+		}
 		TFRKPHN_kim_byung_joo_HM = {
 			picture = TFRKPHN_kim_byung_joo
 			allowed = { original_tag = KOR }
@@ -136,6 +172,16 @@ ideas = {
 """)
 open(R + 'common/country_leader/TFRKPHN_iyh_traits.txt', 'w', encoding='utf-8', newline='\n').write("""# [안내] 인요한 특성. tools/hmp/ljh.py 가 만든다.
 leader_traits = {
+	TFRKPHN_trait_jjs_fourth = {
+		random = no
+		political_power_factor = 0.05
+		stability_factor = 0.02
+	}
+	TFRKPHN_trait_phj_mayor = {
+		random = no
+		production_speed_buildings_factor = 0.05
+		political_power_factor = 0.03
+	}
 	TFRKPHN_trait_kbj_cfc = {
 		random = no
 		army_defence_factor = 0.04
@@ -168,9 +214,19 @@ BIO_B = ('출생: 1962년 대한민국 경상북도 예천\\n\\n이력: 대한�
  '김병주는 육군사관학교 40기로 임관했습니다. 기계화보병사단장과 제3군단장을 거쳐 2017년 대장으로 진급해 한미연합사령부 부사령관을 지냈고, 2019년 4월 전역했습니다. '
  '2020년 1월 더불어민주당에 들어가 그해 총선에서 비례대표 국회의원이 되었습니다.\\n\\n'
  '극좌 정권의 숙청은 민주당의 온건파도 비켜 가지 않았습니다. 국회가 무너지던 날 그는 지방 부대 시찰로 여의도를 비우고 있었고, 살아남은 민주당 의원 가운데 군을 아는 사람은 그 하나뿐이었습니다.')
+BIO_J = ('출생: 1971년 대한민국\\n\\n이력: 대한민국의 국무총리\\n'
+ '전재수는 부산 구포에서 자랐습니다. 노무현 대통령 당선 뒤 인수위원회 행정관으로 일했고, 참여정부 청와대에서 경제비서실 행정관과 제2부속실장을 지냈습니다. '
+ '2006년 부산 북구청장 선거, 제18대와 제19대 총선에서 민주당 후보로 나섰다가 모두 떨어졌습니다. 2016년 네 번째 도전 끝에 부산 북구강서갑에서 당선되었고, 2020년 다시 당선되었습니다.\\n\\n'
+ '영남에서 민주당으로 버틴 그와 호남에서 보수로 버틴 이정현은 서로 반대편에서 같은 일을 해 온 사람들입니다.')
+BIO_P = ('출생: 1960년 대한민국 부산광역시 동구\\n\\n이력: 대한민국의 국무총리\\n'
+ '박형준은 고려대학교에서 사회학 박사 학위를 받고 중앙일보 기자와 동아대학교 교수로 일했습니다. 2004년 제17대 총선에서 부산 수영구 국회의원에 당선되었고, '
+ '이명박 정부에서 청와대 정무수석비서관을 지냈습니다. 2014년부터 2016년까지 국회사무총장을 맡았고, 2021년 4월 보궐선거에서 부산시장에 당선되었습니다.\\n\\n'
+ '국회가 무너지던 날 그는 부산시청에 있었습니다. 국회 밖에서 행정을 쥐고 있던 몇 안 되는 사람 가운데 하나입니다.')
 open(R + 'localisation/korean/TFRKPHN_iyh_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write(
  'l_korean:\n # [안내] 인요한 (이정현 이야기). tools/hmp/ljh.py 가 만든다.\n'
  f' TFRKPHN_in_yo_han_HM:0 "인요한"\n TFRKPHN_in_yo_han_HM_desc:0 "{BIO}"\n TFRKPHN_trait_iyh_doctor:0 "순천의 의사"\n'
  f' TFRKPHN_kang_sun_young_HM:0 "강선영"\n TFRKPHN_kang_sun_young_HM_desc:0 "{BIO_K}"\n TFRKPHN_trait_ksy_heli:0 "헬기 사령관"\n'
- f' TFRKPHN_kim_byung_joo_HM:0 "김병주"\n TFRKPHN_kim_byung_joo_HM_desc:0 "{BIO_B}"\n TFRKPHN_trait_kbj_cfc:0 "연합사의 대장"\n')
+ f' TFRKPHN_kim_byung_joo_HM:0 "김병주"\n TFRKPHN_kim_byung_joo_HM_desc:0 "{BIO_B}"\n TFRKPHN_trait_kbj_cfc:0 "연합사의 대장"\n'
+ f' TFRKPHN_jeon_jae_soo_HM:0 "전재수"\n TFRKPHN_jeon_jae_soo_HM_desc:0 "{BIO_J}"\n TFRKPHN_trait_jjs_fourth:0 "네 번째 도전"\n'
+ f' TFRKPHN_park_heong_joon_HM:0 "박형준"\n TFRKPHN_park_heong_joon_HM_desc:0 "{BIO_P}"\n TFRKPHN_trait_phj_mayor:0 "시청을 지킨 사람"\n')
 print('ok', len(D.replace('\n', '')), st)
