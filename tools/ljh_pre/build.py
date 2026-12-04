@@ -669,7 +669,7 @@ if L7: open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'w', encodin
 # 본편 한국 장군은 모두 대한민국에 남는다. 위원회는 갈리는 날 유신회 대표(가상 인물 강태오) 하나로 시작하고,
 # 북한 고문단이 들어오는 날(결정 「북한 군사 고문단을 받는다」나 AI 위원회의 15일째 7491) 조선인민군 장성 다섯이 위원회군을 맡는다.
 # 직책 확인: 총참모장 박정천(2019.9~2021.9, 원수), 림광일(2021.9~2022.6), 리태섭(2022.6~2022.12), 리영길(2018~2019, 2023~),
-# 국방상 강순남(2022~2024). 초상화는 사진을 받기 전까지 빈 그림.
+# 국방상 강순남(2022~2024). 초상화는 사용자가 보낸 사진(tools/hmp/photos/src_pjc 등)을 보라 배경으로 바꾼 것.
 UNK = 'gfx/leaders/leader_unknown.dds'
 NKG = [  # 키, 이름, 원수?, 능력(기술, 공, 방, 계, 보), 특성
  ('pak_jong_chon', '박정천', True, (4, 4, 3, 3, 3), 'career_officer'),
@@ -680,10 +680,12 @@ NKG = [  # 키, 이름, 원수?, 능력(기술, 공, 방, 계, 보), 특성
 ]
 def mk(key, nm, fm, sk, tr):
     kind = 'create_field_marshal' if fm else 'create_corps_commander'
-    return (f'{kind} = {{ name = TFRKPHN_rokg_{key} picture = "{UNK}" traits = {{ {tr} }} skill = {sk[0]} attack_skill = {sk[1]} defense_skill = {sk[2]} planning_skill = {sk[3]} logistics_skill = {sk[4]} }} ')
+    return (f'{kind} = {{ name = TFRKPHN_rokg_{key} picture = "gfx/leaders/KOR/TFRKPHN_rokg_{key}.png" traits = {{ {tr} }} skill = {sk[0]} attack_skill = {sk[1]} defense_skill = {sk[2]} planning_skill = {sk[3]} logistics_skill = {sk[4]} }} ')
 NKG_EFF = ('TFRKPHN_rok_nk_generals = {\n\tif = { limit = { country_exists = ROK NOT = { has_global_flag = TFRKPHN_rok_nkg } } set_global_flag = TFRKPHN_rok_nkg\n\t\tROK = { '
            + ''.join(mk(*g) for g in NKG) + '}\n\t}\n}\n')
 _se = open(R + 'common/scripted_effects/TFRKPHN_ljh_nec_scripted_effects.txt', encoding='utf-8').read()
+import re as _re2
+_se = _re2.sub(r'TFRKPHN_rok_nk_generals = \{\n.*?\n\}\n', '', _se, flags=_re2.S)
 if 'TFRKPHN_rok_nk_generals' not in _se:
     _se += NKG_EFF; open(R + 'common/scripted_effects/TFRKPHN_ljh_nec_scripted_effects.txt', 'w', encoding='utf-8', newline='\n').write(_se)
 _cw = open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', encoding='utf-8').read()
