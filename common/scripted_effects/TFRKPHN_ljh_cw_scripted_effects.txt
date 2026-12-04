@@ -29,8 +29,9 @@ TFRKPHN_ljh_cw_start = {
 		activate_mission = TFRKPHN_ljh_standoff_m
 		country_event = { id = tfrkphn.7481 days = 10 }
 		country_event = { id = tfrkphn.7482 days = 25 }
-		ROK = { add_state_core = 1041 }
+		ROK = { add_state_core = 1041 add_state_core = 871 }
 		1041 = { if = { limit = { is_owned_by = KOR } ROK = { transfer_state = 1041 } } }
+		871 = { if = { limit = { is_owned_by = KOR } ROK = { transfer_state = 871 } } }	# 강원도 위원회 (사용자 2시 2분)
 		transfer_units_fraction = { target = ROK size = 0.45 stockpile_ratio = 0.4 army_ratio = 0.45 navy_ratio = 0.3 air_ratio = 0.4 }
 		ROK = {
 			inherit_technology = KOR

@@ -161,8 +161,9 @@ CW = ('# [안내] 이정현 이야기 앞 이야기의 내전. 위원회는 전�
       '\tif = { limit = { NOT = { has_country_flag = TFRKPHN_ljh_cw } }\n'
       '\t\tset_country_flag = TFRKPHN_ljh_cw\n'
       '\t\tset_capital = { state = 1409 }\n'
-      '\t\tROK = { add_state_core = 1041 }\n'
+      '\t\tROK = { add_state_core = 1041 add_state_core = 871 }\n'
       '\t\t1041 = { if = { limit = { is_owned_by = KOR } ROK = { transfer_state = 1041 } } }\n'
+      '\t\t871 = { if = { limit = { is_owned_by = KOR } ROK = { transfer_state = 871 } } }\t# 강원도 위원회 (사용자 2시 2분)\n'
       '\t\ttransfer_units_fraction = { target = ROK size = 0.45 stockpile_ratio = 0.4 army_ratio = 0.45 navy_ratio = 0.3 air_ratio = 0.4 }\n'
       '\t\tROK = {\n'
       '\t\t\tinherit_technology = KOR\n'
@@ -199,7 +200,7 @@ open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'a', encoding='utf-
     ' TFRKPHN_ljh_nec_tt:0 "§R한국은 국가비상위원회의 나라가 됩니다.§! 집권당은 민중민주당입니다.\\n결정 탭 §Y위원회의 통치§!가 열립니다."\n ROK:0 "국가비상위원회"\n ROK_DEF:0 "국가비상위원회"\n ROK_ADJ:0 "위원회"\n ROK_totalitarian_socialist_party:0 "민중민주당"\n ROK_totalitarian_socialist_party_long:0 "민중민주당"\n'
     ' TFRKPHN_nec_party:0 "민중민주당"\n TFRKPHN_nec_party_long:0 "민중민주당"\n'
     ' TFRKPHN_ljh_careful:0 "사람을 지키는 진군"\n TFRKPHN_ljh_rush:0 "강행 돌파"\n'
-    ' TFRKPHN_ljh_cw_tt:0 "§R나라가 둘로 갈라집니다.§! 우리는 구국군 쪽 대한민국이 되어 PDTO에 들고, 수도는 임시수도 부산으로 옮깁니다. 수도권은 §Y국가비상위원회§!로 넘어가 동아시아 방위조약에 듭니다.\\n§R마흔닷새 뒤 전쟁이 시작되고 대아대전이 터집니다.§!"\n')
+    ' TFRKPHN_ljh_cw_tt:0 "§R나라가 둘로 갈라집니다.§! 우리는 구국군 쪽 대한민국이 되어 PDTO에 들고, 수도는 임시수도 부산으로 옮깁니다. 수도권과 강원은 §Y국가비상위원회§!로 넘어가 동아시아 방위조약에 듭니다.\\n§R마흔닷새 뒤 전쟁이 시작되고 대아대전이 터집니다.§!"\n')
 
 # 전용 국가코드 ROK 등록 (CPK와 같은 방식)
 _t = R + 'common/country_tags/TFRKPHN_countries.txt'; _s = open(_t, encoding='utf-8', newline='').read()
