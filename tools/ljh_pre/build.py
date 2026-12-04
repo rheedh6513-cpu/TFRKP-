@@ -550,3 +550,58 @@ if ' tfrkphn.7489.t:0' not in _l:
       ' tfrkphn.7490.d_rr:0 "서른 날이 지났다. 평택의 2함대는 위원회의 붉은 깃발을 달았고, 진해의 함정 절반도 밤사이 북쪽으로 올라갔다. 외환은 동결되기 전에 EADI 나라 은행으로 옮겨졌다. 부산에는 배도 돈도 남지 않았다. 남은 것은 사람들뿐이었다."',
       ' tfrkphn.7490.a:0 "알겠다."']
 if L5: open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write(_l.rstrip('\n') + '\n' + '\n'.join(L5) + '\n')
+
+# 위원회 쪽 북한 결정 (사용자 2시 "한국이 넘 유리한거 같으니 위원회쪽에 북한관련 디시전추가").
+# 플레이어가 위원회면 결정으로, 위원회가 AI면 갈린 지 15일째 7491이 북한 지원을 한꺼번에 준다 (플레이어 대한민국이 상대할 때 균형).
+NK = {
+ 'TFRKPHN_nk_r1': ('북쪽에 특사를 보낸다', 50, 0, 'set_global_flag = TFRKPHN_nk_talk ROK = { add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = PRK } add_equipment_to_stockpile = { type = artillery_equipment amount = 300 producer = PRK } add_stability = -0.03 }',
+                   '판문점을 거쳐 평양에 특사를 보냅니다. 당 원로들은 등을 돌립니다.\\n보병 장비 §G+3000§!, 포 §G+300§!, 안정도 §R-3%§!', 'country_exists = PRK'),
+ 'TFRKPHN_nk_r2': ('북한 군사 고문단을 받는다', 50, 0, 'ROK = { army_experience = 40 add_dynamic_modifier = { modifier = TFRKPHN_nk_adv days = 180 } }',
+                   '북쪽의 군사 고문단이 유신회 부대에 들어옵니다.\\n육군 경험치 §G+40§!, 180일 동안 공격 §G+10%§!, 조직력 §G+5%§!', 'has_global_flag = TFRKPHN_nk_talk'),
+ 'TFRKPHN_nk_r3': ('개성으로 물자를 들인다', 30, 10, 'ROK = { add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = PRK } set_temp_variable = { income_var_temp = 10 } add_income_with_inflation = yes }',
+                   '개성을 거쳐 북쪽 물자가 서울로 들어옵니다.\\n보병 장비 §G+1500§!, 유동성 §G+10§! (10일마다 다시)', 'has_global_flag = TFRKPHN_nk_talk'),
+ 'TFRKPHN_nk_r4': ('북쪽 특수부대를 충청에 들인다', 40, 10, 'add_to_global_variable = { TFRKPHN_cc_r = 3 }',
+                   '북쪽 특수부대가 위원회 군복을 입고 충청 전선에 들어갑니다.\\n충청 쟁탈 §G+3§! (10일마다 다시)', 'has_global_flag = TFRKPHN_nk_talk has_global_flag = TFRKPHN_cc_open'),
+ 'TFRKPHN_nk_r5': ('휴전선을 흔들어 달라고 한다', 60, 0, 'KOR = { add_stability = -0.05 add_manpower = -10000 }',
+                   '북쪽이 휴전선에서 포 사격 훈련을 벌입니다. 부산은 휴전선에 부대를 붙잡아 둬야 합니다.\\n대한민국 안정도 §G-5%§!, 대한민국 인력 §G-10000§!', 'has_global_flag = TFRKPHN_nk_talk'),
+}
+def nkdec(key, nm, pp, cd, eff, tt, need):
+    s = f'\t{key} = {{\n\t\ticon = GFX_decision_generic_political_discourse\n\t\tcost = {pp}\n'
+    s += f'\t\tdays_re_enable = {cd}\n' if cd else '\t\tfire_only_once = yes\n'
+    return s + (f'\t\tvisible = {{ has_global_flag = TFRKPHN_ljh_play_nec }}\n\t\tavailable = {{ {need} }}\n'
+                f'\t\tcomplete_effect = {{\n\t\t\tcustom_effect_tooltip = {key}_tt\n\t\t\thidden_effect = {{ {eff} }}\n\t\t}}\n\t\tai_will_do = {{ factor = 0 }}\n\t}}\n')
+_d = open(R + 'common/decisions/TFRKPHN_ljh_nec_so_decisions.txt', encoding='utf-8').read()
+add = ''.join(nkdec(k, *v) for k, v in NK.items() if f'\t{k} = {{' not in _d)
+if add:
+    _d = _d.replace('TFRKPHN_ljh_nec_so_category = {\n', 'TFRKPHN_ljh_nec_so_category = {\n' + add, 1)
+    open(R + 'common/decisions/TFRKPHN_ljh_nec_so_decisions.txt', 'w', encoding='utf-8', newline='\n').write(_d)
+dm = open(R + 'common/dynamic_modifiers/TFRKPHN_ljh_cw_dynamic_modifiers.txt', encoding='utf-8').read()
+if 'TFRKPHN_nk_adv' not in dm:
+    dm += 'TFRKPHN_nk_adv = {\n\ticon = GFX_idea_TFRKP_placehold_idea\n\tarmy_attack_factor = 0.10\n\tarmy_org_factor = 0.05\n}\n'
+    open(R + 'common/dynamic_modifiers/TFRKPHN_ljh_cw_dynamic_modifiers.txt', 'w', encoding='utf-8', newline='\n').write(dm)
+_cw = open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', encoding='utf-8').read()
+if 'tfrkphn.7491' not in _cw:
+    _cw = _cw.replace('\t\tcountry_event = { id = tfrkphn.7488 days = 30 }\n', '\t\tcountry_event = { id = tfrkphn.7488 days = 30 }\n\t\tcountry_event = { id = tfrkphn.7491 days = 15 }\n', 1)
+    open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', 'w', encoding='utf-8', newline='\n').write(_cw)
+_ev = open(R + 'events/TFRKPHN_ljh_cw_events.txt', encoding='utf-8').read()
+if 'id = tfrkphn.7491' not in _ev:
+    _ev += ('country_event = { id = tfrkphn.7491 hidden = yes is_triggered_only = yes fire_only_once = yes\n'
+            '\timmediate = { if = { limit = { country_exists = ROK country_exists = PRK ROK = { is_ai = yes } }\n'
+            '\t\tset_global_flag = TFRKPHN_nk_talk\n'
+            '\t\tROK = { add_equipment_to_stockpile = { type = infantry_equipment amount = 4500 producer = PRK } add_equipment_to_stockpile = { type = artillery_equipment amount = 300 producer = PRK } army_experience = 40 add_dynamic_modifier = { modifier = TFRKPHN_nk_adv days = 180 } }\n'
+            '\t\tif = { limit = { has_global_flag = TFRKPHN_cc_open } add_to_global_variable = { TFRKPHN_cc_r = 6 } }\n'
+            '\t\tadd_stability = -0.05 add_manpower = -10000\n'
+            '\t\tcountry_event = { id = tfrkphn.7492 }\n'
+            '\t} }\n}\n'
+            'country_event = {\n\tid = tfrkphn.7492\n\ttitle = tfrkphn.7492.t\n\tdesc = tfrkphn.7492.d\n\tpicture = GFX_TFRKPHN_angry_rally\n\tis_triggered_only = yes\n\toption = { name = tfrkphn.7492.a }\n}\n')
+    open(R + 'events/TFRKPHN_ljh_cw_events.txt', 'w', encoding='utf-8', newline='\n').write(_ev)
+_l = open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', encoding='utf-8-sig').read()
+L6 = []
+for k, (nm, pp, cd, eff, tt, need) in NK.items():
+    if f' {k}:0' not in _l: L6 += [f' {k}:0 "{nm}"', f' {k}_tt:0 "{tt}"']
+if ' TFRKPHN_nk_adv:0' not in _l:
+    L6 += [' TFRKPHN_nk_adv:0 "북쪽 고문단"',
+           ' tfrkphn.7492.t:0 "판문점의 손님"',
+           ' tfrkphn.7492.d:0 "보름째 되던 날, 정보사령부는 판문점을 넘어온 차량 세 대를 놓쳤다. 이틀 뒤 서울의 위원회 청사 앞에서 낯선 군복을 입은 장교들이 사진에 찍혔다. 위원회는 그들이 누구인지 밝히지 않았다.\\n\\n그 주에 개성 쪽에서 화물 열차가 다시 다니기 시작했다. 휴전선의 북쪽 포병은 밤마다 사격 훈련을 벌였고, 부산은 남쪽으로 내려보내려던 사단 둘을 휴전선에 붙잡아 둬야 했다. 충청 전선에는 위원회 군복을 입었지만 말씨가 다른 병사들이 나타났다.\\n\\n부산의 방송은 서울이 북쪽에 나라를 팔았다고 했다. 서울의 방송은 그 말에 답하지 않았다."',
+           ' tfrkphn.7492.a:0 "북쪽이 서울의 손을 잡았다."']
+if L6: open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write(_l.rstrip('\n') + '\n' + '\n'.join(L6) + '\n')

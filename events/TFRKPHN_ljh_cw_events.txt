@@ -70,3 +70,20 @@ country_event = {
 	is_triggered_only = yes
 	option = { name = tfrkphn.7489.a }
 }
+country_event = { id = tfrkphn.7491 hidden = yes is_triggered_only = yes fire_only_once = yes
+	immediate = { if = { limit = { country_exists = ROK country_exists = PRK ROK = { is_ai = yes } }
+		set_global_flag = TFRKPHN_nk_talk
+		ROK = { add_equipment_to_stockpile = { type = infantry_equipment amount = 4500 producer = PRK } add_equipment_to_stockpile = { type = artillery_equipment amount = 300 producer = PRK } army_experience = 40 add_dynamic_modifier = { modifier = TFRKPHN_nk_adv days = 180 } }
+		if = { limit = { has_global_flag = TFRKPHN_cc_open } add_to_global_variable = { TFRKPHN_cc_r = 6 } }
+		add_stability = -0.05 add_manpower = -10000
+		country_event = { id = tfrkphn.7492 }
+	} }
+}
+country_event = {
+	id = tfrkphn.7492
+	title = tfrkphn.7492.t
+	desc = tfrkphn.7492.d
+	picture = GFX_TFRKPHN_angry_rally
+	is_triggered_only = yes
+	option = { name = tfrkphn.7492.a }
+}
