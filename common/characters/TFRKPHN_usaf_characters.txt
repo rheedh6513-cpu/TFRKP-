@@ -5,4 +5,17 @@ characters = {
 		portraits = { army = { large = GFX_portrait_TFRKPHN_robert_abrams } }
 		field_marshal = { desc = KOR_TFRKPHN_robert_abrams_desc traits = { career_officer armor_officer organizer } skill = 4 attack_skill = 3 defense_skill = 3 planning_skill = 4 logistics_skill = 4 legacy_id = -1 }
 	}
+	KOR_TFRKPHN_scott_pleus = {
+		name = KOR_TFRKPHN_scott_pleus
+		portraits = { army = { large = GFX_portrait_TFRKPHN_scott_pleus small = GFX_idea_TFRKPHN_adv_scott_pleus } }
+		advisor = {
+			desc = KOR_TFRKPHN_scott_pleus_desc
+			slot = air_chief
+			idea_token = TFRKPHN_scott_pleus_air_chief
+			allowed = { original_tag = KOR }
+			cost = 100
+			traits = { air_chief_ground_support_2 }
+			ai_will_do = { factor = 1 }
+		}
+	}
 }

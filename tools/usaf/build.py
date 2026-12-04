@@ -5,7 +5,7 @@ import os
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + '/'
 D = ("본토의 내전 소식이 전해진 지 사흘째, 오산 공군기지 활주로에서는 비행기가 한 대도 뜨지 않았습니다. 주한 미 7공군 사령부에는 워싱턴에서 서로 다른 명령이 두 통 와 있었습니다. 한쪽은 귀환하라고 했고, 다른 쪽은 기지를 지키라고 했습니다. 어느 명령서에 적힌 서명도 사령부 사람들에게는 낯설었습니다.\n\n"
      "육군은 이미 결정을 내렸습니다. 8군이 한국군 지휘 아래로 들어갔다는 소식이 퍼지자 조종사 대기실의 분위기가 바뀌었습니다. 군산의 8전투비행단에서도 같은 이야기가 돌았습니다. 돌아갈 곳이 어디인지 아무도 확실히 말하지 못했습니다. 연료와 부품은 이미 한국 공군 보급창에서 받아 쓰고 있었고, 정비사들의 가족 상당수는 기지 밖 송탄과 평택에 살고 있었습니다.\n\n"
-     "7공군 사령관은 합동참모본부에 면담을 요청했습니다. 그는 오산의 51전투비행단과 군산의 8전투비행단, F-16 전투기와 A-10 공격기, 그리고 조종사와 정비사 수천 명을 한국군에 넘기겠다고 밝혔습니다. 다만 이 비행기들이 본토의 어느 편 싸움에도 쓰이지 않고 한반도의 하늘을 지키는 데 쓰여야 한다는 조건을 달았습니다.\n\n"
+     "7공군 사령관이자 주한미군 부사령관인 스콧 플로이스 중장은 합동참모본부에 면담을 요청했습니다. 그는 오산의 51전투비행단과 군산의 8전투비행단, F-16 전투기와 A-10 공격기, 그리고 조종사와 정비사 수천 명을 한국군에 넘기겠다고 밝혔습니다. 다만 이 비행기들이 본토의 어느 편 싸움에도 쓰이지 않고 한반도의 하늘을 지키는 데 쓰여야 한다는 조건을 달았습니다.\n\n"
      "활주로와 격납고는 이미 한국 땅에 있습니다. 이제 남은 것은 동체의 표식을 어떻게 할지, 그리고 조종석에 누구를 앉힐지입니다. 결정은 서울의 몫입니다.")
 def eq(f16, a10):
     return ('if = { limit = { has_dlc = "By Blood Alone" } '
@@ -215,3 +215,40 @@ if '# usaf 7464' not in s:
     s = s[:e] + '\t\t\tcountry_event = { id = tfrkphn.7464 days = 10 }\t# usaf 7464' + nl + '\t\t\tcountry_event = { id = tfrkphn.7465 days = 20 }\t# usaf 7465' + nl + s[e:]
     open(p, 'w', encoding='utf-8', newline='').write(s)
 print(len(D64), len(D65))
+
+# 스콧 플로이스 (사용자 2026-12-05 0시 38분 "둘다 넣어"): 주한미군 부사령관 겸 7공군 사령관. 7462 본문에 이름을 넣고, 어느 선택지든 공군 참모 고문으로 들어온다.
+# 한글 표기는 우리 공군의 2022년 「공군을 빛낸 인물」 시상 기사(충청타임즈)를 따른다. 초상화는 사용자 사진을 받기 전까지 빈 그림.
+s = open(R + 'events/TFRKPHN_usaf_events.txt', encoding='utf-8').read()
+REC = 'if = { limit = { NOT = { has_character = KOR_TFRKPHN_scott_pleus } } recruit_character = KOR_TFRKPHN_scott_pleus }'
+for o in ('a', 'b'):
+    a = f'\t\tname = tfrkphn.7462.{o}\n'
+    if a + '\t\t' + REC not in s: s = s.replace(a, a + '\t\t' + REC + '\n', 1)
+open(R + 'events/TFRKPHN_usaf_events.txt', 'w', encoding='utf-8', newline='\n').write(s)
+c = open(R + 'common/characters/TFRKPHN_usaf_characters.txt', encoding='utf-8').read()
+if 'scott_pleus' not in c:
+    c = c.rstrip().rstrip('}') + ('\tKOR_TFRKPHN_scott_pleus = {\n\t\tname = KOR_TFRKPHN_scott_pleus\n'
+        '\t\tportraits = { army = { large = GFX_portrait_TFRKPHN_scott_pleus small = GFX_idea_TFRKPHN_adv_scott_pleus } }\n'
+        '\t\tadvisor = {\n\t\t\tdesc = KOR_TFRKPHN_scott_pleus_desc\n\t\t\tslot = air_chief\n\t\t\tidea_token = TFRKPHN_scott_pleus_air_chief\n'
+        '\t\t\tallowed = { original_tag = KOR }\n\t\t\tcost = 100\n\t\t\ttraits = { air_chief_ground_support_2 }\n\t\t\tai_will_do = { factor = 1 }\n\t\t}\n\t}\n}\n')
+    open(R + 'common/characters/TFRKPHN_usaf_characters.txt', 'w', encoding='utf-8', newline='\n').write(c)
+import os as _os
+for fn, size in (('TFRKPHN_scott_pleus.png', (156, 210)), ('TFRKPHN_adv_scott_pleus.png', (65, 67))):
+    dst = R + 'gfx/leaders/KOR/' + fn
+    src = R + 'tools/usaf/photos/src_pleus.png'
+    if _os.path.exists(src):
+        im = Image.open(src).convert('RGB'); w, h = im.size; tw, th = size
+        if w / h > tw / th: nw = int(h * tw / th); im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
+        else: nh = int(w * th / tw); im = im.crop((0, 0, w, nh))
+        im.resize(size, Image.LANCZOS).save(dst)
+    elif not _os.path.exists(dst):
+        Image.new('RGB', size, (40, 44, 52)).save(dst)
+g = open(R + 'interface/TFRKPHN_usaf.gfx', encoding='utf-8').read()
+if 'scott_pleus' not in g:
+    g = g.rstrip().rstrip('}') + ('\tspriteType = { name = "GFX_portrait_TFRKPHN_scott_pleus" texturefile = "gfx/leaders/KOR/TFRKPHN_scott_pleus.png" }\n'
+                                 '\tspriteType = { name = "GFX_idea_TFRKPHN_adv_scott_pleus" texturefile = "gfx/leaders/KOR/TFRKPHN_adv_scott_pleus.png" }\n}\n')
+    open(R + 'interface/TFRKPHN_usaf.gfx', 'w', encoding='utf-8', newline='\n').write(g)
+PL = ('출생: 미합중국\\n\\n이력: 미합중국 공군 중장\\n스콧 플로이스는 2020년 6월부터 주한미군 부사령관 겸 제7공군 사령관을 맡아 오산에서 한반도의 하늘을 지켰습니다. '
+      '북한의 도발이 이어질 때마다 B-52와 B-1B, F-22 같은 전략 자산의 한반도 전개를 이끌었고, 2022년 대한민국 공군이 뽑은 「공군을 빛낸 인물」 특별 부문에 선정되었습니다.\\n\\n'
+      '본토가 갈라진 뒤 그는 오산과 군산의 비행단을 한국군에 넘기는 협상을 직접 이끌었습니다. 이제 그는 한국 공군의 참모로 같은 활주로를 지킵니다.')
+open(R + 'localisation/korean/TFRKPHN_usaf_l_korean.yml', 'a', encoding='utf-8', newline='\n').write(
+    f' KOR_TFRKPHN_scott_pleus:0 "스콧 플로이스"\n KOR_TFRKPHN_scott_pleus_desc:0 "{PL}"\n TFRKPHN_scott_pleus_air_chief:0 "스콧 플로이스"\n')
