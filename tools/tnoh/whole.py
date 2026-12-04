@@ -159,7 +159,8 @@ wr('common/dynamic_modifiers/TFRKPHN_tnow_dynamic_modifiers.txt', HDR + '''TFRKP
 }
 TFRKPHN_hc_scar = {
 	icon = GFX_idea_TFRKP_placehold_idea
-	remove_trigger = { has_country_flag = TFRKPHN_e21_cho }	# 조원진이 대통령이 되면 사라진다 (2026-12-04 사용자)
+	# 탄핵 뒤 새 대통령이 들어서면 누가 되든 사라진다 (2026-12-04 사용자 "조원진 대통령되면 없애", "다른 사람 당선되도 없애")
+	remove_trigger = { OR = { has_country_flag = TFRKPHN_e21_cho has_country_flag = TFRKPHN_e21_ahn has_country_flag = TFRKPHN_e21_sim_pres has_country_flag = TFRKPHN_woo_pres has_country_flag = TFRKPHN_samkim_kms_pm has_country_flag = TFRKPHN_samkim_kdy_pm has_country_flag = TFRKPHN_samkim_kbg_pm } }
 	stability_factor = -0.03
 	political_power_factor = -0.05
 }
