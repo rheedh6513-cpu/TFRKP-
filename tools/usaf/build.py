@@ -117,3 +117,28 @@ ev = open(R + 'events/TFRKPHN_usaf_events.txt', encoding='utf-8').read()
 ev = ev.replace('id = tfrkphn.7462\n\ttitle = tfrkphn.7462.t\n\tdesc = tfrkphn.7462.d\n\tpicture = GFX_report_event_f35_come', 'id = tfrkphn.7462\n\ttitle = tfrkphn.7462.t\n\tdesc = tfrkphn.7462.d\n\tpicture = GFX_TFRKPHN_usaf_kor')
 ev = ev.replace('id = tfrkphn.7463\n\ttitle = tfrkphn.7463.t\n\tdesc = tfrkphn.7463.d\n\tpicture = GFX_report_event_f35_come', 'id = tfrkphn.7463\n\ttitle = tfrkphn.7463.t\n\tdesc = tfrkphn.7463.d\n\tpicture = GFX_TFRKPHN_usaf_jap')
 open(R + 'events/TFRKPHN_usaf_events.txt', 'w', encoding='utf-8', newline='\n').write(ev)
+
+# 로버트 에이브럼스 (사용자 2026-12-04 23시 53분 "로버트 에이브람스가 한국군 편입 이벤트뜨면 한국 장군으로 들어오게").
+# 본편 korea.192(미 8군 편입)의 after 에서 데려온다. 초상화는 TFR 미국 장군 그림을 그대로 쓴다.
+# 사실(위키백과): 1960년 서독 출생, 1982년 웨스트포인트 졸업(기갑), 크레이턴 에이브럼스 육군참모총장의 아들,
+# 2015~2018 육군 전력사령부 사령관, 2018~2021 주한미군·유엔사·연합사 사령관.
+open(R + 'common/characters/TFRKPHN_usaf_characters.txt', 'w', encoding='utf-8', newline='\n').write(
+    '# [안내] 미 8군 편입 때 한국군에 들어오는 로버트 에이브럼스. tools/usaf/build.py 가 만든다.\ncharacters = {\n'
+    '\tKOR_TFRKPHN_robert_abrams = {\n\t\tname = KOR_TFRKPHN_robert_abrams\n\t\tportraits = { army = { large = GFX_portrait_TFRKPHN_robert_abrams } }\n'
+    '\t\tfield_marshal = { desc = KOR_TFRKPHN_robert_abrams_desc traits = { career_officer armor_officer organizer } skill = 4 attack_skill = 3 defense_skill = 3 planning_skill = 4 logistics_skill = 4 legacy_id = -1 }\n'
+    '\t}\n}\n')
+g = open(R + 'interface/TFRKPHN_usaf.gfx', encoding='utf-8').read()
+if 'robert_abrams' not in g:
+    g = g.rstrip().rstrip('}') + '\tspriteType = { name = "GFX_portrait_TFRKPHN_robert_abrams" texturefile = "gfx/leaders/USA/generals/USA_robert_b_abrams.png" }\n}\n'
+    open(R + 'interface/TFRKPHN_usaf.gfx', 'w', encoding='utf-8', newline='\n').write(g)
+AB = ('출생: 1960년 서독\\n\\n이력: 미합중국 육군 대장\\n로버트 에이브럼스는 1982년 웨스트포인트를 졸업하고 기갑 장교로 임관했습니다. 육군참모총장을 지낸 크레이턴 에이브럼스 장군의 아들입니다. '
+      '2015년부터 2018년까지 육군 전력사령부를 이끌었고, 2018년부터 2021년까지 주한미군 사령관과 유엔군 사령관, 한미연합군 사령관을 겸했습니다.\\n\\n'
+      '본토가 둘로 갈라진 뒤 그는 어느 쪽의 귀환 명령에도 따르지 않았습니다. 8군이 한국군 지휘 아래로 들어가던 날, 그도 한국군 장군의 계급장을 받았습니다.')
+open(R + 'localisation/korean/TFRKPHN_usaf_l_korean.yml', 'a', encoding='utf-8', newline='\n').write(
+    f' KOR_TFRKPHN_robert_abrams:0 "로버트 에이브럼스"\n KOR_TFRKPHN_robert_abrams_desc:0 "{AB}"\n')
+p = R + 'events/TFR_events_KOR.txt'; s = open(p, encoding='utf-8', newline='').read()
+if '# usaf abrams' not in s:
+    i = s.index('# usaf 7462'); e = s.index('\n', i) + 1
+    nl = '\r\n' if s[e - 2] == '\r' else '\n'
+    s = s[:e] + '\t\t\tif = { limit = { NOT = { has_character = KOR_TFRKPHN_robert_abrams } } recruit_character = KOR_TFRKPHN_robert_abrams }\t# usaf abrams' + nl + s[e:]
+    open(p, 'w', encoding='utf-8', newline='').write(s)
