@@ -111,15 +111,7 @@ TFRKPHN_hc_def = {	# TFRKPHN_hc_d 만큼 여당 이탈표를 옮긴다
 	clamp_variable = { var = TFRKPHN_imp_def min = 0 max = 120 }
 	if = { limit = { OR = { has_country_flag = TFRKPHN_imp_on has_country_flag = TFRKPHN_hc_on } } TFRKPHN_imp_refresh = yes }
 }
-TFRKPHN_hc_push = {	# 표결을 TFRKPHN_hc_add 일 늦춘다. 모두 합쳐 60일을 넘지 않는다
-	set_temp_variable = { TFRKPHN_hc_room = 60 }
-	subtract_from_temp_variable = { TFRKPHN_hc_room = TFRKPHN_hc_delay }
-	if = { limit = { check_variable = { TFRKPHN_hc_add > TFRKPHN_hc_room } } set_temp_variable = { TFRKPHN_hc_add = TFRKPHN_hc_room } }
-	if = { limit = { check_variable = { TFRKPHN_hc_add > 0 } }
-		add_to_variable = { TFRKPHN_hc_days = TFRKPHN_hc_add }
-		add_to_variable = { TFRKPHN_hc_delay = TFRKPHN_hc_add }
-	}
-}
+# TFRKPHN_hc_push (표결 늦추기)는 뺐다: 탄핵 초읽기 100일은 절대 늘어나지 않는다 (사용자 2026-12-04 20시 53분 "기간은 절대 못 늘리게")
 TFRKPHN_hc_daily = {
 	# 200석이 넘어 탄핵이 먼저 왔으면 위기를 조용히 닫는다
 	if = { limit = { OR = { has_country_flag = TFRKPHN_imp_ready has_country_flag = TFRKPHN_imp_done } }
