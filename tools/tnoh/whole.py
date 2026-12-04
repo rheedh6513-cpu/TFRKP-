@@ -214,6 +214,7 @@ wr('common/decisions/TFRKPHN_tnow_decisions.txt', D)
 wr('common/decisions/categories/TFRKPHN_tnow_categories.txt', HDR + '''TFRKPHN_hc_category = {
 	icon = generic_political_actions
 	priority = 241
+	scripted_gui = TFRKPHN_hcg_gui
 	allowed = { original_tag = KOR }
 	visible = { has_country_flag = TFRKPHN_hc_on }
 	visible_when_empty = yes

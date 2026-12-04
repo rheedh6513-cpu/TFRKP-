@@ -1,0 +1,38 @@
+# [안내] 백일 위기 탭 그림판. tools/hc_gui/build.py 가 만든다.
+TFRKPHN_hcg_refresh = {
+	set_variable = { TFRKPHN_hcg_rm = KOR_NatAsm_PPP_seats }
+	subtract_from_variable = { TFRKPHN_hcg_rm = TFRKPHN_imp_def }
+	clamp_variable = { var = TFRKPHN_hcg_rm min = 0 max = 300 }
+	set_variable = { TFRKPHN_hcg_dv = KOR_NatAsm_PPP_seats }
+	subtract_from_variable = { TFRKPHN_hcg_dv = TFRKPHN_hcg_rm }
+	set_variable = { TFRKPHN_hcg_c_dp = KOR_NatAsm_DP_seats }
+	set_variable = { TFRKPHN_hcg_c_jp = TFRKPHN_hcg_c_dp }
+	add_to_variable = { TFRKPHN_hcg_c_jp = KOR_NatAsm_JP_seats }
+	set_variable = { TFRKPHN_hcg_c_def = TFRKPHN_hcg_c_jp }
+	add_to_variable = { TFRKPHN_hcg_c_def = TFRKPHN_hcg_dv }
+	set_variable = { TFRKPHN_hcg_c_rem = TFRKPHN_hcg_c_def }
+	add_to_variable = { TFRKPHN_hcg_c_rem = TFRKPHN_hcg_rm }
+	set_variable = { TFRKPHN_hcg_etc = 300 }
+	subtract_from_variable = { TFRKPHN_hcg_etc = TFRKPHN_hcg_c_rem }
+	clamp_variable = { var = TFRKPHN_hcg_etc min = 0 max = 300 }
+	set_variable = { TFRKPHN_hcg_f_dp = TFRKPHN_hcg_c_dp }
+	divide_variable = { TFRKPHN_hcg_f_dp = 5 }
+	round_variable = TFRKPHN_hcg_f_dp
+	clamp_variable = { var = TFRKPHN_hcg_f_dp min = 0 max = 60 }
+	add_to_variable = { TFRKPHN_hcg_f_dp = 1 }
+	set_variable = { TFRKPHN_hcg_f_jp = TFRKPHN_hcg_c_jp }
+	divide_variable = { TFRKPHN_hcg_f_jp = 5 }
+	round_variable = TFRKPHN_hcg_f_jp
+	clamp_variable = { var = TFRKPHN_hcg_f_jp min = 0 max = 60 }
+	add_to_variable = { TFRKPHN_hcg_f_jp = 1 }
+	set_variable = { TFRKPHN_hcg_f_def = TFRKPHN_hcg_c_def }
+	divide_variable = { TFRKPHN_hcg_f_def = 5 }
+	round_variable = TFRKPHN_hcg_f_def
+	clamp_variable = { var = TFRKPHN_hcg_f_def min = 0 max = 60 }
+	add_to_variable = { TFRKPHN_hcg_f_def = 1 }
+	set_variable = { TFRKPHN_hcg_f_rem = TFRKPHN_hcg_c_rem }
+	divide_variable = { TFRKPHN_hcg_f_rem = 5 }
+	round_variable = TFRKPHN_hcg_f_rem
+	clamp_variable = { var = TFRKPHN_hcg_f_rem min = 0 max = 60 }
+	add_to_variable = { TFRKPHN_hcg_f_rem = 1 }
+}

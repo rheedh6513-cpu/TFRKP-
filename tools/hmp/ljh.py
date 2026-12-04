@@ -30,7 +30,7 @@ country_event = {
 		hidden_effect = { set_country_flag = TFRKPHN_ljh_iyh if = { limit = { NOT = { has_idea = TFRKPHN_in_yo_han_HM } } add_ideas = TFRKPHN_in_yo_han_HM } }
 	}
 	option = {	# 사용자 2026-12-04 19시 28분 "그리고 강선영도"
-		name = tfrkphn.7457.d
+		name = tfrkphn.7457.od
 		custom_effect_tooltip = TFRKPHN_ljh_ksy_tt
 		hidden_effect = { set_country_flag = TFRKPHN_ljh_ksy if = { limit = { NOT = { has_idea = TFRKPHN_kang_sun_young_HM } } add_ideas = TFRKPHN_kang_sun_young_HM } }
 	}
@@ -70,7 +70,7 @@ open(R + 'localisation/korean/TFRKPHN_hmp_ljh_l_korean.yml', 'w', encoding='utf-
  ' tfrkphn.7457.a:0 "서류는 노인에게 맡긴다."\n'
  ' tfrkphn.7457.c:0 \"순천의 의사에게 맡긴다.\"\n'
  ' TFRKPHN_ljh_iyh_tt:0 \"§Y인요한§!이 국무총리가 됩니다. 홍문표는 충청에 남아 이정현을 돕습니다.\"\n'
- ' tfrkphn.7457.d:0 \"헬기 사령관에게 맡긴다.\"\n'
+ ' tfrkphn.7457.od:0 \"헬기 사령관에게 맡긴다.\"\n'
  ' TFRKPHN_ljh_ksy_tt:0 \"§Y강선영§!이 국무총리가 됩니다. 군이 정부 한가운데로 들어옵니다. 홍문표는 충청에 남아 이정현을 돕습니다.\"\n'
  ' tfrkphn.7457.e:0 \"민주당의 4성 장군에게 맡긴다.\"\n'
  ' TFRKPHN_ljh_kbj_tt:0 \"§Y김병주§!가 국무총리가 됩니다. 민주당 출신이 정부에 들어와 진영을 넘은 내각이 됩니다. 홍문표는 충청에 남아 이정현을 돕습니다.\"\n'

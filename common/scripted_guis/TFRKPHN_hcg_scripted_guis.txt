@@ -1,0 +1,13 @@
+# [안내] 백일 위기 탭 그림판. tools/hc_gui/build.py 가 만든다.
+scripted_gui = {
+	TFRKPHN_hcg_gui = {
+		context_type = decision_category
+		window_name = "TFRKPHN_hcg_container"
+		properties = {
+			TFRKPHN_hcg_rem = { frame = TFRKPHN_hcg_f_rem }
+			TFRKPHN_hcg_def = { frame = TFRKPHN_hcg_f_def }
+			TFRKPHN_hcg_jp = { frame = TFRKPHN_hcg_f_jp }
+			TFRKPHN_hcg_dp = { frame = TFRKPHN_hcg_f_dp }
+		}
+	}
+}
