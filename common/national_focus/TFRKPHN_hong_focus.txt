@@ -501,7 +501,7 @@ focus_tree = {
 		}
 		relative_position_id = TFRKPHN_hong_b01_01
 		x = 8
-		y = 0
+		y = 7	# b02 갈래와 겹쳐서 아래로 (2026-12-04)
 		bypass = { has_country_flag = TFRKPHN_imp_done }	# 탄핵 가결되면 남은 패전 중점은 건너뛴다 (2026-11-21 20시 05분)
 		cost = 2.25	# 패전 루트 0.75배 (defeat_half.py)
 		ai_will_do = { factor = 1 }
