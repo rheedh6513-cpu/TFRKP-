@@ -5,7 +5,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_retire65_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_retire65 } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_retire65 } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -19,7 +19,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_retire65_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_retire65 } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_retire65 } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -33,7 +33,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_retire65_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_retire65 } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_retire65 } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -47,7 +47,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_hours52_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_hours52 } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_hours52 } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -61,7 +61,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_hours52_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_hours52 } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_hours52 } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -75,7 +75,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_hours52_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_hours52 } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_hours52 } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -89,7 +89,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_minwage_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_minwage } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_minwage } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -103,7 +103,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_minwage_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_minwage } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_minwage } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -117,7 +117,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_minwage_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_minwage } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_minwage } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -131,7 +131,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_yellow_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_yellow } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_yellow } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -145,7 +145,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_yellow_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_yellow } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_yellow } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -159,7 +159,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_yellow_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_yellow } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_yellow } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -173,7 +173,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_regular_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_regular } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_regular } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -187,7 +187,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_regular_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_regular } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_regular } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -201,7 +201,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_regular_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_regular } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_regular } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -215,7 +215,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_under5_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_under5 } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_under5 } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -229,7 +229,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_under5_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_under5 } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_under5 } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -243,7 +243,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_under5_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_under5 } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_under5 } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -257,7 +257,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_safety_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_safety } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_safety } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -271,7 +271,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_safety_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_safety } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_safety } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -285,7 +285,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_safety_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_safety } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_safety } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -299,7 +299,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_boardseat_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_boardseat } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_boardseat } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -313,7 +313,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_boardseat_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_boardseat } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_boardseat } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -327,7 +327,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_boardseat_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_boardseat } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_boardseat } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -341,7 +341,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_insure_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_insure } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_insure } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -355,7 +355,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_insure_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_insure } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_insure } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -369,7 +369,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_insure_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_insure } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_insure } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -383,7 +383,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_platform_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_platform } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_platform } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -397,7 +397,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_platform_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_platform } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_platform } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -411,7 +411,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_platform_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_platform } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_platform } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -425,7 +425,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_lumpwage_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_lumpwage } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_lumpwage } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -439,7 +439,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_lumpwage_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_lumpwage } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_lumpwage } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -453,7 +453,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_lumpwage_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_lumpwage } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_lumpwage } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -467,7 +467,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_public_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_public } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_public } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -481,7 +481,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_public_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_public } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_public } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -495,7 +495,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_public_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_public } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_public } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -509,7 +509,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_jobpay_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_jobpay } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_jobpay } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -523,7 +523,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_jobpay_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_jobpay } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_jobpay } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -537,7 +537,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_jobpay_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_jobpay } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_jobpay } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -551,7 +551,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_flex_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_flex } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_flex } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -565,7 +565,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_flex_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_flex } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_flex } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -579,7 +579,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_flex_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_flex } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_flex } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -593,7 +593,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_dispatch_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_dispatch } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_dispatch } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -607,7 +607,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_dispatch_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_dispatch } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_dispatch } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -621,7 +621,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_dispatch_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_dispatch } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_dispatch } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -635,7 +635,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_dismiss_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_dismiss } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_dismiss } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -649,7 +649,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_dismiss_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_dismiss } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_dismiss } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -663,7 +663,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_dismiss_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_dismiss } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_dismiss } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -677,7 +677,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_wagebysector_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_wagebysector } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_wagebysector } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -691,7 +691,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_wagebysector_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_wagebysector } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_wagebysector } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -705,7 +705,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_wagebysector_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_wagebysector } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_wagebysector } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -719,7 +719,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_safetydelay_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_safetydelay } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_safetydelay } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -733,7 +733,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_safetydelay_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_safetydelay } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_safetydelay } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -747,7 +747,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_safetydelay_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_safetydelay } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_safetydelay } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -761,7 +761,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_replace_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_replace } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_replace } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -775,7 +775,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_replace_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_replace } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_replace } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -789,7 +789,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_replace_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_replace } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_replace } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -803,7 +803,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_unionbook_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_unionbook } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_unionbook } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -817,7 +817,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_unionbook_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_unionbook } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_unionbook } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -831,7 +831,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_unionbook_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_unionbook } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_unionbook } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -845,7 +845,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_hirecredit_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_hirecredit } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_hirecredit } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -859,7 +859,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_hirecredit_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_hirecredit } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_hirecredit } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -873,7 +873,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_hirecredit_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_hirecredit } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_hirecredit } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -887,7 +887,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_reshore_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_reshore } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_reshore } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -901,7 +901,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_reshore_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_reshore } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_reshore } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -915,7 +915,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_reshore_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_reshore } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_reshore } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -929,7 +929,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_foreign_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_foreign } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_foreign } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -943,7 +943,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_foreign_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_foreign } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_foreign } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -957,7 +957,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_foreign_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_foreign } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_foreign } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -971,7 +971,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_benefitcut_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_benefitcut } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_benefitcut } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -985,7 +985,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_benefitcut_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_benefitcut } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_benefitcut } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -999,7 +999,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_benefitcut_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_benefitcut } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_benefitcut } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -1013,7 +1013,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_sandbox_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_sandbox } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_sandbox } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -1027,7 +1027,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_sandbox_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_sandbox } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_sandbox } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -1041,7 +1041,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_sandbox_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_sandbox } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_sandbox } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -1055,7 +1055,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_gwangju_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_gwangju } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_gwangju } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -1069,7 +1069,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_gwangju_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_gwangju } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_gwangju } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -1083,7 +1083,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_gwangju_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_gwangju } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_gwangju } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -1097,7 +1097,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_jobseeker_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_jobseeker } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_jobseeker } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -1111,7 +1111,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_jobseeker_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_jobseeker } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_jobseeker } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -1125,7 +1125,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_jobseeker_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_jobseeker } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_jobseeker } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -1139,7 +1139,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_youthfund_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_youthfund } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_youthfund } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -1153,7 +1153,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_youthfund_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_youthfund } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_youthfund } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -1167,7 +1167,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_youthfund_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_youthfund } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_youthfund } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -1181,7 +1181,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_training_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_training } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_training } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -1195,7 +1195,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_training_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_training } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_training } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -1209,7 +1209,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_training_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_training } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_training } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -1223,7 +1223,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_shipyard_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_shipyard } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_shipyard } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -1237,7 +1237,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_shipyard_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_shipyard } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_shipyard } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -1251,7 +1251,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_shipyard_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_shipyard } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_shipyard } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -1265,7 +1265,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_veteran_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_veteran } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_veteran } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -1279,7 +1279,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_veteran_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_veteran } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_veteran } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -1293,7 +1293,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_veteran_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_veteran } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_veteran } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -1307,7 +1307,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_keepjob_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_keepjob } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_keepjob } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -1321,7 +1321,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_keepjob_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_keepjob } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_keepjob } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -1335,7 +1335,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_keepjob_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_keepjob } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_keepjob } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -1349,7 +1349,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_workstudy_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_done_workstudy } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_done_workstudy } }
 		fire_only_once = yes
 		cost = 25
 		complete_effect = {
@@ -1363,7 +1363,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_workstudy_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_done_workstudy } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_done_workstudy } }
 		fire_only_once = yes
 		cost = 15
 		complete_effect = {
@@ -1377,7 +1377,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_workstudy_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_done_workstudy } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_done_workstudy } }
 		fire_only_once = yes
 		cost = 20
 		complete_effect = {
@@ -1391,7 +1391,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_summit_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } }
 		days_re_enable = 180
 		cost = 50
 		complete_effect = {
@@ -1405,7 +1405,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_pact_h = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2 NOT = { has_country_flag = TFRKPHN_job_pact } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } NOT = { has_country_flag = TFRKPHN_job_pact } }
 		fire_only_once = yes
 		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_job_pact_need check_variable = { TFRKPHN_job_lab > 49 } check_variable = { TFRKPHN_job_biz > 49 } } }
 		cost = 25
@@ -1422,7 +1422,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_summit_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } }
 		days_re_enable = 180
 		cost = 30
 		complete_effect = {
@@ -1436,7 +1436,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_pact_a = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started has_completed_focus = TFRKPHN_lee_in_je_d2b NOT = { has_country_flag = TFRKPHN_job_pact } }
+		visible = { has_country_flag = TFRKPHN_job_started OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } NOT = { has_country_flag = TFRKPHN_job_pact } }
 		fire_only_once = yes
 		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_job_pact_need check_variable = { TFRKPHN_job_lab > 49 } check_variable = { TFRKPHN_job_biz > 49 } } }
 		cost = 15
@@ -1453,7 +1453,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_summit_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } }
 		days_re_enable = 180
 		cost = 40
 		complete_effect = {
@@ -1467,7 +1467,7 @@ TFRKPHN_lee_jobs_category = {
 	TFRKPHN_job_pact_n = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
-		visible = { has_country_flag = TFRKPHN_job_started NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2 } NOT = { has_completed_focus = TFRKPHN_lee_in_je_d2b } NOT = { has_country_flag = TFRKPHN_job_pact } }
+		visible = { has_country_flag = TFRKPHN_job_started NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } NOT = { has_country_flag = TFRKPHN_job_pact } }
 		fire_only_once = yes
 		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_job_pact_need check_variable = { TFRKPHN_job_lab > 49 } check_variable = { TFRKPHN_job_biz > 49 } } }
 		cost = 20

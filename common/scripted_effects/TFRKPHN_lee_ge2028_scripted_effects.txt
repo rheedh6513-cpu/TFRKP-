@@ -6,17 +6,17 @@ TFRKPHN_lge28_run = {
 	else_if = { limit = { has_stability > 0.7 } add_to_variable = { TFRKPHN_lge28 = 12 } }
 	else_if = { limit = { has_stability > 0.5 } add_to_variable = { TFRKPHN_lge28 = 6 } }
 	else_if = { limit = { has_stability < 0.3 } add_to_variable = { TFRKPHN_lge28 = -10 } }
-	if = { limit = { has_completed_focus = TFRKPHN_lee_in_je_a2 } add_to_variable = { TFRKPHN_lge28 = 4 } }
-	if = { limit = { has_completed_focus = TFRKPHN_lee_in_je_a2b } add_to_variable = { TFRKPHN_lge28 = -2 } }
-	if = { limit = { has_completed_focus = TFRKPHN_lee_in_je_a6 } add_to_variable = { TFRKPHN_lge28 = 4 } }
-	if = { limit = { has_completed_focus = TFRKPHN_lee_in_je_b5 } add_to_variable = { TFRKPHN_lge28 = 6 } }
-	if = { limit = { has_completed_focus = TFRKPHN_lee_in_je_d2 } add_to_variable = { TFRKPHN_lge28 = 3 } }
-	if = { limit = { has_completed_focus = TFRKPHN_lee_in_je_d2b } add_to_variable = { TFRKPHN_lge28 = -6 } }
-	if = { limit = { has_completed_focus = TFRKPHN_lee_in_je_d4 } add_to_variable = { TFRKPHN_lge28 = -4 } }
-	if = { limit = { has_completed_focus = TFRKPHN_lee_in_je_e2 } add_to_variable = { TFRKPHN_lge28 = 3 } }
-	if = { limit = { has_completed_focus = TFRKPHN_lee_in_je_e3 } add_to_variable = { TFRKPHN_lge28 = 2 } }
-	if = { limit = { has_completed_focus = TFRKPHN_lee_in_je_e4 } add_to_variable = { TFRKPHN_lge28 = 4 } }
-	if = { limit = { has_completed_focus = TFRKPHN_lee_in_je_h6 } add_to_variable = { TFRKPHN_lge28 = 3 } }
+	if = { limit = { OR = { has_completed_focus = TFRKPHN_lee_in_je_a2 has_completed_focus = TFRKPHN_hmp_a2 } } add_to_variable = { TFRKPHN_lge28 = 4 } }
+	if = { limit = { OR = { has_completed_focus = TFRKPHN_lee_in_je_a2b has_completed_focus = TFRKPHN_hmp_a2b } } add_to_variable = { TFRKPHN_lge28 = -2 } }
+	if = { limit = { OR = { has_completed_focus = TFRKPHN_lee_in_je_a6 has_completed_focus = TFRKPHN_hmp_a6 } } add_to_variable = { TFRKPHN_lge28 = 4 } }
+	if = { limit = { OR = { has_completed_focus = TFRKPHN_lee_in_je_b5 has_completed_focus = TFRKPHN_hmp_b5 } } add_to_variable = { TFRKPHN_lge28 = 6 } }
+	if = { limit = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } add_to_variable = { TFRKPHN_lge28 = 3 } }
+	if = { limit = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } add_to_variable = { TFRKPHN_lge28 = -6 } }
+	if = { limit = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d4 has_completed_focus = TFRKPHN_hmp_d4 } } add_to_variable = { TFRKPHN_lge28 = -4 } }
+	if = { limit = { OR = { has_completed_focus = TFRKPHN_lee_in_je_e2 has_completed_focus = TFRKPHN_hmp_e2 } } add_to_variable = { TFRKPHN_lge28 = 3 } }
+	if = { limit = { OR = { has_completed_focus = TFRKPHN_lee_in_je_e3 has_completed_focus = TFRKPHN_hmp_e3 } } add_to_variable = { TFRKPHN_lge28 = 2 } }
+	if = { limit = { OR = { has_completed_focus = TFRKPHN_lee_in_je_e4 has_completed_focus = TFRKPHN_hmp_e4 } } add_to_variable = { TFRKPHN_lge28 = 4 } }
+	if = { limit = { OR = { has_completed_focus = TFRKPHN_lee_in_je_h6 has_completed_focus = TFRKPHN_hmp_h6 } } add_to_variable = { TFRKPHN_lge28 = 3 } }
 	add_to_variable = { TFRKPHN_lge28 = TFRKPHN_lge28_bonus }
 	clamp_variable = { var = TFRKPHN_lge28 min = 110 max = 210 }
 	set_variable = { KOR_NatAsm_PPP_seats = TFRKPHN_lge28 }

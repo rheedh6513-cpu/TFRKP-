@@ -122,21 +122,21 @@ country_event = {
 # 중점 「책임총리제」나 「강력한 리더십」 이틀 뒤: 어느 쪽을 골랐느냐에 따라 글이 다르다
 country_event = {
 	id = tfrkphn.502
-	title = { text = tfrkphn.502.t_pm trigger = { has_completed_focus = TFRKPHN_lee_in_je_a2 } }
-	title = { text = tfrkphn.502.t_st trigger = { NOT = { has_completed_focus = TFRKPHN_lee_in_je_a2 } } }
-	desc = { text = tfrkphn.502.d_pm trigger = { has_completed_focus = TFRKPHN_lee_in_je_a2 } }
-	desc = { text = tfrkphn.502.d_st trigger = { NOT = { has_completed_focus = TFRKPHN_lee_in_je_a2 } } }
+	title = { text = tfrkphn.502.t_pm trigger = { OR = { has_completed_focus = TFRKPHN_lee_in_je_a2 has_completed_focus = TFRKPHN_hmp_a2 } } }
+	title = { text = tfrkphn.502.t_st trigger = { NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_a2 has_completed_focus = TFRKPHN_hmp_a2 } } } }
+	desc = { text = tfrkphn.502.d_pm trigger = { OR = { has_completed_focus = TFRKPHN_lee_in_je_a2 has_completed_focus = TFRKPHN_hmp_a2 } } }
+	desc = { text = tfrkphn.502.d_st trigger = { NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_a2 has_completed_focus = TFRKPHN_hmp_a2 } } } }
 	picture = GFX_TFRKPHN_hong_neutral
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
 		name = tfrkphn.502.a_pm
-		trigger = { has_completed_focus = TFRKPHN_lee_in_je_a2 }
+		trigger = { OR = { has_completed_focus = TFRKPHN_lee_in_je_a2 has_completed_focus = TFRKPHN_hmp_a2 } }
 		add_political_power = 10
 	}
 	option = {
 		name = tfrkphn.502.a_st
-		trigger = { NOT = { has_completed_focus = TFRKPHN_lee_in_je_a2 } }
+		trigger = { NOT = { OR = { has_completed_focus = TFRKPHN_lee_in_je_a2 has_completed_focus = TFRKPHN_hmp_a2 } } }
 		add_political_power = 10
 	}
 }

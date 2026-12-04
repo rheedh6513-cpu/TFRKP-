@@ -1,0 +1,1046 @@
+# [안내] 홍문표 트리 (tools/hmp/tree.py 가 이인제 트리를 베껴 만든다. 직접 고치지 말고 이인제 트리를 고친 뒤 다시 돌린다). 원래 설명: 2027 대선 후임 이인제 트리 (38개 중점, 35일 기준 약 3년 7개월).
+# [안내] 수정 방법: 모드 폴더의 TUTORIAL_KO.md 7~9장 참고. 새 이름에는 TFRKPHN_ 접두어를 붙이세요.
+# 근거: 1993 노동부 장관(무노동 부분임금, 고용보험), 1997 대선 공약, 2007 대선 공약, 2015 노동시장선진화특위, 2017 출마선언과 경선 토론, 2018 충남지사 공약을 TFR 세계관(미국 붕괴, 양안전쟁 승전, PDTO)에 맞게 옮김. 「한라에서」를 완료하면 결정 「김정은 참수 준비」(TFRKPHN_lee_north_decisions.txt)가 열리고, 준비 100% 뒤 「백두를 보네」를 완료하면 김정은 암살 뉴스와 북한 3분할 내전(tfrkphn.250 →7일 뒤 tfrkphn.254)이 이어진다.
+focus_tree = {
+	id = TFRKPHN_hmp_tree
+
+	country = {
+		factor = 0
+	}
+	default = no
+
+	continuous_focus_position = { x = 50 y = 1170 }
+
+	focus = {
+		id = TFRKPHN_hmp_b01_01
+		icon = GFX_goal_generic_political_pressure
+		x = 16
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			hidden_effect = { country_event = { id = tfrkphn.576 days = 6 } }	# 오세훈 이야기 (oh_lee_build.py)
+			add_political_power = 50	# 버프 (buff_build.py)
+			country_event = { id = tfrkphn.860 }
+			TFRKPHN_lee_gov_init = yes
+			TFRKPHN_lee_cabinet_appoint = yes	# 이인제 정부 장관 여섯 명 임명
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_a1
+		icon = GFX_goal_generic_national_unity
+		x = 0
+		y = 1
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_b01_01 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_political_power = 50	# 버프 (buff_build.py)
+			country_event = { id = tfrkphn.861 }
+			custom_effect_tooltip = TFRKPHN_dept_start_tt	# 임기를 함께하는 내각 탭과 국무회의가 열린다
+			add_stability = 0.04
+			add_popularity = { ideology = conservative popularity = 0.03 }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_a2
+		icon = GFX_goal_generic_political_pressure
+		x = 0
+		y = 2
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_a1 }
+		mutually_exclusive = { focus = TFRKPHN_hmp_a2b }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			hidden_effect = { country_event = { id = tfrkphn.581 days = 4 } }	# 야당의 얼굴 (opp_lee_build.py)
+			add_to_variable = { TFRKPHN_lee_stab = 0.02 } add_political_power = 50 TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_a2_tt	# 버프 (buff_build.py)
+			hidden_effect = { country_event = { id = tfrkphn.502 days = 2 } }	# 홍준표 이야기 (hong_build.py)
+			country_event = { id = tfrkphn.863 }
+			add_to_variable = { TFRKPHN_lee_stab = 0.03 }
+			TFRKPHN_lee_gov_init = yes
+			custom_effect_tooltip = TFRKPHN_lee_tt_stab3
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_a2b
+		icon = GFX_goal_generic_political_pressure
+		x = 2
+		y = 2
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_a1 }
+		mutually_exclusive = { focus = TFRKPHN_hmp_a2 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_to_variable = { TFRKPHN_lee_pp = 0.05 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_a2b_tt	# 버프 (buff_build.py)
+			hidden_effect = { country_event = { id = tfrkphn.502 days = 2 } }	# 홍준표 이야기 (hong_build.py)
+			country_event = { id = tfrkphn.864 }
+			add_to_variable = { TFRKPHN_lee_pp = 0.05 }
+			TFRKPHN_lee_gov_init = yes
+			custom_effect_tooltip = TFRKPHN_lee_tt_pp5
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_a3
+		icon = GFX_goal_generic_political_pressure
+		x = 0
+		y = 3
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_a2 focus = TFRKPHN_hmp_a2b }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_stability = 0.02	# 버프 (buff_build.py)
+			country_event = { id = tfrkphn.865 }
+			add_to_variable = { TFRKPHN_lee_pp = 0.05 }
+			TFRKPHN_lee_gov_init = yes
+			custom_effect_tooltip = TFRKPHN_lee_tt_pp5
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_a4
+		icon = GFX_goal_generic_propaganda
+		x = 0
+		y = 4
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_a3 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			hidden_effect = { country_event = { id = tfrkphn.590 days = 35 } }	# 정청래 이야기 (jcr_build.py)
+			hidden_effect = { country_event = { id = tfrkphn.588 days = 5 } }	# 정청래 이야기 (jcr_build.py)
+			add_to_variable = { TFRKPHN_lee_pp = 0.03 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_a4_tt	# 버프 (buff_build.py)
+			country_event = { id = tfrkphn.521 }	# 김영삼, 김대중, 김종필 세 편 (threekims_build.py)
+			add_political_power = 75
+			add_stability = 0.02
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_a4b
+		icon = GFX_goal_generic_political_pressure
+		x = 2
+		y = 4
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_a3 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_political_power = 50 add_to_variable = { TFRKPHN_lee_stab = 0.02 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_a4b_tt	# 버프 (buff_build.py)
+			country_event = { id = tfrkphn.518 }	# 서명하지 않은 명령서 (lawexec_build.py)
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_a5
+		icon = GFX_goal_generic_trade
+		x = 0
+		y = 5
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_a4 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_stability = 0.02 add_to_variable = { TFRKPHN_lee_biz = 0.02 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_a5_tt	# 버프 (buff_build.py)
+			country_event = { id = tfrkphn.924 }	# 입찰 설명회, 돈이 흐르는 길목 (jk_build.py)
+			custom_effect_tooltip = TFRKPHN_jk_inv_tt	# 정경유착 수사 비용과 대기가 줄어든다
+			add_political_power = 50
+			add_to_variable = { TFRKPHN_lee_ind = 0.03 }
+			TFRKPHN_lee_gov_init = yes
+			custom_effect_tooltip = TFRKPHN_lee_tt_ind3
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_a6
+		icon = GFX_goal_generic_trade
+		x = 0
+		y = 6
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_a5 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_political_power = 50 add_to_variable = { TFRKPHN_lee_incg = 0.005 } add_to_variable = { TFRKPHN_lee_infl = -0.001 } if = { limit = { check_variable = { debt_var > 10 } } set_temp_variable = { var = debt_var_temp value = -10 } add_debt_with_inflation = yes } custom_effect_tooltip = TFRKPHN_buff_debt10_tt TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_a6_tt	# 버프 (buff_build.py)
+			add_stability = 0.03
+			add_to_variable = { TFRKPHN_lee_cg = -0.02 }
+			TFRKPHN_wd_start = yes	# 전쟁 국채 상환 탭 (debt_build.py)
+			TFRKPHN_wd_inherit = yes	# 홍준표 정부의 선택에 따라 국채 크기를 고친다 (oh_victory_build.py)
+			TFRKPHN_lee_gov_init = yes
+			custom_effect_tooltip = TFRKPHN_lee_tt_cg2
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_b1
+		icon = GFX_goal_generic_propaganda
+		x = 6
+		y = 1
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_b01_01 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_to_variable = { TFRKPHN_lee_res = 0.03 } add_to_variable = { TFRKPHN_lee_pers = 0.01 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_b1_tt	# 버프 (buff_build.py)
+			country_event = { id = tfrkphn.862 }
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_b2
+		icon = GFX_goal_generic_political_pressure
+		x = 6
+		y = 2
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_b1 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_to_variable = { TFRKPHN_lee_cg = -0.01 } add_to_variable = { TFRKPHN_lee_pers = 0.01 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_b2_tt	# 버프 (buff_build.py)
+			hidden_effect = { country_event = { id = tfrkphn.477 } }
+			hidden_effect = { country_event = { id = tfrkphn.876 days = 1 } }	# 이야기 「민주노총 조합원이 이인제를 찍은 까닭」. 불러 주는 곳이 없었다 (2026-12-02 고침)
+			hidden_effect = { country_event = { id = tfrkphn.276 days = 3 } }
+			# 일자리 대타협 탭의 일자리 수가 오른다
+			custom_effect_tooltip = TFRKPHN_job_focus_5_tt
+			custom_effect_tooltip = TFRKPHN_job_focus_lab_tt
+			hidden_effect = { TFRKPHN_job_start = yes add_to_variable = { TFRKPHN_job_n = 5 } add_to_variable = { TFRKPHN_job_lab = 5 } TFRKPHN_job_update = yes }
+			add_to_variable = { TFRKPHN_lee_pp = 0.05 }
+			TFRKPHN_lee_gov_init = yes
+			custom_effect_tooltip = TFRKPHN_lee_tt_pp5
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_b3
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 10
+		y = 2
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_b1 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_to_variable = { TFRKPHN_lee_ind = 0.02 } add_to_variable = { TFRKPHN_lee_biz = 0.03 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_b3_tt	# 버프 (buff_build.py)
+			custom_effect_tooltip = TFRKPHN_ut_focus_tt
+			hidden_effect = { set_country_flag = TFRKPHN_ut_on set_country_flag = { flag = TFRKPHN_ut_cd days = 10 value = 1 } }
+			hidden_effect = { country_event = { id = tfrkphn.480 } }
+			# 일자리 대타협 탭의 일자리 수가 오른다
+			custom_effect_tooltip = TFRKPHN_job_focus_5_tt
+			custom_effect_tooltip = TFRKPHN_job_focus_biz_tt
+			hidden_effect = { TFRKPHN_job_start = yes add_to_variable = { TFRKPHN_job_n = 5 } add_to_variable = { TFRKPHN_job_biz = 5 } TFRKPHN_job_update = yes }
+			add_to_variable = { TFRKPHN_lee_build = 0.05 }
+			TFRKPHN_lee_gov_init = yes
+			custom_effect_tooltip = TFRKPHN_lee_tt_build5
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_b5
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 6
+		y = 3
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_b2 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_to_variable = { TFRKPHN_lee_cg = -0.02 } add_to_variable = { TFRKPHN_lee_pers = 0.02 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_b5_tt	# 버프 (buff_build.py)
+			hidden_effect = { country_event = { id = tfrkphn.478 } }
+			# 일자리 대타협 탭의 일자리 수가 오른다
+			custom_effect_tooltip = TFRKPHN_job_focus_10_tt
+			custom_effect_tooltip = TFRKPHN_job_focus_lab_tt
+			hidden_effect = { TFRKPHN_job_start = yes add_to_variable = { TFRKPHN_job_n = 10 } add_to_variable = { TFRKPHN_job_lab = 5 } TFRKPHN_job_update = yes }
+			add_to_variable = { TFRKPHN_lee_cg = -0.03 }
+			TFRKPHN_lee_gov_init = yes
+			random_owned_controlled_state = { limit = { is_core_of = ROOT } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			custom_effect_tooltip = TFRKPHN_lee_tt_jobs
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_b6
+		icon = GFX_goal_generic_scientific_exchange
+		x = 10
+		y = 3
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_b3 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_to_variable = { TFRKPHN_lee_res = 0.03 } add_to_variable = { TFRKPHN_lee_biz = 0.02 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_b6_tt	# 버프 (buff_build.py)
+			hidden_effect = { country_event = { id = tfrkphn.481 } }
+			# 일자리 대타협 탭의 일자리 수가 오른다
+			custom_effect_tooltip = TFRKPHN_job_focus_5_tt
+			custom_effect_tooltip = TFRKPHN_job_focus_biz_tt
+			hidden_effect = { TFRKPHN_job_start = yes add_to_variable = { TFRKPHN_job_n = 5 } add_to_variable = { TFRKPHN_job_biz = 5 } TFRKPHN_job_update = yes }
+			set_temp_variable = { industrial_development_var_temp = 0.1 }
+			add_industrial_development = yes
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_b7
+		icon = GFX_goal_generic_consumer_goods
+		x = 6
+		y = 4
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_b5 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			hidden_effect = { country_event = { id = tfrkphn.580 days = 3 } }	# 야당의 얼굴 (opp_lee_build.py)
+			add_stability = 0.02 add_to_variable = { TFRKPHN_lee_pers = 0.01 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_b7_tt	# 버프 (buff_build.py)
+			hidden_effect = { country_event = { id = tfrkphn.479 } }
+			# 일자리 대타협 탭의 일자리 수가 오른다
+			custom_effect_tooltip = TFRKPHN_job_focus_5_tt
+			custom_effect_tooltip = TFRKPHN_job_focus_lab_tt
+			hidden_effect = { TFRKPHN_job_start = yes add_to_variable = { TFRKPHN_job_n = 5 } add_to_variable = { TFRKPHN_job_lab = 5 } TFRKPHN_job_update = yes }
+			set_temp_variable = { society_development_var_temp = 0.1 }
+			add_society_development = yes
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_b4
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 10
+		y = 4
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_b6 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_to_variable = { TFRKPHN_lee_build = 0.03 } add_to_variable = { TFRKPHN_lee_biz = 0.02 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_b4_tt	# 버프 (buff_build.py)
+			# 일자리 대타협 탭의 일자리 수가 오른다
+			custom_effect_tooltip = TFRKPHN_job_focus_5_tt
+			custom_effect_tooltip = TFRKPHN_job_focus_biz_tt
+			hidden_effect = { TFRKPHN_job_start = yes add_to_variable = { TFRKPHN_job_n = 5 } add_to_variable = { TFRKPHN_job_biz = 5 } TFRKPHN_job_update = yes }
+			random_owned_controlled_state = { limit = { is_core_of = ROOT NOT = { is_capital = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			custom_effect_tooltip = TFRKPHN_lee_tt_civ2
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_c1
+		icon = GFX_goal_generic_military_sphere
+		x = 16
+		y = 1
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_b01_01 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_political_power = 50	# 버프 (buff_build.py)
+			add_war_support = 0.03
+			custom_effect_tooltip = TFRKPHN_nk_open_tt
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_c2
+		icon = GFX_goal_generic_propaganda
+		x = 14
+		y = 2
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_c1 }
+		mutually_exclusive = { focus = TFRKPHN_hmp_c3 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_stability = 0.02	# 버프 (buff_build.py)
+			custom_effect_tooltip = TFRKPHN_c2_nk_tt
+			hidden_effect = { if = { limit = { NOT = { has_country_flag = TFRKPHN_kju_op_done } } TFRKPHN_nk_start = yes TFRKPHN_nk_all_m_5 = yes TFRKPHN_nk_all_m_5 = yes } }
+			hidden_effect = { country_event = { id = tfrkphn.504 days = 2 } }	# 홍준표 이야기 (hong_build.py)
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_c3
+		icon = GFX_goal_generic_propaganda
+		x = 18
+		y = 2
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_c1 }
+		mutually_exclusive = { focus = TFRKPHN_hmp_c2 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_to_variable = { TFRKPHN_lee_war = 0.03 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_c3_tt	# 버프 (buff_build.py)
+			custom_effect_tooltip = TFRKPHN_c3_nk_tt
+			hidden_effect = { country_event = { id = tfrkphn.505 } if = { limit = { NOT = { has_country_flag = TFRKPHN_kju_op_done } } TFRKPHN_nk_start = yes TFRKPHN_nk_all_d_5 = yes TFRKPHN_nk_all_d_5 = yes } }
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_c5
+		icon = GFX_goal_generic_national_unity
+		x = 14
+		y = 3
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_c2 focus = TFRKPHN_hmp_c3 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_political_power = 50 add_to_variable = { TFRKPHN_lee_stab = 0.02 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_c5_tt	# 버프 (buff_build.py)
+			country_event = { id = tfrkphn.536 }	# 탈북민 정착 지원 (settle_build.py)
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_c6
+		icon = GFX_goal_support_democracy
+		x = 18
+		y = 3
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_c2 focus = TFRKPHN_hmp_c3 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_stability = 0.02	# 버프 (buff_build.py)
+			country_event = { id = tfrkphn.535 }	# 북한인권재단 출범 (nkhr_build.py)
+			add_political_power = 50
+			add_war_support = 0.02
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_c7
+		icon = GFX_goal_generic_major_alliance
+		x = 16
+		y = 4
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_c5 }
+		prerequisite = { focus = TFRKPHN_hmp_c6 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_to_variable = { TFRKPHN_lee_pp = 0.03 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_c7_tt	# 버프 (buff_build.py)
+			hidden_effect = { country_event = { id = tfrkphn.506 } }
+			add_political_power = 75
+			JAP = { add_opinion_modifier = { target = ROOT modifier = TFRKPHN_lee_alliance } }
+			ROOT = { add_opinion_modifier = { target = JAP modifier = TFRKPHN_lee_alliance } }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_c8
+		icon = GFX_goal_generic_trade
+		x = 16
+		y = 5
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_c7 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_to_variable = { TFRKPHN_lee_build = 0.05 } add_to_variable = { TFRKPHN_lee_biz = 0.02 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_c8_tt	# 버프 (buff_build.py)
+			hidden_effect = { country_event = { id = tfrkphn.507 } }
+			set_temp_variable = { var = income_var_temp value = -10 }
+			add_income = yes
+			add_political_power = 50
+			add_to_variable = { TFRKPHN_lee_army = 0.05 }
+			TFRKPHN_lee_gov_init = yes
+			custom_effect_tooltip = TFRKPHN_lee_tt_army5
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_c4
+		icon = GFX_goal_generic_national_unity
+		x = 16
+		y = 6
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_c8 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			hidden_effect = { country_event = { id = tfrkphn.579 days = 4 } }	# 오세훈 이야기 (oh_lee_build.py)
+			add_to_variable = { TFRKPHN_lee_ind = 0.03 } add_to_variable = { TFRKPHN_lee_incg = 0.01 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_c4_tt	# 버프 (buff_build.py)
+			country_event = { id = tfrkphn.552 }	# 통일은 경제다 (wel_build.py)
+			add_war_support = 0.05
+			add_to_variable = { TFRKPHN_lee_war = 0.10 }
+			TFRKPHN_lee_gov_init = yes
+			custom_effect_tooltip = TFRKPHN_lee_tt_war10
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_d1
+		icon = GFX_goal_generic_political_pressure
+		x = 22
+		y = 1
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_b01_01 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_political_power = 75	# 버프 (buff_build.py)
+			country_event = { id = tfrkphn.537 }	# 누군가는 해야 할 일 (d1_build.py)
+			add_popularity = { ideology = conservative popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_d2
+		icon = GFX_goal_generic_trade
+		x = 22
+		y = 2
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_d1 }
+		mutually_exclusive = { focus = TFRKPHN_hmp_d2b }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_to_variable = { TFRKPHN_lee_eff = 0.03 } add_to_variable = { TFRKPHN_lee_pers = 0.02 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_d2_tt	# 버프 (buff_build.py)
+			country_event = { id = tfrkphn.938 }	# 하르츠 개혁 (d2_build.py)
+			add_stability = 0.05
+			add_to_variable = { TFRKPHN_lee_cg = -0.02 }
+			TFRKPHN_lee_gov_init = yes
+			custom_effect_tooltip = TFRKPHN_lee_tt_cg2
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_d2b
+		icon = GFX_goal_generic_political_pressure
+		x = 24
+		y = 2
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_d1 }
+		mutually_exclusive = { focus = TFRKPHN_hmp_d2 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_political_power = 75 add_to_variable = { TFRKPHN_lee_incg = 0.005 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_d2b_tt	# 버프 (buff_build.py)
+			country_event = { id = tfrkphn.939 }	# 국회 입법으로 돌파 (d2b_build.py)
+			add_to_variable = { TFRKPHN_lee_pp = 0.10 }
+			TFRKPHN_lee_gov_init = yes
+			add_stability = -0.02
+			custom_effect_tooltip = TFRKPHN_lee_tt_pp10
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_d3
+		icon = GFX_goal_generic_production
+		x = 22
+		y = 3
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_d2 focus = TFRKPHN_hmp_d2b }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_to_variable = { TFRKPHN_lee_ind = 0.02 } add_to_variable = { TFRKPHN_lee_pers = 0.01 } add_to_variable = { TFRKPHN_lee_incg = 0.005 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_d3_tt	# 버프 (buff_build.py)
+			country_event = { id = tfrkphn.940 }	# 정년 연장과 임금체계 개편 (d3_build.py)
+			add_to_variable = { TFRKPHN_lee_eff = 0.05 }
+			TFRKPHN_lee_gov_init = yes
+			custom_effect_tooltip = TFRKPHN_lee_tt_eff5
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_d4
+		icon = GFX_goal_generic_production
+		x = 22
+		y = 4
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_d3 }
+		mutually_exclusive = { focus = TFRKPHN_hmp_d4b }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_to_variable = { TFRKPHN_lee_eff = 0.03 } add_to_variable = { TFRKPHN_lee_biz = 0.02 } add_to_variable = { TFRKPHN_lee_infl = -0.001 } if = { limit = { check_variable = { debt_var > 10 } } set_temp_variable = { var = debt_var_temp value = -10 } add_debt_with_inflation = yes } custom_effect_tooltip = TFRKPHN_buff_debt10_tt TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_d4_tt	# 버프 (buff_build.py)
+			country_event = { id = tfrkphn.541 }	# 생산성만큼의 임금 (d4_build.py)
+			add_to_variable = { TFRKPHN_lee_ind = 0.05 }
+			TFRKPHN_lee_gov_init = yes
+			add_stability = -0.02
+			custom_effect_tooltip = TFRKPHN_lee_tt_ind5
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_d4b
+		icon = GFX_goal_generic_consumer_goods
+		x = 24
+		y = 4
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_d3 }
+		mutually_exclusive = { focus = TFRKPHN_hmp_d4 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_to_variable = { TFRKPHN_lee_stab = 0.03 } add_political_power = 50 add_to_variable = { TFRKPHN_lee_pers = 0.01 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_d4b_tt	# 버프 (buff_build.py)
+			country_event = { id = tfrkphn.942 }	# 무노동 부분임금 (d4b_build.py)
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_e1
+		icon = GFX_goal_generic_political_pressure
+		x = 28
+		y = 1
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_b01_01 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			hidden_effect = { country_event = { id = tfrkphn.578 days = 3 } }	# 오세훈 이야기 (oh_lee_build.py)
+			add_stability = 0.02 add_to_variable = { TFRKPHN_lee_biz = 0.02 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_e1_tt	# 버프 (buff_build.py)
+			custom_effect_tooltip = TFRKPHN_chb_focus_tt
+			hidden_effect = { country_event = { id = tfrkphn.466 } }
+			add_political_power = 50
+			add_to_variable = { TFRKPHN_lee_ind = 0.03 }
+			TFRKPHN_lee_gov_init = yes
+			custom_effect_tooltip = TFRKPHN_lee_tt_ind3
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_e2
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 28
+		y = 2
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_e1 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_political_power = 50 add_to_variable = { TFRKPHN_lee_pers = 0.01 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_e2_tt	# 버프 (buff_build.py)
+			country_event = { id = tfrkphn.553 }	# 가진 만큼의 지분 (wel_build.py)
+			add_to_variable = { TFRKPHN_lee_build = 0.05 }
+			TFRKPHN_lee_gov_init = yes
+			custom_effect_tooltip = TFRKPHN_lee_tt_build5
+			custom_effect_tooltip = TFRKPHN_lee_tt_birth10
+			hidden_effect = {	# KP 효과는 10, 20... 에 딱 닿을 때만 국민정신을 바꾸므로 1씩 열 번 올린다
+				for_loop_effect = {
+					start = 0 end = 10 compare = less_than add = 1 value = TFRKPHN_i
+					if = { limit = { check_variable = { KOR_korea_no_sex_var < 50 } } set_temp_variable = { KOR_korea_no_sex_var_temp = 1 } KOR_aging_population_check_up_effect = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_e3
+		icon = GFX_goal_generic_consumer_goods
+		x = 28
+		y = 3
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_e2 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_to_variable = { TFRKPHN_lee_eff = 0.03 } add_to_variable = { TFRKPHN_lee_pers = 0.02 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_e3_tt	# 버프 (buff_build.py)
+			country_event = { id = tfrkphn.554 }	# 일하는 어머니 (wel_build.py)
+			set_temp_variable = { society_development_var_temp = 0.1 }
+			add_society_development = yes
+			custom_effect_tooltip = TFRKPHN_lee_tt_birth10
+			hidden_effect = {	# KP 효과는 10, 20... 에 딱 닿을 때만 국민정신을 바꾸므로 1씩 열 번 올린다
+				for_loop_effect = {
+					start = 0 end = 10 compare = less_than add = 1 value = TFRKPHN_i
+					if = { limit = { check_variable = { KOR_korea_no_sex_var < 50 } } set_temp_variable = { KOR_korea_no_sex_var_temp = 1 } KOR_aging_population_check_up_effect = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_e4
+		icon = GFX_goal_generic_national_unity
+		x = 28
+		y = 4
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_e3 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_political_power = 50 add_to_variable = { TFRKPHN_lee_stab = 0.02 } add_to_variable = { TFRKPHN_lee_pers = 0.01 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_e4_tt	# 버프 (buff_build.py)
+			country_event = { id = tfrkphn.555 }	# 카드 한 장 (wel_build.py)
+			add_stability = 0.04
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_h1
+		icon = GFX_goal_generic_army_doctrines
+		x = 32
+		y = 1
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_b01_01 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			TFRKPHN_pdto_sure = yes	# PDTO 확정 가입 (gaw_sure.py)
+			TFRKPHN_lij_tire_focus = yes
+			add_to_variable = { TFRKPHN_lee_army = 0.03 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_h1_tt	# 버프 (buff_build.py)
+			country_event = { id = tfrkphn.547 }	# 외정은 대통령이 (sec_build.py)
+			TFRKPHN_mil_start = yes	# 전후 군 재편: 탭 열기 (mil_build.py)
+			add_command_power = 30
+			army_experience = 20
+			custom_effect_tooltip = TFRKPHN_bj_open_tt
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_h2
+		icon = GFX_goal_generic_national_unity
+		x = 32
+		y = 2
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_h1 }
+		mutually_exclusive = { focus = TFRKPHN_hmp_h2b }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			hidden_effect = { country_event = { id = tfrkphn.577 days = 4 } }	# 오세훈 이야기 (oh_lee_build.py)
+			add_to_variable = { TFRKPHN_lee_stab = 0.02 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_h2_tt	# 버프 (buff_build.py)
+			TFRKPHN_mil_pick_h2 = yes	# 전후 군 재편: 핵 없는 한반도 (mil_build.py)
+			hidden_effect = { country_event = { id = tfrkphn.501 days = 2 } }	# 홍준표 이야기 (hong_build.py)
+			add_stability = 0.03
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_h2b
+		icon = GFX_focus_TFRKPHN_lij_nuke_inherit
+		x = 34
+		y = 2
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_h1 }
+		mutually_exclusive = { focus = TFRKPHN_hmp_h2 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			hidden_effect = { country_event = { id = tfrkphn.577 days = 4 } }	# 오세훈 이야기 (oh_lee_build.py)
+			add_to_variable = { TFRKPHN_lee_war = 0.05 } add_command_power = 30 TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_h2b_tt	# 버프 (buff_build.py)
+			country_event = { id = tfrkphn.548 }	# 반대 팻말 (sec_build.py)
+			TFRKPHN_mil_pick_h2b = yes	# 전후 군 재편: 물려받은 핵억지 (mil_build.py)
+			JAP = { add_opinion_modifier = { target = ROOT modifier = TFRKPHN_lee_alliance } }
+			ROOT = { add_opinion_modifier = { target = JAP modifier = TFRKPHN_lee_alliance } }
+			add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_h3
+		icon = GFX_goal_generic_secret_weapon
+		x = 32
+		y = 3
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_h2 focus = TFRKPHN_hmp_h2b }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			army_experience = 30 air_experience = 30	# 버프 (buff_build.py)
+			country_event = { id = tfrkphn.549 }	# 최소한의 대응조치 (sec_build.py)
+			add_war_support = 0.03
+			add_to_variable = { TFRKPHN_lee_war = 0.05 }
+			TFRKPHN_lee_gov_init = yes
+			custom_effect_tooltip = TFRKPHN_lee_tt_war5
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_h4
+		icon = GFX_goal_generic_army_doctrines
+		x = 32
+		y = 4
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_h3 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			hidden_effect = { country_event = { id = tfrkphn.582 days = 3 } }	# 야당의 얼굴 (opp_lee_build.py)
+			add_to_variable = { TFRKPHN_lee_army = 0.03 } navy_experience = 30 TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_h4_tt	# 버프 (buff_build.py)
+			country_event = { id = tfrkphn.550 }	# 국방개혁 (sec_build.py)
+			army_experience = 50
+			add_to_variable = { TFRKPHN_lee_army = 0.05 }
+			TFRKPHN_lee_gov_init = yes
+			custom_effect_tooltip = TFRKPHN_lee_tt_army5
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_h5
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		x = 32
+		y = 5
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_h4 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_to_variable = { TFRKPHN_lee_army = 0.05 } add_command_power = 50 TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_h5_tt	# 버프 (buff_build.py)
+			country_event = { id = tfrkphn.551 }	# 통일 뒤의 군대 (sec_build.py)
+			set_temp_variable = { military_development_var_temp = 0.1 }
+			add_military_development = yes
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_h6
+		icon = GFX_goal_generic_national_unity
+		x = 32
+		y = 6
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_h5 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_political_power = 75 add_to_variable = { TFRKPHN_lee_war = 0.03 } TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_h6_tt	# 버프 (buff_build.py)
+			hidden_effect = { country_event = { id = tfrkphn.503 days = 2 } }	# 홍준표 이야기 (hong_build.py)
+			add_war_support = 0.05
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_fin
+		icon = GFX_goal_generic_national_unity
+		x = 16
+		y = 7
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_a6 }
+		prerequisite = { focus = TFRKPHN_hmp_a4b }
+		prerequisite = { focus = TFRKPHN_hmp_b7 }
+		prerequisite = { focus = TFRKPHN_hmp_b4 }
+		prerequisite = { focus = TFRKPHN_hmp_c4 }
+		prerequisite = { focus = TFRKPHN_hmp_d4 focus = TFRKPHN_hmp_d4b }
+		prerequisite = { focus = TFRKPHN_hmp_e4 }
+		prerequisite = { focus = TFRKPHN_hmp_h6 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			add_to_variable = { TFRKPHN_lee_pp = 0.05 } add_to_variable = { TFRKPHN_lee_stab = 0.03 } add_to_variable = { TFRKPHN_lee_biz = 0.03 } add_to_variable = { TFRKPHN_lee_pers = 0.02 } add_to_variable = { TFRKPHN_lee_infl = -0.001 } if = { limit = { check_variable = { debt_var > 20 } } set_temp_variable = { var = debt_var_temp value = -20 } add_debt_with_inflation = yes } custom_effect_tooltip = TFRKPHN_buff_debt20_tt TFRKPHN_lee_gov_init = yes custom_effect_tooltip = TFRKPHN_buff_fin_tt	# 버프 (buff_build.py)
+			add_stability = 0.05
+			add_political_power = 100
+			custom_effect_tooltip = TFRKPHN_lee_fin_tt
+			set_country_flag = TFRKPHN_lee_tree_done
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_fin2
+		icon = GFX_goal_generic_military_sphere
+		x = 16
+		y = 8
+		cost = 5
+		prerequisite = { focus = TFRKPHN_hmp_fin }
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_kju_prep_req_tt has_country_flag = TFRKPHN_kju_prep_done } }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			custom_effect_tooltip = TFRKPHN_kju_op_done_tt
+			set_country_flag = TFRKPHN_kju_op_done
+			set_country_flag = { flag = TFRKPHN_kju_op_recent days = 30 }
+			hidden_effect = { PRK = { country_event = { id = tfrkphn.250 } } }
+		}
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	# >>> 대아대전 승전 엔딩 (gawend_build.py)
+	# PDTO가 대아대전에서 이기면 열린다 (깃발 PRC_japanese_gaw_victory_global). 1-3-2-1 모양.
+	focus = {
+		id = TFRKPHN_hmp_g1
+		icon = GFX_goal_generic_political_pressure
+		x = 11
+		y = 16
+		select_effect = { scoped_play_song = "one_minute_of_silence" scoped_play_song = "TFRKP_TFRKPHN_FINISH_LINE" }	# 엔딩 첫 중점을 고르는 순간 엔딩곡 (사용자 2026-12-03)
+		cost = 2	# 14일 (end_days.py)
+		allow_branch = { OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 뒤의 깃발은 시험용 이벤트 tfrkphn.599 가 세운다
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			country_event = { id = tfrkphn.562 }
+			hidden_effect = { country_event = { id = tfrkphn.591 days = 10 } }	# 정청래 이야기 「당원의 선택」. 불러 주는 곳이 없어 한 번도 뜨지 않았다 (2026-12-02 고침)
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_g2a
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 9
+		y = 17
+		cost = 2	# 14일 (end_days.py)
+		prerequisite = { focus = TFRKPHN_hmp_g1 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			country_event = { id = tfrkphn.557 }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_g2b
+		icon = GFX_goal_generic_military_sphere
+		x = 11
+		y = 17
+		cost = 2	# 14일 (end_days.py)
+		prerequisite = { focus = TFRKPHN_hmp_g1 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			country_event = { id = tfrkphn.556 }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_g2c
+		icon = GFX_goal_generic_major_alliance
+		x = 13
+		y = 17
+		cost = 2	# 14일 (end_days.py)
+		prerequisite = { focus = TFRKPHN_hmp_g1 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			country_event = { id = tfrkphn.558 }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_g3a
+		icon = GFX_goal_generic_national_unity
+		x = 10
+		y = 18
+		cost = 2	# 14일 (end_days.py)
+		prerequisite = { focus = TFRKPHN_hmp_g2a }
+		prerequisite = { focus = TFRKPHN_hmp_g2b }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			country_event = { id = tfrkphn.559 }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_g3b
+		icon = GFX_goal_generic_military_sphere
+		x = 12
+		y = 18
+		cost = 2	# 14일 (end_days.py)
+		prerequisite = { focus = TFRKPHN_hmp_g2b }
+		prerequisite = { focus = TFRKPHN_hmp_g2c }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			country_event = { id = tfrkphn.560 }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hmp_g4
+		icon = GFX_goal_generic_national_unity
+		x = 11
+		y = 19
+		cost = 2	# 14일 (end_days.py)
+		prerequisite = { focus = TFRKPHN_hmp_g3a }
+		prerequisite = { focus = TFRKPHN_hmp_g3b }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_lij_tire_focus = yes
+			country_event = { id = tfrkphn.561 }
+			add_ideas = KOR_economic_bubble_idea2
+		}
+	}
+
+	# <<< 대아대전 승전 엔딩 (gawend_build.py)
+
+	# 대아대전이 일어나면 Korea Plus 원본의 대아대전 중점 가지가 이 트리에서도 열린다 (원본 파일의 공유 중점).
+	# Korea Plus 원본의 국방개혁 중점 가지: 홍준표 트리와 같이 쓴다 (army_keep_build.py)
+	shared_focus = KOR_yoon_army_upper
+	shared_focus = KOR_gwr_reserve_forces
+}

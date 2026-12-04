@@ -42,7 +42,7 @@ TFRKPHN_mil_check = {
 	add_to_variable = { TFRKPHN_mil_pf = 1 }
 	clamp_variable = { var = TFRKPHN_mil_pf min = 1 max = 21 }
 	if = {
-		limit = { has_country_flag = TFRKPHN_mil_on has_completed_focus = TFRKPHN_lee_in_je_h5 NOT = { has_country_flag = TFRKPHN_mil_end_sent } }
+		limit = { has_country_flag = TFRKPHN_mil_on OR = { has_completed_focus = TFRKPHN_lee_in_je_h5 has_completed_focus = TFRKPHN_hmp_h5 } NOT = { has_country_flag = TFRKPHN_mil_end_sent } }
 		if = {
 			limit = { check_variable = { TFRKPHN_mil_troop < 70.5 } check_variable = { TFRKPHN_mil_det > 69.5 } }
 			set_country_flag = TFRKPHN_mil_end_sent
@@ -61,7 +61,7 @@ TFRKPHN_mil_daily = {
 	if = {
 		limit = { check_variable = { TFRKPHN_mil_t > 29.5 } }
 		set_variable = { TFRKPHN_mil_t = 0 }
-		if = { limit = { has_completed_focus = TFRKPHN_lee_in_je_h2b } add_to_variable = { TFRKPHN_mil_press = 5 } }
+		if = { limit = { OR = { has_completed_focus = TFRKPHN_lee_in_je_h2b has_completed_focus = TFRKPHN_hmp_h2b } } add_to_variable = { TFRKPHN_mil_press = 5 } }
 		TFRKPHN_mil_check = yes
 	}
 	if = {
@@ -70,7 +70,7 @@ TFRKPHN_mil_daily = {
 		country_event = { id = tfrkphn.543 }
 	}
 	if = {
-		limit = { has_completed_focus = TFRKPHN_lee_in_je_h2b check_variable = { TFRKPHN_mil_press > 59.5 } NOT = { has_country_flag = TFRKPHN_mil_cd_press } }
+		limit = { OR = { has_completed_focus = TFRKPHN_lee_in_je_h2b has_completed_focus = TFRKPHN_hmp_h2b } check_variable = { TFRKPHN_mil_press > 59.5 } NOT = { has_country_flag = TFRKPHN_mil_cd_press } }
 		set_country_flag = { flag = TFRKPHN_mil_cd_press days = 150 value = 1 }
 		country_event = { id = tfrkphn.544 }
 	}

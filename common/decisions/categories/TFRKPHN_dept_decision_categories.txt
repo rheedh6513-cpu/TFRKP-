@@ -5,5 +5,5 @@ TFRKPHN_lee_trust_category = {
 	scripted_gui = TFRKPHN_dept_gui
 	visible_when_empty = yes
 	allowed = { original_tag = KOR }
-	visible = { has_country_flag = TFRKPHN_successor_lee_in_je has_completed_focus = TFRKPHN_lee_in_je_a1 }
+	visible = { has_country_flag = TFRKPHN_successor_lee_in_je OR = { has_completed_focus = TFRKPHN_lee_in_je_a1 has_completed_focus = TFRKPHN_hmp_a1 } }
 }

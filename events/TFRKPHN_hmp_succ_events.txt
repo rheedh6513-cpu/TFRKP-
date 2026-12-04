@@ -1,0 +1,29 @@
+# [안내] 홍문표 후보 선출, 2027 대선 당선. tools/hmp/succ.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7442
+	title = tfrkphn.7442.t
+	desc = tfrkphn.7442.d
+	picture = GFX_TFRKPHN_empty_desk
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7442.a
+		custom_effect_tooltip = TFRKPHN_conv_hmp_tt
+		set_country_flag = TFRKPHN_conv_hmp
+		clr_country_flag = TFRKPHN_conv_oh
+	}
+}
+country_event = {
+	id = tfrkphn.7443
+	title = tfrkphn.7443.t
+	desc = tfrkphn.7443.d
+	picture = GFX_TFRKPHN_hmp_conv
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7443.a
+		custom_effect_tooltip = TFRKPHN_ge2027_hmp_tt
+		TFRKPHN_ge2027_hmp_effect = yes
+	}
+}

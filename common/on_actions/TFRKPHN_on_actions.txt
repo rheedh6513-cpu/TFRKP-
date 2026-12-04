@@ -78,7 +78,7 @@ if = {
 if = {
 	limit = {
 		has_country_flag = TFRKPHN_successor_lee_in_je
-		has_completed_focus = TFRKPHN_lee_in_je_b1
+		OR = { has_completed_focus = TFRKPHN_lee_in_je_b1 has_completed_focus = TFRKPHN_hmp_b1 }
 	}
 	TFRKPHN_job_start = yes
 	TFRKPHN_job_daily = yes
@@ -116,7 +116,7 @@ if = {
 if = { limit = { has_country_flag = TFRKPHN_wd_on } TFRKPHN_wd_daily = yes }
 
 # 이인제 정부 전후 군 재편: 예전 저장 파일 따라잡기와 매일 점검
-if = { limit = { has_country_flag = TFRKPHN_successor_lee_in_je has_completed_focus = TFRKPHN_lee_in_je_h1 NOT = { has_country_flag = TFRKPHN_mil_on } NOT = { has_country_flag = TFRKPHN_mil_closed } } TFRKPHN_mil_start = yes if = { limit = { has_completed_focus = TFRKPHN_lee_in_je_h2 } TFRKPHN_mil_pick_h2 = yes } if = { limit = { has_completed_focus = TFRKPHN_lee_in_je_h2b } TFRKPHN_mil_pick_h2b = yes } }
+if = { limit = { has_country_flag = TFRKPHN_successor_lee_in_je OR = { has_completed_focus = TFRKPHN_lee_in_je_h1 has_completed_focus = TFRKPHN_hmp_h1 } NOT = { has_country_flag = TFRKPHN_mil_on } NOT = { has_country_flag = TFRKPHN_mil_closed } } TFRKPHN_mil_start = yes if = { limit = { OR = { has_completed_focus = TFRKPHN_lee_in_je_h2 has_completed_focus = TFRKPHN_hmp_h2 } } TFRKPHN_mil_pick_h2 = yes } if = { limit = { OR = { has_completed_focus = TFRKPHN_lee_in_je_h2b has_completed_focus = TFRKPHN_hmp_h2b } } TFRKPHN_mil_pick_h2b = yes } }
 if = { limit = { has_country_flag = TFRKPHN_mil_on } TFRKPHN_mil_daily = yes }
 
 # 대아대전 승전 엔딩 중점: PDTO가 이기면 이인제 트리를 다시 그려 「결승선을 마주보며」 가지가 보이게 한다
@@ -276,7 +276,7 @@ if = {
 if = {
 	limit = {
 		has_country_flag = TFRKPHN_successor_lee_in_je
-		OR = { has_completed_focus = TFRKPHN_lee_in_je_c1 has_completed_focus = TFRKPHN_lee_in_je_h1 }
+		OR = { has_completed_focus = TFRKPHN_lee_in_je_c1 OR = { has_completed_focus = TFRKPHN_lee_in_je_h1 has_completed_focus = TFRKPHN_hmp_h1 } }
 	}
 	if = { limit = { NOT = { has_country_flag = TFRKPHN_bj_started } } TFRKPHN_bj_start = yes }
 	if = {
@@ -313,7 +313,7 @@ if = {
 if = {
 	limit = {
 		has_country_flag = TFRKPHN_successor_lee_in_je
-		has_completed_focus = TFRKPHN_lee_in_je_a1
+		OR = { has_completed_focus = TFRKPHN_lee_in_je_a1 has_completed_focus = TFRKPHN_hmp_a1 }
 	}
 	TFRKPHN_dept_start = yes
 	TFRKPHN_dept_home = yes
@@ -331,7 +331,7 @@ TFRKPHN_cab_force_daily = yes
 if = {
 	limit = {
 		has_country_flag = TFRKPHN_successor_lee_in_je
-		has_completed_focus = TFRKPHN_lee_in_je_b01_01
+		OR = { has_completed_focus = TFRKPHN_lee_in_je_b01_01 has_completed_focus = TFRKPHN_hmp_b01_01 }
 		NOT = { has_country_flag = TFRKPHN_lee_cabinet_set }
 	}
 	TFRKPHN_lee_cabinet_appoint = yes
@@ -540,9 +540,14 @@ if = {
 		limit = { has_country_flag = TFRKPHN_conv_oh }
 		country_event = { id = tfrkphn.702 }
 	}
-	else_if = {	# tnoh 총리가 사표를 냈으면 오세훈
+	else_if = {	# 전당대회에서 홍문표 선출 # hmp_succ
+		limit = { has_country_flag = TFRKPHN_conv_hmp }
+		country_event = { id = tfrkphn.7443 }
+	}
+	else_if = {	# tnoh 총리가 사표를 냈으면 지지도 50 이상 홍문표, 아니면 오세훈
 		limit = { has_country_flag = TFRKPHN_pq_lee_out }
-		country_event = { id = tfrkphn.702 }
+		if = { limit = { check_variable = { TFRKPHN_support_avg > 49.99 } } country_event = { id = tfrkphn.7443 } }
+		else = { country_event = { id = tfrkphn.702 } }
 	}
 	else_if = {	# 지지도 50 미만이면 무조건 오세훈 (amend_oh_fix.py)
 		limit = { check_variable = { TFRKPHN_support_avg < 50 } }

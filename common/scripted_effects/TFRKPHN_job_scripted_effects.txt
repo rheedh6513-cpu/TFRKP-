@@ -7,8 +7,8 @@ TFRKPHN_job_update = {
 	clamp_variable = { var = TFRKPHN_job_n min = 0 max = 200 }
 	# 배수: 노선, 그리고 합의 성사
 	set_variable = { TFRKPHN_job_mult = 1 }
-	if = { limit = { has_completed_focus = TFRKPHN_lee_in_je_d2 } set_variable = { TFRKPHN_job_mult = 1.2 } }
-	if = { limit = { has_completed_focus = TFRKPHN_lee_in_je_d2b } set_variable = { TFRKPHN_job_mult = 0.8 } }
+	if = { limit = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2 has_completed_focus = TFRKPHN_hmp_d2 } } set_variable = { TFRKPHN_job_mult = 1.2 } }
+	if = { limit = { OR = { has_completed_focus = TFRKPHN_lee_in_je_d2b has_completed_focus = TFRKPHN_hmp_d2b } } set_variable = { TFRKPHN_job_mult = 0.8 } }
 	if = { limit = { has_country_flag = TFRKPHN_job_pact } multiply_variable = { TFRKPHN_job_mult = 1.5 } }
 	# 내각 탭과의 연결: 기획재정부 신임이 높으면 배수가 오르고 낮으면 내려간다
 	if = { limit = { has_country_flag = TFRKPHN_dept_running check_variable = { TFRKPHN_dept_t_em > 69 } } add_to_variable = { TFRKPHN_job_mult = 0.1 } }
