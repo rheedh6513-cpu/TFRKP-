@@ -1,0 +1,9 @@
+# [안내] 권한대행 이인제 우회로. tools/acting_lee.py 가 만든다.
+TFRKPHN_lead_lee_in_je = {
+	if = { limit = { has_country_flag = TFRKPHN_made_lee_in_je } }
+	else = {
+		if = { limit = { NOT = { has_character = KOR_lee_in_je_char } } recruit_character = KOR_lee_in_je_char }
+		if = { limit = { has_character = KOR_lee_in_je_char } KOR_lee_in_je_char = { promote_character = korean_neoconservatism } }
+		else = { set_country_flag = TFRKPHN_made_lee_in_je log = "[TFRKPHN] character missing: KOR_lee_in_je_char" create_country_leader = { name = KOR_lee_in_je_char desc = KOR_lee_in_je_char_desc picture = GFX_portrait_KOR_lee_in_je expire = "2065.1.1" ideology = korean_neoconservatism traits = { TFRKPHN_trait_leader_phoenix } } }
+	}
+}

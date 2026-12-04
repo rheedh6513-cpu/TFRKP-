@@ -48,12 +48,12 @@ country_event = {
 			remove_mission = TFRKPHN_support_decay_mission	# 홍준표 민심 미션을 멈춘다 (2026-11-21)
 			clr_country_flag = TFRKPHN_imp_on
 			clr_country_flag = TFRKPHN_imp_ready
-			if = { limit = { NOT = { has_character = KOR_lee_in_je_char } } recruit_character = KOR_lee_in_je_char }
+			# acting_lee.py: 이인제 데려오기는 아래 우회로가 한다
 			if = { limit = { has_country_leader = { character = KOR_hong_joon_pyo_char ruling_only = yes } } KOR_hong_joon_pyo_char = { remove_country_leader_role = { ideology = korean_neoconservatism } } }	# 탄핵된 홍준표는 지도자에서 내려온다 (taiwan_fix.py)
 			end_coalition = yes	# 권한대행 정부는 연립 없음 (taiwan_fix.py)
 			if = { limit = { has_idea = TFRKPHN_lee_in_je_HM } remove_ideas = TFRKPHN_lee_in_je_HM }	# 국무총리 칸에서 빼고 대통령 권한대행으로 (2026-11-21 20시 06분)
 			set_politics = { ruling_party = conservative elections_allowed = yes }
-			KOR_lee_in_je_char = { promote_character = korean_neoconservatism }
+			TFRKPHN_lead_lee_in_je = yes	# acting_lee.py
 			mark_focus_tree_layout_dirty = yes
 			activate_mission = TFRKPHN_imp_elec_mission activate_shine_on_focus = TFRKPHN_hong_b05_10 set_variable = { TFRKPHN_imp_elec_cd = 70 }	# 원본처럼 임무로 70일 (autofocus_days.py)
 			country_event = { id = tfrkphn.7027 days = 10 }
@@ -363,8 +363,8 @@ country_event = {
 		hidden_effect = {
 			set_country_flag = TFRKPHN_cho_removed
 			set_politics = { ruling_party = conservative elections_allowed = yes }
-			if = { limit = { NOT = { has_character = KOR_lee_in_je_char } } recruit_character = KOR_lee_in_je_char }
-			KOR_lee_in_je_char = { promote_character = korean_neoconservatism }
+			# acting_lee.py: 이인제 데려오기는 아래 우회로가 한다
+			TFRKPHN_lead_lee_in_je = yes	# acting_lee.py
 		}
 	}
 	option = {
