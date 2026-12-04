@@ -135,7 +135,7 @@ AB = ('출생: 1960년 서독\\n\\n이력: 미합중국 육군 대장\\n로버�
       '2015년부터 2018년까지 육군 전력사령부를 이끌었고, 2018년부터 2021년까지 주한미군 사령관과 유엔군 사령관, 한미연합군 사령관을 겸했습니다.\\n\\n'
       '본토가 둘로 갈라진 뒤 그는 어느 쪽의 귀환 명령에도 따르지 않았습니다. 8군이 한국군 지휘 아래로 들어가던 날, 그도 한국군 장군의 계급장을 받았습니다.')
 open(R + 'localisation/korean/TFRKPHN_usaf_l_korean.yml', 'a', encoding='utf-8', newline='\n').write(
-    f' KOR_TFRKPHN_robert_abrams:0 "로버트 에이브럼스"\n KOR_TFRKPHN_robert_abrams_desc:0 "{AB}"\n')
+    f' KOR_TFRKPHN_robert_abrams:0 "우병수"\n KOR_TFRKPHN_robert_abrams_desc:0 "{AB}"\n')
 p = R + 'events/TFR_events_KOR.txt'; s = open(p, encoding='utf-8', newline='').read()
 if '# usaf abrams' not in s:
     i = s.index('# usaf 7462'); e = s.index('\n', i) + 1
