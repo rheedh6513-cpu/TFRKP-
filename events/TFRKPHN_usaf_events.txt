@@ -19,3 +19,22 @@ country_event = {
 		air_experience = 50
 	}
 }
+country_event = {
+	id = tfrkphn.7463
+	title = tfrkphn.7463.t
+	desc = tfrkphn.7463.d
+	picture = GFX_report_event_f35_come
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7463.a
+		if = { limit = { has_dlc = "By Blood Alone" } add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 84 producer = USA } add_equipment_to_stockpile = { type = small_plane_airframe_2 amount = 16 producer = USA } } else = { add_equipment_to_stockpile = { type = fighter_equipment_2 amount = 84 producer = USA } add_equipment_to_stockpile = { type = fighter_equipment_4 amount = 16 producer = USA } }
+		air_experience = 25
+	}
+	option = {
+		name = tfrkphn.7463.b
+		if = { limit = { has_dlc = "By Blood Alone" } add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 50 producer = USA } add_equipment_to_stockpile = { type = small_plane_airframe_2 amount = 10 producer = USA } } else = { add_equipment_to_stockpile = { type = fighter_equipment_2 amount = 50 producer = USA } add_equipment_to_stockpile = { type = fighter_equipment_4 amount = 10 producer = USA } }
+		add_manpower = 8000
+		air_experience = 50
+	}
+}

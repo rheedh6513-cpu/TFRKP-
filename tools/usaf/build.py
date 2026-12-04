@@ -53,3 +53,50 @@ if key not in s:
     s = s[:k] + nl + '\t\t\tcountry_event = { id = tfrkphn.7462 days = 3 }\t' + key + s[k:]
     open(p, 'w', encoding='utf-8', newline='').write(s)
 print(len(D))
+
+# 일본판 (사용자 2026-12-04 23시 49분 "일본에도 비슷한 이벤넣어줘"): 7462를 부르는 같은 자리에서 일본에 7463.
+# 사실: 주일 미 5공군 사령부는 요코타, 18비행단(가데나, F-15), 35전투비행단(미사와, F-16), 이와쿠니 해병 항공대(F-35B).
+DJ = ("본토의 내전 소식이 전해진 지 나흘째, 도쿄 서쪽 요코타 기지의 주일 미 5공군 사령부는 정문을 걸어 잠갔습니다. 워싱턴에서 온 두 통의 명령은 서로 반대였고, 사령부는 어느 쪽에도 답하지 않았습니다.\n\n"
+      "바다 건너 한국에서는 이미 주한미군이 한국군 지휘 아래로 들어갔다는 소식이 들려왔습니다. 오키나와 가데나의 18비행단, 아오모리 미사와의 35전투비행단, 야마구치 이와쿠니의 해병 항공대도 같은 질문 앞에 섰습니다. 연료와 부품은 이미 일본 정부의 지원으로 들어오고 있었고, 기지 주변 상점들은 달러를 받지 않기 시작했습니다.\n\n"
+      "5공군 사령관은 방위성을 찾아 F-15와 F-16 전투기, 해병대의 F-35B, 그리고 조종사와 정비사들을 자위대에 넘기겠다고 밝혔습니다. 조건은 한국과 같았습니다. 본토의 어느 편 싸움에도 쓰지 말고, 일본의 하늘을 지키는 데만 쓰라는 것이었습니다.\n\n"
+      "국회에서는 곧바로 헌법 논쟁이 일었습니다. 외국 군대의 비행기와 사람을 그대로 자위대에 들이는 일이 전수방위 원칙에 맞느냐는 것이었습니다. 그러나 비행기는 이미 일본의 활주로 위에 있습니다. 결정은 도쿄의 몫입니다.")
+def eqj(f15, f16, f35):
+    return ('if = { limit = { has_dlc = "By Blood Alone" } '
+            f'add_equipment_to_stockpile = {{ type = small_plane_airframe_1 amount = {f15 + f16} producer = USA }} '
+            f'add_equipment_to_stockpile = {{ type = small_plane_airframe_2 amount = {f35} producer = USA }} }} '
+            f'else = {{ add_equipment_to_stockpile = {{ type = fighter_equipment_2 amount = {f15 + f16} producer = USA }} '
+            f'add_equipment_to_stockpile = {{ type = fighter_equipment_4 amount = {f35} producer = USA }} }}')
+EVJ = f"""country_event = {{
+	id = tfrkphn.7463
+	title = tfrkphn.7463.t
+	desc = tfrkphn.7463.d
+	picture = GFX_report_event_f35_come
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {{
+		name = tfrkphn.7463.a
+		{eqj(48, 36, 16)}
+		air_experience = 25
+	}}
+	option = {{
+		name = tfrkphn.7463.b
+		{eqj(30, 20, 10)}
+		add_manpower = 8000
+		air_experience = 50
+	}}
+}}
+"""
+open(R + 'events/TFRKPHN_usaf_events.txt', 'a', encoding='utf-8', newline='\n').write(EVJ)
+open(R + 'localisation/korean/TFRKPHN_usaf_l_korean.yml', 'a', encoding='utf-8', newline='\n').write(
+    '\n'.join([' tfrkphn.7463.t:0 "요코타의 사령부"', f' tfrkphn.7463.d:0 "{esc(DJ)}"',
+               ' tfrkphn.7463.a:0 "주일 미 공군을 자위대 지휘 아래 둔다."',
+               ' tfrkphn.7463.b:0 "비행기는 받고, 사람은 항공자위대에 녹인다."']) + '\n')
+s = open(p, encoding='utf-8', newline='').read()
+key2 = '# usaf 7463'
+if key2 not in s:
+    i = s.index('# usaf 7462'); e = s.index('\n', i)
+    nl = '\r\n' if s[e - 1] == '\r' else '\n'
+    e = e - 1 if nl == '\r\n' else e
+    s = s[:e + len(nl)] + '\t\t\tif = { limit = { country_exists = JAP } JAP = { country_event = { id = tfrkphn.7463 days = 4 } } }\t' + key2 + nl + s[e + len(nl):]
+    open(p, 'w', encoding='utf-8', newline='').write(s)
+print(len(DJ))
