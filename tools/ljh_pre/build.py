@@ -606,3 +606,23 @@ if ' TFRKPHN_nk_adv:0' not in _l:
            ' tfrkphn.7492.d:0 "보름째 되던 날, 정보사령부는 판문점을 넘어온 차량 세 대를 놓쳤다. 이틀 뒤 서울의 위원회 청사 앞에서 낯선 군복을 입은 장교들이 사진에 찍혔다. 위원회는 그들이 누구인지 밝히지 않았다.\\n\\n그 주에 개성 쪽에서 화물 열차가 다시 다니기 시작했다. 휴전선의 북쪽 포병은 밤마다 사격 훈련을 벌였고, 부산은 남쪽으로 내려보내려던 사단 둘을 휴전선에 붙잡아 둬야 했다. 충청 전선에는 위원회 군복을 입었지만 말씨가 다른 병사들이 나타났다.\\n\\n부산의 방송은 서울이 북쪽에 나라를 팔았다고 했다. 서울의 방송은 그 말에 답하지 않았다."',
            ' tfrkphn.7492.a:0 "북쪽이 서울의 손을 잡았다."']
 if L6: open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write(_l.rstrip('\n') + '\n' + '\n'.join(L6) + '\n')
+
+# 원정군 (사용자 2시 5분 "45일 동안 이미 서로 세력에 가입해 있음, 그래서 서로의 중국 일본 군대가 한반도에 있음"):
+# 갈리는 날 일본(PDTO)은 부산에, 중국(EADI)은 서울에 원정 사단을 여섯씩 둔다. 동맹이라 통행권이 있다.
+EXP = ('\t\tif = { limit = { country_exists = JAP is_in_faction_with = JAP } JAP = {\n'
+       '\t\t\tdivision_template = { name = "PDTO Hanbando Wonjeong Sadan" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } } support = { artillery = { x = 0 y = 0 } } }\n'
+       '\t\t\t1409 = { create_unit = { division = "division_template = \\"PDTO Hanbando Wonjeong Sadan\\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = JAP count = 6 } }\n'
+       '\t\t} }\n'
+       '\t\tif = { limit = { country_exists = PRC ROK = { is_in_faction_with = PRC } } PRC = {\n'
+       '\t\t\tdivision_template = { name = "EADI Hanbando Wonjeong Sadan" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } } support = { artillery = { x = 0 y = 0 } } }\n'
+       '\t\t\t1041 = { create_unit = { division = "division_template = \\"EADI Hanbando Wonjeong Sadan\\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = PRC count = 6 } }\n'
+       '\t\t} }\n')
+_cw = open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', encoding='utf-8').read()
+if 'PDTO Hanbando' not in _cw:
+    # 동맹 가입이 끝난 뒤(파일 끝의 ROK 블록 닫힘 다음)에 둔다
+    i = _cw.rindex('\t}\n}\n')
+    _cw = _cw[:i] + EXP + _cw[i:]
+    open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', 'w', encoding='utf-8', newline='\n').write(_cw)
+_l = open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', encoding='utf-8-sig').read()
+_l = _l.replace('§R마흔닷새 뒤 전쟁이 시작되고 대아대전이 터집니다.§!"', '일본 원정군이 부산에, 중국 원정군이 서울에 들어옵니다.\\n§R마흔닷새 뒤 전쟁이 시작되고 대아대전이 터집니다.§!"')
+open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write(_l)
