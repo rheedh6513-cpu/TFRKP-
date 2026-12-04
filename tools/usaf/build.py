@@ -229,7 +229,7 @@ if 'scott_pleus' not in c:
     c = c.rstrip().rstrip('}') + ('\tKOR_TFRKPHN_scott_pleus = {\n\t\tname = KOR_TFRKPHN_scott_pleus\n'
         '\t\tportraits = { army = { large = GFX_portrait_TFRKPHN_scott_pleus small = GFX_idea_TFRKPHN_adv_scott_pleus } }\n'
         '\t\tadvisor = {\n\t\t\tdesc = KOR_TFRKPHN_scott_pleus_desc\n\t\t\tslot = air_chief\n\t\t\tidea_token = TFRKPHN_scott_pleus_air_chief\n'
-        '\t\t\tallowed = { original_tag = KOR }\n\t\t\tcost = 100\n\t\t\ttraits = { air_chief_ground_support_2 }\n\t\t\tai_will_do = { factor = 1 }\n\t\t}\n\t}\n}\n')
+        '\t\t\tallowed = { original_tag = KOR }\n\t\t\tcost = 100\n\t\t\ttraits = { air_chief_all_weather_2 }\n\t\t\tai_will_do = { factor = 1 }\n\t\t}\n\t}\n}\n')
     open(R + 'common/characters/TFRKPHN_usaf_characters.txt', 'w', encoding='utf-8', newline='\n').write(c)
 import os as _os
 for fn, size in (('TFRKPHN_scott_pleus.png', (156, 210)), ('TFRKPHN_adv_scott_pleus.png', (65, 67))):
