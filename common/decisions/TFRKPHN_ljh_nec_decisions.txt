@@ -46,6 +46,58 @@ TFRKPHN_ljh_nec_category = {
 	}
 }
 TFRKPHN_ljh_standoff_category = {
+	TFRKPHN_cc_k3 = {
+		icon = GFX_decision_generic_military
+		cost = 40
+		days_re_enable = 10
+		visible = { has_global_flag = TFRKPHN_cc_open }
+		available = { country_exists = JAP }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_cc_k3_tt
+			
+			hidden_effect = { add_to_global_variable = { TFRKPHN_cc_k = 3 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_cc_k4 = {
+		icon = GFX_decision_generic_military
+		cost = 30
+		days_re_enable = 10
+		visible = { has_global_flag = TFRKPHN_cc_open }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_cc_k4_tt
+			add_stability = -0.01
+			hidden_effect = { add_to_global_variable = { TFRKPHN_cc_k = 2 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_cc_k5 = {
+		icon = GFX_decision_generic_military
+		cost = 20
+		days_re_enable = 5
+		visible = { has_global_flag = TFRKPHN_cc_open }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_cc_k5_tt
+			add_manpower = -2000
+			hidden_effect = { add_to_global_variable = { TFRKPHN_cc_k = 1 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_cc_k6 = {
+		icon = GFX_decision_generic_military
+		cost = 35
+		days_re_enable = 10
+		visible = { has_global_flag = TFRKPHN_cc_open }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_cc_k6_tt
+			
+			hidden_effect = { add_to_global_variable = { TFRKPHN_cc_k = 2 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
 	TFRKPHN_cc_k1 = {
 		icon = GFX_decision_generic_military
 		cost = 15

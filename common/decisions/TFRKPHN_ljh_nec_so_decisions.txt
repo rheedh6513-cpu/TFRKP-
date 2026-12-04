@@ -1,5 +1,57 @@
 # [안내] 이정현 이야기 앞 이야기 (이낙연 정부 패전 뒤). tools/ljh_pre/build.py 가 만든다.
 TFRKPHN_ljh_nec_so_category = {
+	TFRKPHN_cc_r3 = {
+		icon = GFX_decision_generic_military
+		cost = 40
+		days_re_enable = 10
+		visible = { has_global_flag = TFRKPHN_cc_open has_global_flag = TFRKPHN_ljh_play_nec }
+		available = { country_exists = PRC }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_cc_r3_tt
+			
+			hidden_effect = { add_to_global_variable = { TFRKPHN_cc_r = 3 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_cc_r4 = {
+		icon = GFX_decision_generic_military
+		cost = 30
+		days_re_enable = 10
+		visible = { has_global_flag = TFRKPHN_cc_open has_global_flag = TFRKPHN_ljh_play_nec }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_cc_r4_tt
+			add_stability = -0.01
+			hidden_effect = { add_to_global_variable = { TFRKPHN_cc_r = 2 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_cc_r5 = {
+		icon = GFX_decision_generic_military
+		cost = 20
+		days_re_enable = 5
+		visible = { has_global_flag = TFRKPHN_cc_open has_global_flag = TFRKPHN_ljh_play_nec }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_cc_r5_tt
+			add_manpower = -2000
+			hidden_effect = { add_to_global_variable = { TFRKPHN_cc_r = 1 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_cc_r6 = {
+		icon = GFX_decision_generic_military
+		cost = 35
+		days_re_enable = 10
+		visible = { has_global_flag = TFRKPHN_cc_open has_global_flag = TFRKPHN_ljh_play_nec }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_cc_r6_tt
+			
+			hidden_effect = { add_to_global_variable = { TFRKPHN_cc_r = 2 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
 	TFRKPHN_cc_r1 = {
 		icon = GFX_decision_generic_military
 		cost = 15

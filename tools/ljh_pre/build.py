@@ -441,3 +441,32 @@ for i, (t, pic, d) in T3.items(): L3 += [f' tfrkphn.{i}.t:0 "{t}"', f' tfrkphn.{
 _l = open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', encoding='utf-8-sig').read()
 _l = '\n'.join(x for x in _l.split('\n') if not x.startswith((' TFRKPHN_cc_k1_tt', ' TFRKPHN_cc_k2_tt', ' TFRKPHN_cc_r1_tt', ' TFRKPHN_cc_r2_tt')))
 open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write(_l.rstrip('\n') + '\n' + '\n'.join(L3) + '\n')
+
+# 충청 쟁탈 결정 더 (사용자 1시 53분 "pdto eadi 공군의 지원을 받는다, 지하 봉기를 조직한다 이런 거"):
+def ccdec2(key, side, pp, pts, cd, extra, tt, need=''):
+    var = 'TFRKPHN_cc_k' if side == 'k' else 'TFRKPHN_cc_r'
+    vis = 'has_global_flag = TFRKPHN_cc_open' + ('' if side == 'k' else ' has_global_flag = TFRKPHN_ljh_play_nec')
+    return (f'\t{key} = {{\n\t\ticon = GFX_decision_generic_military\n\t\tcost = {pp}\n\t\tdays_re_enable = {cd}\n\t\tvisible = {{ {vis} }}\n\t\tavailable = {{ {need} }}\n'
+            f'\t\tcomplete_effect = {{\n\t\t\tcustom_effect_tooltip = {key}_tt\n\t\t\t{extra}\n\t\t\thidden_effect = {{ add_to_global_variable = {{ {var} = {pts} }} }}\n\t\t}}\n\t\tai_will_do = {{ factor = 0 }}\n\t}}\n')
+CC2 = {  # 키: (쪽, 이름, 정치력, 점수, 다시, 덧효과, 설명, 조건)
+ 'TFRKPHN_cc_k3': ('k', 'PDTO 공군의 지원을 받는다', 40, 3, 10, '', '오키나와와 규슈에서 뜬 PDTO 전투기가 충청 상공을 지킵니다.', 'country_exists = JAP'),
+ 'TFRKPHN_cc_k4': ('k', '지하 봉기를 조직한다', 30, 2, 10, 'add_stability = -0.01', '위원회가 쥔 마을마다 구국군과 내통하는 사람들을 묶습니다.\\n안정도 §R-1%§!', ''),
+ 'TFRKPHN_cc_k5': ('k', '예비군을 소집한다', 20, 1, 5, 'add_manpower = -2000', '충청의 예비군 동원 훈련장을 엽니다.\\n인력 §R-2000§!', ''),
+ 'TFRKPHN_cc_k6': ('k', '경부선에 장갑열차를 띄운다', 35, 2, 10, '', '조치원과 대전 사이 철길에 철판을 덧댄 열차를 오가게 합니다.', ''),
+ 'TFRKPHN_cc_r3': ('r', 'EADI 공군의 지원을 받는다', 40, 3, 10, '', '산둥에서 뜬 EADI 폭격기가 충청 전선의 구국군 진지를 칩니다.', 'country_exists = PRC'),
+ 'TFRKPHN_cc_r4': ('r', '지하 세포를 깨운다', 30, 2, 10, 'add_stability = -0.01', '대전과 청주에 숨어 있던 위원회 세포들에게 봉기 신호를 보냅니다.\\n안정도 §R-1%§!', ''),
+ 'TFRKPHN_cc_r5': ('r', '청년 돌격대를 보낸다', 20, 1, 5, 'add_manpower = -2000', '수도권의 청년 돌격대를 남쪽으로 내려보냅니다.\\n인력 §R-2000§!', ''),
+ 'TFRKPHN_cc_r6': ('r', '유신회 특공대를 침투시킨다', 35, 2, 10, '', '계룡 뒤쪽으로 유신회 특공대를 들여보내 보급로를 끊습니다.', ''),
+}
+for side, fn, cat in (('k', 'common/decisions/TFRKPHN_ljh_nec_decisions.txt', 'TFRKPHN_ljh_standoff_category = {\n'),
+                      ('r', 'common/decisions/TFRKPHN_ljh_nec_so_decisions.txt', 'TFRKPHN_ljh_nec_so_category = {\n')):
+    _d = open(R + fn, encoding='utf-8').read()
+    add = ''.join(ccdec2(k, *v[:1], v[2], v[3], v[4], v[5], v[6], v[7]) for k, v in CC2.items() if v[0] == side and f'\t{k} = {{' not in _d)
+    if add: _d = _d.replace(cat, cat + add, 1); open(R + fn, 'w', encoding='utf-8', newline='\n').write(_d)
+_l = open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', encoding='utf-8-sig').read()
+L4 = []
+for k, (side, nm, pp, pts, cd, ex, desc, need) in CC2.items():
+    if f' {k}:0' in _l: continue
+    me, you = (('대한민국', 'TFRKPHN_cc_k'), ('위원회', 'TFRKPHN_cc_r')) if side == 'k' else (('위원회', 'TFRKPHN_cc_r'), ('대한민국', 'TFRKPHN_cc_k'))
+    L4 += [f' {k}:0 "{nm}"', f' {k}_tt:0 "{desc}\\n충청 쟁탈 §G+{pts}§! ({cd}일마다 다시)\\n지금 {me[0]} §Y[?global.{me[1]}|0]§! 대 {you[0]} §R[?global.{you[1]}|0]§!"']
+if L4: open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write(_l.rstrip('\n') + '\n' + '\n'.join(L4) + '\n')
