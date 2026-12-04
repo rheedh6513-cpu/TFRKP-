@@ -230,3 +230,6 @@ open(R + 'localisation/korean/TFRKPHN_iyh_l_korean.yml', 'w', encoding='utf-8-si
  f' TFRKPHN_jeon_jae_soo_HM:0 "전재수"\n TFRKPHN_jeon_jae_soo_HM_desc:0 "{BIO_J}"\n TFRKPHN_trait_jjs_fourth:0 "네 번째 도전"\n'
  f' TFRKPHN_park_heong_joon_HM:0 "박형준"\n TFRKPHN_park_heong_joon_HM_desc:0 "{BIO_P}"\n TFRKPHN_trait_phj_mayor:0 "시청을 지킨 사람"\n')
 print('ok', len(D.replace('\n', '')), st)
+# 미루기 선택지와 반기문은 ljh_wait.py 가 붙인다 (이 파일이 사건 파일을 새로 쓰므로 이어서 돌린다)
+import subprocess as _sp, sys as _sy
+_sp.run([_sy.executable, R + 'tools/hmp/ljh_wait.py'], check=True)

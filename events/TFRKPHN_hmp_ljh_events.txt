@@ -37,4 +37,23 @@ country_event = {
 		custom_effect_tooltip = TFRKPHN_ljh_phj_tt
 		hidden_effect = { set_country_flag = TFRKPHN_ljh_phj if = { limit = { NOT = { has_idea = TFRKPHN_park_heong_joon_HM } } add_ideas = TFRKPHN_park_heong_joon_HM } }
 	}
+	option = {	# ljh_wait
+		name = tfrkphn.7457.w
+		custom_effect_tooltip = TFRKPHN_ljh_wait_tt
+		hidden_effect = { set_country_flag = TFRKPHN_ljh_pm_open activate_mission = TFRKPHN_ljh_pm_wait }
+	}
+}
+country_event = {	# ljh_wait 돌아온 사무총장
+	id = tfrkphn.7458
+	title = tfrkphn.7458.t
+	desc = tfrkphn.7458.d
+	picture = GFX_TFRKPHN_ph_7337	# 임시 (이정현 이야기 그림)
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7458.a
+		add_stability = -0.03
+		custom_effect_tooltip = TFRKPHN_ljh_ban_tt
+		hidden_effect = { set_country_flag = TFRKPHN_ljh_ban clr_country_flag = TFRKPHN_ljh_pm_open if = { limit = { NOT = { has_idea = TFRKPHN_ban_ki_moon_HM } } add_ideas = TFRKPHN_ban_ki_moon_HM } }
+	}
 }
