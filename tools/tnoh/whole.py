@@ -159,6 +159,7 @@ wr('common/dynamic_modifiers/TFRKPHN_tnow_dynamic_modifiers.txt', HDR + '''TFRKP
 }
 TFRKPHN_hc_scar = {
 	icon = GFX_idea_TFRKP_placehold_idea
+	remove_trigger = { has_country_flag = TFRKPHN_e21_cho }	# 조원진이 대통령이 되면 사라진다 (2026-12-04 사용자)
 	stability_factor = -0.03
 	political_power_factor = -0.05
 }
