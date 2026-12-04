@@ -247,7 +247,8 @@ def _face(w, h, zoom=1.0):
     return im.resize((w, h), Image.LANCZOS)
 if _os.path.exists(_src):
     _st.stylize(_src, _sty)
-    _face(156, 210).save(R + 'gfx/leaders/KOR/TFRKPHN_scott_pleus.png')
+    import importlib.util as _iuf; _spf = _iuf.spec_from_file_location('portrait_frame', R + 'tools/portrait_frame.py'); _pf = _iuf.module_from_spec(_spf); _spf.loader.exec_module(_pf)	# 본편 비율 (tools/portrait_frame.py)
+    (_pf.frame(Image.open(_sty)) or _face(156, 210)).save(R + 'gfx/leaders/KOR/TFRKPHN_scott_pleus.png')
     import importlib.util as _iu2; _sf = _iu2.spec_from_file_location('skin_fix', R + 'tools/skin_fix.py'); _skin = _iu2.module_from_spec(_sf); _sf.loader.exec_module(_skin)	# 피부색 맞추기 (tools/skin_fix.py)
     _skin.fix(R + 'gfx/leaders/KOR/TFRKPHN_scott_pleus.png')
     _ref = _np.asarray(Image.open(R + 'gfx/interface/ideas/TFRKPHN_advisors/TFRKPHN_lee_young_soo.png').convert('RGBA')).astype(int)

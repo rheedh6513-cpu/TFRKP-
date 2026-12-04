@@ -53,7 +53,9 @@ def face(w, h, zoom=1.0):
     return im.resize((w, h), Image.LANCZOS)
 
 def build_images():
-    face(156, 210).save(R + 'gfx/leaders/KOR/TFRKPHN_hong_moon_pyo.png')
+    import importlib.util as _iuf; _spf = _iuf.spec_from_file_location('portrait_frame', R + 'tools/portrait_frame.py'); _pf = _iuf.module_from_spec(_spf); _spf.loader.exec_module(_pf)	# 본편 비율 (tools/portrait_frame.py)
+    _fr = _pf.frame(Image.open(R + 'tools/hmp/photo.png')) if os.path.exists(R + 'tools/hmp/photo.png') else None
+    (_fr or face(156, 210)).save(R + 'gfx/leaders/KOR/TFRKPHN_hong_moon_pyo.png')
     import importlib.util as _iu2; _sf = _iu2.spec_from_file_location('skin_fix', R + 'tools/skin_fix.py'); _skin = _iu2.module_from_spec(_sf); _sf.loader.exec_module(_skin)	# 피부색 맞추기 (tools/skin_fix.py)
     _skin.fix(R + 'gfx/leaders/KOR/TFRKPHN_hong_moon_pyo.png')
     # 총리 카드: 같은 액자를 쓰는 카드들에서 사진 자리(행마다 왼쪽 끝~오른쪽 끝)를 구해 그 안만 바꾼다

@@ -7,6 +7,7 @@ import numpy as np
 from PIL import Image
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + '/'
 import importlib.util as iu
+import importlib.util as _iuf; _spf = _iuf.spec_from_file_location('portrait_frame', R + 'tools/portrait_frame.py'); _pf = _iuf.module_from_spec(_spf); _spf.loader.exec_module(_pf)	# 본편 비율 (tools/portrait_frame.py)
 sp = iu.spec_from_file_location('skin_fix', R + 'tools/skin_fix.py'); skin = iu.module_from_spec(sp); sp.loader.exec_module(skin)
 subprocess.run([sys.executable, R + 'tools/hmp/style.py'], check=True, stdout=subprocess.DEVNULL)
 P = {'hwang_you_sung': 'hys', 'kim_hyoung_soo': 'khs', 'lee_young_soo': 'lys', 'son_sug_rag': 'ssr'}
@@ -28,7 +29,7 @@ m = np.stack(same)[..., :3].std(0).mean(-1) > 8
 rows = [y for y in range(m.shape[0]) if m[y].sum() > 10]; y0, y1 = rows[0], rows[-1] + 1
 x0 = min(np.where(m[y])[0].min() for y in rows); x1 = max(np.where(m[y])[0].max() for y in rows) + 1
 for key, ph in P.items():
-    out = R + f'gfx/leaders/KOR/TFRKPHN_{key}.png'; face(ph, 156, 210).save(out); skin.fix(out)
+    out = R + f'gfx/leaders/KOR/TFRKPHN_{key}.png'; (_pf.frame(Image.open(R + f'tools/hmp/photos/{ph}.png')) or face(ph, 156, 210)).save(out); skin.fix(out)
     fr = face(ph, x1 - x0, y1 - y0, zoom=1.3).convert('RGB')
     ic = np.asarray(fr).astype(int); a = ref.copy()
     for y in rows:

@@ -69,6 +69,7 @@ G = [  # (id 줄기, 이름, 사진 줄기, 설명, 특성, 기술 skill/atk/def
 ]
 import subprocess as _sp, sys as _sy
 from PIL import Image, ImageDraw
+import importlib.util as _iuf; _spf = _iuf.spec_from_file_location('portrait_frame', R + 'tools/portrait_frame.py'); _pf = _iuf.module_from_spec(_spf); _spf.loader.exec_module(_pf)	# 본편 비율 (tools/portrait_frame.py)
 chars = ['# [안내] 이정현 이야기(내전)에서 돌아오는 예비역 장군. tools/hmp/ljh_gen.py 가 만든다.', 'characters = {']
 gfx = ['spriteTypes = {']
 locs = []
@@ -79,7 +80,8 @@ for st, nm, ph, desc, tr, sk, *fm in G:
         im = Image.open(R + f'tools/hmp/photos/{ph}.png').convert('RGB'); W, H = im.size
         if W / H > 156 / 210: nw = int(H * 156 / 210); im = im.crop(((W - nw) // 2, 0, (W - nw) // 2 + nw, H))
         else: nh = int(W * 210 / 156); im = im.crop((0, int(H * 0.04), W, int(H * 0.04) + nh))
-        im.resize((156, 210), Image.LANCZOS).save(out)
+        _fr = _pf.frame(Image.open(R + f'tools/hmp/photos/{ph}.png'))
+        (_fr or im.resize((156, 210), Image.LANCZOS)).save(out)
     else:
         im = Image.new('RGB', (156, 210), (58, 62, 70)); dd = ImageDraw.Draw(im)
         dd.ellipse((47, 46, 109, 108), fill=(120, 126, 136)); dd.rounded_rectangle((19, 122, 137, 230), 30, fill=(120, 126, 136)); im.save(out)
