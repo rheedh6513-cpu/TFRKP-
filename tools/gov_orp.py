@@ -60,7 +60,7 @@ def loc():
         L.append(f' TFRKPHN_gov_{box}_orp:0 "{swap(six("gwangju" if box == "jg" else box), pic, ORP_LABEL)}"')
     L.append(f' TFRKPHN_gov_daegu_jlg:0 "{swap(six("daegu"), "yoo_young_ha", ORP_LABEL)}"')
     L.append(f' TFRKPHN_gov_daegu_jlt:0 "{swap(six("daegu"), "lee_jin_sook", "§W무소속§!")}"')
-    L.append(' TFRKPHN_mayor_kms_txt:0 "\\n§Y서울특별시장:§!\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n£GFX_portrait_KOR_kim_moon_soo_char_civilian_large\\n\\n\\n\\n\\n\\n\\n\\n§W         김문수§!\\n\\n\\n§Y집권 정당: §G우리공화당§!"')
+    L.append(' TFRKPHN_mayor_kms_txt:0 "\\n§Y서울특별시장:§!\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n£GFX_portrait_KOR_kim_moon_soo_char_civilian_large\\n\\n\\n\\n\\n\\n\\n\\n§W         김문수§!\\n\\n\\n§Y집권 정당: §!§G우리공화당§!"')
     L.append(' TFRKPHN_busan_seo:0 "\\n\\n\\n\\n                    §Y부산광역시장§!\\n\\n\\n                    §Y집권 정당§!\\n£GFX_TFRKPHN_gvp_seo_byung_soo\\n                    ' + ORP_LABEL + '\\n\\n\\n\\n\\n\\n\\n"')
     L.append(' TFRKPHN_gov_orp_tt:0 "시장과 도지사를 대통령이 임명합니다. 열일곱 시도의 단체장이 모두 §Y우리공화당§! 사람으로 바뀝니다."')
     wr('localisation/korean/TFRKPHN_gov_orp_l_korean.yml', '\n'.join(L) + '\n', bom=True)
