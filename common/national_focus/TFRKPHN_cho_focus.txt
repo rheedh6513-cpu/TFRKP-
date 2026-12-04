@@ -613,7 +613,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 21	# shift6
 		y = 22
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		allow_branch = { has_country_flag = TFRKPHN_kmu_hold_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
 		available = { has_country_flag = TFRKPHN_kmu_hold_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
 		prerequisite = { focus = TFRKPHN_cho_k27 }
@@ -629,7 +629,7 @@ focus_tree = {
 		icon = GFX_goal_generic_major_alliance
 		x = 19	# shift6
 		y = 23
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_cho_kh0 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -643,7 +643,7 @@ focus_tree = {
 		icon = GFX_goal_generic_propaganda
 		x = 21	# shift6
 		y = 23
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_cho_kh0 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -657,7 +657,7 @@ focus_tree = {
 		icon = GFX_goal_generic_national_unity
 		x = 23	# shift6
 		y = 23
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_cho_kh0 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -671,7 +671,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 20	# shift6
 		y = 24
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_cho_kh1 }
 		prerequisite = { focus = TFRKPHN_cho_kh2 }
 		ai_will_do = { factor = 1 }
@@ -686,7 +686,7 @@ focus_tree = {
 		icon = GFX_goal_generic_military_sphere
 		x = 22	# shift6
 		y = 24
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_cho_kh2 }
 		prerequisite = { focus = TFRKPHN_cho_kh3 }
 		ai_will_do = { factor = 1 }
@@ -701,7 +701,7 @@ focus_tree = {
 		icon = GFX_goal_generic_national_unity
 		x = 21	# shift6
 		y = 25
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_cho_kh4 }
 		prerequisite = { focus = TFRKPHN_cho_kh5 }
 		ai_will_do = { factor = 1 }
@@ -716,7 +716,7 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_civ_factory
 		x = 26	# shift6
 		y = 22
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		allow_branch = { has_country_flag = TFRKPHN_kmu_fall_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
 		available = { has_country_flag = TFRKPHN_kmu_fall_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
 		prerequisite = { focus = TFRKPHN_cho_k27 }
@@ -730,7 +730,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 24	# shift6
 		y = 23
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_cho_kf0 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -742,7 +742,7 @@ focus_tree = {
 		icon = GFX_goal_generic_propaganda
 		x = 26	# shift6
 		y = 23
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_cho_kf0 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -754,7 +754,7 @@ focus_tree = {
 		icon = GFX_goal_generic_national_unity
 		x = 28	# shift6
 		y = 23
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_cho_kf0 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -766,7 +766,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 25	# shift6
 		y = 24
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_cho_kf1 }
 		prerequisite = { focus = TFRKPHN_cho_kf2 }
 		ai_will_do = { factor = 1 }
@@ -779,7 +779,7 @@ focus_tree = {
 		icon = GFX_goal_generic_propaganda
 		x = 27	# shift6
 		y = 24
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_cho_kf2 }
 		prerequisite = { focus = TFRKPHN_cho_kf3 }
 		ai_will_do = { factor = 1 }
@@ -792,7 +792,7 @@ focus_tree = {
 		icon = GFX_goal_generic_national_unity
 		x = 26	# shift6
 		y = 25
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_cho_kf4 }
 		prerequisite = { focus = TFRKPHN_cho_kf5 }
 		ai_will_do = { factor = 1 }
@@ -807,7 +807,7 @@ focus_tree = {
 		x = 8	# shift6
 		y = 22
 		select_effect = { scoped_play_song = "one_minute_of_silence" scoped_play_song = "TFRKP_TFRKPHN_KJT_END" }	# 엔딩 첫 중점을 고르는 순간 엔딩곡 (사용자 2026-12-03)
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		allow_branch = { has_country_flag = TFRKPHN_kjt_hold_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
 		available = { has_country_flag = TFRKPHN_kjt_hold_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
 		prerequisite = { focus = TFRKPHN_cho_27 }
@@ -823,7 +823,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 6	# shift6
 		y = 23
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_cho_eh0 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -837,7 +837,7 @@ focus_tree = {
 		icon = GFX_goal_generic_propaganda
 		x = 8	# shift6
 		y = 23
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_cho_eh0 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -851,7 +851,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 10	# shift6
 		y = 23
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_cho_eh0 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -865,7 +865,7 @@ focus_tree = {
 		icon = GFX_goal_generic_military_sphere
 		x = 7	# shift6
 		y = 24
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_cho_eh1 }
 		prerequisite = { focus = TFRKPHN_cho_eh2 }
 		ai_will_do = { factor = 1 }
@@ -880,7 +880,7 @@ focus_tree = {
 		icon = GFX_goal_generic_major_alliance
 		x = 9	# shift6
 		y = 24
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_cho_eh2 }
 		prerequisite = { focus = TFRKPHN_cho_eh3 }
 		ai_will_do = { factor = 1 }
@@ -895,7 +895,7 @@ focus_tree = {
 		icon = GFX_goal_generic_national_unity
 		x = 8	# shift6
 		y = 25
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_cho_eh4 }
 		prerequisite = { focus = TFRKPHN_cho_eh5 }
 		ai_will_do = { factor = 1 }
@@ -911,7 +911,7 @@ focus_tree = {
 		x = 14	# shift6
 		y = 22
 		select_effect = { scoped_play_song = "one_minute_of_silence" scoped_play_song = "TFRKP_TFRKPHN_KJT_FALL" }	# 김진태 정권 몰락 엔딩 첫 중점을 고르는 순간 (사용자 2026-12-04)
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		allow_branch = { has_country_flag = TFRKPHN_kjt_fall_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
 		available = { has_country_flag = TFRKPHN_kjt_fall_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
 		prerequisite = { focus = TFRKPHN_cho_27 }
@@ -925,7 +925,7 @@ focus_tree = {
 		icon = GFX_goal_generic_propaganda
 		x = 12	# shift6
 		y = 23
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_cho_ef0 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -937,7 +937,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 14	# shift6
 		y = 23
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_cho_ef0 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -949,7 +949,7 @@ focus_tree = {
 		icon = GFX_goal_generic_national_unity
 		x = 16	# shift6
 		y = 23
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_cho_ef0 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -961,7 +961,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 13	# shift6
 		y = 24
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_cho_ef1 }
 		prerequisite = { focus = TFRKPHN_cho_ef2 }
 		ai_will_do = { factor = 1 }
@@ -974,7 +974,7 @@ focus_tree = {
 		icon = GFX_goal_generic_propaganda
 		x = 15	# shift6
 		y = 24
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_cho_ef2 }
 		prerequisite = { focus = TFRKPHN_cho_ef3 }
 		ai_will_do = { factor = 1 }
@@ -987,7 +987,7 @@ focus_tree = {
 		icon = GFX_goal_generic_national_unity
 		x = 14	# shift6
 		y = 25
-		cost = 5	# 35일 (cho_more.py 2차)
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_cho_ef4 }
 		prerequisite = { focus = TFRKPHN_cho_ef5 }
 		ai_will_do = { factor = 1 }

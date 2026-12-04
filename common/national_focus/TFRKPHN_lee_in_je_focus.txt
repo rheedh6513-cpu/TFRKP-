@@ -932,7 +932,7 @@ focus_tree = {
 		x = 11
 		y = 16
 		select_effect = { scoped_play_song = "one_minute_of_silence" scoped_play_song = "TFRKP_TFRKPHN_FINISH_LINE" }	# 엔딩 첫 중점을 고르는 순간 엔딩곡 (사용자 2026-12-03)
-		cost = 2
+		cost = 2	# 14일 (end_days.py)
 		allow_branch = { OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 뒤의 깃발은 시험용 이벤트 tfrkphn.599 가 세운다
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
@@ -948,7 +948,7 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_civ_factory
 		x = 9
 		y = 17
-		cost = 2
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_lee_in_je_g1 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
@@ -963,7 +963,7 @@ focus_tree = {
 		icon = GFX_goal_generic_military_sphere
 		x = 11
 		y = 17
-		cost = 2
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_lee_in_je_g1 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
@@ -978,7 +978,7 @@ focus_tree = {
 		icon = GFX_goal_generic_major_alliance
 		x = 13
 		y = 17
-		cost = 2
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_lee_in_je_g1 }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
@@ -993,7 +993,7 @@ focus_tree = {
 		icon = GFX_goal_generic_national_unity
 		x = 10
 		y = 18
-		cost = 2
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_lee_in_je_g2a }
 		prerequisite = { focus = TFRKPHN_lee_in_je_g2b }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1009,7 +1009,7 @@ focus_tree = {
 		icon = GFX_goal_generic_military_sphere
 		x = 12
 		y = 18
-		cost = 2
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_lee_in_je_g2b }
 		prerequisite = { focus = TFRKPHN_lee_in_je_g2c }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1025,7 +1025,7 @@ focus_tree = {
 		icon = GFX_goal_generic_national_unity
 		x = 11
 		y = 19
-		cost = 2
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_lee_in_je_g3a }
 		prerequisite = { focus = TFRKPHN_lee_in_je_g3b }
 		search_filters = { FOCUS_FILTER_POLITICAL }

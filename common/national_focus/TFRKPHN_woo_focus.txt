@@ -292,7 +292,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 6
 		y = 7
-		cost = 1.5	# 패전 루트 0.75배 (defeat_half.py)
+		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_woo_19 }
 		available = { date > 2028.4.1 OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
 		ai_will_do = { factor = 1 }
