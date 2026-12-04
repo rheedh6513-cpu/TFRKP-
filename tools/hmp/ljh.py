@@ -107,8 +107,8 @@ def card(stem):
     names = {'iyh': 'in_yo_han', 'ksy': 'kang_sun_young', 'kbj': 'kim_byung_joo', 'jjs': 'jeon_jae_soo', 'phj': 'park_heong_joon'}
     Image.fromarray(out.astype('uint8'), 'RGBA').save(R + f'gfx/interface/ideas/TFRKPHN_{names[stem]}.png')
     return 'photo' if os.path.exists(src) else 'placeholder'
-st = {k: card(k) for k in ('iyh', 'ksy', 'kbj', 'jjs', 'phj')}
-open(R + 'interface/TFRKPHN_iyh.gfx', 'w', encoding='utf-8', newline='\n').write('spriteTypes = {\n\tspriteType = { name = "GFX_idea_TFRKPHN_in_yo_han" texturefile = "gfx/interface/ideas/TFRKPHN_in_yo_han.png" }\n\tspriteType = { name = "GFX_idea_TFRKPHN_kang_sun_young" texturefile = "gfx/interface/ideas/TFRKPHN_kang_sun_young.png" }\n\tspriteType = { name = "GFX_idea_TFRKPHN_kim_byung_joo" texturefile = "gfx/interface/ideas/TFRKPHN_kim_byung_joo.png" }\n\tspriteType = { name = "GFX_idea_TFRKPHN_jeon_jae_soo" texturefile = "gfx/interface/ideas/TFRKPHN_jeon_jae_soo.png" }\n\tspriteType = { name = "GFX_idea_TFRKPHN_park_heong_joon" texturefile = "gfx/interface/ideas/TFRKPHN_park_heong_joon.png" }\n}\n')
+st = {k: card(k) for k in ('iyh', 'ksy', 'jjs', 'phj')}
+open(R + 'interface/TFRKPHN_iyh.gfx', 'w', encoding='utf-8', newline='\n').write('spriteTypes = {\n\tspriteType = { name = "GFX_idea_TFRKPHN_in_yo_han" texturefile = "gfx/interface/ideas/TFRKPHN_in_yo_han.png" }\n\tspriteType = { name = "GFX_idea_TFRKPHN_kang_sun_young" texturefile = "gfx/interface/ideas/TFRKPHN_kang_sun_young.png" }\n\tspriteType = { name = "GFX_idea_TFRKPHN_jeon_jae_soo" texturefile = "gfx/interface/ideas/TFRKPHN_jeon_jae_soo.png" }\n\tspriteType = { name = "GFX_idea_TFRKPHN_park_heong_joon" texturefile = "gfx/interface/ideas/TFRKPHN_park_heong_joon.png" }\n}\n')
 open(R + 'common/ideas/TFRKPHN_iyh_ideas.txt', 'w', encoding='utf-8', newline='\n').write("""# [안내] 인요한 국무총리 (이정현 이야기). tools/hmp/ljh.py 가 만든다.
 ideas = {
 	head_minister = {
@@ -135,7 +135,7 @@ ideas = {
 			}
 		}
 		TFRKPHN_kim_byung_joo_HM = {
-			picture = TFRKPHN_kim_byung_joo
+			picture = KOR_kim_byung_joo	# 본편(KP) 그림 (사용자 "본편에 있는사람은 본편꺼")
 			allowed = { original_tag = KOR }
 			allowed_to_remove = { head_minister_trigger = yes }
 			available = { }
