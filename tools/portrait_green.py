@@ -32,4 +32,6 @@ def key(src):
     return out
 if __name__ == '__main__':
     key(sys.argv[1]).save(R + f'gfx/leaders/KOR/TFRKPHN_{sys.argv[2]}.png')
+    import importlib.util as _iu2; _sf = _iu2.spec_from_file_location('skin_fix', R + 'tools/skin_fix.py'); _skin = _iu2.module_from_spec(_sf); _sf.loader.exec_module(_skin)	# 피부색 맞추기 (tools/skin_fix.py)
+    _skin.fix(R + f'gfx/leaders/KOR/TFRKPHN_{sys.argv[2]}.png')
     print('ok', sys.argv[2])

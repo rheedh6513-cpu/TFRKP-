@@ -54,6 +54,8 @@ def face(w, h, zoom=1.0):
 
 def build_images():
     face(156, 210).save(R + 'gfx/leaders/KOR/TFRKPHN_hong_moon_pyo.png')
+    import importlib.util as _iu2; _sf = _iu2.spec_from_file_location('skin_fix', R + 'tools/skin_fix.py'); _skin = _iu2.module_from_spec(_sf); _sf.loader.exec_module(_skin)	# 피부색 맞추기 (tools/skin_fix.py)
+    _skin.fix(R + 'gfx/leaders/KOR/TFRKPHN_hong_moon_pyo.png')
     # 총리 카드: 같은 액자를 쓰는 카드들에서 사진 자리(행마다 왼쪽 끝~오른쪽 끝)를 구해 그 안만 바꾼다
     import numpy as np, glob
     ref = np.asarray(Image.open(R + 'gfx/interface/ideas/TFRKPHN_chung_jin_suk.png').convert('RGBA')).astype(int)
