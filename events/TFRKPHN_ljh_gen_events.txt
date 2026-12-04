@@ -12,9 +12,8 @@ country_event = {
 		custom_effect_tooltip = TFRKPHN_ljh_gen_tt
 		hidden_effect = {
 			if = { limit = { has_character = KOR_go_chang_jun_char } KOR_go_chang_jun_char = { retire = yes } } if = { limit = { has_character = KOR_son_sik_char } KOR_son_sik_char = { retire = yes } } if = { limit = { has_character = KOR_kuak_jong_kun_char } KOR_kuak_jong_kun_char = { retire = yes } }
-			set_country_flag = KOR_retired_generals_are_comming_flag	# 본편 예비역 장성(김용우, 박찬주)이 보이게
 			set_country_flag = TFRKPHN_ljh_reserve
-			if = { limit = { NOT = { has_character = KOR_nam_young_sin_char } } recruit_character = KOR_nam_young_sin_char } if = { limit = { NOT = { has_character = KOR_kim_yong_woo_char } } recruit_character = KOR_kim_yong_woo_char } if = { limit = { NOT = { has_character = KOR_park_chan_ju_char } } recruit_character = KOR_park_chan_ju_char }
+			if = { limit = { NOT = { has_character = KOR_TFRKPHN_suh_wook } } recruit_character = KOR_TFRKPHN_suh_wook } if = { limit = { NOT = { has_character = KOR_TFRKPHN_kim_yo_hwan } } recruit_character = KOR_TFRKPHN_kim_yo_hwan } if = { limit = { NOT = { has_character = KOR_TFRKPHN_chun_in_bum } } recruit_character = KOR_TFRKPHN_chun_in_bum }
 		}
 	}
 }

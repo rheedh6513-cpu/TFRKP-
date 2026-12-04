@@ -1,0 +1,18 @@
+# [안내] 이정현 이야기(내전)에서 돌아오는 예비역 장군. tools/hmp/ljh_gen.py 가 만든다.
+characters = {
+	KOR_TFRKPHN_suh_wook = {
+		name = KOR_TFRKPHN_suh_wook
+		portraits = { army = { large = GFX_portrait_TFRKPHN_suh_wook } }
+		corps_commander = { desc = KOR_TFRKPHN_suh_wook_desc traits = { career_officer organizer infantry_leader } skill = 4 attack_skill = 2 defense_skill = 3 planning_skill = 4 logistics_skill = 3 legacy_id = -1 }
+	}
+	KOR_TFRKPHN_kim_yo_hwan = {
+		name = KOR_TFRKPHN_kim_yo_hwan
+		portraits = { army = { large = GFX_portrait_TFRKPHN_kim_yo_hwan } }
+		corps_commander = { desc = KOR_TFRKPHN_kim_yo_hwan_desc traits = { career_officer old_guard defensive_doctrine } skill = 3 attack_skill = 2 defense_skill = 4 planning_skill = 3 logistics_skill = 3 legacy_id = -1 }
+	}
+	KOR_TFRKPHN_chun_in_bum = {
+		name = KOR_TFRKPHN_chun_in_bum
+		portraits = { army = { large = GFX_portrait_TFRKPHN_chun_in_bum } }
+		corps_commander = { desc = KOR_TFRKPHN_chun_in_bum_desc traits = { career_officer commando infantry_leader } skill = 4 attack_skill = 4 defense_skill = 2 planning_skill = 3 logistics_skill = 2 legacy_id = -1 }
+	}
+}

@@ -1,7 +1,8 @@
 # 이정현 이야기(내전): 현역 장군 셋이 전사, 중상, 부상 전역으로 빠지고 예비역 셋이 돌아온다
 # (2026-12-04 19시 58분 사용자 "내전 루트에서 현역 장군들 몇명을 은퇴시키고 사망이나 부상등으로 하고 그 자리를 예비역으로").
 # 인물은 모두 본편(TFR/KP) 인물과 그림을 쓴다: 고창준 KOR_go_chang_jun_char, 손식 KOR_son_sik_char, 곽종근 KOR_kuak_jong_kun_char,
-# 남영신 KOR_nam_young_sin_char, 김용우 KOR_kim_yong_woo_char, 박찬주 KOR_park_chan_ju_char (김용우, 박찬주는 본편 깃발 KOR_retired_generals_are_comming_flag 가 있어야 보인다).
+# 돌아오는 예비역은 본편에서 장군이 아닌 사람만 (사용자 20시 1분 "남영신 신원식처럼 본편에서 이미 장군인 사람빼고"): 서욱, 김요환, 전인범. 이 모드가 인물을 새로 만든다.
+# 초상화: tools/hmp/photos/src_<줄기>.png 가 있으면 보라 배경으로 바꿔 쓰고, 없으면 임시 그림.
 # 이정현 중점 3번이 사건 7459 를 부른다. 다시 돌려도 된다 (# ljh_gen 표시).
 import os
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + '/'
@@ -13,7 +14,7 @@ if M not in t:
     t = t[:j] + 'completion_reward = { add_political_power = 25 country_event = { id = tfrkphn.7459 days = 1 } }\t' + M + t[j + len(a):]
     open(R + p, 'w', encoding='utf-8', newline='').write(t)
 OUT = ['KOR_go_chang_jun_char', 'KOR_son_sik_char', 'KOR_kuak_jong_kun_char']
-IN = ['KOR_nam_young_sin_char', 'KOR_kim_yong_woo_char', 'KOR_park_chan_ju_char']
+IN = ['KOR_TFRKPHN_suh_wook', 'KOR_TFRKPHN_kim_yo_hwan', 'KOR_TFRKPHN_chun_in_bum']
 eff = ' '.join(f'if = {{ limit = {{ has_character = {c} }} {c} = {{ retire = yes }} }}' for c in OUT)
 rec = ' '.join(f'if = {{ limit = {{ NOT = {{ has_character = {c} }} }} recruit_character = {c} }}' for c in IN)
 open(R + 'events/TFRKPHN_ljh_gen_events.txt', 'w', encoding='utf-8', newline='\n').write(f'''# [안내] 이정현 이야기(내전): 빈 지휘소. tools/hmp/ljh_gen.py 가 만든다.
@@ -30,7 +31,6 @@ country_event = {{
 		custom_effect_tooltip = TFRKPHN_ljh_gen_tt
 		hidden_effect = {{
 			{eff}
-			set_country_flag = KOR_retired_generals_are_comming_flag	# 본편 예비역 장성(김용우, 박찬주)이 보이게
 			set_country_flag = TFRKPHN_ljh_reserve
 			{rec}
 		}}
@@ -43,7 +43,7 @@ D = """계룡 임시 사령부의 상황판에는 지휘관 이름표가 붙어 
 
 남은 현역 장성들로는 전선을 다 메울 수 없었다. 국방 담당 참모가 명단 한 장을 내밀었다. 이미 군복을 벗은 사람들의 이름이었다.
 
-맨 위에는 남영신의 이름이 있었다. 육군참모총장을 지내고 전역한 그는 이미 구국군을 이끌고 서울로 올라가 있었다. 그 아래에 전 육군참모총장 김용우와 전 제2작전사령관 박찬주의 이름이 있었다. 둘 다 오래전에 군복을 벗은 사람들이었다.
+구국군을 이끄는 남영신은 이미 서울로 올라가 있었다. 명단에 남은 이름은 셋이었다. 전 육군참모총장 서욱과 김요환, 그리고 전 특수전사령관 전인범이었다. 셋 다 오래전에 군복을 벗은 사람들이었다.
 
 이정현은 명단을 오래 들여다보았다. 예비역을 다시 불러들이면 군은 또 한 번 정치 한가운데로 들어오게 된다. 그러나 지금은 군이 없으면 정부도 없었다. 그는 세 사람에게 소집 통지서를 보내라고 했다."""
 def esc(s): return s.replace('"', '\\"').replace('\n', '\\n')
@@ -52,5 +52,38 @@ open(R + 'localisation/korean/TFRKPHN_ljh_gen_l_korean.yml', 'w', encoding='utf-
  ' tfrkphn.7459.t:0 "빈 지휘소"\n'
  f' tfrkphn.7459.d:0 "{esc(D)}"\n'
  ' tfrkphn.7459.a:0 "소집 통지서를 보낸다."\n'
- ' TFRKPHN_ljh_gen_tt:0 "§R고창준(전사), 손식(중상), 곽종근(부상 전역)§!이 지휘관 명단에서 빠집니다.\\n§G남영신, 김용우, 박찬주§!가 예비역에서 돌아옵니다."\n')
-print('ok', len(D.replace('\n', '')))
+ ' TFRKPHN_ljh_gen_tt:0 "§R고창준(전사), 손식(중상), 곽종근(부상 전역)§!이 지휘관 명단에서 빠집니다.\\n§G서욱, 김요환, 전인범§!이 예비역에서 돌아옵니다."\n')
+# 예비역 세 사람 인물
+G = [  # (id 줄기, 이름, 사진 줄기, 설명, 특성, 기술 skill/atk/def/plan/log)
+ ('suh_wook', '서욱', 'suh', '서욱은 육군사관학교 41기로 임관했습니다. 합동참모본부 작전본부장을 거쳐 2019년 육군참모총장이 되었고, 2020년 9월 국방부 장관에 올랐습니다.\\n\\n국회가 무너진 뒤 그는 계룡의 소집 통지서를 받고 다시 군복을 입었습니다.', ['career_officer', 'organizer', 'infantry_leader'], (4, 2, 3, 4, 3)),
+ ('kim_yo_hwan', '김요환', 'kyh', '김요환은 육군사관학교 34기로 임관했습니다. 제1야전군사령관을 거쳐 2013년부터 2015년까지 육군참모총장을 지냈습니다.\\n\\n전역한 지 오래된 그는 계룡의 소집 통지서를 받고 가장 먼저 사령부에 나타났습니다.', ['career_officer', 'old_guard', 'defensive_doctrine'], (3, 2, 4, 3, 3)),
+ ('chun_in_bum', '전인범', 'cib', '전인범은 육군사관학교 37기로 임관했습니다. 오래 한미 연합 작전에 몸담았고, 2013년부터 2015년까지 특수전사령관을 지낸 뒤 2016년 중장으로 전역했습니다.\\n\\n특수전 부대를 아는 장군이 모두 빠진 자리에 그가 돌아왔습니다.', ['career_officer', 'commando', 'infantry_leader'], (4, 4, 2, 3, 2)),
+]
+import subprocess as _sp, sys as _sy
+from PIL import Image, ImageDraw
+chars = ['# [안내] 이정현 이야기(내전)에서 돌아오는 예비역 장군. tools/hmp/ljh_gen.py 가 만든다.', 'characters = {']
+gfx = ['spriteTypes = {']
+locs = []
+for st, nm, ph, desc, tr, sk in G:
+    src = R + f'tools/hmp/photos/src_{ph}.png'; out = R + f'gfx/leaders/KOR/TFRKPHN_{st}.png'
+    if os.path.exists(src):
+        _sp.run([_sy.executable, R + 'tools/hmp/style.py'], check=True)
+        im = Image.open(R + f'tools/hmp/photos/{ph}.png').convert('RGB'); W, H = im.size
+        if W / H > 156 / 210: nw = int(H * 156 / 210); im = im.crop(((W - nw) // 2, 0, (W - nw) // 2 + nw, H))
+        else: nh = int(W * 210 / 156); im = im.crop((0, int(H * 0.04), W, int(H * 0.04) + nh))
+        im.resize((156, 210), Image.LANCZOS).save(out)
+    else:
+        im = Image.new('RGB', (156, 210), (58, 62, 70)); dd = ImageDraw.Draw(im)
+        dd.ellipse((47, 46, 109, 108), fill=(120, 126, 136)); dd.rounded_rectangle((19, 122, 137, 230), 30, fill=(120, 126, 136)); im.save(out)
+    gfx.append(f'\tspriteType = {{ name = "GFX_portrait_TFRKPHN_{st}" texturefile = "gfx/leaders/KOR/TFRKPHN_{st}.png" }}')
+    chars.append(f"""	KOR_TFRKPHN_{st} = {{
+		name = KOR_TFRKPHN_{st}
+		portraits = {{ army = {{ large = GFX_portrait_TFRKPHN_{st} }} }}
+		corps_commander = {{ desc = KOR_TFRKPHN_{st}_desc traits = {{ {' '.join(tr)} }} skill = {sk[0]} attack_skill = {sk[1]} defense_skill = {sk[2]} planning_skill = {sk[3]} logistics_skill = {sk[4]} legacy_id = -1 }}
+	}}""")
+    locs += [f' KOR_TFRKPHN_{st}:0 "{nm}"', f' KOR_TFRKPHN_{st}_desc:0 "{desc}"']
+chars.append('}'); gfx.append('}')
+open(R + 'common/characters/TFRKPHN_ljh_reserve_characters.txt', 'w', encoding='utf-8', newline='\n').write('\n'.join(chars) + '\n')
+open(R + 'interface/TFRKPHN_ljh_reserve.gfx', 'w', encoding='utf-8', newline='\n').write('\n'.join(gfx) + '\n')
+open(R + 'localisation/korean/TFRKPHN_ljh_reserve_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write('l_korean:\n # [안내] 예비역 장군. tools/hmp/ljh_gen.py 가 만든다.\n' + '\n'.join(locs) + '\n')
+print('ok', len(D.replace('\n', '')), {g[0]: os.path.exists(R + f'tools/hmp/photos/src_{g[2]}.png') for g in G})
