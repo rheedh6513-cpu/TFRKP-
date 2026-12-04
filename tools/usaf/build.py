@@ -231,17 +231,40 @@ if 'scott_pleus' not in c:
         '\t\tadvisor = {\n\t\t\tdesc = KOR_TFRKPHN_scott_pleus_desc\n\t\t\tslot = air_chief\n\t\t\tidea_token = TFRKPHN_scott_pleus_air_chief\n'
         '\t\t\tallowed = { original_tag = KOR }\n\t\t\tcost = 100\n\t\t\ttraits = { air_chief_all_weather_2 }\n\t\t\tai_will_do = { factor = 1 }\n\t\t}\n\t}\n}\n')
     open(R + 'common/characters/TFRKPHN_usaf_characters.txt', 'w', encoding='utf-8', newline='\n').write(c)
-import os as _os
-for fn, size in (('TFRKPHN_scott_pleus.png', (156, 210)), ('TFRKPHN_adv_scott_pleus.png', (65, 67))):
-    dst = R + 'gfx/leaders/KOR/' + fn
-    src = R + 'tools/usaf/photos/src_pleus.png'
-    if _os.path.exists(src):
-        im = Image.open(src).convert('RGB'); w, h = im.size; tw, th = size
-        if w / h > tw / th: nw = int(h * tw / th); im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
-        else: nh = int(w * th / tw); im = im.crop((0, 0, w, nh))
-        im.resize(size, Image.LANCZOS).save(dst)
-    elif not _os.path.exists(dst):
-        Image.new('RGB', size, (40, 44, 52)).save(dst)
+import os as _os, glob as _glob
+import numpy as _np
+# 초상화 (사용자 2026-12-05 0시 41분, 초록 배경 사진): 다른 지도자처럼 보라 배경과 가로줄로 바꾸고(tools/hmp/style.py),
+# 큰 초상화 156x210, 고문 아이콘은 이영수 공군참모총장 아이콘과 같은 액자에 사진 자리만 바꿔 넣는다.
+import importlib.util as _iu
+_sp = _iu.spec_from_file_location('hmpstyle', R + 'tools/hmp/style.py'); _st = _iu.module_from_spec(_sp); _sp.loader.exec_module(_st)
+_src = R + 'tools/usaf/photos/src_pleus_green.png'; _sty = R + 'tools/usaf/photos/pleus_styled.png'
+def _face(w, h, zoom=1.0):
+    im = Image.open(_sty).convert('RGB'); W, H = im.size
+    if zoom != 1.0:
+        cw = int(W / zoom); im = im.crop(((W - cw) // 2, int(H * 0.05), (W - cw) // 2 + cw, H)); W, H = im.size
+    if W / H > w / h: nw = int(H * w / h); im = im.crop(((W - nw) // 2, 0, (W - nw) // 2 + nw, H))
+    else: nh = int(W * h / w); top = int(H * 0.04); im = im.crop((0, top, W, top + nh))
+    return im.resize((w, h), Image.LANCZOS)
+if _os.path.exists(_src):
+    _st.stylize(_src, _sty)
+    _face(156, 210).save(R + 'gfx/leaders/KOR/TFRKPHN_scott_pleus.png')
+    _ref = _np.asarray(Image.open(R + 'gfx/interface/ideas/TFRKPHN_advisors/TFRKPHN_lee_young_soo.png').convert('RGBA')).astype(int)
+    _ring = _np.zeros(_ref.shape[:2], bool); _ring[:4] = _ring[-4:] = True; _ring[:, :4] = _ring[:, -4:] = True
+    _same = []
+    for f in _glob.glob(R + 'gfx/interface/ideas/TFRKPHN_advisors/*.png'):
+        x = _np.asarray(Image.open(f).convert('RGBA')).astype(int)
+        if x.shape == _ref.shape and _np.abs(x - _ref)[_ring].mean() < 2: _same.append(x)
+    _m = _np.stack(_same)[..., :3].std(0).mean(-1) > 8
+    _rows = [y for y in range(_m.shape[0]) if _m[y].sum() > 10]
+    _y0, _y1 = _rows[0], _rows[-1] + 1
+    _x0 = min(_np.where(_m[y])[0].min() for y in _rows); _x1 = max(_np.where(_m[y])[0].max() for y in _rows) + 1
+    _in = _np.asarray(_face(_x1 - _x0, _y1 - _y0, zoom=1.3).convert('RGBA')).astype(int)
+    _out = _ref.copy()
+    for y in _rows:
+        xx = _np.where(_m[y])[0]; a0, a1 = xx.min(), xx.max() + 1
+        _out[y, a0:a1] = _in[y - _y0, a0 - _x0:a1 - _x0]
+    Image.fromarray(_out.astype('uint8'), 'RGBA').save(R + 'gfx/leaders/KOR/TFRKPHN_adv_scott_pleus.png')
+    print('pleus same-frame icons', len(_same))
 g = open(R + 'interface/TFRKPHN_usaf.gfx', encoding='utf-8').read()
 if 'scott_pleus' not in g:
     g = g.rstrip().rstrip('}') + ('\tspriteType = { name = "GFX_portrait_TFRKPHN_scott_pleus" texturefile = "gfx/leaders/KOR/TFRKPHN_scott_pleus.png" }\n'
