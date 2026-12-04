@@ -20,6 +20,8 @@ STAT = {
     'res':  ('research_speed_factor', '연구 속도', True, 1),
     'mp':   ('conscription_factor', '징집 인구', True, 1),
     'org':  ('army_org_factor', '육군 조직력', True, 1),
+    'atk':  ('army_attack_factor', '사단 공격력', True, 1),
+    'def':  ('army_defence_factor', '사단 방어력', True, 1),
 }
 B = {
     '01': dict(stab=3, pp=5), '02': dict(ws=3), '03': dict(pp=5), '04': dict(ws=4, stab=2), '05': dict(mp=5, ws=2),
@@ -44,6 +46,19 @@ B = {
     'r7': dict(mp=2), 'r8': dict(stab=3, pp=5),
 }
 # 한 판에 다 모으면 안정도와 정치력이 넘쳐서 줄인다
+# 2026-12-04 사용자 "연구나 사단 공방도주고": 정치 중점 여섯(cho_pol.py)과 군사 중점에 연구, 사단 공격력, 방어력을 더한다
+EXTRA = {
+    'p1': dict(pp=5, stab=2), 'p2': dict(stab=3), 'p3': dict(pp=5, ic=2),
+    'p4': dict(res=4), 'p5': dict(res=3, atk=3), 'p6': dict(atk=3, def_=3),
+    '08': dict(atk=2), '11': dict(atk=3), 's1': dict(atk=3), 's4': dict(def_=3), 'j2': dict(def_=3),
+    'k26': dict(atk=3), 'q7': dict(def_=3), 'eh4': dict(atk=3, def_=3), 'kh0': dict(def_=3),
+    '15': dict(res=2), 'q5': dict(res=2), 'm4': dict(res=2), 'kh1': dict(res=2),
+}
+for k, d in EXTRA.items():
+    B.setdefault(k, {})
+    for s, n in d.items():
+        s = s.rstrip('_')
+        B[k][s] = B[k].get(s, 0) + n
 SCALE = {'stab': 0.5, 'pp': 0.5, 'ws': 0.7}
 B = {k: {s: (max(1, round(n * SCALE.get(s, 1))) if n > 0 else n) for s, n in d.items()} for k, d in B.items()}
 def fid(k): return f'TFRKPHN_cho_{k}'
@@ -113,7 +128,7 @@ def patch():
         assert m, k
         e = t.find('\n\tfocus = {', m.end()); e = len(t) if e < 0 else e
         blk = t[m.start():e]
-        if MARK in blk: continue
+        blk = re.sub(r'\t\t\tcustom_effect_tooltip = TFRKPHN_cb_\w+_tt\t' + re.escape(MARK) + r'\n\t\t\thidden_effect = [^\n]*\n', '', blk)
         a = '\t\tcompletion_reward = {\n'
         assert blk.count(a) == 1, k
         blk = blk.replace(a, a + reward(k), 1)

@@ -133,7 +133,7 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_08_tt	# cho_buff
-			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_org = 0.03 } force_update_dynamic_modifier = yes } }
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_org = 0.03 } add_to_variable = { TFRKPHN_cb_atk = 0.02 } force_update_dynamic_modifier = yes } }
 			hidden_effect = { country_event = { id = tfrkphn.7264 days = 7 } }	# 부결된 날 (motive_build.py)
 			add_war_support = 0.03
 			add_stability = -0.03
@@ -189,7 +189,7 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_11_tt	# cho_buff
-			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_org = 0.02 } force_update_dynamic_modifier = yes } }
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_org = 0.02 } add_to_variable = { TFRKPHN_cb_atk = 0.03 } force_update_dynamic_modifier = yes } }
 			# 공장 보상 (focus_fac.py)
 			1412 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
 			custom_effect_tooltip = TFRKPHN_cho_back_tt
@@ -263,7 +263,7 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_15_tt	# cho_buff
-			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_res = 0.02 } add_to_variable = { TFRKPHN_cb_mp = 0.03 } force_update_dynamic_modifier = yes } }
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_res = 0.04 } add_to_variable = { TFRKPHN_cb_mp = 0.03 } force_update_dynamic_modifier = yes } }
 			add_stability = 0.04
 			set_temp_variable = { income_var_temp = -30 }
 			add_income_with_inflation = yes
@@ -373,10 +373,10 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_cho_20 focus = TFRKPHN_cho_s3 focus = TFRKPHN_cho_s6 focus = TFRKPHN_cho_j3 focus = TFRKPHN_cho_j6 }	# rc_link 성적표 가지에서 선이 내려온다 (20이 들어 있어 막지 않음)
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			custom_effect_tooltip = TFRKPHN_rc_carry_tt	# rc_link
-			hidden_effect = { TFRKPHN_rc_carry = yes }
 			custom_effect_tooltip = TFRKPHN_cb_21_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_stab = 0.02 } force_update_dynamic_modifier = yes } }
+			custom_effect_tooltip = TFRKPHN_rc_carry_tt	# rc_link
+			hidden_effect = { TFRKPHN_rc_carry = yes }
 			add_political_power = 50
 			add_stability = 0.03
 			set_temp_variable = { income_var_temp = -30 }
@@ -512,10 +512,10 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_cho_20 focus = TFRKPHN_cho_s3 focus = TFRKPHN_cho_s6 focus = TFRKPHN_cho_j3 focus = TFRKPHN_cho_j6 }	# rc_link 성적표 가지에서 선이 내려온다 (20이 들어 있어 막지 않음)
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			custom_effect_tooltip = TFRKPHN_rc_carry_tt	# rc_link
-			hidden_effect = { TFRKPHN_rc_carry = yes }
 			custom_effect_tooltip = TFRKPHN_cb_k21_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_stab = 0.02 } add_to_variable = { TFRKPHN_cb_pp = 0.02 } force_update_dynamic_modifier = yes } }
+			custom_effect_tooltip = TFRKPHN_rc_carry_tt	# rc_link
+			hidden_effect = { TFRKPHN_rc_carry = yes }
 			hidden_effect = { country_event = { id = tfrkphn.7285 hours = 6 } }
 		}
 	}
@@ -586,7 +586,7 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_k26_tt	# cho_buff
-			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_org = 0.03 } add_to_variable = { TFRKPHN_cb_ws = 0.02 } force_update_dynamic_modifier = yes } }
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_org = 0.03 } add_to_variable = { TFRKPHN_cb_ws = 0.02 } add_to_variable = { TFRKPHN_cb_atk = 0.03 } force_update_dynamic_modifier = yes } }
 			hidden_effect = { country_event = { id = tfrkphn.7290 hours = 6 } }
 		}
 	}
@@ -618,7 +618,7 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_kh0_tt	# cho_buff
-			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_stab = 0.01 } force_update_dynamic_modifier = yes } }
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_stab = 0.01 } add_to_variable = { TFRKPHN_cb_def = 0.03 } force_update_dynamic_modifier = yes } }
 			hidden_effect = { country_event = { id = tfrkphn.7292 hours = 6 } }
 		}
 	}
@@ -632,7 +632,7 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_kh1_tt	# cho_buff
-			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_res = 0.02 } force_update_dynamic_modifier = yes } }
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_res = 0.04 } force_update_dynamic_modifier = yes } }
 			hidden_effect = { country_event = { id = tfrkphn.7293 hours = 6 } }
 		}
 	}
@@ -869,7 +869,7 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_eh4_tt	# cho_buff
-			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_org = 0.02 } force_update_dynamic_modifier = yes } }
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_org = 0.02 } add_to_variable = { TFRKPHN_cb_atk = 0.03 } add_to_variable = { TFRKPHN_cb_def = 0.03 } force_update_dynamic_modifier = yes } }
 			hidden_effect = { country_event = { id = tfrkphn.7257 hours = 6 } }
 		}
 	}
@@ -1005,7 +1005,7 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_s1_tt	# cho_buff
-			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_ws = 0.02 } add_to_variable = { TFRKPHN_cb_org = 0.02 } force_update_dynamic_modifier = yes } }
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_ws = 0.02 } add_to_variable = { TFRKPHN_cb_org = 0.02 } add_to_variable = { TFRKPHN_cb_atk = 0.03 } force_update_dynamic_modifier = yes } }
 			add_war_support = 0.03
 			custom_effect_tooltip = TFRKPHN_cho_s1_tt
 			hidden_effect = { country_event = { id = tfrkphn.7395 days = 5 } }
@@ -1058,7 +1058,7 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_s4_tt	# cho_buff
-			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_ws = 0.02 } force_update_dynamic_modifier = yes } }
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_ws = 0.02 } add_to_variable = { TFRKPHN_cb_def = 0.03 } force_update_dynamic_modifier = yes } }
 			add_political_power = 25
 			custom_effect_tooltip = TFRKPHN_cho_s4_tt
 			hidden_effect = { country_event = { id = tfrkphn.7399 days = 5 } }
@@ -1127,7 +1127,7 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_j2_tt	# cho_buff
-			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_mp = 0.05 } force_update_dynamic_modifier = yes } }
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_mp = 0.05 } add_to_variable = { TFRKPHN_cb_def = 0.03 } force_update_dynamic_modifier = yes } }
 			army_experience = 15
 			add_manpower = 20000
 		}
@@ -1358,7 +1358,7 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_m4_tt	# cho_buff
-			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_res = 0.02 } force_update_dynamic_modifier = yes } }
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_res = 0.04 } force_update_dynamic_modifier = yes } }
 			add_stability = 0.01
 			add_political_power = 40
 		}
@@ -1478,7 +1478,7 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_q5_tt	# cho_buff
-			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_res = 0.03 } add_to_variable = { TFRKPHN_cb_ic = 0.03 } force_update_dynamic_modifier = yes } }
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_res = 0.05 } add_to_variable = { TFRKPHN_cb_ic = 0.03 } force_update_dynamic_modifier = yes } }
 			random_owned_controlled_state = {
 				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
 				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
@@ -1512,7 +1512,7 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_q7_tt	# cho_buff
-			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_mp = 0.03 } add_to_variable = { TFRKPHN_cb_org = 0.02 } force_update_dynamic_modifier = yes } }
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_mp = 0.03 } add_to_variable = { TFRKPHN_cb_org = 0.02 } add_to_variable = { TFRKPHN_cb_def = 0.03 } force_update_dynamic_modifier = yes } }
 			add_manpower = 20000
 			add_war_support = 0.02
 		}
@@ -1660,6 +1660,99 @@ focus_tree = {
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_stab = 0.02 } add_to_variable = { TFRKPHN_cb_pp = 0.02 } force_update_dynamic_modifier = yes } }
 			custom_effect_tooltip = TFRKPHN_more_ev_tt
 			hidden_effect = { country_event = { id = tfrkphn.7427 days = 3 } }
+		}
+	}
+	focus = {	# cho_pol 천막 국무회의
+		id = TFRKPHN_cho_p1
+		icon = GFX_goal_generic_political_pressure
+		x = 4
+		y = 7
+		cost = 5	# 35일
+		prerequisite = { focus = TFRKPHN_cho_12 }
+		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_cb_p1_tt	# cho_buff
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_pp = 0.02 } add_to_variable = { TFRKPHN_cb_stab = 0.01 } force_update_dynamic_modifier = yes } }
+			add_political_power = 60
+			add_stability = 0.02
+		}
+	}
+	focus = {	# cho_pol 대통령 직통 민원
+		id = TFRKPHN_cho_p2
+		icon = GFX_goal_generic_propaganda
+		x = 4
+		y = 8
+		cost = 5	# 35일
+		prerequisite = { focus = TFRKPHN_cho_p1 }
+		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_cb_p2_tt	# cho_buff
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_stab = 0.02 } force_update_dynamic_modifier = yes } }
+			add_stability = 0.03
+		}
+	}
+	focus = {	# cho_pol 공직 기강 감찰
+		id = TFRKPHN_cho_p3
+		icon = GFX_goal_generic_secret_police
+		x = 4
+		y = 9
+		cost = 5	# 35일
+		prerequisite = { focus = TFRKPHN_cho_p2 }
+		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_cb_p3_tt	# cho_buff
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_pp = 0.02 } add_to_variable = { TFRKPHN_cb_ic = 0.02 } force_update_dynamic_modifier = yes } }
+			add_political_power = 80
+			add_stability = -0.01
+		}
+	}
+	focus = {	# cho_pol 과학기술 비상회의
+		id = TFRKPHN_cho_p4
+		icon = GFX_goal_generic_scientific_exchange
+		x = 5
+		y = 7
+		cost = 5	# 35일
+		prerequisite = { focus = TFRKPHN_cho_12 }
+		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_cb_p4_tt	# cho_buff
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_res = 0.04 } force_update_dynamic_modifier = yes } }
+			add_tech_bonus = { name = TFRKPHN_cho_p4 bonus = 1 uses = 1 category = electronics }
+		}
+	}
+	focus = {	# cho_pol 국방과학연구소 증원
+		id = TFRKPHN_cho_p5
+		icon = GFX_goal_generic_army_doctrines
+		x = 5
+		y = 8
+		cost = 5	# 35일
+		prerequisite = { focus = TFRKPHN_cho_p4 }
+		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_cb_p5_tt	# cho_buff
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_res = 0.03 } add_to_variable = { TFRKPHN_cb_atk = 0.03 } force_update_dynamic_modifier = yes } }
+			add_tech_bonus = { name = TFRKPHN_cho_p5 bonus = 1 uses = 1 category = infantry_weapons }
+		}
+	}
+	focus = {	# cho_pol 사단 전투력 점검
+		id = TFRKPHN_cho_p6
+		icon = GFX_goal_generic_military_sphere
+		x = 5
+		y = 9
+		cost = 5	# 35일
+		prerequisite = { focus = TFRKPHN_cho_p5 }
+		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_cb_p6_tt	# cho_buff
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_atk = 0.03 } add_to_variable = { TFRKPHN_cb_def = 0.03 } force_update_dynamic_modifier = yes } }
+			add_tech_bonus = { name = TFRKPHN_cho_p6 bonus = 1 uses = 1 category = land_doctrine }
+			army_experience = 25
 		}
 	}
 	# Korea Plus 원본의 국방개혁 가지와 대아대전 가지 (cho_army.py). 국방개혁 가지는 조원진 20번 뒤에 열린다.
