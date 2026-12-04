@@ -10,10 +10,10 @@ TFRKPHN_hcg_refresh = {
 	add_to_variable = { TFRKPHN_hcg_c_jp = KOR_NatAsm_JP_seats }
 	set_variable = { TFRKPHN_hcg_c_def = TFRKPHN_hcg_c_jp }
 	add_to_variable = { TFRKPHN_hcg_c_def = TFRKPHN_hcg_dv }
-	set_variable = { TFRKPHN_hcg_c_rem = TFRKPHN_hcg_c_def }
-	add_to_variable = { TFRKPHN_hcg_c_rem = TFRKPHN_hcg_rm }
+	set_variable = { TFRKPHN_hcg_c_rem = 300 }
 	set_variable = { TFRKPHN_hcg_etc = 300 }
-	subtract_from_variable = { TFRKPHN_hcg_etc = TFRKPHN_hcg_c_rem }
+	subtract_from_variable = { TFRKPHN_hcg_etc = TFRKPHN_hcg_c_def }
+	subtract_from_variable = { TFRKPHN_hcg_etc = TFRKPHN_hcg_rm }
 	clamp_variable = { var = TFRKPHN_hcg_etc min = 0 max = 300 }
 	set_variable = { TFRKPHN_hcg_f_dp = TFRKPHN_hcg_c_dp }
 	divide_variable = { TFRKPHN_hcg_f_dp = 5 }

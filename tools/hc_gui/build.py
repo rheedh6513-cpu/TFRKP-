@@ -80,7 +80,7 @@ def wr(p, s, bom=False):
 
 if __name__ == '__main__':
     board().save(R + G + 'TFRKPHN_hcg_board.png')
-    ring(1, COL['etc'], base=True).save(R + G + 'TFRKPHN_hcg_base.png')
+    ring(1, COL['rem'], base=True).save(R + G + 'TFRKPHN_hcg_base.png')
     overlay().save(R + G + 'TFRKPHN_hcg_over.png')
     for k in ('rem', 'def', 'jp', 'dp'): strip(COL[k]).save(R + G + f'TFRKPHN_hcg_{k}.png')
     HDR = '# [안내] 백일 위기 탭 그림판. tools/hc_gui/build.py 가 만든다.\n'
@@ -113,8 +113,8 @@ if __name__ == '__main__':
     ef += '\tset_variable = { TFRKPHN_hcg_c_dp = KOR_NatAsm_DP_seats }\n'
     ef += '\tset_variable = { TFRKPHN_hcg_c_jp = TFRKPHN_hcg_c_dp }\n\tadd_to_variable = { TFRKPHN_hcg_c_jp = KOR_NatAsm_JP_seats }\n'
     ef += '\tset_variable = { TFRKPHN_hcg_c_def = TFRKPHN_hcg_c_jp }\n\tadd_to_variable = { TFRKPHN_hcg_c_def = TFRKPHN_hcg_dv }\n'
-    ef += '\tset_variable = { TFRKPHN_hcg_c_rem = TFRKPHN_hcg_c_def }\n\tadd_to_variable = { TFRKPHN_hcg_c_rem = TFRKPHN_hcg_rm }\n'
-    ef += '\tset_variable = { TFRKPHN_hcg_etc = 300 }\n\tsubtract_from_variable = { TFRKPHN_hcg_etc = TFRKPHN_hcg_c_rem }\n\tclamp_variable = { var = TFRKPHN_hcg_etc min = 0 max = 300 }\n'
+    ef += '\tset_variable = { TFRKPHN_hcg_c_rem = 300 }\n'	# 찬성 밖은 모두 빨강: 처음엔 빨강이 크고 이탈할수록 회색이 는다 (사용자 21시 17분)
+    ef += '\tset_variable = { TFRKPHN_hcg_etc = 300 }\n\tsubtract_from_variable = { TFRKPHN_hcg_etc = TFRKPHN_hcg_c_def }\n\tsubtract_from_variable = { TFRKPHN_hcg_etc = TFRKPHN_hcg_rm }\n\tclamp_variable = { var = TFRKPHN_hcg_etc min = 0 max = 300 }\n'
     for k in ('dp', 'jp', 'def', 'rem'):
         ef += f'\tset_variable = {{ TFRKPHN_hcg_f_{k} = TFRKPHN_hcg_c_{k} }}\n\tdivide_variable = {{ TFRKPHN_hcg_f_{k} = 5 }}\n\tround_variable = TFRKPHN_hcg_f_{k}\n\tclamp_variable = {{ var = TFRKPHN_hcg_f_{k} min = 0 max = {N - 1} }}\n\tadd_to_variable = {{ TFRKPHN_hcg_f_{k} = 1 }}\n'
     ef += '}\n'
@@ -123,8 +123,8 @@ if __name__ == '__main__':
     L = ['l_korean:', ' # [안내] 백일 위기 탭 그림판. tools/hc_gui/build.py 가 만든다.',
          ' TFRKPHN_hcg_days:0 "[?TFRKPHN_hc_days|0]"',
          ' TFRKPHN_hcg_days_l:0 "남은 날"',
-         ' TFRKPHN_hcg_board_tt:0 "§R홍준표 정부와 여당 잔류파§!, §B민주당§!, §g여당 이탈파§!, §Y제3지대 연합§!"',
-         ' TFRKPHN_hcg_ring_tt:0 "§Y국회 300석§!\\n§B민주당§! [?KOR_NatAsm_DP_seats|0]석\\n§Y정의당§! [?KOR_NatAsm_JP_seats|0]석\\n§g여당 이탈§! [?TFRKPHN_hcg_dv|0]석\\n탄핵 찬성 §R[?TFRKPHN_imp_yes|0]§! / 200\\n\\n§R여당 잔류§! [?TFRKPHN_hcg_rm|0]석\\n그 밖의 의석 [?TFRKPHN_hcg_etc|0]석\\n\\n흰 금이 200석입니다. 찬성 쪽 고리가 흰 금에 닿으면 탄핵소추안이 가결됩니다."']
+         ' TFRKPHN_hcg_board_tt:0 "§R홍준표 정부와 여당 잔류파§!, §B민주당§!, §g여당 이탈파§!, §Y정의당§!"',
+         ' TFRKPHN_hcg_ring_tt:0 "§Y국회 300석§!\\n§B민주당§! [?KOR_NatAsm_DP_seats|0]석\\n§Y정의당§! [?KOR_NatAsm_JP_seats|0]석\\n§g여당 이탈§! [?TFRKPHN_hcg_dv|0]석\\n탄핵 찬성 §R[?TFRKPHN_imp_yes|0]§! / 200\\n\\n§R탄핵 반대§!\\n여당 잔류 [?TFRKPHN_hcg_rm|0]석\\n그 밖의 의석 [?TFRKPHN_hcg_etc|0]석\\n\\n여당에서 이탈하는 의원이 늘수록 빨간 고리가 회색으로 바뀝니다. 찬성 쪽 고리가 흰 금(200석)에 닿으면 탄핵소추안이 가결됩니다."']
     wr('localisation/korean/TFRKPHN_hcg_l_korean.yml', '\n'.join(L) + '\n', bom=True)
     # 탭에 그림판을 붙인다 (whole.py 가 다시 써도 붙도록 whole.py 에도)
     for p in ('tools/tnoh/whole.py', 'common/decisions/categories/TFRKPHN_tnow_categories.txt'):
