@@ -17,7 +17,7 @@ if M not in t:
 	option = {{	{M}
 		name = tfrkphn.7457.w
 		custom_effect_tooltip = TFRKPHN_ljh_wait_tt
-		hidden_effect = {{ set_country_flag = TFRKPHN_ljh_pm_open activate_mission = TFRKPHN_ljh_pm_wait }}
+		hidden_effect = {{ set_country_flag = TFRKPHN_ljh_pm_open activate_mission = TFRKPHN_ljh_pm_wait country_event = {{ id = tfrkphn.7460 days = 10 }} }}
 	}}''' + t[j:]
     t += '''country_event = {	# ljh_wait 돌아온 사무총장
 	id = tfrkphn.7458
