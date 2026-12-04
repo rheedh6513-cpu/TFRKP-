@@ -10,7 +10,8 @@ on_actions = {
 					if = { limit = { has_country_flag = TFRKPHN_pq_on } TFRKPHN_pq_monthly = yes }
 				}
 			}
-			if = { limit = { has_country_flag = TFRKPHN_pq_on } TFRKPHN_pq_daily = yes }
+			# 탭을 없앴다: 예전 저장에서 켜져 있으면 끈다
+			if = { limit = { has_country_flag = TFRKPHN_pq_on } clr_country_flag = TFRKPHN_pq_on remove_dynamic_modifier = { modifier = TFRKPHN_pq_mod } }
 			if = { limit = { has_country_flag = TFRKPHN_bl_on } TFRKPHN_bl_daily = yes }
 			if = { limit = { has_country_flag = TFRKPHN_gs_on } TFRKPHN_gs_daily = yes }
 		}

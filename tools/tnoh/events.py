@@ -136,7 +136,7 @@ X = {
 'TFRKPHN_gs_d_police': '공권력 투입', 'TFRKPHN_gs_d_police_desc': '점거 농성 중인 사업장에 경찰을 들여보냅니다.', 'TFRKPHN_gs_d_police_tt': '노동계의 힘 §G-20§!, 투쟁 열기 §R+15§!',
 'TFRKPHN_vb_mod': '승리의 청구서', 'TFRKPHN_pq_mod': '청와대와 총리공관', 'TFRKPHN_gn_mod': '예비역 장성들', 'TFRKPHN_gs_mod': '총파업',
 'TFRKPHN_gs_scar': '가라앉지 않은 분노', 'TFRKPHN_gs_stall': '멈춰 선 공장', 'TFRKPHN_gs_deal': '노사정 대타협',
-'TFRKPHN_tnoh_start_tt': '결정 탭 §Y승리의 청구서§!, §Y청와대와 총리공관§!, §Y국회 본회의§!이 열립니다.',
+'TFRKPHN_tnoh_start_tt': '결정 탭 §Y승리의 청구서§!와 §Y국회 본회의§!가 열립니다.',
 'TFRKPHN_tnoh_bill_tt': '전쟁 빚, 보훈 부담, 대만 재건 약속, 중국의 보복, 물가가 §Y승리의 청구서§! 탭에 남습니다.',
 'TFRKPHN_tnoh_gs_warn_tt': '§R노동계가 반발합니다.§!',
 'TFRKPHN_tnoh_gs_start_tt': '결정 탭 §Y총파업§!이 열립니다.',

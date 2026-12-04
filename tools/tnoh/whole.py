@@ -83,7 +83,8 @@ if 'whole_bills' not in b:
 # ---------------------------------------------------------------- 2. 효과
 E = HDR + '''# 출범 때 장치를 연다 (승전의 TFRKPHN_tnoh_start 와 같은 깃발과 값을 쓴다. 승전 때는 이미 열려 있으면 건너뛴다)
 TFRKPHN_tnow_start = {
-	if = { limit = { NOT = { has_country_flag = TFRKPHN_pq_on } NOT = { has_country_flag = TFRKPHN_pq_lee_out } has_idea = TFRKPHN_lee_in_je_HM }
+	# 청와대와 총리공관 탭은 없앤다 (2026-12-04 사용자 "좀 쉽게하자"). 이인제는 끝까지 총리로 남는다
+	if = { limit = { always = no NOT = { has_country_flag = TFRKPHN_pq_on } NOT = { has_country_flag = TFRKPHN_pq_lee_out } has_idea = TFRKPHN_lee_in_je_HM }
 		set_country_flag = TFRKPHN_pq_on
 		set_variable = { TFRKPHN_pq_bal = 50 }
 		set_variable = { TFRKPHN_pq_rel = 65 }

@@ -22,7 +22,8 @@ TFRKPHN_tnoh_start = {
 			add_dynamic_modifier = { modifier = TFRKPHN_vb_mod }
 			TFRKPHN_vb_refresh = yes
 		}
-		if = { limit = { NOT = { has_country_flag = TFRKPHN_pq_on } has_idea = TFRKPHN_lee_in_je_HM }
+		# 청와대와 총리공관 탭은 없앤다 (2026-12-04 사용자 "좀 쉽게하자"). 이인제는 끝까지 총리로 남는다
+		if = { limit = { always = no NOT = { has_country_flag = TFRKPHN_pq_on } has_idea = TFRKPHN_lee_in_je_HM }
 			set_country_flag = TFRKPHN_pq_on
 			set_variable = { TFRKPHN_pq_bal = 50 }
 			set_variable = { TFRKPHN_pq_rel = 55 }
