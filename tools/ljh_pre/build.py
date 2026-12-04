@@ -763,3 +763,31 @@ for c, k, nm, tt, bonus in HELD:
         L9 += [f' {key}:0 "{nm}"', f' {key}_tt:0 "{tt}\\n7일 뒤 장군이 §G대한민국군으로 돌아옵니다§!.\\n§R전쟁이 터지는 날까지 빼내지 못하면 유신회에 숙청됩니다.§!"']
 if ' TFRKPHN_ljh_esc_done_tt:0' not in _l: L9.append(' TFRKPHN_ljh_esc_done_tt:0 "장군이 남쪽으로 빠져나왔습니다."')
 if L9: open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write(_l.rstrip('\n') + '\n' + '\n'.join(L9) + '\n')
+
+# 예비역 소집 7493 (사용자 "대한민국쪽이 설정상 장군들이 한건데 사람적으니 예비역을 추가하자"):
+# 갈리고 사흘 뒤 대한민국(구국군)에 예비역 장군 여덟이 들어온다. 인물은 tools/hmp/ljh_gen.py 가 만든다.
+RSV = ['KOR_TFRKPHN_lee_soon_jin', 'KOR_TFRKPHN_jang_jun_gyu', 'KOR_TFRKPHN_suh_wook', 'KOR_TFRKPHN_kim_yo_hwan',
+       'KOR_TFRKPHN_chun_in_bum', 'KOR_TFRKPHN_kim_hyun_jip', 'KOR_TFRKPHN_eom_ki_hak', 'KOR_TFRKPHN_park_han_ki']
+_ev = open(R + 'events/TFRKPHN_ljh_cw_events.txt', encoding='utf-8').read()
+if 'tfrkphn.7493' not in _ev:
+    rec = ' '.join(f'if = {{ limit = {{ NOT = {{ has_character = {c} }} }} recruit_character = {c} }}' for c in RSV)
+    _ev += ('country_event = {\n\tid = tfrkphn.7493\n\ttitle = tfrkphn.7493.t\n\tdesc = tfrkphn.7493.d\n\tpicture = GFX_TFRKPHN_hmpp_gyeryong\n'
+            '\tis_triggered_only = yes\n\tfire_only_once = yes\n'
+            f'\toption = {{\n\t\tname = tfrkphn.7493.a\n\t\tcustom_effect_tooltip = TFRKPHN_ljh_rsv_tt\n\t\thidden_effect = {{ set_country_flag = TFRKPHN_ljh_cw_reserve {rec} }}\n\t}}\n}}\n')
+    open(R + 'events/TFRKPHN_ljh_cw_events.txt', 'w', encoding='utf-8', newline='\n').write(_ev)
+_cw = open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', encoding='utf-8').read()
+if 'tfrkphn.7493' not in _cw:
+    i = _cw.rindex('\t}\n}\n')
+    _cw = _cw[:i] + '\t\tcountry_event = { id = tfrkphn.7493 days = 3 }\n' + _cw[i:]
+    open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', 'w', encoding='utf-8', newline='\n').write(_cw)
+D93 = """남영신의 부관이 들고 온 것은 낡은 연락처 철이었다. 육군본부 인사참모부가 해마다 고쳐 쓰던 예비역 장성 명단이었다. 현역 장군 가운데 넷은 돌아오지 못했고, 셋은 위원회의 사령부에 갇혀 있었고, 아홉은 위원회 쪽 부대에 그대로 남았다. 계룡의 상황판에는 군단장 자리마다 빈칸이 있었다.
+
+남영신은 철을 펴고 직접 전화를 걸었다. 처음 전화를 받은 사람은 전 육군참모총장 김요환이었다. 그는 몇 시까지 가면 되느냐고만 물었다. 전 합참의장 이순진과 박한기, 전 육군참모총장 장준규, 전 국방부 장관 서욱이 차례로 전화를 받았다. 김현집과 엄기학은 이튿날 아침 계룡 정문 앞에 와 있었다. 전 특전사령관 전인범은 전화를 받기 전에 이미 내려오는 길이었다.
+
+그들 가운데 옛 군복이 맞는 사람은 많지 않았다. 보급대는 창고에서 가장 큰 치수의 전투복을 찾아냈고, 계급장은 전역할 때의 것을 그대로 달았다. 누군가 예비역을 다시 부르면 군이 또 정치 한가운데로 들어간다고 했다. 남영신은 대답하지 않았다. 군은 이미 그 한가운데에 있었다."""
+_l = open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', encoding='utf-8-sig').read()
+if ' tfrkphn.7493.t:0' not in _l:
+    L10 = [' tfrkphn.7493.t:0 "빈칸을 메우는 사람들"', ' tfrkphn.7493.d:0 "' + D93.replace('"', '\\"').replace('\n', '\\n') + '"',
+           ' tfrkphn.7493.a:0 "계급장은 전역할 때의 것을 단다."',
+           ' TFRKPHN_ljh_rsv_tt:0 "예비역 장군 여덟이 구국군에 들어옵니다.\\n원수: §G이순진, 장준규§!\\n군단장: §G서욱, 김요환, 전인범, 김현집, 엄기학, 박한기§!"']
+    open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write(_l.rstrip('\n') + '\n' + '\n'.join(L10) + '\n')

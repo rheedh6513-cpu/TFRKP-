@@ -88,3 +88,16 @@ country_event = {
 	is_triggered_only = yes
 	option = { name = tfrkphn.7492.a }
 }
+country_event = {
+	id = tfrkphn.7493
+	title = tfrkphn.7493.t
+	desc = tfrkphn.7493.d
+	picture = GFX_TFRKPHN_hmpp_gyeryong
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7493.a
+		custom_effect_tooltip = TFRKPHN_ljh_rsv_tt
+		hidden_effect = { set_country_flag = TFRKPHN_ljh_cw_reserve if = { limit = { NOT = { has_character = KOR_TFRKPHN_lee_soon_jin } } recruit_character = KOR_TFRKPHN_lee_soon_jin } if = { limit = { NOT = { has_character = KOR_TFRKPHN_jang_jun_gyu } } recruit_character = KOR_TFRKPHN_jang_jun_gyu } if = { limit = { NOT = { has_character = KOR_TFRKPHN_suh_wook } } recruit_character = KOR_TFRKPHN_suh_wook } if = { limit = { NOT = { has_character = KOR_TFRKPHN_kim_yo_hwan } } recruit_character = KOR_TFRKPHN_kim_yo_hwan } if = { limit = { NOT = { has_character = KOR_TFRKPHN_chun_in_bum } } recruit_character = KOR_TFRKPHN_chun_in_bum } if = { limit = { NOT = { has_character = KOR_TFRKPHN_kim_hyun_jip } } recruit_character = KOR_TFRKPHN_kim_hyun_jip } if = { limit = { NOT = { has_character = KOR_TFRKPHN_eom_ki_hak } } recruit_character = KOR_TFRKPHN_eom_ki_hak } if = { limit = { NOT = { has_character = KOR_TFRKPHN_park_han_ki } } recruit_character = KOR_TFRKPHN_park_han_ki } }
+	}
+}

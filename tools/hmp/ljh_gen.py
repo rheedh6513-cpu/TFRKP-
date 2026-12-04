@@ -26,6 +26,7 @@ country_event = {{
 	picture = GFX_TFRKPHN_hmpp_gyeryong	# 사용자가 준 계룡대 사진
 	is_triggered_only = yes
 	fire_only_once = yes
+	trigger = {{ NOT = {{ has_country_flag = TFRKPHN_ljh_cw_reserve }} }}	# 앞이야기 내전에서 이미 예비역을 불렀으면 뜨지 않는다
 	option = {{
 		name = tfrkphn.7459.a
 		custom_effect_tooltip = TFRKPHN_ljh_gen_tt
@@ -58,13 +59,20 @@ G = [  # (id 줄기, 이름, 사진 줄기, 설명, 특성, 기술 skill/atk/def
  ('suh_wook', '서욱', 'suh', '출생: 1963년 대한민국 전라남도 광산\n\n이력: 대한민국 육군 예비역 대장\n서욱은 육군사관학교 41기로 임관했습니다. 제25보병사단장과 제1군단장, 합동참모본부 작전본부장을 거쳐 2019년 육군참모총장이 되었고, 2020년 9월 국방부 장관에 올랐습니다.\n\n국회가 무너진 뒤 그는 계룡의 소집 통지서를 받고 다시 군복을 입었습니다.', ['career_officer', 'organizer', 'infantry_leader'], (4, 2, 3, 4, 3)),
  ('kim_yo_hwan', '김요환', 'kyh', '출생: 대한민국 전라북도 부안\n\n이력: 대한민국 육군 예비역 대장\n김요환은 육군사관학교 34기로 임관했습니다. 제3보병사단장과 수도군단장, 육군참모차장, 제2작전사령관을 거쳐 2013년부터 2015년까지 육군참모총장을 지냈습니다.\n\n전역한 지 오래된 그는 계룡의 소집 통지서를 받고 가장 먼저 사령부에 나타났습니다.', ['career_officer', 'old_guard', 'defensive_doctrine'], (3, 2, 4, 3, 3)),
  ('chun_in_bum', '전인범', 'cib', '출생: 1958년 대한민국 서울\n\n이력: 대한민국 육군 예비역 중장\n전인범은 육군사관학교 37기로 임관했습니다. 한미연합사령부에서 오래 일했고 2007년 아프가니스탄에 파견되었습니다. 2013년부터 2015년까지 특수전사령관을 지냈고, 제1야전군 부사령관을 끝으로 2016년 전역했습니다.\n\n특수전 부대를 아는 장군이 모두 빠진 자리에 그가 돌아왔습니다.', ['career_officer', 'commando', 'infantry_leader'], (4, 4, 2, 3, 2)),
+ # 내전(이정현 앞이야기) 예비역 추가 (2026-12-05 사용자 "대한민국쪽이 설정상 장군들이 한건데 사람적으니 예비역을 추가하자").
+ # 보직은 뉴스핌 2015-09-14, 아주경제 2018-09-17 기사로 확인. 출생을 확인 못 한 사람은 출생 줄을 뺐다.
+ ('lee_soon_jin', '이순진', 'lsj', '이력: 대한민국 육군 예비역 대장\n이순진은 육군3사관학교 14기로 임관했습니다. 제2작전사령관을 거쳐 2015년 합동참모의장에 올랐습니다. 3사관학교 출신으로는 처음으로 합참의장이 된 장군이었습니다.\n\n구국군 사령부가 그를 부른 것은 전선보다 후방이 먼저 흔들리고 있었기 때문입니다.', ['career_officer', 'organizer', 'defensive_doctrine'], (4, 2, 4, 3, 4), True),
+ ('jang_jun_gyu', '장준규', 'jjg', '이력: 대한민국 육군 예비역 대장\n장준규는 육군사관학교 36기로 임관했습니다. 제1야전군사령관을 거쳐 2015년 육군참모총장에 올랐습니다.\n\n그는 소집 통지서를 받은 날 오후에 군복을 꺼내 입고 계룡으로 내려왔습니다.', ['career_officer', 'old_guard', 'infantry_leader'], (4, 3, 3, 3, 3), True),
+ ('kim_hyun_jip', '김현집', 'khj', '이력: 대한민국 육군 예비역 대장\n김현집은 육군사관학교 36기로 임관했습니다. 국방정보본부장과 합동참모차장, 제3야전군사령관을 거쳐 2015년 한미연합사령부 부사령관이 되었습니다.\n\n정보와 연합작전을 아는 사람이 모자라던 구국군 사령부에서 그는 PDTO 쪽 연락을 맡았습니다.', ['career_officer', 'organizer'], (3, 2, 3, 4, 3), False),
+ ('eom_ki_hak', '엄기학', 'ekh', '이력: 대한민국 육군 예비역 대장\n엄기학은 육군사관학교 37기로 임관했습니다. 합동참모본부 작전본부장을 지낸 뒤 2015년 제3야전군사령관에 올랐습니다.\n\n수도권을 지키던 야전군을 맡았던 그는 이번에는 그 수도권을 되찾는 계획을 짜게 되었습니다.', ['career_officer', 'offensive_doctrine', 'infantry_leader'], (4, 3, 3, 4, 2), False),
+ ('park_han_ki', '박한기', 'phk', '이력: 대한민국 육군 예비역 대장\n박한기는 학군사관 21기로 임관했습니다. 제53보병사단장과 제2작전사령부 참모장, 제8군단장, 제2작전사령관을 거쳐 2018년 합동참모의장에 올라 2020년까지 재임했습니다.\n\n부산과 영남을 오래 지켜 온 그는 구국군의 남쪽 후방을 맡았습니다.', ['career_officer', 'defensive_doctrine', 'organizer'], (4, 2, 4, 3, 3), False)
 ]
 import subprocess as _sp, sys as _sy
 from PIL import Image, ImageDraw
 chars = ['# [안내] 이정현 이야기(내전)에서 돌아오는 예비역 장군. tools/hmp/ljh_gen.py 가 만든다.', 'characters = {']
 gfx = ['spriteTypes = {']
 locs = []
-for st, nm, ph, desc, tr, sk in G:
+for st, nm, ph, desc, tr, sk, *fm in G:
     src = R + f'tools/hmp/photos/src_{ph}.png'; out = R + f'gfx/leaders/KOR/TFRKPHN_{st}.png'
     if os.path.exists(src):
         _sp.run([_sy.executable, R + 'tools/hmp/style.py'], check=True)
@@ -79,9 +87,9 @@ for st, nm, ph, desc, tr, sk in G:
     chars.append(f"""	KOR_TFRKPHN_{st} = {{
 		name = KOR_TFRKPHN_{st}
 		portraits = {{ army = {{ large = GFX_portrait_TFRKPHN_{st} }} }}
-		corps_commander = {{ desc = KOR_TFRKPHN_{st}_desc traits = {{ {' '.join(tr)} }} skill = {sk[0]} attack_skill = {sk[1]} defense_skill = {sk[2]} planning_skill = {sk[3]} logistics_skill = {sk[4]} legacy_id = -1 }}
+		{'field_marshal' if fm and fm[0] else 'corps_commander'} = {{ desc = KOR_TFRKPHN_{st}_desc traits = {{ {' '.join(tr)} }} skill = {sk[0]} attack_skill = {sk[1]} defense_skill = {sk[2]} planning_skill = {sk[3]} logistics_skill = {sk[4]} legacy_id = -1 }}
 	}}""")
-    locs += [f' KOR_TFRKPHN_{st}:0 "{nm}"', f' KOR_TFRKPHN_{st}_desc:0 "{desc}"']
+    locs += [f' KOR_TFRKPHN_{st}:0 "{nm}"', f' KOR_TFRKPHN_{st}_desc:0 "{esc(desc)}"']
 chars.append('}'); gfx.append('}')
 open(R + 'common/characters/TFRKPHN_ljh_reserve_characters.txt', 'w', encoding='utf-8', newline='\n').write('\n'.join(chars) + '\n')
 open(R + 'interface/TFRKPHN_ljh_reserve.gfx', 'w', encoding='utf-8', newline='\n').write('\n'.join(gfx) + '\n')

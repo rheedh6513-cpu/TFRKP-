@@ -7,6 +7,7 @@ country_event = {
 	picture = GFX_TFRKPHN_hmpp_gyeryong	# 사용자가 준 계룡대 사진
 	is_triggered_only = yes
 	fire_only_once = yes
+	trigger = { NOT = { has_country_flag = TFRKPHN_ljh_cw_reserve } }	# 앞이야기 내전에서 이미 예비역을 불렀으면 뜨지 않는다
 	option = {
 		name = tfrkphn.7459.a
 		custom_effect_tooltip = TFRKPHN_ljh_gen_tt
