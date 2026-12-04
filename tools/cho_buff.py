@@ -92,9 +92,9 @@ def modifier():
     for st, (m, *_r) in STAT.items(): s += f'\t{m} = {v(st)}\n'
     return s + '}\n'
 
-ON = '''# [안내] 광화문의 동력: 예전 저장에서도 켠다. tools/cho_buff.py 가 만든다.
+ON = '''# [안내] 광화문의 동력: 예전 저장에서도 켠다 (다른 곳에서 다 쓰는 on_daily_KOR 로). tools/cho_buff.py 가 만든다.
 on_actions = {
-	on_monthly_KOR = {
+	on_daily_KOR = {
 		effect = {
 			if = { limit = { has_completed_focus = TFRKPHN_cho_01 NOT = { has_country_flag = TFRKPHN_cb_on } NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } } TFRKPHN_cb_start = yes ONE_LINES force_update_dynamic_modifier = yes }
 			if = { limit = { has_country_flag = TFRKPHN_cb_on OR = { has_country_flag = TFRKPHN_kjt_fallen has_country_flag = TFRKPHN_hjr_formed } } clr_country_flag = TFRKPHN_cb_on }

@@ -13,16 +13,9 @@ RC = [f'TFRKPHN_cho_{b}{n}' for b in 'sj' for n in range(1, 7)]
 ENDS = ['TFRKPHN_cho_s3', 'TFRKPHN_cho_s6', 'TFRKPHN_cho_j3', 'TFRKPHN_cho_j6']
 
 SE = '# [안내] 성적표를 대통령 선거로 잇는다. tools/rc_link.py 가 만든다.\nTFRKPHN_rc_carry = {\n\tset_temp_variable = { TFRKPHN_rc_n = 0 }\n'
-for f in RC: SE += f'\tif = {{ limit = {{ has_completed_focus = {f} }} add_to_temp_variable = {{ TFRKPHN_rc_n = 1 }} }}\n'
-SE += '''\tset_temp_variable = { TFRKPHN_rc_pp = TFRKPHN_rc_n }
-	multiply_temp_variable = { TFRKPHN_rc_pp = 15 }
-	set_temp_variable = { TFRKPHN_rc_st = TFRKPHN_rc_n }
-	multiply_temp_variable = { TFRKPHN_rc_st = 0.01 }
-	add_political_power = TFRKPHN_rc_pp
-	add_stability = TFRKPHN_rc_st
-	set_variable = { TFRKPHN_rc_carried = TFRKPHN_rc_n }
-}
-'''
+# 안정도와 정치력은 변수 대신 중점마다 직접 더한다 (변수 인자를 받는지 확실하지 않아서, 2026-12-04 검수)
+for f in RC: SE += f'\tif = {{ limit = {{ has_completed_focus = {f} }} add_to_temp_variable = {{ TFRKPHN_rc_n = 1 }} add_political_power = 15 add_stability = 0.01 }}\n'
+SE += '\tset_variable = { TFRKPHN_rc_carried = TFRKPHN_rc_n }\n}\n'
 LOC = '''l_korean:
  # [안내] 성적표를 대통령 선거로 잇는다 (2026-12-04). tools/rc_link.py 가 만든다.
  TFRKPHN_rc_carry_tt:0 "§Y조원진 정부의 성적표§!를 물려받습니다. 포격 이후 가지와 조원진 정부 가지에서 끝낸 중점 하나마다 정치력 §G+15§!, 안정도 §G+1%§!."
