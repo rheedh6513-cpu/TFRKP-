@@ -23,4 +23,10 @@ if __name__ == '__main__':
     body = '\\n\\n'.join(PARAS)
     open(R + 'localisation/korean/replace/zzzzzzzzzzz_TFRKPHN_kjt_split_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write(
         f'l_korean:\n # [안내] 탈당계 사건 글 (경남도의회 회견 문단 추가). tools/kjt_split/build.py 가 만든다.\n tfrkphn.{ID}.d:0 "{body}"\n')
+    # 정권 무너짐(kjt_fall_path)에서만 뜨게: ef2 보상에 조건을 건다.
+    p = 'common/national_focus/TFRKPHN_cho_focus.txt'; t = open(R + p, encoding='utf-8-sig', newline='').read()
+    a = 'hidden_effect = { country_event = { id = tfrkphn.7279 hours = 6 } }'
+    b = 'if = { limit = { has_country_flag = TFRKPHN_kjt_fall_path } hidden_effect = { country_event = { id = tfrkphn.7279 hours = 6 } } }\t# kjt_split 무너짐에서만'
+    if b not in t:
+        assert t.count(a) == 1; t = t.replace(a, b); open(R + p, 'w', encoding='utf-8', newline='').write(t)
     print('ok', len(''.join(PARAS)))

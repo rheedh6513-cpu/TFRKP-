@@ -941,7 +941,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_cho_ef0 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			hidden_effect = { country_event = { id = tfrkphn.7279 hours = 6 } }
+			if = { limit = { has_country_flag = TFRKPHN_kjt_fall_path } hidden_effect = { country_event = { id = tfrkphn.7279 hours = 6 } } }	# kjt_split 무너짐에서만
 		}
 	}
 	focus = {
