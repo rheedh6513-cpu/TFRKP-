@@ -4,6 +4,8 @@ TFRKPHN_ljh_nec_rule = {
 	set_party_name = { ideology = totalitarian_socialist name = TFRKPHN_nec_party long_name = TFRKPHN_nec_party_long }
 	set_politics = { ruling_party = totalitarian_socialist elections_allowed = no }
 	set_popularities = { totalitarian_socialist = 45 nationalist = 20 social_liberal = 15 conservative = 10 social_democrat = 10 }
+	if = { limit = { NOT = { has_character = kor_kwon_young_ghil } } recruit_character = kor_kwon_young_ghil }
+	kor_kwon_young_ghil = { add_country_leader_role = { country_leader = { ideology = jacobinism expire = "2070.1.1" } promote_leader = yes } }	# 본편 민노당 지도자 (사용자 1시 36분)
 	country_event = { id = tfrkphn.7471 days = 150 }
 }
 TFRKPHN_ljh_gaw_start = {

@@ -225,6 +225,8 @@ NEC = ('# [안내] 위원회 정권과 마흔닷새. tools/ljh_pre/build.py 가 
        '\tset_party_name = { ideology = totalitarian_socialist name = TFRKPHN_nec_party long_name = TFRKPHN_nec_party_long }\n'
        '\tset_politics = { ruling_party = totalitarian_socialist elections_allowed = no }\n'
        '\tset_popularities = { totalitarian_socialist = 45 nationalist = 20 social_liberal = 15 conservative = 10 social_democrat = 10 }\n'
+       '\tif = { limit = { NOT = { has_character = kor_kwon_young_ghil } } recruit_character = kor_kwon_young_ghil }\n'
+       '\tkor_kwon_young_ghil = { add_country_leader_role = { country_leader = { ideology = jacobinism expire = "2070.1.1" } promote_leader = yes } }\t# 본편 민노당 지도자 (사용자 1시 36분)\n'
        '\tcountry_event = { id = tfrkphn.7471 days = 150 }\n'
        '}\n'
        'TFRKPHN_ljh_gaw_start = {\n'
@@ -240,12 +242,16 @@ open(R + 'common/scripted_effects/TFRKPHN_ljh_nec_scripted_effects.txt', 'w', en
 # 갈리는 날: 전쟁 없이 갈라서 각자 동맹에 든다
 cw = open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', encoding='utf-8').read()
 cw = cw.replace('\t\t\tdeclare_war_on = { target = KOR type = civil_war }\n',
+    '\t\t\tcreate_country_leader = { name = TFRKPHN_rok_kwon picture = "gfx/leaders/KOR/kwon_young_ghil.dds" ideology = jacobinism }\n'
     '\t\t\tif = { limit = { country_exists = PRC PRC = { is_faction_leader = yes } } PRC = { add_to_faction = ROK } }\n')
 cw = cw.replace('\t\tset_capital = { state = 1409 }\n',
     '\t\tset_capital = { state = 1409 }\n'
     '\t\tclr_country_flag = TFRKPHN_ljh_nec_rule\n'
     '\t\tset_party_name = { ideology = nationalist name = TFRKPHN_ggg_party long_name = TFRKPHN_ggg_party_long }\n'
     '\t\tset_politics = { ruling_party = nationalist elections_allowed = no }\n'
+    '\t\tif = { limit = { has_character = kor_kwon_young_ghil } kor_kwon_young_ghil = { remove_country_leader_role = { ideology = jacobinism } } }\n'
+    '\t\tif = { limit = { NOT = { has_character = KOR_nam_young_sin_char } } recruit_character = KOR_nam_young_sin_char }\n'
+    '\t\tKOR_nam_young_sin_char = { add_country_leader_role = { country_leader = { ideology = military_junta expire = "2070.1.1" } promote_leader = yes } }\n'
     '\t\tset_popularities = { nationalist = 40 conservative = 25 social_liberal = 20 social_democrat = 10 totalitarian_socialist = 5 }\n'
     '\t\tif = { limit = { country_exists = JAP JAP = { is_faction_leader = yes } NOT = { is_in_faction_with = JAP } }\n'
     '\t\t\tif = { limit = { is_in_faction = yes } leave_faction = yes }\n\t\t\tJAP = { add_to_faction = KOR }\n\t\t\tKOR_add_to_pdto_effect = yes\n\t\t}\n'
@@ -300,7 +306,7 @@ LL = [' TFRKPHN_ljh_nec_category:0 "위원회의 통치"',
       ' TFRKPHN_ljh_standoff_category_desc:0 "나라가 둘로 갈라졌습니다. 서울의 위원회는 동아시아 방위조약에, 부산의 대한민국은 태평양방위조약기구에 들었습니다. 아직 총성은 없습니다. §R마흔닷새가 지나면 위원회가 선전포고를 하고 대아대전이 터집니다.§! 그때까지 하나라도 더 끌어와야 합니다."',
       ' TFRKPHN_ljh_standoff_m:0 "전쟁까지"', ' TFRKPHN_ljh_standoff_m_desc:0 "마흔닷새가 지나면 위원회가 선전포고를 하고 대아대전이 터집니다."',
       ' TFRKPHN_ljh_standoff_end_tt:0 "§R위원회가 선전포고를 하고 대아대전이 터집니다.§!"',
-      ' TFRKPHN_ggg_party:0 "구국군"', ' TFRKPHN_ggg_party_long:0 "구국군 비상지휘부"', ' TFRKPHN_ljh_rail:0 "경부선 장악"']
+      ' TFRKPHN_rok_kwon:0 "권영길"', ' TFRKPHN_ggg_party:0 "구국군"', ' TFRKPHN_ggg_party_long:0 "구국군 비상지휘부"', ' TFRKPHN_ljh_rail:0 "경부선 장악"']
 NM = {'TFRKPHN_ljh_nec_chaebol': '재벌 자산을 몰수한다', 'TFRKPHN_ljh_nec_media': '방송에 감독관을 앉힌다', 'TFRKPHN_ljh_nec_yusin': '유신회에 부대를 맡긴다',
       'TFRKPHN_ljh_nec_list': '두 번째 명단을 준비한다', 'TFRKPHN_ljh_so_arsenal': '예비군 무기고를 연다', 'TFRKPHN_ljh_so_pdto': 'PDTO에 지원을 요청한다',
       'TFRKPHN_ljh_so_shake': '유신회를 흔든다', 'TFRKPHN_ljh_so_rail': '경부선을 먼저 잡는다', 'TFRKPHN_ljh_so_units': '한강 이남 부대를 끌어온다', 'TFRKPHN_ljh_so_road': '남쪽으로 내려오는 길을 연다'}
