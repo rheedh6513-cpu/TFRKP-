@@ -1,0 +1,19 @@
+# [안내] 이정현 이야기 (더미): 계룡의 노인 홍문표. tools/hmp/ljh.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7457
+	title = tfrkphn.7457.t
+	desc = tfrkphn.7457.d
+	picture = GFX_TFRKPHN_hmpp_elder
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7457.a
+		custom_effect_tooltip = TFRKPHN_ljh_hmp_tt
+		hidden_effect = { set_country_flag = TFRKPHN_ljh_hmp if = { limit = { NOT = { has_idea = TFRKPHN_hong_moon_pyo_HM } } add_ideas = TFRKPHN_hong_moon_pyo_HM } }
+	}
+	option = {
+		name = tfrkphn.7457.b
+		add_political_power = 50
+	}
+}
