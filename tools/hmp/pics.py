@@ -11,7 +11,7 @@ P = R + 'tools/hmp/photos/'
 # 이름: (사진, x0, x1, y0 비율, 흑백 정도)
 PICS = {
  'conv': ('ea648602-image.jpg', 0.0, 0.78, 0.15, 1.0),
- 'win': ('7e62c1b1-image.jpg', 0.15, 0.85, 0.2, 1.0),
+ 'win': ('a96e2789-image.jpg', 0.0, 1.0, 0.12, 1.0),
  'tired': ('0fd67361-image.jpg', 0.0, 1.0, 0.16, 0.35),
  'office': ('b5b2b131-image.jpg', 0.0, 1.0, 0.08, 1.0),
  'quiet': ('1fa345ab-image.webp', 0.0, 1.0, 0.05, 1.0),
