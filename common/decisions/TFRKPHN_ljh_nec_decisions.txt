@@ -1,0 +1,124 @@
+# [안내] 이정현 이야기 앞 이야기 (이낙연 정부 패전 뒤). tools/ljh_pre/build.py 가 만든다.
+TFRKPHN_ljh_nec_category = {
+	TFRKPHN_ljh_nec_chaebol = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_nec_chaebol_tt
+			hidden_effect = { set_temp_variable = { income_var_temp = 30 } add_income_with_inflation = yes add_stability = -0.05 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_ljh_nec_media = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 30
+		fire_only_once = yes
+		visible = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_nec_media_tt
+			hidden_effect = { add_war_support = 0.05 add_stability = 0.03 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_ljh_nec_yusin = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 40
+		fire_only_once = yes
+		visible = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_nec_yusin_tt
+			hidden_effect = { add_manpower = -10000 army_experience = 30 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_ljh_nec_list = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_nec_list_tt
+			hidden_effect = { country_event = { id = tfrkphn.7471 days = 14 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
+TFRKPHN_ljh_standoff_category = {
+	TFRKPHN_ljh_standoff_m = {
+		icon = generic_military
+		allowed = { original_tag = KOR }
+		activation = { always = no }
+		is_good = no
+		days_mission_timeout = 45
+		available = { always = no }
+		timeout_effect = { custom_effect_tooltip = TFRKPHN_ljh_standoff_end_tt hidden_effect = { country_event = { id = tfrkphn.7483 } } }
+	}
+	TFRKPHN_ljh_so_arsenal = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 25
+		fire_only_once = yes
+		visible = { has_country_flag = TFRKPHN_ljh_standoff }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_so_arsenal_tt
+			hidden_effect = { add_manpower = 20000 add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = KOR } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_ljh_so_pdto = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { has_country_flag = TFRKPHN_ljh_standoff }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_so_pdto_tt
+			hidden_effect = { add_war_support = 0.03 add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = JAP } add_equipment_to_stockpile = { type = artillery_equipment amount = 200 producer = JAP } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_ljh_so_shake = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { has_country_flag = TFRKPHN_ljh_standoff }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_so_shake_tt
+			hidden_effect = { ROK = { add_manpower = -15000 add_stability = -0.05 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_ljh_so_rail = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 40
+		fire_only_once = yes
+		visible = { has_country_flag = TFRKPHN_ljh_standoff }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_so_rail_tt
+			hidden_effect = { add_dynamic_modifier = { modifier = TFRKPHN_ljh_rail days = 180 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_ljh_so_units = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 75
+		fire_only_once = yes
+		visible = { has_country_flag = TFRKPHN_ljh_standoff }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_so_units_tt
+			hidden_effect = { ROK = { transfer_units_fraction = { target = KOR size = 0.1 army_ratio = 0.12 } } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_ljh_so_road = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 30
+		fire_only_once = yes
+		visible = { has_country_flag = TFRKPHN_ljh_standoff }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_so_road_tt
+			hidden_effect = { add_stability = 0.03 add_manpower = 5000 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

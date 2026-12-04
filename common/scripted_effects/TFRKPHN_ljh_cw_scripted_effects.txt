@@ -3,6 +3,19 @@ TFRKPHN_ljh_cw_start = {
 	if = { limit = { NOT = { has_country_flag = TFRKPHN_ljh_cw } }
 		set_country_flag = TFRKPHN_ljh_cw
 		set_capital = { state = 1409 }
+		clr_country_flag = TFRKPHN_ljh_nec_rule
+		set_party_name = { ideology = nationalist name = TFRKPHN_ggg_party long_name = TFRKPHN_ggg_party_long }
+		set_politics = { ruling_party = nationalist elections_allowed = no }
+		set_popularities = { nationalist = 40 conservative = 25 social_liberal = 20 social_democrat = 10 totalitarian_socialist = 5 }
+		if = { limit = { country_exists = JAP JAP = { is_faction_leader = yes } NOT = { is_in_faction_with = JAP } }
+			if = { limit = { is_in_faction = yes } leave_faction = yes }
+			JAP = { add_to_faction = KOR }
+			KOR_add_to_pdto_effect = yes
+		}
+		set_country_flag = TFRKPHN_ljh_standoff
+		activate_mission = TFRKPHN_ljh_standoff_m
+		country_event = { id = tfrkphn.7481 days = 10 }
+		country_event = { id = tfrkphn.7482 days = 25 }
 		ROK = { add_state_core = 1041 }
 		1041 = { if = { limit = { is_owned_by = KOR } ROK = { transfer_state = 1041 } } }
 		transfer_units_fraction = { target = ROK size = 0.45 stockpile_ratio = 0.4 army_ratio = 0.45 navy_ratio = 0.3 air_ratio = 0.4 }
@@ -14,7 +27,7 @@ TFRKPHN_ljh_cw_start = {
 			add_manpower = 40000
 			division_template = { name = "Yusinhoe Bobyeong Yeondae" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } } }
 			1041 = { create_unit = { division = "division_template = \"Yusinhoe Bobyeong Yeondae\" start_experience_factor = 0.4 start_equipment_factor = 0.8" owner = ROK count = 4 } }
-			declare_war_on = { target = KOR type = civil_war }
+			if = { limit = { country_exists = PRC PRC = { is_faction_leader = yes } } PRC = { add_to_faction = ROK } }
 		}
 	}
 }

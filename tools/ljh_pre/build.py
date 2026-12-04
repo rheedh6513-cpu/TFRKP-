@@ -43,7 +43,7 @@ T[7470] = ('국가비상위원회', 'GFX_TFRKPHN_imp_gavel',
  "그날 오후 당 대표단은 국가비상위원회 구성을 발표했다. 위원회는 패전의 책임을 묻는다는 명분으로 헌법 몇 조항의 효력을 멈추었다. 방송사 세 곳에는 위원회가 보낸 감독관이 앉았고, 저녁 뉴스는 위원회 대변인의 얼굴로 시작했다. 대변인 뒤에는 유신회 장교 둘이 서 있었다. 신문들은 이튿날 아침 1면을 하얗게 비워 둔 채 찍혀 나왔다.\n\n"
  "사흘 뒤 위원회는 첫 번째 명단을 공개했다. 참전 결정에 관여한 장관과 장성, 국회 국방위원회 의원들이었다. 명단에 오른 사람들은 출국이 금지되었다. 그날 밤 자택의 문을 두드린 것은 경찰이 아니었다. 유신회의 위관들이 직접 사람을 데려갔다. 위원회는 그들이 재판을 받게 될 것이라고 했다. 언제, 어느 법정에서인지는 말하지 않았다. 데려간 사람 가운데 돌아온 사람은 없었다.\n\n"
  "광장에는 두 종류의 사람이 남았다. 붉은 조끼를 입고 위원회의 발표를 환호하는 사람들과, 아무 말 없이 지하철역으로 걸어가는 사람들이었다. 두 번째 무리가 훨씬 많았다. 그러나 그들은 아무것도 들고 있지 않았다.",
- [('지켜볼 수밖에 없다.', 'add_stability = -0.05', -5, -5)])
+ [('위원회의 시대가 열렸다.', 'add_stability = -0.05 custom_effect_tooltip = TFRKPHN_ljh_nec_tt hidden_effect = { TFRKPHN_ljh_nec_rule = yes }', -5, -5)])
 T[7471] = ('두 번째 명단', 'GFX_TFRKPHN_imp_gavel',
  "계룡대 지휘통제실의 팩스가 새벽 두 시에 울렸다. 위원회의 두 번째 명단이었다. 당직 장교는 종이를 끝까지 읽기도 전에 참모총장실로 뛰었다. 명단 맨 위에는 합참의장의 이름이 있었고, 그 아래로 군단장과 사단장 열일곱 명의 이름이 이어졌다. 이유는 한 줄이었다. 패전 책임자 조사. 명단 맨 아래에 서명한 사람은 유신회의 소령이었다. 몇 해 전까지 계룡에서 참모 장교로 일하던 사람이었다.\n\n"
  "첫 명단에 올랐던 사람들 가운데 연행된 뒤 소식이 들린 사람은 아무도 없었다. 장교들은 그걸 알았다.\n\n"
@@ -99,7 +99,7 @@ NEXT = {7466: 'country_event = { id = tfrkphn.7467 days = 40 }',
         7467: 'country_event = { id = tfrkphn.7477 days = 60 }',   # 관문1
         7468: 'country_event = { id = tfrkphn.7478 days = 20 }',   # 관문2
         7469: 'country_event = { id = tfrkphn.7479 days = 11 }',   # 관문3
-        7470: 'country_event = { id = tfrkphn.7471 days = 14 }',
+        7470: '',	# 7471은 결정 「두 번째 명단을 준비한다」나 150일 뒤 (TFRKPHN_ljh_nec_rule)
         7471: 'country_event = { id = tfrkphn.7472 days = 2 }',
         7472: 'country_event = { id = tfrkphn.7473 days = 30 }',
         7473: 'country_event = { id = tfrkphn.7480 days = 5 }',
@@ -196,10 +196,10 @@ def flag(w, h):
 for sub, (w, h) in (('', (82, 52)), ('medium/', (41, 26)), ('small/', (10, 7))):
     flag(w, h).save(R + f'gfx/flags/{sub}ROK.tga')
 open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'a', encoding='utf-8', newline='\n').write(
-    ' ROK:0 "국가비상위원회"\n ROK_DEF:0 "국가비상위원회"\n ROK_ADJ:0 "위원회"\n ROK_totalitarian_socialist_party:0 "민중민주당"\n ROK_totalitarian_socialist_party_long:0 "민중민주당"\n'
+    ' TFRKPHN_ljh_nec_tt:0 "§R한국은 국가비상위원회의 나라가 됩니다.§! 집권당은 민중민주당입니다.\\n결정 탭 §Y위원회의 통치§!가 열립니다."\n ROK:0 "국가비상위원회"\n ROK_DEF:0 "국가비상위원회"\n ROK_ADJ:0 "위원회"\n ROK_totalitarian_socialist_party:0 "민중민주당"\n ROK_totalitarian_socialist_party_long:0 "민중민주당"\n'
     ' TFRKPHN_nec_party:0 "민중민주당"\n TFRKPHN_nec_party_long:0 "민중민주당"\n'
     ' TFRKPHN_ljh_careful:0 "사람을 지키는 진군"\n TFRKPHN_ljh_rush:0 "강행 돌파"\n'
-    ' TFRKPHN_ljh_cw_tt:0 "§R나라가 둘로 갈라집니다.§! 수도권은 §Y국가비상위원회§!로 넘어가고, 수도는 임시수도 부산으로 옮깁니다.\\n서울을 되찾으면 북진이 시작됩니다."\n')
+    ' TFRKPHN_ljh_cw_tt:0 "§R나라가 둘로 갈라집니다.§! 우리는 구국군 쪽 대한민국이 되어 PDTO에 들고, 수도는 임시수도 부산으로 옮깁니다. 수도권은 §Y국가비상위원회§!로 넘어가 동아시아 방위조약에 듭니다.\\n§R마흔닷새 뒤 전쟁이 시작되고 대아대전이 터집니다.§!"\n')
 
 # 전용 국가코드 ROK 등록 (CPK와 같은 방식)
 _t = R + 'common/country_tags/TFRKPHN_countries.txt'; _s = open(_t, encoding='utf-8', newline='').read()
@@ -213,3 +213,96 @@ open(R + 'history/countries/ROK - National Emergency Committee.txt', 'w', encodi
     '# 국가비상위원회 (이정현 이야기 앞 이야기의 내전 때 생김, tools/ljh_pre/build.py)\ncapital = 1041\n\nset_research_slots = 3\nset_stability = 0.4\nset_war_support = 0.7\n\n'
     'set_politics = {\n\truling_party = totalitarian_socialist\n\tlast_election = "2020.1.1"\n\telection_frequency = 48\n\telections_allowed = no\n}\n'
     'set_popularities = {\n\ttotalitarian_socialist = 60\n\tnationalist = 25\n\tsocial_democrat = 15\n}\n')
+
+# ── 1번 (사용자 1시 34분 "1번으로가"): 위원회 정권을 플레이어가 다스린다 ──
+# 7470 국가비상위원회 때 한국이 극좌 위원회 정부가 된다. 결정 탭 「위원회의 통치」로 다스리다가,
+# 「두 번째 명단을 준비한다」를 누르거나 150일이 지나면 7471 두 번째 명단 -> 나라가 갈린다.
+# 갈리는 날: 플레이어(KOR)는 구국군 쪽 대한민국(민족주의 군정, 당 이름 구국군)이 되어 PDTO에 들고, 위원회는 ROK로 떨어져 나가 EADI에 든다.
+# 45일 동안 서로 끌어오기 (결정 탭 「마흔닷새」, 위원회는 10일과 25일에 EADI 지원을 받는다) -> 45일째 위원회가 선전포고, 대아대전이 터진다.
+NEC = ('# [안내] 위원회 정권과 마흔닷새. tools/ljh_pre/build.py 가 만든다.\n'
+       'TFRKPHN_ljh_nec_rule = {\n'
+       '\tset_country_flag = TFRKPHN_ljh_nec_rule\n'
+       '\tset_party_name = { ideology = totalitarian_socialist name = TFRKPHN_nec_party long_name = TFRKPHN_nec_party_long }\n'
+       '\tset_politics = { ruling_party = totalitarian_socialist elections_allowed = no }\n'
+       '\tset_popularities = { totalitarian_socialist = 45 nationalist = 20 social_liberal = 15 conservative = 10 social_democrat = 10 }\n'
+       '\tcountry_event = { id = tfrkphn.7471 days = 150 }\n'
+       '}\n'
+       'TFRKPHN_ljh_gaw_start = {\n'
+       '\tif = { limit = { NOT = { has_global_flag = TFRKP_GAW_is_started_flag } }\n'
+       '\t\tset_global_flag = TFRKP_GAW_is_started_flag\n'
+       '\t\tnews_event = { id = tfrkphn.253 }\n'
+       '\t\tset_country_flag = KOR_great_asia_war\n'
+       '\t\tmark_focus_tree_layout_dirty = yes\n'
+       '\t\tPRC = { unlock_national_focus = PRC_support_the_korean_way unlock_national_focus = PRC_finilize_korean_revolution remove_mission = PRC_korean_war_joining country_event = { id = china.1008 hours = 6 } '
+       'if = { limit = { country_exists = JAP NOT = { has_war_with = JAP } } declare_war_on = { target = JAP type = annex_everything } } PRC_gaw_start = yes }\n'
+       '\t}\n}\n')
+open(R + 'common/scripted_effects/TFRKPHN_ljh_nec_scripted_effects.txt', 'w', encoding='utf-8', newline='\n').write(NEC)
+# 갈리는 날: 전쟁 없이 갈라서 각자 동맹에 든다
+cw = open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', encoding='utf-8').read()
+cw = cw.replace('\t\t\tdeclare_war_on = { target = KOR type = civil_war }\n',
+    '\t\t\tif = { limit = { country_exists = PRC PRC = { is_faction_leader = yes } } PRC = { add_to_faction = ROK } }\n')
+cw = cw.replace('\t\tset_capital = { state = 1409 }\n',
+    '\t\tset_capital = { state = 1409 }\n'
+    '\t\tclr_country_flag = TFRKPHN_ljh_nec_rule\n'
+    '\t\tset_party_name = { ideology = nationalist name = TFRKPHN_ggg_party long_name = TFRKPHN_ggg_party_long }\n'
+    '\t\tset_politics = { ruling_party = nationalist elections_allowed = no }\n'
+    '\t\tset_popularities = { nationalist = 40 conservative = 25 social_liberal = 20 social_democrat = 10 totalitarian_socialist = 5 }\n'
+    '\t\tif = { limit = { country_exists = JAP JAP = { is_faction_leader = yes } NOT = { is_in_faction_with = JAP } }\n'
+    '\t\t\tif = { limit = { is_in_faction = yes } leave_faction = yes }\n\t\t\tJAP = { add_to_faction = KOR }\n\t\t\tKOR_add_to_pdto_effect = yes\n\t\t}\n'
+    '\t\tset_country_flag = TFRKPHN_ljh_standoff\n'
+    '\t\tactivate_mission = TFRKPHN_ljh_standoff_m\n'
+    '\t\tcountry_event = { id = tfrkphn.7481 days = 10 }\n\t\tcountry_event = { id = tfrkphn.7482 days = 25 }\n')
+open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', 'w', encoding='utf-8', newline='\n').write(cw)
+# 결정 둘: 위원회의 통치 / 마흔닷새
+TT = {}
+def dec(key, pp, eff, tt, extra_vis='', once=True, days=None):
+    TT[key] = tt
+    s = f'\t{key} = {{\n\t\ticon = GFX_decision_generic_political_discourse\n\t\tcost = {pp}\n'
+    if once: s += '\t\tfire_only_once = yes\n'
+    if days: s += f'\t\tdays_re_enable = {days}\n'
+    s += f'\t\tvisible = {{ {extra_vis} }}\n\t\tcomplete_effect = {{\n\t\t\tcustom_effect_tooltip = {key}_tt\n\t\t\thidden_effect = {{ {eff} }}\n\t\t}}\n\t\tai_will_do = {{ factor = 0 }}\n\t}}\n'
+    return s
+D = HDR + 'TFRKPHN_ljh_nec_category = {\n'
+D += dec('TFRKPHN_ljh_nec_chaebol', 50, 'set_temp_variable = { income_var_temp = 30 } add_income_with_inflation = yes add_stability = -0.05', '재벌 그룹의 자산을 위원회가 몰수합니다.\\n유동성 §G+30§!, 안정도 §R-5%§!')
+D += dec('TFRKPHN_ljh_nec_media', 30, 'add_war_support = 0.05 add_stability = 0.03', '방송사마다 위원회 감독관이 앉습니다.\\n전쟁 지지도 §G+5%§!, 안정도 §G+3%§!')
+D += dec('TFRKPHN_ljh_nec_yusin', 40, 'add_manpower = -10000 army_experience = 30', '유신회 청년 장교들에게 부대를 맡깁니다.\\n인력 §R-10000§!, 육군 경험치 §G+30§!')
+D += dec('TFRKPHN_ljh_nec_list', 50, 'country_event = { id = tfrkphn.7471 days = 14 }', '§R두 번째 명단을 계룡으로 보냅니다.§!\\n14일 뒤 장성들이 들고일어나고 나라가 둘로 갈라집니다.')
+D += '}\nTFRKPHN_ljh_standoff_category = {\n'
+D += ('\tTFRKPHN_ljh_standoff_m = {\n\t\ticon = generic_military\n\t\tallowed = { original_tag = KOR }\n\t\tactivation = { always = no }\n\t\tis_good = no\n\t\tdays_mission_timeout = 45\n'
+      '\t\tavailable = { always = no }\n\t\ttimeout_effect = { custom_effect_tooltip = TFRKPHN_ljh_standoff_end_tt hidden_effect = { country_event = { id = tfrkphn.7483 } } }\n\t}\n')
+D += dec('TFRKPHN_ljh_so_arsenal', 25, 'add_manpower = 20000 add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = KOR }', '예비군 무기고를 엽니다.\\n인력 §G+20000§!, 보병 장비 §G+3000§!', 'has_country_flag = TFRKPHN_ljh_standoff')
+D += dec('TFRKPHN_ljh_so_pdto', 50, 'add_war_support = 0.03 add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = JAP } add_equipment_to_stockpile = { type = artillery_equipment amount = 200 producer = JAP }', 'PDTO에 지원을 요청합니다.\\n보병 장비 §G+2000§!, 포 §G+200§!, 전쟁 지지도 §G+3%§!', 'has_country_flag = TFRKPHN_ljh_standoff')
+D += dec('TFRKPHN_ljh_so_shake', 50, 'ROK = { add_manpower = -15000 add_stability = -0.05 }', '유신회 장교들 사이에 이탈을 부추깁니다.\\n위원회 인력 §G-15000§!, 위원회 안정도 §G-5%§!', 'has_country_flag = TFRKPHN_ljh_standoff')
+D += dec('TFRKPHN_ljh_so_rail', 40, 'add_dynamic_modifier = { modifier = TFRKPHN_ljh_rail days = 180 }', '경부선 철도와 역을 먼저 장악합니다.\\n180일 동안 소모 §G-10%§!, 보급 소모 §G-10%§!', 'has_country_flag = TFRKPHN_ljh_standoff')
+D += dec('TFRKPHN_ljh_so_units', 75, 'ROK = { transfer_units_fraction = { target = KOR size = 0.1 army_ratio = 0.12 } }', '한강 이남에 있는 위원회 쪽 부대를 설득해 끌어옵니다.\\n위원회 육군의 §G12%§!가 넘어옵니다.', 'has_country_flag = TFRKPHN_ljh_standoff')
+D += dec('TFRKPHN_ljh_so_road', 30, 'add_stability = 0.03 add_manpower = 5000', '서울 시민에게 남쪽으로 내려오는 길을 엽니다.\\n안정도 §G+3%§!, 인력 §G+5000§!', 'has_country_flag = TFRKPHN_ljh_standoff')
+D += '}\n'
+open(R + 'common/decisions/TFRKPHN_ljh_nec_decisions.txt', 'w', encoding='utf-8', newline='\n').write(D)
+open(R + 'common/decisions/categories/TFRKPHN_ljh_nec_category.txt', 'w', encoding='utf-8', newline='\n').write(HDR +
+    'TFRKPHN_ljh_nec_category = {\n\ticon = generic_political_actions\n\tpriority = 232\n\tallowed = { original_tag = KOR }\n\tvisible = { has_country_flag = TFRKPHN_ljh_nec_rule }\n}\n'
+    'TFRKPHN_ljh_standoff_category = {\n\ticon = generic_military\n\tpriority = 233\n\tallowed = { original_tag = KOR }\n\tvisible = { has_country_flag = TFRKPHN_ljh_standoff }\n}\n')
+dm = open(R + 'common/dynamic_modifiers/TFRKPHN_ljh_cw_dynamic_modifiers.txt', encoding='utf-8').read()
+if 'TFRKPHN_ljh_rail' not in dm:
+    dm += 'TFRKPHN_ljh_rail = {\n\ticon = GFX_idea_TFRKP_placehold_idea\n\tattrition = -0.1\n\tsupply_consumption_factor = -0.1\n}\n'
+    open(R + 'common/dynamic_modifiers/TFRKPHN_ljh_cw_dynamic_modifiers.txt', 'w', encoding='utf-8', newline='\n').write(dm)
+# 숨은 사건: 위원회가 받는 EADI 지원 둘, 45일째 전쟁과 대아대전
+EV2 = (HDR + 'add_namespace = tfrkphn\n'
+  'country_event = { id = tfrkphn.7481 hidden = yes is_triggered_only = yes fire_only_once = yes\n'
+  '\timmediate = { if = { limit = { country_exists = ROK } ROK = { add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = PRC } add_equipment_to_stockpile = { type = artillery_equipment amount = 300 producer = PRC } add_manpower = 15000 } } }\n}\n'
+  'country_event = { id = tfrkphn.7482 hidden = yes is_triggered_only = yes fire_only_once = yes\n'
+  '\timmediate = { if = { limit = { country_exists = ROK } transfer_units_fraction = { target = ROK size = 0.05 army_ratio = 0.06 } ROK = { add_stability = 0.05 } } }\n}\n'
+  'country_event = { id = tfrkphn.7483 hidden = yes is_triggered_only = yes fire_only_once = yes\n'
+  '\timmediate = { clr_country_flag = TFRKPHN_ljh_standoff if = { limit = { country_exists = ROK } ROK = { declare_war_on = { target = KOR type = annex_everything } } TFRKPHN_ljh_gaw_start = yes } }\n}\n')
+open(R + 'events/TFRKPHN_ljh_cw_events.txt', 'w', encoding='utf-8', newline='\n').write(EV2)
+LL = [' TFRKPHN_ljh_nec_category:0 "위원회의 통치"',
+      ' TFRKPHN_ljh_nec_category_desc:0 "국가비상위원회가 나라를 쥐었습니다. 헌법 몇 조항은 멈췄고, 방송에는 감독관이 앉았습니다. 계룡의 장성들은 아직 움직이지 않았습니다. 두 번째 명단이 그들에게 닿는 날, 나라는 둘로 갈라집니다."',
+      ' TFRKPHN_ljh_standoff_category:0 "마흔닷새"',
+      ' TFRKPHN_ljh_standoff_category_desc:0 "나라가 둘로 갈라졌습니다. 서울의 위원회는 동아시아 방위조약에, 부산의 대한민국은 태평양방위조약기구에 들었습니다. 아직 총성은 없습니다. §R마흔닷새가 지나면 위원회가 선전포고를 하고 대아대전이 터집니다.§! 그때까지 하나라도 더 끌어와야 합니다."',
+      ' TFRKPHN_ljh_standoff_m:0 "전쟁까지"', ' TFRKPHN_ljh_standoff_m_desc:0 "마흔닷새가 지나면 위원회가 선전포고를 하고 대아대전이 터집니다."',
+      ' TFRKPHN_ljh_standoff_end_tt:0 "§R위원회가 선전포고를 하고 대아대전이 터집니다.§!"',
+      ' TFRKPHN_ggg_party:0 "구국군"', ' TFRKPHN_ggg_party_long:0 "구국군 비상지휘부"', ' TFRKPHN_ljh_rail:0 "경부선 장악"']
+NM = {'TFRKPHN_ljh_nec_chaebol': '재벌 자산을 몰수한다', 'TFRKPHN_ljh_nec_media': '방송에 감독관을 앉힌다', 'TFRKPHN_ljh_nec_yusin': '유신회에 부대를 맡긴다',
+      'TFRKPHN_ljh_nec_list': '두 번째 명단을 준비한다', 'TFRKPHN_ljh_so_arsenal': '예비군 무기고를 연다', 'TFRKPHN_ljh_so_pdto': 'PDTO에 지원을 요청한다',
+      'TFRKPHN_ljh_so_shake': '유신회를 흔든다', 'TFRKPHN_ljh_so_rail': '경부선을 먼저 잡는다', 'TFRKPHN_ljh_so_units': '한강 이남 부대를 끌어온다', 'TFRKPHN_ljh_so_road': '남쪽으로 내려오는 길을 연다'}
+for k, tt in TT.items(): LL += [f' {k}:0 "{NM[k]}"', f' {k}_tt:0 "{tt}"']
+open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'a', encoding='utf-8', newline='\n').write('\n'.join(LL) + '\n')

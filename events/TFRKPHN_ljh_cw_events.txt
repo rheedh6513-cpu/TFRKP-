@@ -1,0 +1,11 @@
+# [안내] 이정현 이야기 앞 이야기 (이낙연 정부 패전 뒤). tools/ljh_pre/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = { id = tfrkphn.7481 hidden = yes is_triggered_only = yes fire_only_once = yes
+	immediate = { if = { limit = { country_exists = ROK } ROK = { add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = PRC } add_equipment_to_stockpile = { type = artillery_equipment amount = 300 producer = PRC } add_manpower = 15000 } } }
+}
+country_event = { id = tfrkphn.7482 hidden = yes is_triggered_only = yes fire_only_once = yes
+	immediate = { if = { limit = { country_exists = ROK } transfer_units_fraction = { target = ROK size = 0.05 army_ratio = 0.06 } ROK = { add_stability = 0.05 } } }
+}
+country_event = { id = tfrkphn.7483 hidden = yes is_triggered_only = yes fire_only_once = yes
+	immediate = { clr_country_flag = TFRKPHN_ljh_standoff if = { limit = { country_exists = ROK } ROK = { declare_war_on = { target = KOR type = annex_everything } } TFRKPHN_ljh_gaw_start = yes } }
+}

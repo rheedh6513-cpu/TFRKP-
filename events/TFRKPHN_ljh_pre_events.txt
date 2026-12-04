@@ -81,10 +81,9 @@ country_event = {
 	fire_only_once = yes
 	option = {
 		name = tfrkphn.7470.a
-		add_stability = -0.05
+		add_stability = -0.05 custom_effect_tooltip = TFRKPHN_ljh_nec_tt hidden_effect = { TFRKPHN_ljh_nec_rule = yes }
 		custom_effect_tooltip = tfrkphn.7470.a.tt
 		hidden_effect = { if = { limit = { NOT = { has_variable = TFRKPHN_nak_gov } } set_variable = { TFRKPHN_nak_gov = 50 } } if = { limit = { NOT = { has_variable = TFRKPHN_nak_ms } } set_variable = { TFRKPHN_nak_ms = 50 } } add_to_variable = { TFRKPHN_nak_gov = -5 } add_to_variable = { TFRKPHN_nak_ms = -5 } TFRKPHN_nak_ms_refresh = yes }
-		hidden_effect = { country_event = { id = tfrkphn.7471 days = 14 } }
 	}
 }
 country_event = {
