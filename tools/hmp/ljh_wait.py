@@ -23,7 +23,7 @@ if M not in t:
 	id = tfrkphn.7458
 	title = tfrkphn.7458.t
 	desc = tfrkphn.7458.d
-	picture = GFX_TFRKPHN_ph_7337	# 임시 (이정현 이야기 그림)
+	picture = GFX_TFRKPHN_hmpp_ban	# 사용자가 준 사진 (평화유지군과 악수)
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
