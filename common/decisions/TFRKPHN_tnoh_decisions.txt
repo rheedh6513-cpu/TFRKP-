@@ -141,7 +141,7 @@ TFRKPHN_pq_category = {
 		icon = GFX_decision_generic_political_discourse
 		cost = 0
 		days_re_enable = 60
-		visible = { always = yes }
+		visible = { always = no }
 		available = {  }
 		complete_effect = {
 			TFRKPHN_lij_tire_dec = yes
@@ -153,12 +153,13 @@ TFRKPHN_pq_category = {
 	}
 	TFRKPHN_pq_d_direct = {
 		icon = GFX_decision_generic_political_actions
-		cost = 50
+		cost = 0
 		days_re_enable = 60
 		visible = { always = yes }
 		available = {  }
 		complete_effect = {
 			TFRKPHN_lij_tire_dec = yes
+			add_political_power = 40
 			add_stability = 0.02
 			custom_effect_tooltip = TFRKPHN_pq_d_direct_tt
 			hidden_effect = { add_to_variable = { TFRKPHN_pq_bal = -12 } add_to_variable = { TFRKPHN_pq_rel = -6 } TFRKPHN_pq_refresh = yes add_to_variable = { TFRKPHN_pq_i3 = 1 } if = { limit = { check_variable = { TFRKPHN_pq_i3 > 3.5 } } set_variable = { TFRKPHN_pq_i3 = 0 } } }
@@ -169,7 +170,7 @@ TFRKPHN_pq_category = {
 		icon = GFX_decision_generic_political_actions
 		cost = 40
 		days_re_enable = 90
-		visible = { always = yes }
+		visible = { always = no }
 		available = {  }
 		complete_effect = {
 			TFRKPHN_lij_tire_dec = yes

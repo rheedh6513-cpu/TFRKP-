@@ -60,10 +60,10 @@ if MARK not in e:
 			limit = { has_country_flag = TFRKPHN_pq_lee_out }
 			country_event = { id = tfrkphn.91 }
 		}
-		else_if = {	# 이인제의 문턱: 50 - (힘의 균형 - 50) / 5, 실세 총리를 받아들였으면 3 더 낮다
+		else_if = {	# 이인제의 문턱: 50 - (관계 - 50) / 5 (2026-12-04 힘의 균형을 없애며 관계로), 실세 총리를 받아들였으면 3 더 낮다
 			limit = {
 				set_temp_variable = { TFRKPHN_conv_need = 50 }
-				if = { limit = { has_variable = TFRKPHN_pq_bal } set_temp_variable = { TFRKPHN_conv_t = TFRKPHN_pq_bal } subtract_from_temp_variable = { TFRKPHN_conv_t = 50 } divide_temp_variable = { TFRKPHN_conv_t = 5 } subtract_from_temp_variable = { TFRKPHN_conv_need = TFRKPHN_conv_t } }
+				if = { limit = { has_variable = TFRKPHN_pq_rel } set_temp_variable = { TFRKPHN_conv_t = TFRKPHN_pq_rel } subtract_from_temp_variable = { TFRKPHN_conv_t = 50 } divide_temp_variable = { TFRKPHN_conv_t = 5 } subtract_from_temp_variable = { TFRKPHN_conv_need = TFRKPHN_conv_t } }
 				if = { limit = { has_country_flag = TFRKPHN_pq_lee_heir } subtract_from_temp_variable = { TFRKPHN_conv_need = 3 } }
 				check_variable = { TFRKPHN_support_avg > TFRKPHN_conv_need }
 			}

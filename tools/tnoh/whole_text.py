@@ -133,6 +133,21 @@ X = {
  'TFRKPHN_hc_pig_tt': '자서전의 옛 대목이 다시 불거졌습니다. 전국 지지도 §R-10§!\\n§R여당이 무너졌습니다. 7일 뒤 탄핵소추안이 가결됩니다.§!', 'TFRKPHN_hc_held_tt': '여당은 흩어지지 않았습니다.\\n§R7일 뒤 탄핵소추안이 가결됩니다.§!',
  'TFRKPHN_hc_fail_tt': '여당이 갈라졌습니다.\\n§R7일 뒤 탄핵소추안이 가결됩니다.§!',
 }
+# 청와대와 총리공관: 관계 하나만 (2026-12-04 사용자 "좀 복잡한거같다"). 예전 균형 이동은 절반이 관계로 바뀐다
+X.update({
+ 'TFRKPHN_pq_category_desc': '홍준표 정부는 처음부터 둘로 나뉘어 있었습니다. §Y홍준표 대통령§!은 자기 이름으로 기억될 개혁과 전쟁을 원하고, 경제 부처를 쥔 §Y이인제 총리§!는 국회와 예산이 자기 몫이라고 믿습니다.\\n\\n[TFRKPHN_pq_status]\\n§Y관계§! [?TFRKPHN_pq_rel|0] / 100\\n\\n관계가 50보다 좋으면 정치력과 안정도가 오르고, 나쁘면 내립니다. §R20 아래로 떨어지면 총리가 사표를 냅니다.§! 관계가 좋을수록 2027년 전당대회에서 이인제가 후보가 되기 쉽습니다.',
+ 'TFRKPHN_pq_d_meet': '주례 회동', 'TFRKPHN_pq_d_meet_desc': '대통령과 총리가 매주 한 번 만나 국정을 나눕니다.', 'TFRKPHN_pq_d_meet_tt': '관계 §G+8§!',
+ 'TFRKPHN_pq_d_direct': '대통령이 직접 챙긴다', 'TFRKPHN_pq_d_direct_desc': '총리를 거치지 않고 대통령이 장관 회의를 직접 주재합니다. 일은 빨라지지만 총리공관은 서운해합니다.', 'TFRKPHN_pq_d_direct_tt': '관계 §R-12§!',
+ 'TFRKPHN_vb_d_cn_tt': '중국의 보복 §G-20§!\\n관계 §G+3§!\\n예비역 장성들의 목소리 §R+4§!',
+ 'TFRKPHN_gn_d_nominate_tt': '예비역 장성들의 목소리 §R+10§!\\n관계 §R-3§!',
+ 'TFRKPHN_bl_d_pm_tt': '모든 정당의 찬성 비율 §G+4%§!\\n관계 §G+2§!',
+ 'TFRKPHN_tnoh_gn_ppp_tt': '예비역 장성들이 여당에 들어옵니다.\\n관계 §R-5§!',
+ 'TFRKPHN_tnoh_pq_p5_tt': '청와대와 총리공관 관계 §G+3§!', 'TFRKPHN_tnoh_pq_m5_tt': '청와대와 총리공관 관계 §R-3§!',
+ 'TFRKPHN_tnoh_pq_r30b10_tt': '관계 §G+35§!', 'TFRKPHN_tnoh_pq_b20r15_tt': '관계 §R-25§!', 'TFRKPHN_tnoh_pq_b20_tt': '관계 §G+10§!',
+ 'TFRKPHN_tnow_pq_m15_tt': '관계 §R-13§!', 'TFRKPHN_tnow_pq_p10_tt': '관계 §G+10§!',
+ 'TFRKPHN_hc_d_summit_tt': '탄핵 표결이 §Y10일§! 늦어집니다.\\n전국 지지도 §G+2§!, 여당 이탈표 §G-6§!\\n청와대와 총리공관 관계 §G+5§!',
+ 'TFRKPHN_hc_e2a_tt': '여당 이탈표 §G-10§!\\n청와대와 총리공관 관계 §G+8§!',
+})
 NAMES = {6: '사법시험 부활법', 7: '근로기준법 개정안', 8: '병역 제도 전환법', 9: '고등교육법 개정안', 10: '국가수사국 설치법', 11: '공영방송 지배구조법'}
 for n, nm in NAMES.items():
     X[f'TFRKPHN_bl_name_{n}'] = nm
