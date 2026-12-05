@@ -9,6 +9,7 @@ TFRKPHN_nak_ms_refresh = {
 		if = { limit = { check_variable = { TFRKPHN_nak_ms > 49.5 } } set_variable = { TFRKPHN_nak_ms_lv = 2 } }
 		if = { limit = { check_variable = { TFRKPHN_nak_ms > 74.5 } } set_variable = { TFRKPHN_nak_ms_lv = 3 } }
 		if = { limit = { check_variable = { TFRKPHN_nak_ms > 99.5 } } set_variable = { TFRKPHN_nak_ms_lv = 4 } }
+		set_variable = { TFRKPHN_nak_ms_pf = TFRKPHN_nak_ms_lv } add_to_variable = { TFRKPHN_nak_ms_pf = 1 }	# 맨 위 사진 칸 (단계 + 1)
 		set_variable = { TFRKPHN_nak_ms_pp = TFRKPHN_nak_ms_lv } multiply_variable = { TFRKPHN_nak_ms_pp = 0.05 }
 		set_variable = { TFRKPHN_nak_ms_st = TFRKPHN_nak_ms_lv } multiply_variable = { TFRKPHN_nak_ms_st = 0.03 }
 		set_variable = { TFRKPHN_nak_ms_cg = TFRKPHN_nak_ms_lv } multiply_variable = { TFRKPHN_nak_ms_cg = 0.025 }
