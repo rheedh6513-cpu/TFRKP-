@@ -965,11 +965,12 @@ focus_tree = {
 	focus = {
 		id = TFRKPHN_cho_ef4
 		icon = GFX_goal_generic_political_pressure
-		x = 13	# shift6
+		x = 14	# kjt_maidan
 		y = 24
 		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_cho_ef1 }
 		prerequisite = { focus = TFRKPHN_cho_ef2 }
+		prerequisite = { focus = TFRKPHN_cho_ef3 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			hidden_effect = { country_event = { id = tfrkphn.7281 hours = 6 } }
@@ -978,11 +979,10 @@ focus_tree = {
 	focus = {
 		id = TFRKPHN_cho_ef5
 		icon = GFX_goal_generic_propaganda
-		x = 15	# shift6
-		y = 24
+		x = 14	# kjt_maidan
+		y = 25
 		cost = 2	# 14일 (end_days.py)
-		prerequisite = { focus = TFRKPHN_cho_ef2 }
-		prerequisite = { focus = TFRKPHN_cho_ef3 }
+		prerequisite = { focus = TFRKPHN_cho_ef4 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			hidden_effect = { country_event = { id = tfrkphn.7282 hours = 6 } }
@@ -991,10 +991,9 @@ focus_tree = {
 	focus = {
 		id = TFRKPHN_cho_ef6
 		icon = GFX_goal_generic_national_unity
-		x = 14	# shift6
-		y = 25
+		x = 14	# kjt_maidan
+		y = 26
 		cost = 2	# 14일 (end_days.py)
-		prerequisite = { focus = TFRKPHN_cho_ef4 }
 		prerequisite = { focus = TFRKPHN_cho_ef5 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
