@@ -141,7 +141,13 @@ focus_tree = {
 		completion_reward = {
 			# 방일 (nak_tree2.py)
 			add_political_power = 25
-			TFRKPHN_pdto_sure = yes	# PDTO 확정 가입 (gaw_sure.py 자리: 방일)
+			# 일본과 관계 개선만. PDTO 가입은 하지 않는다 (사용자 2026-12-05 20시 56분 "방일은 일본과 관계개선으로만")
+			if = { limit = { country_exists = JAP }
+				add_opinion_modifier = { target = JAP modifier = TFRKPHN_nak_visit_jp }
+				JAP = { add_opinion_modifier = { target = KOR modifier = TFRKPHN_nak_visit_jp } }
+				add_opinion_modifier = { target = JAP modifier = TFRKPHN_nak_visit_jp_trade }
+				JAP = { add_opinion_modifier = { target = KOR modifier = TFRKPHN_nak_visit_jp_trade } }
+			}
 		}
 	}
 
