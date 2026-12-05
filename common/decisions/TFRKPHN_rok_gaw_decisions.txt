@@ -88,17 +88,6 @@ TFRKPHN_rok_gaw_cat = {
 		remove_effect = { division_template = { name = "Seoul 3rd Infantry Division" priority = 1 regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } motorized = { x = 2 y = 0 } motorized = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } logistics_company = { x = 0 y = 2 } } } capital_scope = { create_unit = { division = "name = \"Seoul 3rd Infantry Division\" division_template = \"Seoul 3rd Infantry Division\" start_manpower_factor = 0.5 start_experience_factor = 0.4 start_equipment_factor = 0.8" owner = ROK count = 1 } } }
 		ai_will_do = { factor = 1 modifier = { factor = 3 has_war = yes } }
 	}
-	TFRKPHN_rokd_vol = {
-		icon = GFX_decision_icon_KOR_lee_reds_army_dprk_descion_icon
-		cost = 50
-		ai_hint_pp_cost = 50
-		fire_only_once = yes
-		days_remove = 30
-		visible = { hidden_trigger = { has_country_flag = TFRKPHN_rok_gaw_dec } }
-		available = { country_exists = PRC } custom_cost_trigger = { command_power > 10 } custom_cost_text = KOR_lee_reds_gaw_command_power_cost_10 complete_effect = { add_command_power = -10 }
-		remove_effect = { division_template = { name = "Jaejung Dongpo Jiwonbyeong" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } } support = { artillery = { x = 0 y = 0 } } } capital_scope = { create_unit = { division = "division_template = \"Jaejung Dongpo Jiwonbyeong\" start_experience_factor = 0.2 start_equipment_factor = 0.8" owner = ROK count = 2 } } }
-		ai_will_do = { factor = 1 modifier = { factor = 3 has_war = yes } }
-	}
 	TFRKPHN_rokd_camp = {
 		icon = GFX_decision_icon_KOR_lee_reds_army_dprk_descion_icon
 		cost = 50

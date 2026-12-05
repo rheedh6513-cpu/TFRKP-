@@ -1,151 +1,248 @@
-# [안내] 위원회 대아대전 중점 트리 「제2차 조국해방전쟁」. tools/rok_gaw/build.py 가 만든다.
+# [안내] 위원회 대아대전 중점 트리. tools/rok_gaw/build.py 가 만든다. 본편 대아대전 GWR 줄기(좌익 정권)를 본떴다.
 focus_tree = {
 	id = TFRKPHN_rok_gaw_tree
 	country = { factor = 0 }
 	default = no
 	continuous_focus_position = { x = 50 y = 900 }
 	focus = {
-		id = TFRKPHN_rokg_root
-		icon = GFX_KOR_lee_reds_focus_37
-		x = 6
+		id = TFRKPHN_rokg_reserve_forces
+		icon = GFX_focus_KOR_gwr_reserve_forces_reds
+		x = 7
 		y = 0
-		cost = 1
+		cost = 3
 		available = { original_tag = ROK  }
 		ai_will_do = { factor = 3 }
-		completion_reward = { add_ideas = TFRKPHN_rok_nlw set_country_flag = TFRKPHN_rok_gaw_dec country_event = { id = tfrkphn.7511 days = 1 } }
+		completion_reward = { effect_tooltip = { add_ideas = TFRKPHN_rok_gaw_dummy } hidden_effect = { set_variable = { TFRKPHN_rok_gawd_war_support_factor = 0.15 } set_variable = { TFRKPHN_rok_gawd_conscription_factor = 0.15 } } add_dynamic_modifier = { modifier = TFRKPHN_rok_gaw_dynamic } set_country_flag = TFRKPHN_rok_gaw_dec custom_effect_tooltip = KOR_gwr_reserve_forces_tt hidden_effect = { division_template = { name = "Dongwon Yebi Sadan" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } } support = { artillery = { x = 0 y = 0 } } } 1041 = { create_unit = { division = "division_template = \"Dongwon Yebi Sadan\" start_experience_factor = 0.1 start_equipment_factor = 0.7" owner = ROK count = 6 } } } country_event = { id = tfrkphn.7511 hours = 6 } }
 	}
 	focus = {
-		id = TFRKPHN_rokg_m1
-		icon = GFX_goal_generic_defence
-		x = 2
+		id = TFRKPHN_rokg_plan
+		icon = GFX_focus_KOR_gwr_plan_reds
+		x = 6
 		y = 1
-		cost = 7
-		prerequisite = { focus = TFRKPHN_rokg_root }
+		cost = 2
+		prerequisite = { focus = TFRKPHN_rokg_reserve_forces }
 		available = { original_tag = ROK  }
 		ai_will_do = { factor = 3 }
-		completion_reward = { 1041 = { add_building_construction = { type = bunker level = 2 province = { all_provinces = yes limit_to_border = yes } instant_build = yes } } 871 = { add_building_construction = { type = bunker level = 1 province = { all_provinces = yes limit_to_border = yes } instant_build = yes } } }
+		completion_reward = { add_timed_idea = { idea = TFRKPHN_rokg_plan_idea days = 90 } }
 	}
 	focus = {
-		id = TFRKPHN_rokg_m2
-		icon = GFX_goal_generic_army_doctrines
-		x = 2
+		id = TFRKPHN_rokg_kill_chain
+		icon = GFX_focus_KOR_gwr_kill_chain_reds
+		x = 8
+		y = 1
+		cost = 2
+		prerequisite = { focus = TFRKPHN_rokg_reserve_forces }
+		available = { original_tag = ROK  }
+		ai_will_do = { factor = 3 }
+		completion_reward = { effect_tooltip = { add_ideas = TFRKPHN_rok_gaw_dummy } hidden_effect = { set_variable = { TFRKPHN_rok_gawd_air_superiority_efficiency = 0.15 } set_variable = { TFRKPHN_rok_gawd_ground_attack_factor = 0.1 } set_variable = { TFRKPHN_rok_gawd_air_strategic_bomber_bombing_factor = 0.1 } } }
+	}
+	focus = {
+		id = TFRKPHN_rokg_seoul_fortification
+		icon = GFX_focus_KOR_gwr_seoul_fortification_reds
+		x = 7
 		y = 2
-		cost = 7
-		prerequisite = { focus = TFRKPHN_rokg_m1 }
+		cost = 3
+		prerequisite = { focus = TFRKPHN_rokg_reserve_forces focus = TFRKPHN_rokg_plan focus = TFRKPHN_rokg_kill_chain }
 		available = { original_tag = ROK  }
 		ai_will_do = { factor = 3 }
-		completion_reward = { army_experience = 25 division_template = { name = "Yusinhoe Dolgyeokdae" regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } } support = { engineer = { x = 0 y = 0 } } } 1041 = { create_unit = { division = "division_template = \"Yusinhoe Dolgyeokdae\" start_experience_factor = 0.5 start_equipment_factor = 0.9" owner = ROK count = 2 } } }
+		completion_reward = { effect_tooltip = { add_ideas = TFRKPHN_rok_gaw_dummy } hidden_effect = { set_variable = { TFRKPHN_rok_gawd_production_speed_bunker_factor = 0.2 } } 1041 = { add_building_construction = { type = bunker level = 3 province = { all_provinces = yes limit_to_border = yes } instant_build = yes } } }
 	}
 	focus = {
-		id = TFRKPHN_rokg_m3
-		icon = GFX_goal_generic_attack
-		x = 0
+		id = TFRKPHN_rokg_preparation_winter_war
+		icon = GFX_focus_KOR_gwr_preparation_winter_war_reds
+		x = 5
+		y = 2
+		cost = 3
+		prerequisite = { focus = TFRKPHN_rokg_plan focus = TFRKPHN_rokg_kill_chain }
+		available = { original_tag = ROK  }
+		ai_will_do = { factor = 3 }
+		completion_reward = { effect_tooltip = { add_ideas = TFRKPHN_rok_gaw_dummy } hidden_effect = { set_variable = { TFRKPHN_rok_gawd_max_planning_factor = 0.1 } set_variable = { TFRKPHN_rok_gawd_winter_attrition_factor = -0.15 } } }
+	}
+	focus = {
+		id = TFRKPHN_rokg_moving_industrial
+		icon = GFX_focus_KOR_gwr_moving_industrial_reds
+		x = 9
+		y = 2
+		cost = 5
+		prerequisite = { focus = TFRKPHN_rokg_plan focus = TFRKPHN_rokg_kill_chain }
+		available = { original_tag = ROK  }
+		ai_will_do = { factor = 3 }
+		completion_reward = { custom_effect_tooltip = KOR_gwr_moving_industrial_tt 1041 = { remove_building = { type = industrial_complex level = 2 } } 871 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = arms_factory level = 1 instant_build = yes } add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+	}
+	focus = {
+		id = TFRKPHN_rokg_plan_sandong
+		icon = GFX_focus_KOR_gwr_plan_sandong_reds
+		x = 6
 		y = 3
-		cost = 7
-		prerequisite = { focus = TFRKPHN_rokg_m2 }
+		cost = 4
+		prerequisite = { focus = TFRKPHN_rokg_moving_industrial focus = TFRKPHN_rokg_preparation_winter_war focus = TFRKPHN_rokg_seoul_fortification }
+		mutually_exclusive = { focus = TFRKPHN_rokg_attack_to_sanhaekuan }
 		available = { original_tag = ROK has_war_with = KOR }
 		ai_will_do = { factor = 3 }
-		completion_reward = { add_timed_idea = { idea = TFRKPHN_rok_south days = 180 } }
+		completion_reward = { add_timed_idea = { idea = TFRKPHN_rokg_landing_idea days = 120 } }
 	}
 	focus = {
-		id = TFRKPHN_rokg_m4
-		icon = GFX_goal_generic_military_sphere
+		id = TFRKPHN_rokg_attack_to_sanhaekuan
+		icon = GFX_focus_KOR_gwr_attack_to_sanhaekuan_reds
 		x = 4
 		y = 3
-		cost = 7
-		prerequisite = { focus = TFRKPHN_rokg_m2 }
-		available = { original_tag = ROK  }
-		ai_will_do = { factor = 3 }
-		completion_reward = { army_experience = 15 set_country_flag = TFRKPHN_rok_kpa_ok }
-	}
-	focus = {
-		id = TFRKPHN_rokg_e1
-		icon = GFX_goal_generic_construct_mil_factory
-		x = 6
-		y = 1
-		cost = 7
-		prerequisite = { focus = TFRKPHN_rokg_root }
-		available = { original_tag = ROK  }
-		ai_will_do = { factor = 3 }
-		completion_reward = { random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 1 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
-	}
-	focus = {
-		id = TFRKPHN_rokg_e2
-		icon = GFX_goal_generic_construct_infrastructure
-		x = 6
-		y = 2
-		cost = 7
-		prerequisite = { focus = TFRKPHN_rokg_e1 }
-		available = { original_tag = ROK  }
-		ai_will_do = { factor = 3 }
-		completion_reward = { 1041 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } add_political_power = 50 }
-	}
-	focus = {
-		id = TFRKPHN_rokg_e3
-		icon = GFX_goal_generic_manpower
-		x = 6
-		y = 3
-		cost = 7
-		prerequisite = { focus = TFRKPHN_rokg_e2 }
-		available = { original_tag = ROK  }
-		ai_will_do = { factor = 3 }
-		completion_reward = { add_manpower = 60000 add_stability = -0.05 add_war_support = 0.05 }
-	}
-	focus = {
-		id = TFRKPHN_rokg_d1
-		icon = GFX_goal_generic_allies_build_infantry
-		x = 10
-		y = 1
-		cost = 7
-		prerequisite = { focus = TFRKPHN_rokg_root }
-		available = { original_tag = ROK  }
-		ai_will_do = { factor = 3 }
-		completion_reward = { army_experience = 15 if = { limit = { country_exists = PRC } add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = PRC } add_equipment_to_stockpile = { type = artillery_equipment amount = 200 producer = PRC } } }
-	}
-	focus = {
-		id = TFRKPHN_rokg_d2
-		icon = GFX_goal_generic_air_fighter
-		x = 10
-		y = 2
-		cost = 7
-		prerequisite = { focus = TFRKPHN_rokg_d1 }
-		available = { original_tag = ROK  }
-		ai_will_do = { factor = 3 }
-		completion_reward = { air_experience = 25 }
-	}
-	focus = {
-		id = TFRKPHN_rokg_d3
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		x = 10
-		y = 3
-		cost = 7
-		prerequisite = { focus = TFRKPHN_rokg_d2 }
-		available = { original_tag = ROK  }
-		ai_will_do = { factor = 3 }
-		completion_reward = { if = { limit = { country_exists = PRC } add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = PRC } } navy_experience = 15 }
-	}
-	focus = {
-		id = TFRKPHN_rokg_f1
-		icon = GFX_KOR_lee_reds_focus_40
-		x = 6
-		y = 4
-		cost = 10
-		prerequisite = { focus = TFRKPHN_rokg_m3 focus = TFRKPHN_rokg_m4 }
-		prerequisite = { focus = TFRKPHN_rokg_e3 }
-		prerequisite = { focus = TFRKPHN_rokg_d3 }
+		cost = 4
+		prerequisite = { focus = TFRKPHN_rokg_moving_industrial focus = TFRKPHN_rokg_preparation_winter_war focus = TFRKPHN_rokg_seoul_fortification }
+		mutually_exclusive = { focus = TFRKPHN_rokg_plan_sandong }
 		available = { original_tag = ROK has_war_with = KOR }
 		ai_will_do = { factor = 3 }
-		completion_reward = { every_state = { limit = { is_owned_by = KOR } add_claim_by = ROK } swap_ideas = { remove_idea = TFRKPHN_rok_nlw add_idea = TFRKPHN_rok_nlw2 } }
+		completion_reward = { add_timed_idea = { idea = TFRKPHN_rokg_rail_idea days = 120 } }
 	}
 	focus = {
-		id = TFRKPHN_rokg_f2
-		icon = GFX_KOR_lee_reds_focus_41
+		id = TFRKPHN_rokg_attack_to_prc
+		icon = GFX_focus_KOR_gwr_attack_to_prc_reds
+		x = 5
+		y = 4
+		cost = 4
+		prerequisite = { focus = TFRKPHN_rokg_plan_sandong focus = TFRKPHN_rokg_attack_to_sanhaekuan }
+		available = { original_tag = ROK  }
+		ai_will_do = { factor = 3 }
+		completion_reward = { add_timed_idea = { idea = TFRKPHN_rokg_forward_idea days = 365 } }
+	}
+	focus = {
+		id = TFRKPHN_rokg_attack_to_wonsan
+		icon = GFX_focus_KOR_gwr_attack_to_wonsan_reds
+		x = 8
+		y = 3
+		cost = 4
+		prerequisite = { focus = TFRKPHN_rokg_moving_industrial focus = TFRKPHN_rokg_preparation_winter_war focus = TFRKPHN_rokg_seoul_fortification }
+		mutually_exclusive = { focus = TFRKPHN_rokg_attack_to_chongjin }
+		available = { original_tag = ROK  }
+		ai_will_do = { factor = 3 }
+		completion_reward = { army_experience = 10 air_experience = 15 }
+	}
+	focus = {
+		id = TFRKPHN_rokg_attack_to_chongjin
+		icon = GFX_focus_KOR_gwr_attack_to_chongjin_reds
+		x = 10
+		y = 3
+		cost = 4
+		prerequisite = { focus = TFRKPHN_rokg_moving_industrial focus = TFRKPHN_rokg_preparation_winter_war focus = TFRKPHN_rokg_seoul_fortification }
+		mutually_exclusive = { focus = TFRKPHN_rokg_attack_to_wonsan }
+		available = { original_tag = ROK  }
+		ai_will_do = { factor = 3 }
+		completion_reward = { army_experience = 15 add_timed_idea = { idea = TFRKPHN_rokg_raid_idea days = 90 } }
+	}
+	focus = {
+		id = TFRKPHN_rokg_attack_to_nk
+		icon = GFX_focus_KOR_gwr_attack_to_nk_reds
+		x = 9
+		y = 4
+		cost = 4
+		prerequisite = { focus = TFRKPHN_rokg_attack_to_chongjin focus = TFRKPHN_rokg_attack_to_wonsan }
+		available = { original_tag = ROK  }
+		ai_will_do = { factor = 3 }
+		completion_reward = { add_war_support = 0.1 add_stability = 0.03 }
+	}
+	focus = {
+		id = TFRKPHN_rokg_dawn_east_asia
+		icon = GFX_focus_KOR_gwr_dawn_east_asia_reds
+		x = 7
+		y = 4
+		cost = 4
+		prerequisite = { focus = TFRKPHN_rokg_moving_industrial focus = TFRKPHN_rokg_preparation_winter_war focus = TFRKPHN_rokg_seoul_fortification }
+		available = { original_tag = ROK  }
+		ai_will_do = { factor = 3 }
+		completion_reward = { effect_tooltip = { add_ideas = TFRKPHN_rok_gaw_dummy } hidden_effect = { set_variable = { TFRKPHN_rok_gawd_industrial_capacity_factory = 0.1 } set_variable = { TFRKPHN_rok_gawd_production_factory_max_efficiency_factor = 0.1 } set_variable = { TFRKPHN_rok_gawd_army_morale_factor = 0.1 } } }
+	}
+	focus = {
+		id = TFRKPHN_rokg_faith_in_steel
+		icon = GFX_focus_KOR_gwr_faith_in_steel_reds
 		x = 6
 		y = 5
-		cost = 10
-		prerequisite = { focus = TFRKPHN_rokg_f1 }
+		cost = 4
+		prerequisite = { focus = TFRKPHN_rokg_dawn_east_asia }
+		available = { original_tag = ROK  }
+		ai_will_do = { factor = 3 }
+		completion_reward = { effect_tooltip = { add_ideas = TFRKPHN_rok_gaw_dummy } hidden_effect = { set_variable = { TFRKPHN_rok_gawd_army_core_attack_factor = 0.15 } set_variable = { TFRKPHN_rok_gawd_army_core_defence_factor = 0.15 } } }
+	}
+	focus = {
+		id = TFRKPHN_rokg_navy
+		icon = GFX_focus_KOR_gwr_navy_reds
+		x = 8
+		y = 5
+		cost = 4
+		prerequisite = { focus = TFRKPHN_rokg_dawn_east_asia }
+		available = { original_tag = ROK  }
+		ai_will_do = { factor = 3 }
+		completion_reward = { effect_tooltip = { add_ideas = TFRKPHN_rok_gaw_dummy } hidden_effect = { set_variable = { TFRKPHN_rok_gawd_navy_capital_ship_attack_factor = 0.1 } set_variable = { TFRKPHN_rok_gawd_navy_capital_ship_defence_factor = 0.1 } set_variable = { TFRKPHN_rok_gawd_navy_screen_attack_factor = 0.1 } set_variable = { TFRKPHN_rok_gawd_navy_screen_defence_factor = 0.1 } set_variable = { TFRKPHN_rok_gawd_screening_efficiency = 0.1 } set_variable = { TFRKPHN_rok_gawd_navy_org_factor = 0.1 } } }
+	}
+	focus = {
+		id = TFRKPHN_rokg_partisan
+		icon = GFX_focus_KOR_gwr_partisan_reds
+		x = 11
+		y = 2
+		cost = 5
+		prerequisite = { focus = TFRKPHN_rokg_plan }
+		prerequisite = { focus = TFRKPHN_rokg_kill_chain }
+		available = { original_tag = ROK  }
+		ai_will_do = { factor = 3 }
+		completion_reward = { if = { limit = { country_exists = KOR } KOR = { add_stability = -0.1 add_war_support = -0.1 } } if = { limit = { country_exists = JAP } JAP = { add_war_support = -0.05 } } add_stability = 0.03 add_war_support = 0.03 }
+	}
+	focus = {
+		id = TFRKPHN_rokg_sunrising_plan
+		icon = GFX_focus_KOR_gwr_sunrising_plan_reds
+		x = 13
+		y = 2
+		cost = 5
+		prerequisite = { focus = TFRKPHN_rokg_plan }
+		prerequisite = { focus = TFRKPHN_rokg_kill_chain }
+		available = { original_tag = ROK  }
+		ai_will_do = { factor = 3 }
+		completion_reward = { add_war_support = 0.15 }
+	}
+	focus = {
+		id = TFRKPHN_rokg_stabilization_prk
+		icon = GFX_focus_KOR_gwr_stabilization_prk_reds
+		x = 12
+		y = 3
+		cost = 5
+		prerequisite = { focus = TFRKPHN_rokg_partisan }
+		prerequisite = { focus = TFRKPHN_rokg_sunrising_plan }
 		available = { original_tag = ROK has_war_with = KOR }
 		ai_will_do = { factor = 3 }
-		completion_reward = { add_war_support = 0.1 add_stability = 0.05 add_political_power = 100 }
+		completion_reward = { add_timed_idea = { idea = TFRKPHN_rokg_minjok_idea days = 60 } set_country_flag = TFRKPHN_rok_kpa_ok }
+	}
+	focus = {
+		id = TFRKPHN_rokg_chines_expulsion
+		icon = GFX_focus_KOR_gwr_chines_expulsion_reds
+		x = 3
+		y = 2
+		cost = 5
+		prerequisite = { focus = TFRKPHN_rokg_plan }
+		prerequisite = { focus = TFRKPHN_rokg_kill_chain }
+		mutually_exclusive = { focus = TFRKPHN_rokg_korean }
+		available = { original_tag = ROK  }
+		ai_will_do = { factor = 3 }
+		completion_reward = { add_war_support = 0.05 if = { limit = { country_exists = PRC } add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = PRC } add_equipment_to_stockpile = { type = artillery_equipment amount = 200 producer = PRC } } }
+	}
+	focus = {
+		id = TFRKPHN_rokg_korean
+		icon = GFX_focus_KOR_gwr_korean_reds
+		x = 1
+		y = 2
+		cost = 5
+		prerequisite = { focus = TFRKPHN_rokg_plan }
+		prerequisite = { focus = TFRKPHN_rokg_kill_chain }
+		mutually_exclusive = { focus = TFRKPHN_rokg_chines_expulsion }
+		available = { original_tag = ROK  }
+		ai_will_do = { factor = 3 }
+		completion_reward = { division_template = { name = "Jaejung Dongpo Jiwonbyeong" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } } support = { artillery = { x = 0 y = 0 } } } capital_scope = { create_unit = { division = "division_template = \"Jaejung Dongpo Jiwonbyeong\" start_experience_factor = 0.2 start_equipment_factor = 0.8" owner = ROK count = 2 } } }
+	}
+	focus = {
+		id = TFRKPHN_rokg_stabilization_manchuria
+		icon = GFX_focus_KOR_gwr_stabilization_manchuria_reds
+		x = 2
+		y = 3
+		cost = 7
+		prerequisite = { focus = TFRKPHN_rokg_korean focus = TFRKPHN_rokg_chines_expulsion }
+		available = { original_tag = ROK  }
+		ai_will_do = { factor = 3 }
+		completion_reward = { army_experience = 20 add_war_support = 0.05 }
 	}
 }

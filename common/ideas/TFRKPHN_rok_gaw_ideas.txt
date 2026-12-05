@@ -1,22 +1,40 @@
-# [안내] 위원회 대아대전 국민정신. tools/rok_gaw/build.py 가 만든다. 그림은 본편 「민족해방전쟁」.
+# [안내] 위원회 대아대전 국민정신. tools/rok_gaw/build.py 가 만든다. 그림은 본편 것.
 ideas = {
 	country = {
-		TFRKPHN_rok_nlw = {
+		TFRKPHN_rok_gaw_dummy = {
+			picture = KOR_great_asian_war_dynamic_idea
+			allowed = { always = no }
+			modifier = { }
+		}
+		TFRKPHN_rokg_plan_idea = {
+			picture = KOR_GAW
+			allowed = { always = no }
+			targeted_modifier = { tag = KOR attack_bonus_against = 0.25 defense_bonus_against = 0.25 } modifier = { army_speed_factor = 0.15 }
+		}
+		TFRKPHN_rokg_landing_idea = {
+			picture = KOR_GAW
+			allowed = { always = no }
+			modifier = { amphibious_invasion = 0.3 invasion_preparation = -0.3 }
+		}
+		TFRKPHN_rokg_rail_idea = {
+			picture = KOR_GAW
+			allowed = { always = no }
+			modifier = { army_speed_factor = 0.1 attrition = -0.1 supply_consumption_factor = -0.1 }
+		}
+		TFRKPHN_rokg_forward_idea = {
+			picture = KOR_GAW
+			allowed = { always = no }
+			targeted_modifier = { tag = KOR attack_bonus_against = 0.15 defense_bonus_against = 0.15 }
+		}
+		TFRKPHN_rokg_raid_idea = {
+			picture = KOR_GAW
+			allowed = { always = no }
+			modifier = { breakthrough_factor = 0.1 }
+		}
+		TFRKPHN_rokg_minjok_idea = {
 			picture = KOR_reds_national_liberation_war
 			allowed = { always = no }
-			targeted_modifier = { tag = KOR attack_bonus_against = 0.1 defense_bonus_against = 0.1 }
-			modifier = { war_support_factor = 0.1 army_core_defence_factor = 0.15 }
-		}
-		TFRKPHN_rok_nlw2 = {
-			picture = KOR_reds_national_liberation_war
-			allowed = { always = no }
-			targeted_modifier = { tag = KOR attack_bonus_against = 0.2 defense_bonus_against = 0.15 }
-			modifier = { war_support_factor = 0.15 army_core_defence_factor = 0.15 army_core_attack_factor = 0.1 }
-		}
-		TFRKPHN_rok_south = {
-			picture = generic_army_bonus
-			allowed = { always = no }
-			modifier = { army_attack_factor = 0.05 planning_speed = 0.2 }
+			targeted_modifier = { tag = KOR attack_bonus_against = 0.15 } modifier = { war_support_factor = 0.05 }
 		}
 	}
 }
