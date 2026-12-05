@@ -724,17 +724,22 @@ DEAD = ['KOR_park_jae_yeol_char', 'KOR_kim_heun_tee_char', 'KOR_son_sik_char', '
 HELD = [('KOR_chang_kwang_sun_char', 'chang', '장광선을 양구에서 빼낸다', '양구의 사단 사령부에 갇힌 장광선 장군을 빼냅니다.', 'add_manpower = 5000'),
         ('KOR_kang_shin_cheol_char', 'kang', '강신철을 홍천에서 빼낸다', '홍천의 기계화사단 사령부에 갇힌 강신철 장군을 빼냅니다. 그를 따르는 기계화 부대 일부도 함께 내려옵니다.', 'army_experience = 15'),
         ('KOR_lee_jin_woo_char', 'lee', '이진우를 기갑여단에서 빼낸다', '기갑여단 사령부에 갇힌 이진우 장군을 빼냅니다.', 'add_manpower = 3000 army_experience = 5')]
+# 안준석과 이두희는 조언관도 맡아서 위원회용 인물로 바꿔 들인다 (tools/ljh_adv, 사용자 19시 49분). 그래서 여기서는 뺀다.
 TO_ROK = ['KOR_kim_do_gyun_char', 'KOR_kang_Ho_pill_char', 'KOR_jeon_dong_jin_char', 'KOR_park_jeong_hwan_char',
-          'KOR_an_jun_suck_char', 'KOR_eom_yong_jin_char', 'KOR_lee_doo_hee_char', 'KOR_lee_gu_jun_char',
+          'KOR_eom_yong_jin_char', 'KOR_lee_gu_jun_char',
           'KOR_jung_jin_pal_char']
 _cw = open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', encoding='utf-8').read()
 import re as _re
 _cw = _re.sub(r'\t\tif = \{ limit = \{ has_character = KOR_\w+ \} (KOR_\w+ = \{ set_nationality = ROK \}|retire_character = KOR_\w+) \}\n', '', _cw)
+_cw = _re.sub(r'\t\tif = \{ limit = \{ has_character = KOR_\w+ \} retire_character = KOR_\w+ \} ROK = \{ recruit_character = ROK_TFRKPHN_\w+ \}\n', '', _cw)
 if 'set_nationality = ROK' not in _cw:
     mv = ''.join(f'\t\tif = {{ limit = {{ has_character = {c} }} {c} = {{ set_nationality = ROK }} }}\n' for c in TO_ROK)
     # 박재열은 유신회에 끌려가 숙청, 김현태는 한강 다리에서 전사 (사용자 "박재열과 김현태는 그럼 숙청이나 전사한걸로", 7472 글)
     mv += ''.join(f'\t\tif = {{ limit = {{ has_character = {c} }} retire_character = {c} }}\n' for c in DEAD)
     mv += ''.join(f'\t\tif = {{ limit = {{ has_character = {c} }} {c} = {{ set_nationality = ROK }} }}\n' for c, *_ in HELD)
+    import subprocess as _sp2, sys as _sys2
+    _sp2.run([_sys2.executable, R + 'tools/ljh_adv/build.py'], check=True, stdout=_sp2.DEVNULL)
+    mv += open(R + 'tools/ljh_adv/eff.txt', encoding='utf-8').read()	# 위원회 군 조언관 여섯
     i = _cw.rindex('\t}\n}\n')
     _cw = _cw[:i] + mv + _cw[i:]
     open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', 'w', encoding='utf-8', newline='\n').write(_cw)

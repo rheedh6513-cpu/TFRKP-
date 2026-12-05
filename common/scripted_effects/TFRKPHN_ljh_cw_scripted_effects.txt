@@ -58,9 +58,7 @@ TFRKPHN_ljh_cw_start = {
 		if = { limit = { has_character = KOR_kang_Ho_pill_char } KOR_kang_Ho_pill_char = { set_nationality = ROK } }
 		if = { limit = { has_character = KOR_jeon_dong_jin_char } KOR_jeon_dong_jin_char = { set_nationality = ROK } }
 		if = { limit = { has_character = KOR_park_jeong_hwan_char } KOR_park_jeong_hwan_char = { set_nationality = ROK } }
-		if = { limit = { has_character = KOR_an_jun_suck_char } KOR_an_jun_suck_char = { set_nationality = ROK } }
 		if = { limit = { has_character = KOR_eom_yong_jin_char } KOR_eom_yong_jin_char = { set_nationality = ROK } }
-		if = { limit = { has_character = KOR_lee_doo_hee_char } KOR_lee_doo_hee_char = { set_nationality = ROK } }
 		if = { limit = { has_character = KOR_lee_gu_jun_char } KOR_lee_gu_jun_char = { set_nationality = ROK } }
 		if = { limit = { has_character = KOR_jung_jin_pal_char } KOR_jung_jin_pal_char = { set_nationality = ROK } }
 		if = { limit = { has_character = KOR_park_jae_yeol_char } retire_character = KOR_park_jae_yeol_char }
@@ -70,6 +68,12 @@ TFRKPHN_ljh_cw_start = {
 		if = { limit = { has_character = KOR_chang_kwang_sun_char } KOR_chang_kwang_sun_char = { set_nationality = ROK } }
 		if = { limit = { has_character = KOR_kang_shin_cheol_char } KOR_kang_shin_cheol_char = { set_nationality = ROK } }
 		if = { limit = { has_character = KOR_lee_jin_woo_char } KOR_lee_jin_woo_char = { set_nationality = ROK } }
+		if = { limit = { has_character = KOR_an_jun_suck_char } retire_character = KOR_an_jun_suck_char } ROK = { recruit_character = ROK_TFRKPHN_an_jun_suck }
+		if = { limit = { has_character = KOR_lee_doo_hee_char } retire_character = KOR_lee_doo_hee_char } ROK = { recruit_character = ROK_TFRKPHN_lee_doo_hee }
+		if = { limit = { has_character = KOR_sin_hee_heun_char } retire_character = KOR_sin_hee_heun_char } ROK = { recruit_character = ROK_TFRKPHN_sin_hee_heun }
+		if = { limit = { has_character = KOR_lee_jong_ho_char } retire_character = KOR_lee_jong_ho_char } ROK = { recruit_character = ROK_TFRKPHN_lee_jong_ho }
+		if = { limit = { has_character = KOR_jung_sanghwa_char } retire_character = KOR_jung_sanghwa_char } ROK = { recruit_character = ROK_TFRKPHN_jung_sanghwa }
+		if = { limit = { has_character = KOR_park_giwan_char } retire_character = KOR_park_giwan_char } ROK = { recruit_character = ROK_TFRKPHN_park_giwan }
 		country_event = { id = tfrkphn.7493 days = 3 }
 	}
 }

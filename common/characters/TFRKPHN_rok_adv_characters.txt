@@ -1,0 +1,43 @@
+# [안내] 위원회(ROK) 군 조언관. 본편 인물을 위원회용으로 다시 적은 것. tools/ljh_adv/build.py 가 만든다.
+characters = {
+	ROK_TFRKPHN_an_jun_suck = {
+		name = KOR_an_jun_suck_char
+		portraits = { army = { small = GFX_portrait_KOR_an_jun_suck_char_army_small large = GFX_portrait_KOR_an_jun_suck_char_army_large } }
+		advisor = { desc = KOR_an_jun_suck_char_desc slot = army_chief idea_token = ROK_TFRKPHN_an_jun_suck_army_chief ledger = army
+			allowed = { original_tag = ROK } traits = { army_logistics_1 } cost = 100 ai_will_do = { factor = 1 } }
+		field_marshal = { desc = KOR_an_jun_suck_char_desc traits = { infantry_officer organizer unyielding_defender } skill = 3 attack_skill = 2 defense_skill = 3 planning_skill = 5 logistics_skill = 2 }
+	}
+	ROK_TFRKPHN_lee_doo_hee = {
+		name = KOR_lee_doo_hee_char
+		portraits = { army = { small = GFX_portrait_KOR_lee_doo_hee_char_army_small large = GFX_portrait_KOR_lee_doo_hee_char_army_large } }
+		advisor = { desc = KOR_lee_doo_hee_char_desc slot = army_chief idea_token = ROK_TFRKPHN_lee_doo_hee_army_chief ledger = army
+			allowed = { original_tag = ROK } traits = { army_chief_maneuver_1 } cost = 100 ai_will_do = { factor = 1 } }
+		corps_commander = { desc = KOR_lee_doo_hee_char_desc traits = { panzer_leader skilled_staffer bearer_of_artillery } skill = 3 attack_skill = 3 defense_skill = 4 planning_skill = 4 logistics_skill = 3 }
+	}
+	ROK_TFRKPHN_sin_hee_heun = {
+		name = KOR_sin_hee_heun_char
+		portraits = { army = { small = GFX_portrait_KOR_sin_hee_heun_char_army_small large = GFX_portrait_KOR_sin_hee_heun_char_army_large } }
+		advisor = { desc = KOR_sin_hee_heun_char_desc slot = high_command idea_token = ROK_TFRKPHN_sin_hee_heun_high_command ledger = army
+			allowed = { original_tag = ROK } traits = { army_regrouping_1 } cost = 100 ai_will_do = { factor = 1 } }
+		corps_commander = { desc = KOR_sin_hee_heun_char_desc traits = { organizer inspirational_leader organisational_leader trait_reckless } skill = 3 attack_skill = 3 defense_skill = 5 planning_skill = 3 logistics_skill = 4 }
+	}
+	ROK_TFRKPHN_lee_jong_ho = {
+		name = KOR_lee_jong_ho_char
+		portraits = { army = { small = GFX_portrait_KOR_lee_jong_ho_char_army_small large = GFX_portrait_KOR_lee_jong_ho_char_army_large } }
+		advisor = { desc = KOR_lee_jong_ho_char_desc slot = navy_chief idea_token = ROK_TFRKPHN_lee_jong_ho_navy_chief ledger = navy
+			allowed = { original_tag = ROK } traits = { navy_submarine_2 } cost = 100 ai_will_do = { factor = 1 } }
+		navy_leader = { desc = KOR_lee_jong_ho_char_desc traits = { seawolf spotter } skill = 3 attack_skill = 3 defense_skill = 3 maneuvering_skill = 4 coordination_skill = 2 }
+	}
+	ROK_TFRKPHN_jung_sanghwa = {
+		name = KOR_jung_sanghwa_char
+		portraits = { army = { small = GFX_portrait_KOR_jung_sanghwa_army_small } }
+		advisor = { desc = KOR_jung_sanghwa_char_desc slot = air_chief idea_token = ROK_TFRKPHN_jung_sanghwa_air_chief ledger = air
+			allowed = { original_tag = ROK } traits = { air_chief_reform_1 } cost = 100 ai_will_do = { factor = 1 } }
+	}
+	ROK_TFRKPHN_park_giwan = {
+		name = KOR_park_giwan_char
+		portraits = { army = { small = GFX_portrait_KOR_park_giwan_army_small } }
+		advisor = { desc = KOR_park_giwan_char_desc slot = high_command idea_token = ROK_TFRKPHN_park_giwan_high_command ledger = air
+			allowed = { original_tag = ROK } traits = { air_air_superiority_1 } cost = 100 ai_will_do = { factor = 1 } }
+	}
+}
