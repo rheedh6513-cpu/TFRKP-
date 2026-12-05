@@ -131,8 +131,11 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_nak_b01_04 focus = TFRKPHN_nak_b01_05 focus = TFRKPHN_nak_b01_06 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			# 용길들이기 (nak_tree2.py)
-			add_political_power = 25
+			# 용길들이기: 중국과 일본을 중재해 보지만 실패 (사용자 2026-12-05 21시 39분)
+			add_war_support = 0.05
+			add_stability = -0.02
+			custom_effect_tooltip = TFRKPHN_nak_gov_sub5_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = -5 } TFRKPHN_nak_ms_refresh = yes }
 		}
 	}
 
