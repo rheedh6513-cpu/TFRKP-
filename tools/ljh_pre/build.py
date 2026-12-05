@@ -292,7 +292,7 @@ D += '}\n'
 open(R + 'common/decisions/TFRKPHN_ljh_nec_decisions.txt', 'w', encoding='utf-8', newline='\n').write(D)
 open(R + 'common/decisions/categories/TFRKPHN_ljh_nec_category.txt', 'w', encoding='utf-8', newline='\n').write(HDR +
     'TFRKPHN_ljh_nec_category = {\n\ticon = generic_political_actions\n\tpriority = 232\n\tallowed = { original_tag = KOR }\n\tvisible = { has_country_flag = TFRKPHN_ljh_nec_rule }\n}\n'
-    'TFRKPHN_ljh_standoff_category = {\n\ticon = generic_military\n\tpriority = 233\n\tallowed = { original_tag = KOR }\n\tvisible = { has_country_flag = TFRKPHN_ljh_standoff }\n}\n')
+    'TFRKPHN_ljh_standoff_category = {\n\ticon = generic_military\n\tpriority = 233\n\tscripted_gui = TFRKPHN_ljh_front_gui\n\tvisible_when_empty = yes\n\tallowed = { original_tag = KOR }\n\tvisible = { has_country_flag = TFRKPHN_ljh_standoff }\n}\n')
 dm = open(R + 'common/dynamic_modifiers/TFRKPHN_ljh_cw_dynamic_modifiers.txt', encoding='utf-8').read()
 if 'TFRKPHN_ljh_rail' not in dm:
     dm += 'TFRKPHN_ljh_rail = {\n\ticon = GFX_idea_TFRKP_placehold_idea\n\tattrition = -0.1\n\tsupply_consumption_factor = -0.1\n}\n'
@@ -377,7 +377,7 @@ D2 += dec2('TFRKPHN_ljh_ns_units', 75, 'KOR = { transfer_units_fraction = { targ
 D2 += '}\n'
 open(R + 'common/decisions/TFRKPHN_ljh_nec_so_decisions.txt', 'w', encoding='utf-8', newline='\n').write(D2)
 open(R + 'common/decisions/categories/TFRKPHN_ljh_nec_so_category.txt', 'w', encoding='utf-8', newline='\n').write(HDR +
-    'TFRKPHN_ljh_nec_so_category = {\n\ticon = generic_military\n\tpriority = 233\n\tallowed = { original_tag = ROK }\n\tvisible = { has_global_flag = TFRKPHN_ljh_play_nec country_exists = KOR KOR = { has_country_flag = TFRKPHN_ljh_standoff } }\n}\n')
+    'TFRKPHN_ljh_nec_so_category = {\n\ticon = generic_military\n\tpriority = 233\n\tscripted_gui = TFRKPHN_ljh_front_gui\n\tvisible_when_empty = yes\n\tallowed = { original_tag = ROK }\n\tvisible = { has_global_flag = TFRKPHN_ljh_play_nec country_exists = KOR KOR = { has_country_flag = TFRKPHN_ljh_standoff } }\n}\n')
 NM2 = {'TFRKPHN_ljh_ns_eadi': 'EADI에 지원을 요청한다', 'TFRKPHN_ljh_ns_mob': '수도권 총동원령', 'TFRKPHN_ljh_ns_yusin': '유신회에 돌격 부대를 맡긴다', 'TFRKPHN_ljh_ns_shake': '부산을 흔든다', 'TFRKPHN_ljh_ns_units': '한강 이남 부대를 끌어온다'}
 L2 = [' TFRKPHN_ljh_nec_so_category:0 "마흔닷새 (위원회)"',
       ' TFRKPHN_ljh_nec_so_category_desc:0 "나라가 둘로 갈라졌습니다. 우리는 서울의 국가비상위원회이고, 동아시아 방위조약에 들었습니다. 부산의 반동 장성들은 태평양방위조약기구에 매달렸습니다. §R마흔닷새가 지나면 선전포고를 하고 대아대전이 터집니다.§!"',
