@@ -33,6 +33,8 @@ TFRKPHN_ljh_cw_start = {
 		1041 = { if = { limit = { is_owned_by = KOR } ROK = { transfer_state = 1041 } } }
 		871 = { if = { limit = { is_owned_by = KOR } ROK = { transfer_state = 871 } } }	# 강원도 위원회 (사용자 2시 2분)
 		transfer_units_fraction = { target = ROK size = 0.4 stockpile_ratio = 0.4 army_ratio = 0.4 navy_ratio = 0.2 air_ratio = 0.4 }	# 사단 60:40, 해군 80:20 (장성과 주요 해군 기지는 대한민국 쪽, 사용자 2시 10분)
+		if = { limit = { has_country_flag = TFRKPHN_nec_officers } transfer_units_fraction = { target = ROK size = 0.05 army_ratio = 0.05 } }	# 위원회 중점 「위관에서 영관으로」
+		if = { limit = { has_country_flag = TFRKPHN_nec_yusin_up } transfer_units_fraction = { target = ROK size = 0.05 army_ratio = 0.05 } }	# 위원회 중점 「청년 장교들」
 		ROK = {
 			inherit_technology = KOR
 			set_politics = { ruling_party = totalitarian_socialist elections_allowed = no }

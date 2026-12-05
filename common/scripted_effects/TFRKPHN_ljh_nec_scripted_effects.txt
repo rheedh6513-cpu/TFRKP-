@@ -6,7 +6,8 @@ TFRKPHN_ljh_nec_rule = {
 	set_popularities = { totalitarian_socialist = 45 nationalist = 20 social_liberal = 15 conservative = 10 social_democrat = 10 }
 	if = { limit = { NOT = { has_character = kor_kwon_young_ghil } } recruit_character = kor_kwon_young_ghil }
 	kor_kwon_young_ghil = { add_country_leader_role = { country_leader = { ideology = jacobinism expire = "2070.1.1" } promote_leader = yes } }	# 본편 민노당 지도자 (사용자 1시 36분)
-	country_event = { id = tfrkphn.7471 days = 150 }
+	load_focus_tree = { tree = TFRKPHN_nec_tree keep_completed = no }	# 위원회 중점 트리 (tools/nec_tree/build.py). 7471 은 마지막 중점이나 2028.4.25 에 (사용자 2026-12-05 "28중반으로해")
+	mark_focus_tree_layout_dirty = yes
 }
 TFRKPHN_ljh_gaw_start = {
 	if = { limit = { NOT = { has_global_flag = TFRKP_GAW_is_started_flag } }

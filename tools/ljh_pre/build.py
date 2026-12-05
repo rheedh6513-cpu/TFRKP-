@@ -167,6 +167,8 @@ CW = ('# [안내] 이정현 이야기 앞 이야기의 내전. 위원회는 전�
       '\t\t1041 = { if = { limit = { is_owned_by = KOR } ROK = { transfer_state = 1041 } } }\n'
       '\t\t871 = { if = { limit = { is_owned_by = KOR } ROK = { transfer_state = 871 } } }\t# 강원도 위원회 (사용자 2시 2분)\n'
       '\t\ttransfer_units_fraction = { target = ROK size = 0.4 stockpile_ratio = 0.4 army_ratio = 0.4 navy_ratio = 0.2 air_ratio = 0.4 }\t# 사단 60:40, 해군 80:20 (장성과 주요 해군 기지는 대한민국 쪽, 사용자 2시 10분)\n'
+      '\t\tif = { limit = { has_country_flag = TFRKPHN_nec_officers } transfer_units_fraction = { target = ROK size = 0.05 army_ratio = 0.05 } }\t# 위원회 중점 「위관에서 영관으로」\n'
+      '\t\tif = { limit = { has_country_flag = TFRKPHN_nec_yusin_up } transfer_units_fraction = { target = ROK size = 0.05 army_ratio = 0.05 } }\t# 위원회 중점 「청년 장교들」\n'
       '\t\tROK = {\n'
       '\t\t\tinherit_technology = KOR\n'
       '\t\t\tset_politics = { ruling_party = totalitarian_socialist elections_allowed = no }\n'
@@ -230,7 +232,8 @@ NEC = ('# [안내] 위원회 정권과 마흔닷새. tools/ljh_pre/build.py 가 
        '\tset_popularities = { totalitarian_socialist = 45 nationalist = 20 social_liberal = 15 conservative = 10 social_democrat = 10 }\n'
        '\tif = { limit = { NOT = { has_character = kor_kwon_young_ghil } } recruit_character = kor_kwon_young_ghil }\n'
        '\tkor_kwon_young_ghil = { add_country_leader_role = { country_leader = { ideology = jacobinism expire = "2070.1.1" } promote_leader = yes } }\t# 본편 민노당 지도자 (사용자 1시 36분)\n'
-       '\tcountry_event = { id = tfrkphn.7471 days = 150 }\n'
+       '\tload_focus_tree = { tree = TFRKPHN_nec_tree keep_completed = no }\t# 위원회 중점 트리 (tools/nec_tree/build.py). 7471 은 마지막 중점이나 2028.4.25 에 (사용자 2026-12-05 "28중반으로해")\n'
+       '\tmark_focus_tree_layout_dirty = yes\n'
        '}\n'
        'TFRKPHN_ljh_gaw_start = {\n'
        '\tif = { limit = { NOT = { has_global_flag = TFRKP_GAW_is_started_flag } }\n'
@@ -275,7 +278,7 @@ D = HDR + 'TFRKPHN_ljh_nec_category = {\n'
 D += dec('TFRKPHN_ljh_nec_chaebol', 50, 'set_temp_variable = { income_var_temp = 30 } add_income_with_inflation = yes add_stability = -0.05', '재벌 그룹의 자산을 위원회가 몰수합니다.\\n유동성 §G+30§!, 안정도 §R-5%§!')
 D += dec('TFRKPHN_ljh_nec_media', 30, 'add_war_support = 0.05 add_stability = 0.03', '방송사마다 위원회 감독관이 앉습니다.\\n전쟁 지지도 §G+5%§!, 안정도 §G+3%§!')
 D += dec('TFRKPHN_ljh_nec_yusin', 40, 'add_manpower = -10000 army_experience = 30', '유신회 청년 장교들에게 부대를 맡깁니다.\\n인력 §R-10000§!, 육군 경험치 §G+30§!')
-D += dec('TFRKPHN_ljh_nec_list', 50, 'country_event = { id = tfrkphn.7471 days = 14 }', '§R두 번째 명단을 계룡으로 보냅니다.§!\\n14일 뒤 장성들이 들고일어나고 나라가 둘로 갈라집니다.')
+D += dec('TFRKPHN_ljh_nec_list', 50, 'country_event = { id = tfrkphn.7471 days = 14 }', '§R두 번째 명단을 계룡으로 보냅니다.§!\\n14일 뒤 장성들이 들고일어나고 나라가 둘로 갈라집니다.', 'always = no')	# 중점 「두 번째 명단」으로 옮겨 숨김 (tools/nec_tree)
 D += '}\nTFRKPHN_ljh_standoff_category = {\n'
 D += ('\tTFRKPHN_ljh_standoff_m = {\n\t\ticon = generic_military\n\t\tallowed = { original_tag = KOR }\n\t\tactivation = { always = no }\n\t\tis_good = no\n\t\tdays_mission_timeout = 45\n'
       '\t\tavailable = { always = no }\n\t\ttimeout_effect = { custom_effect_tooltip = TFRKPHN_ljh_standoff_end_tt hidden_effect = { country_event = { id = tfrkphn.7483 } } }\n\t}\n')
