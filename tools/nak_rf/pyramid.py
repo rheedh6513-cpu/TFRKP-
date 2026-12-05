@@ -15,13 +15,13 @@ FB = '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
 f = ImageFont.truetype(FB, 15, index=1)
 NAMES = ['범국민특별위원회', '소득과 돌봄', '노동과 의료', '주거와 교육']
 FW, FH = 500, 230
-N = 13	# 누른 결정 0~12개 (단계마다 셋, 사용자 21시 28분 "누를수록 피라미드 색이 들어오는")
+N = 21	# 누른 결정 0~12개 (단계마다 셋, 사용자 21시 28분 "누를수록 피라미드 색이 들어오는")
 strip = Image.new('RGBA', (FW * N, FH), (0, 0, 0, 0))
 for k in range(N):
     rgb = grey.copy(); a = alpha.copy()
     for i in range(4):
-        y0, y1 = BANDS[i]; part = min(max(k - 3 * i, 0), 3)
-        cut = round(y1 - (y1 - y0) * part / 3)	# 칸 아래에서부터 위로
+        y0, y1 = BANDS[i]; part = min(max(k - 5 * i, 0), 5)
+        cut = round(y1 - (y1 - y0) * part / 5)	# 칸 아래에서부터 위로
         rgb[cut:y1] = src[cut:y1]; a[y0:cut] *= 0.6
     im = Image.fromarray(np.dstack([rgb, a * 255]).clip(0, 255).astype('uint8'), 'RGBA')
     s = 220 / H0; im = im.resize((round(W0 * s), 220), Image.LANCZOS)
@@ -29,17 +29,17 @@ for k in range(N):
     d = ImageDraw.Draw(fr)
     for i in range(4):
         y0, y1 = BANDS[i]; cy = 5 + (y0 + y1) / 2 * s
-        part = min(max(k - 3 * i, 0), 3); done = part == 3
-        d.text((318, cy), f'{i + 1}  {NAMES[i]}  {part}/3', font=f, fill=(150, 230, 160, 255) if done else (170, 170, 170, 255), anchor='lm')
+        part = min(max(k - 5 * i, 0), 5); done = part == 5
+        d.text((318, cy), f'{i + 1}  {NAMES[i]}  {part}/5', font=f, fill=(150, 230, 160, 255) if done else (170, 170, 170, 255), anchor='lm')
         x1 = 6 + W0 * s * (0.5 + 0.5 * (y1 / H0)) - 10
         d.line((min(x1, 310), cy, 312, cy), fill=(120, 120, 120, 160), width=1)
     strip.alpha_composite(fr, (FW * k, 0))
 os.makedirs(R + 'gfx/interface/TFRKPHN_nak', exist_ok=True)
 strip.save(R + 'gfx/interface/TFRKPHN_nak/TFRKPHN_nak_rf_pyramid.png')
-open(R + 'interface/TFRKPHN_nak_rf.gfx', 'w', encoding='utf-8', newline='\r\n').write('# [안내] tools/nak_rf/pyramid.py 가 만든다.\nspriteTypes = {\n\tspriteType = { name = "GFX_TFRKPHN_nak_rf_pyramid" texturefile = "gfx/interface/TFRKPHN_nak/TFRKPHN_nak_rf_pyramid.png" noOfFrames = 13 }\n}\n')
+open(R + 'interface/TFRKPHN_nak_rf.gfx', 'w', encoding='utf-8', newline='\r\n').write('# [안내] tools/nak_rf/pyramid.py 가 만든다.\nspriteTypes = {\n\tspriteType = { name = "GFX_TFRKPHN_nak_rf_pyramid" texturefile = "gfx/interface/TFRKPHN_nak/TFRKPHN_nak_rf_pyramid.png" noOfFrames = 21 }\n}\n')
 open(R + 'interface/TFRKPHN_nak_rf.gui', 'w', encoding='utf-8', newline='\r\n').write('# [안내] 국민생활기준 2030 피라미드. tools/nak_rf/pyramid.py 가 만든다.\nguiTypes = {\n\tcontainerWindowType = {\n\t\tname = "TFRKPHN_nak_rf_container"\n\t\tsize = { width = 100% height = 236 }\n\t\ticonType = { name = "TFRKPHN_nak_rf_pyramid" position = { x = 0 y = 2 } spriteType = "GFX_TFRKPHN_nak_rf_pyramid" alwaystransparent = yes }\n\t}\n}\n')
 open(R + 'common/scripted_guis/TFRKPHN_nak_rf_scripted_guis.txt', 'w', encoding='utf-8', newline='\r\n').write('# [안내] tools/nak_rf/pyramid.py 가 만든다. 칸 = 누른 결정 수 + 1.\nscripted_gui = {\n\tTFRKPHN_nak_rf_gui = {\n\t\tcontext_type = decision_category\n\t\twindow_name = "TFRKPHN_nak_rf_container"\n\t\tproperties = {\n\t\t\tTFRKPHN_nak_rf_pyramid = { frame = TFRKPHN_nak_rf_f }\n\t\t}\n\t}\n}\n')
 prev = Image.new('RGBA', (FW * 2, FH * 3), (40, 36, 30, 255))
-for j, k in enumerate((0, 2, 4, 7, 10, 12)): prev.alpha_composite(strip.crop((FW * k, 0, FW * (k + 1), FH)), (FW * (j % 2), FH * (j // 2)))
+for j, k in enumerate((0, 3, 5, 12, 17, 20)): prev.alpha_composite(strip.crop((FW * k, 0, FW * (k + 1), FH)), (FW * (j % 2), FH * (j // 2)))
 prev.save('/tmp/claude-0/-home-claude/055f542b-8f03-5118-8c48-a2ad76f47cfc/scratchpad/naktree/pyr.png')
 print('ok')

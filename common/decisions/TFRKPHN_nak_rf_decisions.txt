@@ -8,7 +8,7 @@ TFRKPHN_nak_rf_category = {
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_nak_gov_add2_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 2 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s1 = 1 } }
-			if = { limit = { check_variable = { TFRKPHN_nak_rf_s1 > 2.5 } }
+			if = { limit = { check_variable = { TFRKPHN_nak_rf_s1 > 4.5 } }
 				custom_effect_tooltip = TFRKPHN_nak_rf_stage1_tt
 				set_variable = { TFRKPHN_nak_rf = 1 }
 				custom_effect_tooltip = TFRKPHN_nak_gov_add5_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 5 } TFRKPHN_nak_ms_refresh = yes }
@@ -24,7 +24,7 @@ TFRKPHN_nak_rf_category = {
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_nak_gov_add2_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 2 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s1 = 1 } }
-			if = { limit = { check_variable = { TFRKPHN_nak_rf_s1 > 2.5 } }
+			if = { limit = { check_variable = { TFRKPHN_nak_rf_s1 > 4.5 } }
 				custom_effect_tooltip = TFRKPHN_nak_rf_stage1_tt
 				set_variable = { TFRKPHN_nak_rf = 1 }
 				custom_effect_tooltip = TFRKPHN_nak_gov_add5_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 5 } TFRKPHN_nak_ms_refresh = yes }
@@ -40,7 +40,39 @@ TFRKPHN_nak_rf_category = {
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_nak_gov_add2_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 2 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s1 = 1 } }
-			if = { limit = { check_variable = { TFRKPHN_nak_rf_s1 > 2.5 } }
+			if = { limit = { check_variable = { TFRKPHN_nak_rf_s1 > 4.5 } }
+				custom_effect_tooltip = TFRKPHN_nak_rf_stage1_tt
+				set_variable = { TFRKPHN_nak_rf = 1 }
+				custom_effect_tooltip = TFRKPHN_nak_gov_add5_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 5 } TFRKPHN_nak_ms_refresh = yes }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+	TFRKPHN_nak_rf_1_4 = {
+		icon = GFX_decision_generic_welfare
+		cost = 50
+		fire_only_once = yes
+		visible = { check_variable = { TFRKPHN_nak_rf > -0.5 } }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_nak_gov_add2_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 2 } TFRKPHN_nak_ms_refresh = yes }
+			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s1 = 1 } }
+			if = { limit = { check_variable = { TFRKPHN_nak_rf_s1 > 4.5 } }
+				custom_effect_tooltip = TFRKPHN_nak_rf_stage1_tt
+				set_variable = { TFRKPHN_nak_rf = 1 }
+				custom_effect_tooltip = TFRKPHN_nak_gov_add5_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 5 } TFRKPHN_nak_ms_refresh = yes }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+	TFRKPHN_nak_rf_1_5 = {
+		icon = GFX_decision_generic_welfare
+		cost = 50
+		fire_only_once = yes
+		visible = { check_variable = { TFRKPHN_nak_rf > -0.5 } }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_nak_gov_add2_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 2 } TFRKPHN_nak_ms_refresh = yes }
+			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s1 = 1 } }
+			if = { limit = { check_variable = { TFRKPHN_nak_rf_s1 > 4.5 } }
 				custom_effect_tooltip = TFRKPHN_nak_rf_stage1_tt
 				set_variable = { TFRKPHN_nak_rf = 1 }
 				custom_effect_tooltip = TFRKPHN_nak_gov_add5_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 5 } TFRKPHN_nak_ms_refresh = yes }
@@ -54,9 +86,9 @@ TFRKPHN_nak_rf_category = {
 		fire_only_once = yes
 		visible = { check_variable = { TFRKPHN_nak_rf > 0.5 } }
 		complete_effect = {
-			custom_effect_tooltip = TFRKPHN_nak_ms_add4_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 4 } TFRKPHN_nak_ms_refresh = yes }
+			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s2 = 1 } }
-			if = { limit = { check_variable = { TFRKPHN_nak_rf_s2 > 2.5 } }
+			if = { limit = { check_variable = { TFRKPHN_nak_rf_s2 > 4.5 } }
 				custom_effect_tooltip = TFRKPHN_nak_rf_stage2_tt
 				set_variable = { TFRKPHN_nak_rf = 2 }
 				add_stability = 0.03
@@ -70,9 +102,9 @@ TFRKPHN_nak_rf_category = {
 		fire_only_once = yes
 		visible = { check_variable = { TFRKPHN_nak_rf > 0.5 } }
 		complete_effect = {
-			custom_effect_tooltip = TFRKPHN_nak_ms_add4_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 4 } TFRKPHN_nak_ms_refresh = yes }
+			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s2 = 1 } }
-			if = { limit = { check_variable = { TFRKPHN_nak_rf_s2 > 2.5 } }
+			if = { limit = { check_variable = { TFRKPHN_nak_rf_s2 > 4.5 } }
 				custom_effect_tooltip = TFRKPHN_nak_rf_stage2_tt
 				set_variable = { TFRKPHN_nak_rf = 2 }
 				add_stability = 0.03
@@ -86,9 +118,41 @@ TFRKPHN_nak_rf_category = {
 		fire_only_once = yes
 		visible = { check_variable = { TFRKPHN_nak_rf > 0.5 } }
 		complete_effect = {
-			custom_effect_tooltip = TFRKPHN_nak_ms_add4_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 4 } TFRKPHN_nak_ms_refresh = yes }
+			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s2 = 1 } }
-			if = { limit = { check_variable = { TFRKPHN_nak_rf_s2 > 2.5 } }
+			if = { limit = { check_variable = { TFRKPHN_nak_rf_s2 > 4.5 } }
+				custom_effect_tooltip = TFRKPHN_nak_rf_stage2_tt
+				set_variable = { TFRKPHN_nak_rf = 2 }
+				add_stability = 0.03
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+	TFRKPHN_nak_rf_2_4 = {
+		icon = GFX_decision_generic_welfare
+		cost = 50
+		fire_only_once = yes
+		visible = { check_variable = { TFRKPHN_nak_rf > 0.5 } }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
+			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s2 = 1 } }
+			if = { limit = { check_variable = { TFRKPHN_nak_rf_s2 > 4.5 } }
+				custom_effect_tooltip = TFRKPHN_nak_rf_stage2_tt
+				set_variable = { TFRKPHN_nak_rf = 2 }
+				add_stability = 0.03
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+	TFRKPHN_nak_rf_2_5 = {
+		icon = GFX_decision_generic_welfare
+		cost = 50
+		fire_only_once = yes
+		visible = { check_variable = { TFRKPHN_nak_rf > 0.5 } }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
+			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s2 = 1 } }
+			if = { limit = { check_variable = { TFRKPHN_nak_rf_s2 > 4.5 } }
 				custom_effect_tooltip = TFRKPHN_nak_rf_stage2_tt
 				set_variable = { TFRKPHN_nak_rf = 2 }
 				add_stability = 0.03
@@ -102,9 +166,9 @@ TFRKPHN_nak_rf_category = {
 		fire_only_once = yes
 		visible = { check_variable = { TFRKPHN_nak_rf > 1.5 } }
 		complete_effect = {
-			custom_effect_tooltip = TFRKPHN_nak_ms_add4_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 4 } TFRKPHN_nak_ms_refresh = yes }
+			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s3 = 1 } }
-			if = { limit = { check_variable = { TFRKPHN_nak_rf_s3 > 2.5 } }
+			if = { limit = { check_variable = { TFRKPHN_nak_rf_s3 > 4.5 } }
 				custom_effect_tooltip = TFRKPHN_nak_rf_stage3_tt
 				set_variable = { TFRKPHN_nak_rf = 3 }
 				add_stability = 0.03
@@ -118,9 +182,9 @@ TFRKPHN_nak_rf_category = {
 		fire_only_once = yes
 		visible = { check_variable = { TFRKPHN_nak_rf > 1.5 } }
 		complete_effect = {
-			add_manpower = 5000 custom_effect_tooltip = TFRKPHN_nak_ms_add4_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 4 } TFRKPHN_nak_ms_refresh = yes }
+			add_manpower = 5000 custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s3 = 1 } }
-			if = { limit = { check_variable = { TFRKPHN_nak_rf_s3 > 2.5 } }
+			if = { limit = { check_variable = { TFRKPHN_nak_rf_s3 > 4.5 } }
 				custom_effect_tooltip = TFRKPHN_nak_rf_stage3_tt
 				set_variable = { TFRKPHN_nak_rf = 3 }
 				add_stability = 0.03
@@ -134,9 +198,41 @@ TFRKPHN_nak_rf_category = {
 		fire_only_once = yes
 		visible = { check_variable = { TFRKPHN_nak_rf > 1.5 } }
 		complete_effect = {
-			custom_effect_tooltip = TFRKPHN_nak_ms_add4_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 4 } TFRKPHN_nak_ms_refresh = yes }
+			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s3 = 1 } }
-			if = { limit = { check_variable = { TFRKPHN_nak_rf_s3 > 2.5 } }
+			if = { limit = { check_variable = { TFRKPHN_nak_rf_s3 > 4.5 } }
+				custom_effect_tooltip = TFRKPHN_nak_rf_stage3_tt
+				set_variable = { TFRKPHN_nak_rf = 3 }
+				add_stability = 0.03
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+	TFRKPHN_nak_rf_3_4 = {
+		icon = GFX_decision_generic_welfare
+		cost = 50
+		fire_only_once = yes
+		visible = { check_variable = { TFRKPHN_nak_rf > 1.5 } }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
+			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s3 = 1 } }
+			if = { limit = { check_variable = { TFRKPHN_nak_rf_s3 > 4.5 } }
+				custom_effect_tooltip = TFRKPHN_nak_rf_stage3_tt
+				set_variable = { TFRKPHN_nak_rf = 3 }
+				add_stability = 0.03
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+	TFRKPHN_nak_rf_3_5 = {
+		icon = GFX_decision_generic_welfare
+		cost = 50
+		fire_only_once = yes
+		visible = { check_variable = { TFRKPHN_nak_rf > 1.5 } }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
+			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s3 = 1 } }
+			if = { limit = { check_variable = { TFRKPHN_nak_rf_s3 > 4.5 } }
 				custom_effect_tooltip = TFRKPHN_nak_rf_stage3_tt
 				set_variable = { TFRKPHN_nak_rf = 3 }
 				add_stability = 0.03
@@ -150,9 +246,9 @@ TFRKPHN_nak_rf_category = {
 		fire_only_once = yes
 		visible = { check_variable = { TFRKPHN_nak_rf > 2.5 } }
 		complete_effect = {
-			custom_effect_tooltip = TFRKPHN_nak_ms_add5_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 5 } TFRKPHN_nak_ms_refresh = yes }
+			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s4 = 1 } }
-			if = { limit = { check_variable = { TFRKPHN_nak_rf_s4 > 2.5 } }
+			if = { limit = { check_variable = { TFRKPHN_nak_rf_s4 > 4.5 } }
 				custom_effect_tooltip = TFRKPHN_nak_rf_stage4_tt
 				set_variable = { TFRKPHN_nak_rf = 4 }
 				add_ideas = TFRKPHN_nak_rf_done custom_effect_tooltip = TFRKPHN_nak_gov_add10_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 10 } TFRKPHN_nak_ms_refresh = yes }
@@ -166,9 +262,9 @@ TFRKPHN_nak_rf_category = {
 		fire_only_once = yes
 		visible = { check_variable = { TFRKPHN_nak_rf > 2.5 } }
 		complete_effect = {
-			custom_effect_tooltip = TFRKPHN_nak_ms_add5_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 5 } TFRKPHN_nak_ms_refresh = yes }
+			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s4 = 1 } }
-			if = { limit = { check_variable = { TFRKPHN_nak_rf_s4 > 2.5 } }
+			if = { limit = { check_variable = { TFRKPHN_nak_rf_s4 > 4.5 } }
 				custom_effect_tooltip = TFRKPHN_nak_rf_stage4_tt
 				set_variable = { TFRKPHN_nak_rf = 4 }
 				add_ideas = TFRKPHN_nak_rf_done custom_effect_tooltip = TFRKPHN_nak_gov_add10_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 10 } TFRKPHN_nak_ms_refresh = yes }
@@ -182,9 +278,41 @@ TFRKPHN_nak_rf_category = {
 		fire_only_once = yes
 		visible = { check_variable = { TFRKPHN_nak_rf > 2.5 } }
 		complete_effect = {
-			custom_effect_tooltip = TFRKPHN_nak_ms_add5_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 5 } TFRKPHN_nak_ms_refresh = yes }
+			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s4 = 1 } }
-			if = { limit = { check_variable = { TFRKPHN_nak_rf_s4 > 2.5 } }
+			if = { limit = { check_variable = { TFRKPHN_nak_rf_s4 > 4.5 } }
+				custom_effect_tooltip = TFRKPHN_nak_rf_stage4_tt
+				set_variable = { TFRKPHN_nak_rf = 4 }
+				add_ideas = TFRKPHN_nak_rf_done custom_effect_tooltip = TFRKPHN_nak_gov_add10_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 10 } TFRKPHN_nak_ms_refresh = yes }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+	TFRKPHN_nak_rf_4_4 = {
+		icon = GFX_decision_generic_welfare
+		cost = 50
+		fire_only_once = yes
+		visible = { check_variable = { TFRKPHN_nak_rf > 2.5 } }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
+			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s4 = 1 } }
+			if = { limit = { check_variable = { TFRKPHN_nak_rf_s4 > 4.5 } }
+				custom_effect_tooltip = TFRKPHN_nak_rf_stage4_tt
+				set_variable = { TFRKPHN_nak_rf = 4 }
+				add_ideas = TFRKPHN_nak_rf_done custom_effect_tooltip = TFRKPHN_nak_gov_add10_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 10 } TFRKPHN_nak_ms_refresh = yes }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+	TFRKPHN_nak_rf_4_5 = {
+		icon = GFX_decision_generic_welfare
+		cost = 50
+		fire_only_once = yes
+		visible = { check_variable = { TFRKPHN_nak_rf > 2.5 } }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
+			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s4 = 1 } }
+			if = { limit = { check_variable = { TFRKPHN_nak_rf_s4 > 4.5 } }
 				custom_effect_tooltip = TFRKPHN_nak_rf_stage4_tt
 				set_variable = { TFRKPHN_nak_rf = 4 }
 				add_ideas = TFRKPHN_nak_rf_done custom_effect_tooltip = TFRKPHN_nak_gov_add10_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 10 } TFRKPHN_nak_ms_refresh = yes }
