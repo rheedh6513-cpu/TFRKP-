@@ -813,3 +813,13 @@ open(R + 'common/scripted_localisation/TFRKPHN_ljh_hq_scripted_localisation.txt'
 _l = open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', encoding='utf-8-sig').read()
 if ' TFRKPHN_ljh_hq_daegu:0' not in _l:
     open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write(_l.rstrip('\n') + '\n TFRKPHN_ljh_hq_daegu:0 "대구"\n TFRKPHN_ljh_hq_cheonan:0 "천안"\n')
+
+# 위원회 대아대전 중점 「제2차 조국해방전쟁」 (tools/rok_gaw/build.py, 사용자 2026-12-05 20시 23분)
+import subprocess as _sp
+_sp.run(['python3', R + 'tools/rok_gaw/build.py'], check=True)
+_cw = open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', encoding='utf-8').read()
+if 'TFRKPHN_rok_gaw_tree' not in _cw:
+    _a = '\t\t\tcreate_country_leader = { name = KOR_lee_sang_hoon_char'
+    assert _a in _cw
+    _cw = _cw.replace(_a, '\t\t\tload_focus_tree = { tree = TFRKPHN_rok_gaw_tree keep_completed = no }\n' + _a, 1)
+    open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', 'w', encoding='utf-8', newline='\n').write(_cw)

@@ -43,6 +43,7 @@ TFRKPHN_ljh_cw_start = {
 			add_manpower = 40000
 			division_template = { name = "Yusinhoe Bobyeong Yeondae" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } } }
 			1041 = { create_unit = { division = "division_template = \"Yusinhoe Bobyeong Yeondae\" start_experience_factor = 0.4 start_equipment_factor = 0.8" owner = ROK count = 4 } }
+			load_focus_tree = { tree = TFRKPHN_rok_gaw_tree keep_completed = no }
 			create_country_leader = { name = KOR_lee_sang_hoon_char desc = KOR_lee_sang_hoon_char_desc picture = "gfx/leaders/KOR/KOR_lee_sang_hoon.png" expire = "2070.1.1" ideology = jucheism }
 			if = { limit = { country_exists = PRC PRC = { OR = { is_faction_leader = yes is_in_faction = no } } } PRC = { add_to_faction = ROK } set_country_flag = eadi_member }
 		}

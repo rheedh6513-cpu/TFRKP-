@@ -1,0 +1,112 @@
+# [안내] 위원회 결정 탭 「제2차 조국해방전쟁」. tools/rok_gaw/build.py 가 만든다. 본편 KOR_lee_reds_dprk 을 본떴다.
+TFRKPHN_rok_gaw_cat = {
+	TFRKPHN_rokd_ind = {
+		icon = GFX_decision_icon_KOR_lee_reds_army_dprk_descion_icon
+		cost = 40
+		ai_hint_pp_cost = 40
+		fire_only_once = yes
+		days_remove = 60
+		visible = { hidden_trigger = { has_country_flag = TFRKPHN_rok_gaw_dec } }
+		available = { owns_state = 1041 } highlight_states = { highlight_state_targets = { state = 1041 } } modifier = { civilian_factory_use = 1 } custom_cost_trigger = { has_army_experience > 10 } custom_cost_text = KOR_lee_reds_gaw_army_experience_cost_10 complete_effect = { army_experience = -10 }
+		remove_effect = { 1041 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+		ai_will_do = { factor = 1 modifier = { factor = 3 has_war = yes } }
+	}
+	TFRKPHN_rokd_kpa_eq = {
+		icon = GFX_decision_icon_KOR_lee_reds_army_dprk_descion_icon
+		cost = 35
+		ai_hint_pp_cost = 35
+		fire_only_once = yes
+		days_remove = 30
+		visible = { hidden_trigger = { has_country_flag = TFRKPHN_rok_gaw_dec } }
+		custom_cost_trigger = { has_army_experience > 10 } custom_cost_text = KOR_lee_reds_gaw_army_experience_cost_10 complete_effect = { army_experience = -10 }
+		remove_effect = { if = { limit = { country_exists = PRK } add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 20000 producer = PRK } add_equipment_to_stockpile = { type = light_mechanized_equipment_1 amount = 300 producer = PRK } } else = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 20000 producer = ROK } } }
+		ai_will_do = { factor = 1 modifier = { factor = 3 has_war = yes } }
+	}
+	TFRKPHN_rokd_stock = {
+		icon = GFX_decision_icon_KOR_lee_reds_army_dprk_descion_icon
+		cost = 40
+		ai_hint_pp_cost = 40
+		fire_only_once = yes
+		days_remove = 30
+		visible = { hidden_trigger = { has_country_flag = TFRKPHN_rok_gaw_dec } }
+		custom_cost_trigger = { has_army_experience > 10 } custom_cost_text = KOR_lee_reds_gaw_army_experience_cost_10 complete_effect = { army_experience = -10 }
+		remove_effect = { add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = ROK } add_equipment_to_stockpile = { type = spaa_equipment amount = 150 producer = ROK } add_equipment_to_stockpile = { type = light_mechanized_equipment_1 amount = 200 producer = ROK } }
+		ai_will_do = { factor = 1 modifier = { factor = 3 has_war = yes } }
+	}
+	TFRKPHN_rokd_redeploy = {
+		icon = GFX_decision_icon_KOR_lee_reds_army_dprk_descion_icon
+		cost = 35
+		ai_hint_pp_cost = 35
+		fire_only_once = yes
+		days_remove = 30
+		visible = { hidden_trigger = { has_country_flag = TFRKPHN_rok_gaw_dec } }
+		custom_cost_trigger = { command_power > 10 } custom_cost_text = KOR_lee_reds_gaw_command_power_cost_10 complete_effect = { add_command_power = -10 }
+		remove_effect = { add_war_support = 0.15 if = { limit = { country_exists = PRC } give_military_access = PRC } }
+		ai_will_do = { factor = 1 modifier = { factor = 3 has_war = yes } }
+	}
+	TFRKPHN_rokd_guards = {
+		icon = GFX_decision_icon_KOR_lee_reds_army_dprk_descion_icon
+		cost = 120
+		ai_hint_pp_cost = 120
+		fire_only_once = yes
+		days_remove = 70
+		visible = { hidden_trigger = { has_country_flag = TFRKPHN_rok_gaw_dec has_country_flag = TFRKPHN_rok_kpa_ok } }
+		custom_cost_trigger = { command_power > 25 } custom_cost_text = KOR_lee_reds_gaw_command_power_cost_25 complete_effect = { add_command_power = -25 }
+		remove_effect = { division_template = { name = "Guards Division" priority = 1 regiments = { motorized = { x = 0 y = 0 } motorized = { x = 0 y = 1 } motorized = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } infantry = { x = 1 y = 3 } light_mechanized = { x = 2 y = 0 } light_mechanized = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } spaa_company = { x = 0 y = 1 } logistics_company = { x = 0 y = 2 } apc_company = { x = 0 y = 3 } } } set_country_flag = TFRKPHN_rok_guards_ready }
+		ai_will_do = { factor = 1 modifier = { factor = 3 has_war = yes } }
+	}
+	TFRKPHN_rokd_kpa_105 = {
+		icon = GFX_decision_icon_KOR_lee_reds_army_dprk_descion_icon
+		cost = 50
+		ai_hint_pp_cost = 50
+		fire_only_once = yes
+		days_remove = 10
+		visible = { hidden_trigger = { has_country_flag = TFRKPHN_rok_gaw_dec has_country_flag = TFRKPHN_rok_guards_ready } }
+		available = { country_exists = PRK } custom_cost_trigger = { command_power > 25 } custom_cost_text = KOR_lee_reds_gaw_command_power_cost_25 complete_effect = { add_command_power = -25 }
+		remove_effect = { division_template = { name = "Ryu Kyong Su 105th Tank Division" priority = 1 regiments = { modern_armor = { x = 0 y = 0 } modern_armor = { x = 0 y = 1 } modern_armor = { x = 1 y = 0 } modern_armor = { x = 1 y = 1 } mechanized = { x = 2 y = 0 } mechanized = { x = 2 y = 1 } mechanized = { x = 2 y = 2 } modern_sp_artillery_brigade = { x = 3 y = 0 } } support = { engineer = { x = 0 y = 0 } logistics_company = { x = 0 y = 1 } armored_car_recon = { x = 0 y = 2 } } } capital_scope = { create_unit = { division = "name = \"Ryu Kyong Su 105th Tank Division\" division_template = \"Ryu Kyong Su 105th Tank Division\" start_manpower_factor = 0.5 start_experience_factor = 0.4 start_equipment_factor = 0.8" owner = ROK count = 1 } } }
+		ai_will_do = { factor = 1 modifier = { factor = 3 has_war = yes } }
+	}
+	TFRKPHN_rokd_kpa_2 = {
+		icon = GFX_decision_icon_KOR_lee_reds_army_dprk_descion_icon
+		cost = 50
+		ai_hint_pp_cost = 50
+		fire_only_once = yes
+		days_remove = 10
+		visible = { hidden_trigger = { has_country_flag = TFRKPHN_rok_gaw_dec has_country_flag = TFRKPHN_rok_guards_ready } }
+		available = { country_exists = PRK } custom_cost_trigger = { command_power > 25 } custom_cost_text = KOR_lee_reds_gaw_command_power_cost_25 complete_effect = { add_command_power = -25 }
+		remove_effect = { division_template = { name = "Kang Kon 2nd Infantry Division" priority = 1 regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } motorized = { x = 2 y = 0 } motorized = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } logistics_company = { x = 0 y = 2 } } } capital_scope = { create_unit = { division = "name = \"Kang Kon 2nd Infantry Division\" division_template = \"Kang Kon 2nd Infantry Division\" start_manpower_factor = 0.5 start_experience_factor = 0.4 start_equipment_factor = 0.8" owner = ROK count = 1 } } }
+		ai_will_do = { factor = 1 modifier = { factor = 3 has_war = yes } }
+	}
+	TFRKPHN_rokd_kpa_3 = {
+		icon = GFX_decision_icon_KOR_lee_reds_army_dprk_descion_icon
+		cost = 50
+		ai_hint_pp_cost = 50
+		fire_only_once = yes
+		days_remove = 10
+		visible = { hidden_trigger = { has_country_flag = TFRKPHN_rok_gaw_dec has_country_flag = TFRKPHN_rok_guards_ready } }
+		available = { country_exists = PRK } custom_cost_trigger = { command_power > 25 } custom_cost_text = KOR_lee_reds_gaw_command_power_cost_25 complete_effect = { add_command_power = -25 }
+		remove_effect = { division_template = { name = "Seoul 3rd Infantry Division" priority = 1 regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } motorized = { x = 2 y = 0 } motorized = { x = 2 y = 1 } } support = { engineer = { x = 0 y = 0 } artillery = { x = 0 y = 1 } logistics_company = { x = 0 y = 2 } } } capital_scope = { create_unit = { division = "name = \"Seoul 3rd Infantry Division\" division_template = \"Seoul 3rd Infantry Division\" start_manpower_factor = 0.5 start_experience_factor = 0.4 start_equipment_factor = 0.8" owner = ROK count = 1 } } }
+		ai_will_do = { factor = 1 modifier = { factor = 3 has_war = yes } }
+	}
+	TFRKPHN_rokd_vol = {
+		icon = GFX_decision_icon_KOR_lee_reds_army_dprk_descion_icon
+		cost = 50
+		ai_hint_pp_cost = 50
+		fire_only_once = yes
+		days_remove = 30
+		visible = { hidden_trigger = { has_country_flag = TFRKPHN_rok_gaw_dec } }
+		available = { country_exists = PRC } custom_cost_trigger = { command_power > 10 } custom_cost_text = KOR_lee_reds_gaw_command_power_cost_10 complete_effect = { add_command_power = -10 }
+		remove_effect = { division_template = { name = "Jaejung Dongpo Jiwonbyeong" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } } support = { artillery = { x = 0 y = 0 } } } capital_scope = { create_unit = { division = "division_template = \"Jaejung Dongpo Jiwonbyeong\" start_experience_factor = 0.2 start_equipment_factor = 0.8" owner = ROK count = 2 } } }
+		ai_will_do = { factor = 1 modifier = { factor = 3 has_war = yes } }
+	}
+	TFRKPHN_rokd_camp = {
+		icon = GFX_decision_icon_KOR_lee_reds_army_dprk_descion_icon
+		cost = 50
+		fire_only_once = no
+		days_remove = 120
+		days_re_enable = 120
+		visible = { hidden_trigger = { has_country_flag = TFRKPHN_rok_gaw_dec } }
+		modifier = { army_org_factor = 0.05 army_morale_factor = 0.1 planning_speed = 0.1 land_reinforce_rate = 0.02 }
+		ai_will_do = { factor = 1 modifier = { factor = 3 has_war = yes } }
+	}
+}

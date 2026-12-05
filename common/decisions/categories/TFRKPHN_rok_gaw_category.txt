@@ -1,0 +1,8 @@
+# [안내] tools/rok_gaw/build.py 가 만든다. 그림은 본편 「제2차 조국해방전쟁」.
+TFRKPHN_rok_gaw_cat = {
+	icon = GFX_decision_icon_KOR_lee_reds_dprk_category
+	priority = 232
+	visible_when_empty = yes
+	allowed = { original_tag = ROK }
+	visible = { has_country_flag = TFRKPHN_rok_gaw_dec }
+}

@@ -1,0 +1,22 @@
+# [안내] 위원회 대아대전 국민정신. tools/rok_gaw/build.py 가 만든다. 그림은 본편 「민족해방전쟁」.
+ideas = {
+	country = {
+		TFRKPHN_rok_nlw = {
+			picture = KOR_reds_national_liberation_war
+			allowed = { always = no }
+			targeted_modifier = { tag = KOR attack_bonus_against = 0.1 defense_bonus_against = 0.1 }
+			modifier = { war_support_factor = 0.1 army_core_defence_factor = 0.15 }
+		}
+		TFRKPHN_rok_nlw2 = {
+			picture = KOR_reds_national_liberation_war
+			allowed = { always = no }
+			targeted_modifier = { tag = KOR attack_bonus_against = 0.2 defense_bonus_against = 0.15 }
+			modifier = { war_support_factor = 0.15 army_core_defence_factor = 0.15 army_core_attack_factor = 0.1 }
+		}
+		TFRKPHN_rok_south = {
+			picture = generic_army_bonus
+			allowed = { always = no }
+			modifier = { army_attack_factor = 0.05 planning_speed = 0.2 }
+		}
+	}
+}
