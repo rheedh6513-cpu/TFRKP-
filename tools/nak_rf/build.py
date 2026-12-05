@@ -67,7 +67,7 @@ TFRKPHN_nak_rf_category = {
 BASE = {'stability_factor': 0.04, 'political_power_factor': 0.0, 'monthly_population': 0.05, 'production_speed_buildings_factor': 0.0, 'research_speed_factor': 0.0, 'consumer_goods_factor': 0.02}
 FIN = {'stability_factor': 0.15, 'political_power_factor': 0.15, 'monthly_population': 0.15, 'production_speed_buildings_factor': 0.10, 'research_speed_factor': 0.05, 'consumer_goods_factor': 0.02}
 VN = {'stability_factor': 'st', 'political_power_factor': 'pp', 'monthly_population': 'pop', 'production_speed_buildings_factor': 'bld', 'research_speed_factor': 'rs', 'consumer_goods_factor': 'cg'}
-W('common/dynamic_modifiers/TFRKPHN_nak_welfare_dynamic_modifiers.txt', '# [안내] 신복지. tools/nak_rf/build.py 가 만든다. 값은 TFRKPHN_nak_wf_refresh 가 정한다.\nTFRKPHN_nak_welfare_dyn = {\n\tenable = { always = yes }\n\ticon = GFX_idea_TFRKPHN_nak_welfare\n'
+W('common/dynamic_modifiers/TFRKPHN_nak_welfare_dynamic_modifiers.txt', '# [안내] 신복지. tools/nak_rf/build.py 가 만든다. 값은 TFRKPHN_nak_wf_refresh 가 정한다.\nTFRKPHN_nak_welfare_dyn = {\n\tenable = { always = yes }\n\ticon = GFX_idea_KOR_dpk_lead_pre_lee_idea\n'	# 국민정신 그림도 일단 임시 (사용자 22시 7분). 사진 그림은 GFX_idea_TFRKPHN_nak_welfare 로 만들어 둠
   + ''.join(f'\t{m} = TFRKPHN_nak_wf_{VN[m]}\n' for m in BASE) + '}\n')
 E = ['# [안내] 신복지 값: 기본 + (최종 - 기본) x 마친 결정 수 / 20. tools/nak_rf/build.py 가 만든다.', 'TFRKPHN_nak_wf_refresh = {',
      '\tset_temp_variable = { TFRKPHN_nak_wf_t = 0 }', '\tif = { limit = { has_variable = TFRKPHN_nak_rf_n } set_temp_variable = { TFRKPHN_nak_wf_t = TFRKPHN_nak_rf_n } }',
