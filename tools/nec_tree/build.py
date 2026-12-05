@@ -255,7 +255,7 @@ EV = {
  # 내전 중 이낙연은 사실상 세상을 떠났다는 것을 제3자 문재인의 말로 (사용자 14시 24분). 누가 어떻게 했는지는 쓰지 않는다 (우공 루트와 같은 잣대).
  # 문재인과 이낙연은 실존 인물: 지어낸 말은 따옴표 없이, 지어낸 죄 없음. 전쟁이 시작되고 60일 뒤 대한민국 쪽에.
  # 본편 korea.88 「운명」처럼 문재인의 속말로 (사용자 14시 25분 "KP 원본 문재인 노무현 운명이다 이벤트 식으로"). 그림도 korea.88 것.
- 7510: ('운명', 'GFX_report_event_kor_pic_3',
+ 7510: ('운명', 'GFX_TFRKPHN_nec_fate',	# 사용자 사진 (문재인과 이낙연, 2026-12-05 19시 26분), tools/nec_tree/src/fate.jpg
   '양산의 사저로 서울에서 옛 비서관이 내려왔다. 그는 마당의 감나무 아래에서 오래 망설이다 말을 꺼냈다. 이낙연의 집 대문을 지키던 경찰들이 전쟁이 터진 날 사라졌고, 사흘 뒤 이웃이 들어가 보았을 때 집은 비어 있었다고 했다. 서재 책상 위에는 원고 뭉치가 가지런히 놓여 있었고, 불은 켜져 있었다고 했다.\n\n'
   '찾을 필요 없다고 했다. 그 사람은 돌아오지 않는다.\n\n'
   '비서관이 돌아간 뒤, 그는 서랍 깊숙한 곳에서 사진 두 장을 꺼냈다. 한 장 속의 사내는 바보처럼 환히 웃고 있었고, 다른 한 장 속의 사내는 원고를 든 채 굳은 얼굴로 카메라를 보고 있었다.\n\n'
@@ -317,3 +317,7 @@ on_actions = {
 '''
 open(R + 'common/on_actions/TFRKPHN_nec_tree_on_actions.txt', 'w', encoding='utf-8', newline='\n').write(ON)
 print('ok', len(F), 'focuses')
+
+# 사건 그림 등록 (7510 운명: 사용자 사진을 500x250 으로 자르고 tools/event_filter.py 를 얹은 것)
+open(R + 'interface/TFRKPHN_nec_tree.gfx', 'w', encoding='utf-8', newline='\n').write(
+    'spriteTypes = {\n\tspriteType = {\n\t\tname = "GFX_TFRKPHN_nec_fate"\n\t\ttexturefile = "gfx/event_pictures/TFRKPHN_nec_fate.png"\n\t}\n}\n')
