@@ -166,7 +166,10 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_nak_b01_08 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			# 경제살리기 워룸 (2021년 공약, 사용자 2026-12-05 20시 49분~50분)
+			# 경제살리기 워룸: 미국 내전과 석유 위기로 닥친 경제 위기를 중국, 일본과 협력해 넘는다 (사용자 2026-12-05 21시 45분)
+			if = { limit = { country_exists = PRC } add_opinion_modifier = { target = PRC modifier = TFRKPHN_nak_warroom_trade } PRC = { add_opinion_modifier = { target = KOR modifier = TFRKPHN_nak_warroom_trade } } }
+			if = { limit = { country_exists = JAP } add_opinion_modifier = { target = JAP modifier = TFRKPHN_nak_warroom_trade } JAP = { add_opinion_modifier = { target = KOR modifier = TFRKPHN_nak_warroom_trade } } }
+			add_timed_idea = { idea = TFRKPHN_nak_warroom days = 365 }
 			random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
 			custom_effect_tooltip = TFRKPHN_nak_gov_add10_tt
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 10 } TFRKPHN_nak_ms_refresh = yes }

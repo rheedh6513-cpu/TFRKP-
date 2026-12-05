@@ -19,6 +19,15 @@ ideas = {
 				political_power_factor = 0.15
 			}
 		}
+		TFRKPHN_nak_warroom = {	# 경제살리기 워룸 (중점 12, 365일)
+			picture = GFX_idea_KOR_dpk_lead_pre_lee_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				consumer_goods_factor = -0.03
+				production_speed_industrial_complex_factor = 0.15
+			}
+		}
 		TFRKPHN_nak_united_party = {
 			picture = GFX_idea_KOR_dpk_lead_pre_lee_idea
 			allowed = { always = no }
