@@ -32,3 +32,7 @@ open(R + 'common/characters/TFRKPHN_rok_adv_characters.txt', 'w', encoding='utf-
 EFF = ''.join(f'\t\tif = {{ limit = {{ has_character = KOR_{k}_char }} retire_character = KOR_{k}_char }} ROK = {{ recruit_character = ROK_TFRKPHN_{k} }}\n' for k, *_ in P)
 open(R + 'tools/ljh_adv/eff.txt', 'w', encoding='utf-8', newline='\n').write(EFF)
 print('ok', len(P))
+# 조언관 칸 이름 (idea_token)
+NM = {'an_jun_suck': '안준석', 'lee_doo_hee': '이두희', 'sin_hee_heun': '신희현', 'lee_jong_ho': '이종호', 'jung_sanghwa': '정상화', 'park_giwan': '박기완'}
+open(R + 'localisation/korean/TFRKPHN_rok_adv_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write(
+    'l_korean:\n' + ''.join(f' ROK_TFRKPHN_{k}_{slot}:0 "{NM[k]}"\n' for k, pk, large, (slot, ledger, tr), cmd in P))
