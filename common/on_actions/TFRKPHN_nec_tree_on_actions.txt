@@ -8,6 +8,13 @@ on_actions = {
 				country_event = { id = tfrkphn.7501 }
 				country_event = { id = tfrkphn.7471 days = 7 }
 			}
+			# 전쟁이 시작되고 60일 뒤 대한민국 쪽에 7510 양산의 국화 (사용자 14시 24분)
+			if = {
+				limit = { has_country_flag = TFRKPHN_ljh_cw country_exists = ROK has_war_with = ROK NOT = { has_country_flag = TFRKPHN_nec_lny_seen } }
+				set_country_flag = TFRKPHN_nec_lny_seen
+				set_global_flag = TFRKPHN_lny_gone
+				country_event = { id = tfrkphn.7510 days = 60 }
+			}
 			# 갈라진 뒤 구국군 쪽 대한민국에 7502 부산의 연단 (위원회를 고른 판에서도 대한민국 쪽에 뜬다)
 			if = {
 				limit = { has_country_flag = TFRKPHN_ljh_standoff NOT = { has_country_flag = TFRKPHN_nec_busan_seen } }
