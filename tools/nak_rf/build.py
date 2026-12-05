@@ -134,3 +134,29 @@ if 'tfrkphn.7513' not in _s2:
     _s2 = _s2.replace(_a, _a + '\t\t\tcountry_event = { id = tfrkphn.7513 days = 1 }\r\n', 1)
     open(_p, 'w', encoding='utf-8', newline='').write(_s2)
 print('ev ok')
+
+# 사건 7514: 중점 11 신복지 (적정기준 초기 실험). 그림: 사용자가 준 신복지정책 지지선언 사진 (21시 44분).
+_w = Image.open(R + 'tools/nak_rf/src_welfare.jpg').convert('RGB')
+_w.crop((0, 40, 588, 334)).resize((500, 250), Image.LANCZOS).save(R + 'gfx/event_pictures/TFRKPHN_nak_welfare_ev.png')
+subprocess.run(['python3', R + 'tools/event_filter.py', '--force', R + 'gfx/event_pictures/TFRKPHN_nak_welfare_ev.png'], check=True)
+open(R + 'interface/TFRKPHN_nak_rf_ev.gfx', 'w', encoding='utf-8', newline='\r\n').write('# [안내] tools/nak_rf/build.py 가 만든다.\nspriteTypes = {\n\tspriteType = { name = "GFX_TFRKPHN_nak_rf_ev" texturefile = "gfx/event_pictures/TFRKPHN_nak_rf_ev.png" }\n\tspriteType = { name = "GFX_TFRKPHN_nak_welfare_ev" texturefile = "gfx/event_pictures/TFRKPHN_nak_welfare_ev.png" }\n}\n')
+EV2 = ('신복지, 첫 시범 지역',
+ '보건복지부 브리핑룸의 화면에 지도 한 장이 떴다. 전국 지도 위에 세 곳만 색이 칠해져 있었다. 도시 한 곳, 농촌 한 곳, 공단 한 곳. 신복지 적정기준을 먼저 시험할 지역이었다.\n\n'
+ '시범 지역 주민에게는 다음 달부터 동네 돌봄센터가 저녁 아홉 시까지 문을 열고, 혼자 사는 어르신에게는 주 두 번 방문 간호사가 찾아간다. 아파서 일을 쉬면 상병수당이 나오고, 월세가 소득의 삼분의 일을 넘는 집에는 주거비가 보태진다. 정부는 이 모든 것을 일 년 동안 해 본 뒤 숫자로 내놓겠다고 했다.\n\n'
+ '시범 지역 발표가 나간 날, 광주의 한 기자회견장에서는 복지 현장의 일꾼들이 글자 판을 하나씩 들고 섰다. 판을 이어 붙이면 한 문장이 되었다. 신복지, 내 삶을 지켜. 다른 지역에서는 왜 우리 동네는 빠졌느냐는 전화가 시청과 군청에 쏟아졌다.',
+ '먼저 해 보고, 숫자로 말한다.')
+open(R + 'events/TFRKPHN_nak_welfare_events.txt', 'w', encoding='utf-8', newline='\r\n').write(
+ '# [안내] tools/nak_rf/build.py 가 만든다. 중점 11 「신복지」가 부른다.\nadd_namespace = tfrkphn\ncountry_event = {\n\tid = tfrkphn.7514\n\ttitle = tfrkphn.7514.t\n\tdesc = tfrkphn.7514.d\n\tpicture = GFX_TFRKPHN_nak_welfare_ev\n\tis_triggered_only = yes\n\tfire_only_once = yes\n\toption = { name = tfrkphn.7514.a }\n}\n')
+_t = open(_lp, encoding='utf-8-sig').read().rstrip('\n')
+if 'tfrkphn.7514.t' not in _t:
+    _t += f'\n tfrkphn.7514.t:0 "{EV2[0]}"\n tfrkphn.7514.d:0 "{esc(EV2[1])}"\n tfrkphn.7514.a:0 "{EV2[2]}"\n'
+for _c in _t:
+    assert ('가' <= _c <= '힣') or ord(_c) < 128 or _c in '§%﻿', _c
+open(_lp, 'w', encoding='utf-8-sig', newline='').write(_t.replace('\r\n', '\n').replace('\n', '\r\n'))
+_s2 = open(_p, encoding='utf-8', newline='').read()
+_a = '\t\t\thidden_effect = { add_dynamic_modifier = { modifier = TFRKPHN_nak_welfare_dyn } TFRKPHN_nak_wf_refresh = yes }\r\n'
+if 'tfrkphn.7514' not in _s2:
+    assert _a in _s2
+    _s2 = _s2.replace(_a, _a + '\t\t\tcountry_event = { id = tfrkphn.7514 days = 1 }\r\n', 1)
+    open(_p, 'w', encoding='utf-8', newline='').write(_s2)
+print('ev2 ok')
