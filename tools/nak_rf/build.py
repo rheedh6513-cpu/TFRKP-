@@ -107,11 +107,10 @@ subprocess.run(['python3', R + 'tools/nak_rf/pyramid.py'], check=True)
 print('ok')
 
 # 사건 7513: 개혁구성하기를 끝내면 국민생활기준 2030 설명과 비전 (사용자 21시 40분 "개혁구상하기 이벤트는 2030정책 설명과 비전으로")
-# 그림: 사용자가 준 노란 조끼 단체 사진(민생 3단계 사진과 같은 원본)을 500x250으로 자르고 이벤트 필터.
+# 그림: 사용자가 준 국민생활기준 2030 범국민특별위원회 간담회 사진 (21시 42분). 현수막이 보이게 잘라 500x250, 이벤트 필터.
 from PIL import Image
 _src = Image.open(R + 'tools/nak_rf/src_ev.jpg').convert('RGB')
-_s = 500 / _src.width; _im = _src.resize((500, round(_src.height * _s)), Image.LANCZOS)
-_y = max(0, (_im.height - 250) // 2 + 10); _im.crop((0, _y, 500, _y + 250)).save(R + 'gfx/event_pictures/TFRKPHN_nak_rf_ev.png')
+_src.crop((40, 70, 1300, 700)).resize((500, 250), Image.LANCZOS).save(R + 'gfx/event_pictures/TFRKPHN_nak_rf_ev.png')
 subprocess.run(['python3', R + 'tools/event_filter.py', '--force', R + 'gfx/event_pictures/TFRKPHN_nak_rf_ev.png'], check=True)
 open(R + 'interface/TFRKPHN_nak_rf_ev.gfx', 'w', encoding='utf-8', newline='\r\n').write('# [안내] tools/nak_rf/build.py 가 만든다.\nspriteTypes = {\n\tspriteType = { name = "GFX_TFRKPHN_nak_rf_ev" texturefile = "gfx/event_pictures/TFRKPHN_nak_rf_ev.png" }\n}\n')
 EVT = ('국민생활기준 2030',
