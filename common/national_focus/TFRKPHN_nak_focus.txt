@@ -83,7 +83,7 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			# 학자들의 도피처: 무너진 미국에서 건너온 학자와 기술자를 받아들인다 (사용자 2026-12-05 21시 17분)
-			add_ideas = TFRKPHN_nak_scholars
+			add_timed_idea = { idea = TFRKPHN_nak_scholars days = 365 }	# 365일만 (사용자 21시 19분)
 			add_manpower = 5000
 		}
 	}
