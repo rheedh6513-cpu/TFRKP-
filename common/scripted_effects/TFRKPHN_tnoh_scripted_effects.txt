@@ -22,7 +22,7 @@ TFRKPHN_tnoh_start = {
 			add_dynamic_modifier = { modifier = TFRKPHN_vb_mod }
 			TFRKPHN_vb_refresh = yes
 		}
-		if = { limit = { NOT = { has_country_flag = TFRKPHN_pq_on } has_idea = TFRKPHN_lee_in_je_HM }
+		if = { limit = { always = no }	# 이낙연 루트로 옮김 (tools/nak_pm)
 			set_country_flag = TFRKPHN_pq_on
 			set_variable = { TFRKPHN_pq_bal = 50 }
 			set_variable = { TFRKPHN_pq_rel = 55 }
@@ -108,7 +108,7 @@ TFRKPHN_pq_refresh = {
 	force_update_dynamic_modifier = yes
 }
 TFRKPHN_pq_daily = {
-	if = { limit = { NOT = { has_idea = TFRKPHN_lee_in_je_HM } }
+	if = { limit = { NOT = { has_idea = TFRKPHN_jeong_chung_rae_HM } } }
 		clr_country_flag = TFRKPHN_pq_on
 		remove_dynamic_modifier = { modifier = TFRKPHN_pq_mod }
 	}

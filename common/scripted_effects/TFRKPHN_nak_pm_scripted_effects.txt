@@ -1,0 +1,46 @@
+# [안내] tools/nak_pm/build.py 가 만든다.
+TFRKPHN_nak_pm_start = {
+	set_country_flag = TFRKPHN_nak_pm_set
+	if = { limit = { has_idea = KOR_NCfU_hog_HM } remove_ideas = KOR_NCfU_hog_HM }
+	if = { limit = { has_idea = KOR_ahn_cheol_soo_HM } remove_ideas = KOR_ahn_cheol_soo_HM }
+	if = { limit = { has_idea = KOR_baek_jong_heon_HM } remove_ideas = KOR_baek_jong_heon_HM }
+	if = { limit = { has_idea = KOR_cheon_ha_ram_HM } remove_ideas = KOR_cheon_ha_ram_HM }
+	if = { limit = { has_idea = KOR_cho_eung_cheon_HM } remove_ideas = KOR_cho_eung_cheon_HM }
+	if = { limit = { has_idea = KOR_cho_kuk_HM } remove_ideas = KOR_cho_kuk_HM }
+	if = { limit = { has_idea = KOR_choi_kang_wook_HM } remove_ideas = KOR_choi_kang_wook_HM }
+	if = { limit = { has_idea = KOR_chu_mi_ae_HM } remove_ideas = KOR_chu_mi_ae_HM }
+	if = { limit = { has_idea = KOR_chung_sye_kyun_HM } remove_ideas = KOR_chung_sye_kyun_HM }
+	if = { limit = { has_idea = KOR_ha_tae_kyung_HM } remove_ideas = KOR_ha_tae_kyung_HM }
+	if = { limit = { has_idea = KOR_han_dong_hoon_HM } remove_ideas = KOR_han_dong_hoon_HM }
+	if = { limit = { has_idea = KOR_han_duck_soo_HM } remove_ideas = KOR_han_duck_soo_HM }
+	if = { limit = { has_idea = KOR_han_min_soo_HM } remove_ideas = KOR_han_min_soo_HM }
+	if = { limit = { has_idea = KOR_hong_jun_pyo_HM } remove_ideas = KOR_hong_jun_pyo_HM }
+	if = { limit = { has_idea = KOR_hwang_un_ha_HM } remove_ideas = KOR_hwang_un_ha_HM }
+	if = { limit = { has_idea = KOR_im_jong_seok_HM } remove_ideas = KOR_im_jong_seok_HM }
+	if = { limit = { has_idea = KOR_jeong_seong_ho_HM } remove_ideas = KOR_jeong_seong_ho_HM }
+	if = { limit = { has_idea = KOR_kang_deuk_gu_HM } remove_ideas = KOR_kang_deuk_gu_HM }
+	if = { limit = { has_idea = KOR_kim_bu_gyeom_HM } remove_ideas = KOR_kim_bu_gyeom_HM }
+	if = { limit = { has_idea = KOR_kim_gi_hyeon_HM } remove_ideas = KOR_kim_gi_hyeon_HM }
+	if = { limit = { has_idea = KOR_kim_min_seok_HM } remove_ideas = KOR_kim_min_seok_HM }
+	if = { limit = { has_idea = KOR_kim_moon_soo_HM } remove_ideas = KOR_kim_moon_soo_HM }
+	if = { limit = { has_idea = KOR_kwon_young_se_HM } remove_ideas = KOR_kwon_young_se_HM }
+	if = { limit = { has_idea = KOR_lee_jang_woo_HM } remove_ideas = KOR_lee_jang_woo_HM }
+	if = { limit = { has_idea = KOR_lee_jeong_mi_HM } remove_ideas = KOR_lee_jeong_mi_HM }
+	if = { limit = { has_idea = KOR_lee_jun_seok_HM } remove_ideas = KOR_lee_jun_seok_HM }
+	if = { limit = { has_idea = KOR_lee_ki_in_HM } remove_ideas = KOR_lee_ki_in_HM }
+	if = { limit = { has_idea = KOR_lee_nak_yon_HM } remove_ideas = KOR_lee_nak_yon_HM }
+	if = { limit = { has_idea = KOR_nam_yeong_shin_HM } remove_ideas = KOR_nam_yeong_shin_HM }
+	if = { limit = { has_idea = KOR_park_chan_dae_HM } remove_ideas = KOR_park_chan_dae_HM }
+	if = { limit = { has_idea = KOR_song_myung_sook_HM } remove_ideas = KOR_song_myung_sook_HM }
+	if = { limit = { has_idea = KOR_yeo_young_guk_HM } remove_ideas = KOR_yeo_young_guk_HM }
+	if = { limit = { has_idea = KOR_yoon_eui_cheol_HM } remove_ideas = KOR_yoon_eui_cheol_HM }
+	if = { limit = { has_idea = KOR_yoon_ho_jung_HM } remove_ideas = KOR_yoon_ho_jung_HM }
+	add_ideas = TFRKPHN_jeong_chung_rae_HM
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_pq_on } }
+		set_country_flag = TFRKPHN_pq_on
+		set_variable = { TFRKPHN_pq_bal = 50 }
+		set_variable = { TFRKPHN_pq_rel = 60 }
+		add_dynamic_modifier = { modifier = TFRKPHN_pq_mod }
+		TFRKPHN_pq_refresh = yes
+	}
+}

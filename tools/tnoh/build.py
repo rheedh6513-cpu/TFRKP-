@@ -93,7 +93,7 @@ TFRKPHN_tnoh_start = {
 			add_dynamic_modifier = { modifier = TFRKPHN_vb_mod }
 			TFRKPHN_vb_refresh = yes
 		}
-		if = { limit = { NOT = { has_country_flag = TFRKPHN_pq_on } has_idea = TFRKPHN_lee_in_je_HM }
+		if = { limit = { always = no }	# 이낙연 루트로 옮김 (tools/nak_pm)
 			set_country_flag = TFRKPHN_pq_on
 			set_variable = { TFRKPHN_pq_bal = 50 }
 			set_variable = { TFRKPHN_pq_rel = 55 }
@@ -179,7 +179,7 @@ TFRKPHN_pq_refresh = {
 	force_update_dynamic_modifier = yes
 }
 TFRKPHN_pq_daily = {
-	if = { limit = { NOT = { has_idea = TFRKPHN_lee_in_je_HM } }
+	if = { limit = { NOT = { has_idea = TFRKPHN_jeong_chung_rae_HM } } }
 		clr_country_flag = TFRKPHN_pq_on
 		remove_dynamic_modifier = { modifier = TFRKPHN_pq_mod }
 	}
@@ -442,7 +442,7 @@ D += '''	TFRKPHN_pq_crisis = {
 		days_mission_timeout = 60
 		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_pq_crisis_ok_tt check_variable = { TFRKPHN_pq_rel > 34.5 } } }
 		complete_effect = { custom_effect_tooltip = TFRKPHN_pq_crisis_good_tt hidden_effect = { clr_country_flag = TFRKPHN_pq_ev_resign } }
-		timeout_effect = { custom_effect_tooltip = TFRKPHN_pq_crisis_fail_tt country_event = { id = tfrkphn.7381 } }
+		timeout_effect = { custom_effect_tooltip = TFRKPHN_pq_crisis_fail_tt country_event = { id = tfrkphn.7512 } }
 	}
 '''
 D += '}\nTFRKPHN_bl_category = {\n'

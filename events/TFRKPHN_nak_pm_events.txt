@@ -1,0 +1,23 @@
+# [안내] tools/nak_pm/build.py 가 만든다. 관계가 20 아래로 떨어지고 60일 안에 되살리지 못하면.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7512
+	title = tfrkphn.7512.t
+	desc = tfrkphn.7512.d
+	picture = GFX_TFRKPHN_nak_pm_pair
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7512.a
+		add_stability = -0.03
+		custom_effect_tooltip = TFRKPHN_nak_pm_out_tt
+		remove_ideas = TFRKPHN_jeong_chung_rae_HM
+		hidden_effect = { set_country_flag = TFRKPHN_pq_lee_out clr_country_flag = TFRKPHN_pq_on remove_dynamic_modifier = { modifier = TFRKPHN_pq_mod } }
+	}
+	option = {
+		name = tfrkphn.7512.b
+		add_political_power = -100
+		custom_effect_tooltip = TFRKPHN_tnoh_pq_r30b10_tt
+		hidden_effect = { clr_country_flag = TFRKPHN_pq_ev_resign add_to_variable = { TFRKPHN_pq_rel = 30 } add_to_variable = { TFRKPHN_pq_bal = 10 } TFRKPHN_pq_refresh = yes }
+	}
+}

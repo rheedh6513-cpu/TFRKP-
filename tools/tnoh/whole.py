@@ -83,7 +83,7 @@ if 'whole_bills' not in b:
 # ---------------------------------------------------------------- 2. 효과
 E = HDR + '''# 출범 때 장치를 연다 (승전의 TFRKPHN_tnoh_start 와 같은 깃발과 값을 쓴다. 승전 때는 이미 열려 있으면 건너뛴다)
 TFRKPHN_tnow_start = {
-	if = { limit = { NOT = { has_country_flag = TFRKPHN_pq_on } NOT = { has_country_flag = TFRKPHN_pq_lee_out } has_idea = TFRKPHN_lee_in_je_HM }
+	if = { limit = { always = no }	# 이낙연 루트로 옮김 (tools/nak_pm)
 		set_country_flag = TFRKPHN_pq_on
 		set_variable = { TFRKPHN_pq_bal = 50 }
 		set_variable = { TFRKPHN_pq_rel = 65 }
