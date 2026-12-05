@@ -1,4 +1,4 @@
-# [안내] 심상정 루트 2026 지방선거 개각 (사용자 2026-12-02 21시 54분): 강은미, 권영국이 지선 출마로 장관직을 내려놓으면 정태인(경제), 배진교(내무)가 맡는다. 사진은 자리 그림.
+# [안내] 심상정 루트 2026 지방선거 개각 (사용자 2026-12-02 21시 54분): 강은미, 권영국이 지선 출마로 장관직을 내려놓으면 홍기빈(경제), 배진교(내무)가 맡는다. 사진은 자리 그림.
 # 지선 상황실이 열린 날(TFRKPHN_l6_started) 한 번 바꾼다.
 on_actions = {
 	on_daily_KOR = {
@@ -6,7 +6,7 @@ on_actions = {
 			if = {
 				limit = { has_focus_tree = TFRKPHN_sim_tree has_country_flag = TFRKPHN_l6_started NOT = { has_country_flag = TFRKPHN_sim_l6_cab } }
 				set_country_flag = TFRKPHN_sim_l6_cab
-				if = { limit = { has_idea = TFRKPHN_sim_kang_eun_mi_EM } remove_ideas = TFRKPHN_sim_kang_eun_mi_EM add_ideas = TFRKPHN_sim_jeong_tae_in_EM }
+				if = { limit = { has_idea = TFRKPHN_sim_kang_eun_mi_EM } remove_ideas = TFRKPHN_sim_kang_eun_mi_EM add_ideas = TFRKPHN_sim_hong_ki_bin_EM }
 				if = { limit = { has_idea = TFRKPHN_sim_kwon_young_gook_IM } remove_ideas = TFRKPHN_sim_kwon_young_gook_IM add_ideas = TFRKPHN_sim_bae_jin_gyo_IM }
 			}
 		}
