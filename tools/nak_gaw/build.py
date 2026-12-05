@@ -34,7 +34,7 @@ country_event = {{
 	id = tfrkphn.7515
 	title = tfrkphn.7515.t
 	desc = tfrkphn.7515.d
-	picture = GFX_TFRKPHN_strait_war	# 임시 그림
+	picture = GFX_TFRKPHN_nak_return	# 사용자 사진 (21시 49분)
 	is_triggered_only = yes
 	fire_only_once = yes
 	immediate = {{ hidden_effect = {{ TFRKPHN_nak_gaw_start = yes }} }}
@@ -72,4 +72,9 @@ a = '\t\t\t\tJAP = { add_opinion_modifier = { target = KOR modifier = TFRKPHN_na
 b = a + '\t\t\tcustom_effect_tooltip = TFRKPHN_nak_gaw_soon_tt\r\n\t\t\tcountry_event = { id = tfrkphn.7515 days = 3 }\t# 귀국길에 대아대전 (tools/nak_gaw)\r\n'
 if b not in s:
     assert a in s; s = s.replace(a, b, 1); open(p, 'w', encoding='utf-8', newline='').write(s)
+from PIL import Image
+import subprocess
+Image.open(R + 'tools/nak_gaw/src_return.jpg').convert('RGB').crop((0, 30, 640, 350)).resize((500, 250), Image.LANCZOS).save(R + 'gfx/event_pictures/TFRKPHN_nak_return.png')
+subprocess.run(['python3', R + 'tools/event_filter.py', '--force', R + 'gfx/event_pictures/TFRKPHN_nak_return.png'], check=True)
+W('interface/TFRKPHN_nak_gaw.gfx', '# [안내] tools/nak_gaw/build.py 가 만든다.\nspriteTypes = {\n\tspriteType = { name = "GFX_TFRKPHN_nak_return" texturefile = "gfx/event_pictures/TFRKPHN_nak_return.png" }\n}\n')
 print('ok')
