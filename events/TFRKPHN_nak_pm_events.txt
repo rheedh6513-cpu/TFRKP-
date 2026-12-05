@@ -3,15 +3,16 @@ add_namespace = tfrkphn
 country_event = {
 	id = tfrkphn.7512
 	title = tfrkphn.7512.t
-	desc = tfrkphn.7512.d
+	desc = { text = tfrkphn.7512.d2 trigger = { has_idea = TFRKPHN_kim_kyung_soo_HM } }
+	desc = { text = tfrkphn.7512.d trigger = { NOT = { has_idea = TFRKPHN_kim_kyung_soo_HM } } }
 	picture = GFX_TFRKPHN_nak_pm_pair
 	is_triggered_only = yes
-	fire_only_once = yes
 	option = {
 		name = tfrkphn.7512.a
 		add_stability = -0.03
 		custom_effect_tooltip = TFRKPHN_nak_pm_out_tt
-		remove_ideas = TFRKPHN_jeong_chung_rae_HM
+		if = { limit = { has_idea = TFRKPHN_jeong_chung_rae_HM } remove_ideas = TFRKPHN_jeong_chung_rae_HM }
+		if = { limit = { has_idea = TFRKPHN_kim_kyung_soo_HM } remove_ideas = TFRKPHN_kim_kyung_soo_HM }
 		hidden_effect = { set_country_flag = TFRKPHN_pq_lee_out clr_country_flag = TFRKPHN_pq_on remove_dynamic_modifier = { modifier = TFRKPHN_pq_mod } }
 	}
 	option = {

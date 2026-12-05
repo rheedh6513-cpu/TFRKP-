@@ -108,7 +108,7 @@ TFRKPHN_pq_refresh = {
 	force_update_dynamic_modifier = yes
 }
 TFRKPHN_pq_daily = {
-	if = { limit = { NOT = { has_idea = TFRKPHN_jeong_chung_rae_HM } }
+	if = { limit = { NOT = { OR = { has_idea = TFRKPHN_jeong_chung_rae_HM has_idea = TFRKPHN_kim_kyung_soo_HM } } }
 		clr_country_flag = TFRKPHN_pq_on
 		remove_dynamic_modifier = { modifier = TFRKPHN_pq_mod }
 	}
