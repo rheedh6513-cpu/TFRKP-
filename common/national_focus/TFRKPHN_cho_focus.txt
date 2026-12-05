@@ -12,6 +12,7 @@ focus_tree = {
 		cost = 1.5	# 패전 루트 0.75배 (defeat_half.py)
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7521 days = 10 } }	# 아래에서 위로 (cho_war.py)
 			custom_effect_tooltip = TFRKPHN_cb_01_tt	# cho_buff
 			hidden_effect = { TFRKPHN_cb_start = yes if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_stab = 0.02 } add_to_variable = { TFRKPHN_cb_pp = 0.02 } force_update_dynamic_modifier = yes } }
 			add_war_support = 0.05
@@ -133,6 +134,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_cho_07 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7522 days = 3 } }	# 아래에서 위로 (cho_war.py)
 			custom_effect_tooltip = TFRKPHN_cb_08_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_org = 0.03 } add_to_variable = { TFRKPHN_cb_atk = 0.02 } force_update_dynamic_modifier = yes } }
 			hidden_effect = { country_event = { id = tfrkphn.7264 days = 7 } }	# 부결된 날 (motive_build.py)
@@ -263,6 +265,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_cho_13 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7523 days = 3 } }	# 아래에서 위로 (cho_war.py)
 			custom_effect_tooltip = TFRKPHN_cb_15_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_res = 0.04 } add_to_variable = { TFRKPHN_cb_mp = 0.03 } force_update_dynamic_modifier = yes } }
 			add_stability = 0.04
@@ -374,6 +377,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_cho_20 focus = TFRKPHN_cho_s3 focus = TFRKPHN_cho_s6 focus = TFRKPHN_cho_j3 focus = TFRKPHN_cho_j6 }	# rc_link 성적표 가지에서 선이 내려온다 (20이 들어 있어 막지 않음)
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7524 days = 3 } }	# 아래에서 위로 (cho_war.py)
 			custom_effect_tooltip = TFRKPHN_cb_21_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_stab = 0.02 } force_update_dynamic_modifier = yes } }
 			custom_effect_tooltip = TFRKPHN_rc_carry_tt	# rc_link
@@ -515,6 +519,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_cho_20 focus = TFRKPHN_cho_s3 focus = TFRKPHN_cho_s6 focus = TFRKPHN_cho_j3 focus = TFRKPHN_cho_j6 }	# rc_link 성적표 가지에서 선이 내려온다 (20이 들어 있어 막지 않음)
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7524 days = 3 } }	# 아래에서 위로 (cho_war.py)
 			custom_effect_tooltip = TFRKPHN_cb_k21_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_stab = 0.02 } add_to_variable = { TFRKPHN_cb_pp = 0.02 } force_update_dynamic_modifier = yes } }
 			custom_effect_tooltip = TFRKPHN_rc_carry_tt	# rc_link

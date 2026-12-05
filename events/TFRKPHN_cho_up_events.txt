@@ -1,0 +1,38 @@
+# [안내] tools/cho_war.py 가 만든다. 아래에서 위로: 사람들이 먼저 움직인 장면.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7521
+	title = tfrkphn.7521.t
+	desc = tfrkphn.7521.d
+	picture = GFX_report_event_kor_party1
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = tfrkphn.7521.a set_temp_variable = { cr_add = 5 } TFRKPHN_cr_add = yes }
+}
+country_event = {
+	id = tfrkphn.7522
+	title = tfrkphn.7522.t
+	desc = tfrkphn.7522.d
+	picture = GFX_report_event_kor_party1
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = tfrkphn.7522.a set_temp_variable = { cr_add = 5 } TFRKPHN_cr_add = yes }
+}
+country_event = {
+	id = tfrkphn.7523
+	title = tfrkphn.7523.t
+	desc = tfrkphn.7523.d
+	picture = GFX_report_event_kor_party1
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = tfrkphn.7523.a set_temp_variable = { cr_add = 5 } TFRKPHN_cr_add = yes }
+}
+country_event = {
+	id = tfrkphn.7524
+	title = tfrkphn.7524.t
+	desc = tfrkphn.7524.d
+	picture = GFX_report_event_kor_party1
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = tfrkphn.7524.a set_temp_variable = { cr_add = 5 } TFRKPHN_cr_add = yes }
+}

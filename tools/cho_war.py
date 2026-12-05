@@ -154,3 +154,50 @@ for s_ in LF:
     assert all(('가' <= c <= '힣') or ord(c) < 128 or c in '§' for c in s_), s_
 open(R + 'localisation/korean/replace/zzzzzzzzzzzzzz_TFRKPHN_ugong_fix_l_korean.yml', 'w', encoding='utf-8-sig', newline='').write(nl.join(LF) + nl)
 print('fix ok')
+
+# 아래에서 위로 (사용자 02시 54분 "전체적으로 아래에서 위로 느낌을 보강해"): 정부가 시키기 전에 사람들이 먼저 움직인 장면 넷.
+#   7521 만 원의 행렬 (중점 1 열흘 뒤): 대선 자금이 소액 후원으로.
+#   7522 이백만 명의 서명 (중점 8 사흘 뒤, 해산 명령 전): 국회 해산 청원이 먼저.
+#   7523 천막의 법안 (중점 15 사흘 뒤): 청년 정착금은 천막에서 시민이 낸 안.
+#   7524 자원봉사자 명부 (후계자 선거 중점 21 / k21 사흘 뒤): 당 조직이 아니라 자원봉사자가 치른 선거.
+UP = {
+ 7521: ('cho_01', 10, '만 원의 행렬', '취임 열흘째, 선거관리위원회가 대선 회계 보고서를 공개했다. 기자들은 가장 큰 후원자부터 찾았지만 찾을 수 없었다. 후원금 대부분이 만 원, 삼만 원, 오만 원짜리였다. 후원자는 팔십칠만 명이었고, 그중 절반이 처음 정치에 돈을 낸 사람이었다.\n\n'
+   '당에는 재벌도, 큰 노조도, 오래된 조직도 없었다. 광장에서 깃발을 들던 사람들이 퇴근길에 휴대전화로 돈을 보냈고, 동네 식당 주인이 계산대 옆에 모금함을 놓았다. 대선 마지막 주에는 하루 후원자가 이만 명을 넘었다.\n\n'
+   '야당 의원 한 사람이 보고서를 넘기다 말했다. 저 사람들을 이긴 게 아니라 저 사람들 뒤의 팔십칠만 명한테 진 거라고. 그 말은 녹음되지 않았지만 국회 복도에서 오래 돌았다.',
+   '팔십칠만 명이 고른 대통령이다.'),
+ 7522: ('cho_08', 3, '이백만 명의 서명', '국회 해산을 요구하는 국민 청원 게시판이 열린 지 스무하루 만에 서명이 이백만 명을 넘었다. 청원을 올린 사람은 대구의 택배 기사였다. 국회가 장관 열두 명을 탄핵소추하고 예산을 세 번 부결하는 동안 자기 동네 다리 공사가 두 해째 멈춰 있다고 그는 적었다.\n\n'
+   '청와대가 시킨 청원이 아니었다. 대통령실 관계자들은 서명 숫자를 매일 아침 보고받았지만 한마디도 덧붙이지 않았다. 광장의 토요일 집회는 그 청원의 숫자를 대형 화면에 띄웠고, 숫자가 바뀔 때마다 함성이 났다.\n\n'
+   '대통령은 해산 명령 초안을 서랍에서 꺼냈다가 다시 넣었다. 그는 이것이 자기가 시작한 일이 아니라는 것을 알았다. 그리고 그 사실이 이 일을 더 무겁게 만든다는 것도 알았다.',
+   '국민이 먼저 말했다.'),
+ 7523: ('cho_15', 3, '천막의 법안', '청년 정착금 법안의 초안은 청와대가 아니라 광화문의 천막에서 나왔다. 토요일 국무회의 옆에 놓인 의견함에 해협에서 돌아온 전역병들이 쪽지를 넣었다. 정착금, 공공 주택, 가산점. 같은 세 낱말이 쪽지마다 반복됐다.\n\n'
+   '정책실은 쪽지 사천 장을 상자째 가져가 분류했다. 법안의 조문 열한 개 가운데 일곱 개가 쪽지의 문장을 거의 그대로 옮긴 것이었다. 국회 공청회에 나온 진술인도 장관이 아니라 쪽지를 쓴 스물일곱 살 전역병이었다.\n\n'
+   '반대하는 쪽도 천막으로 왔다. 가산점에서 빠진 여학생들이 같은 의견함에 쪽지를 넣었다. 정책실은 그 상자도 가져갔다. 거기서 나온 조문은 하나였다.',
+   '광장이 법을 쓴다.'),
+ 7524: (('cho_21', 'cho_k21'), 3, '자원봉사자 명부', '여당 선거대책본부의 가장 큰 방은 조직국이 아니라 자원봉사자 접수처였다. 명부에 이름을 올린 사람은 서른한만 명이었다. 당원보다 많았다. 그들은 각자 자기 동네의 투표소 위치를 외웠고, 주말마다 시장 입구에 접이식 탁자를 폈다.\n\n'
+   '선거 운동은 위에서 내려온 지시보다 아래에서 올라온 제안으로 굴러갔다. 공단 앞 출근길 인사를 처음 제안한 것도, 전역병들의 지역 순회를 짠 것도 자원봉사자 단체 대화방이었다. 본부는 그 대화방의 제안을 매일 아침 회의에서 읽었다.\n\n'
+   '개표 방송이 당선을 알린 밤, 본부 직원들은 명부를 동네별로 나눠 감사 문자를 보냈다. 서른한만 통이 다 나가는 데 사흘이 걸렸다.',
+   '그들이 치른 선거다.'),
+}
+ev3 = ['# [안내] tools/cho_war.py 가 만든다. 아래에서 위로: 사람들이 먼저 움직인 장면.', 'add_namespace = tfrkphn']
+for n, (f, d, t, body, a) in UP.items():
+    ev3.append(f'country_event = {{\n\tid = tfrkphn.{n}\n\ttitle = tfrkphn.{n}.t\n\tdesc = tfrkphn.{n}.d\n\tpicture = GFX_report_event_kor_party1\n\tis_triggered_only = yes\n\tfire_only_once = yes\n\toption = {{ name = tfrkphn.{n}.a {"set_temp_variable = { cr_add = 5 } TFRKPHN_cr_add = yes" } }}\n}}')
+open(R + 'events/TFRKPHN_cho_up_events.txt', 'w', encoding='utf-8', newline='').write(('\n'.join(ev3) + '\n').replace('\n', nl))
+_t = open(_lp, encoding='utf-8-sig').read().rstrip('\r\n')
+for n, (f, d, t, body, a) in UP.items():
+    if f'tfrkphn.{n}.t' not in _t:
+        _t += f'{nl} tfrkphn.{n}.t:0 "{t}"{nl} tfrkphn.{n}.d:0 "{esc(body)}"{nl} tfrkphn.{n}.a:0 "{a}"'
+_t += nl
+for c in _t: assert ('가' <= c <= '힣') or ord(c) < 128 or c in '§﻿', c
+open(_lp, 'w', encoding='utf-8-sig', newline='').write(_t)
+s = open(p, encoding='utf-8', newline='').read()
+for n, (fs, d, t, body, a) in UP.items():
+    for f in (fs if isinstance(fs, tuple) else (fs,)):
+        tag = f'tfrkphn.{n} days'
+        m = re.search(r'\t\tid = TFRKPHN_' + f + r'\r?\n.*?\t\tcompletion_reward = \{' + re.escape(nl), s, re.S)
+        assert m, f
+        blk_end = s.index(nl + '\t}', m.end())
+        if tag in s[m.end():blk_end]: continue
+        ins = f'\t\t\thidden_effect = {{ country_event = {{ id = tfrkphn.{n} days = {d} }} }}\t# 아래에서 위로 (cho_war.py){nl}'
+        s = s[:m.end()] + ins + s[m.end():]
+open(p, 'w', encoding='utf-8', newline='').write(s)
+print('up ok')
