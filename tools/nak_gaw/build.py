@@ -5,7 +5,8 @@
 #   파병: 본편 깃발 KOR_lee_has_intervened_in_taiwan_flag 와 대만 수호 변수, 본편 사건 가운데 이재명 이름이 없는 것만.
 #   이 깃발 덕에 전쟁이 끝나면 본편이 KOR_lee_taiwan_war_victory(_supported) / defeat(_supported) 를 세워 준다 -> 네 갈래.
 # 언제: 양안전쟁(PRC_ongoing_taiwan_war)이 시작된 뒤, 방일을 마쳤으면 사흘 뒤. 방일을 아직 못 했으면 전쟁 30일째에 그냥 뜬다.
-# 전쟁 자체는 본편(TFR) 중국이 일으킨다. 이 모드에는 중국의 대만 침공을 직접 거는 코드가 없다.
+# 전쟁은 반드시 중국이 일으킨다 (사용자 21시 51분 "양안전쟁은 무조건 중국이 일으키게"): 방일을 끝내면 이틀 뒤 중국에게 TFR 원작 사건 china.124
+#   (A Cardinal Solution to the Problem: 양안전쟁 트리를 불러 「마오가 시작한 일을 끝내라」까지 끝내 대만에 선전포고)를 건다. TFR 3350890356 events/TFR_events_PRC.txt.
 import os, subprocess
 from PIL import Image
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + '/'
@@ -85,13 +86,17 @@ L = ['l_korean:', ' # [안내] tools/nak_gaw/build.py 가 만든다. 글은 Clau
  f' tfrkphn.7515.t:0 "{EV[0]}"', f' tfrkphn.7515.d:0 "{esc(EV[1])}"', f' tfrkphn.7515.a:0 "{EV[2]}"', f' tfrkphn.7515.b:0 "{EV[3]}"',
  ' TFRKPHN_nak_tw_join_tt:0 "본편 이재명 정부처럼 §Y양안전쟁에 파병§!합니다. 선전포고 없이 부대를 보내 대만을 돕습니다.\\n전쟁이 끝나면 §Y개입 승리§! 또는 §Y개입 패배§! 갈래로 나아갑니다."',
  ' TFRKPHN_nak_tw_neutral_tt:0 "어느 쪽에도 부대를 보내지 않고 §Y중립§!을 지킵니다.\\n전쟁이 끝나면 §Y중립 승리§! 또는 §Y중립 패배§! 갈래로 나아갑니다."',
- ' TFRKPHN_nak_gaw_soon_tt:0 "§R귀국길에 양안전쟁 소식이 들어옵니다.§! (중국이 대만을 친 뒤)"']
+ ' TFRKPHN_nak_gaw_soon_tt:0 "§R귀국길에 중국이 대만을 칩니다.§! 양안전쟁이 시작됩니다."']
 for s in L:
     assert all(('가' <= ch <= '힣') or ord(ch) < 128 or ch in '§' for ch in s), s
 W('localisation/korean/TFRKPHN_nak_gaw_l_korean.yml', '\n'.join(L) + '\n', 'utf-8-sig')
-# 방일: 사흘 뒤 사건을 직접 부르지 않는다 (전쟁이 시작돼야 뜬다)
+# 방일: 이틀 뒤 중국이 대만을 친다 (china.124). 사건 7515 는 전쟁이 시작된 뒤 on_actions 가 부른다
 p = R + 'common/national_focus/TFRKPHN_nak_focus.txt'; s = open(p, encoding='utf-8', newline='').read()
 s = s.replace('\t\t\tcustom_effect_tooltip = TFRKPHN_nak_gaw_soon_tt\r\n\t\t\tcountry_event = { id = tfrkphn.7515 days = 3 }\t# 귀국길에 대아대전 (tools/nak_gaw)\r\n', '')
+a = '\t\t\t\tJAP = { add_opinion_modifier = { target = KOR modifier = TFRKPHN_nak_visit_jp_trade } }\r\n\t\t\t}\r\n'
+b = a + '\t\t\tcustom_effect_tooltip = TFRKPHN_nak_gaw_soon_tt\r\n\t\t\thidden_effect = { if = { limit = { country_exists = PRC NOT = { has_global_flag = PRC_ongoing_taiwan_war } NOT = { has_global_flag = PRC_taiwan_war_won } NOT = { has_global_flag = PRC_taiwan_war_lost } } PRC = { country_event = { id = china.124 days = 2 } } } }\t# 중국이 반드시 대만을 친다 (tools/nak_gaw)\r\n'
+if b not in s:
+    assert a in s; s = s.replace(a, b, 1)
 open(p, 'w', encoding='utf-8', newline='').write(s)
 Image.open(R + 'tools/nak_gaw/src_return.jpg').convert('RGB').crop((0, 30, 640, 350)).resize((500, 250), Image.LANCZOS).save(R + 'gfx/event_pictures/TFRKPHN_nak_return.png')
 subprocess.run(['python3', R + 'tools/event_filter.py', '--force', R + 'gfx/event_pictures/TFRKPHN_nak_return.png'], check=True)
