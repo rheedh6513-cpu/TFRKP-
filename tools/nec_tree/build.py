@@ -30,16 +30,16 @@ f('c1', 10, 1, 10, 'GFX_goal_generic_political_pressure', [['root']], '헌법 �
   'add_political_power = 100 add_stability = -0.05 add_ideas = TFRKPHN_nec_decree country_event = { id = tfrkphn.7498 days = 25 }')
 f('c2', 10, 2, 10, 'GFX_goal_generic_national_unity', [['c1']], '민중주권',
   '시군구마다 민중위원회가 꾸려집니다. 노동조합과 농민회, 지역 단체가 위원을 내고, 구청과 군청의 결재는 이제 위원회 도장을 거쳐야 합니다.',
-  'add_stability = 0.05 add_manpower = 20000')
+  'add_stability = 0.05 add_manpower = 20000 country_event = { id = tfrkphn.7503 days = 30 }')
 f('c3', 10, 3, 10, 'GFX_goal_generic_propaganda', [['c2']], '방송 감독관',
   '방송사와 신문사마다 위원회 감독관이 앉습니다. 뉴스 원고는 감독관의 서명을 받아야 나갑니다.',
   'add_war_support = 0.05 add_stability = 0.03')
 f('c4', 10, 4, 10, 'GFX_goal_generic_secret_police', [['c3']], '첫 번째 명단',
   '참전 결정에 관여한 장관과 고위 관료, 재벌 총수들의 이름이 담긴 명단입니다. 명단에 오른 사람들은 연행되어 위원회 심사를 받습니다.',
-  'add_political_power = 75 add_stability = -0.03 country_event = { id = tfrkphn.7494 days = 3 } country_event = { id = tfrkphn.7500 days = 40 }')
+  'add_political_power = 75 add_stability = -0.03 country_event = { id = tfrkphn.7494 days = 3 } country_event = { id = tfrkphn.7506 days = 12 } country_event = { id = tfrkphn.7500 days = 40 }')
 f('c5', 10, 5, 10, 'GFX_goal_generic_army_doctrines', [['c4'], ['f4']], '청년 장교들',
   '유신회의 청년 장교들이 대대와 연대를 맡습니다. 위원회는 그들의 충성을 믿지만, 그들이 누구에게 충성하는지는 아무도 묻지 않습니다.',
-  'army_experience = 30 set_country_flag = TFRKPHN_nec_yusin_up')
+  'army_experience = 30 set_country_flag = TFRKPHN_nec_yusin_up country_event = { id = tfrkphn.7504 days = 20 }')
 f('c6', 10, 6, 5, 'GFX_goal_generic_occupy_states_ongoing_war', [['c5']], '두 번째 명단',
   '두 번째 명단에는 군단장과 사단장들의 이름이 들어갑니다. 이 명단이 계룡에 닿는 날, 군은 더 이상 기다리지 않을 것입니다.\n\n§R14일 뒤 장성들이 들고일어나고 나라가 둘로 갈라집니다.§!',
   'set_country_flag = TFRKPHN_nec_list_sent country_event = { id = tfrkphn.7501 days = 5 } country_event = { id = tfrkphn.7471 days = 14 }',
@@ -61,7 +61,7 @@ f('a5', 6, 2, 10, 'GFX_goal_generic_consumer_goods', [['a1']], '가계 부채 �
   'add_stability = 0.05 set_temp_variable = { income_var_temp = -20 } add_income_with_inflation = yes')
 f('a6', 6, 3, 10, 'GFX_goal_generic_trade', [['a5']], '가격 통제와 배급',
   '쌀과 연료, 생필품의 값을 위원회가 정합니다. 값이 묶이자 가게 선반이 비고, 위원회는 배급표를 찍습니다.',
-  'add_stability = 0.03 add_war_support = 0.03')
+  'add_stability = 0.03 add_war_support = 0.03 country_event = { id = tfrkphn.7508 days = 30 }')
 f('a4', 4, 4, 10, 'GFX_goal_generic_construct_mil_factory', [['a3'], ['a6']], '노동자 관리위원회',
   '국공유화된 공장마다 노동자 관리위원회가 생깁니다. 사장실에는 이제 작업복을 입은 위원장이 앉습니다.',
   'add_political_power = 50 random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }')
@@ -75,7 +75,7 @@ f('l1', 7, 4, 10, 'GFX_goal_generic_national_unity', [['a5']], '무상의료와 
   'add_ideas = TFRKPHN_nec_free_care')
 f('l2', 7, 5, 10, 'GFX_goal_generic_scales', [['l1']], '비정규직 철폐',
   '모든 비정규 노동자가 정규직이 됩니다. 파견 회사는 문을 닫고, 하청 노동자는 원청의 사원증을 받습니다.',
-  'add_stability = 0.05 add_political_power = -25')
+  'add_stability = 0.05 add_political_power = -25 country_event = { id = tfrkphn.7507 days = 30 }')
 f('l3', 7, 6, 10, 'GFX_goal_generic_construction', [['l2']], '집은 사는 곳',
   '두 채 이상의 집은 위원회가 거둬들여 집 없는 사람들에게 나눕니다. 부동산 중개소 문에는 위원회 공고문이 붙습니다.',
   'add_stability = 0.05 add_manpower = 10000')
@@ -112,7 +112,7 @@ f('f3', 20, 2, 10, 'GFX_goal_generic_police_action', [['f1']], '장성 재심사
   'add_stability = -0.05 army_experience = 20 country_event = { id = tfrkphn.7499 days = 15 }')
 f('f4', 19, 3, 10, 'GFX_goal_generic_army_doctrines', [['f2'], ['f3']], '위관에서 영관으로',
   '유신회 청년 장교들이 한꺼번에 진급합니다. 서른 살 소령과 서른다섯 살 중령이 생깁니다.',
-  'army_experience = 20 set_country_flag = TFRKPHN_nec_officers')
+  'army_experience = 20 set_country_flag = TFRKPHN_nec_officers country_event = { id = tfrkphn.7505 days = 25 }')
 
 # ── 중점 파일 ──
 o = ['# [안내] 국가비상위원회 중점 트리. tools/nec_tree/build.py 가 만든다. 7470 이 불러온다.',
@@ -208,6 +208,43 @@ EV = {
   '약속은 셋이었다. 전쟁이 끝나는 날 헌법을 되돌린다. 그로부터 여섯 달 안에 선거를 치른다. 그 선거에 군인은 나가지 않는다.\n\n'
   '방송이 끝나고 기자 하나가 물었다. 약속을 지키지 않으면 어떻게 되느냐고. 남영신은 그때는 지금 위원회에게 하는 일을 자기에게 하면 된다고 답했다. 그 대답은 저녁 뉴스에 나가지 않았다. 부산의 감독관이 지운 것이 아니었다. 그가 직접 지우라고 했다.',
   '약속은 기록으로 남긴다.'),
+ # ── 서사 점검 뒤 덧붙임 (사용자 14시 17분 "다 고쳐봐"): 국회(7503), 당과 장교들(7504, 7505), 이낙연(7506), 사람들의 삶(7507, 7508).
+ # 이낙연과 권영길은 실존 인물: 지어낸 죄 없음, 지어낸 말은 따옴표 없이. 국가 강압 조치(연금, 휴회)까지만.
+ 7503: ('휴회', 'GFX_TFRKPHN_imp_gavel',
+  '위원회 결정문 제11호는 한 문장이었다. 국회는 위원회가 다시 부를 때까지 휴회한다.\n\n'
+  '의원회관의 불은 꺼지지 않았다. 보좌관들은 그대로 출근했고, 의원들은 빈 회의실에 모여 회의록 없는 회의를 했다. 위원회는 막지 않았다. 다만 본회의장 문에는 사무처 직원 둘이 의자를 놓고 앉았다.\n\n'
+  '한 달쯤 지나 영등포의 한 교회 지하 강당에서 의원 마흔 몇 명이 모였다. 그들은 스스로를 국회라고 부르지 않았다. 의원 간담회라고 불렀다. 결의문을 하나 냈지만 어느 방송도 읽지 않았다. 교회 앞에는 그날부터 사복 차림의 젊은 남자 둘이 서 있었다.\n\n'
+  '여의도의 돔은 그 뒤로 스무 달 동안 비어 있었다. 사람들은 그 건물을 가리켜 아직 국회라고 불렀다. 달리 부를 말이 없었다.',
+  '돔은 비어 있다.'),
+ 7504: ('결재판', 'GFX_TFRKPHN_imp_gavel',
+  '위원장실의 결재판은 아침마다 두툼했다. 권영길은 서류를 한 장씩 넘겼다. 노동조합에서 일하던 시절부터 그는 읽지 않은 종이에 이름을 쓰지 않았다.\n\n'
+  '그날 넘긴 서류 가운데 연행 명단이 하나 있었다. 이름이 아홉 개였고, 그 가운데 둘은 그가 아는 사람이었다. 한 사람은 오래전 같은 파업 현장에 있었던 노동운동가였다. 그는 사무처장을 불러 누가 이 명단을 올렸느냐고 물었다. 사무처장은 군사 담당 부서라고 했다. 그 부서는 유신회 장교들이 맡고 있었다.\n\n'
+  '권영길은 두 이름에 줄을 긋고 서명했다. 이튿날 그 두 사람은 연행되었다. 줄을 그은 서류는 사무처 어디에서도 나오지 않았다. 대신 같은 명단이 다른 결재 번호로 처리되어 있었다. 결재란에는 위원장 직무대리라는 도장이 찍혀 있었다.',
+  '줄을 그은 서류를 다시 찾는다.'),
+ 7505: ('군사위원회', 'GFX_TFRKPHN_angry_rally',
+  '위원회 안에 군사위원회가 생긴 것은 공고 없이였다. 회의는 옛 국방부 지하 상황실에서 열렸고, 위원은 모두 영관 장교였다. 당 위원들에게는 회의 날짜가 알려지지 않았다.\n\n'
+  '당 사무총장이 한 번 그 회의에 들어가려 했다. 문 앞의 하사는 명단에 없는 분이라고 했다. 사무총장은 이 위원회를 만든 것이 당이라고 했다. 하사는 다시 한 번 명단을 보았다.\n\n'
+  '그 무렵 군사위원회의 서류에는 서명이 하나씩 늘었다. 갓 진급한 소령의 서명이었다. 그는 몇 해 전까지 계룡에서 참모 장교로 일했다. 계룡의 장성들이 어떤 순서로 결재하는지, 누가 누구와 사관학교 동기인지 그는 다 알고 있었다.\n\n'
+  '당의 신문은 그 달에도 위원회가 민중의 것이라고 썼다. 신문사 편집국장은 그 기사를 쓰고 나서 오래 담배를 피웠다.',
+  '당은 아직 위원회를 쥐고 있다고 믿는다.'),
+ 7506: ('서재의 불', 'GFX_TFRKPHN_imp_gavel',
+  '첫 번째 명단이 나온 날, 위원회는 전직 대통령의 집에도 사람을 보냈다. 연행하지는 않았다. 대문 앞에 경찰 둘을 세우고 전화선을 하나만 남겼다. 위원회는 이것을 신변 보호라고 불렀다.\n\n'
+  '이낙연은 그 뒤로 집 밖에 나가지 않았다. 서재의 불은 밤늦게까지 켜져 있었다. 위원회 조사관이 세 번 찾아와 참전 결정 회의에서 누가 무슨 말을 했는지 물었다. 그는 회의록을 보면 된다고 했다. 결정은 대통령이 했고, 책임도 대통령에게 있다고 했다. 다른 이름은 하나도 대지 않았다.\n\n'
+  '조사관은 네 번째에는 오지 않았다. 대신 대문 앞의 경찰이 넷으로 늘었다.\n\n'
+  '그의 서재에서 무엇이 쓰이고 있는지는 아무도 몰랐다. 기자 시절부터 그는 쓰고 나서야 말을 하는 사람이었다.',
+  '불은 꺼지지 않는다.'),
+ 7507: ('사원증', 'GFX_TFRKPHN_angry_rally',
+  '울산의 자동차 공장 하청 업체에서 열한 해를 일한 용접공은 그날 원청의 사원증을 받았다. 목에 걸고 거울을 보았다. 사진은 십 년 전 것이었다. 인사과에 그 사진밖에 없었다.\n\n'
+  '월급은 넉 달 뒤에 처음으로 원청 직원과 같은 날 들어왔다. 액수도 같았다. 그는 그날 저녁 아내와 고깃집에 갔다. 결혼하고 처음으로 메뉴판 오른쪽 숫자를 먼저 보지 않았다.\n\n'
+  '같은 달 공장의 생산 라인 하나가 멈췄다. 부품을 대던 일본 회사가 거래를 끊었다. 라인이 멈춘 날에도 월급은 나왔다. 노동자 관리위원회는 그 돈이 어디서 나오는지 회의에서 묻지 않았다.\n\n'
+  '용접공은 사원증을 서랍에 넣지 않고 늘 목에 걸고 다녔다. 언제 다시 빼앗길지 모른다고 생각했다.',
+  '사원증은 목에 건다.'),
+ 7508: ('쌀집', 'GFX_TFRKPHN_angry_rally',
+  '망원동의 쌀집은 삼대째였다. 위원회가 쌀값을 묶은 첫 주에 가게 앞에 줄이 섰다. 둘째 주에는 쌀이 떨어졌다. 정해진 값으로는 도매상에서 쌀을 받아 올 수 없었다.\n\n'
+  '셋째 주에 민중위원회가 배급표를 나눠 주었다. 쌀은 동네 주민센터에서 나왔다. 쌀집 주인은 가게 문을 닫고 주민센터 배급 창구에 일자리를 얻었다. 이제 그는 예전 손님들에게 쌀을 내주고 표에 도장을 찍었다.\n\n'
+  '반지하에 사는 노인은 이 겨울 처음으로 쌀을 사려고 돈을 세지 않았다. 표를 내밀면 쌀이 나왔다. 노인은 창구의 쌀집 주인에게 고맙다고 했다. 쌀집 주인은 대답 대신 도장을 한 번 더 세게 찍었다.\n\n'
+  '가게 셔터에는 할아버지가 써 붙인 간판이 그대로 남아 있었다.',
+  '도장을 찍는다.'),
  7497: ('판문점의 탁자', 'GFX_TFRKPHN_imp_gavel',
   '탁자는 그대로였다. 군사분계선이 탁자 한가운데를 지나는 그 파란 건물 안의 탁자. 위원회 대표단은 그 위에 평화협정 초안 서른두 쪽을 내려놓았다.\n\n'
   '북쪽 대표단장은 초안을 넘겨 보지 않았다. 그는 위원회가 정말로 서울을 쥐고 있는지, 군이 위원회의 말을 듣는지부터 물었다. 위원회 대표는 정치위원 제도와 적위대를 설명했다. 북쪽 대표는 고개를 끄덕였지만 펜을 들지 않았다.\n\n'

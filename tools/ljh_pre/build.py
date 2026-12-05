@@ -40,8 +40,8 @@ T[7469] = ('마지막 국무회의', 'GFX_TFRKPHN_imp_gavel',
  [('권한대행 체제로 넘어간다.', 'add_stability = -0.05', 0, 0)])
 T[7470] = ('국가비상위원회', 'GFX_TFRKPHN_imp_gavel',
  "과도 내각이 무너진 지 열하루째, 민중민주당은 국회 앞 천막을 걷고 정부종합청사로 들어갔다. 막아서는 사람은 없었다. 경찰 지휘부는 전날 밤 이미 사표를 냈고, 청사 정문은 계급장 없는 군복을 입은 젊은 장교들이 열어 주었다.\n\n"
- "그날 오후 당 대표단은 국가비상위원회 구성을 발표했다. 위원회는 패전의 책임을 묻는다는 명분으로 헌법 몇 조항의 효력을 멈추었다. 방송사 세 곳에는 위원회가 보낸 감독관이 앉았고, 저녁 뉴스는 위원회 대변인의 얼굴로 시작했다. 대변인 뒤에는 유신회 장교 둘이 서 있었다. 신문들은 이튿날 아침 1면을 하얗게 비워 둔 채 찍혀 나왔다.\n\n"
- "사흘 뒤 위원회는 첫 번째 명단을 공개했다. 참전 결정에 관여한 장관과 장성, 국회 국방위원회 의원들이었다. 명단에 오른 사람들은 출국이 금지되었다. 그날 밤 자택의 문을 두드린 것은 경찰이 아니었다. 유신회의 위관들이 직접 사람을 데려갔다. 위원회는 그들이 재판을 받게 될 것이라고 했다. 언제, 어느 법정에서인지는 말하지 않았다. 데려간 사람 가운데 돌아온 사람은 없었다.\n\n"
+ "그날 오후 당 대표단은 국가비상위원회 구성을 발표했다. 위원회는 패전의 책임을 묻고 나라를 다시 세울 때까지 비상 통치를 하겠다고 했다. 무엇을 멈추고 누구를 부를지는 아직 말하지 않았다. 저녁 뉴스는 위원회 대변인의 얼굴로 시작했다. 대변인 뒤에는 유신회 장교 둘이 서 있었다.\n\n"
+ "국회는 그대로 두었다. 의원들은 이튿날에도 출근했고, 본회의장 문도 열려 있었다. 다만 의장실 열쇠는 그날 밤 위원회 사무처로 넘어갔다. 의원들 가운데 그 열쇠가 무슨 뜻인지 아는 사람은 많지 않았다.\n\n"
  "광장에는 두 종류의 사람이 남았다. 붉은 조끼를 입고 위원회의 발표를 환호하는 사람들과, 아무 말 없이 지하철역으로 걸어가는 사람들이었다. 두 번째 무리가 훨씬 많았다. 그러나 그들은 아무것도 들고 있지 않았다.",
  [('위원회의 시대가 열렸다.', 'add_stability = -0.05 custom_effect_tooltip = TFRKPHN_ljh_nec_tt hidden_effect = { TFRKPHN_ljh_nec_rule = yes }', -5, -5)])
 T[7471] = ('두 번째 명단', 'GFX_TFRKPHN_imp_gavel',
@@ -61,7 +61,7 @@ T[7472] = ('불이 번지는 밤', 'GFX_TFRKPHN_angry_rally',
  "사흘째 아침, 계룡의 작전참모는 상황판에 붉은 핀을 꽂다가 손을 멈췄다. 핀이 모자랐다. 그는 남영신에게 보고했다. 우리가 시작한 일이 아닙니다. 남영신은 상황판을 오래 보다가 대답했다. 이제는 우리가 끝내야 하는 일이다.",
  [('모두 우리 깃발 아래로 부른다.', 'add_political_power = 50', 0, 0), ('따로 싸우게 둔다.', 'add_stability = 0.03', 0, 0)])
 T[7473] = ('여의도의 밤', 'GFX_TFRKPHN_imp_gavel',
- "위원회가 국회를 다시 소집한 것은 넉 달 만이었다. 안건은 하나였다. 위원회에 입법권을 넘기는 특별법이었다. 의원들은 표결에 나오라는 통지를 받았고, 나오지 않은 의원의 이름은 다음 날 신문에 실린다는 말이 돌았다. 그날 본회의장에는 넉 달 동안 보이지 않던 얼굴들까지 대부분 나와 있었다. 본회의장 출입문은 계급장 없는 젊은 장교들이 지켰다.\n\n"
+ "위원회가 국회를 다시 소집한 것은 스무 달 만이었다. 안건은 하나였다. 위원회에 입법권을 넘기는 특별법이었다. 의원들은 표결에 나오라는 통지를 받았고, 나오지 않은 의원의 이름은 다음 날 신문에 실린다는 말이 돌았다. 그날 본회의장에는 넉 달 동안 보이지 않던 얼굴들까지 대부분 나와 있었다. 본회의장 출입문은 계급장 없는 젊은 장교들이 지켰다.\n\n"
  "폭발이 일어난 것은 표결이 시작되고 십일 분 뒤였다. 국회 돔이 안쪽으로 내려앉는 장면은 생중계 카메라 한 대에만 잡혔고, 그 화면은 삼십 초 뒤에 끊겼다.\n\n"
  "위원회는 그날 밤 계룡의 반동 세력이 저지른 테러라고 발표했다. 이튿날 아침에는 가스 설비 사고라고 고쳤다. 사흘 뒤에는 아무 발표도 하지 않았다. 여의도의 잔해를 치운 것은 공병대였고, 현장에 들어간 기자는 한 명도 없었다. 진상 조사 위원회는 만들어지지 않았다.\n\n"
  "그날 본회의장에 있었던 삼백 명 가운데 살아서 나온 사람은 손으로 셀 만큼이었다. 살아남은 사람들 가운데 몇은 그 주가 가기 전에 서울을 떠났다. 남쪽으로 내려간 사람도 있었고, 바다를 건넌 사람도 있었다. 한 사람은 전라도의 고향 집으로 돌아갔다.",
@@ -74,7 +74,7 @@ T[7480] = ('작전 회의', 'GFX_TFRKPHN_imp_gavel',
  "회의실은 조용해졌다. 대량살상무기는 어떤 경우에도 쓰지 않는다. 그것만은 둘 다 처음부터 같은 생각이었다. 나머지는 사령관이 정해야 했다.",
  [('사람을 지키며 간다.', 'add_dynamic_modifier = { modifier = TFRKPHN_ljh_careful days = 180 } set_country_flag = TFRKPHN_ljh_meet', 0, 0), ('빨리, 세게 간다.', 'add_war_support = 0.05 add_dynamic_modifier = { modifier = TFRKPHN_ljh_rush days = 120 } set_country_flag = TFRKPHN_ljh_meet', 0, 0)])
 T[7474] = ('북진', 'GFX_TFRKPHN_angry_rally',
- "천안에서 출발한 행렬은 하루에 이십 킬로미터를 넘지 못했다. 맨 앞에는 구국군의 전차 넉 대가 섰고, 그 뒤로 트럭과 버스와 경운기가 따랐다. 군복을 입은 사람보다 입지 않은 사람이 많았다. 누가 누구의 명령을 듣는지는 아무도 몰랐다. 평택에서 하루를 묵을지는 창원에서 올라온 노동자 대표와 사단 참모가 길바닥에서 언성을 높여 정했다.\n\n"
+ "[TFRKPHN_ljh_hq]에서 출발한 행렬은 하루에 이십 킬로미터를 넘지 못했다. 맨 앞에는 구국군의 전차 넉 대가 섰고, 그 뒤로 트럭과 버스와 경운기가 따랐다. 군복을 입은 사람보다 입지 않은 사람이 많았다. 누가 누구의 명령을 듣는지는 아무도 몰랐다. 평택에서 하루를 묵을지는 창원에서 올라온 노동자 대표와 사단 참모가 길바닥에서 언성을 높여 정했다.\n\n"
  "위원회의 부대는 수원 남쪽에서 한 번 버텼다. 반나절이었다. 그 뒤로는 버티는 부대가 없었다. 버려진 공병 대대 막사에서 구국군 정보장교가 서류철 하나를 들고 나왔다. 폭약 반출 대장이었다. 여의도가 무너지기 사흘 전, 고성능 폭약 열두 상자가 반출되었다. 반출을 승인한 서명은 유신회 소속 중위의 것이었다. 그 중위는 어디에서도 찾을 수 없었다.\n\n"
  "행렬이 한강 남쪽 둑에 닿은 것은 열하루째 저녁이었다. 맨 앞 전차의 해치가 열리고 소대장이 고개를 내밀었다. 그는 강 건너를 한참 보다가 무전기를 들었다. 보고할 말을 찾지 못했다.\n\n"
  "여의도에는 돔이 없었다. 국회의사당이 있던 자리에는 검게 그을린 기둥 몇 개와 무너진 계단만 남아 있었다. 잔해 사이를 걷는 사람들이 있었지만, 행렬을 보고도 손을 흔들지 않았다. 그들은 무언가를 찾고 있었다. 이름이나 얼굴이나, 둘 중 하나였다.",
@@ -431,7 +431,7 @@ _ev = open(R + 'events/TFRKPHN_ljh_cw_events.txt', encoding='utf-8').read()
 if 'id = tfrkphn.7485' not in _ev:
     _ev += ('country_event = { id = tfrkphn.7485 hidden = yes is_triggered_only = yes fire_only_once = yes\n'
             '\timmediate = { clr_global_flag = TFRKPHN_cc_open\n'
-            '\t\tif = { limit = { check_variable = { global.TFRKPHN_cc_r > global.TFRKPHN_cc_k } country_exists = ROK 525 = { is_owned_by = KOR } } ROK = { transfer_state = 525 } country_event = { id = tfrkphn.7487 } if = { limit = { country_exists = ROK } ROK = { country_event = { id = tfrkphn.7487 } } } }\n'
+            '\t\tif = { limit = { check_variable = { global.TFRKPHN_cc_r > global.TFRKPHN_cc_k } country_exists = ROK 525 = { is_owned_by = KOR } } ROK = { transfer_state = 525 } set_global_flag = TFRKPHN_ljh_cc_lost country_event = { id = tfrkphn.7487 } if = { limit = { country_exists = ROK } ROK = { country_event = { id = tfrkphn.7487 } } } }\n'
             '\t\telse = { country_event = { id = tfrkphn.7486 } if = { limit = { country_exists = ROK } ROK = { country_event = { id = tfrkphn.7486 } } } }\n'
             '\t}\n}\n')
     for i, (t, pic, d) in T3.items():
@@ -796,3 +796,12 @@ if ' tfrkphn.7493.t:0' not in _l:
            ' tfrkphn.7493.a:0 "계급장은 전역할 때의 것을 단다."',
            ' TFRKPHN_ljh_rsv_tt:0 "예비역 장군 여덟이 구국군에 들어옵니다.\\n원수: §G이순진, 장준규§!\\n군단장: §G서욱, 김요환, 전인범, 김현집, 엄기학, 박한기§!"']
     open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write(_l.rstrip('\n') + '\n' + '\n'.join(L10) + '\n')
+
+# 충청을 잃은 판에서 북진(7474)의 출발지를 대구로 (사용자 2026-12-05 "다 고쳐봐", 서사 점검 6번)
+open(R + 'common/scripted_localisation/TFRKPHN_ljh_hq_scripted_localisation.txt', 'w', encoding='utf-8', newline='\n').write(
+    '# [안내] 북진 출발지. 충청을 잃었으면(7487, TFRKPHN_ljh_cc_lost) 대구, 아니면 천안. tools/ljh_pre/build.py 가 만든다.\n'
+    'defined_text = {\n\tname = TFRKPHN_ljh_hq\n\ttext = { trigger = { has_global_flag = TFRKPHN_ljh_cc_lost } localization_key = TFRKPHN_ljh_hq_daegu }\n'
+    '\ttext = { localization_key = TFRKPHN_ljh_hq_cheonan }\n}\n')
+_l = open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', encoding='utf-8-sig').read()
+if ' TFRKPHN_ljh_hq_daegu:0' not in _l:
+    open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write(_l.rstrip('\n') + '\n TFRKPHN_ljh_hq_daegu:0 "대구"\n TFRKPHN_ljh_hq_cheonan:0 "천안"\n')
