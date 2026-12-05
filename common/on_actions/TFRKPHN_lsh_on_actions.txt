@@ -1,0 +1,13 @@
+# [안내] 본편 이상훈 지도자 역할에 설명을 붙인다. tools/lsh/build.py 가 만든다.
+on_actions = {
+	on_startup = {
+		effect = {
+			if = { limit = { country_exists = KOR KOR = { has_character = KOR_lee_sang_hoon_char } }
+				KOR = {
+					remove_country_leader_role = { character = KOR_lee_sang_hoon_char ideology = jucheism }
+					add_country_leader_role = { character = KOR_lee_sang_hoon_char country_leader = { desc = KOR_lee_sang_hoon_char_desc ideology = jucheism } promote_leader = no }
+				}
+			}
+		}
+	}
+}
