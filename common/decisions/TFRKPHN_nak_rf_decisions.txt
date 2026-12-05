@@ -4,8 +4,12 @@ TFRKPHN_nak_rf_category = {
 		icon = GFX_decision_generic_welfare
 		cost = 50
 		fire_only_once = yes
+		days_remove = 30
 		visible = { check_variable = { TFRKPHN_nak_rf > -0.5 } }
-		complete_effect = {
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_nak_rf_busy_tt NOT = { has_country_flag = TFRKPHN_nak_rf_busy } } }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_nak_rf_run_tt hidden_effect = { set_country_flag = TFRKPHN_nak_rf_busy } }
+		remove_effect = {
+			clr_country_flag = TFRKPHN_nak_rf_busy
 			custom_effect_tooltip = TFRKPHN_nak_gov_add2_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 2 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s1 = 1 } }
 			if = { limit = { check_variable = { TFRKPHN_nak_rf_s1 > 4.5 } }
@@ -20,8 +24,12 @@ TFRKPHN_nak_rf_category = {
 		icon = GFX_decision_generic_welfare
 		cost = 50
 		fire_only_once = yes
+		days_remove = 30
 		visible = { check_variable = { TFRKPHN_nak_rf > -0.5 } }
-		complete_effect = {
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_nak_rf_busy_tt NOT = { has_country_flag = TFRKPHN_nak_rf_busy } } }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_nak_rf_run_tt hidden_effect = { set_country_flag = TFRKPHN_nak_rf_busy } }
+		remove_effect = {
+			clr_country_flag = TFRKPHN_nak_rf_busy
 			custom_effect_tooltip = TFRKPHN_nak_gov_add2_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 2 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s1 = 1 } }
 			if = { limit = { check_variable = { TFRKPHN_nak_rf_s1 > 4.5 } }
@@ -36,8 +44,12 @@ TFRKPHN_nak_rf_category = {
 		icon = GFX_decision_generic_welfare
 		cost = 50
 		fire_only_once = yes
+		days_remove = 30
 		visible = { check_variable = { TFRKPHN_nak_rf > -0.5 } }
-		complete_effect = {
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_nak_rf_busy_tt NOT = { has_country_flag = TFRKPHN_nak_rf_busy } } }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_nak_rf_run_tt hidden_effect = { set_country_flag = TFRKPHN_nak_rf_busy } }
+		remove_effect = {
+			clr_country_flag = TFRKPHN_nak_rf_busy
 			custom_effect_tooltip = TFRKPHN_nak_gov_add2_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 2 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s1 = 1 } }
 			if = { limit = { check_variable = { TFRKPHN_nak_rf_s1 > 4.5 } }
@@ -52,8 +64,12 @@ TFRKPHN_nak_rf_category = {
 		icon = GFX_decision_generic_welfare
 		cost = 50
 		fire_only_once = yes
+		days_remove = 30
 		visible = { check_variable = { TFRKPHN_nak_rf > -0.5 } }
-		complete_effect = {
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_nak_rf_busy_tt NOT = { has_country_flag = TFRKPHN_nak_rf_busy } } }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_nak_rf_run_tt hidden_effect = { set_country_flag = TFRKPHN_nak_rf_busy } }
+		remove_effect = {
+			clr_country_flag = TFRKPHN_nak_rf_busy
 			custom_effect_tooltip = TFRKPHN_nak_gov_add2_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 2 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s1 = 1 } }
 			if = { limit = { check_variable = { TFRKPHN_nak_rf_s1 > 4.5 } }
@@ -68,8 +84,12 @@ TFRKPHN_nak_rf_category = {
 		icon = GFX_decision_generic_welfare
 		cost = 50
 		fire_only_once = yes
+		days_remove = 30
 		visible = { check_variable = { TFRKPHN_nak_rf > -0.5 } }
-		complete_effect = {
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_nak_rf_busy_tt NOT = { has_country_flag = TFRKPHN_nak_rf_busy } } }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_nak_rf_run_tt hidden_effect = { set_country_flag = TFRKPHN_nak_rf_busy } }
+		remove_effect = {
+			clr_country_flag = TFRKPHN_nak_rf_busy
 			custom_effect_tooltip = TFRKPHN_nak_gov_add2_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 2 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s1 = 1 } }
 			if = { limit = { check_variable = { TFRKPHN_nak_rf_s1 > 4.5 } }
@@ -84,8 +104,12 @@ TFRKPHN_nak_rf_category = {
 		icon = GFX_decision_generic_welfare
 		cost = 50
 		fire_only_once = yes
+		days_remove = 30
 		visible = { check_variable = { TFRKPHN_nak_rf > 0.5 } }
-		complete_effect = {
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_nak_rf_busy_tt NOT = { has_country_flag = TFRKPHN_nak_rf_busy } } }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_nak_rf_run_tt hidden_effect = { set_country_flag = TFRKPHN_nak_rf_busy } }
+		remove_effect = {
+			clr_country_flag = TFRKPHN_nak_rf_busy
 			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s2 = 1 } }
 			if = { limit = { check_variable = { TFRKPHN_nak_rf_s2 > 4.5 } }
@@ -100,8 +124,12 @@ TFRKPHN_nak_rf_category = {
 		icon = GFX_decision_generic_welfare
 		cost = 50
 		fire_only_once = yes
+		days_remove = 30
 		visible = { check_variable = { TFRKPHN_nak_rf > 0.5 } }
-		complete_effect = {
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_nak_rf_busy_tt NOT = { has_country_flag = TFRKPHN_nak_rf_busy } } }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_nak_rf_run_tt hidden_effect = { set_country_flag = TFRKPHN_nak_rf_busy } }
+		remove_effect = {
+			clr_country_flag = TFRKPHN_nak_rf_busy
 			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s2 = 1 } }
 			if = { limit = { check_variable = { TFRKPHN_nak_rf_s2 > 4.5 } }
@@ -116,8 +144,12 @@ TFRKPHN_nak_rf_category = {
 		icon = GFX_decision_generic_welfare
 		cost = 50
 		fire_only_once = yes
+		days_remove = 30
 		visible = { check_variable = { TFRKPHN_nak_rf > 0.5 } }
-		complete_effect = {
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_nak_rf_busy_tt NOT = { has_country_flag = TFRKPHN_nak_rf_busy } } }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_nak_rf_run_tt hidden_effect = { set_country_flag = TFRKPHN_nak_rf_busy } }
+		remove_effect = {
+			clr_country_flag = TFRKPHN_nak_rf_busy
 			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s2 = 1 } }
 			if = { limit = { check_variable = { TFRKPHN_nak_rf_s2 > 4.5 } }
@@ -132,8 +164,12 @@ TFRKPHN_nak_rf_category = {
 		icon = GFX_decision_generic_welfare
 		cost = 50
 		fire_only_once = yes
+		days_remove = 30
 		visible = { check_variable = { TFRKPHN_nak_rf > 0.5 } }
-		complete_effect = {
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_nak_rf_busy_tt NOT = { has_country_flag = TFRKPHN_nak_rf_busy } } }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_nak_rf_run_tt hidden_effect = { set_country_flag = TFRKPHN_nak_rf_busy } }
+		remove_effect = {
+			clr_country_flag = TFRKPHN_nak_rf_busy
 			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s2 = 1 } }
 			if = { limit = { check_variable = { TFRKPHN_nak_rf_s2 > 4.5 } }
@@ -148,8 +184,12 @@ TFRKPHN_nak_rf_category = {
 		icon = GFX_decision_generic_welfare
 		cost = 50
 		fire_only_once = yes
+		days_remove = 30
 		visible = { check_variable = { TFRKPHN_nak_rf > 0.5 } }
-		complete_effect = {
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_nak_rf_busy_tt NOT = { has_country_flag = TFRKPHN_nak_rf_busy } } }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_nak_rf_run_tt hidden_effect = { set_country_flag = TFRKPHN_nak_rf_busy } }
+		remove_effect = {
+			clr_country_flag = TFRKPHN_nak_rf_busy
 			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s2 = 1 } }
 			if = { limit = { check_variable = { TFRKPHN_nak_rf_s2 > 4.5 } }
@@ -164,8 +204,12 @@ TFRKPHN_nak_rf_category = {
 		icon = GFX_decision_generic_welfare
 		cost = 50
 		fire_only_once = yes
+		days_remove = 30
 		visible = { check_variable = { TFRKPHN_nak_rf > 1.5 } }
-		complete_effect = {
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_nak_rf_busy_tt NOT = { has_country_flag = TFRKPHN_nak_rf_busy } } }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_nak_rf_run_tt hidden_effect = { set_country_flag = TFRKPHN_nak_rf_busy } }
+		remove_effect = {
+			clr_country_flag = TFRKPHN_nak_rf_busy
 			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s3 = 1 } }
 			if = { limit = { check_variable = { TFRKPHN_nak_rf_s3 > 4.5 } }
@@ -180,8 +224,12 @@ TFRKPHN_nak_rf_category = {
 		icon = GFX_decision_generic_welfare
 		cost = 50
 		fire_only_once = yes
+		days_remove = 30
 		visible = { check_variable = { TFRKPHN_nak_rf > 1.5 } }
-		complete_effect = {
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_nak_rf_busy_tt NOT = { has_country_flag = TFRKPHN_nak_rf_busy } } }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_nak_rf_run_tt hidden_effect = { set_country_flag = TFRKPHN_nak_rf_busy } }
+		remove_effect = {
+			clr_country_flag = TFRKPHN_nak_rf_busy
 			add_manpower = 5000 custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s3 = 1 } }
 			if = { limit = { check_variable = { TFRKPHN_nak_rf_s3 > 4.5 } }
@@ -196,8 +244,12 @@ TFRKPHN_nak_rf_category = {
 		icon = GFX_decision_generic_welfare
 		cost = 50
 		fire_only_once = yes
+		days_remove = 30
 		visible = { check_variable = { TFRKPHN_nak_rf > 1.5 } }
-		complete_effect = {
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_nak_rf_busy_tt NOT = { has_country_flag = TFRKPHN_nak_rf_busy } } }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_nak_rf_run_tt hidden_effect = { set_country_flag = TFRKPHN_nak_rf_busy } }
+		remove_effect = {
+			clr_country_flag = TFRKPHN_nak_rf_busy
 			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s3 = 1 } }
 			if = { limit = { check_variable = { TFRKPHN_nak_rf_s3 > 4.5 } }
@@ -212,8 +264,12 @@ TFRKPHN_nak_rf_category = {
 		icon = GFX_decision_generic_welfare
 		cost = 50
 		fire_only_once = yes
+		days_remove = 30
 		visible = { check_variable = { TFRKPHN_nak_rf > 1.5 } }
-		complete_effect = {
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_nak_rf_busy_tt NOT = { has_country_flag = TFRKPHN_nak_rf_busy } } }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_nak_rf_run_tt hidden_effect = { set_country_flag = TFRKPHN_nak_rf_busy } }
+		remove_effect = {
+			clr_country_flag = TFRKPHN_nak_rf_busy
 			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s3 = 1 } }
 			if = { limit = { check_variable = { TFRKPHN_nak_rf_s3 > 4.5 } }
@@ -228,8 +284,12 @@ TFRKPHN_nak_rf_category = {
 		icon = GFX_decision_generic_welfare
 		cost = 50
 		fire_only_once = yes
+		days_remove = 30
 		visible = { check_variable = { TFRKPHN_nak_rf > 1.5 } }
-		complete_effect = {
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_nak_rf_busy_tt NOT = { has_country_flag = TFRKPHN_nak_rf_busy } } }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_nak_rf_run_tt hidden_effect = { set_country_flag = TFRKPHN_nak_rf_busy } }
+		remove_effect = {
+			clr_country_flag = TFRKPHN_nak_rf_busy
 			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s3 = 1 } }
 			if = { limit = { check_variable = { TFRKPHN_nak_rf_s3 > 4.5 } }
@@ -244,8 +304,12 @@ TFRKPHN_nak_rf_category = {
 		icon = GFX_decision_generic_welfare
 		cost = 50
 		fire_only_once = yes
+		days_remove = 30
 		visible = { check_variable = { TFRKPHN_nak_rf > 2.5 } }
-		complete_effect = {
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_nak_rf_busy_tt NOT = { has_country_flag = TFRKPHN_nak_rf_busy } } }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_nak_rf_run_tt hidden_effect = { set_country_flag = TFRKPHN_nak_rf_busy } }
+		remove_effect = {
+			clr_country_flag = TFRKPHN_nak_rf_busy
 			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s4 = 1 } }
 			if = { limit = { check_variable = { TFRKPHN_nak_rf_s4 > 4.5 } }
@@ -260,8 +324,12 @@ TFRKPHN_nak_rf_category = {
 		icon = GFX_decision_generic_welfare
 		cost = 50
 		fire_only_once = yes
+		days_remove = 30
 		visible = { check_variable = { TFRKPHN_nak_rf > 2.5 } }
-		complete_effect = {
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_nak_rf_busy_tt NOT = { has_country_flag = TFRKPHN_nak_rf_busy } } }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_nak_rf_run_tt hidden_effect = { set_country_flag = TFRKPHN_nak_rf_busy } }
+		remove_effect = {
+			clr_country_flag = TFRKPHN_nak_rf_busy
 			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s4 = 1 } }
 			if = { limit = { check_variable = { TFRKPHN_nak_rf_s4 > 4.5 } }
@@ -276,8 +344,12 @@ TFRKPHN_nak_rf_category = {
 		icon = GFX_decision_generic_welfare
 		cost = 50
 		fire_only_once = yes
+		days_remove = 30
 		visible = { check_variable = { TFRKPHN_nak_rf > 2.5 } }
-		complete_effect = {
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_nak_rf_busy_tt NOT = { has_country_flag = TFRKPHN_nak_rf_busy } } }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_nak_rf_run_tt hidden_effect = { set_country_flag = TFRKPHN_nak_rf_busy } }
+		remove_effect = {
+			clr_country_flag = TFRKPHN_nak_rf_busy
 			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s4 = 1 } }
 			if = { limit = { check_variable = { TFRKPHN_nak_rf_s4 > 4.5 } }
@@ -292,8 +364,12 @@ TFRKPHN_nak_rf_category = {
 		icon = GFX_decision_generic_welfare
 		cost = 50
 		fire_only_once = yes
+		days_remove = 30
 		visible = { check_variable = { TFRKPHN_nak_rf > 2.5 } }
-		complete_effect = {
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_nak_rf_busy_tt NOT = { has_country_flag = TFRKPHN_nak_rf_busy } } }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_nak_rf_run_tt hidden_effect = { set_country_flag = TFRKPHN_nak_rf_busy } }
+		remove_effect = {
+			clr_country_flag = TFRKPHN_nak_rf_busy
 			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s4 = 1 } }
 			if = { limit = { check_variable = { TFRKPHN_nak_rf_s4 > 4.5 } }
@@ -308,8 +384,12 @@ TFRKPHN_nak_rf_category = {
 		icon = GFX_decision_generic_welfare
 		cost = 50
 		fire_only_once = yes
+		days_remove = 30
 		visible = { check_variable = { TFRKPHN_nak_rf > 2.5 } }
-		complete_effect = {
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_nak_rf_busy_tt NOT = { has_country_flag = TFRKPHN_nak_rf_busy } } }
+		complete_effect = { custom_effect_tooltip = TFRKPHN_nak_rf_run_tt hidden_effect = { set_country_flag = TFRKPHN_nak_rf_busy } }
+		remove_effect = {
+			clr_country_flag = TFRKPHN_nak_rf_busy
 			custom_effect_tooltip = TFRKPHN_nak_ms_add3_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 3 } TFRKPHN_nak_ms_refresh = yes }
 			hidden_effect = { add_to_variable = { TFRKPHN_nak_rf_n = 1 } set_variable = { TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n } add_to_variable = { TFRKPHN_nak_rf_f = 1 } add_to_variable = { TFRKPHN_nak_rf_s4 = 1 } }
 			if = { limit = { check_variable = { TFRKPHN_nak_rf_s4 > 4.5 } }

@@ -10,6 +10,8 @@ def W(p, s, enc='utf-8'): open(R + p, 'w', encoding=enc, newline='').write(s.rep
 def esc(s): return s.replace('"', '\\"').replace('\n', '\\n')
 MS = lambda n: f'custom_effect_tooltip = TFRKPHN_nak_ms_add{n}_tt hidden_effect = {{ add_to_variable = {{ TFRKPHN_nak_ms = {n} }} TFRKPHN_nak_ms_refresh = yes }}'
 GOV = lambda n: f'custom_effect_tooltip = TFRKPHN_nak_gov_add{n}_tt hidden_effect = {{ add_to_variable = {{ TFRKPHN_nak_gov = {n} }} TFRKPHN_nak_ms_refresh = yes }}'
+# 사용자 21시 31분 "한 디시전 찍으면 그 기간동안 다른 디시전못함": 결정마다 시행 기간, 그동안 이 탭의 다른 결정은 막힌다. 효과와 피라미드는 시행이 끝날 때.
+DAYS = 30
 STAGES = [
  ('범국민특별위원회', GOV(5), [
    ('특별위원회를 꾸린다', '노동계와 재계, 시민사회와 지방정부가 한 탁자에 앉는 국민생활기준 2030 범국민특별위원회를 꾸립니다.', GOV(2)),
@@ -41,8 +43,11 @@ for si, (snm, sbonus, decs) in enumerate(STAGES, 1):
     for di, (dnm, ddesc, deff) in enumerate(decs, 1):
         D.append(
             f'\tTFRKPHN_nak_rf_{si}_{di} = {{\n\t\ticon = GFX_decision_generic_welfare\n\t\tcost = 50\n\t\tfire_only_once = yes\n'
+            f'\t\tdays_remove = {DAYS}\n'
             f'\t\tvisible = {{ check_variable = {{ TFRKPHN_nak_rf > {si - 1.5} }} }}\n'
-            f'\t\tcomplete_effect = {{\n\t\t\t{deff}\n'
+            f'\t\tavailable = {{ custom_trigger_tooltip = {{ tooltip = TFRKPHN_nak_rf_busy_tt NOT = {{ has_country_flag = TFRKPHN_nak_rf_busy }} }} }}\n'
+            f'\t\tcomplete_effect = {{ custom_effect_tooltip = TFRKPHN_nak_rf_run_tt hidden_effect = {{ set_country_flag = TFRKPHN_nak_rf_busy }} }}\n'
+            f'\t\tremove_effect = {{\n\t\t\tclr_country_flag = TFRKPHN_nak_rf_busy\n\t\t\t{deff}\n'
             f'\t\t\thidden_effect = {{ add_to_variable = {{ TFRKPHN_nak_rf_n = 1 }} set_variable = {{ TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n }} add_to_variable = {{ TFRKPHN_nak_rf_f = 1 }} add_to_variable = {{ TFRKPHN_nak_rf_s{si} = 1 }} }}\n'
             f'\t\t\tif = {{ limit = {{ check_variable = {{ TFRKPHN_nak_rf_s{si} > 4.5 }} }}\n\t\t\t\tcustom_effect_tooltip = TFRKPHN_nak_rf_stage{si}_tt\n\t\t\t\tset_variable = {{ TFRKPHN_nak_rf = {si} }}\n\t\t\t\t{sbonus}\n\t\t\t}}\n\t\t}}\n'
             f'\t\tai_will_do = {{ factor = 1 }}\n\t}}')
@@ -76,7 +81,9 @@ ideas = {
 ''')
 L = ['l_korean:', ' # [안내] 이낙연 결정 탭 국민생활기준 2030. tools/nak_rf/build.py 가 만든다. 글은 Claude가 실제 2021년 제안을 바탕으로 쓴 것.',
  ' TFRKPHN_nak_rf_category:0 "국민생활기준 2030"',
- ' TFRKPHN_nak_rf_category_desc:0 "소득, 주거, 의료, 돌봄, 교육, 노동에서 국가가 국민생활의 최저기준을 보장하고 적정기준을 지향합니다.\\n\\n지금 §Y[?TFRKPHN_nak_rf|0]§! / 4단계를 마쳤습니다 (결정 §Y[?TFRKPHN_nak_rf_n|0]§! / 20). 단계마다 결정이 다섯 있고, 하나에 정치력 50입니다. 결정을 누를 때마다 피라미드가 아래에서부터 채워지고, 한 단계의 다섯을 모두 하면 단계 보너스와 함께 다음 단계가 열립니다."',
+ ' TFRKPHN_nak_rf_category_desc:0 "소득, 주거, 의료, 돌봄, 교육, 노동에서 국가가 국민생활의 최저기준을 보장하고 적정기준을 지향합니다.\\n\\n지금 §Y[?TFRKPHN_nak_rf|0]§! / 4단계를 마쳤습니다 (결정 §Y[?TFRKPHN_nak_rf_n|0]§! / 20). 단계마다 결정이 다섯 있고, 하나에 정치력 50입니다. 결정 하나를 시행하는 30일 동안은 다른 결정을 할 수 없습니다. 시행이 끝날 때마다 피라미드가 아래에서부터 채워지고, 한 단계의 다섯을 모두 하면 단계 보너스와 함께 다음 단계가 열립니다."',
+ ' TFRKPHN_nak_rf_busy_tt:0 "지금 시행 중인 개혁이 없어야 합니다."',
+ ' TFRKPHN_nak_rf_run_tt:0 "§Y30일§! 동안 시행합니다. 그동안 이 탭의 다른 결정은 할 수 없습니다. 시행이 끝나면 아래 효과가 나고 피라미드가 채워집니다."',
  ' TFRKPHN_nak_rf_open_tt:0 "결정 탭 §Y국민생활기준 2030§!이 열립니다. 네 단계로 나뉜 개혁을 차례로 시행합니다."',
  ' TFRKPHN_nak_rf_done:0 "국민생활기준 2030"',
  ' TFRKPHN_nak_rf_done_desc:0 "국가가 국민생활의 최저기준을 보장합니다."',
