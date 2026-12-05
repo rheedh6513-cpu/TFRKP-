@@ -17,7 +17,7 @@ def patch(p, a, b):
 OPEN_OFF = 'always = no }\t# 이낙연 루트로 옮김 (tools/nak_pm)'
 for p in ('tools/tnoh/build.py', 'common/scripted_effects/TFRKPHN_tnoh_scripted_effects.txt'):
     patch(p, 'if = { limit = { NOT = { has_country_flag = TFRKPHN_pq_on } has_idea = TFRKPHN_lee_in_je_HM }', 'if = { limit = { ' + OPEN_OFF)
-    patch(p, 'if = { limit = { NOT = { has_idea = TFRKPHN_lee_in_je_HM } }', 'if = { limit = { NOT = { has_idea = TFRKPHN_jeong_chung_rae_HM } } }')
+    patch(p, 'if = { limit = { NOT = { has_idea = TFRKPHN_lee_in_je_HM } }', 'if = { limit = { NOT = { has_idea = TFRKPHN_jeong_chung_rae_HM } }')
 for p in ('tools/tnoh/whole.py', 'common/scripted_effects/TFRKPHN_tnow_scripted_effects.txt'):
     patch(p, 'if = { limit = { NOT = { has_country_flag = TFRKPHN_pq_on } NOT = { has_country_flag = TFRKPHN_pq_lee_out } has_idea = TFRKPHN_lee_in_je_HM }', 'if = { limit = { ' + OPEN_OFF)
 for p in ('tools/tnoh/build.py', 'common/decisions/TFRKPHN_tnoh_decisions.txt'):
