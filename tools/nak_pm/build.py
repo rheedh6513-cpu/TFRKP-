@@ -41,7 +41,7 @@ ideas = {
 			}
 		}
 		TFRKPHN_kim_kyung_soo_HM = {	# 승전 뒤 두 번째 총리 (사용자 2026-12-05 21시 12분 "승전하면 다음 총리를 김경수로"), 사건 7313
-			picture = TFRKPHN_kim_kyung_soo_HM
+			picture = KOR_kim_gyeong_soo	# 본편 장관 아이콘 (경남도지사 김경수)
 			allowed = { original_tag = KOR }
 			allowed_to_remove = { head_minister_trigger = yes }
 			available = { }
@@ -57,7 +57,6 @@ ideas = {
 W('interface/TFRKPHN_nak_pm.gfx', '''# [안내] tools/nak_pm/build.py 가 만든다.
 spriteTypes = {
 	spriteType = { name = "GFX_idea_TFRKPHN_jeong_chung_rae_HM" texturefile = "gfx/interface/ideas/TFRKPHN_jeong_chung_rae_HM.png" }
-	spriteType = { name = "GFX_idea_TFRKPHN_kim_kyung_soo_HM" texturefile = "gfx/interface/ideas/TFRKPHN_kim_kyung_soo_HM.png" }
 	spriteType = { name = "GFX_TFRKPHN_nak_pm_pair" texturefile = "gfx/event_pictures/TFRKPHN_nak_pm_pair.png" }
 	spriteType = { name = "GFX_TFRKPHN_nak_pm_pair_small" texturefile = "gfx/interface/TFRKPHN_nak/TFRKPHN_nak_pm_pair_small.png" }
 }
@@ -71,20 +70,6 @@ subprocess.run(['python3', R + 'tools/event_filter.py', '--force', R + 'gfx/even
 cover(src, 360, 180, 0.3).save(R + 'gfx/interface/TFRKPHN_nak/TFRKPHN_nak_pm_pair_small.png')
 
 import numpy as np, glob
-if not os.path.exists(R + 'tools/nak_pm/src_kks.png'):	# 사진이 오기 전 임시 아이콘: 빈 얼굴
-    ref = np.asarray(Image.open(R + 'gfx/interface/ideas/TFRKPHN_lee_in_je.png').convert('RGBA')).astype(int)
-    fs = [f for f in glob.glob(R + 'gfx/interface/ideas/*.png') if Image.open(f).size == (62, 67)]
-    ring = np.zeros(ref.shape[:2], bool); ring[:3] = ring[-3:] = True; ring[:, :3] = ring[:, -3:] = True
-    same = [x for x in (np.asarray(Image.open(f).convert('RGBA')).astype(int) for f in fs) if np.abs(x - ref)[ring].mean() < 3]
-    msk = np.stack(same)[..., :3].std(0).mean(-1) > 8
-    a = ref.copy(); yy, xx = np.where(msk)
-    cy, cx = (yy.min() + yy.max()) / 2, (xx.min() + xx.max()) / 2
-    for y, x in zip(yy, xx):
-        head = ((y - (cy - 5)) / 10) ** 2 + ((x - cx) / 8) ** 2 < 1
-        body = y > cy + 8 and abs(x - cx) < (y - cy - 4) * 1.4
-        a[y, x, :3] = (70, 70, 78) if head or body else (104, 84, 140)
-    Image.fromarray(a.astype('uint8'), 'RGBA').save(R + 'gfx/interface/ideas/TFRKPHN_kim_kyung_soo_HM.png')
-
 W('common/scripted_effects/TFRKPHN_nak_pm_scripted_effects.txt', '# [안내] tools/nak_pm/build.py 가 만든다.\n'
   'TFRKPHN_nak_pm_start = {\n\tset_country_flag = TFRKPHN_nak_pm_set\n'
   + ''.join(f'\tif = {{ limit = {{ has_idea = {h} }} remove_ideas = {h} }}\n' for h in HMS) +
