@@ -105,3 +105,33 @@ assert b in s
 open(p, 'w', encoding='utf-8', newline='').write(s)
 subprocess.run(['python3', R + 'tools/nak_rf/pyramid.py'], check=True)
 print('ok')
+
+# 사건 7513: 개혁구성하기를 끝내면 국민생활기준 2030 설명과 비전 (사용자 21시 40분 "개혁구상하기 이벤트는 2030정책 설명과 비전으로")
+# 그림: 사용자가 준 노란 조끼 단체 사진(민생 3단계 사진과 같은 원본)을 500x250으로 자르고 이벤트 필터.
+from PIL import Image
+_src = Image.open(R + 'tools/nak_rf/src_ev.jpg').convert('RGB')
+_s = 500 / _src.width; _im = _src.resize((500, round(_src.height * _s)), Image.LANCZOS)
+_y = max(0, (_im.height - 250) // 2 + 10); _im.crop((0, _y, 500, _y + 250)).save(R + 'gfx/event_pictures/TFRKPHN_nak_rf_ev.png')
+subprocess.run(['python3', R + 'tools/event_filter.py', '--force', R + 'gfx/event_pictures/TFRKPHN_nak_rf_ev.png'], check=True)
+open(R + 'interface/TFRKPHN_nak_rf_ev.gfx', 'w', encoding='utf-8', newline='\r\n').write('# [안내] tools/nak_rf/build.py 가 만든다.\nspriteTypes = {\n\tspriteType = { name = "GFX_TFRKPHN_nak_rf_ev" texturefile = "gfx/event_pictures/TFRKPHN_nak_rf_ev.png" }\n}\n')
+EVT = ('국민생활기준 2030',
+ '국회 본회의장의 전광판에 숫자 하나가 떴다. 2030. 대통령은 시정연설 원고의 첫 장을 넘기고 안경을 고쳐 썼다.\n\n'
+ '그는 먼저 숫자를 읊었다. 국민소득은 3만 달러를 넘었는데 복지는 아직 2만 달러에 머물러 있다. 아파도 쉬지 못하는 노동자가 있고, 아이를 맡길 곳이 없어 일을 그만두는 부모가 있고, 월급을 모아도 서울에 집 한 칸 마련할 수 없는 청년이 있다. 나라가 부자가 되는 동안 삶의 바닥은 그대로였다는 것이 그의 진단이었다.\n\n'
+ '그래서 정부는 바닥부터 정하겠다고 했다. 소득, 주거, 의료, 돌봄, 교육, 노동. 여섯 분야마다 국가가 반드시 지킬 최저기준을 정하고, 2030년까지 국민이 바라는 적정기준으로 끌어올린다. 모두에게 똑같이 나눠 주는 기본소득이 아니라, 누구도 그 아래로 떨어지지 않게 받치는 그물이다. 그물은 위원회에서 시작해 소득과 돌봄, 노동과 의료, 주거와 교육으로 한 층씩 쌓아 올린다.\n\n'
+ '연설은 이십삼 분이었다. 야당 의석에서는 재원은 어디서 나오느냐는 고함이 몇 번 나왔고, 여당 의석의 박수는 끝 무렵에야 길어졌다. 대통령은 원고를 덮으며 마지막 문장을 원고 없이 말했다. 2030년에 이 연단에 서는 사람이 오늘의 약속을 숫자로 확인할 수 있게 하겠다고.',
+ '삶의 바닥은 국가가 책임진다.')
+open(R + 'events/TFRKPHN_nak_rf_events.txt', 'w', encoding='utf-8', newline='\r\n').write(
+ '# [안내] tools/nak_rf/build.py 가 만든다. 중점 6 「개혁구성하기」가 부른다.\nadd_namespace = tfrkphn\ncountry_event = {\n\tid = tfrkphn.7513\n\ttitle = tfrkphn.7513.t\n\tdesc = tfrkphn.7513.d\n\tpicture = GFX_TFRKPHN_nak_rf_ev\n\tis_triggered_only = yes\n\tfire_only_once = yes\n\toption = { name = tfrkphn.7513.a }\n}\n')
+_lp = R + 'localisation/korean/replace/zzzzz_TFRKPHN_nak_rf_l_korean.yml'
+_t = open(_lp, encoding='utf-8-sig').read().rstrip('\n')
+_t += f'\n tfrkphn.7513.t:0 "{EVT[0]}"\n tfrkphn.7513.d:0 "{esc(EVT[1])}"\n tfrkphn.7513.a:0 "{EVT[2]}"\n'
+for _c in _t:
+    assert ('가' <= _c <= '힣') or ord(_c) < 128 or _c in '§%﻿', _c
+open(_lp, 'w', encoding='utf-8-sig', newline='').write(_t.replace('\r\n', '\n').replace('\n', '\r\n'))
+_p = R + 'common/national_focus/TFRKPHN_nak_focus.txt'; _s2 = open(_p, encoding='utf-8', newline='').read()
+_a = 'set_variable = { TFRKPHN_nak_rf_f = 1 } }\r\n'
+if 'tfrkphn.7513' not in _s2:
+    assert _a in _s2
+    _s2 = _s2.replace(_a, _a + '\t\t\tcountry_event = { id = tfrkphn.7513 days = 1 }\r\n', 1)
+    open(_p, 'w', encoding='utf-8', newline='').write(_s2)
+print('ev ok')
