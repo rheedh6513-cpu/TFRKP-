@@ -1765,8 +1765,8 @@ focus_tree = {
 		x = 48
 		y = 11
 		cost = 5
-		allow_branch = { has_country_flag = KOR_great_asia_war NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } }
-		available = { has_country_flag = KOR_great_asia_war NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed }  }
+		allow_branch = { has_completed_focus = TFRKPHN_cho_19 NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } }
+		available = { has_completed_focus = TFRKPHN_cho_19 NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed }  }
 		ai_will_do = { factor = 3 }
 		completion_reward = { add_war_support = 0.10 custom_effect_tooltip = TFRKPHN_cw_cr10_tt hidden_effect = { set_temp_variable = { cr_add = 10 } TFRKPHN_cr_add = yes } country_event = { id = tfrkphn.7517 days = 1 } }
 	}
@@ -1777,7 +1777,7 @@ focus_tree = {
 		y = 12
 		cost = 5
 		prerequisite = { focus = TFRKPHN_cho_w0 }
-		available = { has_country_flag = KOR_great_asia_war NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed }  }
+		available = { has_completed_focus = TFRKPHN_cho_19 NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed }  }
 		ai_will_do = { factor = 3 }
 		completion_reward = { division_template = { name = "Taegeukgi Uiyongdae" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } } support = { engineer = { x = 0 y = 0 } } } 1041 = { create_unit = { division = "division_template = \"Taegeukgi Uiyongdae\" start_experience_factor = 0.2 start_equipment_factor = 0.8" owner = KOR count = 3 } } custom_effect_tooltip = TFRKPHN_cw_cr-5_tt hidden_effect = { set_temp_variable = { cr_add = -5 } TFRKPHN_cr_add = yes } }
 	}
@@ -1788,7 +1788,7 @@ focus_tree = {
 		y = 12
 		cost = 5
 		prerequisite = { focus = TFRKPHN_cho_w0 }
-		available = { has_country_flag = KOR_great_asia_war NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed }  }
+		available = { has_completed_focus = TFRKPHN_cho_19 NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed }  }
 		ai_will_do = { factor = 3 }
 		completion_reward = { add_war_support = 0.05 custom_effect_tooltip = TFRKPHN_cw_cr10_tt hidden_effect = { set_temp_variable = { cr_add = 10 } TFRKPHN_cr_add = yes } hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_kp_init NOT = { has_country_flag = TFRKPHN_kp_closed } } add_to_variable = { TFRKPHN_kp_real = 3 } TFRKPHN_kp_refresh = yes } } country_event = { id = tfrkphn.7518 days = 1 } }
 	}
@@ -1799,7 +1799,7 @@ focus_tree = {
 		y = 12
 		cost = 5
 		prerequisite = { focus = TFRKPHN_cho_w0 }
-		available = { has_country_flag = KOR_great_asia_war NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed }  }
+		available = { has_completed_focus = TFRKPHN_cho_19 NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed }  }
 		ai_will_do = { factor = 3 }
 		completion_reward = { add_political_power = 100 add_stability = 0.03 }
 	}
@@ -1810,7 +1810,7 @@ focus_tree = {
 		y = 13
 		cost = 5
 		prerequisite = { focus = TFRKPHN_cho_w1 }
-		available = { has_country_flag = KOR_great_asia_war NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed }  }
+		available = { has_completed_focus = TFRKPHN_cho_19 NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed }  }
 		ai_will_do = { factor = 3 }
 		completion_reward = { add_manpower = 30000 army_experience = 25 hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_atk = 0.03 } force_update_dynamic_modifier = yes } } }
 	}
@@ -1821,7 +1821,7 @@ focus_tree = {
 		y = 13
 		cost = 5
 		prerequisite = { focus = TFRKPHN_cho_w2 focus = TFRKPHN_cho_w3 }
-		available = { has_country_flag = KOR_great_asia_war NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed }  }
+		available = { has_completed_focus = TFRKPHN_cho_19 NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed }  }
 		ai_will_do = { factor = 3 }
 		completion_reward = { add_war_support = 0.05 add_stability = 0.02 hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_def = 0.03 } force_update_dynamic_modifier = yes } } }
 	}
@@ -1833,7 +1833,7 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = TFRKPHN_cho_w4 focus = TFRKPHN_cho_w5 }
 		mutually_exclusive = { focus = TFRKPHN_cho_w7 }
-		available = { has_country_flag = KOR_great_asia_war NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
+		available = { has_completed_focus = TFRKPHN_cho_19 NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 3 }
 		completion_reward = { add_ideas = TFRKPHN_cw_ci hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_kp_init NOT = { has_country_flag = TFRKPHN_kp_closed } } add_to_variable = { TFRKPHN_kp_real = -3 } TFRKPHN_kp_refresh = yes } } }
 	}
@@ -1845,7 +1845,7 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = TFRKPHN_cho_w4 focus = TFRKPHN_cho_w5 }
 		mutually_exclusive = { focus = TFRKPHN_cho_w6 }
-		available = { has_country_flag = KOR_great_asia_war NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } has_country_flag = TFRKPHN_kmu_pres }
+		available = { has_completed_focus = TFRKPHN_cho_19 NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } has_country_flag = TFRKPHN_kmu_pres }
 		ai_will_do = { factor = 3 }
 		completion_reward = { add_ideas = TFRKPHN_cw_ind random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 1 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
 	}
@@ -1856,7 +1856,7 @@ focus_tree = {
 		y = 15
 		cost = 5
 		prerequisite = { focus = TFRKPHN_cho_w6 focus = TFRKPHN_cho_w7 }
-		available = { has_country_flag = KOR_great_asia_war NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed }  }
+		available = { has_completed_focus = TFRKPHN_cho_19 NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed }  }
 		ai_will_do = { factor = 3 }
 		completion_reward = { add_ideas = TFRKPHN_cw_win custom_effect_tooltip = TFRKPHN_cw_cr10_tt hidden_effect = { set_temp_variable = { cr_add = 10 } TFRKPHN_cr_add = yes } country_event = { id = tfrkphn.7519 days = 1 } }
 	}
