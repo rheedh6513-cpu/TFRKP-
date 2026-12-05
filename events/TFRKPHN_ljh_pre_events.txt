@@ -137,7 +137,7 @@ country_event = {
 	option = {
 		name = tfrkphn.7473.a
 		add_stability = -0.1
-		hidden_effect = { country_event = { id = tfrkphn.7480 days = 5 } }
+		hidden_effect = { country_event = { id = tfrkphn.7480 days = 5 } country_event = { id = tfrkphn.7509 days = 8 } if = { limit = { country_exists = ROK } ROK = { country_event = { id = tfrkphn.7509 days = 8 } } } }
 	}
 }
 country_event = {

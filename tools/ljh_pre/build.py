@@ -101,10 +101,10 @@ NEXT = {7466: 'country_event = { id = tfrkphn.7467 days = 40 }',
         7467: 'country_event = { id = tfrkphn.7477 days = 60 }',   # 관문1
         7468: 'country_event = { id = tfrkphn.7478 days = 20 }',   # 관문2
         7469: 'country_event = { id = tfrkphn.7479 days = 11 }',   # 관문3
-        7470: '',	# 7471은 결정 「두 번째 명단을 준비한다」나 150일 뒤 (TFRKPHN_ljh_nec_rule)
+        7470: '',	# 7471은 위원회 중점 「두 번째 명단」이나 2028.4.25 (tools/nec_tree)
         7471: 'country_event = { id = tfrkphn.7472 days = 2 }',
         7472: 'country_event = { id = tfrkphn.7473 days = 30 }',
-        7473: 'country_event = { id = tfrkphn.7480 days = 5 }',
+        7473: 'country_event = { id = tfrkphn.7480 days = 5 } country_event = { id = tfrkphn.7509 days = 8 } if = { limit = { country_exists = ROK } ROK = { country_event = { id = tfrkphn.7509 days = 8 } } }',	# 7509 박수 (tools/nec_tree, 사용자 14시 20분)
         7480: '',	# 북진은 서울(1041)을 되찾은 날 (TFRKPHN_ljh_cw_on_actions)
         7474: '',	# 혁명 다음 날은 내전이 끝난 뒤
         7475: 'country_event = { id = tfrkphn.7337 days = 10 }',
