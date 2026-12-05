@@ -67,7 +67,7 @@ TFRKPHN_nak_rf_category = {
 BASE = {'stability_factor': 0.04, 'political_power_factor': 0.0, 'monthly_population': 0.05, 'production_speed_buildings_factor': 0.0, 'research_speed_factor': 0.0, 'consumer_goods_factor': 0.02}
 FIN = {'stability_factor': 0.15, 'political_power_factor': 0.15, 'monthly_population': 0.15, 'production_speed_buildings_factor': 0.10, 'research_speed_factor': 0.05, 'consumer_goods_factor': 0.02}
 VN = {'stability_factor': 'st', 'political_power_factor': 'pp', 'monthly_population': 'pop', 'production_speed_buildings_factor': 'bld', 'research_speed_factor': 'rs', 'consumer_goods_factor': 'cg'}
-W('common/dynamic_modifiers/TFRKPHN_nak_welfare_dynamic_modifiers.txt', '# [안내] 신복지. tools/nak_rf/build.py 가 만든다. 값은 TFRKPHN_nak_wf_refresh 가 정한다.\nTFRKPHN_nak_welfare_dyn = {\n\tenable = { always = yes }\n\ticon = GFX_idea_KOR_dpk_lead_pre_lee_idea\n'
+W('common/dynamic_modifiers/TFRKPHN_nak_welfare_dynamic_modifiers.txt', '# [안내] 신복지. tools/nak_rf/build.py 가 만든다. 값은 TFRKPHN_nak_wf_refresh 가 정한다.\nTFRKPHN_nak_welfare_dyn = {\n\tenable = { always = yes }\n\ticon = GFX_idea_TFRKPHN_nak_welfare\n'
   + ''.join(f'\t{m} = TFRKPHN_nak_wf_{VN[m]}\n' for m in BASE) + '}\n')
 E = ['# [안내] 신복지 값: 기본 + (최종 - 기본) x 마친 결정 수 / 20. tools/nak_rf/build.py 가 만든다.', 'TFRKPHN_nak_wf_refresh = {',
      '\tset_temp_variable = { TFRKPHN_nak_wf_t = 0 }', '\tif = { limit = { has_variable = TFRKPHN_nak_rf_n } set_temp_variable = { TFRKPHN_nak_wf_t = TFRKPHN_nak_rf_n } }',
@@ -104,6 +104,7 @@ for a in ('\t\t\t# 개혁구성하기 (nak_tree2.py)\r\n\t\t\tadd_political_powe
 assert b in s
 open(p, 'w', encoding='utf-8', newline='').write(s)
 subprocess.run(['python3', R + 'tools/nak_rf/pyramid.py'], check=True)
+subprocess.run(['python3', R + 'tools/nak_rf/welfare_icons.py'], check=True)
 print('ok')
 
 # 사건 7513: 개혁구성하기를 끝내면 국민생활기준 2030 설명과 비전 (사용자 21시 40분 "개혁구상하기 이벤트는 2030정책 설명과 비전으로")
