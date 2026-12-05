@@ -68,8 +68,9 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_nak_b01_02 focus = TFRKPHN_nak_b01_03 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			# 정부조직 계승 (nak_tree2.py)
-			add_political_power = 25
+			# 정부조직 계승: 행정가 이낙연, 정치력 위주 (사용자 2026-12-05 21시 22분)
+			add_political_power = 100
+			add_timed_idea = { idea = TFRKPHN_nak_admin days = 365 }
 		}
 	}
 

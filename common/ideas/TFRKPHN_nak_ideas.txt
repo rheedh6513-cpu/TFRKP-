@@ -11,6 +11,15 @@ ideas = {
 				consumer_goods_factor = 0.01
 			}
 		}
+		TFRKPHN_nak_admin = {	# 정부조직 계승 (중점 4)
+			picture = GFX_idea_KOR_dpk_lead_pre_lee_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				political_power_factor = 0.15
+				political_advisor_cost_factor = -0.25
+			}
+		}
 		TFRKPHN_nak_united_party = {
 			picture = GFX_idea_KOR_dpk_lead_pre_lee_idea
 			allowed = { always = no }
