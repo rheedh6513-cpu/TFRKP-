@@ -98,8 +98,9 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_nak_b01_02 focus = TFRKPHN_nak_b01_03 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			# 개혁구성하기 (nak_tree2.py)
-			add_political_power = 25
+			# 개혁구성하기: 결정 탭 국민생활기준 2030 (tools/nak_rf)
+			custom_effect_tooltip = TFRKPHN_nak_rf_open_tt
+			hidden_effect = { set_country_flag = TFRKPHN_nak_rf_open set_variable = { TFRKPHN_nak_rf = 0 } }
 		}
 	}
 
