@@ -8,7 +8,7 @@ TFRKPHN_nak_rf_category = {
 		visible = { check_variable = { TFRKPHN_nak_rf = 0 } }
 		available = {  }
 		complete_effect = { custom_effect_tooltip = TFRKPHN_nak_rf_start_tt }
-		remove_effect = { set_variable = { TFRKPHN_nak_rf = 1 } custom_effect_tooltip = TFRKPHN_nak_gov_add5_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 5 } TFRKPHN_nak_ms_refresh = yes } }
+		remove_effect = { set_variable = { TFRKPHN_nak_rf = 1 } set_variable = { TFRKPHN_nak_rf_f = 2 } custom_effect_tooltip = TFRKPHN_nak_gov_add5_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 5 } TFRKPHN_nak_ms_refresh = yes } }
 		ai_will_do = { factor = 1 }
 	}
 	TFRKPHN_nak_rf_2 = {
@@ -19,7 +19,7 @@ TFRKPHN_nak_rf_category = {
 		visible = { check_variable = { TFRKPHN_nak_rf = 1 } }
 		available = { set_temp_variable = { income_trigger_temp_var = 20 } has_income_with_inflation_greater_than_or_equals = yes }
 		complete_effect = { set_temp_variable = { income_var_temp = -20 } add_income_with_inflation = yes custom_effect_tooltip = TFRKPHN_nak_rf_start_tt }
-		remove_effect = { set_variable = { TFRKPHN_nak_rf = 2 } add_stability = 0.03 custom_effect_tooltip = TFRKPHN_nak_ms_add10_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 10 } TFRKPHN_nak_ms_refresh = yes } }
+		remove_effect = { set_variable = { TFRKPHN_nak_rf = 2 } set_variable = { TFRKPHN_nak_rf_f = 3 } add_stability = 0.03 custom_effect_tooltip = TFRKPHN_nak_ms_add10_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 10 } TFRKPHN_nak_ms_refresh = yes } }
 		ai_will_do = { factor = 1 }
 	}
 	TFRKPHN_nak_rf_3 = {
@@ -30,7 +30,7 @@ TFRKPHN_nak_rf_category = {
 		visible = { check_variable = { TFRKPHN_nak_rf = 2 } }
 		available = {  }
 		complete_effect = { custom_effect_tooltip = TFRKPHN_nak_rf_start_tt }
-		remove_effect = { set_variable = { TFRKPHN_nak_rf = 3 } add_stability = 0.03 add_manpower = 10000 custom_effect_tooltip = TFRKPHN_nak_ms_add10_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 10 } TFRKPHN_nak_ms_refresh = yes } }
+		remove_effect = { set_variable = { TFRKPHN_nak_rf = 3 } set_variable = { TFRKPHN_nak_rf_f = 4 } add_stability = 0.03 add_manpower = 10000 custom_effect_tooltip = TFRKPHN_nak_ms_add10_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 10 } TFRKPHN_nak_ms_refresh = yes } }
 		ai_will_do = { factor = 1 }
 	}
 	TFRKPHN_nak_rf_4 = {
@@ -41,7 +41,7 @@ TFRKPHN_nak_rf_category = {
 		visible = { check_variable = { TFRKPHN_nak_rf = 3 } }
 		available = { set_temp_variable = { income_trigger_temp_var = 30 } has_income_with_inflation_greater_than_or_equals = yes }
 		complete_effect = { set_temp_variable = { income_var_temp = -30 } add_income_with_inflation = yes custom_effect_tooltip = TFRKPHN_nak_rf_start_tt }
-		remove_effect = { set_variable = { TFRKPHN_nak_rf = 4 } add_ideas = TFRKPHN_nak_rf_done custom_effect_tooltip = TFRKPHN_nak_ms_add15_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 15 } TFRKPHN_nak_ms_refresh = yes } custom_effect_tooltip = TFRKPHN_nak_gov_add10_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 10 } TFRKPHN_nak_ms_refresh = yes } }
+		remove_effect = { set_variable = { TFRKPHN_nak_rf = 4 } set_variable = { TFRKPHN_nak_rf_f = 5 } add_ideas = TFRKPHN_nak_rf_done custom_effect_tooltip = TFRKPHN_nak_ms_add15_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 15 } TFRKPHN_nak_ms_refresh = yes } custom_effect_tooltip = TFRKPHN_nak_gov_add10_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 10 } TFRKPHN_nak_ms_refresh = yes } }
 		ai_will_do = { factor = 1 }
 	}
 }

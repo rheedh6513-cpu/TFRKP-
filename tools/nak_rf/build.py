@@ -37,7 +37,7 @@ for n, nm, pp, liq, days, desc, eff, _ in S:
 		visible = {{ {vis} }}
 		available = {{ {av} }}
 		complete_effect = {{ {pay}custom_effect_tooltip = TFRKPHN_nak_rf_start_tt }}
-		remove_effect = {{ set_variable = {{ TFRKPHN_nak_rf = {n} }} {eff} }}
+		remove_effect = {{ set_variable = {{ TFRKPHN_nak_rf = {n} }} set_variable = {{ TFRKPHN_nak_rf_f = {n + 1} }} {eff} }}
 		ai_will_do = {{ factor = 1 }}
 	}}''')
 D.append('}')
@@ -46,6 +46,7 @@ W('common/decisions/categories/TFRKPHN_nak_rf_category.txt', '''# [안내] tools
 TFRKPHN_nak_rf_category = {
 	icon = generic_political_actions
 	priority = 214
+	scripted_gui = TFRKPHN_nak_rf_gui	# 피라미드 (tools/nak_rf/pyramid.py, 사용자 21시 25분)
 	allowed = { original_tag = KOR }
 	visible = { has_country_flag = TFRKPHN_nak_rf_open }
 	visible_when_empty = yes
@@ -70,7 +71,7 @@ ideas = {
 STAGE = '[?TFRKPHN_nak_rf|0]'
 L = ['l_korean:', ' # [안내] 이낙연 결정 탭 국민생활기준 2030. tools/nak_rf/build.py 가 만든다. 글은 Claude가 실제 2021년 제안을 바탕으로 쓴 것.',
  ' TFRKPHN_nak_rf_category:0 "국민생활기준 2030"',
- f' TFRKPHN_nak_rf_category_desc:0 "소득, 주거, 의료, 돌봄, 교육, 노동에서 국가가 국민생활의 최저기준을 보장하고 적정기준을 지향합니다.\\n\\n지금 §Y{STAGE}§! / 4단계를 마쳤습니다. 한 단계를 시작하면 정해진 날 동안 시행한 뒤 효과가 나고 다음 단계가 열립니다."',
+ f' TFRKPHN_nak_rf_category_desc:0 "소득, 주거, 의료, 돌봄, 교육, 노동에서 국가가 국민생활의 최저기준을 보장하고 적정기준을 지향합니다.\\n\\n지금 §Y{STAGE}§! / 4단계를 마쳤습니다. 한 단계를 시작하면 정해진 날 동안 시행한 뒤 효과가 나고 다음 단계가 열립니다. 마친 단계만큼 피라미드가 아래에서부터 채워집니다."',
  ' TFRKPHN_nak_rf_start_tt:0 "시행에 들어갑니다. 시행이 끝나면 효과가 나고 다음 단계가 열립니다."',
  ' TFRKPHN_nak_rf_open_tt:0 "결정 탭 §Y국민생활기준 2030§!이 열립니다. 네 단계로 나뉜 개혁을 차례로 시행합니다."',
  ' TFRKPHN_nak_rf_done:0 "국민생활기준 2030"',
@@ -84,7 +85,11 @@ W('localisation/korean/replace/zzzzz_TFRKPHN_nak_rf_l_korean.yml', '\n'.join(L) 
 # 중점 6
 p = R + 'common/national_focus/TFRKPHN_nak_focus.txt'; s = open(p, encoding='utf-8', newline='').read()
 a = '\t\t\t# 개혁구성하기 (nak_tree2.py)\r\n\t\t\tadd_political_power = 25\r\n'
-b = '\t\t\t# 개혁구성하기: 결정 탭 국민생활기준 2030 (tools/nak_rf)\r\n\t\t\tcustom_effect_tooltip = TFRKPHN_nak_rf_open_tt\r\n\t\t\thidden_effect = { set_country_flag = TFRKPHN_nak_rf_open set_variable = { TFRKPHN_nak_rf = 0 } }\r\n'
-if a in s: open(p, 'w', encoding='utf-8', newline='').write(s.replace(a, b))
-else: assert b in s
+b = '\t\t\t# 개혁구성하기: 결정 탭 국민생활기준 2030 (tools/nak_rf)\r\n\t\t\tcustom_effect_tooltip = TFRKPHN_nak_rf_open_tt\r\n\t\t\thidden_effect = { set_country_flag = TFRKPHN_nak_rf_open set_variable = { TFRKPHN_nak_rf = 0 } set_variable = { TFRKPHN_nak_rf_f = 1 } }\r\n'
+old_b = b.replace(' set_variable = { TFRKPHN_nak_rf_f = 1 }', '')
+if a in s: s = s.replace(a, b)
+elif old_b in s: s = s.replace(old_b, b)
+assert b in s
+open(p, 'w', encoding='utf-8', newline='').write(s)
+import subprocess; subprocess.run(['python3', R + 'tools/nak_rf/pyramid.py'], check=True)
 print('ok')
