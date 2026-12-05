@@ -5,7 +5,14 @@ on_actions = {
 			if = {
 				limit = { has_country_flag = TFRKPHN_ljh_nec_rule date > 2028.4.25 NOT = { has_country_flag = TFRKPHN_nec_list_sent } }
 				set_country_flag = TFRKPHN_nec_list_sent
-				country_event = { id = tfrkphn.7471 }
+				country_event = { id = tfrkphn.7501 }
+				country_event = { id = tfrkphn.7471 days = 7 }
+			}
+			# 갈라진 뒤 구국군 쪽 대한민국에 7502 부산의 연단 (위원회를 고른 판에서도 대한민국 쪽에 뜬다)
+			if = {
+				limit = { has_country_flag = TFRKPHN_ljh_standoff NOT = { has_country_flag = TFRKPHN_nec_busan_seen } }
+				set_country_flag = TFRKPHN_nec_busan_seen
+				country_event = { id = tfrkphn.7502 days = 6 }
 			}
 		}
 	}

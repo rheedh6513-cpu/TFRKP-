@@ -23,7 +23,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_nec_root }
 		available = { has_country_flag = TFRKPHN_ljh_nec_rule  }
 		ai_will_do = { factor = 1 }
-		completion_reward = { add_political_power = 100 add_stability = -0.05 add_ideas = TFRKPHN_nec_decree }
+		completion_reward = { add_political_power = 100 add_stability = -0.05 add_ideas = TFRKPHN_nec_decree country_event = { id = tfrkphn.7498 days = 25 } }
 	}
 	focus = {
 		id = TFRKPHN_nec_c2
@@ -56,7 +56,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_nec_c3 }
 		available = { has_country_flag = TFRKPHN_ljh_nec_rule  }
 		ai_will_do = { factor = 1 }
-		completion_reward = { add_political_power = 75 add_stability = -0.03 country_event = { id = tfrkphn.7494 days = 3 } }
+		completion_reward = { add_political_power = 75 add_stability = -0.03 country_event = { id = tfrkphn.7494 days = 3 } country_event = { id = tfrkphn.7500 days = 40 } }
 	}
 	focus = {
 		id = TFRKPHN_nec_c5
@@ -79,7 +79,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_nec_c5 }
 		available = { has_country_flag = TFRKPHN_ljh_nec_rule date > 2028.3.1 }
 		ai_will_do = { factor = 1 }
-		completion_reward = { set_country_flag = TFRKPHN_nec_list_sent country_event = { id = tfrkphn.7471 days = 14 } }
+		completion_reward = { set_country_flag = TFRKPHN_nec_list_sent country_event = { id = tfrkphn.7501 days = 5 } country_event = { id = tfrkphn.7471 days = 14 } }
 	}
 	focus = {
 		id = TFRKPHN_nec_a1
@@ -290,7 +290,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_nec_f1 }
 		available = { has_country_flag = TFRKPHN_ljh_nec_rule  }
 		ai_will_do = { factor = 1 }
-		completion_reward = { add_stability = -0.05 army_experience = 20 }
+		completion_reward = { add_stability = -0.05 army_experience = 20 country_event = { id = tfrkphn.7499 days = 15 } }
 	}
 	focus = {
 		id = TFRKPHN_nec_f4
