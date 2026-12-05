@@ -31,7 +31,7 @@ STAGES = [
    ('산업안전보건청', '일터에서 죽고 다치는 일을 막기 위해 산업안전보건청을 세웁니다.', MS(3)),
    ('필수노동자 보호', '감염병과 재난 속에서도 일을 멈출 수 없는 필수노동자를 법으로 보호하고 지원합니다.', MS(3)),
    ('전 국민 주치의', '동네 의원 한 곳을 내 주치의로 정해, 아프기 전부터 건강을 돌보게 합니다.', MS(3))]),
- ('주거와 교육', 'if = { limit = { has_idea = TFRKPHN_nak_welfare } swap_ideas = { remove_idea = TFRKPHN_nak_welfare add_idea = TFRKPHN_nak_rf_done } } else = { add_ideas = TFRKPHN_nak_rf_done } ' + GOV(10), [
+ ('주거와 교육', GOV(10), [
    ('대도시권 주택 공급', '서울과 대도시권에 좋은 집을 크게 늘려 공급합니다.', MS(3)),
    ('주택의 공공성', '주택의 공공성을 높이고, 시장의 수요에도 함께 답합니다.', MS(3)),
    ('청년 공공임대', '청년과 신혼부부가 오래 살 수 있는 공공임대주택을 역세권에 짓습니다.', MS(3)),
@@ -48,7 +48,7 @@ for si, (snm, sbonus, decs) in enumerate(STAGES, 1):
             f'\t\tavailable = {{ custom_trigger_tooltip = {{ tooltip = TFRKPHN_nak_rf_busy_tt NOT = {{ has_country_flag = TFRKPHN_nak_rf_busy }} }} }}\n'
             f'\t\tcomplete_effect = {{ custom_effect_tooltip = TFRKPHN_nak_rf_run_tt hidden_effect = {{ set_country_flag = TFRKPHN_nak_rf_busy }} }}\n'
             f'\t\tremove_effect = {{\n\t\t\tclr_country_flag = TFRKPHN_nak_rf_busy\n\t\t\t{deff}\n'
-            f'\t\t\thidden_effect = {{ add_to_variable = {{ TFRKPHN_nak_rf_n = 1 }} set_variable = {{ TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n }} add_to_variable = {{ TFRKPHN_nak_rf_f = 1 }} add_to_variable = {{ TFRKPHN_nak_rf_s{si} = 1 }} }}\n'
+            f'\t\t\thidden_effect = {{ add_to_variable = {{ TFRKPHN_nak_rf_n = 1 }} set_variable = {{ TFRKPHN_nak_rf_f = TFRKPHN_nak_rf_n }} add_to_variable = {{ TFRKPHN_nak_rf_f = 1 }} add_to_variable = {{ TFRKPHN_nak_rf_s{si} = 1 }} TFRKPHN_nak_wf_refresh = yes }}\n'
             f'\t\t\tif = {{ limit = {{ check_variable = {{ TFRKPHN_nak_rf_s{si} > 4.5 }} }}\n\t\t\t\tcustom_effect_tooltip = TFRKPHN_nak_rf_stage{si}_tt\n\t\t\t\tset_variable = {{ TFRKPHN_nak_rf = {si} }}\n\t\t\t\t{sbonus}\n\t\t\t}}\n\t\t}}\n'
             f'\t\tai_will_do = {{ factor = 1 }}\n\t}}')
 D.append('}')
@@ -63,36 +63,33 @@ TFRKPHN_nak_rf_category = {
 	visible_when_empty = yes
 }
 ''')
-W('common/ideas/TFRKPHN_nak_rf_ideas.txt', '''# [안내] tools/nak_rf/build.py 가 만든다.
-ideas = {
-	country = {
-		TFRKPHN_nak_rf_done = {
-			picture = GFX_idea_KOR_dpk_lead_pre_lee_idea
-			allowed = { always = no }
-			allowed_civil_war = { always = yes }
-			modifier = {
-				stability_factor = 0.15	# 강력하게 (사용자 21시 34분)
-				political_power_factor = 0.15
-				monthly_population = 0.15
-				production_speed_buildings_factor = 0.10
-				research_speed_factor = 0.05
-				consumer_goods_factor = 0.02
-			}
-		}
-	}
-}
-''')
+# 신복지 동적 국민정신 (사용자 21시 36분 "찍을수록 버프가 늘고 최종적으론 오른쪽 버프 들어오게"): 결정 0개면 최저기준, 20개면 적정기준. 그 사이는 고르게.
+BASE = {'stability_factor': 0.04, 'political_power_factor': 0.0, 'monthly_population': 0.05, 'production_speed_buildings_factor': 0.0, 'research_speed_factor': 0.0, 'consumer_goods_factor': 0.02}
+FIN = {'stability_factor': 0.15, 'political_power_factor': 0.15, 'monthly_population': 0.15, 'production_speed_buildings_factor': 0.10, 'research_speed_factor': 0.05, 'consumer_goods_factor': 0.02}
+VN = {'stability_factor': 'st', 'political_power_factor': 'pp', 'monthly_population': 'pop', 'production_speed_buildings_factor': 'bld', 'research_speed_factor': 'rs', 'consumer_goods_factor': 'cg'}
+W('common/dynamic_modifiers/TFRKPHN_nak_welfare_dynamic_modifiers.txt', '# [안내] 신복지. tools/nak_rf/build.py 가 만든다. 값은 TFRKPHN_nak_wf_refresh 가 정한다.\nTFRKPHN_nak_welfare_dyn = {\n\tenable = { always = yes }\n\ticon = GFX_idea_KOR_dpk_lead_pre_lee_idea\n'
+  + ''.join(f'\t{m} = TFRKPHN_nak_wf_{VN[m]}\n' for m in BASE) + '}\n')
+E = ['# [안내] 신복지 값: 기본 + (최종 - 기본) x 마친 결정 수 / 20. tools/nak_rf/build.py 가 만든다.', 'TFRKPHN_nak_wf_refresh = {',
+     '\tset_temp_variable = { TFRKPHN_nak_wf_t = 0 }', '\tif = { limit = { has_variable = TFRKPHN_nak_rf_n } set_temp_variable = { TFRKPHN_nak_wf_t = TFRKPHN_nak_rf_n } }',
+     '\tdivide_temp_variable = { TFRKPHN_nak_wf_t = 20 }']
+for m in BASE:
+    v = VN[m]
+    E.append(f'\tset_variable = {{ TFRKPHN_nak_wf_{v} = {round(FIN[m] - BASE[m], 4)} }} multiply_variable = {{ TFRKPHN_nak_wf_{v} = TFRKPHN_nak_wf_t }} add_to_variable = {{ TFRKPHN_nak_wf_{v} = {BASE[m]} }}')
+E += ['\tforce_update_dynamic_modifier = yes', '}']
+W('common/scripted_effects/TFRKPHN_nak_welfare_scripted_effects.txt', '\n'.join(E) + '\n')
+if os.path.exists(R + 'common/ideas/TFRKPHN_nak_rf_ideas.txt'): os.remove(R + 'common/ideas/TFRKPHN_nak_rf_ideas.txt')
 L = ['l_korean:', ' # [안내] 이낙연 결정 탭 국민생활기준 2030. tools/nak_rf/build.py 가 만든다. 글은 Claude가 실제 2021년 제안을 바탕으로 쓴 것.',
  ' TFRKPHN_nak_rf_category:0 "국민생활기준 2030"',
  ' TFRKPHN_nak_rf_category_desc:0 "소득, 주거, 의료, 돌봄, 교육, 노동에서 국가가 국민생활의 최저기준을 보장하고 적정기준을 지향합니다.\\n\\n지금 §Y[?TFRKPHN_nak_rf|0]§! / 4단계를 마쳤습니다 (결정 §Y[?TFRKPHN_nak_rf_n|0]§! / 20). 단계마다 결정이 다섯 있고, 하나에 정치력 50입니다. 결정 하나를 시행하는 30일 동안은 다른 결정을 할 수 없습니다. 시행이 끝날 때마다 피라미드가 아래에서부터 채워지고, 한 단계의 다섯을 모두 하면 단계 보너스와 함께 다음 단계가 열립니다."',
  ' TFRKPHN_nak_rf_busy_tt:0 "지금 시행 중인 개혁이 없어야 합니다."',
  ' TFRKPHN_nak_rf_run_tt:0 "§Y30일§! 동안 시행합니다. 그동안 이 탭의 다른 결정은 할 수 없습니다. 시행이 끝나면 아래 효과가 나고 피라미드가 채워집니다."',
  ' TFRKPHN_nak_rf_open_tt:0 "결정 탭 §Y국민생활기준 2030§!이 열립니다. 네 단계로 나뉜 개혁을 차례로 시행합니다."',
- ' TFRKPHN_nak_rf_done:0 "신복지: 적정기준"',
- ' TFRKPHN_nak_rf_done_desc:0 "국민생활기준 2030을 모두 이루었습니다. 국가가 최저기준을 넘어 국민이 바라는 적정기준까지 책임집니다."',
+ ' TFRKPHN_nak_welfare_dyn:0 "신복지"',
+ ' TFRKPHN_nak_wf_tt:0 "동적 국민정신 §Y신복지§!를 얻습니다. 처음에는 최저기준(안정도 §G+4%§!, 월간 인구 §G+5%§!, 소비재 공장 §R+2%§!)에서 시작해, §Y국민생활기준 2030§! 결정을 마칠 때마다 커집니다.\n20개를 모두 마치면 적정기준: 안정도 §G+15%§!, 정치력 획득 §G+15%§!, 월간 인구 §G+15%§!, 건설 속도 §G+10%§!, 연구 속도 §G+5%§!, 소비재 공장 §R+2%§!"',
+ ' TFRKPHN_nak_welfare_dyn_desc:0 "이낙연 정부의 신복지입니다. 기본소득처럼 모두에게 똑같이 나눠 주는 대신, 누구도 그 아래로 떨어지지 않을 바닥을 국가가 책임집니다. 국민생활기준 2030을 하나씩 이룰 때마다 최저기준에서 적정기준으로 나아갑니다.\n\n지금 결정 §Y[?TFRKPHN_nak_rf_n|0]§! / 20"',
  ' TFRKPHN_nak_b01_06_desc:0 "정부는 흩어진 개혁 과제를 하나의 틀로 묶습니다. 이름은 국민생활기준 2030입니다. 2030년까지 국민 누구나 누려야 할 삶의 바닥을 국가가 정하고 책임진다는 약속입니다.\\n\\n개혁은 네 단계로 나뉩니다. 위원회를 꾸리고, 소득과 돌봄, 노동과 의료, 주거와 교육 순서로 나아갑니다."']
 for si, (snm, sbonus, decs) in enumerate(STAGES, 1):
-    L.append(f' TFRKPHN_nak_rf_stage{si}_tt:0 "§G{si}단계 {snm}§!을 마칩니다. 다음 단계가 열립니다."' if si < 4 else f' TFRKPHN_nak_rf_stage{si}_tt:0 "§G{si}단계 {snm}§!을 마칩니다. 국민정신 §Y신복지: 최저기준§!이 §Y신복지: 적정기준§!으로 바뀝니다."')
+    L.append(f' TFRKPHN_nak_rf_stage{si}_tt:0 "§G{si}단계 {snm}§!을 마칩니다. 다음 단계가 열립니다."' if si < 4 else f' TFRKPHN_nak_rf_stage{si}_tt:0 "§G{si}단계 {snm}§!을 마칩니다. §Y신복지§!가 적정기준에 이릅니다."')
     for di, (dnm, ddesc, deff) in enumerate(decs, 1):
         L += [f' TFRKPHN_nak_rf_{si}_{di}:0 "{si}단계: {dnm}"', f' TFRKPHN_nak_rf_{si}_{di}_desc:0 "{esc(ddesc)}"']
 for s in L:

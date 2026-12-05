@@ -143,7 +143,8 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			# 신복지: 단순 효과 대신 국민정신 (사용자 2026-12-05 21시 33분 "국민정신으로 이낙연 관련 초기 복지로"). 국민생활기준 2030을 다 마치면 적정기준으로 바뀐다
-			add_ideas = TFRKPHN_nak_welfare
+			custom_effect_tooltip = TFRKPHN_nak_wf_tt	# 국민생활기준 2030을 찍을수록 커지는 동적 국민정신 (사용자 21시 36분)
+			hidden_effect = { add_dynamic_modifier = { modifier = TFRKPHN_nak_welfare_dyn } TFRKPHN_nak_wf_refresh = yes }
 		}
 	}
 	focus = {
