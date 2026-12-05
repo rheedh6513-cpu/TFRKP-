@@ -1,0 +1,11 @@
+# [안내] tools/nak_gaw/makgeolli.py 가 만든다. 숨은 사건: 가짜 칸 방중(중점 10)을 끝까지 찍으면.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7516
+	title = tfrkphn.7516.t
+	desc = tfrkphn.7516.d
+	picture = GFX_TFRKPHN_nak_makgeolli
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = tfrkphn.7516.a add_stability = 0.02 }
+}

@@ -224,8 +224,9 @@ focus_tree = {
 		available = { NOT = { has_global_flag = PRC_ongoing_taiwan_war } NOT = { has_global_flag = PRC_taiwan_war_won } NOT = { has_global_flag = PRC_taiwan_war_lost } }	# 방일 귀국길에 양안전이 일어나 방중은 막힌다
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			# 방중 (nak_tree2.py)
+			# 방중 (nak_tree2.py). 끝까지 찍으면 숨은 사건 막걸리 빚는 법 (tools/nak_gaw/makgeolli.py)
 			add_political_power = 25
+			hidden_effect = { country_event = { id = tfrkphn.7516 days = 1 } }
 		}
 	}
 }
