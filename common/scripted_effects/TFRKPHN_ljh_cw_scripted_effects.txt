@@ -6,7 +6,7 @@ TFRKPHN_ljh_cw_start = {
 		clr_country_flag = TFRKPHN_ljh_nec_rule
 		set_party_name = { ideology = nationalist name = TFRKPHN_ggg_party long_name = TFRKPHN_ggg_party_long }
 		set_politics = { ruling_party = nationalist elections_allowed = no }
-		if = { limit = { has_character = kor_kwon_young_ghil } kor_kwon_young_ghil = { remove_country_leader_role = { ideology = jacobinism } } }
+		if = { limit = { has_character = KOR_lee_sang_hoon_char } KOR_lee_sang_hoon_char = { remove_country_leader_role = { ideology = jucheism } } }
 		if = { limit = { NOT = { has_character = KOR_nam_young_sin_char } } recruit_character = KOR_nam_young_sin_char }
 		KOR_nam_young_sin_char = { add_country_leader_role = { country_leader = { ideology = military_junta expire = "2070.1.1" } promote_leader = yes } }
 		set_popularities = { nationalist = 40 conservative = 25 social_liberal = 20 social_democrat = 10 totalitarian_socialist = 5 }
@@ -43,8 +43,8 @@ TFRKPHN_ljh_cw_start = {
 			add_manpower = 40000
 			division_template = { name = "Yusinhoe Bobyeong Yeondae" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } } }
 			1041 = { create_unit = { division = "division_template = \"Yusinhoe Bobyeong Yeondae\" start_experience_factor = 0.4 start_equipment_factor = 0.8" owner = ROK count = 4 } }
-			create_country_leader = { name = TFRKPHN_rok_kwon picture = "gfx/leaders/KOR/kwon_young_ghil.dds" ideology = jacobinism }
-			if = { limit = { country_exists = PRC PRC = { is_faction_leader = yes } } PRC = { add_to_faction = ROK } }
+			create_country_leader = { name = KOR_lee_sang_hoon_char desc = KOR_lee_sang_hoon_char_desc picture = "gfx/leaders/KOR/KOR_lee_sang_hoon.png" expire = "2070.1.1" ideology = jucheism }
+			if = { limit = { country_exists = PRC PRC = { OR = { is_faction_leader = yes is_in_faction = no } } } PRC = { add_to_faction = ROK } set_country_flag = eadi_member }
 		}
 		if = { limit = { country_exists = JAP is_in_faction_with = JAP } JAP = {
 			division_template = { name = "PDTO Hanbando Wonjeong Sadan" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } } support = { artillery = { x = 0 y = 0 } } }

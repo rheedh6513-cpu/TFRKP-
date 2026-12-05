@@ -4,8 +4,8 @@ TFRKPHN_ljh_nec_rule = {
 	set_party_name = { ideology = totalitarian_socialist name = TFRKPHN_nec_party long_name = TFRKPHN_nec_party_long }
 	set_politics = { ruling_party = totalitarian_socialist elections_allowed = no }
 	set_popularities = { totalitarian_socialist = 45 nationalist = 20 social_liberal = 15 conservative = 10 social_democrat = 10 }
-	if = { limit = { NOT = { has_character = kor_kwon_young_ghil } } recruit_character = kor_kwon_young_ghil }
-	kor_kwon_young_ghil = { add_country_leader_role = { country_leader = { ideology = jacobinism expire = "2070.1.1" } promote_leader = yes } }	# 본편 민노당 지도자 (사용자 1시 36분)
+	if = { limit = { NOT = { has_character = KOR_lee_sang_hoon_char } } recruit_character = KOR_lee_sang_hoon_char }
+	promote_character = { character = KOR_lee_sang_hoon_char ideology = jucheism }	# 본편 민중민주당 지도자 이상훈, 주체사상 (사용자 2026-12-05 20시 17분)
 	load_focus_tree = { tree = TFRKPHN_nec_tree keep_completed = no }	# 위원회 중점 트리 (tools/nec_tree/build.py). 7471 은 마지막 중점이나 2028.4.25 에 (사용자 2026-12-05 "28중반으로해")
 	mark_focus_tree_layout_dirty = yes
 }
