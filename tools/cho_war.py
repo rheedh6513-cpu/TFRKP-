@@ -108,7 +108,7 @@ for n, (t, d, a) in EV.items():
     L += [f' tfrkphn.{n}.t:0 "{t}"', f' tfrkphn.{n}.d:0 "{esc(d)}"', f' tfrkphn.{n}.a:0 "{a}"']
 for k, v in [('TFRKPHN_cw_ci', '간첩 없는 후방'), ('TFRKPHN_cw_ind', '공단의 전시 협약'), ('TFRKPHN_cw_win', '이길 준비가 된 나라')]:
     L.append(f' {k}:0 "{v}"')
-for n in (10, -5):
+for n in (10, 5, -5):
     L.append(f' TFRKPHN_cw_cr{n}_tt:0 "토요일 광장 {"§G+" if n > 0 else "§R"}{n}§!"')
 for s_ in L:
     assert all(('가' <= c <= '힣') or ord(c) < 128 or c in '§' for c in s_), s_
@@ -180,7 +180,7 @@ UP = {
 }
 ev3 = ['# [안내] tools/cho_war.py 가 만든다. 아래에서 위로: 사람들이 먼저 움직인 장면.', 'add_namespace = tfrkphn']
 for n, (f, d, t, body, a) in UP.items():
-    ev3.append(f'country_event = {{\n\tid = tfrkphn.{n}\n\ttitle = tfrkphn.{n}.t\n\tdesc = tfrkphn.{n}.d\n\tpicture = GFX_report_event_kor_party1\n\tis_triggered_only = yes\n\tfire_only_once = yes\n\toption = {{ name = tfrkphn.{n}.a {"set_temp_variable = { cr_add = 5 } TFRKPHN_cr_add = yes" } }}\n}}')
+    ev3.append(f'country_event = {{\n\tid = tfrkphn.{n}\n\ttitle = tfrkphn.{n}.t\n\tdesc = tfrkphn.{n}.d\n\tpicture = GFX_report_event_kor_party1\n\tis_triggered_only = yes\n\tfire_only_once = yes\n\toption = {{ name = tfrkphn.{n}.a {CR(5)} }}\n}}')
 open(R + 'events/TFRKPHN_cho_up_events.txt', 'w', encoding='utf-8', newline='').write(('\n'.join(ev3) + '\n').replace('\n', nl))
 _t = open(_lp, encoding='utf-8-sig').read().rstrip('\r\n')
 for n, (f, d, t, body, a) in UP.items():
