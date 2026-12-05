@@ -366,7 +366,7 @@ if 'on_daily_ROK' not in _oa:
 TT2 = {}
 def dec2(key, pp, eff, tt):
     TT2[key] = tt
-    return (f'\t{key} = {{\n\t\ticon = GFX_decision_generic_political_discourse\n\t\tcost = {pp}\n\t\tfire_only_once = yes\n\t\tvisible = {{ has_global_flag = TFRKPHN_ljh_play_nec }}\n'
+    return (f'\t{key} = {{\n\t\ticon = GFX_decision_generic_political_discourse\n\t\tcost = {pp}\n\t\tfire_only_once = yes\n\t\tvisible = {{ OR = {{ has_global_flag = TFRKPHN_ljh_play_nec is_ai = no }} }}\n'
             f'\t\tcomplete_effect = {{\n\t\t\tcustom_effect_tooltip = {key}_tt\n\t\t\thidden_effect = {{ {eff} }}\n\t\t}}\n\t\tai_will_do = {{ factor = 0 }}\n\t}}\n')
 D2 = HDR + 'TFRKPHN_ljh_nec_so_category = {\n'
 D2 += dec2('TFRKPHN_ljh_ns_eadi', 50, 'add_war_support = 0.03 add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = PRC } add_equipment_to_stockpile = { type = artillery_equipment amount = 200 producer = PRC }', 'EADI에 지원을 요청합니다.\\n보병 장비 §G+2000§!, 포 §G+200§!, 전쟁 지지도 §G+3%§!')
@@ -377,7 +377,7 @@ D2 += dec2('TFRKPHN_ljh_ns_units', 75, 'KOR = { transfer_units_fraction = { targ
 D2 += '}\n'
 open(R + 'common/decisions/TFRKPHN_ljh_nec_so_decisions.txt', 'w', encoding='utf-8', newline='\n').write(D2)
 open(R + 'common/decisions/categories/TFRKPHN_ljh_nec_so_category.txt', 'w', encoding='utf-8', newline='\n').write(HDR +
-    'TFRKPHN_ljh_nec_so_category = {\n\ticon = generic_military\n\tpriority = 233\n\tscripted_gui = TFRKPHN_ljh_front_gui\n\tvisible_when_empty = yes\n\tallowed = { original_tag = ROK }\n\tvisible = { has_global_flag = TFRKPHN_ljh_play_nec country_exists = KOR KOR = { has_country_flag = TFRKPHN_ljh_standoff } }\n}\n')
+    'TFRKPHN_ljh_nec_so_category = {\n\ticon = generic_military\n\tpriority = 233\n\tscripted_gui = TFRKPHN_ljh_front_gui\n\tvisible_when_empty = yes\n\tallowed = { original_tag = ROK }\n\tvisible = { OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no } country_exists = KOR KOR = { has_country_flag = TFRKPHN_ljh_standoff } }\n}\n')
 NM2 = {'TFRKPHN_ljh_ns_eadi': 'EADI에 지원을 요청한다', 'TFRKPHN_ljh_ns_mob': '수도권 총동원령', 'TFRKPHN_ljh_ns_yusin': '유신회에 돌격 부대를 맡긴다', 'TFRKPHN_ljh_ns_shake': '부산을 흔든다', 'TFRKPHN_ljh_ns_units': '한강 이남 부대를 끌어온다'}
 L2 = [' TFRKPHN_ljh_nec_so_category:0 "마흔닷새 (위원회)"',
       ' TFRKPHN_ljh_nec_so_category_desc:0 "나라가 둘로 갈라졌습니다. 우리는 서울의 국가비상위원회이고, 동아시아 방위조약에 들었습니다. 부산의 반동 장성들은 태평양방위조약기구에 매달렸습니다. §R마흔닷새가 지나면 선전포고를 하고 대아대전이 터집니다.§!"',
@@ -397,7 +397,7 @@ if 'TFRKPHN_cc_open' not in _cw:
     open(R + 'common/scripted_effects/TFRKPHN_ljh_cw_scripted_effects.txt', 'w', encoding='utf-8', newline='\n').write(_cw)
 def ccdec(key, side, pp, pts, cd, tt):
     var = 'TFRKPHN_cc_k' if side == 'k' else 'TFRKPHN_cc_r'
-    vis = 'has_global_flag = TFRKPHN_cc_open' + ('' if side == 'k' else ' has_global_flag = TFRKPHN_ljh_play_nec')
+    vis = 'has_global_flag = TFRKPHN_cc_open' + ('' if side == 'k' else ' OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no }')
     return (f'\t{key} = {{\n\t\ticon = GFX_decision_generic_military\n\t\tcost = {pp}\n\t\tdays_re_enable = {cd}\n\t\tvisible = {{ {vis} }}\n'
             f'\t\tcomplete_effect = {{\n\t\t\tcustom_effect_tooltip = {key}_tt\n\t\t\thidden_effect = {{ add_to_global_variable = {{ {var} = {pts} }} }}\n\t\t}}\n\t\tai_will_do = {{ factor = 0 }}\n\t}}\n')
 CCK = ccdec('TFRKPHN_cc_k1', 'k', 15, 1, 3, '충청 전선에 부대를 보냅니다.\\n충청 쟁탈 §G+1§! (사흘마다 다시)') + ccdec('TFRKPHN_cc_k2', 'k', 25, 2, 7, '대전과 청주의 시민을 설득합니다.\\n충청 쟁탈 §G+2§! (이레마다 다시)')
@@ -451,7 +451,7 @@ open(R + 'localisation/korean/TFRKPHN_ljh_pre_l_korean.yml', 'w', encoding='utf-
 # 충청 쟁탈 결정 더 (사용자 1시 53분 "pdto eadi 공군의 지원을 받는다, 지하 봉기를 조직한다 이런 거"):
 def ccdec2(key, side, pp, pts, cd, extra, tt, need=''):
     var = 'TFRKPHN_cc_k' if side == 'k' else 'TFRKPHN_cc_r'
-    vis = 'has_global_flag = TFRKPHN_cc_open' + ('' if side == 'k' else ' has_global_flag = TFRKPHN_ljh_play_nec')
+    vis = 'has_global_flag = TFRKPHN_cc_open' + ('' if side == 'k' else ' OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no }')
     return (f'\t{key} = {{\n\t\ticon = GFX_decision_generic_military\n\t\tcost = {pp}\n\t\tdays_re_enable = {cd}\n\t\tvisible = {{ {vis} }}\n\t\tavailable = {{ {need} }}\n'
             f'\t\tcomplete_effect = {{\n\t\t\tcustom_effect_tooltip = {key}_tt\n\t\t\t{extra}\n\t\t\thidden_effect = {{ add_to_global_variable = {{ {var} = {pts} }} }}\n\t\t}}\n\t\tai_will_do = {{ factor = 0 }}\n\t}}\n')
 CC2 = {  # 키: (쪽, 이름, 정치력, 점수, 다시, 덧효과, 설명, 조건)
@@ -498,7 +498,7 @@ CC3 = {
 NAME3 = {'nv': '함대 쟁탈', 'gd': '금고 쟁탈'}
 def ccdec3(key, side, kind, pp, pts, cd, extra, need):
     var = f'TFRKPHN_{kind}_{side}'
-    vis = 'has_global_flag = TFRKPHN_cc_open' + ('' if side == 'k' else ' has_global_flag = TFRKPHN_ljh_play_nec')
+    vis = 'has_global_flag = TFRKPHN_cc_open' + ('' if side == 'k' else ' OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no }')
     return (f'\t{key} = {{\n\t\ticon = GFX_decision_generic_military\n\t\tcost = {pp}\n\t\tdays_re_enable = {cd}\n\t\tvisible = {{ {vis} }}\n\t\tavailable = {{ {need} }}\n'
             f'\t\tcomplete_effect = {{\n\t\t\tcustom_effect_tooltip = {key}_tt\n\t\t\t{extra}\n\t\t\thidden_effect = {{ add_to_global_variable = {{ {var} = {pts} }} }}\n\t\t}}\n\t\tai_will_do = {{ factor = 0 }}\n\t}}\n')
 for side, fn, cat in (('k', 'common/decisions/TFRKPHN_ljh_nec_decisions.txt', 'TFRKPHN_ljh_standoff_category = {\n'),
@@ -574,7 +574,7 @@ NK = {
 def nkdec(key, nm, pp, cd, eff, tt, need):
     s = f'\t{key} = {{\n\t\ticon = GFX_decision_generic_political_discourse\n\t\tcost = {pp}\n'
     s += f'\t\tdays_re_enable = {cd}\n' if cd else '\t\tfire_only_once = yes\n'
-    return s + (f'\t\tvisible = {{ has_global_flag = TFRKPHN_ljh_play_nec }}\n\t\tavailable = {{ {need} }}\n'
+    return s + (f'\t\tvisible = {{ OR = {{ has_global_flag = TFRKPHN_ljh_play_nec is_ai = no }} }}\n\t\tavailable = {{ {need} }}\n'
                 f'\t\tcomplete_effect = {{\n\t\t\tcustom_effect_tooltip = {key}_tt\n\t\t\thidden_effect = {{ {eff} }}\n\t\t}}\n\t\tai_will_do = {{ factor = 0 }}\n\t}}\n')
 _d = open(R + 'common/decisions/TFRKPHN_ljh_nec_so_decisions.txt', encoding='utf-8').read()
 add = ''.join(nkdec(k, *v) for k, v in NK.items() if f'\t{k} = {{' not in _d)
