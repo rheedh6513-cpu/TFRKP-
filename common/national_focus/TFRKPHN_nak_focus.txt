@@ -142,10 +142,8 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_nak_b01_08 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			# 신복지 (2021년 공약, 사용자 2026-12-05 20시 49분~50분)
-			add_stability = 0.03
-			custom_effect_tooltip = TFRKPHN_nak_ms_add15_tt
-			hidden_effect = { add_to_variable = { TFRKPHN_nak_ms = 15 } TFRKPHN_nak_ms_refresh = yes }
+			# 신복지: 단순 효과 대신 국민정신 (사용자 2026-12-05 21시 33분 "국민정신으로 이낙연 관련 초기 복지로"). 국민생활기준 2030을 다 마치면 적정기준으로 바뀐다
+			add_ideas = TFRKPHN_nak_welfare
 		}
 	}
 	focus = {

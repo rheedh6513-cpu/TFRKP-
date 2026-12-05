@@ -315,7 +315,7 @@ TFRKPHN_nak_rf_category = {
 			if = { limit = { check_variable = { TFRKPHN_nak_rf_s4 > 4.5 } }
 				custom_effect_tooltip = TFRKPHN_nak_rf_stage4_tt
 				set_variable = { TFRKPHN_nak_rf = 4 }
-				add_ideas = TFRKPHN_nak_rf_done custom_effect_tooltip = TFRKPHN_nak_gov_add10_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 10 } TFRKPHN_nak_ms_refresh = yes }
+				if = { limit = { has_idea = TFRKPHN_nak_welfare } swap_ideas = { remove_idea = TFRKPHN_nak_welfare add_idea = TFRKPHN_nak_rf_done } } else = { add_ideas = TFRKPHN_nak_rf_done } custom_effect_tooltip = TFRKPHN_nak_gov_add10_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 10 } TFRKPHN_nak_ms_refresh = yes }
 			}
 		}
 		ai_will_do = { factor = 1 }
@@ -335,7 +335,7 @@ TFRKPHN_nak_rf_category = {
 			if = { limit = { check_variable = { TFRKPHN_nak_rf_s4 > 4.5 } }
 				custom_effect_tooltip = TFRKPHN_nak_rf_stage4_tt
 				set_variable = { TFRKPHN_nak_rf = 4 }
-				add_ideas = TFRKPHN_nak_rf_done custom_effect_tooltip = TFRKPHN_nak_gov_add10_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 10 } TFRKPHN_nak_ms_refresh = yes }
+				if = { limit = { has_idea = TFRKPHN_nak_welfare } swap_ideas = { remove_idea = TFRKPHN_nak_welfare add_idea = TFRKPHN_nak_rf_done } } else = { add_ideas = TFRKPHN_nak_rf_done } custom_effect_tooltip = TFRKPHN_nak_gov_add10_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 10 } TFRKPHN_nak_ms_refresh = yes }
 			}
 		}
 		ai_will_do = { factor = 1 }
@@ -355,7 +355,7 @@ TFRKPHN_nak_rf_category = {
 			if = { limit = { check_variable = { TFRKPHN_nak_rf_s4 > 4.5 } }
 				custom_effect_tooltip = TFRKPHN_nak_rf_stage4_tt
 				set_variable = { TFRKPHN_nak_rf = 4 }
-				add_ideas = TFRKPHN_nak_rf_done custom_effect_tooltip = TFRKPHN_nak_gov_add10_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 10 } TFRKPHN_nak_ms_refresh = yes }
+				if = { limit = { has_idea = TFRKPHN_nak_welfare } swap_ideas = { remove_idea = TFRKPHN_nak_welfare add_idea = TFRKPHN_nak_rf_done } } else = { add_ideas = TFRKPHN_nak_rf_done } custom_effect_tooltip = TFRKPHN_nak_gov_add10_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 10 } TFRKPHN_nak_ms_refresh = yes }
 			}
 		}
 		ai_will_do = { factor = 1 }
@@ -375,7 +375,7 @@ TFRKPHN_nak_rf_category = {
 			if = { limit = { check_variable = { TFRKPHN_nak_rf_s4 > 4.5 } }
 				custom_effect_tooltip = TFRKPHN_nak_rf_stage4_tt
 				set_variable = { TFRKPHN_nak_rf = 4 }
-				add_ideas = TFRKPHN_nak_rf_done custom_effect_tooltip = TFRKPHN_nak_gov_add10_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 10 } TFRKPHN_nak_ms_refresh = yes }
+				if = { limit = { has_idea = TFRKPHN_nak_welfare } swap_ideas = { remove_idea = TFRKPHN_nak_welfare add_idea = TFRKPHN_nak_rf_done } } else = { add_ideas = TFRKPHN_nak_rf_done } custom_effect_tooltip = TFRKPHN_nak_gov_add10_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 10 } TFRKPHN_nak_ms_refresh = yes }
 			}
 		}
 		ai_will_do = { factor = 1 }
@@ -395,7 +395,7 @@ TFRKPHN_nak_rf_category = {
 			if = { limit = { check_variable = { TFRKPHN_nak_rf_s4 > 4.5 } }
 				custom_effect_tooltip = TFRKPHN_nak_rf_stage4_tt
 				set_variable = { TFRKPHN_nak_rf = 4 }
-				add_ideas = TFRKPHN_nak_rf_done custom_effect_tooltip = TFRKPHN_nak_gov_add10_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 10 } TFRKPHN_nak_ms_refresh = yes }
+				if = { limit = { has_idea = TFRKPHN_nak_welfare } swap_ideas = { remove_idea = TFRKPHN_nak_welfare add_idea = TFRKPHN_nak_rf_done } } else = { add_ideas = TFRKPHN_nak_rf_done } custom_effect_tooltip = TFRKPHN_nak_gov_add10_tt hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 10 } TFRKPHN_nak_ms_refresh = yes }
 			}
 		}
 		ai_will_do = { factor = 1 }

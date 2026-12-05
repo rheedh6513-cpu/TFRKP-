@@ -19,6 +19,16 @@ ideas = {
 				political_power_factor = 0.15
 			}
 		}
+		TFRKPHN_nak_welfare = {	# 신복지: 최저기준 (중점 11)
+			picture = GFX_idea_KOR_dpk_lead_pre_lee_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				stability_factor = 0.04
+				monthly_population = 0.05
+				consumer_goods_factor = 0.02
+			}
+		}
 		TFRKPHN_nak_united_party = {
 			picture = GFX_idea_KOR_dpk_lead_pre_lee_idea
 			allowed = { always = no }
