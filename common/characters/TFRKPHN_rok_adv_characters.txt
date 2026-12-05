@@ -40,4 +40,34 @@ characters = {
 		advisor = { desc = KOR_park_giwan_char_desc slot = high_command idea_token = ROK_TFRKPHN_park_giwan_high_command ledger = air
 			allowed = { original_tag = ROK } traits = { air_air_superiority_1 } cost = 100 ai_will_do = { factor = 1 } }
 	}
+	ROK_TFRKPHN_nk_pak_jong_chon = {
+		name = TFRKPHN_rokg_pak_jong_chon
+		portraits = { army = { large = GFX_portrait_TFRKPHN_rokg_pak_jong_chon small = GFX_idea_TFRKPHN_rokg_pak_jong_chon } }
+		advisor = { desc = ROK_TFRKPHN_nk_pak_jong_chon_desc slot = army_chief idea_token = ROK_TFRKPHN_nk_pak_jong_chon_army_chief ledger = army allowed = { original_tag = ROK } traits = { army_chief_offensive_2 } cost = 100 ai_will_do = { factor = 1 } }
+		field_marshal = { desc = ROK_TFRKPHN_nk_pak_jong_chon_desc traits = { career_officer } skill = 4 attack_skill = 4 defense_skill = 3 planning_skill = 3 logistics_skill = 3 legacy_id = -1 }
+	}
+	ROK_TFRKPHN_nk_ri_yong_gil = {
+		name = TFRKPHN_rokg_ri_yong_gil
+		portraits = { army = { large = GFX_portrait_TFRKPHN_rokg_ri_yong_gil small = GFX_idea_TFRKPHN_rokg_ri_yong_gil } }
+		advisor = { desc = ROK_TFRKPHN_nk_ri_yong_gil_desc slot = high_command idea_token = ROK_TFRKPHN_nk_ri_yong_gil_high_command ledger = army allowed = { original_tag = ROK } traits = { army_artillery_2 } cost = 100 ai_will_do = { factor = 1 } }
+		corps_commander = { desc = ROK_TFRKPHN_nk_ri_yong_gil_desc traits = { career_officer } skill = 4 attack_skill = 3 defense_skill = 4 planning_skill = 3 logistics_skill = 3 legacy_id = -1 }
+	}
+	ROK_TFRKPHN_nk_rim_kwang_il = {
+		name = TFRKPHN_rokg_rim_kwang_il
+		portraits = { army = { large = GFX_portrait_TFRKPHN_rokg_rim_kwang_il small = GFX_idea_TFRKPHN_rokg_rim_kwang_il } }
+		advisor = { desc = ROK_TFRKPHN_nk_rim_kwang_il_desc slot = high_command idea_token = ROK_TFRKPHN_nk_rim_kwang_il_high_command ledger = army allowed = { original_tag = ROK } traits = { army_commando_2 } cost = 100 ai_will_do = { factor = 1 } }
+		corps_commander = { desc = ROK_TFRKPHN_nk_rim_kwang_il_desc traits = { commando } skill = 3 attack_skill = 3 defense_skill = 2 planning_skill = 3 logistics_skill = 2 legacy_id = -1 }
+	}
+	ROK_TFRKPHN_nk_ri_thae_sop = {
+		name = TFRKPHN_rokg_ri_thae_sop
+		portraits = { army = { large = GFX_portrait_TFRKPHN_rokg_ri_thae_sop small = GFX_idea_TFRKPHN_rokg_ri_thae_sop } }
+		advisor = { desc = ROK_TFRKPHN_nk_ri_thae_sop_desc slot = high_command idea_token = ROK_TFRKPHN_nk_ri_thae_sop_high_command ledger = army allowed = { original_tag = ROK } traits = { army_infantry_2 } cost = 100 ai_will_do = { factor = 1 } }
+		corps_commander = { desc = ROK_TFRKPHN_nk_ri_thae_sop_desc traits = { career_officer } skill = 3 attack_skill = 3 defense_skill = 3 planning_skill = 2 logistics_skill = 3 legacy_id = -1 }
+	}
+	ROK_TFRKPHN_nk_kang_sun_nam = {
+		name = TFRKPHN_rokg_kang_sun_nam
+		portraits = { army = { large = GFX_portrait_TFRKPHN_rokg_kang_sun_nam small = GFX_idea_TFRKPHN_rokg_kang_sun_nam } }
+		advisor = { desc = ROK_TFRKPHN_nk_kang_sun_nam_desc slot = army_chief idea_token = ROK_TFRKPHN_nk_kang_sun_nam_army_chief ledger = army allowed = { original_tag = ROK } traits = { army_chief_defensive_1 } cost = 100 ai_will_do = { factor = 1 } }
+		corps_commander = { desc = ROK_TFRKPHN_nk_kang_sun_nam_desc traits = { career_officer } skill = 3 attack_skill = 2 defense_skill = 3 planning_skill = 3 logistics_skill = 3 legacy_id = -1 }
+	}
 }

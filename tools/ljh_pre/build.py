@@ -684,8 +684,11 @@ NKG = [  # 키, 이름, 원수?, 능력(기술, 공, 방, 계, 보), 특성
 def mk(key, nm, fm, sk, tr):
     kind = 'create_field_marshal' if fm else 'create_corps_commander'
     return (f'{kind} = {{ name = TFRKPHN_rokg_{key} picture = "gfx/leaders/KOR/TFRKPHN_rokg_{key}.png" traits = {{ {tr} }} skill = {sk[0]} attack_skill = {sk[1]} defense_skill = {sk[2]} planning_skill = {sk[3]} logistics_skill = {sk[4]} }} ')
+# 2026-12-05 19시 53분: 장군과 조언관을 함께 가진 인물로 바꿔 recruit_character 로 들인다 (tools/ljh_adv/build.py, nk_eff.txt)
+import subprocess as _sp3, sys as _sys3
+_sp3.run([_sys3.executable, R + 'tools/ljh_adv/build.py'], check=True, stdout=_sp3.DEVNULL)
 NKG_EFF = ('TFRKPHN_rok_nk_generals = {\n\tif = { limit = { country_exists = ROK NOT = { has_global_flag = TFRKPHN_rok_nkg } } set_global_flag = TFRKPHN_rok_nkg\n\t\tROK = { '
-           + ''.join(mk(*g) for g in NKG) + '}\n\t}\n}\n')
+           + open(R + 'tools/ljh_adv/nk_eff.txt', encoding='utf-8').read() + ' }\n\t}\n}\n')
 _se = open(R + 'common/scripted_effects/TFRKPHN_ljh_nec_scripted_effects.txt', encoding='utf-8').read()
 import re as _re2
 _se = _re2.sub(r'TFRKPHN_rok_nk_generals = \{\n.*?\n\}\n', '', _se, flags=_re2.S)
