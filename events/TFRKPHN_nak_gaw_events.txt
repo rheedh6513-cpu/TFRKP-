@@ -1,0 +1,30 @@
+# [안내] tools/nak_gaw/build.py 가 만든다. 중점 9 「방일」이 사흘 뒤 부른다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7515
+	title = tfrkphn.7515.t
+	desc = tfrkphn.7515.d
+	picture = GFX_TFRKPHN_strait_war	# 임시 그림
+	is_triggered_only = yes
+	fire_only_once = yes
+	immediate = { hidden_effect = { TFRKPHN_nak_gaw_start = yes } }
+	option = {
+		name = tfrkphn.7515.a
+		custom_effect_tooltip = TFRKPHN_nak_gaw_join_tt
+		add_war_support = 0.10
+		hidden_effect = {
+			set_country_flag = TFRKPHN_nak_gaw_join
+			TFRKPHN_pdto_sure = yes
+			if = { limit = { country_exists = PRC NOT = { has_war_with = PRC } } declare_war_on = { target = PRC type = annex_everything } }
+		}
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = tfrkphn.7515.b
+		custom_effect_tooltip = TFRKPHN_nak_gaw_neutral_tt
+		add_stability = 0.05
+		add_war_support = -0.05
+		hidden_effect = { set_country_flag = TFRKPHN_nak_gaw_neutral }
+		ai_chance = { factor = 1 }
+	}
+}
