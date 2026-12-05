@@ -211,8 +211,6 @@ focus_tree = {
 				add_opinion_modifier = { target = JAP modifier = TFRKPHN_nak_visit_jp_trade }
 				JAP = { add_opinion_modifier = { target = KOR modifier = TFRKPHN_nak_visit_jp_trade } }
 			}
-			custom_effect_tooltip = TFRKPHN_nak_gaw_soon_tt
-			hidden_effect = { if = { limit = { country_exists = PRC NOT = { has_global_flag = PRC_ongoing_taiwan_war } NOT = { has_global_flag = PRC_taiwan_war_won } NOT = { has_global_flag = PRC_taiwan_war_lost } } PRC = { country_event = { id = china.124 days = 2 } } } }	# 중국이 반드시 대만을 친다 (tools/nak_gaw)
 		}
 	}
 
