@@ -17,8 +17,8 @@ MAJ = ('custom_trigger_tooltip = { tooltip = TFRKPHN_sim_def_need_seats_tt check
 # (키, 이름, 정치력, 조건, 효과, 툴팁, 설명)
 T = [
  ('jt_1', '석탄화력 발전소 전환', 50, '',
-  'add_resource = { type = coal amount = -10 state = 525 } 869 = { add_building_construction = { type = energy_farm level = 2 instant_build = yes } } 871 = { add_building_construction = { type = energy_farm level = 2 instant_build = yes } }',
-  '충청도의 에너지 §R-10§!\n전라도에 에너지 농장 §G+2§!\n강원도에 에너지 농장 §G+2§!',
+  'add_resource = { type = coal amount = -10 state = 525 } 869 = { TFRKPHN_sim_jt_farm2 = yes } 871 = { TFRKPHN_sim_jt_farm2 = yes }',
+  '충청도의 에너지 §R-10§!\n전라도에 에너지 농장 §G+2§!\n강원도에 에너지 농장 §G+2§!\n§g원전이나 화력 발전소가 있어 농장을 지을 수 없는 도에는 같은 몫의 에너지(+8)가 대신 붙습니다.§!',
   '충청 해안의 석탄화력 발전소를 차례로 멈춥니다. 그 자리를 전라도와 강원도의 바람과 햇빛이 메웁니다.'),
  ('jt_2', '고용승계 보장', 50, '',
   INC.format(v=-10) + ' add_stability = 0.025 ' + PEO.format(v=5),
@@ -59,15 +59,26 @@ wr('common/scripted_effects/TFRKPHN_sim_jt_scripted_effects.txt', HDR +
    '\t\tcustom_effect_tooltip = TFRKPHN_sim_rock_up_tt\n\t\tTFRKPHN_sim_rf_pace = yes\n\t\tset_country_flag = TFRKPHN_sim_jt_passed\n'
    '\t\tclr_country_flag = TFRKPHN_sim_rf_running\n\t\tadd_to_variable = { TFRKPHN_sim_rock = 1 }\n\t\tclamp_variable = { var = TFRKPHN_sim_rock min = 0 max = 10 }\n'
    '\t\tset_variable = { TFRKPHN_sim_rock_f = TFRKPHN_sim_rock }\n\t\tadd_to_variable = { TFRKPHN_sim_rock_f = 1 }\n\t}\n}\n'
+   '# 석탄화력 전환: 농장 2단계. TFR 규칙상 원전/화력 발전소와 같은 주에는 농장을 못 지으므로(전라도는 원전이 있다)\n'
+   '# 그런 주에는 농장 2단계 몫(농장 1단계 = 에너지 4)을 주 수정자로 대신 준다. 특별법 뒤에는 단계당 +1 도 함께.\n'
+   'TFRKPHN_sim_jt_farm2 = {\n\tif = {\n\t\tlimit = { OR = { nuclear_reactor > 0 power_plant > 0 } }\n'
+   '\t\tset_variable = { TFRKPHN_sim_jt_vf = 2 }\n\t\tTFRKPHN_sim_jt_vcalc = yes\n'
+   '\t\tif = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_sim_jt_virtual } } } add_dynamic_modifier = { modifier = TFRKPHN_sim_jt_virtual } }\n'
+   '\t\tforce_update_dynamic_modifier = yes\n\t}\n'
+   '\telse = { add_building_construction = { type = energy_farm level = 2 instant_build = yes } }\n}\n'
+   'TFRKPHN_sim_jt_vcalc = {\n\tset_variable = { TFRKPHN_sim_jt_ve = TFRKPHN_sim_jt_vf }\n\tmultiply_variable = { TFRKPHN_sim_jt_ve = 4 }\n'
+   '\tif = { limit = { owner = { has_country_flag = TFRKPHN_sim_jt_law } } add_to_variable = { TFRKPHN_sim_jt_ve = TFRKPHN_sim_jt_vf } }\n}\n'
    '# 특별법: 에너지 농장 한 단계마다 에너지(석탄 자원) +1. 매달 다시 센다.\n'
-   'TFRKPHN_sim_jt_refresh = {\n\tevery_owned_state = {\n\t\tif = {\n\t\t\tlimit = { energy_farm > 0 }\n\t\t\tset_variable = { TFRKPHN_sim_jt_e = 1 }\n'
+   'TFRKPHN_sim_jt_refresh = {\n\tevery_owned_state = {\n\t\tif = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_sim_jt_virtual } } TFRKPHN_sim_jt_vcalc = yes force_update_dynamic_modifier = yes }\n\t\tif = {\n\t\t\tlimit = { energy_farm > 0 }\n\t\t\tset_variable = { TFRKPHN_sim_jt_e = 1 }\n'
    + ''.join(f'\t\t\tif = {{ limit = {{ energy_farm > {i} }} set_variable = {{ TFRKPHN_sim_jt_e = {i + 1} }} }}\n' for i in range(1, 10)) +
    '\t\t\tif = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_sim_jt_state } } } add_dynamic_modifier = { modifier = TFRKPHN_sim_jt_state } }\n'
    '\t\t\tforce_update_dynamic_modifier = yes\n\t\t}\n\t}\n}\n')
 wr('common/dynamic_modifiers/TFRKPHN_sim_jt_dynamic_modifiers.txt', HDR +
    'TFRKPHN_sim_jt_state = {\n\tenable = { always = yes }\n'
    '\tremove_trigger = { OR = { NOT = { energy_farm > 0 } NOT = { owner = { has_country_flag = TFRKPHN_sim_jt_law } } } }\n'
-   '\tstate_resource_coal = TFRKPHN_sim_jt_e\n}\n')
+   '\tstate_resource_coal = TFRKPHN_sim_jt_e\n}\n'
+   '# 농장을 못 짓는 주에 대신 붙는 재생에너지 몫\n'
+   'TFRKPHN_sim_jt_virtual = {\n\tenable = { always = yes }\n\tstate_resource_coal = TFRKPHN_sim_jt_ve\n}\n')
 wr('common/on_actions/TFRKPHN_sim_jt_on_actions.txt', HDR +
    'on_actions = {\n\ton_monthly = {\n\t\teffect = {\n\t\t\tif = { limit = { has_country_flag = TFRKPHN_sim_jt_law } TFRKPHN_sim_jt_refresh = yes }\n\t\t}\n\t}\n'
    '\ton_daily_KOR = {\n\t\teffect = {\n'
@@ -132,6 +143,7 @@ L = ['l_korean:', ' # [안내] tools/sim_jt/build.py 가 만든다.',
      ' TFRKPHN_sim_jt_category:0 "정의로운 전환"',
      ' TFRKPHN_sim_jt_category_desc:0 "전환의 부담을 노동자와 지역에만 지우지 않습니다. 다섯 과제를 모두 마치면 개혁 §Y정의로운 전환§!이 통과합니다. (지금 §Y[?TFRKPHN_sim_jt_n|0]§! / 5)"',
      ' TFRKPHN_sim_jt_state:0 "정의로운 전환"',
+     ' TFRKPHN_sim_jt_virtual:0 "재생에너지 단지"',
      ' TFRKPHN_sim_idea_jt:0 "정의로운 전환"',
      ' TFRKPHN_sim_idea_jt_desc:0 "전환의 부담은 사회 전체가 나눠 집니다. 문을 닫은 발전소 자리에 새 공장이 섭니다."',
      f' tfrkphn.7525.t:0 "{esc(EV_T)}"', f' tfrkphn.7525.d:0 "{esc(EV_D)}"', ' tfrkphn.7525.a:0 "이제 편히 출근좀 하려나?"']

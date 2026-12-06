@@ -4,3 +4,8 @@ TFRKPHN_sim_jt_state = {
 	remove_trigger = { OR = { NOT = { energy_farm > 0 } NOT = { owner = { has_country_flag = TFRKPHN_sim_jt_law } } } }
 	state_resource_coal = TFRKPHN_sim_jt_e
 }
+# 농장을 못 짓는 주에 대신 붙는 재생에너지 몫
+TFRKPHN_sim_jt_virtual = {
+	enable = { always = yes }
+	state_resource_coal = TFRKPHN_sim_jt_ve
+}
