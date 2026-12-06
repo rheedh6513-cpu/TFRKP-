@@ -1,0 +1,63 @@
+# [안내] 심상정 정부 정의로운 전환. tools/sim_jt/build.py 가 만든다.
+TFRKPHN_sim_jt_category = {
+	TFRKPHN_sim_jt_1 = {
+		icon = GFX_decision_generic_construction
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_jt_1_tt
+			hidden_effect = { add_resource = { type = coal amount = -10 state = 525 } 869 = { add_building_construction = { type = energy_farm level = 2 instant_build = yes } } 871 = { add_building_construction = { type = energy_farm level = 2 instant_build = yes } } set_country_flag = TFRKPHN_sim_jt_1_done TFRKPHN_sim_jt_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_jt_2 = {
+		icon = GFX_decision_generic_construction
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_jt_2_tt
+			hidden_effect = { set_temp_variable = { income_var_temp = -10 } add_income_with_inflation = yes add_stability = 0.025 add_to_variable = { TFRKPHN_sim_people = 5 } set_country_flag = TFRKPHN_sim_jt_2_done TFRKPHN_sim_jt_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_jt_3 = {
+		icon = GFX_decision_generic_construction
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_jt_3_tt
+			hidden_effect = { set_temp_variable = { income_var_temp = -10 } add_income_with_inflation = yes add_stability = 0.025 add_to_variable = { TFRKPHN_sim_people = 5 } set_country_flag = TFRKPHN_sim_jt_3_done TFRKPHN_sim_jt_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_jt_4 = {
+		icon = GFX_decision_generic_construction
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_jt_4_tt
+			hidden_effect = { random_owned_controlled_state = { limit = { arms_factory > 0 } remove_building = { type = arms_factory level = 1 } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } random_owned_controlled_state = { limit = { arms_factory > 0 } remove_building = { type = arms_factory level = 1 } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } random_owned_controlled_state = { limit = { arms_factory > 0 } remove_building = { type = arms_factory level = 1 } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } random_owned_controlled_state = { limit = { arms_factory > 0 } remove_building = { type = arms_factory level = 1 } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } set_country_flag = TFRKPHN_sim_jt_4_done TFRKPHN_sim_jt_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_jt_5 = {
+		icon = GFX_decision_generic_construction
+		cost = 75
+		fire_only_once = yes
+		visible = { always = yes }
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_sim_def_need_seats_tt check_variable = { TFRKPHN_sim_seats > 150.5 } } custom_trigger_tooltip = { tooltip = TFRKPHN_sim_def_need_people_tt check_variable = { TFRKPHN_sim_people > 50.5 } } }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_jt_5_tt
+			hidden_effect = { set_country_flag = TFRKPHN_sim_jt_law TFRKPHN_sim_jt_refresh = yes add_stability = 0.025 set_temp_variable = { income_var_temp = -10 } add_income_with_inflation = yes add_ideas = TFRKPHN_sim_idea_jt set_country_flag = TFRKPHN_sim_jt_5_done TFRKPHN_sim_jt_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

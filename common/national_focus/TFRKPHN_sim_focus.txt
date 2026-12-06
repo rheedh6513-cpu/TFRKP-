@@ -156,6 +156,26 @@ focus_tree = {
 		}
 	}
 	focus = {
+		id = TFRKPHN_sim_10	# 정의로운 전환 (사용자 2026-12-06 16시 33분). 10대 개혁의 하나: 진행 중인 개혁이 없어야 고를 수 있다
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 10
+		y = 2
+		cost = 3.75
+		prerequisite = { focus = TFRKPHN_sim_02 }
+		available = {
+			custom_trigger_tooltip = { tooltip = TFRKPHN_sim_one_at_a_time_tt NOT = { has_country_flag = TFRKPHN_sim_rf_running } }
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_sim_10_tt
+			hidden_effect = {
+				set_country_flag = TFRKPHN_sim_jt_open
+				set_country_flag = TFRKPHN_sim_rf_running
+				set_variable = { TFRKPHN_sim_jt_n = 0 }
+			}
+		}
+	}
+	focus = {
 		id = TFRKPHN_sim_m1
 		icon = GFX_goal_generic_political_pressure
 		x = 14

@@ -1,0 +1,37 @@
+# [안내] 심상정 정부 정의로운 전환. tools/sim_jt/build.py 가 만든다.
+TFRKPHN_sim_jt_step = {
+	add_to_variable = { TFRKPHN_sim_jt_n = 1 }
+	clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 }
+	clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 }
+	TFRKPHN_sim_seats_calc = yes
+	if = { limit = { check_variable = { TFRKPHN_sim_jt_n > 4.5 } }
+		custom_effect_tooltip = TFRKPHN_sim_rock_up_tt
+		TFRKPHN_sim_rf_pace = yes
+		set_country_flag = TFRKPHN_sim_jt_passed
+		clr_country_flag = TFRKPHN_sim_rf_running
+		add_to_variable = { TFRKPHN_sim_rock = 1 }
+		clamp_variable = { var = TFRKPHN_sim_rock min = 0 max = 10 }
+		set_variable = { TFRKPHN_sim_rock_f = TFRKPHN_sim_rock }
+		add_to_variable = { TFRKPHN_sim_rock_f = 1 }
+	}
+}
+# 특별법: 에너지 농장 한 단계마다 에너지(석탄 자원) +1. 매달 다시 센다.
+TFRKPHN_sim_jt_refresh = {
+	every_owned_state = {
+		if = {
+			limit = { energy_farm > 0 }
+			set_variable = { TFRKPHN_sim_jt_e = 1 }
+			if = { limit = { energy_farm > 1 } set_variable = { TFRKPHN_sim_jt_e = 2 } }
+			if = { limit = { energy_farm > 2 } set_variable = { TFRKPHN_sim_jt_e = 3 } }
+			if = { limit = { energy_farm > 3 } set_variable = { TFRKPHN_sim_jt_e = 4 } }
+			if = { limit = { energy_farm > 4 } set_variable = { TFRKPHN_sim_jt_e = 5 } }
+			if = { limit = { energy_farm > 5 } set_variable = { TFRKPHN_sim_jt_e = 6 } }
+			if = { limit = { energy_farm > 6 } set_variable = { TFRKPHN_sim_jt_e = 7 } }
+			if = { limit = { energy_farm > 7 } set_variable = { TFRKPHN_sim_jt_e = 8 } }
+			if = { limit = { energy_farm > 8 } set_variable = { TFRKPHN_sim_jt_e = 9 } }
+			if = { limit = { energy_farm > 9 } set_variable = { TFRKPHN_sim_jt_e = 10 } }
+			if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_sim_jt_state } } } add_dynamic_modifier = { modifier = TFRKPHN_sim_jt_state } }
+			force_update_dynamic_modifier = yes
+		}
+	}
+}

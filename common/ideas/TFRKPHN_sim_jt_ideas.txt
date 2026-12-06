@@ -1,0 +1,13 @@
+# [안내] 심상정 정부 정의로운 전환. tools/sim_jt/build.py 가 만든다.
+ideas = {
+	country = {
+		TFRKPHN_sim_idea_jt = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_speed_industrial_complex_factor = 0.1
+			}
+		}
+	}
+}

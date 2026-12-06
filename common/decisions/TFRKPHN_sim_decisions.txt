@@ -171,27 +171,11 @@ TFRKPHN_sim_reform_category = {
 		}
 		ai_will_do = { factor = 0 }
 	}
-	TFRKPHN_sim_rf09 = {
-		icon = GFX_decision_generic_political_discourse
-		cost = 50
-		days_remove = 30
-		fire_only_once = yes
-		visible = { always = yes }
-		available = {
-			custom_trigger_tooltip = { tooltip = TFRKPHN_sim_need_people_tt check_variable = { TFRKPHN_sim_people > 39.5 } }
-			custom_trigger_tooltip = { tooltip = TFRKPHN_sim_need_dem_tt check_variable = { TFRKPHN_sim_dem > 39.5 } }
-			custom_trigger_tooltip = { tooltip = TFRKPHN_sim_one_at_a_time_tt NOT = { has_country_flag = TFRKPHN_sim_rf_running } }
-		}
-		complete_effect = {
-			TFRKPHN_lij_tire_dec = yes
-			custom_effect_tooltip = TFRKPHN_sim_rf_spend_tt
-			hidden_effect = { set_country_flag = TFRKPHN_sim_rf_running subtract_from_variable = { TFRKPHN_sim_people = 20 } subtract_from_variable = { TFRKPHN_sim_dem = 20 } }
-		}
-		remove_effect = {
-			custom_effect_tooltip = TFRKPHN_sim_rock_up_tt
-			TFRKPHN_sim_rf_pace = yes
-			hidden_effect = { clr_country_flag = TFRKPHN_sim_rf_running add_to_variable = { TFRKPHN_sim_rock = 1 } clamp_variable = { var = TFRKPHN_sim_rock min = 0 max = 10 } set_variable = { TFRKPHN_sim_rock_f = TFRKPHN_sim_rock } add_to_variable = { TFRKPHN_sim_rock_f = 1 } }
-		}
+	TFRKPHN_sim_rf09 = {	# 정의로운 전환: 중점 정의로운 전환으로 열고, 탭의 다섯 과제를 모두 마치면 통과 (tools/sim_jt/build.py)
+		icon = GFX_decision_generic_construction
+		visible = { has_completed_focus = TFRKPHN_sim_10 NOT = { has_country_flag = TFRKPHN_sim_jt_passed } }
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_sim_jt_wait_tt always = no } }
+		complete_effect = { }
 		ai_will_do = { factor = 0 }
 	}
 	TFRKPHN_sim_rf10 = {	# 국방개혁: 중점 국방개혁으로 열고, 국방개혁 탭의 일곱 과제를 모두 마치면 통과 (2026-12-02)
