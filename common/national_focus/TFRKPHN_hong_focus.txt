@@ -1690,6 +1690,9 @@ focus_tree = {
 		y = 6
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_hong_nuke_tt
+			set_country_flag = TFRKPHN_hong_nuclear
+			TFRKPHN_hong_nuke_refresh = yes
 			country_event = tfrkphn.810
 			set_temp_variable = { income_var_temp = 20 }
 			add_income_with_inflation = yes
