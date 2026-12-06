@@ -33,3 +33,21 @@ for f in files:
 lines = ['l_korean:', ' # [안내] 위원회(ROK)가 한국 장비 이름을 그대로 쓴다. tools/rok_kor_look/build.py 가 만든다.'] + [f' {k}:0 {v}' for k, v in sorted(D.items())]
 open(R + 'localisation/korean/TFRKPHN_rok_kor_equip_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write('\n'.join(lines) + '\n')
 print('sprites', len(out), 'loc', len(D))
+
+# ---- 음성: TFR sound/KOR_vo.asset 의 묶음을 ROK 이름으로 (소리 파일은 TFR 의 KOR_* 를 그대로 가리킨다) ----
+VO = {
+ 'infantry_idle': ['idle_00%d' % i for i in range(1, 4)],
+ 'infantry_neutral_combat': ['Neutral_%03d' % i for i in range(1, 12)],
+ 'infantry_positive_combat': ['Positive_%03d' % i for i in range(1, 6)],
+ 'infantry_move_out': ['Moving_%03d' % i for i in range(1, 7)],
+ 'infantry_retreat': ['Retreat_%03d' % i for i in range(1, 8)],
+}
+a = ['# [안내] 위원회(ROK)가 한국 원본 음성을 그대로 쓴다. TFR sound/KOR_vo.asset 과 같은 구성. tools/rok_kor_look/build.py 가 만든다.',
+     'category =\n{\n\tname = "Voices"\n\tsoundeffects = {\n' + ''.join(f'\t\tROK_{k}\n' for k in VO) + '\t}\n}\n']
+for k, snd in VO.items():
+    a.append('soundeffect =\n{\n\tname = "ROK_%s"\n\tsounds = {\n%s\t}\n\tmax_audible = %d\n\tmax_audible_behaviour = fail\n\tvolume = 0.60\n'
+             '\tvolume_random_offset = { 0.0 -0.15 }\n\tplaybackrate_random_offset = { 0.0 -0.15 }\n}\n'
+             % (k, ''.join(f'\t\tsound = KOR_{s}\n' for s in snd), len(snd)))
+os.makedirs(R + 'sound', exist_ok=True)
+open(R + 'sound/TFRKPHN_ROK_vo.asset', 'w', encoding='utf-8', newline='\n').write('\n'.join(a))
+print('voice', len(VO))
