@@ -19,6 +19,15 @@ TFRKPHN_lge28_run = {
 	if = { limit = { OR = { has_completed_focus = TFRKPHN_lee_in_je_h6 has_completed_focus = TFRKPHN_hmp_h6 } } add_to_variable = { TFRKPHN_lge28 = 3 } }
 	add_to_variable = { TFRKPHN_lge28 = TFRKPHN_lge28_bonus }
 	clamp_variable = { var = TFRKPHN_lge28 min = 180 max = 210 }	# 보수 정당 의석 확정으로 최소 180석 (사용자 2026-12-07 "총선 대승리해도 오히려 169석으로 줄어듬")
+	# 그 위에 보수주의 지지율: 40%를 넘는 1%p마다 0.8석, 최대 +25 (사용자 2026-12-07 "보수주의 지지율에 따라도 변동치있게")
+	set_temp_variable = { lge_cp = party_popularity@conservative }
+	multiply_temp_variable = { lge_cp = 100 }
+	subtract_from_temp_variable = { lge_cp = 40 }
+	multiply_temp_variable = { lge_cp = 0.8 }
+	clamp_temp_variable = { var = lge_cp min = 0 max = 25 }
+	add_to_variable = { TFRKPHN_lge28 = lge_cp }
+	round_variable = TFRKPHN_lge28
+	clamp_variable = { var = TFRKPHN_lge28 min = 180 max = 210 }
 	set_variable = { KOR_NatAsm_PPP_seats = TFRKPHN_lge28 }
 	set_variable = { KOR_NatAsm_DP_seats = 288 }
 	subtract_from_variable = { KOR_NatAsm_DP_seats = TFRKPHN_lge28 }
