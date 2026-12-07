@@ -134,4 +134,78 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = { add_political_power = 25 }	# 임시
 	}
+	# ── 북진과 통일 (tools/ljh_north/build.py 가 넣는다) ──
+	focus = {
+		id = TFRKPHN_ljh_n0
+		icon = GFX_goal_generic_major_war
+		x = 13
+		y = 0
+		cost = 2
+		ai_will_do = { factor = 3 }
+		completion_reward = { add_war_support = 0.05 country_event = { id = tfrkphn.7540 days = 1 } }
+	}
+	focus = {
+		id = TFRKPHN_ljh_n1
+		icon = GFX_goal_generic_army_tanks
+		x = 11
+		y = 1
+		cost = 2
+		prerequisite = { focus = TFRKPHN_ljh_n0 }
+		ai_will_do = { factor = 3 }
+		completion_reward = { add_timed_idea = { idea = TFRKPHN_ljh_north_push days = 180 } }
+	}
+	focus = {
+		id = TFRKPHN_ljh_n2
+		icon = GFX_goal_generic_amphibious_assault
+		x = 15
+		y = 1
+		cost = 2
+		prerequisite = { focus = TFRKPHN_ljh_n0 }
+		ai_will_do = { factor = 3 }
+		completion_reward = { army_experience = 25 add_timed_idea = { idea = TFRKPHN_ljh_north_sea days = 180 } }
+	}
+	focus = {
+		id = TFRKPHN_ljh_n3
+		icon = GFX_goal_generic_attack_soviet
+		x = 13
+		y = 2
+		cost = 2
+		prerequisite = { focus = TFRKPHN_ljh_n1 }
+		prerequisite = { focus = TFRKPHN_ljh_n2 }
+		ai_will_do = { factor = 3 }
+		completion_reward = { add_war_support = 0.05 country_event = { id = tfrkphn.7541 days = 1 } }
+	}
+	focus = {
+		id = TFRKPHN_ljh_n4
+		icon = GFX_goal_generic_police_action
+		x = 11
+		y = 3
+		cost = 2
+		prerequisite = { focus = TFRKPHN_ljh_n3 }
+		ai_will_do = { factor = 3 }
+		completion_reward = { add_ideas = TFRKPHN_ljh_north_admin }
+	}
+	focus = {
+		id = TFRKPHN_ljh_n5
+		icon = GFX_goal_generic_national_unity
+		x = 15
+		y = 3
+		cost = 2
+		prerequisite = { focus = TFRKPHN_ljh_n3 }
+		ai_will_do = { factor = 3 }
+		completion_reward = { add_stability = -0.02 add_manpower = 20000 country_event = { id = tfrkphn.7542 days = 1 } }
+	}
+	focus = {
+		id = TFRKPHN_ljh_n6
+		icon = GFX_goal_generic_political_rally
+		x = 13
+		y = 4
+		cost = 2
+		prerequisite = { focus = TFRKPHN_ljh_n4 }
+		prerequisite = { focus = TFRKPHN_ljh_n5 }
+		available = { NOT = { country_exists = PRK } }
+		ai_will_do = { factor = 3 }
+		completion_reward = { custom_effect_tooltip = TFRKPHN_ljh_n6_tt hidden_effect = { every_state = { limit = { is_core_of = PRK } add_core_of = KOR } set_global_flag = TFRKPHN_ljh_unified add_stability = 0.05 add_political_power = 100 country_event = { id = tfrkphn.7543 days = 1 } } }
+	}
+	# ── 북진과 통일 끝 ──
 }

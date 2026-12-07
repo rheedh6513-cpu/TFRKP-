@@ -1,0 +1,23 @@
+# [안내] 이정현 트리의 북진과 통일 가지. tools/ljh_north/build.py 가 만든다.
+ideas = {
+	country = {
+		TFRKPHN_ljh_north_push = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { army_attack_factor = 0.1 army_speed_factor = 0.1 }
+		}
+		TFRKPHN_ljh_north_sea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { army_morale_factor = 0.1 naval_invasion_capacity = 2 }
+		}
+		TFRKPHN_ljh_north_admin = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { compliance_growth = 0.1 resistance_growth = -0.2 }
+		}
+	}
+}
