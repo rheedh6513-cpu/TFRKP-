@@ -9,7 +9,7 @@ country_event = {
 	option = {
 		name = tfrkphn.7061.a
 		add_political_power = 25
-		hidden_effect = { country_event = { id = tfrkphn.7082 days = 14 } }
+		hidden_effect = { country_event = { id = tfrkphn.7082 days = 14 } if = { limit = { has_country_flag = TFRKPHN_dpk_two_faces } country_event = { id = tfrkphn.7546 days = 7 } } }	# 7546 명부 (사용자 2026-12-08)
 	}
 }
 country_event = {
@@ -81,6 +81,7 @@ country_event = {
 			if = { limit = { NOT = { has_character = KOR_TFRKPHN_kbg_char } } recruit_character = KOR_TFRKPHN_kbg_char }
 			KOR_TFRKPHN_kbg_char = { promote_character = yes }
 			set_country_flag = TFRKPHN_samkim_kbg_pm
+			if = { limit = { has_country_flag = TFRKPHN_dpk_two_faces } country_event = { id = tfrkphn.7547 days = 240 } }	# 7547 마포을 (사용자 2026-12-08)
 			TFRKPHN_samkim_cab_kbg = yes	# 세 정부 새 내각 (samkim_cab_build.py, 2026-11-22)
 			TFRKPHN_army_keep_effect = yes
 			load_focus_tree = { tree = TFRKPHN_kbg_tree keep_completed = no }
@@ -109,6 +110,7 @@ country_event = {
 			if = { limit = { NOT = { has_character = KOR_TFRKPHN_kdy_char } } recruit_character = KOR_TFRKPHN_kdy_char }
 			KOR_TFRKPHN_kdy_char = { promote_character = yes }
 			set_country_flag = TFRKPHN_samkim_kdy_pm
+			if = { limit = { has_country_flag = TFRKPHN_dpk_two_faces } country_event = { id = tfrkphn.7547 days = 240 } }	# 7547 마포을 (사용자 2026-12-08)
 			TFRKPHN_samkim_cab_kdy = yes	# 세 정부 새 내각 (samkim_cab_build.py, 2026-11-22)
 			TFRKPHN_army_keep_effect = yes
 			load_focus_tree = { tree = TFRKPHN_kdy_tree keep_completed = no }
@@ -138,6 +140,7 @@ country_event = {
 			if = { limit = { NOT = { has_character = KOR_TFRKPHN_kms_char } } recruit_character = KOR_TFRKPHN_kms_char }
 			KOR_TFRKPHN_kms_char = { promote_character = yes }
 			set_country_flag = TFRKPHN_samkim_kms_pm
+			if = { limit = { has_country_flag = TFRKPHN_dpk_two_faces } country_event = { id = tfrkphn.7547 days = 240 } }	# 7547 마포을 (사용자 2026-12-08)
 			TFRKPHN_samkim_cab_kms = yes	# 세 정부 새 내각 (samkim_cab_build.py, 2026-11-22)
 			TFRKPHN_army_keep_effect = yes
 			load_focus_tree = { tree = TFRKPHN_kms_tree keep_completed = no }

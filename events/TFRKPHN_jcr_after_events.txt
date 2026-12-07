@@ -1,0 +1,31 @@
+# [안내] 패전 뒤 정청래: 우공 시기 7132에 이어 삼김에서 7546 명부, 7547 마포을 (사용자 2026-12-08 "청래는 이렇게 이끄는 입장이니 이후 삼김과 우공에서도 나오게").
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7546
+	title = tfrkphn.7546.t
+	desc = tfrkphn.7546.d
+	picture = GFX_TFRKPHN_jcr_walk
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7546.a
+		custom_effect_tooltip = TFRKPHN_7546_tt
+		add_stability = 0.01
+	}
+}
+country_event = {
+	id = tfrkphn.7547
+	title = tfrkphn.7547.t
+	desc = { trigger = { has_country_flag = TFRKPHN_samkim_kbg_pm } text = tfrkphn.7547.d_kbg }
+	desc = { trigger = { has_country_flag = TFRKPHN_samkim_kdy_pm } text = tfrkphn.7547.d_kdy }
+	desc = { trigger = { has_country_flag = TFRKPHN_samkim_kms_pm } text = tfrkphn.7547.d_kms }
+	picture = GFX_TFRKPHN_jcr_smile
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { OR = { has_country_flag = TFRKPHN_samkim_kbg_pm has_country_flag = TFRKPHN_samkim_kdy_pm has_country_flag = TFRKPHN_samkim_kms_pm } }
+	option = {
+		name = tfrkphn.7547.a
+		custom_effect_tooltip = TFRKPHN_7547_tt
+		add_political_power = 25
+	}
+}
