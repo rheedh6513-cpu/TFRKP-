@@ -1,11 +1,11 @@
 # 제미나이가 다듬어 돌려준 글_NN.yml 을 받아 덮어쓰기 파일 하나로 넣는다 (사용자 2026-12-07 10시 51분 "제미나이로 글 한번 수정하게 전체파일").
 # 쓰는 법: python3 tools/gemini/import.py 받은파일1.yml 받은파일2.yml ...
-# 내보낸 원문(export_2026-12-07.json)과 비교해 아래 줄은 원래 글로 둔다:
+# 내보낸 원문(export.json)과 비교해 아래 줄은 원래 글로 둔다:
 #   내보낸 뒤 모드에서 글이 바뀐 줄, 키가 없거나 새로 생긴 줄, 색 코드(§?)와 $..$ 와 [..] 와 \n 의 개수나 모양이 달라진 줄, 글꼴에 없는 글자가 든 줄, 길이가 60~150% 밖인 줄.
 # 결과: localisation/korean/replace/zzzzzzzzzzzzzzzz_TFRKPHN_gemini2_l_korean.yml (16 z, 받은 것을 모두 합쳐 다시 쓴다).
 import os, re, sys, json, glob
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + '/'
-E = json.load(open(os.path.join(os.path.dirname(__file__), 'export_2026-12-07.json'), encoding='utf-8'))
+E = json.load(open(os.path.join(os.path.dirname(__file__), 'export.json'), encoding='utf-8'))
 OUT = R + 'localisation/korean/replace/zzzzzzzzzzzzzzzz_TFRKPHN_gemini2_l_korean.yml'
 # 내보낸 뒤 글이 바뀐 키는 넣지 않는다 (새 글을 옛 글의 다듬은 판으로 덮지 않게).
 def current():
@@ -44,6 +44,6 @@ for p in sys.argv[1:]:
         if r: why[r] = why.get(r, 0) + 1; bad += 1; continue
         if v != o: KEEP[k] = v
         ok += 1
-lines = ['l_korean:', ' # [안내] 제미나이로 다듬은 글 (2026-12-07 내보냄). tools/gemini/import.py 가 만든다. 사람이 쓴 글은 들어 있지 않다.'] + [f' {k}:0 "{v}"' for k, v in sorted(KEEP.items())]
+lines = ['l_korean:', ' # [안내] 제미나이로 다듬은 글 (마지막 내보내기 기준). tools/gemini/import.py 가 만든다. 사람이 쓴 글은 들어 있지 않다.'] + [f' {k}:0 "{v}"' for k, v in sorted(KEEP.items())]
 open(OUT, 'w', encoding='utf-8-sig', newline='\n').write('\n'.join(lines) + '\n')
 print('받은 줄', ok, '버린 줄', bad, why, '바뀐 키 합계', len(KEEP))
