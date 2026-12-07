@@ -2,8 +2,7 @@
 TFRKPHN_lij_tire_dec = {
 	if = { limit = { TFRKPHN_lij_active = yes } add_to_variable = { TFRKPHN_lij_fatigue = 4 } set_country_flag = { flag = TFRKPHN_lij_busy value = 1 days = 14 } TFRKPHN_lij_check = yes }
 }
-TFRKPHN_lij_tire_focus = {
-	if = { limit = { TFRKPHN_lij_active = yes } add_to_variable = { TFRKPHN_lij_fatigue = 6 } set_country_flag = { flag = TFRKPHN_lij_busy value = 1 days = 14 } TFRKPHN_lij_check = yes }
+TFRKPHN_lij_tire_focus = {	# 중점은 과로를 올리지 않고 쉬는 기간도 끊지 않는다 (사용자 2026-12-07 "디시전만 2주 중점은 찍어도 늘지않음")
 }
 TFRKPHN_lij_check = {
 	hidden_effect = {
