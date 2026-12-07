@@ -18,7 +18,7 @@ TFRKPHN_lge28_run = {
 	if = { limit = { OR = { has_completed_focus = TFRKPHN_lee_in_je_e4 has_completed_focus = TFRKPHN_hmp_e4 } } add_to_variable = { TFRKPHN_lge28 = 4 } }
 	if = { limit = { OR = { has_completed_focus = TFRKPHN_lee_in_je_h6 has_completed_focus = TFRKPHN_hmp_h6 } } add_to_variable = { TFRKPHN_lge28 = 3 } }
 	add_to_variable = { TFRKPHN_lge28 = TFRKPHN_lge28_bonus }
-	clamp_variable = { var = TFRKPHN_lge28 min = 110 max = 210 }
+	clamp_variable = { var = TFRKPHN_lge28 min = 180 max = 210 }	# 보수 정당 의석 확정으로 최소 180석 (사용자 2026-12-07 "총선 대승리해도 오히려 169석으로 줄어듬")
 	set_variable = { KOR_NatAsm_PPP_seats = TFRKPHN_lge28 }
 	set_variable = { KOR_NatAsm_DP_seats = 288 }
 	subtract_from_variable = { KOR_NatAsm_DP_seats = TFRKPHN_lge28 }
