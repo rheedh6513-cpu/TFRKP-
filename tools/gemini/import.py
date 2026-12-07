@@ -1,12 +1,24 @@
 # 제미나이가 다듬어 돌려준 글_NN.yml 을 받아 덮어쓰기 파일 하나로 넣는다 (사용자 2026-12-07 10시 51분 "제미나이로 글 한번 수정하게 전체파일").
 # 쓰는 법: python3 tools/gemini/import.py 받은파일1.yml 받은파일2.yml ...
 # 내보낸 원문(export_2026-12-07.json)과 비교해 아래 줄은 원래 글로 둔다:
-#   키가 없거나 새로 생긴 줄, 색 코드(§?)와 $..$ 와 [..] 와 \n 의 개수나 모양이 달라진 줄, 글꼴에 없는 글자가 든 줄, 길이가 60~150% 밖인 줄.
+#   내보낸 뒤 모드에서 글이 바뀐 줄, 키가 없거나 새로 생긴 줄, 색 코드(§?)와 $..$ 와 [..] 와 \n 의 개수나 모양이 달라진 줄, 글꼴에 없는 글자가 든 줄, 길이가 60~150% 밖인 줄.
 # 결과: localisation/korean/replace/zzzzzzzzzzzzzzzz_TFRKPHN_gemini2_l_korean.yml (16 z, 받은 것을 모두 합쳐 다시 쓴다).
 import os, re, sys, json, glob
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + '/'
 E = json.load(open(os.path.join(os.path.dirname(__file__), 'export_2026-12-07.json'), encoding='utf-8'))
 OUT = R + 'localisation/korean/replace/zzzzzzzzzzzzzzzz_TFRKPHN_gemini2_l_korean.yml'
+# 내보낸 뒤 글이 바뀐 키는 넣지 않는다 (새 글을 옛 글의 다듬은 판으로 덮지 않게).
+def current():
+    fs = sorted(glob.glob(R + 'localisation/korean/**/*.yml', recursive=True),
+                key=lambda f: ((len(re.match(r'z*', os.path.basename(f)).group(0)) if '/replace/' in f else -1), os.path.basename(f)))
+    D = {}
+    for f in fs:
+        if f == OUT: continue
+        for line in open(f, encoding='utf-8-sig'):
+            m = re.match(r'\s*([^\s:#]+):\d*\s*"(.*)"\s*$', line)
+            if m: D[m.group(1)] = m.group(2)
+    return D
+CUR = current()
 KEEP = {}
 if os.path.exists(OUT):
     for line in open(OUT, encoding='utf-8-sig'):
@@ -23,6 +35,7 @@ for p in sys.argv[1:]:
         k, v = m.group(1), m.group(2)
         if k not in E: why['없는 키'] = why.get('없는 키', 0) + 1; bad += 1; continue
         o = E[k][0]
+        if CUR.get(k) != o: why['내보낸 뒤 바뀐 글'] = why.get('내보낸 뒤 바뀐 글', 0) + 1; bad += 1; continue
         r = None
         if sig(v) != sig(o): r = '코드나 줄바꿈이 달라짐'
         elif not font_ok(v): r = '글꼴에 없는 글자'
