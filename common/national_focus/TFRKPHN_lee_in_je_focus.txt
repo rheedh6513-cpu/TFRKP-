@@ -939,6 +939,7 @@ focus_tree = {
 		completion_reward = {
 			TFRKPHN_lij_tire_focus = yes
 			if = { limit = { has_country_flag = TFRKPHN_hmp_pres } country_event = { id = tfrkphn.7450 } } else = { country_event = { id = tfrkphn.562 } }
+			hidden_effect = { country_event = { id = tfrkphn.7551 days = 5 } }	# 이재명 「불출마」 (2026-12-08)
 			hidden_effect = { country_event = { id = tfrkphn.591 days = 10 } }	# 정청래 이야기 「당원의 선택」. 불러 주는 곳이 없어 한 번도 뜨지 않았다 (2026-12-02 고침)
 		}
 	}

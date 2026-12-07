@@ -46,7 +46,8 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			hidden_effect = { country_event = { id = tfrkphn.587 days = 40 } }	# 정청래 이야기 (jcr_build.py)
-			hidden_effect = { country_event = { id = tfrkphn.584 days = 4 } }	# 야당의 얼굴 (opp_hong_build.py)
+			hidden_effect = { country_event = { id = tfrkphn.584 days = 4 } }
+			hidden_effect = { country_event = { id = tfrkphn.7548 days = 300 } }	# 이재명 「체포동의안」 (2026-12-08)	# 야당의 얼굴 (opp_hong_build.py)
 			hidden_effect = { country_event = { id = tfrkphn.563 days = 20 } }	# 쓸 만한 사람 (arc_build.py)
 			set_temp_variable = { income_var_temp = -15 }
 			add_income_with_inflation = yes
