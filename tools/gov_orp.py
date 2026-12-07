@@ -77,7 +77,7 @@ def sloc():
             a = f'\tname = GetTFRKPHNGov_{box}{nl}'; assert t.count(a) == 1, box
             t = t.replace(a, a + f'\ttext = {{ trigger = {{ KOR = {{ has_country_flag = TFRKPHN_gov_orp {OFF} }} }} localization_key = TFRKPHN_gov_{box}_orp }}\t{MARK} 임명제{nl}')
         # 대구: 우공 루트 3파전 결과 (유영하, 이진숙, 김부겸)
-        a = '\ttext = { trigger = { date > 2026.6.30 KOR = { has_country_flag = TFRKPHN_g6_3_p } } localization_key = TFRKPHN_gov_daegu_6p }'
+        a = '\ttext = { trigger = { KOR = { has_country_flag = TFRKPHN_g6_3_p } } localization_key = TFRKPHN_gov_daegu_6p }'
         assert t.count(a) == 1
         t = t.replace(a, f'\ttext = {{ trigger = {{ KOR = {{ has_country_flag = TFRKPHN_gov_jl_done has_country_flag = TFRKPHN_jl_w3_g }} }} localization_key = TFRKPHN_gov_daegu_jlg }}\t{MARK} 우공 루트 3파전{nl}'
                          f'\ttext = {{ trigger = {{ KOR = {{ has_country_flag = TFRKPHN_gov_jl_done has_country_flag = TFRKPHN_jl_w3_t }} }} localization_key = TFRKPHN_gov_daegu_jlt }}{nl}'
