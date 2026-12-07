@@ -1,0 +1,112 @@
+# [안내] 구국군 트리와 위원회 엔딩 가지. tools/ggg_tree/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7526
+	title = tfrkphn.7526.t
+	desc = tfrkphn.7526.d
+	picture = GFX_TFRKPHN_hmm_ship
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = tfrkphn.7526.a }
+}
+country_event = {
+	id = tfrkphn.7527
+	title = tfrkphn.7527.t
+	desc = tfrkphn.7527.d
+	picture = GFX_TFRKPHN_imp_gavel
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = tfrkphn.7527.a }
+}
+country_event = {
+	id = tfrkphn.7528
+	title = tfrkphn.7528.t
+	desc = tfrkphn.7528.d
+	picture = GFX_TFRKPHN_mil_b_reserve
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = tfrkphn.7528.a }
+}
+country_event = {
+	id = tfrkphn.7529
+	title = tfrkphn.7529.t
+	desc = tfrkphn.7529.d
+	picture = GFX_TFRKPHN_angry_rally
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = tfrkphn.7529.a }
+}
+country_event = {
+	id = tfrkphn.7530
+	title = tfrkphn.7530.t
+	desc = tfrkphn.7530.d
+	picture = GFX_TFRKPHN_imp_gavel
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = tfrkphn.7530.a }
+}
+country_event = {
+	id = tfrkphn.7531
+	title = tfrkphn.7531.t
+	desc = tfrkphn.7531.d
+	picture = GFX_TFRKPHN_salute_soldier
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = tfrkphn.7531.a }
+}
+country_event = {
+	id = tfrkphn.7532
+	title = tfrkphn.7532.t
+	desc = tfrkphn.7532.d
+	picture = GFX_TFRKPHN_rok_armed_forces
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = tfrkphn.7532.a }
+}
+country_event = {
+	id = tfrkphn.7533
+	title = tfrkphn.7533.t
+	desc = tfrkphn.7533.d
+	picture = GFX_TFRKPHN_army_after
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = tfrkphn.7533.a }
+}
+country_event = {
+	id = tfrkphn.7534
+	title = tfrkphn.7534.t
+	desc = tfrkphn.7534.d
+	picture = GFX_TFRKPHN_army_poster
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = tfrkphn.7534.a }
+}
+country_event = {
+	id = tfrkphn.7535
+	title = tfrkphn.7535.t
+	desc = tfrkphn.7535.d
+	picture = GFX_TFRKPHN_nec_fate
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = tfrkphn.7535.a }
+}
+country_event = {
+	id = tfrkphn.7536
+	title = tfrkphn.7536.t
+	desc = tfrkphn.7536.d
+	picture = GFX_TFRKPHN_nk_soldier
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = tfrkphn.7536.a }
+}
+country_event = {
+	id = tfrkphn.7539
+	title = tfrkphn.7539.t
+	desc = { trigger = { has_country_flag = TFRKPHN_nec_end_is_mil } text = tfrkphn.7539.d_mil }
+	desc = { trigger = { has_country_flag = TFRKPHN_nec_end_is_bj } text = tfrkphn.7539.d_bj }
+	desc = { trigger = { has_country_flag = TFRKPHN_nec_end_is_py } text = tfrkphn.7539.d_py }
+	picture = GFX_TFRKPHN_nec_fate
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = tfrkphn.7539.a if = { limit = { has_country_flag = TFRKPHN_nec_end_is_mil } add_ideas = TFRKPHN_nec_end_mil_idea } if = { limit = { has_country_flag = TFRKPHN_nec_end_is_bj } add_ideas = TFRKPHN_nec_end_bj_idea } if = { limit = { has_country_flag = TFRKPHN_nec_end_is_py } add_ideas = TFRKPHN_nec_end_py_idea } set_global_flag = TFRKPHN_nec_ending_done }
+}

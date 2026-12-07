@@ -195,3 +195,6 @@ for s in L:
     assert all(('가' <= ch <= '힣') or ord(ch) < 128 or ch in '§' for ch in s), s
 W('localisation/korean/TFRKPHN_rok_gaw_l_korean.yml', '\n'.join(L) + '\n', 'utf-8-sig')
 print('ok', len(F), len(D))
+
+# 위원회 엔딩 가지를 트리 아래에 다시 넣는다 (tools/ggg_tree/build.py)
+import runpy; runpy.run_path(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'ggg_tree', 'build.py'))

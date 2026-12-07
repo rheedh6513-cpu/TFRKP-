@@ -245,4 +245,80 @@ focus_tree = {
 		ai_will_do = { factor = 3 }
 		completion_reward = { army_experience = 20 add_war_support = 0.05 }
 	}
+	# ── 위원회 엔딩 가지 (tools/ggg_tree/build.py 가 넣는다) ──
+	focus = {
+		id = TFRKPHN_nec_e0
+		allow_branch = { has_global_flag = TFRKPHN_ljh_nec_won }
+		icon = GFX_goal_generic_political_pressure
+		x = 7
+		y = 7
+		cost = 2
+		available = { has_global_flag = TFRKPHN_ljh_nec_won }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_stability = 0.05 country_event = { id = tfrkphn.7533 days = 1 } }
+	}
+	focus = {
+		id = TFRKPHN_nec_e1
+		icon = GFX_goal_generic_military_sphere
+		x = 5
+		y = 8
+		cost = 2
+		prerequisite = { focus = TFRKPHN_nec_e0 }
+		mutually_exclusive = { focus = TFRKPHN_nec_e2 focus = TFRKPHN_nec_e3 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { custom_effect_tooltip = TFRKPHN_nec_e1_tt hidden_effect = { add_to_variable = { TFRKPHN_nec_end_mil = 3 } army_experience = 25 country_event = { id = tfrkphn.7534 days = 1 } } }
+	}
+	focus = {
+		id = TFRKPHN_nec_e2
+		icon = GFX_goal_generic_trade
+		x = 7
+		y = 8
+		cost = 2
+		prerequisite = { focus = TFRKPHN_nec_e0 }
+		mutually_exclusive = { focus = TFRKPHN_nec_e1 focus = TFRKPHN_nec_e3 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { custom_effect_tooltip = TFRKPHN_nec_e2_tt hidden_effect = { add_to_variable = { TFRKPHN_nec_end_bj = 3 } add_political_power = 50 country_event = { id = tfrkphn.7535 days = 1 } } }
+	}
+	focus = {
+		id = TFRKPHN_nec_e3
+		icon = GFX_goal_generic_national_unity
+		x = 9
+		y = 8
+		cost = 2
+		prerequisite = { focus = TFRKPHN_nec_e0 }
+		mutually_exclusive = { focus = TFRKPHN_nec_e1 focus = TFRKPHN_nec_e2 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { custom_effect_tooltip = TFRKPHN_nec_e3_tt hidden_effect = { add_to_variable = { TFRKPHN_nec_end_py = 3 } add_war_support = 0.05 country_event = { id = tfrkphn.7536 days = 1 } } }
+	}
+	focus = {
+		id = TFRKPHN_nec_e4
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 6
+		y = 9
+		cost = 2
+		prerequisite = { focus = TFRKPHN_nec_e1 focus = TFRKPHN_nec_e2 focus = TFRKPHN_nec_e3 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_political_power = 75 }
+	}
+	focus = {
+		id = TFRKPHN_nec_e5
+		icon = GFX_goal_generic_political_rally
+		x = 8
+		y = 9
+		cost = 2
+		prerequisite = { focus = TFRKPHN_nec_e1 focus = TFRKPHN_nec_e2 focus = TFRKPHN_nec_e3 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_stability = 0.03 }
+	}
+	focus = {
+		id = TFRKPHN_nec_e6
+		icon = GFX_goal_generic_attack_soviet
+		x = 7
+		y = 10
+		cost = 2
+		prerequisite = { focus = TFRKPHN_nec_e4 }
+		prerequisite = { focus = TFRKPHN_nec_e5 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { TFRKPHN_nec_end_score = yes country_event = { id = tfrkphn.7539 days = 1 } }
+	}
 }

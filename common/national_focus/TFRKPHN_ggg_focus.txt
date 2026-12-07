@@ -1,0 +1,193 @@
+# [안내] 구국군 트리와 위원회 엔딩 가지. tools/ggg_tree/build.py 가 만든다.
+focus_tree = {
+	id = TFRKPHN_ggg_tree
+	country = { factor = 0 }
+	default = no
+	continuous_focus_position = { x = 50 y = 900 }
+	focus = {
+		id = TFRKPHN_ggg_root
+		icon = GFX_goal_generic_military_deal
+		x = 6
+		y = 0
+		cost = 2
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_political_power = 50 add_war_support = 0.05 }
+	}
+	focus = {
+		id = TFRKPHN_ggg_a1
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 1
+		y = 1
+		cost = 2
+		prerequisite = { focus = TFRKPHN_ggg_root }
+		ai_will_do = { factor = 1 }
+		completion_reward = { custom_effect_tooltip = TFRKPHN_ggg_a1_tt hidden_effect = { add_stability = 0.03 1409 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } country_event = { id = tfrkphn.7526 days = 1 } } }
+	}
+	focus = {
+		id = TFRKPHN_ggg_a2
+		icon = GFX_goal_generic_more_civ_factories
+		x = 1
+		y = 2
+		cost = 2
+		prerequisite = { focus = TFRKPHN_ggg_a1 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_manpower = 15000 add_stability = -0.02 }
+	}
+	focus = {
+		id = TFRKPHN_ggg_a3
+		icon = GFX_goal_generic_trade
+		x = 1
+		y = 3
+		cost = 2
+		prerequisite = { focus = TFRKPHN_ggg_a2 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_timed_idea = { idea = TFRKPHN_ggg_port days = 365 } }
+	}
+	focus = {
+		id = TFRKPHN_ggg_a4
+		icon = GFX_goal_generic_political_pressure
+		x = 1
+		y = 4
+		cost = 2
+		prerequisite = { focus = TFRKPHN_ggg_a3 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_political_power = 75 add_stability = 0.03 country_event = { id = tfrkphn.7527 days = 1 } }
+	}
+	focus = {
+		id = TFRKPHN_ggg_b1
+		icon = GFX_goal_generic_army_doctrines
+		x = 4
+		y = 1
+		cost = 2
+		prerequisite = { focus = TFRKPHN_ggg_root }
+		ai_will_do = { factor = 1 }
+		completion_reward = { custom_effect_tooltip = TFRKPHN_ggg_b1_tt hidden_effect = { division_template = { name = "Gugukgun Yebi Sadan" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } } } 1409 = { create_unit = { division = "division_template = \"Gugukgun Yebi Sadan\" start_experience_factor = 0.1 start_equipment_factor = 0.7" owner = KOR count = 4 } } country_event = { id = tfrkphn.7528 days = 1 } } }
+	}
+	focus = {
+		id = TFRKPHN_ggg_b2
+		icon = GFX_goal_generic_political_rally
+		x = 3
+		y = 2
+		cost = 2
+		prerequisite = { focus = TFRKPHN_ggg_b1 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_ideas = TFRKPHN_ggg_local }
+	}
+	focus = {
+		id = TFRKPHN_ggg_b3
+		icon = GFX_goal_generic_manpower
+		x = 5
+		y = 2
+		cost = 2
+		prerequisite = { focus = TFRKPHN_ggg_b1 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_ideas = TFRKPHN_ggg_militia }
+	}
+	focus = {
+		id = TFRKPHN_ggg_b4
+		icon = GFX_goal_generic_national_unity
+		x = 4
+		y = 3
+		cost = 2
+		prerequisite = { focus = TFRKPHN_ggg_b2 }
+		prerequisite = { focus = TFRKPHN_ggg_b3 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_war_support = 0.1 country_event = { id = tfrkphn.7529 days = 1 } }
+	}
+	focus = {
+		id = TFRKPHN_ggg_c1
+		icon = GFX_goal_generic_diplomatic_treaty
+		x = 8
+		y = 1
+		cost = 2
+		prerequisite = { focus = TFRKPHN_ggg_root }
+		ai_will_do = { factor = 1 }
+		completion_reward = { if = { limit = { country_exists = JAP } add_opinion_modifier = { target = JAP modifier = TFRKPHN_ggg_envoy } JAP = { add_opinion_modifier = { target = KOR modifier = TFRKPHN_ggg_envoy } } } country_event = { id = tfrkphn.7530 days = 1 } }
+	}
+	focus = {
+		id = TFRKPHN_ggg_c2
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 7
+		y = 2
+		cost = 2
+		prerequisite = { focus = TFRKPHN_ggg_c1 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { custom_effect_tooltip = TFRKPHN_ggg_c2_tt hidden_effect = { add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 producer = JAP } } }
+	}
+	focus = {
+		id = TFRKPHN_ggg_c3
+		icon = GFX_goal_generic_air_fighter
+		x = 9
+		y = 2
+		cost = 2
+		prerequisite = { focus = TFRKPHN_ggg_c1 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_timed_idea = { idea = TFRKPHN_ggg_aircover days = 180 } }
+	}
+	focus = {
+		id = TFRKPHN_ggg_c4
+		icon = GFX_goal_generic_amphibious_assault
+		x = 8
+		y = 3
+		cost = 2
+		prerequisite = { focus = TFRKPHN_ggg_c2 }
+		prerequisite = { focus = TFRKPHN_ggg_c3 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { custom_effect_tooltip = TFRKPHN_ggg_c4_tt hidden_effect = { if = { limit = { country_exists = JAP } JAP = { division_template = { name = "PDTO Jeungwon Sadan" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } } support = { artillery = { x = 0 y = 0 } } } 1409 = { create_unit = { division = "division_template = \"PDTO Jeungwon Sadan\" start_experience_factor = 0.4 start_equipment_factor = 1" owner = JAP count = 3 } } } } } }
+	}
+	focus = {
+		id = TFRKPHN_ggg_d1
+		icon = GFX_goal_generic_military_sphere
+		x = 12
+		y = 1
+		cost = 2
+		prerequisite = { focus = TFRKPHN_ggg_root }
+		ai_will_do = { factor = 1 }
+		completion_reward = { country_event = { id = tfrkphn.7531 days = 1 } }
+	}
+	focus = {
+		id = TFRKPHN_ggg_d2
+		icon = GFX_goal_generic_neutrality_focus
+		x = 11
+		y = 2
+		cost = 2
+		prerequisite = { focus = TFRKPHN_ggg_d1 }
+		mutually_exclusive = { focus = TFRKPHN_ggg_d3 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_stability = 0.05 add_political_power = 50 set_country_flag = TFRKPHN_ggg_moderate }
+	}
+	focus = {
+		id = TFRKPHN_ggg_d3
+		icon = GFX_goal_generic_major_war
+		x = 13
+		y = 2
+		cost = 2
+		prerequisite = { focus = TFRKPHN_ggg_d1 }
+		mutually_exclusive = { focus = TFRKPHN_ggg_d2 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_war_support = 0.1 add_stability = -0.05 add_ideas = TFRKPHN_ggg_martial set_country_flag = TFRKPHN_ggg_hardline }
+	}
+	focus = {
+		id = TFRKPHN_ggg_d4
+		icon = GFX_goal_generic_army_tanks
+		x = 12
+		y = 3
+		cost = 2
+		prerequisite = { focus = TFRKPHN_ggg_d2 focus = TFRKPHN_ggg_d3 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { army_experience = 25 add_war_support = 0.03 }
+	}
+	focus = {
+		id = TFRKPHN_ggg_f1
+		icon = GFX_goal_generic_attack_soviet
+		x = 6
+		y = 5
+		cost = 2
+		prerequisite = { focus = TFRKPHN_ggg_a4 }
+		prerequisite = { focus = TFRKPHN_ggg_b4 }
+		prerequisite = { focus = TFRKPHN_ggg_c4 }
+		prerequisite = { focus = TFRKPHN_ggg_d4 }
+		ai_will_do = { factor = 1 }
+		completion_reward = { add_war_support = 0.05 add_timed_idea = { idea = TFRKPHN_ggg_seoul days = 120 } country_event = { id = tfrkphn.7532 days = 1 } }
+	}
+}

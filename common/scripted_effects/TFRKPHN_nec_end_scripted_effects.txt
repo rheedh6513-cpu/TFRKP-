@@ -1,0 +1,13 @@
+# [안내] 구국군 트리와 위원회 엔딩 가지. tools/ggg_tree/build.py 가 만든다.
+# 결말 점수: 고른 가운데 중점 +3, 동방 동맹에 들어 있으면 베이징 +1, 북한이 남아 있으면 평양 +1, 전쟁 지지가 높으면 군사위원회 +1. 같으면 군사위원회 > 베이징 > 평양.
+TFRKPHN_nec_end_score = {
+	if = { limit = { country_exists = PRC is_in_faction_with = PRC } add_to_variable = { TFRKPHN_nec_end_bj = 1 } }
+	if = { limit = { country_exists = PRK } add_to_variable = { TFRKPHN_nec_end_py = 1 } }
+	if = { limit = { has_war_support > 0.6 } add_to_variable = { TFRKPHN_nec_end_mil = 1 } }
+	# 같은 점수를 가르는 작은 덧점 (군사위원회 > 베이징 > 평양)
+	add_to_variable = { TFRKPHN_nec_end_mil = 0.2 }
+	add_to_variable = { TFRKPHN_nec_end_bj = 0.1 }
+	if = { limit = { check_variable = { TFRKPHN_nec_end_mil > TFRKPHN_nec_end_bj } check_variable = { TFRKPHN_nec_end_mil > TFRKPHN_nec_end_py } } set_country_flag = TFRKPHN_nec_end_is_mil }
+	else_if = { limit = { check_variable = { TFRKPHN_nec_end_bj > TFRKPHN_nec_end_py } } set_country_flag = TFRKPHN_nec_end_is_bj }
+	else = { set_country_flag = TFRKPHN_nec_end_is_py }
+}
