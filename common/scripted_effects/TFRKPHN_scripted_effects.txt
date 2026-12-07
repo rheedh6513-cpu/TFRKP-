@@ -1763,7 +1763,7 @@ TFRKPHN_appoint_park_an_su_effect = {
 TFRKPHN_appoint_kang_sin_chul_effect = {
 	add_command_power = -10
 	set_country_flag = TFRKPHN_appointed_kang_sin_chul
-	recruit_character = KOR_TFRKPHN_kang_sin_chul
+	recruit_character = KOR_TFRKPHN_kang_sin_chul TFRKPHN_gen_dedupe = yes
 	KOR_TFRKPHN_kang_sin_chul = { if = { limit = { OR = { is_corps_commander = yes is_field_marshal = yes } } add_unit_leader_trait = infantry_officer add_planning = 1 } }
 	add_tech_bonus = { name = TFRKPHN_appoint_kang_sin_chul bonus = 0.5 uses = 1 category = land_doctrine }
 	custom_effect_tooltip = TFRKP_defreform_progress_add_5_TT
@@ -1773,7 +1773,7 @@ TFRKPHN_appoint_kang_sin_chul_effect = {
 TFRKPHN_appoint_son_sik_effect = {
 	add_command_power = -10
 	set_country_flag = TFRKPHN_appointed_son_sik
-	recruit_character = KOR_TFRKPHN_son_sik
+	recruit_character = KOR_TFRKPHN_son_sik TFRKPHN_gen_dedupe = yes
 	KOR_TFRKPHN_son_sik = { if = { limit = { OR = { is_corps_commander = yes is_field_marshal = yes } } add_unit_leader_trait = armor_officer add_attack = 1 } }
 	add_tech_bonus = { name = TFRKPHN_appoint_son_sik bonus = 0.5 uses = 1 category = armor }
 	custom_effect_tooltip = TFRKP_defreform_progress_add_5_TT
@@ -1783,7 +1783,7 @@ TFRKPHN_appoint_son_sik_effect = {
 TFRKPHN_appoint_ko_chang_jun_effect = {
 	add_command_power = -10
 	set_country_flag = TFRKPHN_appointed_ko_chang_jun
-	recruit_character = KOR_TFRKPHN_ko_chang_jun
+	recruit_character = KOR_TFRKPHN_ko_chang_jun TFRKPHN_gen_dedupe = yes
 	KOR_TFRKPHN_ko_chang_jun = { if = { limit = { OR = { is_corps_commander = yes is_field_marshal = yes } } add_unit_leader_trait = infantry_officer add_defense = 1 } }
 	add_tech_bonus = { name = TFRKPHN_appoint_ko_chang_jun bonus = 0.5 uses = 1 category = infantry_weapons }
 	custom_effect_tooltip = TFRKP_defreform_progress_add_5_TT
@@ -1823,7 +1823,7 @@ TFRKPHN_appoint_lee_jin_woo_effect = {
 TFRKPHN_appoint_kwak_jong_keun_effect = {
 	add_command_power = -10
 	set_country_flag = TFRKPHN_appointed_kwak_jong_keun
-	recruit_character = KOR_TFRKPHN_kwak_jong_keun
+	recruit_character = KOR_TFRKPHN_kwak_jong_keun TFRKPHN_gen_dedupe = yes
 	KOR_TFRKPHN_kwak_jong_keun = { if = { limit = { OR = { is_corps_commander = yes is_field_marshal = yes } } add_unit_leader_trait = commando add_attack = 1 } }
 	add_tech_bonus = { name = TFRKPHN_appoint_kwak_jong_keun bonus = 0.5 uses = 1 category = cat_mobile_warfare }
 	custom_effect_tooltip = TFRKP_defreform_trust_add_5_TT
@@ -1833,7 +1833,7 @@ TFRKPHN_appoint_kwak_jong_keun_effect = {
 TFRKPHN_appoint_kim_myung_soo_effect = {
 	add_command_power = -10
 	set_country_flag = TFRKPHN_appointed_kim_myung_soo
-	recruit_character = KOR_TFRKPHN_kim_myung_soo
+	recruit_character = KOR_TFRKPHN_kim_myung_soo TFRKPHN_gen_dedupe = yes
 	KOR_TFRKPHN_kim_myung_soo = { if = { limit = { is_navy_leader = yes } add_unit_leader_trait = superior_tactician add_skill_level = 1 } }
 	add_tech_bonus = { name = TFRKPHN_appoint_kim_myung_soo bonus = 0.5 uses = 1 category = electronics }
 	custom_effect_tooltip = TFRKP_defreform_progress_add_5_TT

@@ -222,7 +222,7 @@ country_event = {
 
 	option = {
 		name = tfrkphn.421.b
-		if = { limit = { NOT = { has_character = KOR_TFRKPHN_kang_sin_chul } } recruit_character = KOR_TFRKPHN_kang_sin_chul }
+		if = { limit = { NOT = { has_character = KOR_TFRKPHN_kang_sin_chul } } recruit_character = KOR_TFRKPHN_kang_sin_chul } TFRKPHN_gen_dedupe = yes
 		KOR_TFRKPHN_kang_sin_chul = {
 			if = { limit = { is_corps_commander = yes } promote_leader = yes }
 			else_if = { limit = { NOT = { is_field_marshal = yes } } add_field_marshal_role = { traits = { } skill = 4 attack_skill = 3 defense_skill = 4 planning_skill = 4 logistics_skill = 3 } }
@@ -235,7 +235,7 @@ country_event = {
 
 	option = {
 		name = tfrkphn.421.c
-		if = { limit = { NOT = { has_character = KOR_TFRKPHN_son_sik } } recruit_character = KOR_TFRKPHN_son_sik }
+		if = { limit = { NOT = { has_character = KOR_TFRKPHN_son_sik } } recruit_character = KOR_TFRKPHN_son_sik } TFRKPHN_gen_dedupe = yes
 		KOR_TFRKPHN_son_sik = {
 			if = { limit = { is_corps_commander = yes } promote_leader = yes }
 			else_if = { limit = { NOT = { is_field_marshal = yes } } add_field_marshal_role = { traits = { } skill = 4 attack_skill = 3 defense_skill = 4 planning_skill = 4 logistics_skill = 3 } }
@@ -248,7 +248,7 @@ country_event = {
 
 	option = {
 		name = tfrkphn.421.d
-		if = { limit = { NOT = { has_character = KOR_TFRKPHN_ko_chang_jun } } recruit_character = KOR_TFRKPHN_ko_chang_jun }
+		if = { limit = { NOT = { has_character = KOR_TFRKPHN_ko_chang_jun } } recruit_character = KOR_TFRKPHN_ko_chang_jun } TFRKPHN_gen_dedupe = yes
 		KOR_TFRKPHN_ko_chang_jun = {
 			if = { limit = { is_corps_commander = yes } promote_leader = yes }
 			else_if = { limit = { NOT = { is_field_marshal = yes } } add_field_marshal_role = { traits = { } skill = 4 attack_skill = 3 defense_skill = 4 planning_skill = 4 logistics_skill = 3 } }
@@ -274,7 +274,7 @@ country_event = {
 
 	option = {
 		name = tfrkphn.421.f
-		if = { limit = { NOT = { has_character = KOR_TFRKPHN_kwak_jong_keun } } recruit_character = KOR_TFRKPHN_kwak_jong_keun }
+		if = { limit = { NOT = { has_character = KOR_TFRKPHN_kwak_jong_keun } } recruit_character = KOR_TFRKPHN_kwak_jong_keun } TFRKPHN_gen_dedupe = yes
 		KOR_TFRKPHN_kwak_jong_keun = {
 			if = { limit = { is_corps_commander = yes } promote_leader = yes }
 			else_if = { limit = { NOT = { is_field_marshal = yes } } add_field_marshal_role = { traits = { } skill = 4 attack_skill = 3 defense_skill = 4 planning_skill = 4 logistics_skill = 3 } }
@@ -307,7 +307,7 @@ country_event = {
 
 	option = {
 		name = tfrkphn.422.b
-		if = { limit = { NOT = { has_character = KOR_TFRKPHN_kim_myung_soo } } recruit_character = KOR_TFRKPHN_kim_myung_soo }
+		if = { limit = { NOT = { has_character = KOR_TFRKPHN_kim_myung_soo } } recruit_character = KOR_TFRKPHN_kim_myung_soo } TFRKPHN_gen_dedupe = yes
 		KOR_TFRKPHN_kim_myung_soo = {
 			add_skill_level = 1
 			add_advisor_role = { advisor = { slot = navy_chief idea_token = TFRKPHN_kim_myung_soo_new_navy_chief cost = 0 traits = { navy_chief_naval_aviation_2 } } activate = yes }

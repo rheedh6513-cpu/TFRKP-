@@ -1,0 +1,9 @@
+# [안내] 국방개혁으로 모드 장군을 임명하면 KP에 원래 있던 같은 사람이 지휘관 명단에 하나 더 남는다.
+# 모드 쪽이 들어오면 KP 쪽의 지휘관 자리만 내린다 (사용자 2026-12-07 "장군이 2명씩 생김").
+TFRKPHN_gen_dedupe = {
+	if = { limit = { has_character = KOR_TFRKPHN_kim_myung_soo has_character = KOR_kim_myeong_soo_char KOR_kim_myeong_soo_char = { is_unit_leader = yes } } KOR_kim_myeong_soo_char = { remove_unit_leader_role = yes } }
+	if = { limit = { has_character = KOR_TFRKPHN_kang_sin_chul has_character = KOR_kang_shin_cheol_char KOR_kang_shin_cheol_char = { is_unit_leader = yes } } KOR_kang_shin_cheol_char = { remove_unit_leader_role = yes } }
+	if = { limit = { has_character = KOR_TFRKPHN_son_sik has_character = KOR_son_sik_char KOR_son_sik_char = { is_unit_leader = yes } } KOR_son_sik_char = { remove_unit_leader_role = yes } }
+	if = { limit = { has_character = KOR_TFRKPHN_ko_chang_jun has_character = KOR_go_chang_jun_char KOR_go_chang_jun_char = { is_unit_leader = yes } } KOR_go_chang_jun_char = { remove_unit_leader_role = yes } }
+	if = { limit = { has_character = KOR_TFRKPHN_kwak_jong_keun has_character = KOR_kuak_jong_kun_char KOR_kuak_jong_kun_char = { is_unit_leader = yes } } KOR_kuak_jong_kun_char = { remove_unit_leader_role = yes } }
+}
