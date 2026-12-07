@@ -1,0 +1,21 @@
+# [안내] 베타 안내 (이낙연 루트). tools/beta_notice/build.py 가 만든다.
+TFRKPHN_beta_to_hong = {
+	if = { limit = { has_character = KOR_lee_nak_yon_char } KOR_lee_nak_yon_char = { remove_country_leader_role = { ideology = korean_social_liberal } } }
+	if = { limit = { has_idea = TFRKPHN_jeong_chung_rae_HM } remove_ideas = TFRKPHN_jeong_chung_rae_HM }
+	clr_country_flag = KOR_lee_path
+	clr_country_flag = TFRKP_HN_nak_president
+	set_country_flag = TFRKPHN_nak_pm_set
+	clr_country_flag = TFRKP_HN_PPP_yoon
+	set_country_flag = TFRKP_HN_PPP_hong
+	if = { limit = { NOT = { has_character = KOR_hong_joon_pyo_char } } recruit_character = KOR_hong_joon_pyo_char }
+	KOR_hong_joon_pyo_char = { promote_character = korean_neoconservatism }
+	set_politics = { ruling_party = conservative last_election = "2022.5.9" election_frequency = 60 elections_allowed = yes }
+	set_country_flag = KOR_yoon_path
+	set_rule = { can_send_volunteers = yes }
+	if = { limit = { has_idea = KOR_candlelight_idea } remove_ideas = KOR_candlelight_idea }
+	if = { limit = { has_character = KOR_lee_jae_myung_char } KOR_lee_jae_myung_char = { promote_character = legislative_pragmatism } }
+	set_temp_variable = { ruling_party_wing_var_temp = token:market_liberal }
+	add_ruling_party_wing = yes
+	TFRKPHN_hong_start_effect = yes
+	country_event = { id = korea.292 hours = 6 }
+}
