@@ -212,5 +212,6 @@ TFRKPHN_jl_tally = {
 	if = { limit = { check_variable = { TFRKPHN_l6_v16 > 49.9 } } add_to_variable = { TFRKPHN_jl_wg = 1 } } else = { add_to_variable = { TFRKPHN_jl_wo = 1 } }
 	if = { limit = { check_variable = { TFRKPHN_l6_v17 > 49.9 } } add_to_variable = { TFRKPHN_jl_wg = 1 } } else = { add_to_variable = { TFRKPHN_jl_wo = 1 } }
 	set_variable = { TFRKPHN_l6_wins = TFRKPHN_jl_wg }
+	TFRKPHN_gov_jl_apply = yes	# 방송 선택지의 여당 단체장 보너스가 결과를 보도록 상자부터 적는다
 	country_event = { id = tfrkphn.7405 }
 }

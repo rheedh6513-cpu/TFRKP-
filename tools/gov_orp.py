@@ -33,7 +33,8 @@ MARK2 = '# gov_orp_jl'
 NUM = {'incheon': 4, 'gwangju': 14, 'daejeon': 6, 'ulsan': 7, 'sejong': 8, 'gyeonggi': 9, 'gangwon': 10, 'chungbuk': 11, 'chungnam': 12,
        'jeonbuk': 13, 'jeonnam': 14, 'gyeongbuk': 15, 'gyeongnam': 16, 'jeju': 17}
 OFF = 'NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed }'
-ORP_LABEL = '£GFX_TFRKPHN_orp_texticon §G우리공화당§!'	# 국회 탭 우익 정당 줄의 마크 (2026-12-04 사용자 "우공마크 국회탭에있는")
+ORP_LABEL = '£GFX_TFRKPHN_orp_texticon §G우리공화당§!'
+JLP_LABEL = '£GFX_TFRKPHN_orp_texticon §G보수 단일 (여당 연대)§!'	# 국회 탭 우익 정당 줄의 마크 (2026-12-04 사용자 "우공마크 국회탭에있는")
 
 def frames():
     base = Image.open(R + FR + 'TFRKPHN_gvf_kim_tae_heum.png').convert('RGBA')
@@ -61,7 +62,10 @@ def loc():
     L = ['l_korean:', ' # [안내] 우공 루트의 시장, 도지사 칸 (2026-12-04). tools/gov_orp.py 가 만든다.']
     for box, pic in ORP.items():
         L.append(f' TFRKPHN_gov_{box}_orp:0 "{swap(six("gwangju" if box == "jg" else box), pic, ORP_LABEL)}"')
-    L.append(f' TFRKPHN_gov_gangwon_jlp:0 "{swap(six("gangwon"), "kwon_seong_dong", "£GFX_KOR_PPP_texticon §A국민의힘§! (보수 단일 후보)")}"')
+    # 우공 루트 지방선거에서 보수 단일 후보(여당 연대)가 이긴 자리 (2026-12-07 사용자 "지방선거 전국에서 다 이겨도 지방지도자가 안바뀜")
+    for box in NUM:
+        pic = 'kwon_seong_dong' if box == 'gangwon' else re.search(r'£GFX_TFRKPHN_gvp_(\w+)', six(box)).group(1)
+        L.append(f' TFRKPHN_gov_{box}_jlp:0 "{swap(six(box), pic, JLP_LABEL)}"')
     L.append(f' TFRKPHN_gov_daegu_jlg:0 "{swap(six("daegu"), "yoo_young_ha", ORP_LABEL)}"')
     L.append(f' TFRKPHN_gov_daegu_jlt:0 "{swap(six("daegu"), "lee_jin_sook", "§W무소속§!")}"')
     L.append(' TFRKPHN_mayor_kms_txt:0 "\\n§Y서울특별시장:§!\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n£GFX_portrait_KOR_kim_moon_soo_char_civilian_large\\n\\n\\n\\n\\n\\n\\n\\n§W         김문수§!\\n\\n\\n§Y집권 정당: §!§G우리공화당§!"')
@@ -91,7 +95,7 @@ def sloc():
         for box, n in NUM.items():
             a = f'localization_key = TFRKPHN_gov_{box}_orp }}\t{MARK} 임명제{nl}'; assert t.count(a) == 1, box
             cond = f'has_country_flag = TFRKPHN_gov_jl_done NOT = {{ has_country_flag = TFRKPHN_gv{n}_g }} NOT = {{ has_country_flag = TFRKPHN_gv{n}_o }}'
-            kp = 'TFRKPHN_gov_gangwon_jlp' if box == 'gangwon' else f'TFRKPHN_gov_{box}_6p'
+            kp = f'TFRKPHN_gov_{box}_jlp'
             t = t.replace(a, a + f'\ttext = {{ trigger = {{ KOR = {{ {cond} has_country_flag = TFRKPHN_g6_{n}_p }} }} localization_key = {kp} }}\t{MARK2} 우공 루트 지방선거 결과 (날짜를 기다리지 않는다){nl}'
                                f'\ttext = {{ trigger = {{ KOR = {{ {cond} has_country_flag = TFRKPHN_g6_{n}_d }} }} localization_key = TFRKPHN_gov_{box}_6d }}{nl}')
         keep(p, t)

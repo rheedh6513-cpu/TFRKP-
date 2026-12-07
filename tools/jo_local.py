@@ -273,6 +273,7 @@ TFRKPHN_jl_tally = {
 	else = {{ set_country_flag = TFRKPHN_jl_w{n}_o add_to_variable = {{ TFRKPHN_jl_wo = 1 }} }}
 ''' for n in (1, 2, 3)) + ''.join(f'''	if = {{ limit = {{ check_variable = {{ TFRKPHN_l6_v{n} > 49.9 }} }} add_to_variable = {{ TFRKPHN_jl_wg = 1 }} }} else = {{ add_to_variable = {{ TFRKPHN_jl_wo = 1 }} }}
 ''' for n in (4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17)) + '''	set_variable = { TFRKPHN_l6_wins = TFRKPHN_jl_wg }
+	TFRKPHN_gov_jl_apply = yes	# 방송 선택지의 여당 단체장 보너스가 결과를 보도록 상자부터 적는다
 	country_event = { id = tfrkphn.7405 }
 }
 '''
@@ -340,6 +341,7 @@ country_event = {
 			limit = { check_variable = { TFRKPHN_jl_wg > 10.5 } }
 			add_stability = 0.05
 			add_political_power = 100
+			custom_effect_tooltip = TFRKPHN_ruling_up_tt hidden_effect = { TFRKPHN_ruling_pop_up = yes }
 			if = { limit = { has_variable = TFRKPHN_cr } custom_effect_tooltip = TFRKPHN_cho_cr10_tt hidden_effect = { add_to_variable = { TFRKPHN_cr = 10 } clamp_variable = { var = TFRKPHN_cr min = 0 max = 100 } TFRKPHN_cr_refresh = yes } }
 		}
 		else_if = {
@@ -349,8 +351,11 @@ country_event = {
 		}
 		else = {
 			add_stability = -0.04
+			custom_effect_tooltip = TFRKPHN_ruling_down_tt hidden_effect = { TFRKPHN_ruling_pop_down = yes }
 			if = { limit = { has_variable = TFRKPHN_cr } custom_effect_tooltip = TFRKPHN_jl_cr_m10_tt hidden_effect = { add_to_variable = { TFRKPHN_cr = -10 } clamp_variable = { var = TFRKPHN_cr min = 0 max = 100 } TFRKPHN_cr_refresh = yes } }
 		}
+		custom_effect_tooltip = TFRKPHN_ally_tt
+		hidden_effect = { TFRKPHN_ally_apply = yes }
 	}
 }
 '''
