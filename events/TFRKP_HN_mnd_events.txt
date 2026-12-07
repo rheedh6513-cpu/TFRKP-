@@ -222,39 +222,54 @@ country_event = {
 
 	option = {
 		name = tfrkphn.421.b
-		if = { limit = { NOT = { has_character = KOR_TFRKPHN_kang_sin_chul } } recruit_character = KOR_TFRKPHN_kang_sin_chul } TFRKPHN_gen_dedupe = yes
-		KOR_TFRKPHN_kang_sin_chul = {
+		if = { limit = { has_character = KOR_kang_shin_cheol_char } KOR_kang_shin_cheol_char = {
 			if = { limit = { is_corps_commander = yes } promote_leader = yes }
 			else_if = { limit = { NOT = { is_field_marshal = yes } } add_field_marshal_role = { traits = { } skill = 4 attack_skill = 3 defense_skill = 4 planning_skill = 4 logistics_skill = 3 } }
 			add_skill_level = 1
 			add_advisor_role = { advisor = { slot = army_chief idea_token = TFRKPHN_kang_sin_chul_new_army_chief cost = 0 traits = { army_chief_organizational_2 } } activate = yes }
-		}
+		 if = { limit = { is_unit_leader = yes } add_skill_level = 1 } } }	# 원본 장군이 있으면 그 사람을 키운다 (사용자 2026-12-08 "그냥 원본쪽 능력치가 좋아지게해")
+		else = { if = { limit = { NOT = { has_character = KOR_TFRKPHN_kang_sin_chul } } recruit_character = KOR_TFRKPHN_kang_sin_chul } KOR_TFRKPHN_kang_sin_chul = {
+			if = { limit = { is_corps_commander = yes } promote_leader = yes }
+			else_if = { limit = { NOT = { is_field_marshal = yes } } add_field_marshal_role = { traits = { } skill = 4 attack_skill = 3 defense_skill = 4 planning_skill = 4 logistics_skill = 3 } }
+			add_skill_level = 1
+			add_advisor_role = { advisor = { slot = army_chief idea_token = TFRKPHN_kang_sin_chul_new_army_chief cost = 0 traits = { army_chief_organizational_2 } } activate = yes }
+		} }
 		custom_effect_tooltip = tfrkphn.421.b_tt
 		ai_chance = { base = 5 }
 	}
 
 	option = {
 		name = tfrkphn.421.c
-		if = { limit = { NOT = { has_character = KOR_TFRKPHN_son_sik } } recruit_character = KOR_TFRKPHN_son_sik } TFRKPHN_gen_dedupe = yes
-		KOR_TFRKPHN_son_sik = {
+		if = { limit = { has_character = KOR_son_sik_char } KOR_son_sik_char = {
 			if = { limit = { is_corps_commander = yes } promote_leader = yes }
 			else_if = { limit = { NOT = { is_field_marshal = yes } } add_field_marshal_role = { traits = { } skill = 4 attack_skill = 3 defense_skill = 4 planning_skill = 4 logistics_skill = 3 } }
 			add_skill_level = 1
 			add_advisor_role = { advisor = { slot = army_chief idea_token = TFRKPHN_son_sik_new_army_chief cost = 0 traits = { army_chief_offensive_2 } } activate = yes }
-		}
+		 if = { limit = { is_unit_leader = yes } add_skill_level = 1 } } }	# 원본 장군이 있으면 그 사람을 키운다 (사용자 2026-12-08 "그냥 원본쪽 능력치가 좋아지게해")
+		else = { if = { limit = { NOT = { has_character = KOR_TFRKPHN_son_sik } } recruit_character = KOR_TFRKPHN_son_sik } KOR_TFRKPHN_son_sik = {
+			if = { limit = { is_corps_commander = yes } promote_leader = yes }
+			else_if = { limit = { NOT = { is_field_marshal = yes } } add_field_marshal_role = { traits = { } skill = 4 attack_skill = 3 defense_skill = 4 planning_skill = 4 logistics_skill = 3 } }
+			add_skill_level = 1
+			add_advisor_role = { advisor = { slot = army_chief idea_token = TFRKPHN_son_sik_new_army_chief cost = 0 traits = { army_chief_offensive_2 } } activate = yes }
+		} }
 		custom_effect_tooltip = tfrkphn.421.c_tt
 		ai_chance = { base = 5 }
 	}
 
 	option = {
 		name = tfrkphn.421.d
-		if = { limit = { NOT = { has_character = KOR_TFRKPHN_ko_chang_jun } } recruit_character = KOR_TFRKPHN_ko_chang_jun } TFRKPHN_gen_dedupe = yes
-		KOR_TFRKPHN_ko_chang_jun = {
+		if = { limit = { has_character = KOR_go_chang_jun_char } KOR_go_chang_jun_char = {
 			if = { limit = { is_corps_commander = yes } promote_leader = yes }
 			else_if = { limit = { NOT = { is_field_marshal = yes } } add_field_marshal_role = { traits = { } skill = 4 attack_skill = 3 defense_skill = 4 planning_skill = 4 logistics_skill = 3 } }
 			add_skill_level = 1
 			add_advisor_role = { advisor = { slot = army_chief idea_token = TFRKPHN_ko_chang_jun_new_army_chief cost = 0 traits = { army_chief_planning_2 } } activate = yes }
-		}
+		 if = { limit = { is_unit_leader = yes } add_skill_level = 1 } } }	# 원본 장군이 있으면 그 사람을 키운다 (사용자 2026-12-08 "그냥 원본쪽 능력치가 좋아지게해")
+		else = { if = { limit = { NOT = { has_character = KOR_TFRKPHN_ko_chang_jun } } recruit_character = KOR_TFRKPHN_ko_chang_jun } KOR_TFRKPHN_ko_chang_jun = {
+			if = { limit = { is_corps_commander = yes } promote_leader = yes }
+			else_if = { limit = { NOT = { is_field_marshal = yes } } add_field_marshal_role = { traits = { } skill = 4 attack_skill = 3 defense_skill = 4 planning_skill = 4 logistics_skill = 3 } }
+			add_skill_level = 1
+			add_advisor_role = { advisor = { slot = army_chief idea_token = TFRKPHN_ko_chang_jun_new_army_chief cost = 0 traits = { army_chief_planning_2 } } activate = yes }
+		} }
 		custom_effect_tooltip = tfrkphn.421.d_tt
 		ai_chance = { base = 5 }
 	}
@@ -274,13 +289,18 @@ country_event = {
 
 	option = {
 		name = tfrkphn.421.f
-		if = { limit = { NOT = { has_character = KOR_TFRKPHN_kwak_jong_keun } } recruit_character = KOR_TFRKPHN_kwak_jong_keun } TFRKPHN_gen_dedupe = yes
-		KOR_TFRKPHN_kwak_jong_keun = {
+		if = { limit = { has_character = KOR_kuak_jong_kun_char } KOR_kuak_jong_kun_char = {
 			if = { limit = { is_corps_commander = yes } promote_leader = yes }
 			else_if = { limit = { NOT = { is_field_marshal = yes } } add_field_marshal_role = { traits = { } skill = 4 attack_skill = 3 defense_skill = 4 planning_skill = 4 logistics_skill = 3 } }
 			add_skill_level = 1
 			add_advisor_role = { advisor = { slot = army_chief idea_token = TFRKPHN_kwak_jong_keun_new_army_chief cost = 0 traits = { army_chief_maneuver_2 } } activate = yes }
-		}
+		 if = { limit = { is_unit_leader = yes } add_skill_level = 1 } } }	# 원본 장군이 있으면 그 사람을 키운다 (사용자 2026-12-08 "그냥 원본쪽 능력치가 좋아지게해")
+		else = { if = { limit = { NOT = { has_character = KOR_TFRKPHN_kwak_jong_keun } } recruit_character = KOR_TFRKPHN_kwak_jong_keun } KOR_TFRKPHN_kwak_jong_keun = {
+			if = { limit = { is_corps_commander = yes } promote_leader = yes }
+			else_if = { limit = { NOT = { is_field_marshal = yes } } add_field_marshal_role = { traits = { } skill = 4 attack_skill = 3 defense_skill = 4 planning_skill = 4 logistics_skill = 3 } }
+			add_skill_level = 1
+			add_advisor_role = { advisor = { slot = army_chief idea_token = TFRKPHN_kwak_jong_keun_new_army_chief cost = 0 traits = { army_chief_maneuver_2 } } activate = yes }
+		} }
 		custom_effect_tooltip = tfrkphn.421.f_tt
 		ai_chance = { base = 5 }
 	}
@@ -307,11 +327,14 @@ country_event = {
 
 	option = {
 		name = tfrkphn.422.b
-		if = { limit = { NOT = { has_character = KOR_TFRKPHN_kim_myung_soo } } recruit_character = KOR_TFRKPHN_kim_myung_soo } TFRKPHN_gen_dedupe = yes
-		KOR_TFRKPHN_kim_myung_soo = {
+		if = { limit = { has_character = KOR_kim_myeong_soo_char } KOR_kim_myeong_soo_char = {
 			add_skill_level = 1
 			add_advisor_role = { advisor = { slot = navy_chief idea_token = TFRKPHN_kim_myung_soo_new_navy_chief cost = 0 traits = { navy_chief_naval_aviation_2 } } activate = yes }
-		}
+		 if = { limit = { is_unit_leader = yes } add_skill_level = 1 } } }	# 원본 장군이 있으면 그 사람을 키운다 (사용자 2026-12-08 "그냥 원본쪽 능력치가 좋아지게해")
+		else = { if = { limit = { NOT = { has_character = KOR_TFRKPHN_kim_myung_soo } } recruit_character = KOR_TFRKPHN_kim_myung_soo } KOR_TFRKPHN_kim_myung_soo = {
+			add_skill_level = 1
+			add_advisor_role = { advisor = { slot = navy_chief idea_token = TFRKPHN_kim_myung_soo_new_navy_chief cost = 0 traits = { navy_chief_naval_aviation_2 } } activate = yes }
+		} }
 		custom_effect_tooltip = tfrkphn.422.b_tt
 		ai_chance = { base = 5 }
 	}

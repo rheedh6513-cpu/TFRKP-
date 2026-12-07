@@ -1,9 +1,29 @@
-# [안내] 국방개혁으로 모드 장군을 임명하면 KP에 원래 있던 같은 사람이 지휘관 명단에 하나 더 남는다.
-# 모드 쪽이 들어오면 KP 쪽의 지휘관 자리만 내린다 (사용자 2026-12-07 "장군이 2명씩 생김").
+# [안내] KP 원본에 이미 있는 장군을 모드가 또 만들던 문제의 정리.
+# 원본이 있으면 원본을 쓰고, 모드 쪽이 지휘관이면 내려보내고 원본을 지휘관으로 되살려 한 번 키운다 (사용자 2026-12-08 "그냥 원본쪽 능력치가 좋아지게해").
 TFRKPHN_gen_dedupe = {
-	if = { limit = { has_character = KOR_TFRKPHN_kim_myung_soo has_character = KOR_kim_myeong_soo_char KOR_kim_myeong_soo_char = { is_unit_leader = yes } } KOR_kim_myeong_soo_char = { remove_unit_leader_role = yes } }
-	if = { limit = { has_character = KOR_TFRKPHN_kang_sin_chul has_character = KOR_kang_shin_cheol_char KOR_kang_shin_cheol_char = { is_unit_leader = yes } } KOR_kang_shin_cheol_char = { remove_unit_leader_role = yes } }
-	if = { limit = { has_character = KOR_TFRKPHN_son_sik has_character = KOR_son_sik_char KOR_son_sik_char = { is_unit_leader = yes } } KOR_son_sik_char = { remove_unit_leader_role = yes } }
-	if = { limit = { has_character = KOR_TFRKPHN_ko_chang_jun has_character = KOR_go_chang_jun_char KOR_go_chang_jun_char = { is_unit_leader = yes } } KOR_go_chang_jun_char = { remove_unit_leader_role = yes } }
-	if = { limit = { has_character = KOR_TFRKPHN_kwak_jong_keun has_character = KOR_kuak_jong_kun_char KOR_kuak_jong_kun_char = { is_unit_leader = yes } } KOR_kuak_jong_kun_char = { remove_unit_leader_role = yes } }
+	if = { limit = { has_character = KOR_TFRKPHN_kim_myung_soo has_character = KOR_kim_myeong_soo_char KOR_TFRKPHN_kim_myung_soo = { is_unit_leader = yes } }
+		KOR_TFRKPHN_kim_myung_soo = { remove_unit_leader_role = yes }
+		if = { limit = { KOR_kim_myeong_soo_char = { is_unit_leader = no } } KOR_kim_myeong_soo_char = { add_naval_commander_role = { traits = { silent_hunter lone_wolf safety_first } skill = 2 attack_skill = 3 defense_skill = 2 maneuvering_skill = 1 coordination_skill = 2 } } }
+		if = { limit = { NOT = { has_country_flag = TFRKPHN_gdd_kim_myeong_soo } } set_country_flag = TFRKPHN_gdd_kim_myeong_soo KOR_kim_myeong_soo_char = { add_skill_level = 1 } }
+	}
+	if = { limit = { has_character = KOR_TFRKPHN_kang_sin_chul has_character = KOR_kang_shin_cheol_char KOR_TFRKPHN_kang_sin_chul = { is_unit_leader = yes } }
+		KOR_TFRKPHN_kang_sin_chul = { remove_unit_leader_role = yes }
+		if = { limit = { KOR_kang_shin_cheol_char = { is_unit_leader = no } } KOR_kang_shin_cheol_char = { add_corps_commander_role = { traits = { career_officer trait_cautious inflexible_strategist organizer } skill = 2 attack_skill = 1 defense_skill = 2 planning_skill = 2 logistics_skill = 2 } } }
+		if = { limit = { NOT = { has_country_flag = TFRKPHN_gdd_kang_shin_cheol } } set_country_flag = TFRKPHN_gdd_kang_shin_cheol KOR_kang_shin_cheol_char = { add_skill_level = 1 } }
+	}
+	if = { limit = { has_character = KOR_TFRKPHN_son_sik has_character = KOR_son_sik_char KOR_TFRKPHN_son_sik = { is_unit_leader = yes } }
+		KOR_TFRKPHN_son_sik = { remove_unit_leader_role = yes }
+		if = { limit = { KOR_son_sik_char = { is_unit_leader = no } } KOR_son_sik_char = { add_corps_commander_role = { traits = { defensive_doctrine career_officer unyielding_defender infantry_leader } skill = 4 attack_skill = 2 defense_skill = 4 planning_skill = 2 logistics_skill = 3 } } }
+		if = { limit = { NOT = { has_country_flag = TFRKPHN_gdd_son_sik } } set_country_flag = TFRKPHN_gdd_son_sik KOR_son_sik_char = { add_skill_level = 1 } }
+	}
+	if = { limit = { has_character = KOR_TFRKPHN_ko_chang_jun has_character = KOR_go_chang_jun_char KOR_TFRKPHN_ko_chang_jun = { is_unit_leader = yes } }
+		KOR_TFRKPHN_ko_chang_jun = { remove_unit_leader_role = yes }
+		if = { limit = { KOR_go_chang_jun_char = { is_unit_leader = no } } KOR_go_chang_jun_char = { add_corps_commander_role = { traits = { career_officer infantry_officer infantry_leader trickster } skill = 3 attack_skill = 1 defense_skill = 2 planning_skill = 2 logistics_skill = 3 } } }
+		if = { limit = { NOT = { has_country_flag = TFRKPHN_gdd_go_chang_jun } } set_country_flag = TFRKPHN_gdd_go_chang_jun KOR_go_chang_jun_char = { add_skill_level = 1 } }
+	}
+	if = { limit = { has_character = KOR_TFRKPHN_kwak_jong_keun has_character = KOR_kuak_jong_kun_char KOR_TFRKPHN_kwak_jong_keun = { is_unit_leader = yes } }
+		KOR_TFRKPHN_kwak_jong_keun = { remove_unit_leader_role = yes }
+		if = { limit = { KOR_kuak_jong_kun_char = { is_unit_leader = no } } KOR_kuak_jong_kun_char = { add_corps_commander_role = { skill = 3 attack_skill = 3 defense_skill = 3 planning_skill = 2 logistics_skill = 2 } } }
+		if = { limit = { NOT = { has_country_flag = TFRKPHN_gdd_kuak_jong_kun } } set_country_flag = TFRKPHN_gdd_kuak_jong_kun KOR_kuak_jong_kun_char = { add_skill_level = 1 } }
+	}
 }

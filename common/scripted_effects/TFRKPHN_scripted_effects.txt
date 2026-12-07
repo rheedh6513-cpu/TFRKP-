@@ -1763,8 +1763,8 @@ TFRKPHN_appoint_park_an_su_effect = {
 TFRKPHN_appoint_kang_sin_chul_effect = {
 	add_command_power = -10
 	set_country_flag = TFRKPHN_appointed_kang_sin_chul
-	recruit_character = KOR_TFRKPHN_kang_sin_chul TFRKPHN_gen_dedupe = yes
-	KOR_TFRKPHN_kang_sin_chul = { if = { limit = { OR = { is_corps_commander = yes is_field_marshal = yes } } add_unit_leader_trait = infantry_officer add_planning = 1 } }
+	if = { limit = { has_character = KOR_kang_shin_cheol_char } KOR_kang_shin_cheol_char = { if = { limit = { NOT = { is_unit_leader = yes } } add_corps_commander_role = { traits = { career_officer trait_cautious inflexible_strategist organizer } skill = 2 attack_skill = 1 defense_skill = 2 planning_skill = 2 logistics_skill = 2 } } if = { limit = { OR = { is_corps_commander = yes is_field_marshal = yes } } add_unit_leader_trait = infantry_officer add_planning = 1 }  if = { limit = { is_unit_leader = yes } add_skill_level = 1 } } }	# 원본 장군이 있으면 그 사람을 키운다 (사용자 2026-12-08 "그냥 원본쪽 능력치가 좋아지게해")
+		else = { recruit_character = KOR_TFRKPHN_kang_sin_chul KOR_TFRKPHN_kang_sin_chul = { if = { limit = { OR = { is_corps_commander = yes is_field_marshal = yes } } add_unit_leader_trait = infantry_officer add_planning = 1 } } }
 	add_tech_bonus = { name = TFRKPHN_appoint_kang_sin_chul bonus = 0.5 uses = 1 category = land_doctrine }
 	custom_effect_tooltip = TFRKP_defreform_progress_add_5_TT
 	hidden_effect = { set_temp_variable = { TFRKP_defreform_progress_change = 5 } TFRKP_defreform_add_progress_effect = yes }
@@ -1773,8 +1773,8 @@ TFRKPHN_appoint_kang_sin_chul_effect = {
 TFRKPHN_appoint_son_sik_effect = {
 	add_command_power = -10
 	set_country_flag = TFRKPHN_appointed_son_sik
-	recruit_character = KOR_TFRKPHN_son_sik TFRKPHN_gen_dedupe = yes
-	KOR_TFRKPHN_son_sik = { if = { limit = { OR = { is_corps_commander = yes is_field_marshal = yes } } add_unit_leader_trait = armor_officer add_attack = 1 } }
+	if = { limit = { has_character = KOR_son_sik_char } KOR_son_sik_char = { if = { limit = { NOT = { is_unit_leader = yes } } add_corps_commander_role = { traits = { defensive_doctrine career_officer unyielding_defender infantry_leader } skill = 4 attack_skill = 2 defense_skill = 4 planning_skill = 2 logistics_skill = 3 } } if = { limit = { OR = { is_corps_commander = yes is_field_marshal = yes } } add_unit_leader_trait = armor_officer add_attack = 1 }  if = { limit = { is_unit_leader = yes } add_skill_level = 1 } } }	# 원본 장군이 있으면 그 사람을 키운다 (사용자 2026-12-08 "그냥 원본쪽 능력치가 좋아지게해")
+		else = { recruit_character = KOR_TFRKPHN_son_sik KOR_TFRKPHN_son_sik = { if = { limit = { OR = { is_corps_commander = yes is_field_marshal = yes } } add_unit_leader_trait = armor_officer add_attack = 1 } } }
 	add_tech_bonus = { name = TFRKPHN_appoint_son_sik bonus = 0.5 uses = 1 category = armor }
 	custom_effect_tooltip = TFRKP_defreform_progress_add_5_TT
 	hidden_effect = { set_temp_variable = { TFRKP_defreform_progress_change = 5 } TFRKP_defreform_add_progress_effect = yes }
@@ -1783,8 +1783,8 @@ TFRKPHN_appoint_son_sik_effect = {
 TFRKPHN_appoint_ko_chang_jun_effect = {
 	add_command_power = -10
 	set_country_flag = TFRKPHN_appointed_ko_chang_jun
-	recruit_character = KOR_TFRKPHN_ko_chang_jun TFRKPHN_gen_dedupe = yes
-	KOR_TFRKPHN_ko_chang_jun = { if = { limit = { OR = { is_corps_commander = yes is_field_marshal = yes } } add_unit_leader_trait = infantry_officer add_defense = 1 } }
+	if = { limit = { has_character = KOR_go_chang_jun_char } KOR_go_chang_jun_char = { if = { limit = { NOT = { is_unit_leader = yes } } add_corps_commander_role = { traits = { career_officer infantry_officer infantry_leader trickster } skill = 3 attack_skill = 1 defense_skill = 2 planning_skill = 2 logistics_skill = 3 } } if = { limit = { OR = { is_corps_commander = yes is_field_marshal = yes } } add_unit_leader_trait = infantry_officer add_defense = 1 }  if = { limit = { is_unit_leader = yes } add_skill_level = 1 } } }	# 원본 장군이 있으면 그 사람을 키운다 (사용자 2026-12-08 "그냥 원본쪽 능력치가 좋아지게해")
+		else = { recruit_character = KOR_TFRKPHN_ko_chang_jun KOR_TFRKPHN_ko_chang_jun = { if = { limit = { OR = { is_corps_commander = yes is_field_marshal = yes } } add_unit_leader_trait = infantry_officer add_defense = 1 } } }
 	add_tech_bonus = { name = TFRKPHN_appoint_ko_chang_jun bonus = 0.5 uses = 1 category = infantry_weapons }
 	custom_effect_tooltip = TFRKP_defreform_progress_add_5_TT
 	hidden_effect = { set_temp_variable = { TFRKP_defreform_progress_change = 5 } TFRKP_defreform_add_progress_effect = yes }
@@ -1823,8 +1823,8 @@ TFRKPHN_appoint_lee_jin_woo_effect = {
 TFRKPHN_appoint_kwak_jong_keun_effect = {
 	add_command_power = -10
 	set_country_flag = TFRKPHN_appointed_kwak_jong_keun
-	recruit_character = KOR_TFRKPHN_kwak_jong_keun TFRKPHN_gen_dedupe = yes
-	KOR_TFRKPHN_kwak_jong_keun = { if = { limit = { OR = { is_corps_commander = yes is_field_marshal = yes } } add_unit_leader_trait = commando add_attack = 1 } }
+	if = { limit = { has_character = KOR_kuak_jong_kun_char } KOR_kuak_jong_kun_char = { if = { limit = { NOT = { is_unit_leader = yes } } add_corps_commander_role = { skill = 3 attack_skill = 3 defense_skill = 3 planning_skill = 2 logistics_skill = 2 } } if = { limit = { OR = { is_corps_commander = yes is_field_marshal = yes } } add_unit_leader_trait = commando add_attack = 1 }  if = { limit = { is_unit_leader = yes } add_skill_level = 1 } } }	# 원본 장군이 있으면 그 사람을 키운다 (사용자 2026-12-08 "그냥 원본쪽 능력치가 좋아지게해")
+		else = { recruit_character = KOR_TFRKPHN_kwak_jong_keun KOR_TFRKPHN_kwak_jong_keun = { if = { limit = { OR = { is_corps_commander = yes is_field_marshal = yes } } add_unit_leader_trait = commando add_attack = 1 } } }
 	add_tech_bonus = { name = TFRKPHN_appoint_kwak_jong_keun bonus = 0.5 uses = 1 category = cat_mobile_warfare }
 	custom_effect_tooltip = TFRKP_defreform_trust_add_5_TT
 	hidden_effect = { set_temp_variable = { TFRKP_defreform_trust_change = 5 } TFRKP_defreform_add_trust_effect = yes }
@@ -1833,8 +1833,8 @@ TFRKPHN_appoint_kwak_jong_keun_effect = {
 TFRKPHN_appoint_kim_myung_soo_effect = {
 	add_command_power = -10
 	set_country_flag = TFRKPHN_appointed_kim_myung_soo
-	recruit_character = KOR_TFRKPHN_kim_myung_soo TFRKPHN_gen_dedupe = yes
-	KOR_TFRKPHN_kim_myung_soo = { if = { limit = { is_navy_leader = yes } add_unit_leader_trait = superior_tactician add_skill_level = 1 } }
+	if = { limit = { has_character = KOR_kim_myeong_soo_char } KOR_kim_myeong_soo_char = { if = { limit = { NOT = { is_unit_leader = yes } } add_naval_commander_role = { traits = { silent_hunter lone_wolf safety_first } skill = 2 attack_skill = 3 defense_skill = 2 maneuvering_skill = 1 coordination_skill = 2 } } if = { limit = { is_navy_leader = yes } add_unit_leader_trait = superior_tactician add_skill_level = 1 }  if = { limit = { is_unit_leader = yes } add_skill_level = 1 } } }	# 원본 장군이 있으면 그 사람을 키운다 (사용자 2026-12-08 "그냥 원본쪽 능력치가 좋아지게해")
+		else = { recruit_character = KOR_TFRKPHN_kim_myung_soo KOR_TFRKPHN_kim_myung_soo = { if = { limit = { is_navy_leader = yes } add_unit_leader_trait = superior_tactician add_skill_level = 1 } } }
 	add_tech_bonus = { name = TFRKPHN_appoint_kim_myung_soo bonus = 0.5 uses = 1 category = electronics }
 	custom_effect_tooltip = TFRKP_defreform_progress_add_5_TT
 	hidden_effect = { set_temp_variable = { TFRKP_defreform_progress_change = 5 } TFRKP_defreform_add_progress_effect = yes }
