@@ -4,7 +4,8 @@ on_actions = {
 		effect = {
 			if = { limit = { date > 2024.2.19 date < 2024.3.20 NOT = { has_country_flag = TFRKPHN_ev7339 } }
 				set_country_flag = TFRKPHN_ev7339
-				country_event = { id = tfrkphn.7339 }
+				# 탄핵 가결 뒤에는 이재명이 게임에서 빠지므로 이재명 대표의 창당 보도를 띄우지 않는다 (사용자 2026-12-08 "고치고")
+				if = { limit = { NOT = { has_country_flag = TFRKPHN_imp_done } has_character = KOR_lee_jae_myung_char } country_event = { id = tfrkphn.7339 } }
 			}
 		}
 	}
