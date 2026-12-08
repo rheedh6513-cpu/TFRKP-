@@ -10,7 +10,7 @@ TFRKPHN_ahn_log_push = {
 }
 TFRKPHN_ahn_sec_init = {
 	set_country_flag = TFRKPHN_ahn_sec_open
-	set_variable = { TFRKPHN_ahn_v1 = 70 } set_variable = { TFRKPHN_ahn_v2 = 65 } set_variable = { TFRKPHN_ahn_v3 = 80 }
+	set_variable = { TFRKPHN_ahn_v1 = 70 } set_variable = { TFRKPHN_ahn_v2 = 65 } set_variable = { TFRKPHN_ahn_v3 = 80 } set_variable = { TFRKPHN_ahn_net = 60 }
 	set_variable = { TFRKPHN_ahn_day = 0 } set_variable = { TFRKPHN_ahn_ver = 0 } set_variable = { TFRKPHN_ahn_lastp = -1 } set_variable = { TFRKPHN_ahn_lasts = -1 } set_variable = { TFRKPHN_ahn_wk = 0 } set_variable = { TFRKPHN_ahn_acc = 0 }
 	set_variable = { TFRKPHN_ahn_cd1 = 0 } set_variable = { TFRKPHN_ahn_cd2 = 0 } set_variable = { TFRKPHN_ahn_cd3 = 0 } set_variable = { TFRKPHN_ahn_cd4 = 0 }
 	set_variable = { TFRKPHN_ahn_k1f = 1 } set_variable = { TFRKPHN_ahn_k2f = 1 } set_variable = { TFRKPHN_ahn_k3f = 1 } set_variable = { TFRKPHN_ahn_k4f = 1 } set_variable = { TFRKPHN_ahn_k5f = 1 } set_variable = { TFRKPHN_ahn_n555 = 0 }
@@ -21,6 +21,7 @@ TFRKPHN_ahn_sec_init = {
 	TFRKPHN_ahn_sec_refresh = yes
 }
 TFRKPHN_ahn_sec_refresh = {
+	clamp_variable = { var = TFRKPHN_ahn_net min = 0 max = 100 }
 	clamp_variable = { var = TFRKPHN_ahn_v1 min = 0 max = 100 } clamp_variable = { var = TFRKPHN_ahn_v2 min = 0 max = 100 } clamp_variable = { var = TFRKPHN_ahn_v3 min = 0 max = 100 }
 	set_variable = { TFRKPHN_ahn_vmax = TFRKPHN_ahn_v1 }
 	if = { limit = { check_variable = { TFRKPHN_ahn_v2 > TFRKPHN_ahn_vmax } } set_variable = { TFRKPHN_ahn_vmax = TFRKPHN_ahn_v2 } }
@@ -57,6 +58,7 @@ TFRKPHN_ahn_sec_weekly = {
 	if = { limit = { has_country_flag = TFRKPHN_ahn_realtime } set_temp_variable = { ahn_d = 0 } }
 	add_to_variable = { TFRKPHN_ahn_v1 = ahn_d } add_to_variable = { TFRKPHN_ahn_v2 = ahn_d } add_to_variable = { TFRKPHN_ahn_v3 = ahn_d }
 	add_to_variable = { TFRKPHN_ahn_acc = ahn_d } add_to_variable = { TFRKPHN_ahn_wk = 1 }
+	add_to_variable = { TFRKPHN_ahn_net = -0.25 }	# 연합은 저절로 식는다
 	if = { limit = { check_variable = { TFRKPHN_ahn_wk > 3.5 } }
 		set_variable = { TFRKPHN_ahn_wk = 0 }
 		if = { limit = { check_variable = { TFRKPHN_ahn_acc > 0.1 } } set_temp_variable = { ahn_lt = 10 } set_temp_variable = { ahn_ln = TFRKPHN_ahn_acc } TFRKPHN_ahn_log_push = yes }

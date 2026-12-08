@@ -133,7 +133,7 @@ def gui():
     s += tb('TFRKPHN_ahn_sec_msg', 22, 52, 280, 'hoi_18mbs', h=24)
     s += tb('TFRKPHN_ahn_sec_l1', 22, 80, 280)
     s += tb('TFRKPHN_ahn_sec_l2', 22, 97, 280)
-    for i in range(1, 4):
+    for i in range(1, 5):
         s += tb(f'TFRKPHN_ahn_sec_r{i}', 22, 112 + i * 17, 150)
         s += tb(f'TFRKPHN_ahn_sec_v{i}', 170, 112 + i * 17, 128, fmt='right')
     s += '\t\t\ticonType = { name = "TFRKPHN_ahn_sec_cloudbar" position = { x = 335 y = 150 } spriteType = "GFX_TFRKPHN_ahn_sec_cloudbar" pdx_tooltip = "TFRKPHN_ahn_sec_cloud_tt" }\n'
@@ -173,6 +173,7 @@ LOGT = {
     15: ('인재 보호', 0, '긴급 패치를 배포했습니다. (위험도 -{n})'),
     16: ('정치 보호', 0, '긴급 패치를 배포했습니다. (위험도 -{n})'),
     17: ('시스템', 0, '실시간 감시를 시작했습니다.'),
+    40: ('네트워크', 0, '연합 회의를 열었습니다. (유지도 +{n})'),
 }
 
 def effects():
@@ -185,7 +186,7 @@ def effects():
     s += f'\tset_variable = {{ {v}lg1_t = ahn_lt }} set_variable = {{ {v}lg1_n = ahn_ln }} set_variable = {{ {v}lg1_d = {v}day }}\n}}\n'
     s += f'''TFRKPHN_ahn_sec_init = {{
 	set_country_flag = TFRKPHN_ahn_sec_open
-	set_variable = {{ {v}v1 = 70 }} set_variable = {{ {v}v2 = 65 }} set_variable = {{ {v}v3 = 80 }}
+	set_variable = {{ {v}v1 = 70 }} set_variable = {{ {v}v2 = 65 }} set_variable = {{ {v}v3 = 80 }} set_variable = {{ {v}net = 60 }}
 	set_variable = {{ {v}day = 0 }} set_variable = {{ {v}ver = 0 }} set_variable = {{ {v}lastp = -1 }} set_variable = {{ {v}lasts = -1 }} set_variable = {{ {v}wk = 0 }} set_variable = {{ {v}acc = 0 }}
 	set_variable = {{ {v}cd1 = 0 }} set_variable = {{ {v}cd2 = 0 }} set_variable = {{ {v}cd3 = 0 }} set_variable = {{ {v}cd4 = 0 }}
 	set_variable = {{ {v}k1f = 1 }} set_variable = {{ {v}k2f = 1 }} set_variable = {{ {v}k3f = 1 }} set_variable = {{ {v}k4f = 1 }} set_variable = {{ {v}k5f = 1 }} set_variable = {{ {v}n555 = 0 }}
@@ -196,6 +197,7 @@ def effects():
 	TFRKPHN_ahn_sec_refresh = yes
 }}
 TFRKPHN_ahn_sec_refresh = {{
+	clamp_variable = {{ var = {v}net min = 0 max = 100 }}
 	clamp_variable = {{ var = {v}v1 min = 0 max = 100 }} clamp_variable = {{ var = {v}v2 min = 0 max = 100 }} clamp_variable = {{ var = {v}v3 min = 0 max = 100 }}
 	set_variable = {{ {v}vmax = {v}v1 }}
 	if = {{ limit = {{ check_variable = {{ {v}v2 > {v}vmax }} }} set_variable = {{ {v}vmax = {v}v2 }} }}
@@ -232,6 +234,7 @@ TFRKPHN_ahn_sec_weekly = {{
 	if = {{ limit = {{ has_country_flag = TFRKPHN_ahn_realtime }} set_temp_variable = {{ ahn_d = 0 }} }}
 	add_to_variable = {{ {v}v1 = ahn_d }} add_to_variable = {{ {v}v2 = ahn_d }} add_to_variable = {{ {v}v3 = ahn_d }}
 	add_to_variable = {{ {v}acc = ahn_d }} add_to_variable = {{ {v}wk = 1 }}
+	add_to_variable = {{ {v}net = -0.25 }}	# 연합은 저절로 식는다
 	if = {{ limit = {{ check_variable = {{ {v}wk > 3.5 }} }}
 		set_variable = {{ {v}wk = 0 }}
 		if = {{ limit = {{ check_variable = {{ {v}acc > 0.1 }} }} set_temp_variable = {{ ahn_lt = 10 }} set_temp_variable = {{ ahn_ln = {v}acc }} TFRKPHN_ahn_log_push = yes }}
@@ -325,6 +328,19 @@ TFRKPHN_ahn_sec_category = {
 ''')
     open(R + 'common/decisions/TFRKPHN_ahn_sec_decisions.txt', 'w', encoding='utf-8', newline='\n').write(f'''# [안내] 안철수 루트 「국정 백신 센터」의 결정. tools/ahn_sec.py 가 만든다.
 TFRKPHN_ahn_sec_category = {{
+	TFRKPHN_ahn_coalmeet = {{
+		icon = generic_political_actions
+		allowed = {{ original_tag = KOR }}
+		visible = {{ has_country_flag = TFRKPHN_ahn_sec_open }}
+		cost = 40
+		days_re_enable = 45
+		fire_only_once = no
+		complete_effect = {{
+			custom_effect_tooltip = TFRKPHN_ahn_coalmeet_tt
+			hidden_effect = {{ add_to_variable = {{ {v}net = 8 }} set_temp_variable = {{ ahn_lt = 40 }} set_temp_variable = {{ ahn_ln = 8 }} TFRKPHN_ahn_log_push = yes TFRKPHN_ahn_sec_refresh = yes }}
+		}}
+		ai_will_do = {{ factor = 1 }}
+	}}
 	TFRKPHN_ahn_patchnote = {{
 		icon = generic_political_actions
 		allowed = {{ original_tag = KOR }}
@@ -385,6 +401,7 @@ def sloc_loc():
         S += dt(f'GetAhnSecV{i}', [(f'check_variable = {{ {v}v{i} > 69.9 }}', f'TFRKPHN_ahn_v{i}_3'), (f'check_variable = {{ {v}v{i} > 39.9 }}', f'TFRKPHN_ahn_v{i}_2')], f'TFRKPHN_ahn_v{i}_1')
     for i in range(1, 5):
         S += dt(f'GetAhnSecCd{i}', [(f'check_variable = {{ {v}cd{i} > 0.5 }}', f'TFRKPHN_ahn_cd{i}_wait')], 'TFRKPHN_ahn_cd_ok')
+    S += dt('GetAhnSecNet', [(f'check_variable = {{ {v}net < 30 }}', 'TFRKPHN_ahn_net_3'), (f'check_variable = {{ {v}net < 60 }}', 'TFRKPHN_ahn_net_2')], 'TFRKPHN_ahn_net_1')
     S += dt('GetAhnSecLastP', [(f'check_variable = {{ {v}lastp < 0 }}', 'TFRKPHN_ahn_none')], 'TFRKPHN_ahn_lastp')
     S += dt('GetAhnSecLastS', [(f'check_variable = {{ {v}lasts < 0 }}', 'TFRKPHN_ahn_none')], 'TFRKPHN_ahn_lasts')
     for n in range(1, LOGN + 1):
@@ -420,13 +437,22 @@ def sloc_loc():
         L[f'TFRKPHN_ahn_v{i}_3'] = f'위험도 [?TFRKPHN_ahn_v{i}|0]  §R위험§!'
     L['TFRKPHN_ahn_sec_status_tt'] = ('§Y국정 취약점§!\n위험도는 매주 조금씩 오릅니다. 위험도가 높을수록 벌점이 커집니다.\n'
         '국군 [?TFRKPHN_ahn_v1|0]: 군 조직력 [?TFRKPHN_ahn_m1|%1]\n인재 [?TFRKPHN_ahn_v2|0]: 연구 속도 [?TFRKPHN_ahn_m2|%1]\n'
-        '정치 [?TFRKPHN_ahn_v3|0]: 안정도 [?TFRKPHN_ahn_m3|%1], 정치력 획득 [?TFRKPHN_ahn_m4|%1]\n\n가장 높은 항목이 40 이상이면 주의, 70 이상이면 위험입니다.')
+        '정치 [?TFRKPHN_ahn_v3|0]: 안정도 [?TFRKPHN_ahn_m3|%1], 정치력 획득 [?TFRKPHN_ahn_m4|%1]\n'
+        '네트워크 보안은 정의당과의 연합 유지도입니다. 높을수록 좋고, 매주 조금씩 식습니다.\n\n가장 높은 항목이 40 이상이면 주의, 70 이상이면 위험입니다.')
     L['TFRKPHN_ahn_sec_c1'] = '§B지지§! §b[?TFRKPHN_ahn_sup|0]%§!'
     L['TFRKPHN_ahn_sec_c2'] = '§O반대§! §b[?TFRKPHN_ahn_opp|0]%§!'
     L['TFRKPHN_ahn_sec_c3'] = '§g미정 [?TFRKPHN_ahn_und|0]%§!'
     L['TFRKPHN_ahn_sec_cloud_tt'] = '집권 연합의 지지율을 기준으로 셉니다. 반대와 미정은 나머지를 나눈 어림값입니다.'
     L['TFRKPHN_ahn_sec_foot'] = '§g엔진 버전 1.[?TFRKPHN_ahn_ver|0]    임기 [?TFRKPHN_ahn_day|0]일째§!'
     for i in range(1, 5): L[f'TFRKPHN_ahn_sec_cd{i}'] = f'[GetAhnSecCd{i}]'
+    L['TFRKPHN_ahn_sec_r4'] = '네트워크 보안'
+    L['TFRKPHN_ahn_sec_v4'] = '[GetAhnSecNet]'
+    L['TFRKPHN_ahn_net_1'] = '유지도 [?TFRKPHN_ahn_net|0]  §W안정§!'
+    L['TFRKPHN_ahn_net_2'] = '유지도 [?TFRKPHN_ahn_net|0]  §Y흔들림§!'
+    L['TFRKPHN_ahn_net_3'] = '유지도 [?TFRKPHN_ahn_net|0]  §R위험§!'
+    L['TFRKPHN_ahn_coalmeet'] = '연합 회의'
+    L['TFRKPHN_ahn_coalmeet_desc'] = '정의당 쪽과 마주 앉아 다음 달 국회 일정을 맞춥니다. 극우만은 안 된다는 약속으로 맺은 연합은 내버려 두면 식습니다.'
+    L['TFRKPHN_ahn_coalmeet_tt'] = '연합 유지도 §G+8§!, 로그에 남습니다.'
     L['TFRKPHN_ahn_cd_ok'] = '§G배포 가능§!'
     for i in range(1, 5): L[f'TFRKPHN_ahn_cd{i}_wait'] = f'§g[?TFRKPHN_ahn_cd{i}|0]일 뒤§!'
     for i, nm in NAMES.items():
@@ -491,14 +517,14 @@ def main_all():
 # (뒷글자, 이름, 배율, 회귀 (대상, 확률, 크기) 또는 None, 덧붙는 효과, 덧붙는 효과 안내)
 POL = {
     1: [('a', '부사관 확충', 1.0, (2, 25, 6), '', ''),
-        ('b', '군 사법과 인권 개혁', 0.75, None, f'add_to_variable = {{ {VAR}v3 = -3 }}', '정치 위험도 §G-3§!'),
+        ('b', '군 사법과 인권 개혁', 0.75, None, f'hidden_effect = {{ add_to_variable = {{ {VAR}v3 = -3 }} TFRKPHN_ahn_sec_refresh = yes }}', '정치 위험도 §G-3§!'),
         ('c', '전역 지원금 1,000만 원', 1.25, (3, 50, 6), '', '')],
     2: [('a', '과학기술부총리', 1.0, (3, 25, 6), '', ''),
         ('b', '4차산업 특목고 17곳', 0.75, None, 'add_political_power = 25', '정치력 §G+25§!'),
         ('c', '핵심 인재 병역 대체', 1.25, (1, 50, 8), '', '')],
-    3: [('a', '권력 축소형 개헌안', 1.0, (1, 25, 6), '', ''),
-        ('b', '여야 통합내각', 0.75, None, 'add_stability = 0.01', '안정도 §G+1%§!'),
-        ('c', '현금 공약 거부', 1.25, None, 'add_popularity = { ideology = market_liberal popularity = -0.02 }', '시장자유주의 지지도 §R-2%§!')],
+    3: [('a', '권력 축소형 개헌안', 1.0, (1, 25, 6), f'hidden_effect = {{ add_to_variable = {{ {VAR}net = 5 }} TFRKPHN_ahn_sec_refresh = yes }}', '연합 유지도 §G+5§!'),
+        ('b', '여야 통합내각', 0.75, None, f'add_stability = 0.01 hidden_effect = {{ add_to_variable = {{ {VAR}net = -4 }} TFRKPHN_ahn_sec_refresh = yes }}', '안정도 §G+1%§!, 연합 유지도 §R-4§!'),
+        ('c', '현금 공약 거부', 1.25, None, f'add_popularity = {{ ideology = market_liberal popularity = -0.02 }} hidden_effect = {{ add_to_variable = {{ {VAR}net = -3 }} TFRKPHN_ahn_sec_refresh = yes }}', '시장자유주의 지지도 §R-2%§!, 연합 유지도 §R-3§!')],
 }
 for i, lst in POL.items():
     for j, (suf, nm, mul, reg, ex, ext) in enumerate(lst):

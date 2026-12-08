@@ -31,7 +31,7 @@ country_event = {
 			set_temp_variable = { ahn_lt = 22 } set_temp_variable = { ahn_ln = ahn_p } TFRKPHN_ahn_log_push = yes
 			TFRKPHN_ahn_sec_refresh = yes
 		}
-		add_to_variable = { TFRKPHN_ahn_v3 = -3 }
+		hidden_effect = { add_to_variable = { TFRKPHN_ahn_v3 = -3 } TFRKPHN_ahn_sec_refresh = yes }
 		ai_will_do = { factor = 1 }
 	}
 	option = {
@@ -116,6 +116,7 @@ country_event = {
 			random = { chance = 25 add_to_variable = { TFRKPHN_ahn_v1 = 6 } set_temp_variable = { ahn_lt = 4 } set_temp_variable = { ahn_ln = 6 } TFRKPHN_ahn_log_push = yes }
 			TFRKPHN_ahn_sec_refresh = yes
 		}
+		hidden_effect = { add_to_variable = { TFRKPHN_ahn_net = 5 } TFRKPHN_ahn_sec_refresh = yes }
 		ai_will_do = { factor = 1 }
 	}
 	option = {
@@ -129,7 +130,7 @@ country_event = {
 			set_temp_variable = { ahn_lt = 28 } set_temp_variable = { ahn_ln = ahn_p } TFRKPHN_ahn_log_push = yes
 			TFRKPHN_ahn_sec_refresh = yes
 		}
-		add_stability = 0.01
+		add_stability = 0.01 hidden_effect = { add_to_variable = { TFRKPHN_ahn_net = -4 } TFRKPHN_ahn_sec_refresh = yes }
 		ai_will_do = { factor = 1 }
 	}
 	option = {
@@ -143,7 +144,7 @@ country_event = {
 			set_temp_variable = { ahn_lt = 29 } set_temp_variable = { ahn_ln = ahn_p } TFRKPHN_ahn_log_push = yes
 			TFRKPHN_ahn_sec_refresh = yes
 		}
-		add_popularity = { ideology = market_liberal popularity = -0.02 }
+		add_popularity = { ideology = market_liberal popularity = -0.02 } hidden_effect = { add_to_variable = { TFRKPHN_ahn_net = -3 } TFRKPHN_ahn_sec_refresh = yes }
 		ai_will_do = { factor = 1 }
 	}
 }

@@ -1,5 +1,18 @@
 # [안내] 안철수 루트 「국정 백신 센터」의 결정. tools/ahn_sec.py 가 만든다.
 TFRKPHN_ahn_sec_category = {
+	TFRKPHN_ahn_coalmeet = {
+		icon = generic_political_actions
+		allowed = { original_tag = KOR }
+		visible = { has_country_flag = TFRKPHN_ahn_sec_open }
+		cost = 40
+		days_re_enable = 45
+		fire_only_once = no
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_ahn_coalmeet_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_ahn_net = 8 } set_temp_variable = { ahn_lt = 40 } set_temp_variable = { ahn_ln = 8 } TFRKPHN_ahn_log_push = yes TFRKPHN_ahn_sec_refresh = yes }
+		}
+		ai_will_do = { factor = 1 }
+	}
 	TFRKPHN_ahn_patchnote = {
 		icon = generic_political_actions
 		allowed = { original_tag = KOR }
