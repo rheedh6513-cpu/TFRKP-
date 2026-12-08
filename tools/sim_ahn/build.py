@@ -1,7 +1,7 @@
 # 심상정 루트: 안철수(국민의당)는 깨질 수 있는 연합 상대 (사용자 2026-12-08 21시 9분 "깨질수있는 변수로").
 #  변수 TFRKPHN_sim_ahn = 국민의당과의 연합 유지도 (0~100, 개혁 탭이 열릴 때 60).
 #  확보 의석에 국민의당 의석 x 유지도/100 이 더해진다 (민주당 협력도와 같은 셈법).
-#  매주 -0.25. 개혁이 하나 통과할 때마다 -5 (정치개혁인 선거제도 개혁은 +10).
+#  매주 -0.25. 개혁이 하나 통과할 때마다 -5 (선거제도 개혁 탭의 과제 셋이 +5씩).
 #  「바보야! 문제는 양당이야」 +10, 「반 국힘 연대」 -10.
 #  30 아래로 처음 내려가면 7583 「흔들리는 연합」, 0 이 되면 7584 「제3지대의 끝」: 연합이 깨지고 국민의당 의석은 더 이상 세지 않는다.
 #  값은 모두 임시. 다시 돌려도 된다 (# sim_ahn 표시 줄을 지우고 다시 쓴다).
@@ -45,7 +45,8 @@ def hooks():
         i = s.index('\tTFRKPHN_sim_rf02 = {'); j = s.index('\t\tremove_effect = {\n', i) + len('\t\tremove_effect = {\n')
         return s[:j] + (f'\t\t\tif = {{ limit = {{ {LIVE} }} add_to_variable = {{ {A} = 15 }} {CL} }}\t{MARK} 정치개혁은 국민의당도 바라는 일\n'
                         f'\t\t\tcustom_effect_tooltip = TFRKPHN_sim_ahn_rf02_tt\t{MARK}\n') + s[j:]
-    patch('common/decisions/TFRKPHN_sim_decisions.txt', f3)
+    # f3 (rf02 에 +15) 는 쓰지 않는다: 선거제도 개혁은 tools/sim_rf5 의 과제(결선투표제, 교섭단체 5석 등)가 연합 유지도를 올린다.
+    patch('common/decisions/TFRKPHN_sim_decisions.txt', lambda s: s)
     # 4) 중점 m2 +10, m3 -10
     def f4(s):
         for fid, v, tt in (('m2', 10, 'TFRKPHN_sim_ahn_m2_tt'), ('m3', -10, 'TFRKPHN_sim_ahn_m3_tt')):
@@ -119,8 +120,7 @@ def events():
 def loc():
     L = ['l_korean:', ' # [안내] tools/sim_ahn/build.py 가 만든다. Claude가 쓴 글 (사용자 설계: 안철수는 깨질 수 있는 연합 상대).',
          ' TFRKPHN_sim_ahn_category:0 "국민의당과의 연합"',
-         f' TFRKPHN_sim_ahn_category_desc:0 "§R제3지대 연합은 극우만은 안 된다는 임시 타협입니다.§!\\n국민의당 의석은 연합 유지도만큼 §Y확보 의석§!에 더해집니다. 개혁이 통과할 때마다 유지도가 깎이고(정치개혁은 오름), 바닥나면 연합이 깨집니다.\\n\\n연합 유지도 §Y[?{A}|0]§! / 100   확보 의석 §Y[?TFRKPHN_sim_seats|0]§!"',
-         ' TFRKPHN_sim_ahn_rf02_tt:0 "국민의당과의 연합 유지도 §G+15§! (정치개혁은 국민의당도 바라는 일)"',
+         f' TFRKPHN_sim_ahn_category_desc:0 "§R제3지대 연합은 극우만은 안 된다는 임시 타협입니다.§!\\n국민의당 의석은 연합 유지도만큼 §Y확보 의석§!에 더해집니다. 개혁이 통과할 때마다 유지도가 깎이고(선거제도 개혁의 과제 일부는 올림), 바닥나면 연합이 깨집니다.\\n\\n연합 유지도 §Y[?{A}|0]§! / 100   확보 의석 §Y[?TFRKPHN_sim_seats|0]§!"',
          ' TFRKPHN_sim_ahn_m2_tt:0 "국민의당과의 연합 유지도 §G+10§!"',
          ' TFRKPHN_sim_ahn_m3_tt:0 "국민의당과의 연합 유지도 §R-10§!"']
     for k, nm, pp, extra, cond, eff, tt, desc in D:

@@ -14,28 +14,24 @@ TFRKPHN_sim_reform_category = {
 		}
 		ai_will_do = { factor = 0 }
 	}
-	TFRKPHN_sim_rf02 = {
+	TFRKPHN_sim_rf02 = {	# ec: 결정을 고르면 탭이 열리고, 다섯 과제를 모두 마치면 통과 (tools/sim_rf5/build.py)
 		icon = GFX_decision_generic_political_discourse
 		cost = 50
-		days_remove = 30
 		fire_only_once = yes
-		visible = { always = yes }
+		visible = { NOT = { has_country_flag = TFRKPHN_sim_ec_passed } }
 		available = {
-			custom_trigger_tooltip = { tooltip = TFRKPHN_sim_need_people_tt check_variable = { TFRKPHN_sim_people > 39.5 } }
-			custom_trigger_tooltip = { tooltip = TFRKPHN_sim_need_dem_tt check_variable = { TFRKPHN_sim_dem > 39.5 } }
-			custom_trigger_tooltip = { tooltip = TFRKPHN_sim_one_at_a_time_tt NOT = { has_country_flag = TFRKPHN_sim_rf_running } }
+			if = { limit = { has_country_flag = TFRKPHN_sim_ec_open } custom_trigger_tooltip = { tooltip = TFRKPHN_sim_ec_wait_tt always = no } }
+			else = {
+				custom_trigger_tooltip = { tooltip = TFRKPHN_sim_need_people_tt check_variable = { TFRKPHN_sim_people > 39.5 } }
+				custom_trigger_tooltip = { tooltip = TFRKPHN_sim_need_dem_tt check_variable = { TFRKPHN_sim_dem > 39.5 } }
+				custom_trigger_tooltip = { tooltip = TFRKPHN_sim_one_at_a_time_tt NOT = { has_country_flag = TFRKPHN_sim_rf_running } }
+			}
 		}
 		complete_effect = {
 			TFRKPHN_lij_tire_dec = yes
 			custom_effect_tooltip = TFRKPHN_sim_rf_spend_tt
-			hidden_effect = { set_country_flag = TFRKPHN_sim_rf_running subtract_from_variable = { TFRKPHN_sim_people = 20 } subtract_from_variable = { TFRKPHN_sim_dem = 20 } }
-		}
-		remove_effect = {
-			if = { limit = { has_variable = TFRKPHN_sim_ahn NOT = { has_country_flag = TFRKPHN_sim_ahn_broken } } add_to_variable = { TFRKPHN_sim_ahn = 15 } clamp_variable = { var = TFRKPHN_sim_ahn min = 0 max = 100 } }	# sim_ahn 정치개혁은 국민의당도 바라는 일
-			custom_effect_tooltip = TFRKPHN_sim_ahn_rf02_tt	# sim_ahn
-			custom_effect_tooltip = TFRKPHN_sim_rock_up_tt
-			TFRKPHN_sim_rf_pace = yes
-			hidden_effect = { clr_country_flag = TFRKPHN_sim_rf_running add_to_variable = { TFRKPHN_sim_rock = 1 } clamp_variable = { var = TFRKPHN_sim_rock min = 0 max = 10 } set_variable = { TFRKPHN_sim_rock_f = TFRKPHN_sim_rock } add_to_variable = { TFRKPHN_sim_rock_f = 1 } }
+			custom_effect_tooltip = TFRKPHN_sim_ec_open_tt
+			hidden_effect = { set_country_flag = TFRKPHN_sim_rf_running set_country_flag = TFRKPHN_sim_ec_open set_variable = { TFRKPHN_sim_ec_n = 0 } subtract_from_variable = { TFRKPHN_sim_people = 20 } subtract_from_variable = { TFRKPHN_sim_dem = 20 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -60,49 +56,45 @@ TFRKPHN_sim_reform_category = {
 		}
 		ai_will_do = { factor = 0 }
 	}
-	TFRKPHN_sim_rf04 = {
+	TFRKPHN_sim_rf04 = {	# br: 결정을 고르면 탭이 열리고, 다섯 과제를 모두 마치면 통과 (tools/sim_rf5/build.py)
 		icon = GFX_decision_generic_political_discourse
 		cost = 50
-		days_remove = 30
 		fire_only_once = yes
-		visible = { always = yes }
+		visible = { NOT = { has_country_flag = TFRKPHN_sim_br_passed } }
 		available = {
-			custom_trigger_tooltip = { tooltip = TFRKPHN_sim_need_people_tt check_variable = { TFRKPHN_sim_people > 39.5 } }
-			custom_trigger_tooltip = { tooltip = TFRKPHN_sim_need_dem_tt check_variable = { TFRKPHN_sim_dem > 39.5 } }
-			custom_trigger_tooltip = { tooltip = TFRKPHN_sim_one_at_a_time_tt NOT = { has_country_flag = TFRKPHN_sim_rf_running } }
+			if = { limit = { has_country_flag = TFRKPHN_sim_br_open } custom_trigger_tooltip = { tooltip = TFRKPHN_sim_br_wait_tt always = no } }
+			else = {
+				custom_trigger_tooltip = { tooltip = TFRKPHN_sim_need_people_tt check_variable = { TFRKPHN_sim_people > 39.5 } }
+				custom_trigger_tooltip = { tooltip = TFRKPHN_sim_need_dem_tt check_variable = { TFRKPHN_sim_dem > 39.5 } }
+				custom_trigger_tooltip = { tooltip = TFRKPHN_sim_one_at_a_time_tt NOT = { has_country_flag = TFRKPHN_sim_rf_running } }
+			}
 		}
 		complete_effect = {
 			TFRKPHN_lij_tire_dec = yes
 			custom_effect_tooltip = TFRKPHN_sim_rf_spend_tt
-			hidden_effect = { set_country_flag = TFRKPHN_sim_rf_running subtract_from_variable = { TFRKPHN_sim_people = 20 } subtract_from_variable = { TFRKPHN_sim_dem = 20 } }
-		}
-		remove_effect = {
-			custom_effect_tooltip = TFRKPHN_sim_rock_up_tt
-			TFRKPHN_sim_rf_pace = yes
-			hidden_effect = { clr_country_flag = TFRKPHN_sim_rf_running add_to_variable = { TFRKPHN_sim_rock = 1 } clamp_variable = { var = TFRKPHN_sim_rock min = 0 max = 10 } set_variable = { TFRKPHN_sim_rock_f = TFRKPHN_sim_rock } add_to_variable = { TFRKPHN_sim_rock_f = 1 } }
+			custom_effect_tooltip = TFRKPHN_sim_br_open_tt
+			hidden_effect = { set_country_flag = TFRKPHN_sim_rf_running set_country_flag = TFRKPHN_sim_br_open set_variable = { TFRKPHN_sim_br_n = 0 } subtract_from_variable = { TFRKPHN_sim_people = 20 } subtract_from_variable = { TFRKPHN_sim_dem = 20 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
-	TFRKPHN_sim_rf05 = {	# 학벌사회 철폐: 바위 반 칸 (사용자 2026-12-08 19시 51분, 페미니즘 정부와 둘이 합쳐 한 칸)
+	TFRKPHN_sim_rf05 = {	# hb: 결정을 고르면 탭이 열리고, 다섯 과제를 모두 마치면 통과 (tools/sim_rf5/build.py)
 		icon = GFX_decision_generic_political_discourse
 		cost = 50
-		days_remove = 30
 		fire_only_once = yes
-		visible = { always = yes }
+		visible = { NOT = { has_country_flag = TFRKPHN_sim_hb_passed } }
 		available = {
-			custom_trigger_tooltip = { tooltip = TFRKPHN_sim_need_people_tt check_variable = { TFRKPHN_sim_people > 39.5 } }
-			custom_trigger_tooltip = { tooltip = TFRKPHN_sim_need_dem_tt check_variable = { TFRKPHN_sim_dem > 39.5 } }
-			custom_trigger_tooltip = { tooltip = TFRKPHN_sim_one_at_a_time_tt NOT = { has_country_flag = TFRKPHN_sim_rf_running } }
+			if = { limit = { has_country_flag = TFRKPHN_sim_hb_open } custom_trigger_tooltip = { tooltip = TFRKPHN_sim_hb_wait_tt always = no } }
+			else = {
+				custom_trigger_tooltip = { tooltip = TFRKPHN_sim_need_people_tt check_variable = { TFRKPHN_sim_people > 39.5 } }
+				custom_trigger_tooltip = { tooltip = TFRKPHN_sim_need_dem_tt check_variable = { TFRKPHN_sim_dem > 39.5 } }
+				custom_trigger_tooltip = { tooltip = TFRKPHN_sim_one_at_a_time_tt NOT = { has_country_flag = TFRKPHN_sim_rf_running } }
+			}
 		}
 		complete_effect = {
 			TFRKPHN_lij_tire_dec = yes
 			custom_effect_tooltip = TFRKPHN_sim_rf_spend_tt
-			hidden_effect = { set_country_flag = TFRKPHN_sim_rf_running subtract_from_variable = { TFRKPHN_sim_people = 20 } subtract_from_variable = { TFRKPHN_sim_dem = 20 } }
-		}
-		remove_effect = {
-			custom_effect_tooltip = TFRKPHN_sim_rock_half_tt
-			TFRKPHN_sim_rf_pace = yes
-			hidden_effect = { clr_country_flag = TFRKPHN_sim_rf_running add_to_variable = { TFRKPHN_sim_rock = 0.5 } clamp_variable = { var = TFRKPHN_sim_rock min = 0 max = 10 } TFRKPHN_sim_rock_frame = yes }
+			custom_effect_tooltip = TFRKPHN_sim_hb_open_tt
+			hidden_effect = { set_country_flag = TFRKPHN_sim_rf_running set_country_flag = TFRKPHN_sim_hb_open set_variable = { TFRKPHN_sim_hb_n = 0 } subtract_from_variable = { TFRKPHN_sim_people = 20 } subtract_from_variable = { TFRKPHN_sim_dem = 20 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -127,49 +119,45 @@ TFRKPHN_sim_reform_category = {
 		}
 		ai_will_do = { factor = 0 }
 	}
-	TFRKPHN_sim_rf07 = {
+	TFRKPHN_sim_rf07 = {	# bi: 결정을 고르면 탭이 열리고, 다섯 과제를 모두 마치면 통과 (tools/sim_rf5/build.py)
 		icon = GFX_decision_generic_political_discourse
 		cost = 50
-		days_remove = 30
 		fire_only_once = yes
-		visible = { always = yes }
+		visible = { NOT = { has_country_flag = TFRKPHN_sim_bi_passed } }
 		available = {
-			custom_trigger_tooltip = { tooltip = TFRKPHN_sim_need_people_tt check_variable = { TFRKPHN_sim_people > 39.5 } }
-			custom_trigger_tooltip = { tooltip = TFRKPHN_sim_need_dem_tt check_variable = { TFRKPHN_sim_dem > 39.5 } }
-			custom_trigger_tooltip = { tooltip = TFRKPHN_sim_one_at_a_time_tt NOT = { has_country_flag = TFRKPHN_sim_rf_running } }
+			if = { limit = { has_country_flag = TFRKPHN_sim_bi_open } custom_trigger_tooltip = { tooltip = TFRKPHN_sim_bi_wait_tt always = no } }
+			else = {
+				custom_trigger_tooltip = { tooltip = TFRKPHN_sim_need_people_tt check_variable = { TFRKPHN_sim_people > 39.5 } }
+				custom_trigger_tooltip = { tooltip = TFRKPHN_sim_need_dem_tt check_variable = { TFRKPHN_sim_dem > 39.5 } }
+				custom_trigger_tooltip = { tooltip = TFRKPHN_sim_one_at_a_time_tt NOT = { has_country_flag = TFRKPHN_sim_rf_running } }
+			}
 		}
 		complete_effect = {
 			TFRKPHN_lij_tire_dec = yes
 			custom_effect_tooltip = TFRKPHN_sim_rf_spend_tt
-			hidden_effect = { set_country_flag = TFRKPHN_sim_rf_running subtract_from_variable = { TFRKPHN_sim_people = 20 } subtract_from_variable = { TFRKPHN_sim_dem = 20 } }
-		}
-		remove_effect = {
-			custom_effect_tooltip = TFRKPHN_sim_rock_up_tt
-			TFRKPHN_sim_rf_pace = yes
-			hidden_effect = { clr_country_flag = TFRKPHN_sim_rf_running add_to_variable = { TFRKPHN_sim_rock = 1 } clamp_variable = { var = TFRKPHN_sim_rock min = 0 max = 10 } set_variable = { TFRKPHN_sim_rock_f = TFRKPHN_sim_rock } add_to_variable = { TFRKPHN_sim_rock_f = 1 } }
+			custom_effect_tooltip = TFRKPHN_sim_bi_open_tt
+			hidden_effect = { set_country_flag = TFRKPHN_sim_rf_running set_country_flag = TFRKPHN_sim_bi_open set_variable = { TFRKPHN_sim_bi_n = 0 } subtract_from_variable = { TFRKPHN_sim_people = 20 } subtract_from_variable = { TFRKPHN_sim_dem = 20 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
-	TFRKPHN_sim_rf08 = {
+	TFRKPHN_sim_rf08 = {	# jb: 결정을 고르면 탭이 열리고, 다섯 과제를 모두 마치면 통과 (tools/sim_rf5/build.py)
 		icon = GFX_decision_generic_political_discourse
 		cost = 50
-		days_remove = 30
 		fire_only_once = yes
-		visible = { always = yes }
+		visible = { NOT = { has_country_flag = TFRKPHN_sim_jb_passed } }
 		available = {
-			custom_trigger_tooltip = { tooltip = TFRKPHN_sim_need_people_tt check_variable = { TFRKPHN_sim_people > 39.5 } }
-			custom_trigger_tooltip = { tooltip = TFRKPHN_sim_need_dem_tt check_variable = { TFRKPHN_sim_dem > 39.5 } }
-			custom_trigger_tooltip = { tooltip = TFRKPHN_sim_one_at_a_time_tt NOT = { has_country_flag = TFRKPHN_sim_rf_running } }
+			if = { limit = { has_country_flag = TFRKPHN_sim_jb_open } custom_trigger_tooltip = { tooltip = TFRKPHN_sim_jb_wait_tt always = no } }
+			else = {
+				custom_trigger_tooltip = { tooltip = TFRKPHN_sim_need_people_tt check_variable = { TFRKPHN_sim_people > 39.5 } }
+				custom_trigger_tooltip = { tooltip = TFRKPHN_sim_need_dem_tt check_variable = { TFRKPHN_sim_dem > 39.5 } }
+				custom_trigger_tooltip = { tooltip = TFRKPHN_sim_one_at_a_time_tt NOT = { has_country_flag = TFRKPHN_sim_rf_running } }
+			}
 		}
 		complete_effect = {
 			TFRKPHN_lij_tire_dec = yes
 			custom_effect_tooltip = TFRKPHN_sim_rf_spend_tt
-			hidden_effect = { set_country_flag = TFRKPHN_sim_rf_running subtract_from_variable = { TFRKPHN_sim_people = 20 } subtract_from_variable = { TFRKPHN_sim_dem = 20 } }
-		}
-		remove_effect = {
-			custom_effect_tooltip = TFRKPHN_sim_rock_up_tt
-			TFRKPHN_sim_rf_pace = yes
-			hidden_effect = { clr_country_flag = TFRKPHN_sim_rf_running add_to_variable = { TFRKPHN_sim_rock = 1 } clamp_variable = { var = TFRKPHN_sim_rock min = 0 max = 10 } set_variable = { TFRKPHN_sim_rock_f = TFRKPHN_sim_rock } add_to_variable = { TFRKPHN_sim_rock_f = 1 } }
+			custom_effect_tooltip = TFRKPHN_sim_jb_open_tt
+			hidden_effect = { set_country_flag = TFRKPHN_sim_rf_running set_country_flag = TFRKPHN_sim_jb_open set_variable = { TFRKPHN_sim_jb_n = 0 } subtract_from_variable = { TFRKPHN_sim_people = 20 } subtract_from_variable = { TFRKPHN_sim_dem = 20 } }
 		}
 		ai_will_do = { factor = 0 }
 	}

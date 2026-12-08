@@ -1,0 +1,31 @@
+# [안내] 심상정 정부 개혁 다섯 (정의당 20대 대선 공약집). tools/sim_rf5/build.py 가 만든다.
+TFRKPHN_sim_ec_category = {
+	icon = generic_political_actions
+	priority = 221
+	allowed = { original_tag = KOR }
+	visible = { has_country_flag = TFRKPHN_sim_ec_open NOT = { has_country_flag = TFRKPHN_sim_ec_passed } }
+}
+TFRKPHN_sim_br_category = {
+	icon = generic_political_actions
+	priority = 220
+	allowed = { original_tag = KOR }
+	visible = { has_country_flag = TFRKPHN_sim_br_open NOT = { has_country_flag = TFRKPHN_sim_br_passed } }
+}
+TFRKPHN_sim_hb_category = {
+	icon = generic_political_actions
+	priority = 219
+	allowed = { original_tag = KOR }
+	visible = { has_country_flag = TFRKPHN_sim_hb_open NOT = { has_country_flag = TFRKPHN_sim_hb_passed } }
+}
+TFRKPHN_sim_bi_category = {
+	icon = generic_political_actions
+	priority = 218
+	allowed = { original_tag = KOR }
+	visible = { has_country_flag = TFRKPHN_sim_bi_open NOT = { has_country_flag = TFRKPHN_sim_bi_passed } }
+}
+TFRKPHN_sim_jb_category = {
+	icon = generic_political_actions
+	priority = 217
+	allowed = { original_tag = KOR }
+	visible = { has_country_flag = TFRKPHN_sim_jb_open NOT = { has_country_flag = TFRKPHN_sim_jb_passed } }
+}

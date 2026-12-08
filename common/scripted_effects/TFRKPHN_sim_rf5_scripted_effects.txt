@@ -1,0 +1,76 @@
+# [안내] 심상정 정부 개혁 다섯 (정의당 20대 대선 공약집). tools/sim_rf5/build.py 가 만든다.
+TFRKPHN_sim_ec_step = {
+	add_to_variable = { TFRKPHN_sim_ec_n = 1 }
+	clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 }
+	clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 }
+	TFRKPHN_sim_seats_calc = yes
+	if = { limit = { check_variable = { TFRKPHN_sim_ec_n > 4.5 } }
+		custom_effect_tooltip = TFRKPHN_sim_rock_up_tt
+		TFRKPHN_sim_rf_pace = yes
+		set_country_flag = TFRKPHN_sim_ec_passed
+		clr_country_flag = TFRKPHN_sim_rf_running
+		add_to_variable = { TFRKPHN_sim_rock = 1 }
+		clamp_variable = { var = TFRKPHN_sim_rock min = 0 max = 10 }
+		TFRKPHN_sim_rock_frame = yes
+	}
+}
+TFRKPHN_sim_br_step = {
+	add_to_variable = { TFRKPHN_sim_br_n = 1 }
+	clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 }
+	clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 }
+	TFRKPHN_sim_seats_calc = yes
+	if = { limit = { check_variable = { TFRKPHN_sim_br_n > 4.5 } }
+		custom_effect_tooltip = TFRKPHN_sim_rock_up_tt
+		TFRKPHN_sim_rf_pace = yes
+		set_country_flag = TFRKPHN_sim_br_passed
+		clr_country_flag = TFRKPHN_sim_rf_running
+		add_to_variable = { TFRKPHN_sim_rock = 1 }
+		clamp_variable = { var = TFRKPHN_sim_rock min = 0 max = 10 }
+		TFRKPHN_sim_rock_frame = yes
+	}
+}
+TFRKPHN_sim_hb_step = {
+	add_to_variable = { TFRKPHN_sim_hb_n = 1 }
+	clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 }
+	clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 }
+	TFRKPHN_sim_seats_calc = yes
+	if = { limit = { check_variable = { TFRKPHN_sim_hb_n > 4.5 } }
+		custom_effect_tooltip = TFRKPHN_sim_rock_half_tt
+		TFRKPHN_sim_rf_pace = yes
+		set_country_flag = TFRKPHN_sim_hb_passed
+		clr_country_flag = TFRKPHN_sim_rf_running
+		add_to_variable = { TFRKPHN_sim_rock = 0.5 }
+		clamp_variable = { var = TFRKPHN_sim_rock min = 0 max = 10 }
+		TFRKPHN_sim_rock_frame = yes
+	}
+}
+TFRKPHN_sim_bi_step = {
+	add_to_variable = { TFRKPHN_sim_bi_n = 1 }
+	clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 }
+	clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 }
+	TFRKPHN_sim_seats_calc = yes
+	if = { limit = { check_variable = { TFRKPHN_sim_bi_n > 4.5 } }
+		custom_effect_tooltip = TFRKPHN_sim_rock_up_tt
+		TFRKPHN_sim_rf_pace = yes
+		set_country_flag = TFRKPHN_sim_bi_passed
+		clr_country_flag = TFRKPHN_sim_rf_running
+		add_to_variable = { TFRKPHN_sim_rock = 1 }
+		clamp_variable = { var = TFRKPHN_sim_rock min = 0 max = 10 }
+		TFRKPHN_sim_rock_frame = yes
+	}
+}
+TFRKPHN_sim_jb_step = {
+	add_to_variable = { TFRKPHN_sim_jb_n = 1 }
+	clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 }
+	clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 }
+	TFRKPHN_sim_seats_calc = yes
+	if = { limit = { check_variable = { TFRKPHN_sim_jb_n > 4.5 } }
+		custom_effect_tooltip = TFRKPHN_sim_rock_up_tt
+		TFRKPHN_sim_rf_pace = yes
+		set_country_flag = TFRKPHN_sim_jb_passed
+		clr_country_flag = TFRKPHN_sim_rf_running
+		add_to_variable = { TFRKPHN_sim_rock = 1 }
+		clamp_variable = { var = TFRKPHN_sim_rock min = 0 max = 10 }
+		TFRKPHN_sim_rock_frame = yes
+	}
+}
