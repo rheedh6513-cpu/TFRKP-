@@ -1,0 +1,196 @@
+add_namespace = tfrkphn
+# [안내] 안철수 루트 「국정 백신 센터」 사건 (7553~7559). tools/ahn_sec.py 가 만든다.
+country_event = {
+	id = tfrkphn.7553
+	title = tfrkphn.7553.t
+	desc = tfrkphn.7553.d
+	picture = GFX_TFRKPHN_ph_7030
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7553.a
+		add_political_power = -50
+		custom_effect_tooltip = tfrkphn.7553.a_tt
+		hidden_effect = {
+			set_temp_variable = { ahn_p = 12 } if = { limit = { has_country_flag = TFRKPHN_ahn_patch_plus } set_temp_variable = { ahn_p = 16 } }
+			multiply_temp_variable = { ahn_p = 1.0 } round_temp_variable = ahn_p
+			subtract_from_variable = { TFRKPHN_ahn_v1 = ahn_p } set_variable = { TFRKPHN_ahn_lastp = TFRKPHN_ahn_day }
+			set_temp_variable = { ahn_lt = 21 } set_temp_variable = { ahn_ln = ahn_p } TFRKPHN_ahn_log_push = yes
+			random = { chance = 25 add_to_variable = { TFRKPHN_ahn_v2 = 6 } set_temp_variable = { ahn_lt = 5 } set_temp_variable = { ahn_ln = 6 } TFRKPHN_ahn_log_push = yes }
+			TFRKPHN_ahn_sec_refresh = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+	option = {
+		name = tfrkphn.7553.b
+		add_political_power = -50
+		custom_effect_tooltip = tfrkphn.7553.b_tt
+		hidden_effect = {
+			set_temp_variable = { ahn_p = 12 } if = { limit = { has_country_flag = TFRKPHN_ahn_patch_plus } set_temp_variable = { ahn_p = 16 } }
+			multiply_temp_variable = { ahn_p = 0.75 } round_temp_variable = ahn_p
+			subtract_from_variable = { TFRKPHN_ahn_v1 = ahn_p } set_variable = { TFRKPHN_ahn_lastp = TFRKPHN_ahn_day }
+			set_temp_variable = { ahn_lt = 22 } set_temp_variable = { ahn_ln = ahn_p } TFRKPHN_ahn_log_push = yes
+			TFRKPHN_ahn_sec_refresh = yes
+		}
+		add_to_variable = { TFRKPHN_ahn_v3 = -3 }
+		ai_will_do = { factor = 1 }
+	}
+	option = {
+		name = tfrkphn.7553.c
+		add_political_power = -50
+		custom_effect_tooltip = tfrkphn.7553.c_tt
+		hidden_effect = {
+			set_temp_variable = { ahn_p = 12 } if = { limit = { has_country_flag = TFRKPHN_ahn_patch_plus } set_temp_variable = { ahn_p = 16 } }
+			multiply_temp_variable = { ahn_p = 1.25 } round_temp_variable = ahn_p
+			subtract_from_variable = { TFRKPHN_ahn_v1 = ahn_p } set_variable = { TFRKPHN_ahn_lastp = TFRKPHN_ahn_day }
+			set_temp_variable = { ahn_lt = 23 } set_temp_variable = { ahn_ln = ahn_p } TFRKPHN_ahn_log_push = yes
+			random = { chance = 50 add_to_variable = { TFRKPHN_ahn_v3 = 6 } set_temp_variable = { ahn_lt = 6 } set_temp_variable = { ahn_ln = 6 } TFRKPHN_ahn_log_push = yes }
+			TFRKPHN_ahn_sec_refresh = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+}
+country_event = {
+	id = tfrkphn.7554
+	title = tfrkphn.7554.t
+	desc = tfrkphn.7554.d
+	picture = GFX_TFRKPHN_ph_7030
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7554.a
+		add_political_power = -50
+		custom_effect_tooltip = tfrkphn.7554.a_tt
+		hidden_effect = {
+			set_temp_variable = { ahn_p = 12 } if = { limit = { has_country_flag = TFRKPHN_ahn_patch_plus } set_temp_variable = { ahn_p = 16 } }
+			multiply_temp_variable = { ahn_p = 1.0 } round_temp_variable = ahn_p
+			subtract_from_variable = { TFRKPHN_ahn_v2 = ahn_p } set_variable = { TFRKPHN_ahn_lastp = TFRKPHN_ahn_day }
+			set_temp_variable = { ahn_lt = 24 } set_temp_variable = { ahn_ln = ahn_p } TFRKPHN_ahn_log_push = yes
+			random = { chance = 25 add_to_variable = { TFRKPHN_ahn_v3 = 6 } set_temp_variable = { ahn_lt = 6 } set_temp_variable = { ahn_ln = 6 } TFRKPHN_ahn_log_push = yes }
+			TFRKPHN_ahn_sec_refresh = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+	option = {
+		name = tfrkphn.7554.b
+		add_political_power = -50
+		custom_effect_tooltip = tfrkphn.7554.b_tt
+		hidden_effect = {
+			set_temp_variable = { ahn_p = 12 } if = { limit = { has_country_flag = TFRKPHN_ahn_patch_plus } set_temp_variable = { ahn_p = 16 } }
+			multiply_temp_variable = { ahn_p = 0.75 } round_temp_variable = ahn_p
+			subtract_from_variable = { TFRKPHN_ahn_v2 = ahn_p } set_variable = { TFRKPHN_ahn_lastp = TFRKPHN_ahn_day }
+			set_temp_variable = { ahn_lt = 25 } set_temp_variable = { ahn_ln = ahn_p } TFRKPHN_ahn_log_push = yes
+			TFRKPHN_ahn_sec_refresh = yes
+		}
+		add_political_power = 25
+		ai_will_do = { factor = 1 }
+	}
+	option = {
+		name = tfrkphn.7554.c
+		add_political_power = -50
+		custom_effect_tooltip = tfrkphn.7554.c_tt
+		hidden_effect = {
+			set_temp_variable = { ahn_p = 12 } if = { limit = { has_country_flag = TFRKPHN_ahn_patch_plus } set_temp_variable = { ahn_p = 16 } }
+			multiply_temp_variable = { ahn_p = 1.25 } round_temp_variable = ahn_p
+			subtract_from_variable = { TFRKPHN_ahn_v2 = ahn_p } set_variable = { TFRKPHN_ahn_lastp = TFRKPHN_ahn_day }
+			set_temp_variable = { ahn_lt = 26 } set_temp_variable = { ahn_ln = ahn_p } TFRKPHN_ahn_log_push = yes
+			random = { chance = 50 add_to_variable = { TFRKPHN_ahn_v1 = 8 } set_temp_variable = { ahn_lt = 4 } set_temp_variable = { ahn_ln = 8 } TFRKPHN_ahn_log_push = yes }
+			TFRKPHN_ahn_sec_refresh = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+}
+country_event = {
+	id = tfrkphn.7555
+	title = tfrkphn.7555.t
+	desc = tfrkphn.7555.d
+	picture = GFX_TFRKPHN_ph_7030
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7555.a
+		add_political_power = -50
+		custom_effect_tooltip = tfrkphn.7555.a_tt
+		hidden_effect = {
+			set_temp_variable = { ahn_p = 12 } if = { limit = { has_country_flag = TFRKPHN_ahn_patch_plus } set_temp_variable = { ahn_p = 16 } }
+			multiply_temp_variable = { ahn_p = 1.0 } round_temp_variable = ahn_p
+			subtract_from_variable = { TFRKPHN_ahn_v3 = ahn_p } set_variable = { TFRKPHN_ahn_lastp = TFRKPHN_ahn_day }
+			set_temp_variable = { ahn_lt = 27 } set_temp_variable = { ahn_ln = ahn_p } TFRKPHN_ahn_log_push = yes
+			random = { chance = 25 add_to_variable = { TFRKPHN_ahn_v1 = 6 } set_temp_variable = { ahn_lt = 4 } set_temp_variable = { ahn_ln = 6 } TFRKPHN_ahn_log_push = yes }
+			TFRKPHN_ahn_sec_refresh = yes
+		}
+		ai_will_do = { factor = 1 }
+	}
+	option = {
+		name = tfrkphn.7555.b
+		add_political_power = -50
+		custom_effect_tooltip = tfrkphn.7555.b_tt
+		hidden_effect = {
+			set_temp_variable = { ahn_p = 12 } if = { limit = { has_country_flag = TFRKPHN_ahn_patch_plus } set_temp_variable = { ahn_p = 16 } }
+			multiply_temp_variable = { ahn_p = 0.75 } round_temp_variable = ahn_p
+			subtract_from_variable = { TFRKPHN_ahn_v3 = ahn_p } set_variable = { TFRKPHN_ahn_lastp = TFRKPHN_ahn_day }
+			set_temp_variable = { ahn_lt = 28 } set_temp_variable = { ahn_ln = ahn_p } TFRKPHN_ahn_log_push = yes
+			TFRKPHN_ahn_sec_refresh = yes
+		}
+		add_stability = 0.01
+		ai_will_do = { factor = 1 }
+	}
+	option = {
+		name = tfrkphn.7555.c
+		add_political_power = -50
+		custom_effect_tooltip = tfrkphn.7555.c_tt
+		hidden_effect = {
+			set_temp_variable = { ahn_p = 12 } if = { limit = { has_country_flag = TFRKPHN_ahn_patch_plus } set_temp_variable = { ahn_p = 16 } }
+			multiply_temp_variable = { ahn_p = 1.25 } round_temp_variable = ahn_p
+			subtract_from_variable = { TFRKPHN_ahn_v3 = ahn_p } set_variable = { TFRKPHN_ahn_lastp = TFRKPHN_ahn_day }
+			set_temp_variable = { ahn_lt = 29 } set_temp_variable = { ahn_ln = ahn_p } TFRKPHN_ahn_log_push = yes
+			TFRKPHN_ahn_sec_refresh = yes
+		}
+		add_popularity = { ideology = market_liberal popularity = -0.02 }
+		ai_will_do = { factor = 1 }
+	}
+}
+country_event = {
+	id = tfrkphn.7556
+	title = tfrkphn.7556.t
+	desc = tfrkphn.7556.d
+	picture = GFX_TFRKPHN_ph_7030
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7556.a
+	}
+}
+country_event = {
+	id = tfrkphn.7557
+	title = tfrkphn.7557.t
+	desc = tfrkphn.7557.d
+	picture = GFX_TFRKPHN_ph_7030
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7557.a
+	}
+}
+country_event = {
+	id = tfrkphn.7558
+	title = tfrkphn.7558.t
+	desc = tfrkphn.7558.d
+	picture = GFX_TFRKPHN_ph_7030
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7558.a
+	}
+}
+country_event = {
+	id = tfrkphn.7559
+	title = tfrkphn.7559.t
+	desc = tfrkphn.7559.d
+	picture = GFX_TFRKPHN_ph_7030
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7559.a
+		add_stability = 0.05
+		custom_effect_tooltip = tfrkphn.7559.a_tt
+		hidden_effect = { set_country_flag = TFRKPHN_ahn_g5 set_temp_variable = { ahn_lt = 36 } set_temp_variable = { ahn_ln = 0 } TFRKPHN_ahn_log_push = yes TFRKPHN_ahn_sec_refresh = yes }
+	}
+}

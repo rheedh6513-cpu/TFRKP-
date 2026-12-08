@@ -2,11 +2,11 @@
 guiTypes = {
 	containerWindowType = {
 		name = "TFRKPHN_ahn_sec_container"
-		size = { width = 100% height = 576 }
+		size = { width = 100% height = 634 }
 		containerWindowType = {
 			name = "TFRKPHN_ahn_sec_panel"
 			position = { x = 0 y = 0 }
-			size = { width = 500 height = 572 }
+			size = { width = 500 height = 630 }
 			iconType = { name = "TFRKPHN_ahn_sec_bg" position = { x = 0 y = 0 } spriteType = "GFX_TFRKPHN_ahn_sec_bg" alwaystransparent = yes }
 			iconType = { name = "TFRKPHN_ahn_sec_status" position = { x = 10 y = 44 } spriteType = "GFX_TFRKPHN_ahn_sec_status" pdx_tooltip = "TFRKPHN_ahn_sec_status_tt" }
 			instantTextBoxType = { name = "TFRKPHN_ahn_sec_msg" position = { x = 22 y = 52 } text = "TFRKPHN_ahn_sec_msg" font = "hoi_18mbs" format = left maxWidth = 280 maxHeight = 24 fixedsize = yes alwaystransparent = yes }
@@ -31,35 +31,41 @@ guiTypes = {
 			buttonType = { name = "TFRKPHN_ahn_sec_t4" position = { x = 367 y = 212 } spriteType = "GFX_TFRKPHN_ahn_sec_tile4" pdx_tooltip = "TFRKPHN_ahn_sec_t4_tt" clicksound = click_default }
 			instantTextBoxType = { name = "TFRKPHN_ahn_sec_cd4" position = { x = 373 y = 216 } text = "TFRKPHN_ahn_sec_cd4" font = "hoi_16mbs" format = left maxWidth = 111 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
 			instantTextBoxType = { name = "TFRKPHN_ahn_sec_foot" position = { x = 10 y = 326 } text = "TFRKPHN_ahn_sec_foot" font = "hoi_16mbs" format = right maxWidth = 480 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			iconType = { name = "TFRKPHN_ahn_sec_loghead" position = { x = 12 y = 418 } spriteType = "GFX_TFRKPHN_ahn_sec_loghead" alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg1_d" position = { x = 18 y = 438 } text = "TFRKPHN_ahn_lg1_d" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg1_l" position = { x = 104 y = 438 } text = "TFRKPHN_ahn_lg1_l" font = "hoi_16mbs" format = left maxWidth = 40 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg1_c" position = { x = 146 y = 438 } text = "TFRKPHN_ahn_lg1_c" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg1_m" position = { x = 232 y = 438 } text = "TFRKPHN_ahn_lg1_m" font = "hoi_16mbs" format = left maxWidth = 256 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg2_d" position = { x = 18 y = 456 } text = "TFRKPHN_ahn_lg2_d" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg2_l" position = { x = 104 y = 456 } text = "TFRKPHN_ahn_lg2_l" font = "hoi_16mbs" format = left maxWidth = 40 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg2_c" position = { x = 146 y = 456 } text = "TFRKPHN_ahn_lg2_c" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg2_m" position = { x = 232 y = 456 } text = "TFRKPHN_ahn_lg2_m" font = "hoi_16mbs" format = left maxWidth = 256 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg3_d" position = { x = 18 y = 474 } text = "TFRKPHN_ahn_lg3_d" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg3_l" position = { x = 104 y = 474 } text = "TFRKPHN_ahn_lg3_l" font = "hoi_16mbs" format = left maxWidth = 40 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg3_c" position = { x = 146 y = 474 } text = "TFRKPHN_ahn_lg3_c" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg3_m" position = { x = 232 y = 474 } text = "TFRKPHN_ahn_lg3_m" font = "hoi_16mbs" format = left maxWidth = 256 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg4_d" position = { x = 18 y = 492 } text = "TFRKPHN_ahn_lg4_d" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg4_l" position = { x = 104 y = 492 } text = "TFRKPHN_ahn_lg4_l" font = "hoi_16mbs" format = left maxWidth = 40 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg4_c" position = { x = 146 y = 492 } text = "TFRKPHN_ahn_lg4_c" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg4_m" position = { x = 232 y = 492 } text = "TFRKPHN_ahn_lg4_m" font = "hoi_16mbs" format = left maxWidth = 256 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg5_d" position = { x = 18 y = 510 } text = "TFRKPHN_ahn_lg5_d" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg5_l" position = { x = 104 y = 510 } text = "TFRKPHN_ahn_lg5_l" font = "hoi_16mbs" format = left maxWidth = 40 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg5_c" position = { x = 146 y = 510 } text = "TFRKPHN_ahn_lg5_c" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg5_m" position = { x = 232 y = 510 } text = "TFRKPHN_ahn_lg5_m" font = "hoi_16mbs" format = left maxWidth = 256 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg6_d" position = { x = 18 y = 528 } text = "TFRKPHN_ahn_lg6_d" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg6_l" position = { x = 104 y = 528 } text = "TFRKPHN_ahn_lg6_l" font = "hoi_16mbs" format = left maxWidth = 40 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg6_c" position = { x = 146 y = 528 } text = "TFRKPHN_ahn_lg6_c" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg6_m" position = { x = 232 y = 528 } text = "TFRKPHN_ahn_lg6_m" font = "hoi_16mbs" format = left maxWidth = 256 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg7_d" position = { x = 18 y = 546 } text = "TFRKPHN_ahn_lg7_d" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg7_l" position = { x = 104 y = 546 } text = "TFRKPHN_ahn_lg7_l" font = "hoi_16mbs" format = left maxWidth = 40 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg7_c" position = { x = 146 y = 546 } text = "TFRKPHN_ahn_lg7_c" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_ahn_lg7_m" position = { x = 232 y = 546 } text = "TFRKPHN_ahn_lg7_m" font = "hoi_16mbs" format = left maxWidth = 256 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_sec_k_n" position = { x = 14 y = 382 } text = "TFRKPHN_ahn_sec_k_n" font = "hoi_16mbs" format = left maxWidth = 100 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			buttonType = { name = "TFRKPHN_ahn_sec_k1" position = { x = 120 y = 356 } spriteType = "GFX_TFRKPHN_ahn_sec_k1" pdx_tooltip = "TFRKPHN_ahn_sec_k1_tt" clicksound = click_default }
+			buttonType = { name = "TFRKPHN_ahn_sec_k2" position = { x = 194 y = 356 } spriteType = "GFX_TFRKPHN_ahn_sec_k2" pdx_tooltip = "TFRKPHN_ahn_sec_k2_tt" clicksound = click_default }
+			buttonType = { name = "TFRKPHN_ahn_sec_k3" position = { x = 268 y = 356 } spriteType = "GFX_TFRKPHN_ahn_sec_k3" pdx_tooltip = "TFRKPHN_ahn_sec_k3_tt" clicksound = click_default }
+			buttonType = { name = "TFRKPHN_ahn_sec_k4" position = { x = 342 y = 356 } spriteType = "GFX_TFRKPHN_ahn_sec_k4" pdx_tooltip = "TFRKPHN_ahn_sec_k4_tt" clicksound = click_default }
+			buttonType = { name = "TFRKPHN_ahn_sec_k5" position = { x = 416 y = 356 } spriteType = "GFX_TFRKPHN_ahn_sec_k5" pdx_tooltip = "TFRKPHN_ahn_sec_k5_tt" clicksound = click_default }
+			iconType = { name = "TFRKPHN_ahn_sec_loghead" position = { x = 12 y = 476 } spriteType = "GFX_TFRKPHN_ahn_sec_loghead" alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg1_d" position = { x = 18 y = 496 } text = "TFRKPHN_ahn_lg1_d" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg1_l" position = { x = 104 y = 496 } text = "TFRKPHN_ahn_lg1_l" font = "hoi_16mbs" format = left maxWidth = 40 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg1_c" position = { x = 146 y = 496 } text = "TFRKPHN_ahn_lg1_c" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg1_m" position = { x = 232 y = 496 } text = "TFRKPHN_ahn_lg1_m" font = "hoi_16mbs" format = left maxWidth = 256 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg2_d" position = { x = 18 y = 514 } text = "TFRKPHN_ahn_lg2_d" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg2_l" position = { x = 104 y = 514 } text = "TFRKPHN_ahn_lg2_l" font = "hoi_16mbs" format = left maxWidth = 40 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg2_c" position = { x = 146 y = 514 } text = "TFRKPHN_ahn_lg2_c" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg2_m" position = { x = 232 y = 514 } text = "TFRKPHN_ahn_lg2_m" font = "hoi_16mbs" format = left maxWidth = 256 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg3_d" position = { x = 18 y = 532 } text = "TFRKPHN_ahn_lg3_d" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg3_l" position = { x = 104 y = 532 } text = "TFRKPHN_ahn_lg3_l" font = "hoi_16mbs" format = left maxWidth = 40 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg3_c" position = { x = 146 y = 532 } text = "TFRKPHN_ahn_lg3_c" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg3_m" position = { x = 232 y = 532 } text = "TFRKPHN_ahn_lg3_m" font = "hoi_16mbs" format = left maxWidth = 256 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg4_d" position = { x = 18 y = 550 } text = "TFRKPHN_ahn_lg4_d" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg4_l" position = { x = 104 y = 550 } text = "TFRKPHN_ahn_lg4_l" font = "hoi_16mbs" format = left maxWidth = 40 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg4_c" position = { x = 146 y = 550 } text = "TFRKPHN_ahn_lg4_c" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg4_m" position = { x = 232 y = 550 } text = "TFRKPHN_ahn_lg4_m" font = "hoi_16mbs" format = left maxWidth = 256 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg5_d" position = { x = 18 y = 568 } text = "TFRKPHN_ahn_lg5_d" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg5_l" position = { x = 104 y = 568 } text = "TFRKPHN_ahn_lg5_l" font = "hoi_16mbs" format = left maxWidth = 40 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg5_c" position = { x = 146 y = 568 } text = "TFRKPHN_ahn_lg5_c" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg5_m" position = { x = 232 y = 568 } text = "TFRKPHN_ahn_lg5_m" font = "hoi_16mbs" format = left maxWidth = 256 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg6_d" position = { x = 18 y = 586 } text = "TFRKPHN_ahn_lg6_d" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg6_l" position = { x = 104 y = 586 } text = "TFRKPHN_ahn_lg6_l" font = "hoi_16mbs" format = left maxWidth = 40 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg6_c" position = { x = 146 y = 586 } text = "TFRKPHN_ahn_lg6_c" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg6_m" position = { x = 232 y = 586 } text = "TFRKPHN_ahn_lg6_m" font = "hoi_16mbs" format = left maxWidth = 256 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg7_d" position = { x = 18 y = 604 } text = "TFRKPHN_ahn_lg7_d" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg7_l" position = { x = 104 y = 604 } text = "TFRKPHN_ahn_lg7_l" font = "hoi_16mbs" format = left maxWidth = 40 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg7_c" position = { x = 146 y = 604 } text = "TFRKPHN_ahn_lg7_c" font = "hoi_16mbs" format = left maxWidth = 84 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ahn_lg7_m" position = { x = 232 y = 604 } text = "TFRKPHN_ahn_lg7_m" font = "hoi_16mbs" format = left maxWidth = 256 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
 		}
 	}
 }

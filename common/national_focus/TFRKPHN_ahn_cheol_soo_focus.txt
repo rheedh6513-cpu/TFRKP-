@@ -48,7 +48,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_t02 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			custom_effect_tooltip = TFRKPHN_ahn_urg1_tt hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } TFRKPHN_ahn_urgent1 = yes } }	# ahn_sec
+			custom_effect_tooltip = TFRKPHN_ahn_urg1_tt hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } TFRKPHN_ahn_urgent1 = yes } country_event = { id = tfrkphn.7558 days = 2 } }	# ahn_sec
 			# 절망적인 국군 (ahn_tree2.py)
 			add_political_power = 25
 		}
@@ -93,7 +93,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_t03 focus = TFRKPHN_ahn_cheol_soo_t04 focus = TFRKPHN_ahn_cheol_soo_t05 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			custom_effect_tooltip = TFRKPHN_ahn_t06_tt hidden_effect = { set_country_flag = TFRKPHN_ahn_drift_half set_temp_variable = { ahn_e = 5 } TFRKPHN_ahn_engine = yes }	# ahn_sec
+			custom_effect_tooltip = TFRKPHN_ahn_t06_tt hidden_effect = { set_country_flag = TFRKPHN_ahn_555_open set_country_flag = TFRKPHN_ahn_drift_half set_temp_variable = { ahn_e = 5 } TFRKPHN_ahn_engine = yes }	# ahn_sec
 			# OPEN AI의 자산 (ahn_tree2.py)
 			add_political_power = 25
 		}

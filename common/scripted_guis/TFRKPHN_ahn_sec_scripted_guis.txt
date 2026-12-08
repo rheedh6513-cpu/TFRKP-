@@ -6,11 +6,21 @@ scripted_gui = {
 		properties = {
 			TFRKPHN_ahn_sec_status = { frame = TFRKPHN_ahn_sf }
 			TFRKPHN_ahn_sec_cloudbar = { frame = TFRKPHN_ahn_cbf }
+			TFRKPHN_ahn_sec_k1 = { frame = TFRKPHN_ahn_k1f }
+			TFRKPHN_ahn_sec_k2 = { frame = TFRKPHN_ahn_k2f }
+			TFRKPHN_ahn_sec_k3 = { frame = TFRKPHN_ahn_k3f }
+			TFRKPHN_ahn_sec_k4 = { frame = TFRKPHN_ahn_k4f }
+			TFRKPHN_ahn_sec_k5 = { frame = TFRKPHN_ahn_k5f }
 		}
 		effects = {
-			TFRKPHN_ahn_sec_t1_click = { TFRKPHN_ahn_patch1 = yes }
-			TFRKPHN_ahn_sec_t2_click = { TFRKPHN_ahn_patch2 = yes }
-			TFRKPHN_ahn_sec_t3_click = { TFRKPHN_ahn_patch3 = yes }
+			TFRKPHN_ahn_sec_t1_click = { set_variable = { TFRKPHN_ahn_cd1 = 30 } country_event = { id = tfrkphn.7553 } }
+			TFRKPHN_ahn_sec_t2_click = { set_variable = { TFRKPHN_ahn_cd2 = 30 } country_event = { id = tfrkphn.7554 } }
+			TFRKPHN_ahn_sec_t3_click = { set_variable = { TFRKPHN_ahn_cd3 = 30 } country_event = { id = tfrkphn.7555 } }
+			TFRKPHN_ahn_sec_k1_click = { TFRKPHN_ahn_k1_buy = yes }
+			TFRKPHN_ahn_sec_k2_click = { TFRKPHN_ahn_k2_buy = yes }
+			TFRKPHN_ahn_sec_k3_click = { TFRKPHN_ahn_k3_buy = yes }
+			TFRKPHN_ahn_sec_k4_click = { TFRKPHN_ahn_k4_buy = yes }
+			TFRKPHN_ahn_sec_k5_click = { TFRKPHN_ahn_k5_buy = yes }
 			TFRKPHN_ahn_sec_t4_click = { TFRKPHN_ahn_scan = yes }
 		}
 		triggers = {
@@ -18,6 +28,11 @@ scripted_gui = {
 			TFRKPHN_ahn_sec_t2_click_enabled = { has_political_power > 49.99 check_variable = { TFRKPHN_ahn_cd2 < 0.5 } }
 			TFRKPHN_ahn_sec_t3_click_enabled = { has_political_power > 49.99 check_variable = { TFRKPHN_ahn_cd3 < 0.5 } }
 			TFRKPHN_ahn_sec_t4_click_enabled = { has_political_power > 24.99 check_variable = { TFRKPHN_ahn_cd4 < 0.5 } }
+			TFRKPHN_ahn_sec_k1_click_enabled = { has_country_flag = TFRKPHN_ahn_555_open has_political_power > 99.99 check_variable = { TFRKPHN_ahn_k1f < 1.5 } }
+			TFRKPHN_ahn_sec_k2_click_enabled = { has_country_flag = TFRKPHN_ahn_555_open has_political_power > 99.99 check_variable = { TFRKPHN_ahn_k2f < 1.5 } }
+			TFRKPHN_ahn_sec_k3_click_enabled = { has_country_flag = TFRKPHN_ahn_555_open has_political_power > 99.99 check_variable = { TFRKPHN_ahn_k3f < 1.5 } }
+			TFRKPHN_ahn_sec_k4_click_enabled = { has_country_flag = TFRKPHN_ahn_555_open has_political_power > 99.99 check_variable = { TFRKPHN_ahn_k4f < 1.5 } }
+			TFRKPHN_ahn_sec_k5_click_enabled = { has_country_flag = TFRKPHN_ahn_555_open has_political_power > 99.99 check_variable = { TFRKPHN_ahn_k5f < 1.5 } }
 		}
 	}
 }

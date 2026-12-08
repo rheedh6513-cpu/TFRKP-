@@ -13,7 +13,10 @@ TFRKPHN_ahn_sec_init = {
 	set_variable = { TFRKPHN_ahn_v1 = 70 } set_variable = { TFRKPHN_ahn_v2 = 65 } set_variable = { TFRKPHN_ahn_v3 = 80 }
 	set_variable = { TFRKPHN_ahn_day = 0 } set_variable = { TFRKPHN_ahn_ver = 0 } set_variable = { TFRKPHN_ahn_lastp = -1 } set_variable = { TFRKPHN_ahn_lasts = -1 } set_variable = { TFRKPHN_ahn_wk = 0 } set_variable = { TFRKPHN_ahn_acc = 0 }
 	set_variable = { TFRKPHN_ahn_cd1 = 0 } set_variable = { TFRKPHN_ahn_cd2 = 0 } set_variable = { TFRKPHN_ahn_cd3 = 0 } set_variable = { TFRKPHN_ahn_cd4 = 0 }
+	set_variable = { TFRKPHN_ahn_k1f = 1 } set_variable = { TFRKPHN_ahn_k2f = 1 } set_variable = { TFRKPHN_ahn_k3f = 1 } set_variable = { TFRKPHN_ahn_k4f = 1 } set_variable = { TFRKPHN_ahn_k5f = 1 } set_variable = { TFRKPHN_ahn_n555 = 0 }
 	set_temp_variable = { ahn_lt = 9 } set_temp_variable = { ahn_ln = 0 } TFRKPHN_ahn_log_push = yes
+	country_event = { id = tfrkphn.7556 days = 3 }
+	country_event = { id = tfrkphn.7557 days = 45 }
 	if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ahn_sec_dm } } } add_dynamic_modifier = { modifier = TFRKPHN_ahn_sec_dm } }
 	TFRKPHN_ahn_sec_refresh = yes
 }
@@ -27,6 +30,8 @@ TFRKPHN_ahn_sec_refresh = {
 	if = { limit = { check_variable = { TFRKPHN_ahn_vmax > 69.9 } } set_variable = { TFRKPHN_ahn_sf = 3 } }
 	set_variable = { TFRKPHN_ahn_m1 = TFRKPHN_ahn_v1 } multiply_variable = { TFRKPHN_ahn_m1 = -0.0015 }
 	set_variable = { TFRKPHN_ahn_m2 = TFRKPHN_ahn_v2 } multiply_variable = { TFRKPHN_ahn_m2 = -0.001 }
+	set_temp_variable = { ahn_k = TFRKPHN_ahn_n555 } multiply_temp_variable = { ahn_k = 0.01 } add_to_variable = { TFRKPHN_ahn_m2 = ahn_k }
+	if = { limit = { has_country_flag = TFRKPHN_ahn_g5 } add_to_variable = { TFRKPHN_ahn_m2 = 0.05 } }
 	set_variable = { TFRKPHN_ahn_m3 = TFRKPHN_ahn_v3 } multiply_variable = { TFRKPHN_ahn_m3 = -0.001 }
 	set_variable = { TFRKPHN_ahn_m4 = TFRKPHN_ahn_v3 } multiply_variable = { TFRKPHN_ahn_m4 = -0.002 }
 	set_temp_variable = { ahn_s = party_popularity@market_liberal }
