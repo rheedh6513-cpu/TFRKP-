@@ -185,4 +185,11 @@ TFRKPHN_sim_reform_category = {
 		complete_effect = { }
 		ai_will_do = { factor = 0 }
 	}
+	TFRKPHN_sim_rf11 = {	# 페미니즘 정부: 중점 페미니즘 정부로 열고, 탭의 과제를 모두 마치면 통과 (tools/sim_fem/build.py)
+		icon = GFX_decision_generic_political_discourse
+		visible = { has_completed_focus = TFRKPHN_sim_11 NOT = { has_country_flag = TFRKPHN_sim_fem_passed } }
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_sim_fem_wait_tt always = no } }
+		complete_effect = { }
+		ai_will_do = { factor = 0 }
+	}
 }

@@ -1,0 +1,99 @@
+# [안내] 심상정 정부 페미니즘 정부. tools/sim_fem/build.py 가 만든다.
+TFRKPHN_sim_fem_category = {
+	TFRKPHN_sim_fem_1 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_sim_def_need_seats_tt check_variable = { TFRKPHN_sim_seats > 150.5 } } }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_fem_1_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 3 } add_stability = 0.025 set_country_flag = TFRKPHN_sim_fem_1_done TFRKPHN_sim_fem_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_fem_2 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_fem_2_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 2 } set_temp_variable = { income_var_temp = -10 } add_income_with_inflation = yes set_country_flag = TFRKPHN_sim_fem_2_done TFRKPHN_sim_fem_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_fem_3 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_sim_def_need_seats_tt check_variable = { TFRKPHN_sim_seats > 150.5 } } }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_fem_3_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 2 } set_country_flag = TFRKPHN_sim_fem_3_done TFRKPHN_sim_fem_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_fem_4 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_fem_4_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 2 } add_stability = 0.02 set_country_flag = TFRKPHN_sim_fem_4_done TFRKPHN_sim_fem_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_fem_5 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_fem_5_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 3 } set_temp_variable = { income_var_temp = -10 } add_income_with_inflation = yes set_country_flag = TFRKPHN_sim_fem_5_done TFRKPHN_sim_fem_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_fem_6 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_fem_6_tt
+			hidden_effect = { add_stability = -0.05 set_country_flag = TFRKPHN_sim_fem_6_done TFRKPHN_sim_fem_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_fem_7 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_fem_7_tt
+			hidden_effect = { set_temp_variable = { income_var_temp = -10 } add_income_with_inflation = yes add_to_variable = { TFRKPHN_sim_people = 2.5 } set_country_flag = TFRKPHN_sim_fem_7_done TFRKPHN_sim_fem_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_fem_8 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 75
+		fire_only_once = yes
+		visible = { always = yes }
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_sim_fem_need_all_tt has_country_flag = TFRKPHN_sim_fem_1_done has_country_flag = TFRKPHN_sim_fem_2_done has_country_flag = TFRKPHN_sim_fem_3_done has_country_flag = TFRKPHN_sim_fem_4_done has_country_flag = TFRKPHN_sim_fem_5_done has_country_flag = TFRKPHN_sim_fem_6_done has_country_flag = TFRKPHN_sim_fem_7_done } }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_fem_8_tt
+			hidden_effect = { set_country_flag = TFRKPHN_sim_fem_8_done TFRKPHN_sim_fem_step = yes country_event = { id = tfrkphn.7582 days = 1 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
