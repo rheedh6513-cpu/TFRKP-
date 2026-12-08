@@ -1,0 +1,23 @@
+# [안내] 안철수 루트 「국정 백신 센터」 판의 단추. tools/ahn_sec.py 가 만든다.
+scripted_gui = {
+	TFRKPHN_ahn_sec_gui = {
+		context_type = decision_category
+		window_name = "TFRKPHN_ahn_sec_container"
+		properties = {
+			TFRKPHN_ahn_sec_status = { frame = TFRKPHN_ahn_sf }
+			TFRKPHN_ahn_sec_cloudbar = { frame = TFRKPHN_ahn_cbf }
+		}
+		effects = {
+			TFRKPHN_ahn_sec_t1_click = { TFRKPHN_ahn_patch1 = yes }
+			TFRKPHN_ahn_sec_t2_click = { TFRKPHN_ahn_patch2 = yes }
+			TFRKPHN_ahn_sec_t3_click = { TFRKPHN_ahn_patch3 = yes }
+			TFRKPHN_ahn_sec_t4_click = { TFRKPHN_ahn_scan = yes }
+		}
+		triggers = {
+			TFRKPHN_ahn_sec_t1_click_enabled = { has_political_power > 49.99 check_variable = { TFRKPHN_ahn_cd1 < 0.5 } }
+			TFRKPHN_ahn_sec_t2_click_enabled = { has_political_power > 49.99 check_variable = { TFRKPHN_ahn_cd2 < 0.5 } }
+			TFRKPHN_ahn_sec_t3_click_enabled = { has_political_power > 49.99 check_variable = { TFRKPHN_ahn_cd3 < 0.5 } }
+			TFRKPHN_ahn_sec_t4_click_enabled = { has_political_power > 24.99 check_variable = { TFRKPHN_ahn_cd4 < 0.5 } }
+		}
+	}
+}

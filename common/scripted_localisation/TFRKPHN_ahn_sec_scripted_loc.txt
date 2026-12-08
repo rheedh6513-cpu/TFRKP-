@@ -1,0 +1,489 @@
+# [안내] 안철수 루트 「국정 백신 센터」 글 고르기. tools/ahn_sec.py 가 만든다.
+defined_text = {
+	name = GetAhnSecMsg
+	text = { trigger = { check_variable = { TFRKPHN_ahn_sf = 3 } } localization_key = TFRKPHN_ahn_msg3 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_sf = 2 } } localization_key = TFRKPHN_ahn_msg2 }
+	text = { localization_key = TFRKPHN_ahn_msg1 }
+}
+defined_text = {
+	name = GetAhnSecV1
+	text = { trigger = { check_variable = { TFRKPHN_ahn_v1 > 69.9 } } localization_key = TFRKPHN_ahn_v1_3 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_v1 > 39.9 } } localization_key = TFRKPHN_ahn_v1_2 }
+	text = { localization_key = TFRKPHN_ahn_v1_1 }
+}
+defined_text = {
+	name = GetAhnSecV2
+	text = { trigger = { check_variable = { TFRKPHN_ahn_v2 > 69.9 } } localization_key = TFRKPHN_ahn_v2_3 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_v2 > 39.9 } } localization_key = TFRKPHN_ahn_v2_2 }
+	text = { localization_key = TFRKPHN_ahn_v2_1 }
+}
+defined_text = {
+	name = GetAhnSecV3
+	text = { trigger = { check_variable = { TFRKPHN_ahn_v3 > 69.9 } } localization_key = TFRKPHN_ahn_v3_3 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_v3 > 39.9 } } localization_key = TFRKPHN_ahn_v3_2 }
+	text = { localization_key = TFRKPHN_ahn_v3_1 }
+}
+defined_text = {
+	name = GetAhnSecCd1
+	text = { trigger = { check_variable = { TFRKPHN_ahn_cd1 > 0.5 } } localization_key = TFRKPHN_ahn_cd1_wait }
+	text = { localization_key = TFRKPHN_ahn_cd_ok }
+}
+defined_text = {
+	name = GetAhnSecCd2
+	text = { trigger = { check_variable = { TFRKPHN_ahn_cd2 > 0.5 } } localization_key = TFRKPHN_ahn_cd2_wait }
+	text = { localization_key = TFRKPHN_ahn_cd_ok }
+}
+defined_text = {
+	name = GetAhnSecCd3
+	text = { trigger = { check_variable = { TFRKPHN_ahn_cd3 > 0.5 } } localization_key = TFRKPHN_ahn_cd3_wait }
+	text = { localization_key = TFRKPHN_ahn_cd_ok }
+}
+defined_text = {
+	name = GetAhnSecCd4
+	text = { trigger = { check_variable = { TFRKPHN_ahn_cd4 > 0.5 } } localization_key = TFRKPHN_ahn_cd4_wait }
+	text = { localization_key = TFRKPHN_ahn_cd_ok }
+}
+defined_text = {
+	name = GetAhnSecLastP
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lastp < 0 } } localization_key = TFRKPHN_ahn_none }
+	text = { localization_key = TFRKPHN_ahn_lastp }
+}
+defined_text = {
+	name = GetAhnSecLastS
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lasts < 0 } } localization_key = TFRKPHN_ahn_none }
+	text = { localization_key = TFRKPHN_ahn_lasts }
+}
+defined_text = {
+	name = GetAhnLog1C
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 1 } } localization_key = TFRKPHN_ahn_lc1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 2 } } localization_key = TFRKPHN_ahn_lc2 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 3 } } localization_key = TFRKPHN_ahn_lc3 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 4 } } localization_key = TFRKPHN_ahn_lc4 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 5 } } localization_key = TFRKPHN_ahn_lc5 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 6 } } localization_key = TFRKPHN_ahn_lc6 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 7 } } localization_key = TFRKPHN_ahn_lc7 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 8 } } localization_key = TFRKPHN_ahn_lc8 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 9 } } localization_key = TFRKPHN_ahn_lc9 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 10 } } localization_key = TFRKPHN_ahn_lc10 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 12 } } localization_key = TFRKPHN_ahn_lc12 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 14 } } localization_key = TFRKPHN_ahn_lc14 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 15 } } localization_key = TFRKPHN_ahn_lc15 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 16 } } localization_key = TFRKPHN_ahn_lc16 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 17 } } localization_key = TFRKPHN_ahn_lc17 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}
+defined_text = {
+	name = GetAhnLog1L
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 1 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 2 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 3 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 4 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 5 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 6 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 7 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 8 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 9 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 10 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 12 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 14 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 15 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 16 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 17 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}
+defined_text = {
+	name = GetAhnLog1M
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 1 } } localization_key = TFRKPHN_ahn_lm1_1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 2 } } localization_key = TFRKPHN_ahn_lm2_1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 3 } } localization_key = TFRKPHN_ahn_lm3_1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 4 } } localization_key = TFRKPHN_ahn_lm4_1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 5 } } localization_key = TFRKPHN_ahn_lm5_1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 6 } } localization_key = TFRKPHN_ahn_lm6_1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 7 } } localization_key = TFRKPHN_ahn_lm7_1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 8 } } localization_key = TFRKPHN_ahn_lm8_1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 9 } } localization_key = TFRKPHN_ahn_lm9_1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 10 } } localization_key = TFRKPHN_ahn_lm10_1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 12 } } localization_key = TFRKPHN_ahn_lm12_1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 14 } } localization_key = TFRKPHN_ahn_lm14_1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 15 } } localization_key = TFRKPHN_ahn_lm15_1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 16 } } localization_key = TFRKPHN_ahn_lm16_1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t = 17 } } localization_key = TFRKPHN_ahn_lm17_1 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}
+defined_text = {
+	name = GetAhnLog1D
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg1_t > 0.5 } } localization_key = TFRKPHN_ahn_ld1 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}
+defined_text = {
+	name = GetAhnLog2C
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 1 } } localization_key = TFRKPHN_ahn_lc1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 2 } } localization_key = TFRKPHN_ahn_lc2 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 3 } } localization_key = TFRKPHN_ahn_lc3 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 4 } } localization_key = TFRKPHN_ahn_lc4 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 5 } } localization_key = TFRKPHN_ahn_lc5 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 6 } } localization_key = TFRKPHN_ahn_lc6 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 7 } } localization_key = TFRKPHN_ahn_lc7 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 8 } } localization_key = TFRKPHN_ahn_lc8 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 9 } } localization_key = TFRKPHN_ahn_lc9 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 10 } } localization_key = TFRKPHN_ahn_lc10 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 12 } } localization_key = TFRKPHN_ahn_lc12 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 14 } } localization_key = TFRKPHN_ahn_lc14 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 15 } } localization_key = TFRKPHN_ahn_lc15 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 16 } } localization_key = TFRKPHN_ahn_lc16 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 17 } } localization_key = TFRKPHN_ahn_lc17 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}
+defined_text = {
+	name = GetAhnLog2L
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 1 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 2 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 3 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 4 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 5 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 6 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 7 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 8 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 9 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 10 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 12 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 14 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 15 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 16 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 17 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}
+defined_text = {
+	name = GetAhnLog2M
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 1 } } localization_key = TFRKPHN_ahn_lm1_2 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 2 } } localization_key = TFRKPHN_ahn_lm2_2 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 3 } } localization_key = TFRKPHN_ahn_lm3_2 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 4 } } localization_key = TFRKPHN_ahn_lm4_2 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 5 } } localization_key = TFRKPHN_ahn_lm5_2 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 6 } } localization_key = TFRKPHN_ahn_lm6_2 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 7 } } localization_key = TFRKPHN_ahn_lm7_2 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 8 } } localization_key = TFRKPHN_ahn_lm8_2 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 9 } } localization_key = TFRKPHN_ahn_lm9_2 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 10 } } localization_key = TFRKPHN_ahn_lm10_2 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 12 } } localization_key = TFRKPHN_ahn_lm12_2 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 14 } } localization_key = TFRKPHN_ahn_lm14_2 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 15 } } localization_key = TFRKPHN_ahn_lm15_2 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 16 } } localization_key = TFRKPHN_ahn_lm16_2 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t = 17 } } localization_key = TFRKPHN_ahn_lm17_2 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}
+defined_text = {
+	name = GetAhnLog2D
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg2_t > 0.5 } } localization_key = TFRKPHN_ahn_ld2 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}
+defined_text = {
+	name = GetAhnLog3C
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 1 } } localization_key = TFRKPHN_ahn_lc1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 2 } } localization_key = TFRKPHN_ahn_lc2 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 3 } } localization_key = TFRKPHN_ahn_lc3 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 4 } } localization_key = TFRKPHN_ahn_lc4 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 5 } } localization_key = TFRKPHN_ahn_lc5 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 6 } } localization_key = TFRKPHN_ahn_lc6 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 7 } } localization_key = TFRKPHN_ahn_lc7 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 8 } } localization_key = TFRKPHN_ahn_lc8 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 9 } } localization_key = TFRKPHN_ahn_lc9 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 10 } } localization_key = TFRKPHN_ahn_lc10 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 12 } } localization_key = TFRKPHN_ahn_lc12 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 14 } } localization_key = TFRKPHN_ahn_lc14 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 15 } } localization_key = TFRKPHN_ahn_lc15 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 16 } } localization_key = TFRKPHN_ahn_lc16 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 17 } } localization_key = TFRKPHN_ahn_lc17 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}
+defined_text = {
+	name = GetAhnLog3L
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 1 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 2 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 3 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 4 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 5 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 6 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 7 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 8 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 9 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 10 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 12 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 14 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 15 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 16 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 17 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}
+defined_text = {
+	name = GetAhnLog3M
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 1 } } localization_key = TFRKPHN_ahn_lm1_3 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 2 } } localization_key = TFRKPHN_ahn_lm2_3 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 3 } } localization_key = TFRKPHN_ahn_lm3_3 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 4 } } localization_key = TFRKPHN_ahn_lm4_3 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 5 } } localization_key = TFRKPHN_ahn_lm5_3 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 6 } } localization_key = TFRKPHN_ahn_lm6_3 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 7 } } localization_key = TFRKPHN_ahn_lm7_3 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 8 } } localization_key = TFRKPHN_ahn_lm8_3 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 9 } } localization_key = TFRKPHN_ahn_lm9_3 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 10 } } localization_key = TFRKPHN_ahn_lm10_3 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 12 } } localization_key = TFRKPHN_ahn_lm12_3 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 14 } } localization_key = TFRKPHN_ahn_lm14_3 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 15 } } localization_key = TFRKPHN_ahn_lm15_3 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 16 } } localization_key = TFRKPHN_ahn_lm16_3 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t = 17 } } localization_key = TFRKPHN_ahn_lm17_3 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}
+defined_text = {
+	name = GetAhnLog3D
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg3_t > 0.5 } } localization_key = TFRKPHN_ahn_ld3 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}
+defined_text = {
+	name = GetAhnLog4C
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 1 } } localization_key = TFRKPHN_ahn_lc1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 2 } } localization_key = TFRKPHN_ahn_lc2 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 3 } } localization_key = TFRKPHN_ahn_lc3 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 4 } } localization_key = TFRKPHN_ahn_lc4 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 5 } } localization_key = TFRKPHN_ahn_lc5 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 6 } } localization_key = TFRKPHN_ahn_lc6 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 7 } } localization_key = TFRKPHN_ahn_lc7 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 8 } } localization_key = TFRKPHN_ahn_lc8 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 9 } } localization_key = TFRKPHN_ahn_lc9 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 10 } } localization_key = TFRKPHN_ahn_lc10 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 12 } } localization_key = TFRKPHN_ahn_lc12 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 14 } } localization_key = TFRKPHN_ahn_lc14 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 15 } } localization_key = TFRKPHN_ahn_lc15 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 16 } } localization_key = TFRKPHN_ahn_lc16 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 17 } } localization_key = TFRKPHN_ahn_lc17 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}
+defined_text = {
+	name = GetAhnLog4L
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 1 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 2 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 3 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 4 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 5 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 6 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 7 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 8 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 9 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 10 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 12 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 14 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 15 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 16 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 17 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}
+defined_text = {
+	name = GetAhnLog4M
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 1 } } localization_key = TFRKPHN_ahn_lm1_4 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 2 } } localization_key = TFRKPHN_ahn_lm2_4 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 3 } } localization_key = TFRKPHN_ahn_lm3_4 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 4 } } localization_key = TFRKPHN_ahn_lm4_4 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 5 } } localization_key = TFRKPHN_ahn_lm5_4 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 6 } } localization_key = TFRKPHN_ahn_lm6_4 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 7 } } localization_key = TFRKPHN_ahn_lm7_4 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 8 } } localization_key = TFRKPHN_ahn_lm8_4 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 9 } } localization_key = TFRKPHN_ahn_lm9_4 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 10 } } localization_key = TFRKPHN_ahn_lm10_4 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 12 } } localization_key = TFRKPHN_ahn_lm12_4 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 14 } } localization_key = TFRKPHN_ahn_lm14_4 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 15 } } localization_key = TFRKPHN_ahn_lm15_4 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 16 } } localization_key = TFRKPHN_ahn_lm16_4 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t = 17 } } localization_key = TFRKPHN_ahn_lm17_4 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}
+defined_text = {
+	name = GetAhnLog4D
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg4_t > 0.5 } } localization_key = TFRKPHN_ahn_ld4 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}
+defined_text = {
+	name = GetAhnLog5C
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 1 } } localization_key = TFRKPHN_ahn_lc1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 2 } } localization_key = TFRKPHN_ahn_lc2 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 3 } } localization_key = TFRKPHN_ahn_lc3 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 4 } } localization_key = TFRKPHN_ahn_lc4 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 5 } } localization_key = TFRKPHN_ahn_lc5 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 6 } } localization_key = TFRKPHN_ahn_lc6 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 7 } } localization_key = TFRKPHN_ahn_lc7 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 8 } } localization_key = TFRKPHN_ahn_lc8 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 9 } } localization_key = TFRKPHN_ahn_lc9 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 10 } } localization_key = TFRKPHN_ahn_lc10 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 12 } } localization_key = TFRKPHN_ahn_lc12 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 14 } } localization_key = TFRKPHN_ahn_lc14 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 15 } } localization_key = TFRKPHN_ahn_lc15 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 16 } } localization_key = TFRKPHN_ahn_lc16 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 17 } } localization_key = TFRKPHN_ahn_lc17 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}
+defined_text = {
+	name = GetAhnLog5L
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 1 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 2 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 3 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 4 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 5 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 6 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 7 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 8 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 9 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 10 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 12 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 14 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 15 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 16 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 17 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}
+defined_text = {
+	name = GetAhnLog5M
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 1 } } localization_key = TFRKPHN_ahn_lm1_5 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 2 } } localization_key = TFRKPHN_ahn_lm2_5 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 3 } } localization_key = TFRKPHN_ahn_lm3_5 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 4 } } localization_key = TFRKPHN_ahn_lm4_5 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 5 } } localization_key = TFRKPHN_ahn_lm5_5 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 6 } } localization_key = TFRKPHN_ahn_lm6_5 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 7 } } localization_key = TFRKPHN_ahn_lm7_5 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 8 } } localization_key = TFRKPHN_ahn_lm8_5 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 9 } } localization_key = TFRKPHN_ahn_lm9_5 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 10 } } localization_key = TFRKPHN_ahn_lm10_5 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 12 } } localization_key = TFRKPHN_ahn_lm12_5 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 14 } } localization_key = TFRKPHN_ahn_lm14_5 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 15 } } localization_key = TFRKPHN_ahn_lm15_5 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 16 } } localization_key = TFRKPHN_ahn_lm16_5 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t = 17 } } localization_key = TFRKPHN_ahn_lm17_5 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}
+defined_text = {
+	name = GetAhnLog5D
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg5_t > 0.5 } } localization_key = TFRKPHN_ahn_ld5 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}
+defined_text = {
+	name = GetAhnLog6C
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 1 } } localization_key = TFRKPHN_ahn_lc1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 2 } } localization_key = TFRKPHN_ahn_lc2 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 3 } } localization_key = TFRKPHN_ahn_lc3 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 4 } } localization_key = TFRKPHN_ahn_lc4 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 5 } } localization_key = TFRKPHN_ahn_lc5 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 6 } } localization_key = TFRKPHN_ahn_lc6 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 7 } } localization_key = TFRKPHN_ahn_lc7 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 8 } } localization_key = TFRKPHN_ahn_lc8 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 9 } } localization_key = TFRKPHN_ahn_lc9 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 10 } } localization_key = TFRKPHN_ahn_lc10 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 12 } } localization_key = TFRKPHN_ahn_lc12 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 14 } } localization_key = TFRKPHN_ahn_lc14 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 15 } } localization_key = TFRKPHN_ahn_lc15 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 16 } } localization_key = TFRKPHN_ahn_lc16 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 17 } } localization_key = TFRKPHN_ahn_lc17 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}
+defined_text = {
+	name = GetAhnLog6L
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 1 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 2 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 3 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 4 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 5 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 6 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 7 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 8 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 9 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 10 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 12 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 14 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 15 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 16 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 17 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}
+defined_text = {
+	name = GetAhnLog6M
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 1 } } localization_key = TFRKPHN_ahn_lm1_6 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 2 } } localization_key = TFRKPHN_ahn_lm2_6 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 3 } } localization_key = TFRKPHN_ahn_lm3_6 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 4 } } localization_key = TFRKPHN_ahn_lm4_6 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 5 } } localization_key = TFRKPHN_ahn_lm5_6 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 6 } } localization_key = TFRKPHN_ahn_lm6_6 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 7 } } localization_key = TFRKPHN_ahn_lm7_6 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 8 } } localization_key = TFRKPHN_ahn_lm8_6 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 9 } } localization_key = TFRKPHN_ahn_lm9_6 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 10 } } localization_key = TFRKPHN_ahn_lm10_6 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 12 } } localization_key = TFRKPHN_ahn_lm12_6 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 14 } } localization_key = TFRKPHN_ahn_lm14_6 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 15 } } localization_key = TFRKPHN_ahn_lm15_6 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 16 } } localization_key = TFRKPHN_ahn_lm16_6 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t = 17 } } localization_key = TFRKPHN_ahn_lm17_6 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}
+defined_text = {
+	name = GetAhnLog6D
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg6_t > 0.5 } } localization_key = TFRKPHN_ahn_ld6 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}
+defined_text = {
+	name = GetAhnLog7C
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 1 } } localization_key = TFRKPHN_ahn_lc1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 2 } } localization_key = TFRKPHN_ahn_lc2 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 3 } } localization_key = TFRKPHN_ahn_lc3 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 4 } } localization_key = TFRKPHN_ahn_lc4 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 5 } } localization_key = TFRKPHN_ahn_lc5 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 6 } } localization_key = TFRKPHN_ahn_lc6 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 7 } } localization_key = TFRKPHN_ahn_lc7 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 8 } } localization_key = TFRKPHN_ahn_lc8 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 9 } } localization_key = TFRKPHN_ahn_lc9 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 10 } } localization_key = TFRKPHN_ahn_lc10 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 12 } } localization_key = TFRKPHN_ahn_lc12 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 14 } } localization_key = TFRKPHN_ahn_lc14 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 15 } } localization_key = TFRKPHN_ahn_lc15 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 16 } } localization_key = TFRKPHN_ahn_lc16 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 17 } } localization_key = TFRKPHN_ahn_lc17 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}
+defined_text = {
+	name = GetAhnLog7L
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 1 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 2 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 3 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 4 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 5 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 6 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 7 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 8 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 9 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 10 } } localization_key = TFRKPHN_ahn_ll1 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 12 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 14 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 15 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 16 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 17 } } localization_key = TFRKPHN_ahn_ll0 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}
+defined_text = {
+	name = GetAhnLog7M
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 1 } } localization_key = TFRKPHN_ahn_lm1_7 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 2 } } localization_key = TFRKPHN_ahn_lm2_7 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 3 } } localization_key = TFRKPHN_ahn_lm3_7 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 4 } } localization_key = TFRKPHN_ahn_lm4_7 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 5 } } localization_key = TFRKPHN_ahn_lm5_7 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 6 } } localization_key = TFRKPHN_ahn_lm6_7 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 7 } } localization_key = TFRKPHN_ahn_lm7_7 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 8 } } localization_key = TFRKPHN_ahn_lm8_7 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 9 } } localization_key = TFRKPHN_ahn_lm9_7 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 10 } } localization_key = TFRKPHN_ahn_lm10_7 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 12 } } localization_key = TFRKPHN_ahn_lm12_7 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 14 } } localization_key = TFRKPHN_ahn_lm14_7 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 15 } } localization_key = TFRKPHN_ahn_lm15_7 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 16 } } localization_key = TFRKPHN_ahn_lm16_7 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t = 17 } } localization_key = TFRKPHN_ahn_lm17_7 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}
+defined_text = {
+	name = GetAhnLog7D
+	text = { trigger = { check_variable = { TFRKPHN_ahn_lg7_t > 0.5 } } localization_key = TFRKPHN_ahn_ld7 }
+	text = { localization_key = TFRKPHN_ahn_empty }
+}

@@ -1,0 +1,9 @@
+# [안내] 안철수 루트 「국정 백신 센터」. tools/ahn_sec.py 가 만든다.
+TFRKPHN_ahn_sec_category = {
+	icon = generic_political_actions
+	priority = 232
+	scripted_gui = TFRKPHN_ahn_sec_gui
+	visible_when_empty = yes
+	allowed = { original_tag = KOR }
+	visible = { has_country_flag = TFRKPHN_ahn_sec_open NOT = { has_country_flag = TFRKPHN_ahn_sec_closed } }
+}

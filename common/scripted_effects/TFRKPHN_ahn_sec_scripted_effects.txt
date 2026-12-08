@@ -1,0 +1,136 @@
+# [안내] 안철수 루트 「국정 백신 센터」. tools/ahn_sec.py 가 만든다.
+TFRKPHN_ahn_log_push = {
+	set_variable = { TFRKPHN_ahn_lg7_t = TFRKPHN_ahn_lg6_t } set_variable = { TFRKPHN_ahn_lg7_n = TFRKPHN_ahn_lg6_n } set_variable = { TFRKPHN_ahn_lg7_d = TFRKPHN_ahn_lg6_d }
+	set_variable = { TFRKPHN_ahn_lg6_t = TFRKPHN_ahn_lg5_t } set_variable = { TFRKPHN_ahn_lg6_n = TFRKPHN_ahn_lg5_n } set_variable = { TFRKPHN_ahn_lg6_d = TFRKPHN_ahn_lg5_d }
+	set_variable = { TFRKPHN_ahn_lg5_t = TFRKPHN_ahn_lg4_t } set_variable = { TFRKPHN_ahn_lg5_n = TFRKPHN_ahn_lg4_n } set_variable = { TFRKPHN_ahn_lg5_d = TFRKPHN_ahn_lg4_d }
+	set_variable = { TFRKPHN_ahn_lg4_t = TFRKPHN_ahn_lg3_t } set_variable = { TFRKPHN_ahn_lg4_n = TFRKPHN_ahn_lg3_n } set_variable = { TFRKPHN_ahn_lg4_d = TFRKPHN_ahn_lg3_d }
+	set_variable = { TFRKPHN_ahn_lg3_t = TFRKPHN_ahn_lg2_t } set_variable = { TFRKPHN_ahn_lg3_n = TFRKPHN_ahn_lg2_n } set_variable = { TFRKPHN_ahn_lg3_d = TFRKPHN_ahn_lg2_d }
+	set_variable = { TFRKPHN_ahn_lg2_t = TFRKPHN_ahn_lg1_t } set_variable = { TFRKPHN_ahn_lg2_n = TFRKPHN_ahn_lg1_n } set_variable = { TFRKPHN_ahn_lg2_d = TFRKPHN_ahn_lg1_d }
+	set_variable = { TFRKPHN_ahn_lg1_t = ahn_lt } set_variable = { TFRKPHN_ahn_lg1_n = ahn_ln } set_variable = { TFRKPHN_ahn_lg1_d = TFRKPHN_ahn_day }
+}
+TFRKPHN_ahn_sec_init = {
+	set_country_flag = TFRKPHN_ahn_sec_open
+	set_variable = { TFRKPHN_ahn_v1 = 70 } set_variable = { TFRKPHN_ahn_v2 = 65 } set_variable = { TFRKPHN_ahn_v3 = 80 }
+	set_variable = { TFRKPHN_ahn_day = 0 } set_variable = { TFRKPHN_ahn_ver = 0 } set_variable = { TFRKPHN_ahn_lastp = -1 } set_variable = { TFRKPHN_ahn_lasts = -1 } set_variable = { TFRKPHN_ahn_wk = 0 } set_variable = { TFRKPHN_ahn_acc = 0 }
+	set_variable = { TFRKPHN_ahn_cd1 = 0 } set_variable = { TFRKPHN_ahn_cd2 = 0 } set_variable = { TFRKPHN_ahn_cd3 = 0 } set_variable = { TFRKPHN_ahn_cd4 = 0 }
+	set_temp_variable = { ahn_lt = 9 } set_temp_variable = { ahn_ln = 0 } TFRKPHN_ahn_log_push = yes
+	if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ahn_sec_dm } } } add_dynamic_modifier = { modifier = TFRKPHN_ahn_sec_dm } }
+	TFRKPHN_ahn_sec_refresh = yes
+}
+TFRKPHN_ahn_sec_refresh = {
+	clamp_variable = { var = TFRKPHN_ahn_v1 min = 0 max = 100 } clamp_variable = { var = TFRKPHN_ahn_v2 min = 0 max = 100 } clamp_variable = { var = TFRKPHN_ahn_v3 min = 0 max = 100 }
+	set_variable = { TFRKPHN_ahn_vmax = TFRKPHN_ahn_v1 }
+	if = { limit = { check_variable = { TFRKPHN_ahn_v2 > TFRKPHN_ahn_vmax } } set_variable = { TFRKPHN_ahn_vmax = TFRKPHN_ahn_v2 } }
+	if = { limit = { check_variable = { TFRKPHN_ahn_v3 > TFRKPHN_ahn_vmax } } set_variable = { TFRKPHN_ahn_vmax = TFRKPHN_ahn_v3 } }
+	set_variable = { TFRKPHN_ahn_sf = 1 }
+	if = { limit = { check_variable = { TFRKPHN_ahn_vmax > 39.9 } } set_variable = { TFRKPHN_ahn_sf = 2 } }
+	if = { limit = { check_variable = { TFRKPHN_ahn_vmax > 69.9 } } set_variable = { TFRKPHN_ahn_sf = 3 } }
+	set_variable = { TFRKPHN_ahn_m1 = TFRKPHN_ahn_v1 } multiply_variable = { TFRKPHN_ahn_m1 = -0.0015 }
+	set_variable = { TFRKPHN_ahn_m2 = TFRKPHN_ahn_v2 } multiply_variable = { TFRKPHN_ahn_m2 = -0.001 }
+	set_variable = { TFRKPHN_ahn_m3 = TFRKPHN_ahn_v3 } multiply_variable = { TFRKPHN_ahn_m3 = -0.001 }
+	set_variable = { TFRKPHN_ahn_m4 = TFRKPHN_ahn_v3 } multiply_variable = { TFRKPHN_ahn_m4 = -0.002 }
+	set_temp_variable = { ahn_s = party_popularity@market_liberal }
+	multiply_temp_variable = { ahn_s = 100 }
+	set_variable = { TFRKPHN_ahn_sup = ahn_s } round_variable = TFRKPHN_ahn_sup
+	set_variable = { TFRKPHN_ahn_opp = 100 } subtract_from_variable = { TFRKPHN_ahn_opp = TFRKPHN_ahn_sup } multiply_variable = { TFRKPHN_ahn_opp = 0.62 } round_variable = TFRKPHN_ahn_opp
+	set_variable = { TFRKPHN_ahn_und = 100 } subtract_from_variable = { TFRKPHN_ahn_und = TFRKPHN_ahn_sup } subtract_from_variable = { TFRKPHN_ahn_und = TFRKPHN_ahn_opp }
+	set_variable = { TFRKPHN_ahn_cbf = TFRKPHN_ahn_sup } divide_variable = { TFRKPHN_ahn_cbf = 5 } round_variable = TFRKPHN_ahn_cbf add_to_variable = { TFRKPHN_ahn_cbf = 1 } clamp_variable = { var = TFRKPHN_ahn_cbf min = 1 max = 21 }
+	set_variable = { TFRKPHN_ahn_agop = TFRKPHN_ahn_day } subtract_from_variable = { TFRKPHN_ahn_agop = TFRKPHN_ahn_lastp }
+	set_variable = { TFRKPHN_ahn_agos = TFRKPHN_ahn_day } subtract_from_variable = { TFRKPHN_ahn_agos = TFRKPHN_ahn_lasts }
+}
+TFRKPHN_ahn_sec_daily = {
+	add_to_variable = { TFRKPHN_ahn_day = 1 }
+	if = { limit = { check_variable = { TFRKPHN_ahn_cd1 > 0 } } add_to_variable = { TFRKPHN_ahn_cd1 = -1 } }
+	if = { limit = { check_variable = { TFRKPHN_ahn_cd2 > 0 } } add_to_variable = { TFRKPHN_ahn_cd2 = -1 } }
+	if = { limit = { check_variable = { TFRKPHN_ahn_cd3 > 0 } } add_to_variable = { TFRKPHN_ahn_cd3 = -1 } }
+	if = { limit = { check_variable = { TFRKPHN_ahn_cd4 > 0 } } add_to_variable = { TFRKPHN_ahn_cd4 = -1 } }
+	TFRKPHN_ahn_sec_refresh = yes
+}
+TFRKPHN_ahn_sec_weekly = {
+	set_temp_variable = { ahn_d = 1 }
+	if = { limit = { has_country_flag = TFRKPHN_ahn_drift_half } set_temp_variable = { ahn_d = 0.5 } }
+	if = { limit = { has_country_flag = TFRKPHN_ahn_realtime } set_temp_variable = { ahn_d = 0 } }
+	add_to_variable = { TFRKPHN_ahn_v1 = ahn_d } add_to_variable = { TFRKPHN_ahn_v2 = ahn_d } add_to_variable = { TFRKPHN_ahn_v3 = ahn_d }
+	add_to_variable = { TFRKPHN_ahn_acc = ahn_d } add_to_variable = { TFRKPHN_ahn_wk = 1 }
+	if = { limit = { check_variable = { TFRKPHN_ahn_wk > 3.5 } }
+		set_variable = { TFRKPHN_ahn_wk = 0 }
+		if = { limit = { check_variable = { TFRKPHN_ahn_acc > 0.1 } } set_temp_variable = { ahn_lt = 10 } set_temp_variable = { ahn_ln = TFRKPHN_ahn_acc } TFRKPHN_ahn_log_push = yes }
+		set_variable = { TFRKPHN_ahn_acc = 0 }
+	}
+	TFRKPHN_ahn_sec_refresh = yes
+}
+TFRKPHN_ahn_patch1 = {
+	add_political_power = -50
+	set_temp_variable = { ahn_p = 12 }
+	if = { limit = { has_country_flag = TFRKPHN_ahn_patch_plus } set_temp_variable = { ahn_p = 16 } }
+	subtract_from_variable = { TFRKPHN_ahn_v1 = ahn_p }
+	set_variable = { TFRKPHN_ahn_cd1 = 30 } set_variable = { TFRKPHN_ahn_lastp = TFRKPHN_ahn_day }
+	set_temp_variable = { ahn_lt = 1 } set_temp_variable = { ahn_ln = ahn_p } TFRKPHN_ahn_log_push = yes
+	random_list = {
+		75 = { }
+		13 = { add_to_variable = { TFRKPHN_ahn_v2 = 6 } set_temp_variable = { ahn_lt = 5 } set_temp_variable = { ahn_ln = 6 } TFRKPHN_ahn_log_push = yes }
+		12 = { add_to_variable = { TFRKPHN_ahn_v3 = 6 } set_temp_variable = { ahn_lt = 6 } set_temp_variable = { ahn_ln = 6 } TFRKPHN_ahn_log_push = yes }
+	}
+	TFRKPHN_ahn_sec_refresh = yes
+}
+TFRKPHN_ahn_urgent1 = {
+	subtract_from_variable = { TFRKPHN_ahn_v1 = 15 }
+	set_temp_variable = { ahn_lt = 14 } set_temp_variable = { ahn_ln = 15 } TFRKPHN_ahn_log_push = yes
+	TFRKPHN_ahn_sec_refresh = yes
+}
+TFRKPHN_ahn_patch2 = {
+	add_political_power = -50
+	set_temp_variable = { ahn_p = 12 }
+	if = { limit = { has_country_flag = TFRKPHN_ahn_patch_plus } set_temp_variable = { ahn_p = 16 } }
+	subtract_from_variable = { TFRKPHN_ahn_v2 = ahn_p }
+	set_variable = { TFRKPHN_ahn_cd2 = 30 } set_variable = { TFRKPHN_ahn_lastp = TFRKPHN_ahn_day }
+	set_temp_variable = { ahn_lt = 2 } set_temp_variable = { ahn_ln = ahn_p } TFRKPHN_ahn_log_push = yes
+	random_list = {
+		75 = { }
+		13 = { add_to_variable = { TFRKPHN_ahn_v1 = 6 } set_temp_variable = { ahn_lt = 4 } set_temp_variable = { ahn_ln = 6 } TFRKPHN_ahn_log_push = yes }
+		12 = { add_to_variable = { TFRKPHN_ahn_v3 = 6 } set_temp_variable = { ahn_lt = 6 } set_temp_variable = { ahn_ln = 6 } TFRKPHN_ahn_log_push = yes }
+	}
+	TFRKPHN_ahn_sec_refresh = yes
+}
+TFRKPHN_ahn_urgent2 = {
+	subtract_from_variable = { TFRKPHN_ahn_v2 = 15 }
+	set_temp_variable = { ahn_lt = 15 } set_temp_variable = { ahn_ln = 15 } TFRKPHN_ahn_log_push = yes
+	TFRKPHN_ahn_sec_refresh = yes
+}
+TFRKPHN_ahn_patch3 = {
+	add_political_power = -50
+	set_temp_variable = { ahn_p = 12 }
+	if = { limit = { has_country_flag = TFRKPHN_ahn_patch_plus } set_temp_variable = { ahn_p = 16 } }
+	subtract_from_variable = { TFRKPHN_ahn_v3 = ahn_p }
+	set_variable = { TFRKPHN_ahn_cd3 = 30 } set_variable = { TFRKPHN_ahn_lastp = TFRKPHN_ahn_day }
+	set_temp_variable = { ahn_lt = 3 } set_temp_variable = { ahn_ln = ahn_p } TFRKPHN_ahn_log_push = yes
+	random_list = {
+		75 = { }
+		13 = { add_to_variable = { TFRKPHN_ahn_v1 = 6 } set_temp_variable = { ahn_lt = 4 } set_temp_variable = { ahn_ln = 6 } TFRKPHN_ahn_log_push = yes }
+		12 = { add_to_variable = { TFRKPHN_ahn_v2 = 6 } set_temp_variable = { ahn_lt = 5 } set_temp_variable = { ahn_ln = 6 } TFRKPHN_ahn_log_push = yes }
+	}
+	TFRKPHN_ahn_sec_refresh = yes
+}
+TFRKPHN_ahn_urgent3 = {
+	subtract_from_variable = { TFRKPHN_ahn_v3 = 15 }
+	set_temp_variable = { ahn_lt = 16 } set_temp_variable = { ahn_ln = 15 } TFRKPHN_ahn_log_push = yes
+	TFRKPHN_ahn_sec_refresh = yes
+}
+TFRKPHN_ahn_scan = {
+	add_political_power = -25
+	set_variable = { TFRKPHN_ahn_cd4 = 30 } set_variable = { TFRKPHN_ahn_lasts = TFRKPHN_ahn_day }
+	if = { limit = { check_variable = { TFRKPHN_ahn_v1 = TFRKPHN_ahn_vmax } } add_to_variable = { TFRKPHN_ahn_v1 = -4 } }
+	else_if = { limit = { check_variable = { TFRKPHN_ahn_v2 = TFRKPHN_ahn_vmax } } add_to_variable = { TFRKPHN_ahn_v2 = -4 } }
+	else = { add_to_variable = { TFRKPHN_ahn_v3 = -4 } }
+	set_temp_variable = { ahn_lt = 7 } set_temp_variable = { ahn_ln = 4 } TFRKPHN_ahn_log_push = yes
+	TFRKPHN_ahn_sec_refresh = yes
+}
+TFRKPHN_ahn_engine = {	# temp ahn_e 만큼 버전을 올린다
+	add_to_variable = { TFRKPHN_ahn_ver = ahn_e }
+	set_temp_variable = { ahn_lt = 8 } set_temp_variable = { ahn_ln = TFRKPHN_ahn_ver } TFRKPHN_ahn_log_push = yes
+	TFRKPHN_ahn_sec_refresh = yes
+}
+TFRKPHN_ahn_sec_close = {
+	set_country_flag = TFRKPHN_ahn_sec_closed
+	if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_ahn_sec_dm } } remove_dynamic_modifier = { modifier = TFRKPHN_ahn_sec_dm } }
+}
