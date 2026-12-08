@@ -48,7 +48,7 @@ def i_face(n):
     p = IFACE.get(n)
     if p == 'GFX_TFRKPHN_le_pg2': return 'gfx/leaders/KOR/KOR_han_dong_hoon.png'	# 본편 그림
     return p
-U_FACE = {3: K + 'cho_won_jin_new.png', 15: K + 'kim_jae_won.png'}
+U_FACE = {3: K + 'cho_won_jin_new.png', 15: K + 'kim_jae_won.png', 1: K + 'in_ji_yeon.png', 9: K + 'hong_moon_jong.png'}
 
 def stem(p):
     return os.path.splitext(os.path.basename(p))[0].replace('TFRKPHN_', '')
