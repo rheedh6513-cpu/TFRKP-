@@ -1,0 +1,47 @@
+# [안내] 안철수 루트 정책 사건 (7579, 7580). tools/ahn_pol.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7579
+	title = tfrkphn.7579.t
+	desc = tfrkphn.7579.d
+	picture = GFX_TFRKPHN_ph_7030
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7579.a
+		add_political_power = -25
+		add_stability = 0.02
+		custom_effect_tooltip = tfrkphn.7579.a_tt
+		hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v3 = -3 } TFRKPHN_ahn_sec_refresh = yes } }
+	}
+	option = {
+		name = tfrkphn.7579.b
+		add_political_power = -50
+		add_stability = -0.03
+		set_country_flag = TFRKPHN_ahn_pension_all
+		custom_effect_tooltip = tfrkphn.7579.b_tt
+		hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v2 = -5 } add_to_variable = { TFRKPHN_ahn_v3 = 4 } TFRKPHN_ahn_sec_refresh = yes } }
+	}
+}
+country_event = {
+	id = tfrkphn.7580
+	title = tfrkphn.7580.t
+	desc = tfrkphn.7580.d
+	picture = GFX_TFRKPHN_ph_7030
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7580.a
+		add_political_power = -25
+		add_stability = -0.01
+		add_offsite_building = { type = industrial_complex level = 1 }
+		custom_effect_tooltip = tfrkphn.7580.a_tt
+		hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v3 = -3 } TFRKPHN_ahn_sec_refresh = yes } }
+	}
+	option = {
+		name = tfrkphn.7580.b
+		add_political_power = 25
+		custom_effect_tooltip = tfrkphn.7580.b_tt
+		hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v3 = 2 } TFRKPHN_ahn_sec_refresh = yes } }
+	}
+}

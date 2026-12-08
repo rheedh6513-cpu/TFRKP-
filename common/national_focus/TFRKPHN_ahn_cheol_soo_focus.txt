@@ -319,4 +319,163 @@ focus_tree = {
 			country_event = { id = tfrkphn.7576 days = 1 }	# ahn_y2
 		}	# ahn_y2
 	}	# ahn_y2
+	focus = {	# ahn_pol
+		id = TFRKPHN_ahn_cheol_soo_p0	# ahn_pol
+		icon = GFX_goal_generic_political_reform	# ahn_pol
+		x = 12	# ahn_pol
+		y = 1	# ahn_pol
+		cost = 5	# ahn_pol
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_b01_01 }	# ahn_pol
+		ai_will_do = { factor = 1 }	# ahn_pol
+		completion_reward = {	# ahn_pol
+			add_political_power = 50	# ahn_pol
+			custom_effect_tooltip = TFRKPHN_ahn_p0_tt	# ahn_pol
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v3 = -3 } TFRKPHN_ahn_sec_refresh = yes } }	# ahn_pol
+		}	# ahn_pol
+	}	# ahn_pol
+	focus = {	# ahn_pol
+		id = TFRKPHN_ahn_cheol_soo_p1	# ahn_pol
+		icon = GFX_goal_generic_production	# ahn_pol
+		x = 10	# ahn_pol
+		y = 2	# ahn_pol
+		cost = 5	# ahn_pol
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p0 }	# ahn_pol
+		ai_will_do = { factor = 1 }	# ahn_pol
+		completion_reward = {	# ahn_pol
+			add_offsite_building = { type = industrial_complex level = 1 }	# ahn_pol
+			custom_effect_tooltip = TFRKPHN_ahn_p1_tt	# ahn_pol
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v2 = -2 } TFRKPHN_ahn_sec_refresh = yes } }	# ahn_pol
+		}	# ahn_pol
+	}	# ahn_pol
+	focus = {	# ahn_pol
+		id = TFRKPHN_ahn_cheol_soo_p2	# ahn_pol
+		icon = GFX_goal_generic_scales	# ahn_pol
+		x = 10	# ahn_pol
+		y = 3	# ahn_pol
+		cost = 5	# ahn_pol
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p1 }	# ahn_pol
+		ai_will_do = { factor = 1 }	# ahn_pol
+		completion_reward = {	# ahn_pol
+			add_stability = 0.02	# ahn_pol
+			country_event = { id = tfrkphn.7580 days = 1 }	# ahn_pol
+			custom_effect_tooltip = TFRKPHN_ahn_p2_tt	# ahn_pol
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v3 = -3 } TFRKPHN_ahn_sec_refresh = yes } }	# ahn_pol
+		}	# ahn_pol
+	}	# ahn_pol
+	focus = {	# ahn_pol
+		id = TFRKPHN_ahn_cheol_soo_p3	# ahn_pol
+		icon = GFX_goal_generic_construct_civ_factory	# ahn_pol
+		x = 10	# ahn_pol
+		y = 4	# ahn_pol
+		cost = 5	# ahn_pol
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p2 }	# ahn_pol
+		ai_will_do = { factor = 1 }	# ahn_pol
+		completion_reward = {	# ahn_pol
+			add_offsite_building = { type = industrial_complex level = 1 }	# ahn_pol
+			add_political_power = 25	# ahn_pol
+			custom_effect_tooltip = TFRKPHN_ahn_p3_tt	# ahn_pol
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v2 = -4 } TFRKPHN_ahn_sec_refresh = yes } }	# ahn_pol
+		}	# ahn_pol
+	}	# ahn_pol
+	focus = {	# ahn_pol
+		id = TFRKPHN_ahn_cheol_soo_p4	# ahn_pol
+		icon = GFX_goal_generic_consumer_goods	# ahn_pol
+		x = 12	# ahn_pol
+		y = 2	# ahn_pol
+		cost = 5	# ahn_pol
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p0 }	# ahn_pol
+		ai_will_do = { factor = 1 }	# ahn_pol
+		completion_reward = {	# ahn_pol
+			country_event = { id = tfrkphn.7579 days = 1 }	# ahn_pol
+		}	# ahn_pol
+	}	# ahn_pol
+	focus = {	# ahn_pol
+		id = TFRKPHN_ahn_cheol_soo_p5	# ahn_pol
+		icon = GFX_goal_generic_national_unity	# ahn_pol
+		x = 12	# ahn_pol
+		y = 3	# ahn_pol
+		cost = 5	# ahn_pol
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p4 }	# ahn_pol
+		ai_will_do = { factor = 1 }	# ahn_pol
+		completion_reward = {	# ahn_pol
+			add_stability = 0.03	# ahn_pol
+			custom_effect_tooltip = TFRKPHN_ahn_p5_tt	# ahn_pol
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v3 = -2 } TFRKPHN_ahn_sec_refresh = yes } }	# ahn_pol
+		}	# ahn_pol
+	}	# ahn_pol
+	focus = {	# ahn_pol
+		id = TFRKPHN_ahn_cheol_soo_p6	# ahn_pol
+		icon = GFX_goal_generic_propaganda	# ahn_pol
+		x = 12	# ahn_pol
+		y = 4	# ahn_pol
+		cost = 5	# ahn_pol
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p5 }	# ahn_pol
+		ai_will_do = { factor = 1 }	# ahn_pol
+		completion_reward = {	# ahn_pol
+			add_stability = 0.02	# ahn_pol
+			add_political_power = 25	# ahn_pol
+			custom_effect_tooltip = TFRKPHN_ahn_p6_tt	# ahn_pol
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v2 = -3 } TFRKPHN_ahn_sec_refresh = yes } }	# ahn_pol
+		}	# ahn_pol
+	}	# ahn_pol
+	focus = {	# ahn_pol
+		id = TFRKPHN_ahn_cheol_soo_p7	# ahn_pol
+		icon = GFX_goal_generic_army_doctrines	# ahn_pol
+		x = 14	# ahn_pol
+		y = 2	# ahn_pol
+		cost = 5	# ahn_pol
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p0 }	# ahn_pol
+		ai_will_do = { factor = 1 }	# ahn_pol
+		completion_reward = {	# ahn_pol
+			army_experience = 10	# ahn_pol
+			custom_effect_tooltip = TFRKPHN_ahn_p7_tt	# ahn_pol
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v1 = -4 } TFRKPHN_ahn_sec_refresh = yes } }	# ahn_pol
+		}	# ahn_pol
+	}	# ahn_pol
+	focus = {	# ahn_pol
+		id = TFRKPHN_ahn_cheol_soo_p8	# ahn_pol
+		icon = GFX_goal_generic_police_action	# ahn_pol
+		x = 14	# ahn_pol
+		y = 3	# ahn_pol
+		cost = 5	# ahn_pol
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p7 }	# ahn_pol
+		ai_will_do = { factor = 1 }	# ahn_pol
+		completion_reward = {	# ahn_pol
+			add_stability = 0.02	# ahn_pol
+			custom_effect_tooltip = TFRKPHN_ahn_p8_tt	# ahn_pol
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v1 = -4 } TFRKPHN_ahn_sec_refresh = yes } }	# ahn_pol
+		}	# ahn_pol
+	}	# ahn_pol
+	focus = {	# ahn_pol
+		id = TFRKPHN_ahn_cheol_soo_p9	# ahn_pol
+		icon = GFX_goal_generic_more_war_support	# ahn_pol
+		x = 14	# ahn_pol
+		y = 4	# ahn_pol
+		cost = 5	# ahn_pol
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p8 }	# ahn_pol
+		ai_will_do = { factor = 1 }	# ahn_pol
+		completion_reward = {	# ahn_pol
+			add_war_support = 0.03	# ahn_pol
+			custom_effect_tooltip = TFRKPHN_ahn_p9_tt	# ahn_pol
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v1 = -3 } TFRKPHN_ahn_sec_refresh = yes } }	# ahn_pol
+		}	# ahn_pol
+	}	# ahn_pol
+	focus = {	# ahn_pol
+		id = TFRKPHN_ahn_cheol_soo_p10	# ahn_pol
+		icon = GFX_goal_generic_trade	# ahn_pol
+		x = 12	# ahn_pol
+		y = 5	# ahn_pol
+		cost = 5	# ahn_pol
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p3 }	# ahn_pol
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p6 }	# ahn_pol
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p9 }	# ahn_pol
+		ai_will_do = { factor = 1 }	# ahn_pol
+		completion_reward = {	# ahn_pol
+			add_political_power = 100	# ahn_pol
+			add_stability = 0.03	# ahn_pol
+			set_country_flag = TFRKPHN_ahn_pol_done	# ahn_pol
+			custom_effect_tooltip = TFRKPHN_ahn_p10_tt	# ahn_pol
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v1 = -3 } add_to_variable = { TFRKPHN_ahn_v2 = -3 } add_to_variable = { TFRKPHN_ahn_v3 = -3 } TFRKPHN_ahn_sec_refresh = yes } }	# ahn_pol
+		}	# ahn_pol
+	}	# ahn_pol
 }
