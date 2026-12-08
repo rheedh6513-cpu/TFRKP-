@@ -102,9 +102,11 @@ def decisions():
        'TFRKPHN_sim_fem_step = {\n\tadd_to_variable = { TFRKPHN_sim_fem_n = 1 }\n'
        '\tclamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 }\n\tclamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 }\n\tTFRKPHN_sim_seats_calc = yes\n'
        '\tif = { limit = { has_country_flag = TFRKPHN_sim_fem_8_done }\n'
-       '\t\tcustom_effect_tooltip = TFRKPHN_sim_rock_up_tt\n\t\tTFRKPHN_sim_rf_pace = yes\n\t\tset_country_flag = TFRKPHN_sim_fem_passed\n'
-       '\t\tclr_country_flag = TFRKPHN_sim_rf_running\n\t\tadd_to_variable = { TFRKPHN_sim_rock = 1 }\n\t\tclamp_variable = { var = TFRKPHN_sim_rock min = 0 max = 10 }\n'
-       '\t\tset_variable = { TFRKPHN_sim_rock_f = TFRKPHN_sim_rock }\n\t\tadd_to_variable = { TFRKPHN_sim_rock_f = 1 }\n\t}\n}\n')
+       '\t\tcustom_effect_tooltip = TFRKPHN_sim_rock_half_tt\n\t\tTFRKPHN_sim_rf_pace = yes\n\t\tset_country_flag = TFRKPHN_sim_fem_passed\n'
+       '\t\tclr_country_flag = TFRKPHN_sim_rf_running\n\t\tadd_to_variable = { TFRKPHN_sim_rock = 0.5 }\t# 반 칸 (사용자 2026-12-08 19시 51분, 학벌사회 철폐와 둘이 합쳐 한 칸)\n\t\tclamp_variable = { var = TFRKPHN_sim_rock min = 0 max = 10 }\n'
+       '\t\tTFRKPHN_sim_rock_frame = yes\n\t}\n}\n'
+       '# 바위 그림 칸: 반 칸은 아래 칸으로 보인다 (rock 3.5 -> 4번째 그림 = rock 3). 매일 TFRKPHN_sim_seats_calc 에서도 다시 맞춘다.\n'
+       'TFRKPHN_sim_rock_frame = {\n\tset_variable = { TFRKPHN_sim_rock_f = TFRKPHN_sim_rock }\n\tadd_to_variable = { TFRKPHN_sim_rock_f = 0.6 }\n\tround_variable = TFRKPHN_sim_rock_f\n}\n')
 
 # ---------- 사건 ----------
 def events():
@@ -160,6 +162,7 @@ def loc():
          ' TFRKPHN_sim_rf11:0 "페미니즘 정부"',
          ' TFRKPHN_sim_rf11_desc:0 "여성에 대한 차별을 법과 제도에서 하나씩 지웁니다. 중점 §Y페미니즘 정부§!로 엽니다."',
          f' TFRKPHN_sim_fem_wait_tt:0 "결정 탭 §Y페미니즘 정부§!의 과제를 모두 마치면 통과합니다. (지금 §Y[?TFRKPHN_sim_fem_n|0]§! / {N_ALL})"',
+         ' TFRKPHN_sim_rock_half_tt:0 "법안이 국회를 통과합니다. §Y시지프스의 바위§!가 반 칸 굴러 올라갑니다. (§Y학벌사회 철폐§!와 §Y페미니즘 정부§!는 둘이 합쳐 한 칸)"',
          ' TFRKPHN_sim_fem_need_all_tt:0 "앞의 일곱 과제를 모두 마쳤습니다."',
          ' TFRKPHN_sim_fem_category:0 "페미니즘 정부"',
          f' TFRKPHN_sim_fem_category_desc:0 "차별은 빼고 평등은 더합니다. 일곱 과제를 마친 뒤 §Y여성이 당당한 나라§!를 고르면 개혁 §Y페미니즘 정부§!가 통과합니다. (지금 §Y[?TFRKPHN_sim_fem_n|0]§! / {N_ALL})\\n민중 지지도 §Y[?TFRKPHN_sim_people|0]§!   확보 의석 §Y[?TFRKPHN_sim_seats|0]§!"',

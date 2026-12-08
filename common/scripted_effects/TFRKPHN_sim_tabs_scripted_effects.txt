@@ -8,6 +8,7 @@ TFRKPHN_sim_rf_pace = {
 	custom_effect_tooltip = TFRKPHN_sim_pace_tt
 }
 TFRKPHN_sim_seats_calc = {
+	if = { limit = { has_variable = TFRKPHN_sim_rock } TFRKPHN_sim_rock_frame = yes }	# 바위 반 칸 (2026-12-08)
 	if = { limit = { NOT = { has_variable = KOR_NatAsm_JP_seats } } set_variable = { KOR_NatAsm_JP_seats = 0 } }
 	if = { limit = { NOT = { has_variable = KOR_NatAsm_DP_seats } } set_variable = { KOR_NatAsm_DP_seats = 0 } }
 	set_temp_variable = { TFRKPHN_sim_t = KOR_NatAsm_DP_seats }

@@ -5,13 +5,18 @@ TFRKPHN_sim_fem_step = {
 	clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 }
 	TFRKPHN_sim_seats_calc = yes
 	if = { limit = { has_country_flag = TFRKPHN_sim_fem_8_done }
-		custom_effect_tooltip = TFRKPHN_sim_rock_up_tt
+		custom_effect_tooltip = TFRKPHN_sim_rock_half_tt
 		TFRKPHN_sim_rf_pace = yes
 		set_country_flag = TFRKPHN_sim_fem_passed
 		clr_country_flag = TFRKPHN_sim_rf_running
-		add_to_variable = { TFRKPHN_sim_rock = 1 }
+		add_to_variable = { TFRKPHN_sim_rock = 0.5 }	# 반 칸 (사용자 2026-12-08 19시 51분, 학벌사회 철폐와 둘이 합쳐 한 칸)
 		clamp_variable = { var = TFRKPHN_sim_rock min = 0 max = 10 }
-		set_variable = { TFRKPHN_sim_rock_f = TFRKPHN_sim_rock }
-		add_to_variable = { TFRKPHN_sim_rock_f = 1 }
+		TFRKPHN_sim_rock_frame = yes
 	}
+}
+# 바위 그림 칸: 반 칸은 아래 칸으로 보인다 (rock 3.5 -> 4번째 그림 = rock 3). 매일 TFRKPHN_sim_seats_calc 에서도 다시 맞춘다.
+TFRKPHN_sim_rock_frame = {
+	set_variable = { TFRKPHN_sim_rock_f = TFRKPHN_sim_rock }
+	add_to_variable = { TFRKPHN_sim_rock_f = 0.6 }
+	round_variable = TFRKPHN_sim_rock_f
 }
