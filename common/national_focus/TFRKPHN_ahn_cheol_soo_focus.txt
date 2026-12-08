@@ -21,6 +21,7 @@ focus_tree = {
 		completion_reward = {
 			add_political_power = 50
 			add_stability = 0.03
+			country_event = { id = tfrkphn.7560 days = 3 }	# ahn_y1
 		}
 	}
 
@@ -130,4 +131,37 @@ focus_tree = {
 			TFRKPHN_pdto_sure = yes	# PDTO 확정 가입 (gaw_sure.py 자리: 임시)
 		}
 	}
+
+	focus = {	# ahn_y1
+		id = TFRKPHN_ahn_cheol_soo_y1a	# ahn_y1 연합 계통 첫 칸
+		icon = GFX_goal_generic_political_pressure	# ahn_y1
+		x = 0	# ahn_y1
+		y = 1	# ahn_y1
+		cost = 5	# ahn_y1
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_b01_01 }	# ahn_y1
+		mutually_exclusive = { focus = TFRKPHN_ahn_cheol_soo_y1b }	# ahn_y1
+		available = { has_country_flag = TFRKPHN_ahn_line_coal }	# ahn_y1
+		ai_will_do = { factor = 1 }	# ahn_y1
+		completion_reward = {	# ahn_y1
+			add_political_power = 50	# ahn_y1
+			custom_effect_tooltip = TFRKPHN_ahn_y1a_tt	# ahn_y1
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_net = 5 } add_to_variable = { TFRKPHN_ahn_v3 = -5 } TFRKPHN_ahn_sec_refresh = yes } country_event = { id = tfrkphn.7561 days = 1 } }	# ahn_y1
+		}	# ahn_y1
+	}	# ahn_y1
+	focus = {	# ahn_y1
+		id = TFRKPHN_ahn_cheol_soo_y1b	# ahn_y1 통합 계통 첫 칸
+		icon = GFX_goal_generic_political_pressure	# ahn_y1
+		x = 8	# ahn_y1
+		y = 1	# ahn_y1
+		cost = 5	# ahn_y1
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_b01_01 }	# ahn_y1
+		mutually_exclusive = { focus = TFRKPHN_ahn_cheol_soo_y1a }	# ahn_y1
+		available = { has_country_flag = TFRKPHN_ahn_line_unity }	# ahn_y1
+		ai_will_do = { factor = 1 }	# ahn_y1
+		completion_reward = {	# ahn_y1
+			add_stability = 0.03	# ahn_y1
+			custom_effect_tooltip = TFRKPHN_ahn_y1b_tt	# ahn_y1
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_net = -5 } add_to_variable = { TFRKPHN_ahn_v3 = -8 } TFRKPHN_ahn_sec_refresh = yes } country_event = { id = tfrkphn.7562 days = 1 } }	# ahn_y1
+		}	# ahn_y1
+	}	# ahn_y1
 }

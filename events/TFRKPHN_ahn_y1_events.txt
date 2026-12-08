@@ -1,0 +1,55 @@
+add_namespace = tfrkphn
+# [안내] 안철수 루트 1년차 (7560~7563). tools/ahn_y1.py 가 만든다.
+country_event = {
+	id = tfrkphn.7560
+	title = tfrkphn.7560.t
+	desc = tfrkphn.7560.d
+	picture = GFX_TFRKPHN_ph_7030
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7560.a
+		custom_effect_tooltip = tfrkphn.7560.a_tt
+		hidden_effect = {
+			set_country_flag = TFRKPHN_ahn_line_coal
+			if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_net = 10 } TFRKPHN_ahn_sec_refresh = yes }
+		}
+		ai_will_do = { factor = 1 }
+	}
+	option = {
+		name = tfrkphn.7560.b
+		custom_effect_tooltip = tfrkphn.7560.b_tt
+		hidden_effect = {
+			set_country_flag = TFRKPHN_ahn_line_unity
+			if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_net = -15 } add_to_variable = { TFRKPHN_ahn_v3 = -10 } TFRKPHN_ahn_sec_refresh = yes }
+		}
+		ai_will_do = { factor = 1 }
+	}
+}
+country_event = {
+	id = tfrkphn.7561
+	title = tfrkphn.7561.t
+	desc = tfrkphn.7561.d
+	picture = GFX_TFRKPHN_ph_7030
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = tfrkphn.7561.a }
+}
+country_event = {
+	id = tfrkphn.7562
+	title = tfrkphn.7562.t
+	desc = tfrkphn.7562.d
+	picture = GFX_TFRKPHN_ph_7030
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = tfrkphn.7562.a }
+}
+country_event = {
+	id = tfrkphn.7563
+	title = tfrkphn.7563.t
+	desc = tfrkphn.7563.d
+	picture = GFX_TFRKPHN_ph_7030
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = tfrkphn.7563.a }
+}

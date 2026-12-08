@@ -17,6 +17,9 @@ TFRKPHN_ahn_sec_init = {
 	set_temp_variable = { ahn_lt = 9 } set_temp_variable = { ahn_ln = 0 } TFRKPHN_ahn_log_push = yes
 	country_event = { id = tfrkphn.7556 days = 3 }
 	country_event = { id = tfrkphn.7557 days = 45 }
+	country_event = { id = tfrkphn.7563 days = 300 }	# ahn_y1
+	if = { limit = { has_country_flag = TFRKPHN_ahn_line_coal } add_to_variable = { TFRKPHN_ahn_net = 10 } }	# ahn_y1
+	if = { limit = { has_country_flag = TFRKPHN_ahn_line_unity } add_to_variable = { TFRKPHN_ahn_net = -15 } add_to_variable = { TFRKPHN_ahn_v3 = -10 } }	# ahn_y1
 	if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ahn_sec_dm } } } add_dynamic_modifier = { modifier = TFRKPHN_ahn_sec_dm } }
 	TFRKPHN_ahn_sec_refresh = yes
 }
