@@ -1,4 +1,4 @@
-# [안내] 정진석 권한대행 (이인제 과로사 뒤). lij_build.py가 만든다.
+# [안내] 정진석 권한대행 (이인제 과로사 뒤). lij_build.py가 만든다. 배드 엔딩 중점 둘: 국가장, 멈춘 일정표 (사용자 2026-12-08 "건강악화로 사망하면 베드엔딩으로 엔딩 중점 2개만").
 focus_tree = {
 	id = TFRKPHN_chung_acting_tree
 	country = { factor = 0 }
@@ -14,6 +14,19 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.05
 			add_political_power = 50
+		}
+	}
+	focus = {
+		id = TFRKPHN_chung_acting_02
+		icon = GFX_goal_generic_dangerous_deal
+		x = 5
+		y = 1
+		cost = 10
+		prerequisite = { focus = TFRKPHN_chung_acting_01 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_chung_acting_02_tt
+			country_event = { id = tfrkphn.7552 }
 		}
 	}
 }
