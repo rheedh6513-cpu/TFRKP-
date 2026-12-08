@@ -146,5 +146,22 @@ def loc():
     for k, v in L.items(): out.append(f' {k}:0 "{v.replace(chr(34), chr(92) + chr(34)).replace(chr(10), chr(92) + "n")}"')
     wr('localisation/korean/TFRKPHN_ahn_pol_l_korean.yml', '\n'.join(out) + '\n', bom=True)
 
+# 중점 기간 (사용자 2026-12-08 19시 27분 "3년 반으로 늘려"): 한 판에 찍는 27개가 합쳐 약 3년 반.
+#  대부분 cost 7 (49일), 아래 셋은 cost 5 (35일) -> 24 x 49 + 3 x 35 = 1281일.
+#  ahn_y1.py, ahn_y2.py 를 다시 돌리면 그 중점들이 cost 5 로 돌아가므로, 이 도구를 마지막에 다시 돌릴 것.
+COST_DEFAULT = 7
+COST5 = {'b01_01', 't02', 'f2'}
+def cost_pass():
+    p = 'common/national_focus/TFRKPHN_ahn_cheol_soo_focus.txt'
+    lines = open(R + p, encoding='utf-8').read().split('\n'); cur = None; n = 0
+    for i, l in enumerate(lines):
+        m = re.search(r'id = TFRKPHN_ahn_cheol_soo_(\w+)', l)
+        if m: cur = m.group(1)
+        m = re.match(r'(\s*cost = )[\d.]+(.*)$', l)
+        if m and cur:
+            lines[i] = m.group(1) + str(5 if cur in COST5 else COST_DEFAULT) + m.group(2); n += 1; cur = None
+    open(R + p, 'w', encoding='utf-8', newline='\n').write('\n'.join(lines))
+    return n
+
 if __name__ == '__main__':
-    tdesc(); focus_patch(); events(); loc(); print('ok')
+    tdesc(); focus_patch(); events(); loc(); print('ok', cost_pass())

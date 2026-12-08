@@ -48,7 +48,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 2
 		y = 2
-		cost = 5
+		cost = 7
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_t02 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -63,7 +63,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 4
 		y = 2
-		cost = 5
+		cost = 7
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_t02 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -78,7 +78,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 6
 		y = 2
-		cost = 5
+		cost = 7
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_t02 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -93,7 +93,7 @@ focus_tree = {
 		icon = GFX_focus_TFRKPHN_ahn_t06
 		x = 3
 		y = 3
-		cost = 5
+		cost = 7
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_t03 focus = TFRKPHN_ahn_cheol_soo_t04 focus = TFRKPHN_ahn_cheol_soo_t05 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -108,7 +108,7 @@ focus_tree = {
 		icon = GFX_focus_TFRKPHN_ahn_t07
 		x = 5
 		y = 3
-		cost = 5
+		cost = 7
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_t03 focus = TFRKPHN_ahn_cheol_soo_t04 focus = TFRKPHN_ahn_cheol_soo_t05 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -123,7 +123,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 4
 		y = 4
-		cost = 5
+		cost = 7
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_t06 }
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_t07 }
 		ai_will_do = { factor = 1 }
@@ -139,7 +139,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure	# ahn_y1
 		x = 0	# ahn_y1
 		y = 1	# ahn_y1
-		cost = 5	# ahn_y1
+		cost = 7	# ahn_y1
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_b01_01 }	# ahn_y1
 		mutually_exclusive = { focus = TFRKPHN_ahn_cheol_soo_y1b }	# ahn_y1
 		available = { has_country_flag = TFRKPHN_ahn_line_coal }	# ahn_y1
@@ -155,7 +155,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure	# ahn_y1
 		x = 8	# ahn_y1
 		y = 1	# ahn_y1
-		cost = 5	# ahn_y1
+		cost = 7	# ahn_y1
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_b01_01 }	# ahn_y1
 		mutually_exclusive = { focus = TFRKPHN_ahn_cheol_soo_y1a }	# ahn_y1
 		available = { has_country_flag = TFRKPHN_ahn_line_unity }	# ahn_y1
@@ -171,7 +171,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure	# ahn_y2
 		x = 0	# ahn_y2
 		y = 2	# ahn_y2
-		cost = 5	# ahn_y2
+		cost = 7	# ahn_y2
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_y1a }	# ahn_y2
 		available = { has_country_flag = TFRKPHN_ahn_line_coal check_variable = { TFRKPHN_ahn_year > 1.5 } }	# ahn_y2
 		ai_will_do = { factor = 1 }	# ahn_y2
@@ -185,7 +185,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_reform	# ahn_y2
 		x = 0	# ahn_y2
 		y = 3	# ahn_y2
-		cost = 5	# ahn_y2
+		cost = 7	# ahn_y2
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_c2 }	# ahn_y2
 		available = { has_country_flag = TFRKPHN_ahn_line_coal check_variable = { TFRKPHN_ahn_year > 2.5 } }	# ahn_y2
 		ai_will_do = { factor = 1 }	# ahn_y2
@@ -198,7 +198,7 @@ focus_tree = {
 		icon = GFX_goal_generic_handshake	# ahn_y2
 		x = 0	# ahn_y2
 		y = 4	# ahn_y2
-		cost = 5	# ahn_y2
+		cost = 7	# ahn_y2
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_c3 }	# ahn_y2
 		available = { has_country_flag = TFRKPHN_ahn_line_coal check_variable = { TFRKPHN_ahn_year > 3.5 } }	# ahn_y2
 		ai_will_do = { factor = 1 }	# ahn_y2
@@ -211,7 +211,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure	# ahn_y2
 		x = 8	# ahn_y2
 		y = 2	# ahn_y2
-		cost = 5	# ahn_y2
+		cost = 7	# ahn_y2
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_y1b }	# ahn_y2
 		available = { has_country_flag = TFRKPHN_ahn_line_unity check_variable = { TFRKPHN_ahn_year > 1.5 } }	# ahn_y2
 		ai_will_do = { factor = 1 }	# ahn_y2
@@ -225,7 +225,7 @@ focus_tree = {
 		icon = GFX_goal_generic_production	# ahn_y2
 		x = 8	# ahn_y2
 		y = 3	# ahn_y2
-		cost = 5	# ahn_y2
+		cost = 7	# ahn_y2
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_u2 }	# ahn_y2
 		available = { has_country_flag = TFRKPHN_ahn_line_unity check_variable = { TFRKPHN_ahn_year > 2.5 } }	# ahn_y2
 		ai_will_do = { factor = 1 }	# ahn_y2
@@ -239,7 +239,7 @@ focus_tree = {
 		icon = GFX_goal_generic_scales	# ahn_y2
 		x = 8	# ahn_y2
 		y = 4	# ahn_y2
-		cost = 5	# ahn_y2
+		cost = 7	# ahn_y2
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_u3 }	# ahn_y2
 		available = { has_country_flag = TFRKPHN_ahn_line_unity check_variable = { TFRKPHN_ahn_year > 3.5 } }	# ahn_y2
 		ai_will_do = { factor = 1 }	# ahn_y2
@@ -253,7 +253,7 @@ focus_tree = {
 		icon = GFX_goal_generic_scientific_exchange	# ahn_y2
 		x = 2	# ahn_y2
 		y = 5	# ahn_y2
-		cost = 5	# ahn_y2
+		cost = 7	# ahn_y2
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_t08 }	# ahn_y2
 		available = { check_variable = { TFRKPHN_ahn_year > 1.5 } }	# ahn_y2
 		ai_will_do = { factor = 1 }	# ahn_y2
@@ -266,7 +266,7 @@ focus_tree = {
 		icon = GFX_goal_generic_major_alliance	# ahn_y2
 		x = 6	# ahn_y2
 		y = 5	# ahn_y2
-		cost = 5	# ahn_y2
+		cost = 7	# ahn_y2
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_t08 }	# ahn_y2
 		available = {  }	# ahn_y2
 		ai_will_do = { factor = 1 }	# ahn_y2
@@ -280,7 +280,7 @@ focus_tree = {
 		icon = GFX_goal_generic_national_unity	# ahn_y2
 		x = 4	# ahn_y2
 		y = 6	# ahn_y2
-		cost = 5	# ahn_y2
+		cost = 7	# ahn_y2
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_c4 focus = TFRKPHN_ahn_cheol_soo_u4 }	# ahn_y2
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_e1 }	# ahn_y2
 		available = { check_variable = { TFRKPHN_ahn_year > 3.5 } }	# ahn_y2
@@ -324,7 +324,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_reform	# ahn_pol
 		x = 12	# ahn_pol
 		y = 1	# ahn_pol
-		cost = 5	# ahn_pol
+		cost = 7	# ahn_pol
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_b01_01 }	# ahn_pol
 		ai_will_do = { factor = 1 }	# ahn_pol
 		completion_reward = {	# ahn_pol
@@ -338,7 +338,7 @@ focus_tree = {
 		icon = GFX_goal_generic_production	# ahn_pol
 		x = 10	# ahn_pol
 		y = 2	# ahn_pol
-		cost = 5	# ahn_pol
+		cost = 7	# ahn_pol
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p0 }	# ahn_pol
 		ai_will_do = { factor = 1 }	# ahn_pol
 		completion_reward = {	# ahn_pol
@@ -352,7 +352,7 @@ focus_tree = {
 		icon = GFX_goal_generic_scales	# ahn_pol
 		x = 10	# ahn_pol
 		y = 3	# ahn_pol
-		cost = 5	# ahn_pol
+		cost = 7	# ahn_pol
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p1 }	# ahn_pol
 		ai_will_do = { factor = 1 }	# ahn_pol
 		completion_reward = {	# ahn_pol
@@ -367,7 +367,7 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_civ_factory	# ahn_pol
 		x = 10	# ahn_pol
 		y = 4	# ahn_pol
-		cost = 5	# ahn_pol
+		cost = 7	# ahn_pol
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p2 }	# ahn_pol
 		ai_will_do = { factor = 1 }	# ahn_pol
 		completion_reward = {	# ahn_pol
@@ -382,7 +382,7 @@ focus_tree = {
 		icon = GFX_goal_generic_consumer_goods	# ahn_pol
 		x = 12	# ahn_pol
 		y = 2	# ahn_pol
-		cost = 5	# ahn_pol
+		cost = 7	# ahn_pol
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p0 }	# ahn_pol
 		ai_will_do = { factor = 1 }	# ahn_pol
 		completion_reward = {	# ahn_pol
@@ -394,7 +394,7 @@ focus_tree = {
 		icon = GFX_goal_generic_national_unity	# ahn_pol
 		x = 12	# ahn_pol
 		y = 3	# ahn_pol
-		cost = 5	# ahn_pol
+		cost = 7	# ahn_pol
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p4 }	# ahn_pol
 		ai_will_do = { factor = 1 }	# ahn_pol
 		completion_reward = {	# ahn_pol
@@ -408,7 +408,7 @@ focus_tree = {
 		icon = GFX_goal_generic_propaganda	# ahn_pol
 		x = 12	# ahn_pol
 		y = 4	# ahn_pol
-		cost = 5	# ahn_pol
+		cost = 7	# ahn_pol
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p5 }	# ahn_pol
 		ai_will_do = { factor = 1 }	# ahn_pol
 		completion_reward = {	# ahn_pol
@@ -423,7 +423,7 @@ focus_tree = {
 		icon = GFX_goal_generic_army_doctrines	# ahn_pol
 		x = 14	# ahn_pol
 		y = 2	# ahn_pol
-		cost = 5	# ahn_pol
+		cost = 7	# ahn_pol
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p0 }	# ahn_pol
 		ai_will_do = { factor = 1 }	# ahn_pol
 		completion_reward = {	# ahn_pol
@@ -437,7 +437,7 @@ focus_tree = {
 		icon = GFX_goal_generic_police_action	# ahn_pol
 		x = 14	# ahn_pol
 		y = 3	# ahn_pol
-		cost = 5	# ahn_pol
+		cost = 7	# ahn_pol
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p7 }	# ahn_pol
 		ai_will_do = { factor = 1 }	# ahn_pol
 		completion_reward = {	# ahn_pol
@@ -451,7 +451,7 @@ focus_tree = {
 		icon = GFX_goal_generic_more_war_support	# ahn_pol
 		x = 14	# ahn_pol
 		y = 4	# ahn_pol
-		cost = 5	# ahn_pol
+		cost = 7	# ahn_pol
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p8 }	# ahn_pol
 		ai_will_do = { factor = 1 }	# ahn_pol
 		completion_reward = {	# ahn_pol
@@ -465,7 +465,7 @@ focus_tree = {
 		icon = GFX_goal_generic_trade	# ahn_pol
 		x = 12	# ahn_pol
 		y = 5	# ahn_pol
-		cost = 5	# ahn_pol
+		cost = 7	# ahn_pol
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p3 }	# ahn_pol
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p6 }	# ahn_pol
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p9 }	# ahn_pol
