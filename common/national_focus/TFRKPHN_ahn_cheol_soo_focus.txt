@@ -278,11 +278,17 @@ focus_tree = {
 	focus = {	# ahn_y2
 		id = TFRKPHN_ahn_cheol_soo_f1	# ahn_y2
 		icon = GFX_goal_generic_national_unity	# ahn_y2
-		x = 4	# ahn_y2
-		y = 6	# ahn_y2
+		x = 9	# ahn_y2
+		y = 7	# ahn_y2
 		cost = 5	# ahn_y2
-		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_c4 focus = TFRKPHN_ahn_cheol_soo_u4 }	# ahn_y2
-		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_e1 }	# ahn_y2
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_c4 focus = TFRKPHN_ahn_cheol_soo_u4 }	# ahn_pol
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_q8 }	# ahn_pol
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_e2 }	# ahn_pol
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_q9 }	# ahn_pol
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p10 }	# ahn_pol
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_q10 }	# ahn_pol
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_q3 }	# ahn_pol
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_q7 }	# ahn_pol
 		available = { check_variable = { TFRKPHN_ahn_year > 3.5 } }	# ahn_y2
 		ai_will_do = { factor = 1 }	# ahn_y2
 		completion_reward = {	# ahn_y2
@@ -309,8 +315,8 @@ focus_tree = {
 	focus = {	# ahn_y2
 		id = TFRKPHN_ahn_cheol_soo_f2	# ahn_y2
 		icon = GFX_goal_support_democracy	# ahn_y2
-		x = 4	# ahn_y2
-		y = 7	# ahn_y2
+		x = 9	# ahn_y2
+		y = 8	# ahn_y2
 		cost = 5	# ahn_y2
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_f1 }	# ahn_y2
 		available = { check_variable = { TFRKPHN_ahn_year > 4.5 } }	# ahn_y2

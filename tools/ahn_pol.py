@@ -192,5 +192,30 @@ def cost_pass():
     open(R + p, 'w', encoding='utf-8', newline='\n').write('\n'.join(lines))
     return n
 
+# 총선으로 모으기 (사용자 2026-12-08 19시 30분 "저 중점이 모두 하나의 2028총선으로 이어지게"):
+#  갈래마다 끝 중점을 모두 마쳐야 f1 「2028 총선」이 열린다 (선행 조건 블록 하나에 하나씩 = 모두 필요).
+#  연합/통합 계통 끝(c4, u4)만 둘 중 하나. f1, f2 를 가운데 아래로 옮긴다.
+F1_PRE = ['c4 ' + F + 'u4', 'q8', 'e2', 'q9', 'p10', 'q10', 'q3', 'q7']
+F1_POS, F2_POS = (9, 7), (9, 8)
+def converge():
+    p = 'common/national_focus/TFRKPHN_ahn_cheol_soo_focus.txt'
+    lines = open(R + p, encoding='utf-8').read().split('\n'); out = []; cur = None
+    for l in lines:
+        m = re.search(r'id = TFRKPHN_ahn_cheol_soo_(\w+)', l)
+        if m: cur = m.group(1)
+        if cur in ('f1', 'f2'):
+            pos = F1_POS if cur == 'f1' else F2_POS
+            m = re.match(r'(\s*)([xy]) = \d+(.*)$', l)
+            if m: l = f'{m.group(1)}{m.group(2)} = {pos[0] if m.group(2) == "x" else pos[1]}{m.group(3)}'
+            if cur == 'f1' and re.match(r'\s*prerequisite = ', l):
+                continue
+            if cur == 'f1' and re.match(r'\s*cost = ', l):
+                out.append(l)
+                for q in F1_PRE: out.append(f'\t\tprerequisite = {{ {F}{q} }}\t{MARK}')
+                continue
+        out.append(l)
+        if l.startswith('\t}'): cur = None
+    open(R + p, 'w', encoding='utf-8', newline='\n').write('\n'.join(out))
+
 if __name__ == '__main__':
-    tdesc(); focus_patch(); events(); loc(); print('ok', cost_pass())
+    tdesc(); focus_patch(); events(); loc(); print('ok', cost_pass()); converge()
