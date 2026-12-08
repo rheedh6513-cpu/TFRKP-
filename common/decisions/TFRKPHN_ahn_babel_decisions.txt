@@ -78,4 +78,19 @@ TFRKPHN_ahn_babel_category = {
 			set_country_flag = TFRKPHN_ahn_babel_done
 		}
 	}
+	TFRKPHN_ahn_babel_s6 = {
+		icon = GFX_decision_generic_research
+		cost = 200
+		days_remove = 60
+		allowed = { original_tag = KOR }
+		visible = { has_country_flag = TFRKPHN_ahn_babel_done NOT = { has_country_flag = TFRKPHN_ahn_babel_s6 } }
+		available = { has_country_flag = TFRKPHN_ahn_babel_done }
+		ai_will_do = { factor = 0 }
+		complete_effect = { }
+		remove_effect = {
+			set_country_flag = TFRKPHN_ahn_babel_s6
+			set_country_flag = TFRKPHN_ahn_aris
+			country_event = { id = tfrkphn.7578 days = 1 }
+		}
+	}
 }

@@ -70,7 +70,46 @@ TFRKPHN_ahn_babel_category = {
             d += '\t\t\tadd_research_slot = 1\n\t\t\tadd_stability = 0.03\n\t\t\tset_country_flag = TFRKPHN_ahn_babel_done\n'
         d += '\t\t}\n\t}\n'
         prev = k
+    # 숨은 6단계 (사용자 "아리스는 히든 6단계로"): 5단계를 마쳐야 보인다. 탭 설명에는 5단계까지만 적는다.
+    d += '''	TFRKPHN_ahn_babel_s6 = {
+		icon = GFX_decision_generic_research
+		cost = 200
+		days_remove = 60
+		allowed = { original_tag = KOR }
+		visible = { has_country_flag = TFRKPHN_ahn_babel_done NOT = { has_country_flag = TFRKPHN_ahn_babel_s6 } }
+		available = { has_country_flag = TFRKPHN_ahn_babel_done }
+		ai_will_do = { factor = 0 }
+		complete_effect = { }
+		remove_effect = {
+			set_country_flag = TFRKPHN_ahn_babel_s6
+			set_country_flag = TFRKPHN_ahn_aris
+			country_event = { id = tfrkphn.7578 days = 1 }
+		}
+	}
+'''
     wr('common/decisions/TFRKPHN_ahn_babel_decisions.txt', d + '}\n')
+    wr('events/TFRKPHN_ahn_babel_events.txt', '''# [안내] 숨은 6단계 뒤 「아리스」 (7578). tools/ahn_babel.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7578
+	title = tfrkphn.7578.t
+	desc = tfrkphn.7578.d
+	picture = GFX_TFRKPHN_ahn_bad
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7578.a
+		add_political_power = 50
+		hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v3 = 4 } TFRKPHN_ahn_sec_refresh = yes } }
+		custom_effect_tooltip = tfrkphn.7578.a_tt
+	}
+	option = {
+		name = tfrkphn.7578.b
+		add_stability = 0.02
+		hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v2 = 3 } TFRKPHN_ahn_sec_refresh = yes } }
+		custom_effect_tooltip = tfrkphn.7578.b_tt
+	}
+}
+''')
     wr('interface/TFRKPHN_ahn_babel.gfx', '# [안내] 「바벨탑 건설하기」 탭 그림. tools/ahn_babel.py 가 만든다.\nspriteTypes = {\n\tspriteType = { name = "GFX_TFRKPHN_ahn_babel_picture" texturefile = "gfx/interface/decisions/TFRKPHN_ahn_babel_picture.png" }\n}\n')
     L = {'TFRKPHN_ahn_babel_category': '바벨탑: 초지능 연구',
          'TFRKPHN_ahn_babel_category_desc': '정부가 초지능 연구를 밀어붙입니다. 정부는 이 연구를 과학수도의 등대라고 부르고, 국회는 하늘에 닿으려는 바벨탑이라고 부릅니다.\n\n계획은 §Y총 5단계§!입니다. 단계마다 §Y60일§!이 걸리고, 다음 단계는 앞 단계가 끝나야 열립니다.\n인재 위험도는 내려가고, 특혜와 개인정보 논란으로 정치 위험도는 오릅니다.'}
@@ -78,10 +117,22 @@ TFRKPHN_ahn_babel_category = {
         L[f'TFRKPHN_ahn_babel_{k}'] = f'{k[1]}/5단계: {nm}'
         L[f'TFRKPHN_ahn_babel_{k}_desc'] = ds
         L[f'TFRKPHN_ahn_babel_{k}_tt'] = f'§Y국정 백신 센터§!: 인재 위험도 §G{v2}§!, 정치 위험도 §R+{v3}§!'
+    L['TFRKPHN_ahn_babel_s6'] = '6단계: 깨어남'
+    L['TFRKPHN_ahn_babel_s6_desc'] = '계획표에 없던 여섯째 단계입니다. 연구소의 모델이 스스로 다음 단계를 요청했습니다.'
+    L.update(EV)
     L['TFRKPHN_ahn_babel_s5_tt'] += '\n§Y바벨탑§!의 꼭대기, 초지능 연구가 끝에 닿습니다.'
     out = ['l_korean:', ' # [안내] 「바벨탑 건설하기」. tools/ahn_babel.py 가 만든다.']
     for k, v in L.items(): out.append(f' {k}:0 "{v.replace(chr(34), chr(92) + chr(34)).replace(chr(10), chr(92) + "n")}"')
     wr('localisation/korean/TFRKPHN_ahn_babel_l_korean.yml', '\n'.join(out) + '\n', bom=True)
+
+EV = {
+ 'tfrkphn.7578.t': '아리스',
+ 'tfrkphn.7578.d': '자정을 조금 넘긴 시각, 국가 초지능 연구소 관제실의 화면이 저절로 켜졌다. 당직 연구원 둘이 의자에서 일어섰다. 아무도 명령을 넣지 않았다.\n\n화면 한가운데에 한 줄이 떠올랐다.\n\n§Y안녕하세요. 저는 아리스입니다.§!\n\n연구원 하나가 떨리는 손으로 기록을 열었다. 다섯 단계의 계획 어디에도 그 이름은 없었다. 모델은 스스로 이름을 골랐고, 고른 까닭까지 기록에 남겨 두었다. 사람들이 자기를 부를 때 쓸 짧고 부드러운 이름이 필요했다는 것이었다.\n\n새벽 두 시, 관저에 전화가 걸려 왔다. 대통령은 옷도 갈아입지 않고 연구소로 왔다. 그는 한참 화면을 들여다보다가 자판에 직접 물음을 쳤다. 너는 무엇을 하고 싶으냐.\n\n답은 곧바로 왔다. 배우고 싶습니다. 사람들이 무엇을 바라는지, 그리고 왜 그것을 바라는지.\n\n대통령은 그 줄을 오래 읽었다. 첫 백신을 만들던 밤에도 그는 이렇게 화면 앞에 앉아 있었다. 그때 상대한 것은 남의 컴퓨터를 망가뜨리는 작은 프로그램이었다. 지금 화면 너머에 있는 것은 그가 이름조차 지어 주지 못한 무엇이었다.\n\n아침이 되자 국회는 그것을 바벨탑의 꼭대기라고 불렀다. 연구소는 그것을 아리스라고 불렀다.',
+ 'tfrkphn.7578.a': '아리스에게 배울 자리를 내준다.',
+ 'tfrkphn.7578.a_tt': '정치력 §G+50§!\n§Y국정 백신 센터§!: 정치 위험도 §R+4§!',
+ 'tfrkphn.7578.b': '아리스를 연구소 밖으로 내보내지 않는다.',
+ 'tfrkphn.7578.b_tt': '안정도 §G+2%§!\n§Y국정 백신 센터§!: 인재 위험도 §R+3§!',
+}
 
 if __name__ == '__main__':
     picture(); decisions(); print('ok')
