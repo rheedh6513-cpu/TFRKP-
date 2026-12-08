@@ -1206,5 +1206,6 @@ TFRKPHN_jt_count = {
 	else_if = { limit = { has_country_flag = TFRKPHN_jt_cons17 } set_country_flag = TFRKPHN_jt_w17_u add_to_variable = { TFRKPHN_jt_wu = 1 } }
 	else = { set_country_flag = TFRKPHN_jt_w17_d add_to_variable = { TFRKPHN_jt_wd = 1 } }
 	set_variable = { TFRKPHN_l6_wins = TFRKPHN_jt_wa }
+	TFRKPHN_gov_jt_apply = yes	# gov_jt
 	country_event = { id = tfrkphn.7406 }
 }

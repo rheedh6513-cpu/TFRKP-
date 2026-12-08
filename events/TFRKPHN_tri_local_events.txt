@@ -37,8 +37,11 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.7406.a
-		if = { limit = { check_variable = { TFRKPHN_jt_wa > 8.5 } } add_stability = 0.05 add_political_power = 100 }
+		if = { limit = { check_variable = { TFRKPHN_jt_wa > 8.5 } } add_stability = 0.05 add_political_power = 100 custom_effect_tooltip = TFRKPHN_ruling_up_tt hidden_effect = { TFRKPHN_ruling_pop_up = yes } }	# gov_jt
 		else_if = { limit = { check_variable = { TFRKPHN_jt_wa > 3.5 } } add_stability = 0.02 add_political_power = 40 }
-		else = { add_stability = -0.04 }
+		else = { add_stability = -0.04 custom_effect_tooltip = TFRKPHN_ruling_down_tt hidden_effect = { TFRKPHN_ruling_pop_down = yes } }	# gov_jt
+		custom_effect_tooltip = TFRKPHN_gov_jt_tt	# gov_jt
+		custom_effect_tooltip = TFRKPHN_ally_tt	# gov_jt
+		hidden_effect = { TFRKPHN_ally_apply = yes }	# gov_jt
 	}
 }

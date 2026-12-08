@@ -2,6 +2,10 @@
 defined_text = {
 	name = GetTFRKPHNGov_daegu
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_orp NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } } } localization_key = TFRKPHN_gov_daegu_orp }	# gov_orp 임명제
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w3_a NOT = { has_country_flag = TFRKPHN_gov_jt_sim } } } localization_key = TFRKPHN_gov_daegu_jta }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w3_a has_country_flag = TFRKPHN_gov_jt_sim } } localization_key = TFRKPHN_gov_daegu_jts }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w3_i } } localization_key = TFRKPHN_gov_daegu_jti }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w3_u } } localization_key = TFRKPHN_gov_daegu_jtu }	# gov_jt
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gv3_g } KOR = { has_country_flag = TFRKPHN_g6_3_p } } localization_key = TFRKPHN_gov_daegu_g1 }
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gv3_g } KOR = { has_country_flag = TFRKPHN_g6_3_d } } localization_key = TFRKPHN_gov_daegu_g2 }
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gv3_g } NOT = { KOR = { has_country_flag = TFRKPHN_g6_3_p } } NOT = { KOR = { has_country_flag = TFRKPHN_g6_3_d } } } localization_key = TFRKPHN_gov_daegu_g }
@@ -20,6 +24,10 @@ defined_text = {
 defined_text = {
 	name = GetTFRKPHNGov_incheon
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_orp NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } } } localization_key = TFRKPHN_gov_incheon_orp }	# gov_orp 임명제
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w4_a NOT = { has_country_flag = TFRKPHN_gov_jt_sim } } } localization_key = TFRKPHN_gov_incheon_jta }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w4_a has_country_flag = TFRKPHN_gov_jt_sim } } localization_key = TFRKPHN_gov_incheon_jts }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w4_i } } localization_key = TFRKPHN_gov_incheon_jti }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w4_u } } localization_key = TFRKPHN_gov_incheon_jtu }	# gov_jt
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv4_g } NOT = { has_country_flag = TFRKPHN_gv4_o } has_country_flag = TFRKPHN_g6_4_p } } localization_key = TFRKPHN_gov_incheon_jlp }	# gov_orp_jl 우공 루트 지방선거 결과 (날짜를 기다리지 않는다)
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv4_g } NOT = { has_country_flag = TFRKPHN_gv4_o } has_country_flag = TFRKPHN_g6_4_d } } localization_key = TFRKPHN_gov_incheon_6d }
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_g6_4_j } } localization_key = TFRKPHN_gov_incheon_6j }
@@ -38,6 +46,10 @@ defined_text = {
 defined_text = {
 	name = GetTFRKPHNGov_gwangju
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_orp NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } } } localization_key = TFRKPHN_gov_gwangju_orp }	# gov_orp 임명제
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w14_a NOT = { has_country_flag = TFRKPHN_gov_jt_sim } } } localization_key = TFRKPHN_gov_gwangju_jta }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w14_a has_country_flag = TFRKPHN_gov_jt_sim } } localization_key = TFRKPHN_gov_gwangju_jts }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w14_i } } localization_key = TFRKPHN_gov_gwangju_jti }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w14_u } } localization_key = TFRKPHN_gov_gwangju_jtu }	# gov_jt
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv14_g } NOT = { has_country_flag = TFRKPHN_gv14_o } has_country_flag = TFRKPHN_g6_14_p } } localization_key = TFRKPHN_gov_gwangju_jlp }	# gov_orp_jl 우공 루트 지방선거 결과 (날짜를 기다리지 않는다)
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv14_g } NOT = { has_country_flag = TFRKPHN_gv14_o } has_country_flag = TFRKPHN_g6_14_d } } localization_key = TFRKPHN_gov_gwangju_6d }
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_g6_14_j } } localization_key = TFRKPHN_gov_gwangju_6j }
@@ -56,6 +68,10 @@ defined_text = {
 defined_text = {
 	name = GetTFRKPHNGov_daejeon
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_orp NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } } } localization_key = TFRKPHN_gov_daejeon_orp }	# gov_orp 임명제
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w6_a NOT = { has_country_flag = TFRKPHN_gov_jt_sim } } } localization_key = TFRKPHN_gov_daejeon_jta }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w6_a has_country_flag = TFRKPHN_gov_jt_sim } } localization_key = TFRKPHN_gov_daejeon_jts }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w6_i } } localization_key = TFRKPHN_gov_daejeon_jti }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w6_u } } localization_key = TFRKPHN_gov_daejeon_jtu }	# gov_jt
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv6_g } NOT = { has_country_flag = TFRKPHN_gv6_o } has_country_flag = TFRKPHN_g6_6_p } } localization_key = TFRKPHN_gov_daejeon_jlp }	# gov_orp_jl 우공 루트 지방선거 결과 (날짜를 기다리지 않는다)
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv6_g } NOT = { has_country_flag = TFRKPHN_gv6_o } has_country_flag = TFRKPHN_g6_6_d } } localization_key = TFRKPHN_gov_daejeon_6d }
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gv6_g } KOR = { has_country_flag = TFRKPHN_g6_6_p } } localization_key = TFRKPHN_gov_daejeon_g1 }
@@ -73,6 +89,10 @@ defined_text = {
 defined_text = {
 	name = GetTFRKPHNGov_ulsan
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_orp NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } } } localization_key = TFRKPHN_gov_ulsan_orp }	# gov_orp 임명제
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w7_a NOT = { has_country_flag = TFRKPHN_gov_jt_sim } } } localization_key = TFRKPHN_gov_ulsan_jta }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w7_a has_country_flag = TFRKPHN_gov_jt_sim } } localization_key = TFRKPHN_gov_ulsan_jts }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w7_i } } localization_key = TFRKPHN_gov_ulsan_jti }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w7_u } } localization_key = TFRKPHN_gov_ulsan_jtu }	# gov_jt
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv7_g } NOT = { has_country_flag = TFRKPHN_gv7_o } has_country_flag = TFRKPHN_g6_7_p } } localization_key = TFRKPHN_gov_ulsan_jlp }	# gov_orp_jl 우공 루트 지방선거 결과 (날짜를 기다리지 않는다)
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv7_g } NOT = { has_country_flag = TFRKPHN_gv7_o } has_country_flag = TFRKPHN_g6_7_d } } localization_key = TFRKPHN_gov_ulsan_6d }
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_g6_7_j has_country_flag = TFRKPHN_sim_unity } } localization_key = TFRKPHN_gov_ulsan_6ju }
@@ -92,6 +112,10 @@ defined_text = {
 defined_text = {
 	name = GetTFRKPHNGov_sejong
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_orp NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } } } localization_key = TFRKPHN_gov_sejong_orp }	# gov_orp 임명제
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w8_a NOT = { has_country_flag = TFRKPHN_gov_jt_sim } } } localization_key = TFRKPHN_gov_sejong_jta }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w8_a has_country_flag = TFRKPHN_gov_jt_sim } } localization_key = TFRKPHN_gov_sejong_jts }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w8_i } } localization_key = TFRKPHN_gov_sejong_jti }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w8_u } } localization_key = TFRKPHN_gov_sejong_jtu }	# gov_jt
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv8_g } NOT = { has_country_flag = TFRKPHN_gv8_o } has_country_flag = TFRKPHN_g6_8_p } } localization_key = TFRKPHN_gov_sejong_jlp }	# gov_orp_jl 우공 루트 지방선거 결과 (날짜를 기다리지 않는다)
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv8_g } NOT = { has_country_flag = TFRKPHN_gv8_o } has_country_flag = TFRKPHN_g6_8_d } } localization_key = TFRKPHN_gov_sejong_6d }
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gv8_g } KOR = { has_country_flag = TFRKPHN_g6_8_p } } localization_key = TFRKPHN_gov_sejong_g1 }
@@ -109,6 +133,10 @@ defined_text = {
 defined_text = {
 	name = GetTFRKPHNGov_gyeonggi
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_orp NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } } } localization_key = TFRKPHN_gov_gyeonggi_orp }	# gov_orp 임명제
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w9_a NOT = { has_country_flag = TFRKPHN_gov_jt_sim } } } localization_key = TFRKPHN_gov_gyeonggi_jta }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w9_a has_country_flag = TFRKPHN_gov_jt_sim } } localization_key = TFRKPHN_gov_gyeonggi_jts }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w9_i } } localization_key = TFRKPHN_gov_gyeonggi_jti }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w9_u } } localization_key = TFRKPHN_gov_gyeonggi_jtu }	# gov_jt
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv9_g } NOT = { has_country_flag = TFRKPHN_gv9_o } has_country_flag = TFRKPHN_g6_9_p } } localization_key = TFRKPHN_gov_gyeonggi_jlp }	# gov_orp_jl 우공 루트 지방선거 결과 (날짜를 기다리지 않는다)
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv9_g } NOT = { has_country_flag = TFRKPHN_gv9_o } has_country_flag = TFRKPHN_g6_9_d } } localization_key = TFRKPHN_gov_gyeonggi_6d }
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gv9_g } KOR = { has_country_flag = TFRKPHN_g6_9_p } } localization_key = TFRKPHN_gov_gyeonggi_g1 }
@@ -128,6 +156,10 @@ defined_text = {
 defined_text = {
 	name = GetTFRKPHNGov_gangwon
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_orp NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } } } localization_key = TFRKPHN_gov_gangwon_orp }	# gov_orp 임명제
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w10_a NOT = { has_country_flag = TFRKPHN_gov_jt_sim } } } localization_key = TFRKPHN_gov_gangwon_jta }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w10_a has_country_flag = TFRKPHN_gov_jt_sim } } localization_key = TFRKPHN_gov_gangwon_jts }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w10_i } } localization_key = TFRKPHN_gov_gangwon_jti }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w10_u } } localization_key = TFRKPHN_gov_gangwon_jtu }	# gov_jt
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv10_g } NOT = { has_country_flag = TFRKPHN_gv10_o } has_country_flag = TFRKPHN_g6_10_p } } localization_key = TFRKPHN_gov_gangwon_jlp }	# gov_orp_jl 우공 루트 지방선거 결과 (날짜를 기다리지 않는다)
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv10_g } NOT = { has_country_flag = TFRKPHN_gv10_o } has_country_flag = TFRKPHN_g6_10_d } } localization_key = TFRKPHN_gov_gangwon_6d }
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gangwon_special } NOT = { KOR = { has_country_flag = TFRKPHN_gv10_g } } NOT = { KOR = { has_country_flag = TFRKPHN_gv10_o } } NOT = { KOR = { has_country_flag = TFRKPHN_g6_10_p } } NOT = { KOR = { has_country_flag = TFRKPHN_g6_10_d } } } localization_key = TFRKPHN_gov_gangwon_i2 }
@@ -146,6 +178,10 @@ defined_text = {
 defined_text = {
 	name = GetTFRKPHNGov_chungbuk
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_orp NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } } } localization_key = TFRKPHN_gov_chungbuk_orp }	# gov_orp 임명제
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w11_a NOT = { has_country_flag = TFRKPHN_gov_jt_sim } } } localization_key = TFRKPHN_gov_chungbuk_jta }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w11_a has_country_flag = TFRKPHN_gov_jt_sim } } localization_key = TFRKPHN_gov_chungbuk_jts }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w11_i } } localization_key = TFRKPHN_gov_chungbuk_jti }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w11_u } } localization_key = TFRKPHN_gov_chungbuk_jtu }	# gov_jt
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv11_g } NOT = { has_country_flag = TFRKPHN_gv11_o } has_country_flag = TFRKPHN_g6_11_p } } localization_key = TFRKPHN_gov_chungbuk_jlp }	# gov_orp_jl 우공 루트 지방선거 결과 (날짜를 기다리지 않는다)
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv11_g } NOT = { has_country_flag = TFRKPHN_gv11_o } has_country_flag = TFRKPHN_g6_11_d } } localization_key = TFRKPHN_gov_chungbuk_6d }
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gv11_g } KOR = { has_country_flag = TFRKPHN_g6_11_p } } localization_key = TFRKPHN_gov_chungbuk_g1 }
@@ -163,6 +199,10 @@ defined_text = {
 defined_text = {
 	name = GetTFRKPHNGov_chungnam
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_orp NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } } } localization_key = TFRKPHN_gov_chungnam_orp }	# gov_orp 임명제
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w12_a NOT = { has_country_flag = TFRKPHN_gov_jt_sim } } } localization_key = TFRKPHN_gov_chungnam_jta }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w12_a has_country_flag = TFRKPHN_gov_jt_sim } } localization_key = TFRKPHN_gov_chungnam_jts }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w12_i } } localization_key = TFRKPHN_gov_chungnam_jti }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w12_u } } localization_key = TFRKPHN_gov_chungnam_jtu }	# gov_jt
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv12_g } NOT = { has_country_flag = TFRKPHN_gv12_o } has_country_flag = TFRKPHN_g6_12_p } } localization_key = TFRKPHN_gov_chungnam_jlp }	# gov_orp_jl 우공 루트 지방선거 결과 (날짜를 기다리지 않는다)
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv12_g } NOT = { has_country_flag = TFRKPHN_gv12_o } has_country_flag = TFRKPHN_g6_12_d } } localization_key = TFRKPHN_gov_chungnam_6d }
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gv12_g } KOR = { has_country_flag = TFRKPHN_g6_12_p } } localization_key = TFRKPHN_gov_chungnam_g1 }
@@ -180,6 +220,10 @@ defined_text = {
 defined_text = {
 	name = GetTFRKPHNGov_jeonbuk
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_orp NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } } } localization_key = TFRKPHN_gov_jeonbuk_orp }	# gov_orp 임명제
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w13_a NOT = { has_country_flag = TFRKPHN_gov_jt_sim } } } localization_key = TFRKPHN_gov_jeonbuk_jta }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w13_a has_country_flag = TFRKPHN_gov_jt_sim } } localization_key = TFRKPHN_gov_jeonbuk_jts }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w13_i } } localization_key = TFRKPHN_gov_jeonbuk_jti }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w13_u } } localization_key = TFRKPHN_gov_jeonbuk_jtu }	# gov_jt
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv13_g } NOT = { has_country_flag = TFRKPHN_gv13_o } has_country_flag = TFRKPHN_g6_13_p } } localization_key = TFRKPHN_gov_jeonbuk_jlp }	# gov_orp_jl 우공 루트 지방선거 결과 (날짜를 기다리지 않는다)
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv13_g } NOT = { has_country_flag = TFRKPHN_gv13_o } has_country_flag = TFRKPHN_g6_13_d } } localization_key = TFRKPHN_gov_jeonbuk_6d }
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_jeonbuk_special } NOT = { KOR = { has_country_flag = TFRKPHN_gv13_g } } NOT = { KOR = { has_country_flag = TFRKPHN_gv13_o } } NOT = { KOR = { has_country_flag = TFRKPHN_g6_13_p } } NOT = { KOR = { has_country_flag = TFRKPHN_g6_13_d } } } localization_key = TFRKPHN_gov_jeonbuk_i2 }
@@ -198,6 +242,10 @@ defined_text = {
 defined_text = {
 	name = GetTFRKPHNGov_jeonnam
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_orp NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } } } localization_key = TFRKPHN_gov_jeonnam_orp }	# gov_orp 임명제
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w14_a NOT = { has_country_flag = TFRKPHN_gov_jt_sim } } } localization_key = TFRKPHN_gov_jeonnam_jta }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w14_a has_country_flag = TFRKPHN_gov_jt_sim } } localization_key = TFRKPHN_gov_jeonnam_jts }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w14_i } } localization_key = TFRKPHN_gov_jeonnam_jti }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w14_u } } localization_key = TFRKPHN_gov_jeonnam_jtu }	# gov_jt
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv14_g } NOT = { has_country_flag = TFRKPHN_gv14_o } has_country_flag = TFRKPHN_g6_14_p } } localization_key = TFRKPHN_gov_jeonnam_jlp }	# gov_orp_jl 우공 루트 지방선거 결과 (날짜를 기다리지 않는다)
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv14_g } NOT = { has_country_flag = TFRKPHN_gv14_o } has_country_flag = TFRKPHN_g6_14_d } } localization_key = TFRKPHN_gov_jeonnam_6d }
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gv14_g } KOR = { has_country_flag = TFRKPHN_g6_14_p } } localization_key = TFRKPHN_gov_jeonnam_g1 }
@@ -215,6 +263,10 @@ defined_text = {
 defined_text = {
 	name = GetTFRKPHNGov_gyeongbuk
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_orp NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } } } localization_key = TFRKPHN_gov_gyeongbuk_orp }	# gov_orp 임명제
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w15_a NOT = { has_country_flag = TFRKPHN_gov_jt_sim } } } localization_key = TFRKPHN_gov_gyeongbuk_jta }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w15_a has_country_flag = TFRKPHN_gov_jt_sim } } localization_key = TFRKPHN_gov_gyeongbuk_jts }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w15_i } } localization_key = TFRKPHN_gov_gyeongbuk_jti }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w15_u } } localization_key = TFRKPHN_gov_gyeongbuk_jtu }	# gov_jt
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv15_g } NOT = { has_country_flag = TFRKPHN_gv15_o } has_country_flag = TFRKPHN_g6_15_p } } localization_key = TFRKPHN_gov_gyeongbuk_jlp }	# gov_orp_jl 우공 루트 지방선거 결과 (날짜를 기다리지 않는다)
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv15_g } NOT = { has_country_flag = TFRKPHN_gv15_o } has_country_flag = TFRKPHN_g6_15_d } } localization_key = TFRKPHN_gov_gyeongbuk_6d }
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gv15_g } KOR = { has_country_flag = TFRKPHN_g6_15_p } } localization_key = TFRKPHN_gov_gyeongbuk_g1 }
@@ -232,6 +284,10 @@ defined_text = {
 defined_text = {
 	name = GetTFRKPHNGov_gyeongnam
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_orp NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } } } localization_key = TFRKPHN_gov_gyeongnam_orp }	# gov_orp 임명제
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w16_a NOT = { has_country_flag = TFRKPHN_gov_jt_sim } } } localization_key = TFRKPHN_gov_gyeongnam_jta }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w16_a has_country_flag = TFRKPHN_gov_jt_sim } } localization_key = TFRKPHN_gov_gyeongnam_jts }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w16_i } } localization_key = TFRKPHN_gov_gyeongnam_jti }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w16_u } } localization_key = TFRKPHN_gov_gyeongnam_jtu }	# gov_jt
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv16_g } NOT = { has_country_flag = TFRKPHN_gv16_o } has_country_flag = TFRKPHN_g6_16_p } } localization_key = TFRKPHN_gov_gyeongnam_jlp }	# gov_orp_jl 우공 루트 지방선거 결과 (날짜를 기다리지 않는다)
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv16_g } NOT = { has_country_flag = TFRKPHN_gv16_o } has_country_flag = TFRKPHN_g6_16_d } } localization_key = TFRKPHN_gov_gyeongnam_6d }
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_g6_16_j } } localization_key = TFRKPHN_gov_gyeongnam_6j }
@@ -251,6 +307,10 @@ defined_text = {
 defined_text = {
 	name = GetTFRKPHNGov_jeju
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_orp NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } } } localization_key = TFRKPHN_gov_jeju_orp }	# gov_orp 임명제
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w17_a NOT = { has_country_flag = TFRKPHN_gov_jt_sim } } } localization_key = TFRKPHN_gov_jeju_jta }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w17_a has_country_flag = TFRKPHN_gov_jt_sim } } localization_key = TFRKPHN_gov_jeju_jts }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w17_i } } localization_key = TFRKPHN_gov_jeju_jti }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w17_u } } localization_key = TFRKPHN_gov_jeju_jtu }	# gov_jt
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv17_g } NOT = { has_country_flag = TFRKPHN_gv17_o } has_country_flag = TFRKPHN_g6_17_p } } localization_key = TFRKPHN_gov_jeju_jlp }	# gov_orp_jl 우공 루트 지방선거 결과 (날짜를 기다리지 않는다)
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jl_done NOT = { has_country_flag = TFRKPHN_gv17_g } NOT = { has_country_flag = TFRKPHN_gv17_o } has_country_flag = TFRKPHN_g6_17_d } } localization_key = TFRKPHN_gov_jeju_6d }
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_g6_17_j has_country_flag = TFRKPHN_sim_unity } } localization_key = TFRKPHN_gov_jeju_6ju }
@@ -271,12 +331,20 @@ defined_text = {
 defined_text = {
 	name = GetTFRKPHNGov_jg
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_orp NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } } } localization_key = TFRKPHN_gov_jg_orp }	# gov_orp 임명제
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w14_a NOT = { has_country_flag = TFRKPHN_gov_jt_sim } } } localization_key = TFRKPHN_gov_jg_jta }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w14_a has_country_flag = TFRKPHN_gov_jt_sim } } localization_key = TFRKPHN_gov_jg_jts }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w14_i } } localization_key = TFRKPHN_gov_jg_jti }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_jt_w14_u } } localization_key = TFRKPHN_gov_jg_jtu }	# gov_jt
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gv14_g } } localization_key = TFRKPHN_gov_gwangju_g }
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gv14_o } } localization_key = TFRKPHN_gov_gwangju_o }
 	text = { localization_key = TFRKPHN_gov_jg_wait }
 }
 defined_text = {
 	name = GetTFRKPHNBusanMayor
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_busan_jta } } localization_key = TFRKPHN_busan_jta }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_busan_jts } } localization_key = TFRKPHN_busan_jts }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_busan_jti } } localization_key = TFRKPHN_busan_jti }	# gov_jt
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_gov_jt_done has_country_flag = TFRKPHN_busan_jtu } } localization_key = TFRKPHN_busan_jtu }	# gov_jt
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_busan_han } } localization_key = TFRKPHN_busan_han }
 	text = { trigger = { KOR = { has_country_flag = TFRKPHN_busan_seo } } localization_key = TFRKPHN_busan_seo }	# gov_orp 서병수
 	text = { localization_key = TFRKPHN_busan_cho_orig }
