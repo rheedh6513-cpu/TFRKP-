@@ -1,0 +1,47 @@
+# [안내] 안철수 정부의 사람들 (고문 이태규 권은희, 후임 지도자 권은희 유승민). tools/ahn_y2.py 가 만든다.
+characters = {
+	KOR_TFRKPHN_lee_tae_kyu_char = {
+		name = KOR_TFRKPHN_lee_tae_kyu_char
+		portraits = { civilian = { large = GFX_portrait_TFRKPHN_lee_tae_kyu small = GFX_idea_TFRKPHN_lee_tae_kyu } }
+		advisor = {
+			slot = political_advisor
+			idea_token = TFRKPHN_lee_tae_kyu_adv
+			desc = KOR_TFRKPHN_lee_tae_kyu_char_desc
+			allowed = { original_tag = KOR has_focus_tree = TFRKPHN_ahn_cheol_soo_tree }
+			cost = 0
+			traits = { silent_workhorse }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	KOR_TFRKPHN_kwon_eun_hee_char = {
+		name = KOR_TFRKPHN_kwon_eun_hee_char
+		portraits = { civilian = { large = GFX_portrait_TFRKPHN_kwon_eun_hee small = GFX_idea_TFRKPHN_kwon_eun_hee } }
+		advisor = {
+			slot = political_advisor
+			idea_token = TFRKPHN_kwon_eun_hee_adv
+			desc = KOR_TFRKPHN_kwon_eun_hee_char_desc
+			allowed = { original_tag = KOR has_focus_tree = TFRKPHN_ahn_cheol_soo_tree }
+			cost = 0
+			traits = { popular_figure }
+			ai_will_do = { factor = 1 }
+		}
+		country_leader = {
+			desc = KOR_TFRKPHN_kwon_eun_hee_char_desc
+			ideology = classical_liberalism
+			traits = { }
+			expire = "2065.1.1"
+			id = -1
+		}
+	}
+	KOR_TFRKPHN_yoo_seong_min_char = {
+		name = KOR_TFRKPHN_yoo_seong_min_char
+		portraits = { civilian = { large = GFX_portrait_TFRKPHN_yoo_seong_min } }
+		country_leader = {
+			desc = KOR_TFRKPHN_yoo_seong_min_char_desc
+			ideology = classical_liberalism
+			traits = { }
+			expire = "2065.1.1"
+			id = -1
+		}
+	}
+}

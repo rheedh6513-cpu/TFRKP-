@@ -98,6 +98,8 @@ def main():
 	option = {
 		name = tfrkphn.7560.a
 		custom_effect_tooltip = tfrkphn.7560.a_tt
+		custom_effect_tooltip = TFRKPHN_ahn_cabinet_coal_tt
+		TFRKPHN_ahn_cabinet_coal = yes
 		hidden_effect = {
 			set_country_flag = TFRKPHN_ahn_line_coal
 			if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_net = 10 } TFRKPHN_ahn_sec_refresh = yes }
@@ -107,6 +109,8 @@ def main():
 	option = {
 		name = tfrkphn.7560.b
 		custom_effect_tooltip = tfrkphn.7560.b_tt
+		custom_effect_tooltip = TFRKPHN_ahn_cabinet_unity_tt
+		TFRKPHN_ahn_cabinet_unity = yes
 		hidden_effect = {
 			set_country_flag = TFRKPHN_ahn_line_unity
 			if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_net = -15 } add_to_variable = { TFRKPHN_ahn_v3 = -10 } TFRKPHN_ahn_sec_refresh = yes }
