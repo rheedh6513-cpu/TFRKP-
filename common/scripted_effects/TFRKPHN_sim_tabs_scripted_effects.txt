@@ -4,6 +4,7 @@ TFRKPHN_sim_rf_pace = {
 		if = { limit = { check_variable = { TFRKPHN_sim_rf_last < 90 } } add_to_variable = { TFRKPHN_sim_people = -10 } clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 } set_country_flag = { flag = TFRKPHN_sim_too_fast days = 180 } }
 		set_variable = { TFRKPHN_sim_rf_last = 0 }
 		clr_country_flag = TFRKPHN_sim_too_slow
+		if = { limit = { has_variable = TFRKPHN_sim_ahn NOT = { has_country_flag = TFRKPHN_sim_ahn_broken } } add_to_variable = { TFRKPHN_sim_ahn = -5 } clamp_variable = { var = TFRKPHN_sim_ahn min = 0 max = 100 } }	# sim_ahn 개혁이 통과할 때마다 국민의당과의 연합 유지도 -5
 	}
 	custom_effect_tooltip = TFRKPHN_sim_pace_tt
 }
@@ -16,6 +17,12 @@ TFRKPHN_sim_seats_calc = {
 	divide_temp_variable = { TFRKPHN_sim_t = 100 }
 	set_variable = { TFRKPHN_sim_seats = KOR_NatAsm_JP_seats }
 	add_to_variable = { TFRKPHN_sim_seats = TFRKPHN_sim_t }
+	if = { limit = { has_variable = TFRKPHN_sim_ahn NOT = { has_country_flag = TFRKPHN_sim_ahn_broken } has_variable = KOR_NatAsm_PP_seats }	# sim_ahn
+		set_temp_variable = { TFRKPHN_sim_t = KOR_NatAsm_PP_seats }	# sim_ahn
+		multiply_temp_variable = { TFRKPHN_sim_t = TFRKPHN_sim_ahn }	# sim_ahn
+		divide_temp_variable = { TFRKPHN_sim_t = 100 }	# sim_ahn
+		add_to_variable = { TFRKPHN_sim_seats = TFRKPHN_sim_t }	# sim_ahn
+	}	# sim_ahn
 	round_variable = TFRKPHN_sim_seats
 	set_variable = { TFRKPHN_sim_seats_f = TFRKPHN_sim_seats }
 	divide_variable = { TFRKPHN_sim_seats_f = 10 }

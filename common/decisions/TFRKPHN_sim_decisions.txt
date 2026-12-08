@@ -31,6 +31,8 @@ TFRKPHN_sim_reform_category = {
 			hidden_effect = { set_country_flag = TFRKPHN_sim_rf_running subtract_from_variable = { TFRKPHN_sim_people = 20 } subtract_from_variable = { TFRKPHN_sim_dem = 20 } }
 		}
 		remove_effect = {
+			if = { limit = { has_variable = TFRKPHN_sim_ahn NOT = { has_country_flag = TFRKPHN_sim_ahn_broken } } add_to_variable = { TFRKPHN_sim_ahn = 15 } clamp_variable = { var = TFRKPHN_sim_ahn min = 0 max = 100 } }	# sim_ahn 정치개혁은 국민의당도 바라는 일
+			custom_effect_tooltip = TFRKPHN_sim_ahn_rf02_tt	# sim_ahn
 			custom_effect_tooltip = TFRKPHN_sim_rock_up_tt
 			TFRKPHN_sim_rf_pace = yes
 			hidden_effect = { clr_country_flag = TFRKPHN_sim_rf_running add_to_variable = { TFRKPHN_sim_rock = 1 } clamp_variable = { var = TFRKPHN_sim_rock min = 0 max = 10 } set_variable = { TFRKPHN_sim_rock_f = TFRKPHN_sim_rock } add_to_variable = { TFRKPHN_sim_rock_f = 1 } }

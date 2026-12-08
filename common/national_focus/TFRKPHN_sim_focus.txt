@@ -223,6 +223,8 @@ focus_tree = {
 		cost = 5
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_sim_ahn_m2_tt	# sim_ahn
+			if = { limit = { has_variable = TFRKPHN_sim_ahn NOT = { has_country_flag = TFRKPHN_sim_ahn_broken } } add_to_variable = { TFRKPHN_sim_ahn = 10 } clamp_variable = { var = TFRKPHN_sim_ahn min = 0 max = 100 } }	# sim_ahn
 			custom_effect_tooltip = TFRKPHN_sim_m2_tt
 			hidden_effect = { set_country_flag = TFRKPHN_sim_solo add_to_variable = { TFRKPHN_sim_people = 15 } add_to_variable = { TFRKPHN_sim_dem = -5 } clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 } clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 } }
 		}
@@ -237,6 +239,8 @@ focus_tree = {
 		cost = 5
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_sim_ahn_m3_tt	# sim_ahn
+			if = { limit = { has_variable = TFRKPHN_sim_ahn NOT = { has_country_flag = TFRKPHN_sim_ahn_broken } } add_to_variable = { TFRKPHN_sim_ahn = -10 } clamp_variable = { var = TFRKPHN_sim_ahn min = 0 max = 100 } }	# sim_ahn
 			custom_effect_tooltip = TFRKPHN_sim_m3_tt
 			hidden_effect = { set_country_flag = TFRKPHN_sim_unity add_to_variable = { TFRKPHN_sim_dem = 15 } clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 } clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 } }
 		}
