@@ -13,14 +13,25 @@ def wr(p, s, bom=False):
     open(R + p, 'w', encoding='utf-8-sig' if bom else 'utf-8', newline='\n').write(s)
 
 def picture():
+    # 건물 전체(첨탑부터 밑동까지)가 들어가게: 탑이 든 세로 구간을 통째로 줄여 가운데 두고,
+    # 양옆은 사진 가장자리 세로줄을 늘여 이어 붙인 뒤(하늘빛과 지평선이 이어짐) 흐리게 섞는다. 전체를 약간 흐리게 한다.
+    import numpy as np
     im = Image.open(R + 'tools/ahn_babel_src.jpg').convert('RGB'); W, H = im.size
     tw, th = 489, 167
-    # 탑이 가운데 오도록, 강과 탑 아랫부분이 들어가게 가로띠로 자른다
-    cw = W; ch = int(cw * th / tw)
-    top = int(H * 0.27); top = min(top, H - ch)
-    im = im.crop((0, top, cw, top + ch)).resize((tw, th), Image.LANCZOS)
-    im = im.filter(ImageFilter.GaussianBlur(0.7))
-    im.save(R + 'gfx/interface/decisions/TFRKPHN_ahn_babel_picture.png')
+    y0, y1 = int(H * 0.04), int(H * 0.86)	# 첨탑 위 하늘 조금 ~ 강물 조금
+    band = im.crop((0, y0, W, y1))
+    fg = np.asarray(band.resize((int(band.width * th / band.height), th), Image.LANCZOS)).astype(float)
+    fw = fg.shape[1]; x0 = (tw - fw) // 2; x1 = x0 + fw
+    L = fg[:, :6].mean(1, keepdims=True); Rt = fg[:, -6:].mean(1, keepdims=True)
+    out = np.zeros((th, tw, 3))
+    out[:, :x0] = L; out[:, x1:] = Rt; out[:, x0:x1] = fg
+    img = Image.fromarray(out.astype('uint8'))
+    soft = np.asarray(img.filter(ImageFilter.GaussianBlur(4))).astype(float)
+    m = np.ones(tw)	# 1 = 흐린 쪽
+    for x in range(x0, x1):
+        d = min(x - x0, x1 - 1 - x); m[x] = max(0.0, 1 - d / 12)
+    out = out * (1 - m[None, :, None]) + soft * m[None, :, None]
+    Image.fromarray(out.astype('uint8')).filter(ImageFilter.GaussianBlur(0.6)).save(R + 'gfx/interface/decisions/TFRKPHN_ahn_babel_picture.png')
 
 STAGE = [  # (줄기, 이름, 정치력, 인재 위험도, 정치 위험도, 설명)
     ('s1', '부지 확보', 50, -4, 2, '여의도 한강변의 국유지를 국가 AI 연산 타워 부지로 묶습니다. 서울시와 영등포구의 협조가 필요합니다.'),
