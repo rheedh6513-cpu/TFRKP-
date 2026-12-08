@@ -13,12 +13,16 @@ def wr(p, s, bom=False):
     open(R + p, 'w', encoding='utf-8-sig' if bom else 'utf-8', newline='\n').write(s)
 
 def picture():
-    # 도시 전체 (사용자 "도시 전체쓰자"): 사진 가로 전체를 쓰고, 탭 비율(489:167)에 맞춰 세로 띠를 고른다.
-    # 띠 아래 끝은 강물이 조금 보이는 곳까지. 이 비율에서는 탑 윗부분이 프레임 위로 나간다.
+    # 도시 전체 + 탑 꼭대기까지 (사용자 "꼭데기도 보이게"): 세로는 첨탑 끝(y≈120)부터 밑동 아래까지,
+    # 탭 비율(489:167)에 모자라는 가로는 사진 좌우를 거울처럼 이어 붙여 채운다(가장자리 늘이기 아님).
+    import numpy as np
     im = Image.open(R + 'tools/ahn_babel_src.jpg').convert('RGB'); W, H = im.size
     tw, th = 489, 167
-    bh = int(W * th / tw); y1 = 1400; y0 = y1 - bh
-    pic = im.crop((0, y0, W, y1)).resize((tw, th), Image.LANCZOS)
+    y0, y1 = 95, 1345
+    a = np.asarray(im)[y0:y1]
+    need = int((y1 - y0) * tw / th); pad = max(0, (need - W) // 2)
+    a = np.pad(a, ((0, 0), (pad, need - W - pad), (0, 0)), mode='symmetric')
+    pic = Image.fromarray(a).resize((tw, th), Image.LANCZOS)
     pic.filter(ImageFilter.GaussianBlur(0.6)).save(R + 'gfx/interface/decisions/TFRKPHN_ahn_babel_picture.png')
 
 STAGE = [  # (줄기, 이름, 정치력, 인재 위험도, 정치 위험도, 설명)
