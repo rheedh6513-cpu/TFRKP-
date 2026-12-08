@@ -594,7 +594,7 @@ scripted_gui = {
 			TFRKPHN_kuk_reg_gangwon_click = { set_variable = { TFRKPHN_kuk_sel = 104 } }
 			TFRKPHN_kuk_reg_gyeongsang_click = { set_variable = { TFRKPHN_kuk_sel = 105 } }
 			TFRKPHN_kuk_reg_jeju_click = { set_variable = { TFRKPHN_kuk_sel = 106 } }
-			TFRKPHN_kuk_center_click = { set_country_flag = TFRKPHN_kuk_complete add_ideas = TFRKPHN_kuk_idea custom_effect_tooltip = TFRKPHN_kuk_idea_tt custom_effect_tooltip = TFRKPHN_kuk_close_tt }
+			TFRKPHN_kuk_center_click = { set_country_flag = TFRKPHN_kuk_complete add_ideas = TFRKPHN_kuk_idea custom_effect_tooltip = TFRKPHN_kuk_idea_tt }
 		}
 		triggers = {
 			TFRKPHN_kuk_center_click_enabled = { NOT = { has_country_flag = TFRKPHN_kuk_complete } check_variable = { TFRKPHN_kuk_lv_gyeonggi > 4 } check_variable = { TFRKPHN_kuk_lv_chungcheong > 4 } check_variable = { TFRKPHN_kuk_lv_jeolla > 4 } check_variable = { TFRKPHN_kuk_lv_gangwon > 4 } check_variable = { TFRKPHN_kuk_lv_gyeongsang > 4 } check_variable = { TFRKPHN_kuk_lv_jeju > 4 } }
