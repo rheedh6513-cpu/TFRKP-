@@ -9,5 +9,6 @@ bg = np.median(g)	# 구석 전체의 보통 밝기 (로고는 작아서 중앙�
 mm = ((g - bg) > 25).astype(np.uint8) * 255
 mm = cv2.morphologyEx(mm, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)); mm = cv2.dilate(mm, np.ones((15, 15), np.uint8))
 full = np.zeros((h, w), np.uint8); full[y0:, x0:] = mm
+cv2.circle(full, (int(w * 0.933), int(h * 0.931)), int(w * 0.05), 255, -1)	# 로고 자리(오른쪽 아래 고정)는 늘 메운다: 흰 옷 위에서는 밝기 차이로 못 찾는다
 cv2.imwrite(R + f'tools/ahn_cab/photos/src_{sys.argv[2]}.png', cv2.inpaint(im, full, 9, cv2.INPAINT_TELEA))
 cv2.imwrite('/tmp/logo_check.png', cv2.inpaint(im, full, 9, cv2.INPAINT_TELEA)[int(h * 0.8):, int(w * 0.8):])
