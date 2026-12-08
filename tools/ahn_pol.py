@@ -42,7 +42,7 @@ def tdesc():
 sec = lambda body: f'hidden_effect = {{ if = {{ limit = {{ has_country_flag = TFRKPHN_ahn_sec_open }} {body} TFRKPHN_ahn_sec_refresh = yes }} }}'
 av = lambda d: ' '.join(f'add_to_variable = {{ {V}{k} = {n} }}' for k, n in d.items())
 F = 'focus = TFRKPHN_ahn_cheol_soo_'
-NAME = {'v1': '국군', 'v2': '인재', 'v3': '정치'}
+NAME = {'v1': '국군', 'v2': '인재', 'v3': '정치', 'net': '연합 유지도'}
 
 # (id, x, y, 선행들, 아이콘, 바로 효과, 위험도 변화, 이름, 설명)
 POL = [
@@ -79,6 +79,36 @@ POL = [
  ('p10', 12, 5, [F + 'p3', F + 'p6', F + 'p9'], 'GFX_goal_generic_trade', 'add_political_power = 100\nadd_stability = 0.03\nset_country_flag = TFRKPHN_ahn_pol_done', {'v1': -3, 'v2': -3, 'v3': -3},
   '세계 5대 경제 강국',
   '과학기술 중심 국가로 제2의 한강의 기적을 일으켜, 대한민국을 세계 5대 경제 강국으로 만든다는 목표입니다. 공정성장과 복지, 국방의 개혁이 한자리에서 만납니다.'),
+ ('q1', 16, 2, [F + 'p0'], 'GFX_goal_generic_political_reform', 'add_stability = 0.02', {'v3': -3},
+  '국민발안제',
+  '국민이 직접 법안과 헌법 개정안을 낼 수 있게 합니다. 헌법을 만들어 내는 힘의 원천은 국민이라는 생각에서 출발합니다.'),
+ ('q2', 16, 3, [F + 'q1'], 'GFX_goal_generic_political_rally', 'add_political_power = 25', {'v3': -3},
+  '결선투표제',
+  '과반을 얻은 후보가 없으면 상위 두 후보가 다시 겨룹니다. 사표를 줄이고, 선거 뒤의 연합을 선거 안에서 미리 만들게 합니다.'),
+ ('q3', 16, 4, [F + 'q2'], 'GFX_goal_generic_handshake', 'add_political_power = 25', {'v3': -2, 'net': 5},
+  '교섭단체 요건 완화',
+  '의원 스무 명이라는 문턱은 거대 정당의 기득권을 지키고, 의원들의 이합집산을 부추깁니다. 국고보조금을 의원 수가 아니라 정당 득표율에 따라 나누는 방안을 추진합니다.'),
+ ('q4', 18, 2, [F + 'p0'], 'GFX_goal_generic_scientific_exchange', 'add_political_power = 25', {'v2': -4},
+  '대전 과학수도',
+  '대덕의 연구단지와 대학, 출연연을 하나로 묶어 대전을 과학수도로 키웁니다. 수도권에 몰린 연구 인력을 대전으로 불러옵니다.'),
+ ('q5', 18, 3, [F + 'q4'], 'GFX_goal_generic_political_pressure', 'add_political_power = 25', {'v2': -4},
+  '과학기술부총리',
+  '과학기술 정책이 부처마다 흩어져 있으면 아무도 책임지지 않습니다. 과학기술을 총괄하는 부총리 자리를 만들어 예산과 인사를 한곳에서 다룹니다.'),
+ ('q6', 18, 4, [F + 'q5'], 'GFX_goal_generic_construct_civ_factory', 'add_stability = 0.01', {'v2': -3},
+  '4차산업 특목고',
+  '인공지능과 소프트웨어, 바이오를 가르치는 특수목적고등학교를 전국에 세웁니다. 의대 대신 연구실을 꿈꾸는 학생들을 일찍부터 길러 냅니다.'),
+ ('q7', 18, 5, [F + 'q6'], 'GFX_goal_generic_secret_weapon', 'add_political_power = 25', {'v2': -4, 'v1': 2},
+  '핵심 인재 병역 대체',
+  '첨단 분야의 핵심 연구 인력이 군 복무로 연구를 끊지 않도록 병역 대체 복무를 넓힙니다. 형평성 논란은 피할 수 없습니다.'),
+ ('q8', 2, 6, [F + 'e1'], 'GFX_goal_generic_scales', 'add_stability = -0.02', {'v2': -5, 'v3': 2},
+  '교육부 폐지',
+  '중앙 정부가 학교 하나하나를 손에 쥐고 흔드는 시대를 끝냅니다. 교육부를 없애고, 정권이 바뀌어도 흔들리지 않는 국가교육위원회에 장기 계획을 맡깁니다.'),
+ ('q9', 10, 5, [F + 'p3'], 'GFX_goal_generic_construct_infrastructure', 'add_stability = 0.02\nadd_political_power = 25', {'v3': -2},
+  '외국인 투기세',
+  '외국인의 주택 투기에 세금을 매기고, 한 채만 가진 사람의 세금 부담은 덜어 줍니다. 청년과 신혼부부에게 주택을 먼저 공급합니다.'),
+ ('q10', 14, 5, [F + 'p9'], 'GFX_goal_generic_production', 'add_offsite_building = { type = industrial_complex level = 1 }', {'v3': -2},
+  '에너지 주권',
+  '에너지를 남의 나라에 기대면 위기 때마다 흔들립니다. 원전과 재생에너지를 함께 쓰는 현실적인 에너지 계획으로 에너지 주권을 지킵니다.'),
 ]
 
 def fz(id_, x, y, pre, icon, reward):
@@ -137,7 +167,7 @@ def loc():
         L[f'TFRKPHN_ahn_cheol_soo_{id_}_desc'] = ds
         if dv:
             L[f'TFRKPHN_ahn_{id_}_tt'] = '§Y국정 백신 센터§!: ' + ', '.join(
-                f'{NAME[k]} 위험도 ' + (f'§G{n}§!' if n < 0 else f'§R+{n}§!') for k, n in dv.items())
+                (f'{NAME[k]} §G+{n}§!' if k == 'net' else f'{NAME[k]} 위험도 ' + (f'§G{n}§!' if n < 0 else f'§R+{n}§!')) for k, n in dv.items())
     for eid, (t, d, opts) in EV.items():
         L[f'tfrkphn.{eid}.t'] = t; L[f'tfrkphn.{eid}.d'] = d
         for k, nm, eff, dv, tt in opts:
@@ -146,11 +176,10 @@ def loc():
     for k, v in L.items(): out.append(f' {k}:0 "{v.replace(chr(34), chr(92) + chr(34)).replace(chr(10), chr(92) + "n")}"')
     wr('localisation/korean/TFRKPHN_ahn_pol_l_korean.yml', '\n'.join(out) + '\n', bom=True)
 
-# 중점 기간 (사용자 2026-12-08 19시 27분 "3년 반으로 늘려"): 한 판에 찍는 27개가 합쳐 약 3년 반.
-#  대부분 cost 7 (49일), 아래 셋은 cost 5 (35일) -> 24 x 49 + 3 x 35 = 1281일.
-#  ahn_y1.py, ahn_y2.py 를 다시 돌리면 그 중점들이 cost 5 로 돌아가므로, 이 도구를 마지막에 다시 돌릴 것.
-COST_DEFAULT = 7
-COST5 = {'b01_01', 't02', 'f2'}
+# 중점 기간 (사용자 2026-12-08 19시 28분 "중점수를 늘려 일수는 35일로"): 모두 cost 5 (35일).
+#  한 판에 찍는 중점 37개 x 35일 = 1295일, 약 3년 반. q1~q10 이 늘린 중점.
+COST_DEFAULT = 5
+COST5 = set()
 def cost_pass():
     p = 'common/national_focus/TFRKPHN_ahn_cheol_soo_focus.txt'
     lines = open(R + p, encoding='utf-8').read().split('\n'); cur = None; n = 0
