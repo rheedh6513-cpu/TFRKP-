@@ -138,6 +138,7 @@ TFRKPHN_hong_kuk_category = {
 			AND = { has_country_flag = TFRKP_HN_hong_president has_completed_focus = TFRKPHN_hong_b03_26 }
 			AND = { has_country_flag = TFRKPHN_successor_lee_in_je has_country_flag = TFRKPHN_kuk_open }
 		}
+		NOT = { has_country_flag = { flag = TFRKPHN_kuk_complete days > 30 } }	# 가운데 「국」을 누르고 30일 뒤 탭이 사라진다 (사용자 2026-12-08)
 	}
 	scripted_gui = TFRKPHN_kuk_gui
 }
