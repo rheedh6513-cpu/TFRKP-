@@ -420,7 +420,7 @@ def sloc_loc():
         L[f'TFRKPHN_ahn_v{i}_3'] = f'위험도 [?TFRKPHN_ahn_v{i}|0]  §R위험§!'
     L['TFRKPHN_ahn_sec_status_tt'] = ('§Y국정 취약점§!\n위험도는 매주 조금씩 오릅니다. 위험도가 높을수록 벌점이 커집니다.\n'
         '국군 [?TFRKPHN_ahn_v1|0]: 군 조직력 [?TFRKPHN_ahn_m1|%1]\n인재 [?TFRKPHN_ahn_v2|0]: 연구 속도 [?TFRKPHN_ahn_m2|%1]\n'
-        '정치 [?TFRKPHN_ahn_v3|0]: 안정도 [?TFRKPHN_ahn_m3|%1], 정치력 획득 [?TFRKPHN_ahn_m4|%1]\n\n가장 높은 항목이 40 이상이면 주의, 70 이상이면 위험입니다.\n§R어느 항목이든 90을 넘으면 무엇인가가 통제를 벗어날 수 있습니다.§!')
+        '정치 [?TFRKPHN_ahn_v3|0]: 안정도 [?TFRKPHN_ahn_m3|%1], 정치력 획득 [?TFRKPHN_ahn_m4|%1]\n\n가장 높은 항목이 40 이상이면 주의, 70 이상이면 위험입니다.')
     L['TFRKPHN_ahn_sec_c1'] = '§B지지§! §b[?TFRKPHN_ahn_sup|0]%§!'
     L['TFRKPHN_ahn_sec_c2'] = '§O반대§! §b[?TFRKPHN_ahn_opp|0]%§!'
     L['TFRKPHN_ahn_sec_c3'] = '§g미정 [?TFRKPHN_ahn_und|0]%§!'
