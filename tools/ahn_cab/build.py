@@ -43,3 +43,12 @@ for s in sorted(glob.glob(R + 'tools/ahn_cab/photos/src_*.png')):
         xx = np.where(m[y])[0]; a0, a1 = xx.min(), xx.max() + 1
         a[y, a0:a1, :3] = fr[y - y0, a0 - x0:a1 - x0]
     Image.fromarray(a.astype('uint8'), 'RGBA').save(ic_path); print('icon', key)
+
+# 정부 액자(gfx/interface/TFRKPHN_gov_frames/TFRKPHN_gvf_*<이름>.png)가 이미 있으면 얼굴 칸(5,21)-(118,175)에 새 초상화를 넣는다 (tools/gov_jt.py 와 같은 자리)
+FRD = R + 'gfx/interface/TFRKPHN_gov_frames/'
+for s in sorted(glob.glob(R + 'tools/ahn_cab/photos/src_*.png')):
+    key = os.path.basename(s)[4:-4]
+    for fp in glob.glob(FRD + f'TFRKPHN_gvf_{key}.png') + glob.glob(FRD + f'TFRKPHN_gvf_*_{key}.png'):
+        im = Image.open(fp).convert('RGBA'); x0, y0, x1, y1 = 5, 21, 118, 175
+        im.paste(Image.open(R + f'gfx/leaders/KOR/TFRKPHN_{key}.png').convert('RGBA').resize((x1 - x0 + 1, y1 - y0 + 1), Image.LANCZOS), (x0, y0))
+        im.save(fp); print('frame', os.path.basename(fp))
