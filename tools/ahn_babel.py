@@ -18,7 +18,7 @@ def picture():
     import numpy as np
     im = Image.open(R + 'tools/ahn_babel_src.jpg').convert('RGB'); W, H = im.size
     a = np.asarray(im).astype(float)
-    Y0, Y1 = 110, 1336
+    Y0, Y1 = 110, 1326
     # 하늘: 줄마다 왼쪽(100~400) 중앙값, 건물이 시작되는 1040 아래로는 1040 줄 색을 이어 쓴다
     sky = np.zeros((H, 3))
     for y in range(H): sky[y] = np.median(a[min(y, 1040), 100:400], axis=0)
@@ -34,6 +34,8 @@ def picture():
         else:
             l = np.interp(y, ys, lx); r = np.interp(y, ys, rx)
         mask[y] = np.clip(np.minimum(xx - l + 1, r - xx + 1), 0, 1)
+    # 탑 밑의 하얀 저층 건물 (사용자 "아래 하얀것도 나오게")
+    mask[1222:Y1, 722:1532] = 1
     out = a * mask[..., None] + bg * (1 - mask[..., None])
     band = Image.fromarray(out[Y0:Y1].astype('uint8'))
     tw, th = 489, 167
