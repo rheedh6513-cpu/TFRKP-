@@ -16,3 +16,30 @@ for s in sorted(glob.glob(R + 'tools/ahn_cab/photos/src_*.png')):
     if fr is None:	# 얼굴을 못 찾으면 위쪽을 기준으로 3:4 를 156x210 에 맞춰 자른다
         W, H = im.size; nh = int(W * 210 / 156); fr = im.crop((0, 0, W, min(H, nh))).resize((156, 210), Image.LANCZOS); print('no face box', key)
     fr.convert('RGB').save(out); skin.fix(out); print('ok', key)
+
+# 고문 아이콘이 이미 있는 사람은 아이콘의 사진 자리도 바꾼다 (tools/hmp/mnd4.py 와 같은 방식: 같은 액자 아이콘들에서 사진 자리를 구함)
+import numpy as np
+ADV = R + 'gfx/interface/ideas/TFRKPHN_advisors/'
+ref = np.asarray(Image.open(ADV + 'TFRKPHN_lee_young_soo.png').convert('RGBA')).astype(int)
+ring = np.zeros(ref.shape[:2], bool); ring[:4] = ring[-4:] = True; ring[:, :4] = ring[:, -4:] = True
+same = [np.asarray(Image.open(f).convert('RGBA')).astype(int) for f in glob.glob(ADV + '*.png')]
+same = [x for x in same if x.shape == ref.shape and np.abs(x - ref)[ring].mean() < 2]
+m = np.stack(same)[..., :3].std(0).mean(-1) > 8
+rows = [y for y in range(m.shape[0]) if m[y].sum() > 10]; y0, y1 = rows[0], rows[-1] + 1
+x0 = min(np.where(m[y])[0].min() for y in rows); x1 = max(np.where(m[y])[0].max() for y in rows) + 1
+def face(src, w, h, zoom=1.3):
+    im = Image.open(src).convert('RGB'); W, H = im.size
+    cw = int(W / zoom); im = im.crop(((W - cw) // 2, int(H * 0.05), (W - cw) // 2 + cw, H)); W, H = im.size
+    if W / H > w / h: nw = int(H * w / h); im = im.crop(((W - nw) // 2, 0, (W - nw) // 2 + nw, H))
+    else: nh = int(W * h / w); top = int(H * 0.04); im = im.crop((0, top, W, top + nh))
+    return im.resize((w, h), Image.LANCZOS)
+for s in sorted(glob.glob(R + 'tools/ahn_cab/photos/src_*.png')):
+    key = os.path.basename(s)[4:-4]; ic_path = ADV + f'TFRKPHN_{key}.png'
+    if not os.path.exists(ic_path): continue
+    cur = np.asarray(Image.open(ic_path).convert('RGBA')).astype(int)
+    if cur.shape != ref.shape or np.abs(cur - ref)[ring].mean() >= 2: print('skip icon (other frame)', key); continue
+    fr = np.asarray(face(R + f'tools/ahn_cab/photos/{key}.png', x1 - x0, y1 - y0)).astype(int); a = cur.copy()
+    for y in rows:
+        xx = np.where(m[y])[0]; a0, a1 = xx.min(), xx.max() + 1
+        a[y, a0:a1, :3] = fr[y - y0, a0 - x0:a1 - x0]
+    Image.fromarray(a.astype('uint8'), 'RGBA').save(ic_path); print('icon', key)
