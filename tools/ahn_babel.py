@@ -73,9 +73,9 @@ TFRKPHN_ahn_babel_category = {
     wr('common/decisions/TFRKPHN_ahn_babel_decisions.txt', d + '}\n')
     wr('interface/TFRKPHN_ahn_babel.gfx', '# [안내] 「바벨탑 건설하기」 탭 그림. tools/ahn_babel.py 가 만든다.\nspriteTypes = {\n\tspriteType = { name = "GFX_TFRKPHN_ahn_babel_picture" texturefile = "gfx/interface/decisions/TFRKPHN_ahn_babel_picture.png" }\n}\n')
     L = {'TFRKPHN_ahn_babel_category': '바벨탑 건설하기',
-         'TFRKPHN_ahn_babel_category_desc': '여의도 한강변에 국가 AI 연산 타워를 세웁니다. 정부는 과학수도의 등대라고 부르고, 국회는 바벨탑이라고 부릅니다.\n\n단계마다 §Y60일§!이 걸리고, 다음 단계는 앞 단계가 끝나야 열립니다.\n인재 위험도는 내려가고, 특혜 논란으로 정치 위험도는 오릅니다.'}
+         'TFRKPHN_ahn_babel_category_desc': '여의도 한강변에 국가 AI 연산 타워를 세웁니다. 정부는 과학수도의 등대라고 부르고, 국회는 바벨탑이라고 부릅니다.\n\n공사는 §Y총 5단계§!입니다. 단계마다 §Y60일§!이 걸리고, 다음 단계는 앞 단계가 끝나야 열립니다.\n인재 위험도는 내려가고, 특혜 논란으로 정치 위험도는 오릅니다.'}
     for k, nm, pp, v2, v3, ds in STAGE:
-        L[f'TFRKPHN_ahn_babel_{k}'] = nm
+        L[f'TFRKPHN_ahn_babel_{k}'] = f'{k[1]}/5단계: {nm}'
         L[f'TFRKPHN_ahn_babel_{k}_desc'] = ds
         L[f'TFRKPHN_ahn_babel_{k}_tt'] = f'§Y국정 백신 센터§!: 인재 위험도 §G{v2}§!, 정치 위험도 §R+{v3}§!'
     L['TFRKPHN_ahn_babel_s5_tt'] += '\n§Y바벨탑§!이 완공됩니다.'
