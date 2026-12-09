@@ -1,0 +1,115 @@
+# [안내] 야당 단체장 지역의 정책 지연. tools/local_opp/build.py 가 만든다.
+TFRKPHN_opp_apply = {
+	set_variable = { TFRKPHN_opp_total = 0 }
+	if = { limit = { OR = { has_government = conservative has_government = nationalist AND = { has_government = authoritarian_democrat OR = { has_country_flag = TFRKPHN_gov_jl_done has_country_flag = TFRKPHN_gov_orp } } AND = { has_country_flag = TFRKPHN_gov_jt_done OR = { has_government = market_liberal has_government = social_democrat } } } }
+		525 = {
+			set_variable = { TFRKPHN_opp_n = 4 }
+			if = { limit = { has_variable = TFRKPHN_ally_n } subtract_from_variable = { TFRKPHN_opp_n = TFRKPHN_ally_n } }
+			clamp_variable = { var = TFRKPHN_opp_n min = 0 max = 4 }
+			set_variable = { TFRKPHN_opp_malus = TFRKPHN_opp_n }
+			multiply_variable = { TFRKPHN_opp_malus = -0.03 }
+			ROOT = { add_to_variable = { TFRKPHN_opp_total = PREV.TFRKPHN_opp_n } }
+			if = { limit = { check_variable = { TFRKPHN_opp_n > 0 } is_owned_by = KOR NOT = { has_dynamic_modifier = { modifier = TFRKPHN_local_opp } } } add_dynamic_modifier = { modifier = TFRKPHN_local_opp } }
+			if = { limit = { check_variable = { TFRKPHN_opp_n < 1 } has_dynamic_modifier = { modifier = TFRKPHN_local_opp } } remove_dynamic_modifier = { modifier = TFRKPHN_local_opp } }
+		}
+		869 = {
+			set_variable = { TFRKPHN_opp_n = 4 }
+			if = { limit = { ROOT = { has_country_flag = TFRKPHN_gov_merged } } set_variable = { TFRKPHN_opp_n = 3 } }
+			if = { limit = { has_variable = TFRKPHN_ally_n } subtract_from_variable = { TFRKPHN_opp_n = TFRKPHN_ally_n } }
+			clamp_variable = { var = TFRKPHN_opp_n min = 0 max = 4 }
+			set_variable = { TFRKPHN_opp_malus = TFRKPHN_opp_n }
+			multiply_variable = { TFRKPHN_opp_malus = -0.03 }
+			ROOT = { add_to_variable = { TFRKPHN_opp_total = PREV.TFRKPHN_opp_n } }
+			if = { limit = { check_variable = { TFRKPHN_opp_n > 0 } is_owned_by = KOR NOT = { has_dynamic_modifier = { modifier = TFRKPHN_local_opp } } } add_dynamic_modifier = { modifier = TFRKPHN_local_opp } }
+			if = { limit = { check_variable = { TFRKPHN_opp_n < 1 } has_dynamic_modifier = { modifier = TFRKPHN_local_opp } } remove_dynamic_modifier = { modifier = TFRKPHN_local_opp } }
+		}
+		870 = {
+			set_variable = { TFRKPHN_opp_n = 1 }
+			if = { limit = { has_variable = TFRKPHN_ally_n } subtract_from_variable = { TFRKPHN_opp_n = TFRKPHN_ally_n } }
+			clamp_variable = { var = TFRKPHN_opp_n min = 0 max = 4 }
+			set_variable = { TFRKPHN_opp_malus = TFRKPHN_opp_n }
+			multiply_variable = { TFRKPHN_opp_malus = -0.03 }
+			ROOT = { add_to_variable = { TFRKPHN_opp_total = PREV.TFRKPHN_opp_n } }
+			if = { limit = { check_variable = { TFRKPHN_opp_n > 0 } is_owned_by = KOR NOT = { has_dynamic_modifier = { modifier = TFRKPHN_local_opp } } } add_dynamic_modifier = { modifier = TFRKPHN_local_opp } }
+			if = { limit = { check_variable = { TFRKPHN_opp_n < 1 } has_dynamic_modifier = { modifier = TFRKPHN_local_opp } } remove_dynamic_modifier = { modifier = TFRKPHN_local_opp } }
+		}
+		871 = {
+			set_variable = { TFRKPHN_opp_n = 1 }
+			if = { limit = { has_variable = TFRKPHN_ally_n } subtract_from_variable = { TFRKPHN_opp_n = TFRKPHN_ally_n } }
+			clamp_variable = { var = TFRKPHN_opp_n min = 0 max = 4 }
+			set_variable = { TFRKPHN_opp_malus = TFRKPHN_opp_n }
+			multiply_variable = { TFRKPHN_opp_malus = -0.03 }
+			ROOT = { add_to_variable = { TFRKPHN_opp_total = PREV.TFRKPHN_opp_n } }
+			if = { limit = { check_variable = { TFRKPHN_opp_n > 0 } is_owned_by = KOR NOT = { has_dynamic_modifier = { modifier = TFRKPHN_local_opp } } } add_dynamic_modifier = { modifier = TFRKPHN_local_opp } }
+			if = { limit = { check_variable = { TFRKPHN_opp_n < 1 } has_dynamic_modifier = { modifier = TFRKPHN_local_opp } } remove_dynamic_modifier = { modifier = TFRKPHN_local_opp } }
+		}
+		1041 = {
+			set_variable = { TFRKPHN_opp_n = 3 }
+			if = { limit = { has_variable = TFRKPHN_ally_n } subtract_from_variable = { TFRKPHN_opp_n = TFRKPHN_ally_n } }
+			clamp_variable = { var = TFRKPHN_opp_n min = 0 max = 4 }
+			set_variable = { TFRKPHN_opp_malus = TFRKPHN_opp_n }
+			multiply_variable = { TFRKPHN_opp_malus = -0.03 }
+			ROOT = { add_to_variable = { TFRKPHN_opp_total = PREV.TFRKPHN_opp_n } }
+			if = { limit = { check_variable = { TFRKPHN_opp_n > 0 } is_owned_by = KOR NOT = { has_dynamic_modifier = { modifier = TFRKPHN_local_opp } } } add_dynamic_modifier = { modifier = TFRKPHN_local_opp } }
+			if = { limit = { check_variable = { TFRKPHN_opp_n < 1 } has_dynamic_modifier = { modifier = TFRKPHN_local_opp } } remove_dynamic_modifier = { modifier = TFRKPHN_local_opp } }
+		}
+		1409 = {
+			set_variable = { TFRKPHN_opp_n = 1 }
+			if = { limit = { has_variable = TFRKPHN_ally_n } subtract_from_variable = { TFRKPHN_opp_n = TFRKPHN_ally_n } }
+			clamp_variable = { var = TFRKPHN_opp_n min = 0 max = 4 }
+			set_variable = { TFRKPHN_opp_malus = TFRKPHN_opp_n }
+			multiply_variable = { TFRKPHN_opp_malus = -0.03 }
+			ROOT = { add_to_variable = { TFRKPHN_opp_total = PREV.TFRKPHN_opp_n } }
+			if = { limit = { check_variable = { TFRKPHN_opp_n > 0 } is_owned_by = KOR NOT = { has_dynamic_modifier = { modifier = TFRKPHN_local_opp } } } add_dynamic_modifier = { modifier = TFRKPHN_local_opp } }
+			if = { limit = { check_variable = { TFRKPHN_opp_n < 1 } has_dynamic_modifier = { modifier = TFRKPHN_local_opp } } remove_dynamic_modifier = { modifier = TFRKPHN_local_opp } }
+		}
+		1410 = {
+			set_variable = { TFRKPHN_opp_n = 1 }
+			if = { limit = { has_variable = TFRKPHN_ally_n } subtract_from_variable = { TFRKPHN_opp_n = TFRKPHN_ally_n } }
+			clamp_variable = { var = TFRKPHN_opp_n min = 0 max = 4 }
+			set_variable = { TFRKPHN_opp_malus = TFRKPHN_opp_n }
+			multiply_variable = { TFRKPHN_opp_malus = -0.03 }
+			ROOT = { add_to_variable = { TFRKPHN_opp_total = PREV.TFRKPHN_opp_n } }
+			if = { limit = { check_variable = { TFRKPHN_opp_n > 0 } is_owned_by = KOR NOT = { has_dynamic_modifier = { modifier = TFRKPHN_local_opp } } } add_dynamic_modifier = { modifier = TFRKPHN_local_opp } }
+			if = { limit = { check_variable = { TFRKPHN_opp_n < 1 } has_dynamic_modifier = { modifier = TFRKPHN_local_opp } } remove_dynamic_modifier = { modifier = TFRKPHN_local_opp } }
+		}
+		1411 = {
+			set_variable = { TFRKPHN_opp_n = 1 }
+			if = { limit = { has_variable = TFRKPHN_ally_n } subtract_from_variable = { TFRKPHN_opp_n = TFRKPHN_ally_n } }
+			clamp_variable = { var = TFRKPHN_opp_n min = 0 max = 4 }
+			set_variable = { TFRKPHN_opp_malus = TFRKPHN_opp_n }
+			multiply_variable = { TFRKPHN_opp_malus = -0.03 }
+			ROOT = { add_to_variable = { TFRKPHN_opp_total = PREV.TFRKPHN_opp_n } }
+			if = { limit = { check_variable = { TFRKPHN_opp_n > 0 } is_owned_by = KOR NOT = { has_dynamic_modifier = { modifier = TFRKPHN_local_opp } } } add_dynamic_modifier = { modifier = TFRKPHN_local_opp } }
+			if = { limit = { check_variable = { TFRKPHN_opp_n < 1 } has_dynamic_modifier = { modifier = TFRKPHN_local_opp } } remove_dynamic_modifier = { modifier = TFRKPHN_local_opp } }
+		}
+		1412 = {
+			set_variable = { TFRKPHN_opp_n = 1 }
+			if = { limit = { has_variable = TFRKPHN_ally_n } subtract_from_variable = { TFRKPHN_opp_n = TFRKPHN_ally_n } }
+			clamp_variable = { var = TFRKPHN_opp_n min = 0 max = 4 }
+			set_variable = { TFRKPHN_opp_malus = TFRKPHN_opp_n }
+			multiply_variable = { TFRKPHN_opp_malus = -0.03 }
+			ROOT = { add_to_variable = { TFRKPHN_opp_total = PREV.TFRKPHN_opp_n } }
+			if = { limit = { check_variable = { TFRKPHN_opp_n > 0 } is_owned_by = KOR NOT = { has_dynamic_modifier = { modifier = TFRKPHN_local_opp } } } add_dynamic_modifier = { modifier = TFRKPHN_local_opp } }
+			if = { limit = { check_variable = { TFRKPHN_opp_n < 1 } has_dynamic_modifier = { modifier = TFRKPHN_local_opp } } remove_dynamic_modifier = { modifier = TFRKPHN_local_opp } }
+		}
+		set_variable = { TFRKPHN_opp_nat = TFRKPHN_opp_total }
+		subtract_from_variable = { TFRKPHN_opp_nat = 8 }
+		clamp_variable = { var = TFRKPHN_opp_nat min = 0 max = 17 }
+		multiply_variable = { TFRKPHN_opp_nat = -0.03 }
+		if = { limit = { check_variable = { TFRKPHN_opp_total > 8.5 } NOT = { has_dynamic_modifier = { modifier = TFRKPHN_local_opp_nat } } } add_dynamic_modifier = { modifier = TFRKPHN_local_opp_nat } }
+		if = { limit = { check_variable = { TFRKPHN_opp_total < 8.5 } has_dynamic_modifier = { modifier = TFRKPHN_local_opp_nat } } remove_dynamic_modifier = { modifier = TFRKPHN_local_opp_nat } }
+	}
+	else = {
+		525 = { if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_local_opp } } remove_dynamic_modifier = { modifier = TFRKPHN_local_opp } } }
+		869 = { if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_local_opp } } remove_dynamic_modifier = { modifier = TFRKPHN_local_opp } } }
+		870 = { if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_local_opp } } remove_dynamic_modifier = { modifier = TFRKPHN_local_opp } } }
+		871 = { if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_local_opp } } remove_dynamic_modifier = { modifier = TFRKPHN_local_opp } } }
+		1041 = { if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_local_opp } } remove_dynamic_modifier = { modifier = TFRKPHN_local_opp } } }
+		1409 = { if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_local_opp } } remove_dynamic_modifier = { modifier = TFRKPHN_local_opp } } }
+		1410 = { if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_local_opp } } remove_dynamic_modifier = { modifier = TFRKPHN_local_opp } } }
+		1411 = { if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_local_opp } } remove_dynamic_modifier = { modifier = TFRKPHN_local_opp } } }
+		1412 = { if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_local_opp } } remove_dynamic_modifier = { modifier = TFRKPHN_local_opp } } }
+		if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_local_opp_nat } } remove_dynamic_modifier = { modifier = TFRKPHN_local_opp_nat } }
+	}
+}
