@@ -1,6 +1,6 @@
 # [안내] 조갑제 칼럼 사건 7587 「항복문서」 (사용자 2026-12-09 12시 45분 "예전에쓴 조갑제 논평 거기다넣어").
 # 안철수 루트, 2028년 4월 12일 총선 120일 전(2027-12-14)에 뜬다. 칼럼 글은 Claude가 2024년 이후 조갑제 문체로 쓴 것.
-# 그림: tools/cho_gj/pics.py 의 GFX_TFRKPHN_ph_cho_gj_2 (책장 앞 인터뷰).
+# 그림: tools/cho_gj/pics.py 의 GFX_TFRKPHN_ph_cho_gj_1 (연단).
 import os
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + '/'
 HDR = '# [안내] 조갑제 칼럼 사건. tools/cho_gj/event.py 가 만든다.\n'
@@ -23,7 +23,7 @@ country_event = {{
 	id = tfrkphn.7587
 	title = tfrkphn.7587.t
 	desc = tfrkphn.7587.d
-	picture = GFX_TFRKPHN_ph_cho_gj_2
+	picture = GFX_TFRKPHN_ph_cho_gj_1
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {{
