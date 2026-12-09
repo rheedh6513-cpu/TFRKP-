@@ -199,8 +199,8 @@ def ge28():
     s = open(p, encoding='utf-8').read()
     if 'tfrkphn.7643' not in s:
         s += ('country_event = {\n\tid = tfrkphn.7643\n\ttitle = tfrkphn.7643.t\n\tdesc = tfrkphn.7643.d\n\tpicture = GFX_TFRKPHN_ph_7113\n\tis_triggered_only = yes\n\tfire_only_once = yes\n'
-              '\toption = {\n\t\tname = tfrkphn.7643.a\n\t\ttrigger = { check_variable = { TFRKPHN_sim_seats > 150.5 } }\n\t\tadd_stability = 0.05 add_political_power = 100\n\t\tset_country_flag = TFRKPHN_sim_ge28_win\n\t}\n'
-              '\toption = {\n\t\tname = tfrkphn.7643.b\n\t\ttrigger = { check_variable = { TFRKPHN_sim_seats < 150.5 } }\n\t\tadd_stability = -0.03\n\t}\n}\n')
+              '\toption = {\n\t\tname = tfrkphn.7643.a\n\t\ttrigger = { check_variable = { TFRKPHN_sim_seats > 150.5 } }\n\t\tadd_stability = 0.05 add_political_power = 100\n\t\tset_country_flag = TFRKPHN_sim_ge28_win\n\t\tTFRKPHN_sim_end_go = yes\n\t}\n'
+              '\toption = {\n\t\tname = tfrkphn.7643.b\n\t\ttrigger = { check_variable = { TFRKPHN_sim_seats < 150.5 } }\n\t\tadd_stability = -0.03\n\t\tTFRKPHN_sim_end_go = yes\n\t}\n}\n')
     open(p, 'w', encoding='utf-8', newline='\n').write(s)
     p = R + 'localisation/korean/TFRKPHN_sim_le26_l_korean.yml'
     s = open(p, encoding='utf-8-sig').read()

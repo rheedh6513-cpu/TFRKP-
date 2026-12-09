@@ -69,11 +69,13 @@ country_event = {
 		trigger = { check_variable = { TFRKPHN_sim_seats > 150.5 } }
 		add_stability = 0.05 add_political_power = 100
 		set_country_flag = TFRKPHN_sim_ge28_win
+		TFRKPHN_sim_end_go = yes
 	}
 	option = {
 		name = tfrkphn.7643.b
 		trigger = { check_variable = { TFRKPHN_sim_seats < 150.5 } }
 		add_stability = -0.03
+		TFRKPHN_sim_end_go = yes
 	}
 }
 country_event = {

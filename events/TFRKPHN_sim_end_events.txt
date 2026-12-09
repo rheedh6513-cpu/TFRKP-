@@ -1,0 +1,58 @@
+# [안내] 심상정 루트 결말 넷. tools/sim_end/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7650
+	title = tfrkphn.7650.t
+	desc = tfrkphn.7650.d
+	picture = GFX_TFRKPHN_sim_inaug
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7650.a
+		add_stability = 0.1
+		set_country_flag = TFRKPHN_sim_end_7650
+		set_global_flag = TFRKPHN_sim_ended
+	}
+}
+country_event = {
+	id = tfrkphn.7651
+	title = tfrkphn.7651.t
+	desc = tfrkphn.7651.d
+	picture = GFX_TFRKPHN_ph_7030
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7651.a
+		add_stability = 0.08
+		set_country_flag = TFRKPHN_sim_end_7651
+		set_global_flag = TFRKPHN_sim_ended
+	}
+}
+country_event = {
+	id = tfrkphn.7652
+	title = tfrkphn.7652.t
+	desc = tfrkphn.7652.d
+	picture = GFX_TFRKPHN_sk_7253
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7652.a
+		add_stability = -0.05
+		set_country_flag = TFRKPHN_sim_end_7652
+		set_global_flag = TFRKPHN_sim_ended
+	}
+}
+country_event = {
+	id = tfrkphn.7653
+	title = tfrkphn.7653.t
+	desc = tfrkphn.7653.d
+	picture = GFX_TFRKPHN_ph_7105
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7653.a
+		add_stability = -0.03
+		set_country_flag = TFRKPHN_sim_end_7653
+		set_global_flag = TFRKPHN_sim_ended
+	}
+}
