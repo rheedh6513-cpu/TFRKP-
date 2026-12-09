@@ -1,0 +1,24 @@
+# [안내] 홍준표 정부 2027 후계 경선. tools/hong_succ/build.py 가 만든다.
+TFRKPHN_conv_calc = {
+	set_variable = { TFRKPHN_conv_need = 50 }
+	if = { limit = { has_variable = TFRKPHN_pq_rel } set_temp_variable = { TFRKPHN_conv_t = TFRKPHN_pq_rel } subtract_from_temp_variable = { TFRKPHN_conv_t = 50 } divide_temp_variable = { TFRKPHN_conv_t = 5 } subtract_from_variable = { TFRKPHN_conv_need = TFRKPHN_conv_t } }
+	if = { limit = { has_country_flag = TFRKPHN_pq_lee_heir } subtract_from_variable = { TFRKPHN_conv_need = 3 } }
+	set_variable = { TFRKPHN_conv_m = 0 }
+	if = { limit = { has_variable = TFRKPHN_support_avg } set_variable = { TFRKPHN_conv_m = TFRKPHN_support_avg } }
+	subtract_from_variable = { TFRKPHN_conv_m = TFRKPHN_conv_need }
+	if = { limit = { check_variable = { TFRKPHN_hg_g = 4 } } add_to_variable = { TFRKPHN_conv_m = 3 } }
+	if = { limit = { check_variable = { TFRKPHN_hg_g = 2 } } add_to_variable = { TFRKPHN_conv_m = -2 } }
+	if = { limit = { check_variable = { TFRKPHN_hg_g = 1 } } add_to_variable = { TFRKPHN_conv_m = -5 } }
+	if = { limit = { has_variable = TFRKPHN_hg_rift check_variable = { TFRKPHN_hg_rift > 40 } }
+		set_temp_variable = { TFRKPHN_conv_t = TFRKPHN_hg_rift } subtract_from_temp_variable = { TFRKPHN_conv_t = 40 } multiply_temp_variable = { TFRKPHN_conv_t = 0.2 } subtract_from_variable = { TFRKPHN_conv_m = TFRKPHN_conv_t }
+	}
+	if = { limit = { has_country_flag = TFRKPHN_hg_split } add_to_variable = { TFRKPHN_conv_m = -3 } }
+	if = { limit = { has_country_flag = TFRKPHN_nx_fam_hong has_variable = TFRKPHN_nx_k } set_temp_variable = { TFRKPHN_conv_t = TFRKPHN_nx_k } multiply_temp_variable = { TFRKPHN_conv_t = 2 } subtract_from_variable = { TFRKPHN_conv_m = TFRKPHN_conv_t } }
+	if = { limit = { has_variable = TFRKPHN_conv_adj } add_to_variable = { TFRKPHN_conv_m = TFRKPHN_conv_adj } }
+	set_variable = { TFRKPHN_conv_lee = TFRKPHN_conv_m }
+	add_to_variable = { TFRKPHN_conv_lee = 50 }
+	clamp_variable = { var = TFRKPHN_conv_lee min = 10 max = 90 }
+	round_variable = TFRKPHN_conv_lee
+	set_variable = { TFRKPHN_conv_oh = 100 }
+	subtract_from_variable = { TFRKPHN_conv_oh = TFRKPHN_conv_lee }
+}

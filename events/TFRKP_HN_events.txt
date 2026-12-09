@@ -1390,7 +1390,8 @@ country_event = {
 
 	option = {
 		name = tfrkphn.74.story_a
-		country_event = { id = tfrkphn.89 }
+		if = { limit = { OR = { has_country_flag = TFRKPHN_amend_rejected has_country_flag = TFRKPHN_pq_lee_out } } country_event = { id = tfrkphn.89 } }
+		else = { country_event = { id = tfrkphn.7660 } }	# hong_succ 45일 경선 (tools/hong_succ/build.py)
 	}
 }
 
@@ -1403,7 +1404,7 @@ country_event = {
 	is_triggered_only = yes
 	fire_only_once = yes
 
-	immediate = { hidden_effect = { TFRKPHN_hong_update_support_display = yes } }
+	immediate = { hidden_effect = { TFRKPHN_hong_update_support_display = yes TFRKPHN_conv_calc = yes } }	# hong_succ
 
 	option = {
 		name = tfrkphn.89.story_a
@@ -1419,13 +1420,8 @@ country_event = {
 			if = { limit = { check_variable = { TFRKPHN_support_avg > 49.99 } } country_event = { id = tfrkphn.7442 } }
 			else = { country_event = { id = tfrkphn.91 } }
 		}
-		else_if = {	# 이인제의 문턱: 50 - (관계 - 50) / 5 (2026-12-04 힘의 균형을 없애며 관계로), 실세 총리를 받아들였으면 3 더 낮다
-			limit = {
-				set_temp_variable = { TFRKPHN_conv_need = 50 }
-				if = { limit = { has_variable = TFRKPHN_pq_rel } set_temp_variable = { TFRKPHN_conv_t = TFRKPHN_pq_rel } subtract_from_temp_variable = { TFRKPHN_conv_t = 50 } divide_temp_variable = { TFRKPHN_conv_t = 5 } subtract_from_temp_variable = { TFRKPHN_conv_need = TFRKPHN_conv_t } }
-				if = { limit = { has_country_flag = TFRKPHN_pq_lee_heir } subtract_from_temp_variable = { TFRKPHN_conv_need = 3 } }
-				check_variable = { TFRKPHN_support_avg > TFRKPHN_conv_need }
-			}
+		else_if = {	# hong_succ 경선 판세가 양수면 이인제 (예전 문턱은 TFRKPHN_conv_calc 안에 들어 있다)
+			limit = { check_variable = { TFRKPHN_conv_m > 0 } }
 			country_event = { id = tfrkphn.90 }
 		}
 		else = { country_event = { id = tfrkphn.91 } }

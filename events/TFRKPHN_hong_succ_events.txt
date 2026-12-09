@@ -1,0 +1,63 @@
+# [안내] 홍준표 정부 2027 후계 경선. tools/hong_succ/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7660
+	title = tfrkphn.7660.t
+	desc = tfrkphn.7660.d
+	picture = GFX_TFRKPHN_successors
+	is_triggered_only = yes
+	fire_only_once = yes
+	immediate = { hidden_effect = { TFRKPHN_hong_update_support_display = yes set_variable = { TFRKPHN_conv_adj = 0 } TFRKPHN_conv_calc = yes } }
+	option = {
+		name = tfrkphn.7660.a
+		custom_effect_tooltip = TFRKPHN_conv_race_tt
+		hidden_effect = { set_country_flag = TFRKPHN_conv_race country_event = { id = tfrkphn.7661 days = 15 } country_event = { id = tfrkphn.7662 days = 30 } country_event = { id = tfrkphn.89 days = 45 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7661
+	title = tfrkphn.7661.t
+	desc = tfrkphn.7661.d
+	picture = GFX_TFRKPHN_ph_7105
+	is_triggered_only = yes
+	fire_only_once = yes
+	immediate = { hidden_effect = { TFRKPHN_hong_update_support_display = yes TFRKPHN_conv_calc = yes } }
+	option = {
+		name = tfrkphn.7661.a
+		add_political_power = -25
+		custom_effect_tooltip = tfrkphn.7661.a_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_conv_adj = -3 } TFRKPHN_conv_calc = yes }
+	}
+	option = {
+		name = tfrkphn.7661.b
+		custom_effect_tooltip = tfrkphn.7661.b_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_conv_adj = 2 } TFRKPHN_conv_calc = yes }
+	}
+}
+country_event = {
+	id = tfrkphn.7662
+	title = tfrkphn.7662.t
+	desc = tfrkphn.7662.d
+	picture = GFX_TFRKPHN_empty_desk
+	is_triggered_only = yes
+	fire_only_once = yes
+	immediate = { hidden_effect = { TFRKPHN_hong_update_support_display = yes TFRKPHN_conv_calc = yes } }
+	option = {
+		name = tfrkphn.7662.a
+		add_political_power = -50
+		custom_effect_tooltip = tfrkphn.7662.a_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_conv_adj = 4 } TFRKPHN_conv_calc = yes }
+	}
+	option = {
+		name = tfrkphn.7662.b
+		add_political_power = -50
+		custom_effect_tooltip = tfrkphn.7662.b_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_conv_adj = -4 } TFRKPHN_conv_calc = yes }
+	}
+	option = {
+		name = tfrkphn.7662.c
+		add_stability = 0.02
+		custom_effect_tooltip = tfrkphn.7662.c_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_conv_adj = 0 } TFRKPHN_conv_calc = yes }
+	}
+}
