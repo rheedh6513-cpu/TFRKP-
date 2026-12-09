@@ -11,6 +11,8 @@ on_actions = {
 			if = { limit = { has_focus_tree = TFRKPHN_lee_in_je_tree } add_to_variable = { TFRKPHN_kpc_w_lij = 1 } }
 			if = { limit = { has_focus_tree = TFRKPHN_oh_se_hoon_tree } add_to_variable = { TFRKPHN_kpc_w_oh = 1 } }
 			if = { limit = { OR = { has_focus_tree = TFRKPHN_lee_in_je_tree has_focus_tree = TFRKPHN_oh_se_hoon_tree } } add_to_variable = { TFRKPHN_kpc_w_succ = 1 } }
+			if = { limit = { has_focus_tree = TFRKPHN_sim_tree } add_to_variable = { TFRKPHN_kpc_w_sim = 1 } }
+			if = { limit = { has_focus_tree = TFRKPHN_ahn_cheol_soo_tree } add_to_variable = { TFRKPHN_kpc_w_ahn = 1 } }
 			if = { limit = { has_focus_tree = TFRKPHN_woo_tree check_variable = { TFRKPHN_kpc_w_woo > 2.5 }  NOT = { has_country_flag = TFRKPHN_kpc_7600 } }
 				set_country_flag = TFRKPHN_kpc_7600
 				country_event = { id = tfrkphn.7600 days = 1 }
@@ -82,6 +84,42 @@ on_actions = {
 			if = { limit = { has_focus_tree = TFRKPHN_oh_se_hoon_tree check_variable = { TFRKPHN_kpc_w_oh > 59.5 }  NOT = { has_country_flag = TFRKPHN_kpc_7618 } }
 				set_country_flag = TFRKPHN_kpc_7618
 				country_event = { id = tfrkphn.7618 days = 1 }
+			}
+			if = { limit = { has_focus_tree = TFRKPHN_sim_tree check_variable = { TFRKPHN_kpc_w_sim > 5.5 }  NOT = { has_country_flag = TFRKPHN_kpc_7620 } }
+				set_country_flag = TFRKPHN_kpc_7620
+				country_event = { id = tfrkphn.7620 days = 1 }
+			}
+			if = { limit = { has_focus_tree = TFRKPHN_sim_tree check_variable = { TFRKPHN_kpc_w_sim > -0.5 } has_country_flag = TFRKPHN_kpc_7620 has_completed_focus = TFRKPHN_sim_p3 NOT = { has_country_flag = TFRKPHN_kpc_7621 } }
+				set_country_flag = TFRKPHN_kpc_7621
+				country_event = { id = tfrkphn.7621 days = 1 }
+			}
+			if = { limit = { has_focus_tree = TFRKPHN_sim_tree check_variable = { TFRKPHN_kpc_w_sim > -0.5 } has_country_flag = TFRKPHN_kpc_7621 has_country_flag = TFRKPHN_sim_bi_passed NOT = { has_country_flag = TFRKPHN_kpc_7622 } }
+				set_country_flag = TFRKPHN_kpc_7622
+				country_event = { id = tfrkphn.7622 days = 1 }
+			}
+			if = { limit = { has_focus_tree = TFRKPHN_sim_tree check_variable = { TFRKPHN_kpc_w_sim > 29.5 }  NOT = { has_country_flag = TFRKPHN_kpc_7623 } }
+				set_country_flag = TFRKPHN_kpc_7623
+				country_event = { id = tfrkphn.7623 days = 1 }
+			}
+			if = { limit = { has_focus_tree = TFRKPHN_sim_tree check_variable = { TFRKPHN_kpc_w_sim > 59.5 }  NOT = { has_country_flag = TFRKPHN_kpc_7624 } }
+				set_country_flag = TFRKPHN_kpc_7624
+				country_event = { id = tfrkphn.7624 days = 1 }
+			}
+			if = { limit = { has_focus_tree = TFRKPHN_sim_tree check_variable = { TFRKPHN_kpc_w_sim > 89.5 }  NOT = { has_country_flag = TFRKPHN_kpc_7625 } }
+				set_country_flag = TFRKPHN_kpc_7625
+				country_event = { id = tfrkphn.7625 days = 1 }
+			}
+			if = { limit = { has_focus_tree = TFRKPHN_ahn_cheol_soo_tree check_variable = { TFRKPHN_kpc_w_ahn > 29.5 }  NOT = { has_country_flag = TFRKPHN_kpc_7626 } }
+				set_country_flag = TFRKPHN_kpc_7626
+				country_event = { id = tfrkphn.7626 days = 1 }
+			}
+			if = { limit = { has_focus_tree = TFRKPHN_ahn_cheol_soo_tree check_variable = { TFRKPHN_kpc_w_ahn > 69.5 }  NOT = { has_country_flag = TFRKPHN_kpc_7627 } }
+				set_country_flag = TFRKPHN_kpc_7627
+				country_event = { id = tfrkphn.7627 days = 1 }
+			}
+			if = { limit = { has_focus_tree = TFRKPHN_ahn_cheol_soo_tree check_variable = { TFRKPHN_kpc_w_ahn > 109.5 }  NOT = { has_country_flag = TFRKPHN_kpc_7628 } }
+				set_country_flag = TFRKPHN_kpc_7628
+				country_event = { id = tfrkphn.7628 days = 1 }
 			}
 		}
 	}

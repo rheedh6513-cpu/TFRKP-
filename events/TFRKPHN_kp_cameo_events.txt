@@ -216,3 +216,111 @@ country_event = {
 		add_offsite_building = { type = industrial_complex level = 1 }
 	}
 }
+country_event = {
+	id = tfrkphn.7620
+	title = tfrkphn.7620.t
+	desc = tfrkphn.7620.d
+	picture = GFX_TFRKPHN_ph_7093
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7620.a
+		add_to_variable = { TFRKPHN_sim_seat_bonus = 1 } TFRKPHN_sim_seats_calc = yes custom_effect_tooltip = TFRKPHN_kpc_seat1_tt
+	}
+}
+country_event = {
+	id = tfrkphn.7621
+	title = tfrkphn.7621.t
+	desc = tfrkphn.7621.d
+	picture = GFX_TFRKPHN_ph_7088
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7621.a
+		add_to_variable = { TFRKPHN_sim_people = 5 } clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 } custom_effect_tooltip = TFRKPHN_kpc_peo5_tt
+	}
+}
+country_event = {
+	id = tfrkphn.7622
+	title = tfrkphn.7622.t
+	desc = tfrkphn.7622.d
+	picture = GFX_TFRKPHN_sk_7253
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7622.a
+		add_stability = 0.02
+	}
+}
+country_event = {
+	id = tfrkphn.7623
+	title = tfrkphn.7623.t
+	desc = tfrkphn.7623.d
+	picture = GFX_TFRKPHN_ph_7240
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7623.a
+		add_to_variable = { TFRKPHN_sim_people = 5 } clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 } custom_effect_tooltip = TFRKPHN_kpc_peo5_tt
+	}
+}
+country_event = {
+	id = tfrkphn.7624
+	title = tfrkphn.7624.t
+	desc = tfrkphn.7624.d
+	picture = GFX_TFRKPHN_ph_7101
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7624.a
+		add_to_variable = { TFRKPHN_sim_seat_bonus = 1 } TFRKPHN_sim_seats_calc = yes custom_effect_tooltip = TFRKPHN_kpc_seat1_tt
+	}
+}
+country_event = {
+	id = tfrkphn.7625
+	title = tfrkphn.7625.t
+	desc = tfrkphn.7625.d
+	picture = GFX_TFRKPHN_ph_7108
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7625.a
+		add_to_variable = { TFRKPHN_sim_people = 5 } clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 } custom_effect_tooltip = TFRKPHN_kpc_peo5_tt
+	}
+}
+country_event = {
+	id = tfrkphn.7626
+	title = tfrkphn.7626.t
+	desc = tfrkphn.7626.d
+	picture = GFX_TFRKPHN_ph_7030
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7626.a
+		if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v3 = -4 } TFRKPHN_ahn_sec_refresh = yes } custom_effect_tooltip = TFRKPHN_kpc_v3_tt
+	}
+}
+country_event = {
+	id = tfrkphn.7627
+	title = tfrkphn.7627.t
+	desc = tfrkphn.7627.d
+	picture = GFX_TFRKPHN_ph_7105
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7627.a
+		add_stability = 0.01
+	}
+}
+country_event = {
+	id = tfrkphn.7628
+	title = tfrkphn.7628.t
+	desc = tfrkphn.7628.d
+	picture = GFX_TFRKPHN_sk_7097
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7628.a
+		add_political_power = 50
+	}
+}

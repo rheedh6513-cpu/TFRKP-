@@ -21,6 +21,8 @@ G = {
  'lij': 'has_focus_tree = TFRKPHN_lee_in_je_tree',
  'oh': 'has_focus_tree = TFRKPHN_oh_se_hoon_tree',
  'succ': 'OR = { has_focus_tree = TFRKPHN_lee_in_je_tree has_focus_tree = TFRKPHN_oh_se_hoon_tree }',
+ 'sim': 'has_focus_tree = TFRKPHN_sim_tree',
+ 'ahn': 'has_focus_tree = TFRKPHN_ahn_cheol_soo_tree',
 }
 
 # 사건: 번호 -> (묶음, 주, 덧붙는 조건, 그림, 제목, 본문, 선택지, 효과)
@@ -126,12 +128,66 @@ EV = {
   '청와대 경제수석은 메가시티가 먼저라고 했다. 유의동은 계산서 맨 아래 줄을 손가락으로 짚었다. 수도권 남부 공장들이 내는 세금이 메가시티 사업비보다 많다는 숫자였다.\n\n'
   '회의는 결론 없이 끝났지만, 다음 주 발표된 예산안에는 수도권 남부 산업단지 예산이 한 줄 새로 들어가 있었다. 대통령은 그 줄 옆에 펜으로 작게 적었다. 계산은 맞다.',
   '한 줄을 더한다.', 'add_offsite_building = { type = industrial_complex level = 1 }'),
+ # ===== 심상정·안철수 =====
+ # 줄기: 용혜인 (세 편)
+ 7620: ('sim', 6, '', 'GFX_TFRKPHN_ph_7093', '한 석의 무게',
+  '개혁 법안을 세는 정무수석실 칠판에는 정의당, 민주당, 국민의당 칸 옆에 작은 칸이 하나 더 있었다. 기본소득당 한 석이었다. 그 한 석의 주인은 용혜인이었다. 1990년생으로, 2020년 처음 국회에 들어온 사람이었다.\n\n'
+  '그가 청와대에 내민 조건은 하나였다. 개혁 목록에 기본소득을 넣고, 농어촌부터 시작하겠다는 날짜를 적어 달라는 것.\n\n'
+  '「한 석으로 너무 많은 걸 바라는 거 아닙니까.」 정무수석이 말하자 용혜인이 답했다. 「한 석이면 과반이 갈리는 날이 꼭 옵니다. 그날 저는 여기 있겠습니다.」\n\n'
+  '대통령은 그 조건을 받았다. 칠판의 작은 칸에 초록 자석이 하나 붙었다.',
+  '초록 자석을 붙인다.', 'add_to_variable = { TFRKPHN_sim_seat_bonus = 1 } TFRKPHN_sim_seats_calc = yes custom_effect_tooltip = TFRKPHN_kpc_seat1_tt'),
+ 7621: ('sim', 0, 'has_country_flag = TFRKPHN_kpc_7620 has_completed_focus = TFRKPHN_sim_p3', 'GFX_TFRKPHN_ph_7088', '첫 달의 통장',
+  '농어촌 기본소득의 첫 지급일, 용혜인은 전남 신안의 한 섬에 있었다. 배로 사십 분 걸리는 섬이었다. 마을회관에 모인 어민들이 통장을 하나씩 들고 있었다.\n\n'
+  '한 노인이 통장을 펴 보이며 물었다. 「이거 다음 달에도 들어옵니까.」 용혜인은 그렇다고 했다. 노인은 고개를 저었다. 「정부 돈은 한 번 들어오고 끝나는 거라던데.」\n\n'
+  '「다음 달 이맘때 다시 오겠습니다. 그때 확인하세요.」\n\n'
+  '그는 정말로 다음 달 같은 날 같은 배를 탔다. 마을회관의 노인은 통장을 펴 보이지 않았다. 대신 갓 잡은 숭어 한 마리를 비닐봉지에 담아 내밀었다.',
+  '다음 달에도 간다.', 'add_to_variable = { TFRKPHN_sim_people = 5 } clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 } custom_effect_tooltip = TFRKPHN_kpc_peo5_tt'),
+ 7622: ('sim', 0, 'has_country_flag = TFRKPHN_kpc_7621 has_country_flag = TFRKPHN_sim_bi_passed', 'GFX_TFRKPHN_sk_7253', '과반이 갈리는 날',
+  '시민평생소득 법안이 본회의에 오른 날, 정무수석실 칠판의 숫자는 백오십과 백오십일 사이를 오갔다. 국민의당 몇 명이 마지막까지 표를 정하지 않았다.\n\n'
+  '용혜인은 아침 일찍 본회의장에 들어와 자리를 지켰다. 점심도 거기서 김밥으로 때웠다. 표결 버튼이 켜지자 그는 가장 먼저 찬성을 눌렀다.\n\n'
+  '전광판에 찬성 백오십일이 떴다. 한 표 차였다. 기자들이 그를 둘러싸자 그는 정무수석과 했던 말을 꺼냈다. 「한 석이면 과반이 갈리는 날이 꼭 온다고 했잖아요. 오늘이었어요.」',
+  '한 표 차.', 'add_stability = 0.02'),
+ 7623: ('sim', 30, '', 'GFX_TFRKPHN_ph_7240', '조끼를 벗지 않은 손님',
+  '노동 존중 사회 법안을 앞두고 대통령이 노동계 원로들을 청와대로 불렀다. 그중 한 사람은 민주노총 조끼를 입은 채로 왔다. 2015년 민중총궐기를 이끈 전 민주노총 위원장 한상균이었다.\n\n'
+  '경호처가 조끼를 벗어 달라고 하자 그는 웃었다. 「진보 대통령 집에 오는데 이걸 벗으라고요.」 심상정이 직접 나와 그대로 들어오시라고 했다.\n\n'
+  '자리에서 한상균은 법안의 조문 하나를 짚었다. 하청 노동자에게도 원청과 교섭할 권리를 주는 조항이었다. 「이게 빠지면 저는 다시 거리로 나갑니다.」\n\n'
+  '그 조항은 빠지지 않았다. 대신 시행일이 일 년 늦춰졌다. 한상균은 그 정도면 됐다고 했다. 거리에서 이십 년을 보낸 사람이 받은 첫 번째 일 년이었다.',
+  '조끼를 입은 채로.', 'add_to_variable = { TFRKPHN_sim_people = 5 } clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 } custom_effect_tooltip = TFRKPHN_kpc_peo5_tt'),
+ 7624: ('sim', 60, '', 'GFX_TFRKPHN_ph_7101', '전주의 한 석',
+  '진보당 강성희는 2023년 전주을 재선거에서 당선된 의원이었다. 그는 정의당과 같은 편이 아니라는 말을 자주 들었다. 진보 정당끼리도 갈라진 지 오래였다.\n\n'
+  '그가 청와대에 보낸 편지는 짧았다. 전북에 공공 의대를 세우는 데 정부가 동의하면, 개혁 법안마다 진보당 표를 보태겠다는 내용이었다.\n\n'
+  '정의당 안에서는 받지 말자는 말이 나왔다. 대통령은 편지를 끝까지 읽고 이렇게 답했다. 「갈라선 이유보다 같이 하는 이유가 많으면, 같이 합니다.」\n\n'
+  '다음 달 국무회의에 전북 공공 의대 설립 계획이 올라왔다. 칠판에는 작은 칸이 또 하나 생겼다.',
+  '칸을 하나 더 만든다.', 'add_to_variable = { TFRKPHN_sim_seat_bonus = 1 } TFRKPHN_sim_seats_calc = yes custom_effect_tooltip = TFRKPHN_kpc_seat1_tt'),
+ 7625: ('sim', 90, '', 'GFX_TFRKPHN_ph_7108', '공장에서 온 의원',
+  '주4일제 법안의 공청회에 울산의 진보당 의원 윤종오가 나왔다. 그는 자동차 공장에서 일하다가 울산 북구청장과 국회의원이 된 사람이었다.\n\n'
+  '경영계 대표가 주4일제를 하면 생산이 줄어든다고 하자 윤종오는 작업복 사진 한 장을 보여 주었다. 이십 년 전 그가 일하던 조립 라인이었다.\n\n'
+  '「그때는 토요일에도 일했습니다. 주5일제 하면 공장 망한다는 말도 그때 들었어요. 망했습니까.」\n\n'
+  '공청회장에 웃음이 번졌다. 경영계 대표도 따라 웃었다. 그날 공청회 속기록의 그 대목은 이튿날 신문 세 군데에 그대로 실렸다.',
+  '토요일의 기억.', 'add_to_variable = { TFRKPHN_sim_people = 5 } clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 } custom_effect_tooltip = TFRKPHN_kpc_peo5_tt'),
+ 7626: ('ahn', 30, '', 'GFX_TFRKPHN_ph_7030', '순천에서 온 원내대표',
+  '국정 백신 센터의 정치 위험도가 높게 뜨던 날, 개혁신당 원내대표 천하람이 대통령실을 찾았다. 대구에서 자라 전남 순천에서 출마했던, 보수 정당에서는 드문 이력의 변호사였다.\n\n'
+  '그는 서류 대신 노트북을 열었다. 「위험도가 왜 오르는지 보여 드리겠습니다.」 화면에는 지난 석 달 동안 정부가 낸 법안과 야당이 그 법안을 반대한 이유가 표로 정리되어 있었다. 이유 칸의 절반이 설명을 듣지 못했다는 것이었다.\n\n'
+  '안철수는 화면을 오래 보다가 물었다. 「이걸 다 혼자 정리했습니까.」 「밤에 했습니다. 대통령님 백신 만드시던 시간이요.」\n\n'
+  '이튿날부터 정부는 법안을 낼 때마다 야당 원내대표실에 설명서를 먼저 보냈다.',
+  '설명서를 먼저 보낸다.', 'if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v3 = -4 } TFRKPHN_ahn_sec_refresh = yes } custom_effect_tooltip = TFRKPHN_kpc_v3_tt'),
+ 7627: ('ahn', 70, '', 'GFX_TFRKPHN_ph_7105', '세종의 의원',
+  '대전 과학수도 계획이 발표되자 세종 의원 김종민이 반대하고 나섰다. 행정수도 세종을 두고 대전을 키우면 충청이 둘로 갈린다는 주장이었다. 그는 노무현 정부 청와대 대변인을 지냈고, 논산과 세종에서 국회의원이 된 사람이었다.\n\n'
+  '안철수는 그를 대덕 연구단지로 불렀다. 연구소 사이를 함께 걸으며 김종민이 말했다. 「대전에 연구소를 짓는 건 찬성입니다. 그런데 결정은 세종에서 하게 해 주십시오.」\n\n'
+  '대통령은 그 말을 받아 계획을 고쳤다. 과학기술부총리 집무실을 세종 정부청사에 두기로 한 것이다. 연구는 대전에서, 결정은 세종에서. 김종민은 그 문장을 자기 의정 보고서 첫 장에 실었다.',
+  '연구는 대전, 결정은 세종.', 'add_stability = 0.01'),
+ 7628: ('ahn', 110, '', 'GFX_TFRKPHN_sk_7097', '여섯 번의 사하',
+  '연금개혁 법안이 국회에서 막혔을 때 대통령실이 찾아간 사람은 부산 사하의 조경태였다. 같은 지역구에서 여섯 번 당선된 그는 민주당에서 시작해 보수 정당으로 옮겨 간 드문 이력을 가지고 있었다.\n\n'
+  '「양쪽 다 있어 봤으니 압니다. 연금은 어느 당이 해도 욕먹습니다.」 조경태가 말했다. 「그러니 욕을 나눠 먹자고 하십시오.」\n\n'
+  '그는 여야 의원 스무 명을 부산 감천항이 내려다보이는 식당으로 불렀다. 회가 나오기 전에 그가 종이 한 장을 돌렸다. 법안이 통과되면 모두의 이름을 공동 발의자로 올린다는 약속이었다.\n\n'
+  '종이는 열여덟 명의 서명을 받아 돌아왔다. 법안은 한 달 뒤 통과되었고, 발의자 명단은 법안 이름보다 길었다.',
+  '욕을 나눠 먹는다.', 'add_political_power = 50'),
 }
 
 def main():
     ev = '# [안내] 본편 인물 등장 사건. tools/kp_cameo/build.py 가 만든다.\nadd_namespace = tfrkphn\n'
     loc = ['l_korean:', ' # [안내] tools/kp_cameo/build.py 가 만든다. Claude가 쓴 글.',
-           ' TFRKPHN_kpc_kms_votes_tt:0 "개헌 찬성 의석 §G+3§!"']
+           ' TFRKPHN_kpc_kms_votes_tt:0 "개헌 찬성 의석 §G+3§!"', ' TFRKPHN_kpc_seat1_tt:0 "확보 의석 §G+1§!"', ' TFRKPHN_kpc_peo5_tt:0 "민중 지지도 §G+5§!"', ' TFRKPHN_kpc_v3_tt:0 "§Y국정 백신 센터§!: 정치 위험도 §G-4§!"']
     for eid, (g, wk, cond, pic, t, d, a, eff) in EV.items():
         ev += (f'country_event = {{\n\tid = tfrkphn.{eid}\n\ttitle = tfrkphn.{eid}.t\n\tdesc = tfrkphn.{eid}.d\n\tpicture = {pic}\n'
                f'\tis_triggered_only = yes\n\tfire_only_once = yes\n\toption = {{\n\t\tname = tfrkphn.{eid}.a\n\t\t{eff}\n\t}}\n}}\n')
