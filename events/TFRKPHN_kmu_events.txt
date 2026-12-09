@@ -113,6 +113,7 @@ country_event = {
 		hidden_effect = {
 			if = { limit = { OR = { AND = { has_country_flag = TFRKPHN_kv_init check_variable = { TFRKPHN_kv_vote > 50 } } AND = { NOT = { has_country_flag = TFRKPHN_kv_init } has_stability > 0.45 } } } set_country_flag = TFRKPHN_kmu_hold_path }	# 예상 득표율로 가른다 (kmu_tab.py)
 			else = { set_country_flag = TFRKPHN_kmu_fall_path }
+			if = { limit = { has_country_flag = TFRKPHN_kmu_hold_path has_variable = TFRKPHN_cr check_variable = { TFRKPHN_cr > 59.5 } } set_country_flag = TFRKPHN_kmu_yain_path }	# end4 야인 길
 			mark_focus_tree_layout_dirty = yes
 		}
 	}

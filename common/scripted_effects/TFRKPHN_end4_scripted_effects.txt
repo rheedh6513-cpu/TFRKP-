@@ -1,15 +1,13 @@
 # [안내] 김진태, 김문수 엔딩 넷씩. tools/end4/build.py 가 만든다.
-TFRKPHN_e4_kjt_hold = {
-	if = { limit = { has_variable = TFRKPHN_kp_real check_variable = { TFRKPHN_kp_real < 40 } } country_event = { id = tfrkphn.7678 hours = 6 } }
-	else = { country_event = { id = tfrkphn.7181 hours = 6 } }
+TFRKPHN_e4_kjt_hold = {	# 식물 대통령은 「백사십 퍼센트」에서 미리 길이 갈린다 (chains.py)
+	country_event = { id = tfrkphn.7181 hours = 6 }
 }
 TFRKPHN_e4_kjt_fall = {
 	if = { limit = { has_variable = TFRKPHN_cr check_variable = { TFRKPHN_cr > 59.5 } } country_event = { id = tfrkphn.7679 hours = 6 } }
 	else = { country_event = { id = tfrkphn.7182 hours = 6 } }
 }
-TFRKPHN_e4_kmu_hold = {
-	if = { limit = { has_variable = TFRKPHN_cr check_variable = { TFRKPHN_cr > 59.5 } } country_event = { id = tfrkphn.7680 hours = 6 } }
-	else = { country_event = { id = tfrkphn.7292 hours = 6 } }
+TFRKPHN_e4_kmu_hold = {	# 야인은 국민투표에서 미리 길이 갈린다 (chains.py)
+	country_event = { id = tfrkphn.7292 hours = 6 }
 }
 TFRKPHN_e4_kmu_fall = {
 	if = { limit = { has_variable = TFRKPHN_cr check_variable = { TFRKPHN_cr > 59.5 } } country_event = { id = tfrkphn.7681 hours = 6 } }

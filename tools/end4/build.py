@@ -84,23 +84,27 @@ TT = {
  'TFRKPHN_e4_kjt_tt': '실제 민심이 §Y40§! 아래면 정권이 버텨도 대통령은 §R식물 대통령§!이 됩니다. 광장 열기가 §Y60§! 이상이면 물러날 때 §R광장이 남습니다§!.',
  'TFRKPHN_e4_kmu_tt': '광장 열기가 §Y60§! 이상이면 국민투표를 이겨도 §R강경파§!가 당을 쥐고, 져도 §R제명§!됩니다.',
 }
-SE = HDR + '''TFRKPHN_e4_kjt_hold = {
-	if = { limit = { has_variable = TFRKPHN_kp_real check_variable = { TFRKPHN_kp_real < 40 } } country_event = { id = tfrkphn.7678 hours = 6 } }
-	else = { country_event = { id = tfrkphn.7181 hours = 6 } }
+SE = HDR + '''TFRKPHN_e4_kjt_hold = {	# 식물 대통령은 「백사십 퍼센트」에서 미리 길이 갈린다 (chains.py)
+	country_event = { id = tfrkphn.7181 hours = 6 }
 }
 TFRKPHN_e4_kjt_fall = {
 	if = { limit = { has_variable = TFRKPHN_cr check_variable = { TFRKPHN_cr > 59.5 } } country_event = { id = tfrkphn.7679 hours = 6 } }
 	else = { country_event = { id = tfrkphn.7182 hours = 6 } }
 }
-TFRKPHN_e4_kmu_hold = {
-	if = { limit = { has_variable = TFRKPHN_cr check_variable = { TFRKPHN_cr > 59.5 } } country_event = { id = tfrkphn.7680 hours = 6 } }
-	else = { country_event = { id = tfrkphn.7292 hours = 6 } }
+TFRKPHN_e4_kmu_hold = {	# 야인은 국민투표에서 미리 길이 갈린다 (chains.py)
+	country_event = { id = tfrkphn.7292 hours = 6 }
 }
 TFRKPHN_e4_kmu_fall = {
 	if = { limit = { has_variable = TFRKPHN_cr check_variable = { TFRKPHN_cr > 59.5 } } country_event = { id = tfrkphn.7681 hours = 6 } }
 	else = { country_event = { id = tfrkphn.7305 hours = 6 } }
 }
 '''
+
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import chains
+EV.update(chains.EV2)
+for _k, _t in chains.NEW_TXT.items():
+    _v = list(EV[_k]); _v[6] = _t; EV[_k] = tuple(_v)
 
 def build():
     ev = HDR + 'add_namespace = tfrkphn\n'
@@ -112,6 +116,7 @@ def build():
                f'\toption = {{\n\t\tname = tfrkphn.{eid}.a\n\t\t{eff}\n' + ''.join(f'\t\tcustom_effect_tooltip = {x}\n' for x in tts) + f'\t\t{hid}\n\t}}\n}}\n')
         L += [f' tfrkphn.{eid}.t:0 "{esc(t)}"', f' tfrkphn.{eid}.d:0 "{esc(d)}"', f' tfrkphn.{eid}.a:0 "{esc(opt)}"']
     L += [f' {k}:0 "{v}"' for k, v in TT.items()]
+    for _f in chains.FOC2: L += [f' TFRKPHN_cho_{_f[0]}:0 "{esc(_f[1])}"', f' TFRKPHN_cho_{_f[0]}_desc:0 "{esc(_f[2])}"']
     wr('events/TFRKPHN_end4_events.txt', ev)
     wr('common/scripted_effects/TFRKPHN_end4_scripted_effects.txt', SE)
     wr('localisation/korean/TFRKPHN_end4_l_korean.yml', '\n'.join(L) + '\n', bom=True)
@@ -145,4 +150,4 @@ def patch():
         s = s.replace(a, a + '\t\tcustom_effect_tooltip = TFRKPHN_e4_kmu_tt\t# end4\n'); wr(p, s)
 
 if __name__ == '__main__':
-    build(); patch(); print('ok')
+    build(); patch(); chains.patch(rd, wr); print('ok')

@@ -623,8 +623,8 @@ focus_tree = {
 		x = 21	# shift6
 		y = 22
 		cost = 2	# 14일 (end_days.py)
-		allow_branch = { has_country_flag = TFRKPHN_kmu_hold_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
-		available = { has_country_flag = TFRKPHN_kmu_hold_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
+		allow_branch = { NOT = { has_country_flag = TFRKPHN_kmu_yain_path } has_country_flag = TFRKPHN_kmu_hold_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
+		available = { NOT = { has_country_flag = TFRKPHN_kmu_yain_path } has_country_flag = TFRKPHN_kmu_hold_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
 		prerequisite = { focus = TFRKPHN_cho_k27 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -817,8 +817,8 @@ focus_tree = {
 		y = 22
 		select_effect = { scoped_play_song = "one_minute_of_silence" scoped_play_song = "TFRKP_TFRKPHN_KJT_END" }	# 엔딩 첫 중점을 고르는 순간 엔딩곡 (사용자 2026-12-03)
 		cost = 2	# 14일 (end_days.py)
-		allow_branch = { has_country_flag = TFRKPHN_kjt_hold_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
-		available = { has_country_flag = TFRKPHN_kjt_hold_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
+		allow_branch = { NOT = { has_country_flag = TFRKPHN_kjt_puppet_path } has_country_flag = TFRKPHN_kjt_hold_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
+		available = { NOT = { has_country_flag = TFRKPHN_kjt_puppet_path } has_country_flag = TFRKPHN_kjt_hold_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
 		prerequisite = { focus = TFRKPHN_cho_27 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -1908,6 +1908,83 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			hidden_effect = { country_event = { id = tfrkphn.7684 days = 1 } }
+		}
+	}
+	focus = {	# end4 chains
+		id = TFRKPHN_cho_pp0
+		icon = GFX_goal_generic_political_pressure
+		x = 8
+		y = 22
+		select_effect = { scoped_play_song = "one_minute_of_silence" scoped_play_song = "TFRKP_TFRKPHN_KJT_END" }
+		allow_branch = { has_country_flag = TFRKPHN_kjt_puppet_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }
+		available = { has_country_flag = TFRKPHN_kjt_puppet_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }
+		cost = 2
+		prerequisite = { focus = TFRKPHN_cho_27 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7690 hours = 6 } }
+		}
+	}
+	focus = {	# end4 chains
+		id = TFRKPHN_cho_pp1
+		icon = GFX_goal_generic_scales
+		x = 8
+		y = 23
+		cost = 2
+		prerequisite = { focus = TFRKPHN_cho_pp0 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7691 hours = 6 } }
+		}
+	}
+	focus = {	# end4 chains
+		id = TFRKPHN_cho_pp2
+		icon = GFX_goal_generic_national_unity
+		x = 8
+		y = 24
+		cost = 2
+		prerequisite = { focus = TFRKPHN_cho_pp1 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7678 hours = 6 } }
+		}
+	}
+	focus = {	# end4 chains
+		id = TFRKPHN_cho_ky0
+		icon = GFX_goal_generic_political_pressure
+		x = 21
+		y = 22
+		allow_branch = { has_country_flag = TFRKPHN_kmu_yain_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }
+		available = { has_country_flag = TFRKPHN_kmu_yain_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }
+		cost = 2
+		prerequisite = { focus = TFRKPHN_cho_k27 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7692 hours = 6 } }
+		}
+	}
+	focus = {	# end4 chains
+		id = TFRKPHN_cho_ky1
+		icon = GFX_goal_generic_scales
+		x = 21
+		y = 23
+		cost = 2
+		prerequisite = { focus = TFRKPHN_cho_ky0 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7693 hours = 6 } }
+		}
+	}
+	focus = {	# end4 chains
+		id = TFRKPHN_cho_ky2
+		icon = GFX_goal_generic_national_unity
+		x = 21
+		y = 24
+		cost = 2
+		prerequisite = { focus = TFRKPHN_cho_ky1 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7680 hours = 6 } }
 		}
 	}
 }
