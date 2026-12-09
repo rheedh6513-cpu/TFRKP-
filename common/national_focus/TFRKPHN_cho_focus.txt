@@ -2101,4 +2101,43 @@ focus_tree = {
 			hidden_effect = { if = { limit = { check_variable = { TFRKPHN_kv_labor > 69.5 } } country_event = { id = tfrkphn.7705 hours = 6 } } else = { country_event = { id = tfrkphn.7706 hours = 6 } } }
 		}
 	}
+	focus = {	# kjt_law
+		id = TFRKPHN_cho_kl0
+		icon = GFX_goal_generic_scales
+		x = 8
+		y = 22
+		select_effect = { scoped_play_song = "one_minute_of_silence" scoped_play_song = "TFRKP_TFRKPHN_KJT_END" }
+		allow_branch = { has_country_flag = TFRKPHN_kjt_law_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }
+		available = { has_country_flag = TFRKPHN_kjt_law_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }
+		cost = 2
+		prerequisite = { focus = TFRKPHN_cho_27 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7707 hours = 6 } }
+		}
+	}
+	focus = {	# kjt_law
+		id = TFRKPHN_cho_kl1
+		icon = GFX_goal_generic_scales
+		x = 8
+		y = 23
+		cost = 2
+		prerequisite = { focus = TFRKPHN_cho_kl0 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7708 hours = 6 } }
+		}
+	}
+	focus = {	# kjt_law
+		id = TFRKPHN_cho_kl2
+		icon = GFX_goal_generic_scales
+		x = 8
+		y = 24
+		cost = 2
+		prerequisite = { focus = TFRKPHN_cho_kl1 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7709 hours = 6 } }
+		}
+	}
 }

@@ -130,6 +130,14 @@ country_event = {
 		set_country_flag = TFRKPHN_kjt_fall_path
 		mark_focus_tree_layout_dirty = yes
 	}
+	option = {	# kjt_law 해피 엔딩
+		name = tfrkphn.7180.c
+		trigger = { has_variable = TFRKPHN_kp_real OR = { check_variable = { TFRKPHN_kp_real > 54.5 } AND = { has_country_flag = TFRKPHN_kjt_line_cut check_variable = { TFRKPHN_kp_real > 44.5 } } } }
+		custom_effect_tooltip = TFRKPHN_kl_tt
+		add_stability = -0.05
+		set_country_flag = TFRKPHN_kjt_law_path
+		mark_focus_tree_layout_dirty = yes
+	}
 }
 country_event = {
 	id = tfrkphn.7181

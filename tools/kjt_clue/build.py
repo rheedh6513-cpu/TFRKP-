@@ -45,7 +45,13 @@ def build():
         assert len(d) >= 450, (eid, len(d))
         ev += (f'country_event = {{\n\tid = tfrkphn.{eid}\n\ttitle = tfrkphn.{eid}.t\n\tdesc = tfrkphn.{eid}.d\n\tpicture = {pic}\n\tis_triggered_only = yes\n'
                f'\ttrigger = {{ has_country_flag = TFRKPHN_kjt_pres NOT = {{ has_country_flag = TFRKPHN_cho2_end }} }}\n'
-               f'\toption = {{\n\t\tname = tfrkphn.{eid}.a\n\t\tcustom_effect_tooltip = tfrkphn.{eid}.a_tt\n\t\tadd_political_power = 10\n\t}}\n}}\n')
+               f'\toption = {{\n\t\tname = tfrkphn.{eid}.a\n\t\tcustom_effect_tooltip = tfrkphn.{eid}.a_tt\n\t\tadd_political_power = 10\n\t}}\n')
+        if eid == 7689:  # kjt_law 해피 엔딩으로 가는 갈림 (2026-12-09 20시 27분)
+            ev += ('\toption = {\n\t\tname = tfrkphn.7689.b\n\t\tcustom_effect_tooltip = tfrkphn.7689.b_tt\n\t\tadd_political_power = -50\n'
+                   '\t\tset_country_flag = TFRKPHN_kjt_line_cut\n\t}\n')
+            L += [' tfrkphn.7689.b:0 "다음 달에는 서재의 전화선을 뽑아 둔다."',
+                  ' tfrkphn.7689.b_tt:0 "§Y기록에 남지 않는 통화가 끊깁니다.§!\\n실제 민심이 §Y45§! 이상이면 백사십 퍼센트 사건에서 §G재검표를 명령§!할 수 있습니다."']
+        ev += '}\n'
         L += [f' tfrkphn.{eid}.t:0 "{esc(t)}"', f' tfrkphn.{eid}.d:0 "{esc(d)}"', f' tfrkphn.{eid}.a:0 "{esc(opt)}"', f' tfrkphn.{eid}.a_tt:0 "{TT[eid]}"']
     wr('events/TFRKPHN_kjt_clue_events.txt', ev)
     wr('localisation/korean/TFRKPHN_kjt_clue_l_korean.yml', '\n'.join(L) + '\n', bom=True)
