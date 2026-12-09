@@ -33,7 +33,7 @@ FALL = '''hidden_effect = {
 		}'''
 
 EV = {
- 7678: ('식물 대통령', 'GFX_TFRKPHN_chop_7181', '서명란에 이름을 적는다.',
+ 7678: ('식물 대통령', 'GFX_TFRKPHN_hp_7678', '서명란에 이름을 적는다.',
   'add_stability = 0.02 add_war_support = 0.05 add_political_power = -50',
   ['TFRKPHN_e4_puppet_tt'],
   'hidden_effect = { set_country_flag = TFRKPHN_cho2_end set_country_flag = TFRKPHN_kjt_hold_end set_country_flag = TFRKPHN_kjt_puppet_end country_event = { id = tfrkphn.7685 days = 7 } }',
