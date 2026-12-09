@@ -25,6 +25,7 @@ TFRKPHN_sim_seats_calc = {
 		add_to_variable = { TFRKPHN_sim_seats = TFRKPHN_sim_t }	# sim_ahn
 	}	# sim_ahn
 	if = { limit = { has_variable = TFRKPHN_sim_seat_bonus } add_to_variable = { TFRKPHN_sim_seats = TFRKPHN_sim_seat_bonus } }	# sim_same 중점 보너스 의석
+	if = { limit = { has_country_flag = TFRKPHN_sim_pan has_country_flag = TFRKPHN_sim_ge28_done has_variable = TFRKPHN_sim_ge28_ptn } add_to_variable = { TFRKPHN_sim_seats = TFRKPHN_sim_ge28_ptn } }	# sim_le26 범진보 연합 의석
 	round_variable = TFRKPHN_sim_seats
 	set_variable = { TFRKPHN_sim_seats_f = TFRKPHN_sim_seats }
 	divide_variable = { TFRKPHN_sim_seats_f = 10 }

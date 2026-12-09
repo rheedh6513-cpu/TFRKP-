@@ -91,6 +91,6 @@ country_event = {
 	option = {
 		name = tfrkphn.7644.b
 		custom_effect_tooltip = tfrkphn.7644.b_tt
-		hidden_effect = { set_country_flag = TFRKPHN_sim_pan set_country_flag = TFRKPHN_sim_ahn_warned if = { limit = { has_variable = TFRKPHN_sim_ahn } set_variable = { TFRKPHN_sim_ahn = 0 } } add_to_variable = { TFRKPHN_sim_dem = -30 } clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 } TFRKPHN_sim_seats_calc = yes }
+		hidden_effect = { set_country_flag = TFRKPHN_sim_pan set_country_flag = TFRKPHN_sim_ahn_warned if = { limit = { has_variable = TFRKPHN_sim_ahn } set_variable = { TFRKPHN_sim_ahn = 0 } } add_to_variable = { TFRKPHN_sim_dem = -15 } clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 } TFRKPHN_sim_seats_calc = yes }
 	}
 }

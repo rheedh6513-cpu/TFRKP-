@@ -139,7 +139,7 @@ def rf_hook():
 # 2028년 4월 12일 심상정 루트에서 7643 「4월 12일」. 의석을 계산해 국회에 넣는다.
 #  정의당 = 6 + 지선 기반(이긴 광역 수) x 2 + (민중 지지도 - 50) x 0.3 + 바위 칸 x 2 - 당내 불만이 40을 넘는 만큼 x 0.2
 #           선거제도 개혁(연동형 비례)이 통과했으면 x 1.6. 최대 70석 (사용자 15시 40분).
-#           범진보 연합 명부(7644, 깃발 TFRKPHN_sim_pan)를 골랐으면 x 1.3, 최대 90석. 대신 국민의당 연합이 깨지고 민주당 협력도 -30.
+#           범진보 연합 명부(7644, 깃발 TFRKPHN_sim_pan)를 골랐으면 x 1.3, 최대 90석. 대신 국민의당 연합이 깨지고 민주당 협력도 -15 (사용자 15시 43분 2번). 진보당·기본소득당 몫 = 정의당 x 0.1 (3~10석)은 무소속 칸(국회 그림)에 넣고 확보 의석에 더한다.
 #  국민의당 = 연합이 이어지면 20 + (유지도 - 50) x 0.2, 깨졌으면 12. 무소속 4.
 #  나머지는 민주당 55%, 국민의힘 45% (민주당 협력도가 60을 넘으면 민주당 쪽으로 넘는 만큼 x 0.2%p).
 GE = r"""TFRKPHN_sim_ge28_run = {
@@ -157,6 +157,8 @@ GE = r"""TFRKPHN_sim_ge28_run = {
 	if = { limit = { has_variable = TFRKPHN_sim_ahn NOT = { has_country_flag = TFRKPHN_sim_ahn_broken } } set_temp_variable = { g_pp = TFRKPHN_sim_ahn } subtract_from_temp_variable = { g_pp = 50 } multiply_temp_variable = { g_pp = 0.2 } add_to_temp_variable = { g_pp = 20 } }
 	round_temp_variable = g_pp
 	set_temp_variable = { g_r = 296 } subtract_from_temp_variable = { g_r = g_jp } subtract_from_temp_variable = { g_r = g_pp }
+	set_temp_variable = { g_ptn = 0 }
+	if = { limit = { has_country_flag = TFRKPHN_sim_pan } set_temp_variable = { g_ptn = g_jp } multiply_temp_variable = { g_ptn = 0.1 } clamp_temp_variable = { var = g_ptn min = 3 max = 10 } round_temp_variable = g_ptn subtract_from_temp_variable = { g_r = g_ptn } }
 	set_temp_variable = { g_dsh = 0.55 }
 	if = { limit = { check_variable = { TFRKPHN_sim_dem > 60 } } set_temp_variable = { g_t = TFRKPHN_sim_dem } subtract_from_temp_variable = { g_t = 60 } multiply_temp_variable = { g_t = 0.002 } add_to_temp_variable = { g_dsh = g_t } }
 	set_temp_variable = { g_dp = g_r } multiply_temp_variable = { g_dp = g_dsh } round_temp_variable = g_dp
@@ -164,13 +166,15 @@ GE = r"""TFRKPHN_sim_ge28_run = {
 	set_variable = { KOR_NatAsm_JP_seats = g_jp } set_variable = { KOR_NatAsm_PP_seats = g_pp } set_variable = { KOR_NatAsm_DP_seats = g_dp }
 	set_variable = { KOR_NatAsm_PPP_seats = g_ppp } set_variable = { KOR_NatAsm_Ind_seats = 4 }
 	if = { limit = { has_variable = KOR_NatAsm_ORP_seats } set_variable = { KOR_NatAsm_ORP_seats = 0 } }
+	set_variable = { TFRKPHN_sim_ge28_ptn = g_ptn }
+	add_to_variable = { KOR_NatAsm_Ind_seats = g_ptn }
 	KOR_rerender_NatAsm = yes
 	TFRKPHN_sim_seats_calc = yes
 	set_variable = { TFRKPHN_sim_ge28_jp = g_jp }
 }
 """
 
-GE_D = ('2028년 4월 12일 밤, 개표 방송 화면 오른쪽 위에 확보 의석이라는 낯선 칸이 생겼다. 방송사들은 정당별 의석 옆에 연정이 모을 수 있는 숫자를 따로 띄웠다. 정의당 [?TFRKPHN_sim_ge28_jp|0]석, 민주당 [?KOR_NatAsm_DP_seats|0]석, 국민의당 [?KOR_NatAsm_PP_seats|0]석, 국민의힘 [?KOR_NatAsm_PPP_seats|0]석.\n\n'
+GE_D = ('2028년 4월 12일 밤, 개표 방송 화면 오른쪽 위에 확보 의석이라는 낯선 칸이 생겼다. 방송사들은 정당별 의석 옆에 연정이 모을 수 있는 숫자를 따로 띄웠다. 정의당 [?TFRKPHN_sim_ge28_jp|0]석, 민주당 [?KOR_NatAsm_DP_seats|0]석, 국민의당 [?KOR_NatAsm_PP_seats|0]석, 국민의힘 [?KOR_NatAsm_PPP_seats|0]석.[TFRKPHN_sim_ge28_pt]\n\n'
         '[TFRKPHN_sim_ge28_dt]\n\n'
         '정무수석실 칠판의 숫자는 그날 밤 세 번 지워졌다가 다시 적혔다. 새벽 네 시에 마지막으로 적힌 확보 의석은 [?TFRKPHN_sim_seats|0]석이었다.')
 GE_T = {
@@ -202,6 +206,7 @@ def ge28():
     s = open(p, encoding='utf-8-sig').read()
     if 'tfrkphn.7643' not in s:
         s += (f' tfrkphn.7643.t:0 "4월 12일"\n tfrkphn.7643.d:0 "{esc(GE_D)}"\n tfrkphn.7643.a:0 "조문부터 다시 편다."\n tfrkphn.7643.b:0 "다음 국회를 기다린다."\n'
+              f' TFRKPHN_sim_ge28_pt_y:0 " 범진보 명부로 함께 나선 진보당과 기본소득당은 [?TFRKPHN_sim_ge28_ptn|0]석을 얻었다. 화면에는 무소속 칸에 묶여 잡혔지만, 그 의석도 확보 의석에 들어갔다."\n TFRKPHN_sim_ge28_pt_n:0 ""\n'
               f' TFRKPHN_sim_ge28_win:0 "{esc(GE_T["win"])}"\n TFRKPHN_sim_ge28_lose:0 "{esc(GE_T["lose"])}"\n')
     open(p, 'w', encoding='utf-8-sig', newline='\n').write(s)
     p = R + 'common/scripted_localisation/TFRKPHN_sim_le26_scripted_loc.txt'
@@ -209,6 +214,7 @@ def ge28():
     if 'TFRKPHN_sim_ge28_dt' not in s:
         s += ('defined_text = {\n\tname = TFRKPHN_sim_ge28_dt\n\ttext = { trigger = { check_variable = { TFRKPHN_sim_seats > 150.5 } } localization_key = TFRKPHN_sim_ge28_win }\n'
               '\ttext = { localization_key = TFRKPHN_sim_ge28_lose }\n}\n'
+              'defined_text = {\n\tname = TFRKPHN_sim_ge28_pt\n\ttext = { trigger = { has_country_flag = TFRKPHN_sim_pan } localization_key = TFRKPHN_sim_ge28_pt_y }\n\ttext = { localization_key = TFRKPHN_sim_ge28_pt_n }\n}\n'
               'defined_text = {\n\tname = TFRKPHN_sim_rift_state\n'
               '\ttext = { trigger = { check_variable = { TFRKPHN_sim_rift > 84.5 } } localization_key = TFRKPHN_sim_rift_s4 }\n'
               '\ttext = { trigger = { check_variable = { TFRKPHN_sim_rift > 59.5 } } localization_key = TFRKPHN_sim_rift_s3 }\n'
@@ -239,8 +245,8 @@ PAN_D = ('총선을 일흔 날 앞두고 비례대표 명부를 정하는 날이
          '둘째 안은 진보당, 기본소득당, 노동당과 함께 범진보 연합 명부를 내는 것이었다. 진보당의 강성희와 윤종오, 기본소득당의 용혜인이 이미 회의실 밖에서 기다리고 있었다. 갈라져 있던 표를 한데 모으면 의석은 크게 늘어난다. 그러나 국민의당은 그 명부에 이름을 올린 당과는 함께 갈 수 없다고 이미 말해 두었고, 민주당은 진보 표를 빼앗긴다며 펄쩍 뛸 것이었다.\n\n'
          '심상정은 두 안을 한참 보다가 분필을 내려놓았다. 「어느 쪽이든, 정하는 건 오늘입니다.」')
 PAN_OPT = [('a', '정의당 이름으로 간다', '§Y정의당 단독 명부§!: 2028 총선에서 정의당은 §Y최대 70석§!\\n국민의당 연합과 민주당 협력은 그대로입니다.', ''),
-           ('b', '범진보 연합 명부를 낸다', '§Y범진보 연합 명부§!: 2028 총선에서 정의당 쪽 의석 §G1.3배§!, §G최대 90석§!\\n§R국민의당과의 연합이 깨집니다§!\\n민주당 협력도 §R-30§!',
-            'set_country_flag = TFRKPHN_sim_pan set_country_flag = TFRKPHN_sim_ahn_warned if = { limit = { has_variable = TFRKPHN_sim_ahn } set_variable = { TFRKPHN_sim_ahn = 0 } } add_to_variable = { TFRKPHN_sim_dem = -30 } clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 } TFRKPHN_sim_seats_calc = yes')]
+           ('b', '범진보 연합 명부를 낸다', '§Y범진보 연합 명부§!: 2028 총선에서 정의당 쪽 의석 §G1.3배§!, §G최대 90석§!\\n§R국민의당과의 연합이 깨집니다§!\\n민주당 협력도 §R-15§!\\n진보당과 기본소득당 의석은 확보 의석에 들어갑니다',
+            'set_country_flag = TFRKPHN_sim_pan set_country_flag = TFRKPHN_sim_ahn_warned if = { limit = { has_variable = TFRKPHN_sim_ahn } set_variable = { TFRKPHN_sim_ahn = 0 } } add_to_variable = { TFRKPHN_sim_dem = -15 } clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 } TFRKPHN_sim_seats_calc = yes')]
 def pan():
     p = R + 'events/TFRKPHN_sim_le26_events.txt'; s = open(p, encoding='utf-8').read()
     if 'tfrkphn.7644' not in s:
