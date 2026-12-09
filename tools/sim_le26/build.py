@@ -83,7 +83,7 @@ TT = {4: '재보궐 §G정의당 4석§!, 민주당 1석\\n국민의당 연합 �
 EV = {
  7641: ('책임론',
   '의원총회는 비공개로 시작해 두 시간 만에 공개로 바뀌었다. 문을 열라고 요구한 쪽은 여영국 의원을 비롯한 노동계 출신 의원들이었다. 「개혁 목록에 노동이 맨 뒤로 밀렸습니다. 그래서 공단에서 졌습니다.」\n\n'
-  '류호정 의원과 청년 의원들은 다른 말을 했다. 노동만 말하다가 서울과 대학가를 잃었다는 것이었다. 두 쪽 모두 같은 것을 요구했다. 누군가는 책임을 져야 한다.\n\n'
+  '류호정 의원과 청년 의원들은 다른 말을 했다. 노동만 말하다가 서울과 대학가를 잃었다는 것이었다. 두 쪽 모두 같은 것을 요구했다. 누군가는 책임을 져야 한다. 회의실 벽에는 지선 마지막 주에 내건 현수막이 아직 그대로 걸려 있었다. 지역과 현장에서 다시 시작하겠습니다. 그 아래에서 의원들은 지역도 현장도 아닌 서로를 향해 언성을 높였다.\n\n'
   '대통령실은 그날 저녁 총리 장혜영과 내무부 장관 권영국을 함께 불렀다. 한 사람은 청년 정치의 얼굴이었고, 다른 한 사람은 노동 변호사였다. 심상정은 두 사람에게 같은 질문을 했다. 「지도부를 바꾸면 수습이 됩니까.」 두 사람의 대답은 달랐다.',
   [('a', '지도부를 바꾼다', 'add_stability = -0.03 add_political_power = -50', '당내 불만 §G-30§!', -30, ''),
    ('b', '노동 쪽에 손을 내민다', 'add_political_power = -25', '당내 불만 §G-20§!\\n민중 지지도 §G+5§!\\n국민의당 연합 §R-10§!', -20,
@@ -96,7 +96,7 @@ EV = {
   [('a', '물음표 세 개.', 'add_stability = -0.03', '§R여영국, 윤소하, 배진교 의원이 탈당합니다§!: 정의당 -3석, 무소속 +3석\\n당내 불만은 §Y50§!으로', 0,
     'add_to_variable = { KOR_NatAsm_JP_seats = -3 } add_to_variable = { KOR_NatAsm_Ind_seats = 3 } set_variable = { TFRKPHN_sim_rift = 50 } KOR_rerender_NatAsm = yes TFRKPHN_sim_seats_calc = yes')]),
 }
-PIC = {7640: 'GFX_TFRKPHN_ph_7113', 7641: 'GFX_TFRKPHN_ph_7105', 7642: 'GFX_TFRKPHN_sim_three'}
+PIC = {7640: 'GFX_TFRKPHN_ph_7113', 7641: 'GFX_TFRKPHN_sim_blame', 7642: 'GFX_TFRKPHN_sim_three'}
 
 def events():
     ev = HDR + 'add_namespace = tfrkphn\n'
@@ -266,8 +266,9 @@ def pan():
     if 'TFRKPHN_sim_pan_asked' not in s: s = s.replace('\t\t}\n\t}\n}\n', hook + '\t\t}\n\t}\n}\n')
     open(p, 'w', encoding='utf-8', newline='\n').write(s)
 
+# 7641 그림: 사용자가 준 정의당 비대위 사진 tools/sim_le26/src/blame.jpg (580x320), 위에서부터 2:1. 본문에 현수막 문구와 대비되는 줄을 넣음 (16시 27분 "책임론 뒤 문구랑 대비되게").
 # 7642 그림: 사용자가 준 진보정당 대회 사진 tools/sim_le26/src/three.jpg (511x336), y 5 부터 2:1, 이벤트 필터 한 번 (2026-12-09 16시 25분 "세 장").
 def pics_gfx():
-    wr('interface/TFRKPHN_sim_le26_pics.gfx', HDR + 'spriteTypes = {\n\tspriteType = { name = "GFX_TFRKPHN_sim_three" texturefile = "gfx/event_pictures/TFRKPHN_sim_three.png" }\n}\n')
+    wr('interface/TFRKPHN_sim_le26_pics.gfx', HDR + 'spriteTypes = {\n\tspriteType = { name = "GFX_TFRKPHN_sim_three" texturefile = "gfx/event_pictures/TFRKPHN_sim_three.png" }\n\tspriteType = { name = "GFX_TFRKPHN_sim_blame" texturefile = "gfx/event_pictures/TFRKPHN_sim_blame.png" }\n}\n')
 if __name__ == '__main__':
     effects(); on_actions(); events(); rf_hook(); ge28(); pan(); people_desc(); pics_gfx(); print('ok')
