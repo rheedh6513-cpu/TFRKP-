@@ -113,7 +113,7 @@ EV = {
   [('a', '빨간 줄이 길었다.', 'add_stability = -0.03', '§R천하람, 허은아, 김웅 의원이 탈당합니다§!: 국민의힘 -3석, 무소속 +3석\\n2028 총선에서 국민의힘 §R-8석§!\\n당내 불만은 §Y50§!으로', 0,
     f'add_to_variable = {{ KOR_NatAsm_PPP_seats = -3 }} add_to_variable = {{ KOR_NatAsm_Ind_seats = 3 }} set_variable = {{ {V}rift = 50 }} KOR_rerender_NatAsm = yes')]),
 }
-PIC = {7655: 'GFX_TFRKPHN_ph_7113', 7656: 'GFX_TFRKPHN_ph_7105', 7657: 'GFX_TFRKPHN_sk_7253'}
+PIC = {7655: 'GFX_TFRKPHN_ph_7113', 7656: 'GFX_TFRKPHN_ph_7105', 7657: 'GFX_TFRKPHN_hp_7657'}
 
 def events():
     ev = HDR + 'add_namespace = tfrkphn\n'

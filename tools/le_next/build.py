@@ -129,7 +129,7 @@ SK_EFF = {4: (0.05, 1, 10), 3: (0.02, 0, 5), 2: (-0.02, 0, -5), 1: (-0.05, -1, -
 
 def events():
     ev = HDR + 'add_namespace = tfrkphn\n'
-    ev += ('country_event = {\n\tid = tfrkphn.7658\n\ttitle = tfrkphn.7658.t\n\tdesc = tfrkphn.7658.d\n\tpicture = GFX_TFRKPHN_ph_7113\n\tis_triggered_only = yes\n\tfire_only_once = yes\n'
+    ev += ('country_event = {\n\tid = tfrkphn.7658\n\ttitle = tfrkphn.7658.t\n\tdesc = tfrkphn.7658.d\n\tpicture = GFX_TFRKPHN_hp_7658\n\tis_triggered_only = yes\n\tfire_only_once = yes\n'
            '\toption = {\n\t\tname = tfrkphn.7658.a\n')
     for k in TT_STAR:
         fam = 'TFRKPHN_nx_fam_hong' if k[0] == 'h' else 'TFRKPHN_nx_fam_jt'

@@ -3,17 +3,20 @@
 #  src/<사건번호>.jpg 를 CROP (x0, y0, 폭) 으로 2:1 자르고 500x250, 이벤트 필터를 한 번 얹는다. GFX_TFRKPHN_hp_<번호>.
 #  7668 서울 공화국(광화문과 청와대 전경) / 7670 두 번째 주민투표(2011 회견, 자막과 방송사 표시는 잘라 냄) /
 #  7671 영수회담 / 7673 두 개의 광장 / 7660 경선 공고(전당대회 무대)
+#  18시 31분 (8~13): 7661 세 번째 후보(강당 회견) / 7662 대통령의 한마디(청와대 오찬) / 7663·7666 이인제 결말(청와대 정문) /
+#   7667·7669 오세훈 결말(동대구역) / 7658 차기 주자(여론조사 그래프, 아래 주석과 방송사 표시는 잘라 냄) / 7657 세 장의 탈당계(탈당 선언 현수막)
 #  18시 24분 "6,7": 7672 대정부 질문(국회 본회의장) / 7674 마지막 원내 협상(국회 사랑재, 원본이 작아 늘림)
 #  각 사건의 picture 줄은 그 사건을 만드는 도구(succ_end, hong_opp, hong_succ)에 적어 두었다.
 import os, subprocess
 from PIL import Image
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + '/'
-CROP = {'7668': (0, 40, 559), '7670': (50, 0, 500), '7671': (0, 20, 600), '7673': (0, 60, 671), '7660': (0, 60, 1920), '7672': (0, 120, 2048), '7674': (0, 25, 250)}
+CROP = {'7668': (0, 40, 559), '7670': (50, 0, 500), '7671': (0, 20, 600), '7673': (0, 60, 671), '7660': (0, 60, 1920), '7672': (0, 120, 2048), '7674': (0, 25, 250), '7661': (0, 20, 588), '7662': (0, 20, 700), '7663': (0, 40, 600), '7669': (0, 60, 516), '7658': (0, 80, 620), '7657': (0, 20, 730)}
 made = []
 ONLY = os.environ.get('HP_ONLY', '').split(',') if os.environ.get('HP_ONLY') else list(CROP)
 for eid, (x0, y0, w) in CROP.items():
     if eid not in ONLY: continue
-    im = Image.open(R + f'tools/hong_pics/src/{eid}.jpg').convert('RGB')
+    import glob
+    im = Image.open(glob.glob(R + f'tools/hong_pics/src/{eid}.*')[0]).convert('RGB')
     im = im.crop((x0, y0, x0 + w, y0 + w // 2)).resize((500, 250), Image.LANCZOS)
     p = f'gfx/event_pictures/TFRKPHN_hp_{eid}.png'
     im.save(R + p, optimize=True); made.append(p)
