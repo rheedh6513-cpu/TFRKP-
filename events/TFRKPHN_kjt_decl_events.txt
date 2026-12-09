@@ -3,7 +3,8 @@ add_namespace = tfrkphn
 country_event = {
 	id = tfrkphn.7441
 	title = tfrkphn.7441.t
-	desc = tfrkphn.7441.d
+	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_cho27 } } text = tfrkphn.7441.d }
+	desc = { trigger = { has_country_flag = TFRKPHN_cho27 } text = tfrkphn.7441.d27 }
 	picture = GFX_TFRKPHN_kjt_decl
 	is_triggered_only = yes
 	option = {

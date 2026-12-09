@@ -147,6 +147,7 @@ focus_tree = {
 	}
 	focus = {
 		id = TFRKPHN_cho_09
+		allow_branch = { NOT = { has_country_flag = TFRKPHN_cho27 } }	# cho27 국민투표 개헌 쪽에서는 숨긴다
 		icon = GFX_goal_generic_political_pressure
 		x = 11	# shift6
 		y = 4
@@ -164,6 +165,7 @@ focus_tree = {
 	}
 	focus = {
 		id = TFRKPHN_cho_10
+		allow_branch = { NOT = { has_country_flag = TFRKPHN_cho27 } }	# cho27 국민투표 개헌 쪽에서는 숨긴다
 		icon = GFX_goal_generic_army_doctrines
 		x = 10	# shift6
 		y = 5
@@ -182,6 +184,7 @@ focus_tree = {
 	}
 	focus = {
 		id = TFRKPHN_cho_11
+		allow_branch = { NOT = { has_country_flag = TFRKPHN_cho27 } }	# cho27 국민투표 개헌 쪽에서는 숨긴다
 		icon = GFX_goal_generic_political_pressure
 		x = 12	# shift6
 		y = 5
@@ -202,7 +205,7 @@ focus_tree = {
 	}
 	focus = {
 		id = TFRKPHN_cho_12
-		allow_branch = { has_country_flag = TFRKPHN_cho_shell_fired }	# 포격 전에는 숨긴다 (route_fix_shell, taiwan_fix.py)
+		allow_branch = { has_country_flag = TFRKPHN_cho_shell_fired NOT = { has_country_flag = TFRKPHN_cho27 } }	# 포격 전에는 숨긴다 (route_fix_shell, taiwan_fix.py)
 		icon = GFX_goal_generic_scales
 		x = 10	# shift6
 		y = 6
@@ -223,7 +226,7 @@ focus_tree = {
 		x = 7	# shift6
 		y = 7
 		cost = 5	# 35일 (cho_more.py)
-		prerequisite = { focus = TFRKPHN_cho_12 }
+		prerequisite = { focus = TFRKPHN_cho_12 focus = TFRKPHN_cho_x3 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_13_tt	# cho_buff
@@ -241,7 +244,7 @@ focus_tree = {
 		x = 13	# shift6
 		y = 7
 		cost = 5	# 35일 (cho_more.py)
-		prerequisite = { focus = TFRKPHN_cho_12 }
+		prerequisite = { focus = TFRKPHN_cho_12 focus = TFRKPHN_cho_x3 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_14_tt	# cho_buff
@@ -284,7 +287,7 @@ focus_tree = {
 		x = 10	# shift6
 		y = 7
 		cost = 5	# 35일 (cho_more.py)
-		prerequisite = { focus = TFRKPHN_cho_12 }
+		prerequisite = { focus = TFRKPHN_cho_12 focus = TFRKPHN_cho_x3 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_16_tt	# cho_buff
@@ -1002,12 +1005,12 @@ focus_tree = {
 	}
 	focus = {	# cho_legit 도발에는 응징을
 		id = TFRKPHN_cho_s1
-		allow_branch = { has_country_flag = TFRKPHN_cho_shell_fired }
+		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
 		icon = GFX_goal_generic_military_sphere
 		x = 16
 		y = 7
 		cost = 5	# 35일 (2026-12-03 사용자)
-		prerequisite = { focus = TFRKPHN_cho_12 }
+		prerequisite = { focus = TFRKPHN_cho_12 focus = TFRKPHN_cho_x3 }
 		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -1020,7 +1023,7 @@ focus_tree = {
 	}
 	focus = {	# cho_legit 간첩망을 걷어 낸다
 		id = TFRKPHN_cho_s2
-		allow_branch = { has_country_flag = TFRKPHN_cho_shell_fired }
+		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
 		icon = GFX_goal_generic_intelligence_exchange
 		x = 16
 		y = 8
@@ -1038,7 +1041,7 @@ focus_tree = {
 	}
 	focus = {	# cho_legit 공단에 불을 켠다
 		id = TFRKPHN_cho_s3
-		allow_branch = { has_country_flag = TFRKPHN_cho_shell_fired }
+		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
 		icon = GFX_goal_generic_construct_civ_factory
 		x = 16
 		y = 9
@@ -1055,12 +1058,12 @@ focus_tree = {
 	}
 	focus = {	# cho_legit2 해협을 잊지 않는다
 		id = TFRKPHN_cho_s4
-		allow_branch = { has_country_flag = TFRKPHN_cho_shell_fired }
+		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
 		icon = GFX_goal_generic_national_unity
 		x = 18
 		y = 7
 		cost = 5	# 35일 (2026-12-03 사용자)
-		prerequisite = { focus = TFRKPHN_cho_12 }
+		prerequisite = { focus = TFRKPHN_cho_12 focus = TFRKPHN_cho_x3 }
 		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -1073,7 +1076,7 @@ focus_tree = {
 	}
 	focus = {	# cho_legit2 중국 없는 공급망
 		id = TFRKPHN_cho_s5
-		allow_branch = { has_country_flag = TFRKPHN_cho_shell_fired }
+		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
 		icon = GFX_goal_generic_trade
 		x = 18
 		y = 8
@@ -1090,7 +1093,7 @@ focus_tree = {
 	}
 	focus = {	# cho_legit3 국산화 총력
 		id = TFRKPHN_cho_s6
-		allow_branch = { has_country_flag = TFRKPHN_cho_shell_fired }
+		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
 		icon = GFX_goal_generic_production
 		x = 18
 		y = 9
@@ -1107,12 +1110,12 @@ focus_tree = {
 	}
 	focus = {	# cho_more 참전 용사의 날
 		id = TFRKPHN_cho_j1
-		allow_branch = { has_country_flag = TFRKPHN_cho_shell_fired }
+		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
 		icon = GFX_goal_generic_military_sphere
 		x = 20
 		y = 7
 		cost = 5	# 35일
-		prerequisite = { focus = TFRKPHN_cho_12 }
+		prerequisite = { focus = TFRKPHN_cho_12 focus = TFRKPHN_cho_x3 }
 		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -1124,7 +1127,7 @@ focus_tree = {
 	}
 	focus = {	# cho_more 향토예비군 재건
 		id = TFRKPHN_cho_j2
-		allow_branch = { has_country_flag = TFRKPHN_cho_shell_fired }
+		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
 		icon = GFX_goal_generic_army_doctrines
 		x = 20
 		y = 8
@@ -1141,7 +1144,7 @@ focus_tree = {
 	}
 	focus = {	# cho_more 새 교과서
 		id = TFRKPHN_cho_j3
-		allow_branch = { has_country_flag = TFRKPHN_cho_shell_fired }
+		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
 		icon = GFX_goal_generic_propaganda
 		x = 20
 		y = 9
@@ -1158,12 +1161,12 @@ focus_tree = {
 	}
 	focus = {	# cho_more 돌아온 공장
 		id = TFRKPHN_cho_j4
-		allow_branch = { has_country_flag = TFRKPHN_cho_shell_fired }
+		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
 		icon = GFX_goal_generic_production
 		x = 22
 		y = 7
 		cost = 5	# 35일
-		prerequisite = { focus = TFRKPHN_cho_12 }
+		prerequisite = { focus = TFRKPHN_cho_12 focus = TFRKPHN_cho_x3 }
 		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -1177,7 +1180,7 @@ focus_tree = {
 	}
 	focus = {	# cho_more 태극기 마을
 		id = TFRKPHN_cho_j5
-		allow_branch = { has_country_flag = TFRKPHN_cho_shell_fired }
+		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
 		icon = GFX_goal_generic_national_unity
 		x = 22
 		y = 8
@@ -1194,7 +1197,7 @@ focus_tree = {
 	}
 	focus = {	# cho_more 국방 성금
 		id = TFRKPHN_cho_j6
-		allow_branch = { has_country_flag = TFRKPHN_cho_shell_fired }
+		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
 		icon = GFX_goal_generic_more_war_support
 		x = 22
 		y = 9
@@ -1675,7 +1678,7 @@ focus_tree = {
 		x = 2
 		y = 7
 		cost = 5	# 35일
-		prerequisite = { focus = TFRKPHN_cho_12 }
+		prerequisite = { focus = TFRKPHN_cho_12 focus = TFRKPHN_cho_x3 }
 		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -1722,7 +1725,7 @@ focus_tree = {
 		x = 4
 		y = 7
 		cost = 5	# 35일
-		prerequisite = { focus = TFRKPHN_cho_12 }
+		prerequisite = { focus = TFRKPHN_cho_12 focus = TFRKPHN_cho_x3 }
 		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -1868,4 +1871,43 @@ focus_tree = {
 	# Korea Plus 원본의 국방개혁 가지와 대아대전 가지 (cho_army.py). 국방개혁 가지는 조원진 20번 뒤에 열린다.
 	shared_focus = KOR_yoon_army_upper
 	shared_focus = KOR_gwr_reserve_forces
+	focus = {	# cho27
+		id = TFRKPHN_cho_x1
+		allow_branch = { has_country_flag = TFRKPHN_cho27 }
+		icon = GFX_goal_generic_political_pressure
+		x = 11
+		y = 4
+		cost = 3
+		prerequisite = { focus = TFRKPHN_cho_08 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7682 days = 1 } }
+		}
+	}
+	focus = {	# cho27
+		id = TFRKPHN_cho_x2
+		allow_branch = { has_country_flag = TFRKPHN_cho27 }
+		icon = GFX_goal_generic_scales
+		x = 11
+		y = 5
+		cost = 3
+		prerequisite = { focus = TFRKPHN_cho_x1 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7683 days = 1 } }
+		}
+	}
+	focus = {	# cho27
+		id = TFRKPHN_cho_x3
+		allow_branch = { has_country_flag = TFRKPHN_cho27 }
+		icon = GFX_goal_generic_national_unity
+		x = 10
+		y = 6
+		cost = 5
+		prerequisite = { focus = TFRKPHN_cho_x2 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7684 days = 1 } }
+		}
+	}
 }

@@ -67,7 +67,8 @@ country_event = {
 country_event = {
 	id = tfrkphn.7276
 	title = tfrkphn.7276.t
-	desc = tfrkphn.7276.d
+	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_cho27 } } text = tfrkphn.7276.d }
+	desc = { trigger = { has_country_flag = TFRKPHN_cho27 } text = tfrkphn.7276.d27 }
 	picture = GFX_TFRKPHN_ph_7276
 	is_triggered_only = yes
 	option = {

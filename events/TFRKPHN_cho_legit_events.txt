@@ -3,7 +3,8 @@ add_namespace = tfrkphn
 country_event = {
 	id = tfrkphn.7395
 	title = tfrkphn.7395.t
-	desc = tfrkphn.7395.d
+	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_cho27 } } text = tfrkphn.7395.d }
+	desc = { trigger = { has_country_flag = TFRKPHN_cho27 } text = tfrkphn.7395.d27 }
 	picture = GFX_TFRKPHN_ph_7269
 	is_triggered_only = yes
 	option = {
@@ -98,7 +99,8 @@ country_event = {	# 물려받은 성적표: 권한대행이 들어서고 보름 
 country_event = {
 	id = tfrkphn.7399
 	title = tfrkphn.7399.t
-	desc = tfrkphn.7399.d
+	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_cho27 } } text = tfrkphn.7399.d }
+	desc = { trigger = { has_country_flag = TFRKPHN_cho27 } text = tfrkphn.7399.d27 }
 	picture = GFX_TFRKPHN_ph_7283
 	is_triggered_only = yes
 	option = {
@@ -157,7 +159,8 @@ country_event = {
 country_event = {
 	id = tfrkphn.7403
 	title = tfrkphn.7403.t
-	desc = tfrkphn.7403.d
+	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_cho27 } } text = tfrkphn.7403.d }
+	desc = { trigger = { has_country_flag = TFRKPHN_cho27 } text = tfrkphn.7403.d27 }
 	picture = GFX_TFRKPHN_ph_7283
 	is_triggered_only = yes
 	option = {

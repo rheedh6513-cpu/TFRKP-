@@ -26,8 +26,8 @@ scripted_gui = {
 			TFRKPHN_cho_qb4_click_enabled = { has_political_power > 49 NOT = { has_country_flag = TFRKPHN_cho_qb4_cd } }
 			TFRKPHN_cho_qb5_click_enabled = { always = no }
 			TFRKPHN_cho_qb9_click_enabled = { has_political_power > 49 NOT = { has_country_flag = TFRKPHN_cho_qb9_cd } }
-			TFRKPHN_cho_qb9_visible = { NOT = { has_completed_focus = TFRKPHN_cho_12 } }
-			TFRKPHN_cho_qg9_visible = { has_completed_focus = TFRKPHN_cho_12 }
+			TFRKPHN_cho_qb9_visible = { NOT = { OR = { has_completed_focus = TFRKPHN_cho_12 has_completed_focus = TFRKPHN_cho_x3 } } }
+			TFRKPHN_cho_qg9_visible = { OR = { has_completed_focus = TFRKPHN_cho_12 has_completed_focus = TFRKPHN_cho_x3 } }
 			TFRKPHN_cho_qg9_click_enabled = { always = no }
 			TFRKPHN_cho_qb10_click_enabled = { has_political_power > 49 NOT = { has_country_flag = TFRKPHN_cho_qb10_cd } }
 			TFRKPHN_cho_qb10_visible = { NOT = { has_completed_focus = TFRKPHN_cho_18 } }
