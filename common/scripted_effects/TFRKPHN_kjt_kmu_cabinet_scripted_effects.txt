@@ -8,7 +8,7 @@ TFRKPHN_kjt_cabinet_appoint = {
 		if = { limit = { NOT = { has_idea = TFRKPHN_kjtc_lee_yong_joon_FM } } add_ideas = TFRKPHN_kjtc_lee_yong_joon_FM }
 		if = { limit = { NOT = { has_idea = TFRKPHN_kjtc_choo_kyung_ho_EM } } add_ideas = TFRKPHN_kjtc_choo_kyung_ho_EM }
 		if = { limit = { NOT = { has_idea = TFRKPHN_kjtc_jeong_jeom_sig_IM } } add_ideas = TFRKPHN_kjtc_jeong_jeom_sig_IM }
-		if = { limit = { NOT = { has_idea = TFRKPHN_kjtc_kim_kyou_hyun_IntelM } } add_ideas = TFRKPHN_kjtc_kim_kyou_hyun_IntelM }
+		if = { limit = { NOT = { has_idea = TFRKPHN_kjtc_min_kyung_wook_IntelM } } add_ideas = TFRKPHN_kjtc_min_kyung_wook_IntelM }
 		if = { limit = { NOT = { has_idea = TFRKPHN_kjtc_roh_sang_won_TM } } add_ideas = TFRKPHN_kjtc_roh_sang_won_TM }
 	}
 }
@@ -18,7 +18,7 @@ TFRKPHN_kjt_cabinet_clear = {
 		if = { limit = { has_idea = TFRKPHN_kjtc_lee_yong_joon_FM } remove_ideas = TFRKPHN_kjtc_lee_yong_joon_FM }
 		if = { limit = { has_idea = TFRKPHN_kjtc_choo_kyung_ho_EM } remove_ideas = TFRKPHN_kjtc_choo_kyung_ho_EM }
 		if = { limit = { has_idea = TFRKPHN_kjtc_jeong_jeom_sig_IM } remove_ideas = TFRKPHN_kjtc_jeong_jeom_sig_IM }
-		if = { limit = { has_idea = TFRKPHN_kjtc_kim_kyou_hyun_IntelM } remove_ideas = TFRKPHN_kjtc_kim_kyou_hyun_IntelM }
+		if = { limit = { has_idea = TFRKPHN_kjtc_min_kyung_wook_IntelM } remove_ideas = TFRKPHN_kjtc_min_kyung_wook_IntelM }
 		if = { limit = { has_idea = TFRKPHN_kjtc_roh_sang_won_TM } remove_ideas = TFRKPHN_kjtc_roh_sang_won_TM }
 		clr_country_flag = TFRKPHN_kjt_cabinet_set
 	}
@@ -28,7 +28,7 @@ TFRKPHN_kmu_cabinet_appoint = {
 	TFRKPHN_clear_all_ministers = yes
 	hidden_effect = {
 		set_country_flag = TFRKPHN_kmu_cabinet_set
-		if = { limit = { NOT = { has_idea = TFRKPHN_kmuc_won_hee_ryong_HM } } add_ideas = TFRKPHN_kmuc_won_hee_ryong_HM }
+		if = { limit = { NOT = { has_idea = TFRKPHN_kmuc_hwang_kyo_ahn_HM } } add_ideas = TFRKPHN_kmuc_hwang_kyo_ahn_HM }
 		if = { limit = { NOT = { has_idea = TFRKPHN_kmuc_kim_sung_han_FM } } add_ideas = TFRKPHN_kmuc_kim_sung_han_FM }
 		if = { limit = { NOT = { has_idea = TFRKPHN_kmuc_choi_sang_mok_EM } } add_ideas = TFRKPHN_kmuc_choi_sang_mok_EM }
 		if = { limit = { NOT = { has_idea = TFRKPHN_kmuc_lee_sang_min_IM } } add_ideas = TFRKPHN_kmuc_lee_sang_min_IM }
@@ -38,7 +38,7 @@ TFRKPHN_kmu_cabinet_appoint = {
 }
 TFRKPHN_kmu_cabinet_clear = {
 	hidden_effect = {
-		if = { limit = { has_idea = TFRKPHN_kmuc_won_hee_ryong_HM } remove_ideas = TFRKPHN_kmuc_won_hee_ryong_HM }
+		if = { limit = { has_idea = TFRKPHN_kmuc_hwang_kyo_ahn_HM } remove_ideas = TFRKPHN_kmuc_hwang_kyo_ahn_HM }
 		if = { limit = { has_idea = TFRKPHN_kmuc_kim_sung_han_FM } remove_ideas = TFRKPHN_kmuc_kim_sung_han_FM }
 		if = { limit = { has_idea = TFRKPHN_kmuc_choi_sang_mok_EM } remove_ideas = TFRKPHN_kmuc_choi_sang_mok_EM }
 		if = { limit = { has_idea = TFRKPHN_kmuc_lee_sang_min_IM } remove_ideas = TFRKPHN_kmuc_lee_sang_min_IM }
