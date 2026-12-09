@@ -348,7 +348,7 @@ focus_tree = {
 			custom_effect_tooltip = TFRKPHN_cb_19_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_pp = 0.02 } force_update_dynamic_modifier = yes } }
 			add_political_power = 40
-			hidden_effect = { country_event = { id = tfrkphn.7172 days = 1 } }
+			hidden_effect = { country_event = { id = tfrkphn.7734 days = 1 } }	# heir_scale 경선부터
 			mark_focus_tree_layout_dirty = yes	# cho_succ 국방개혁 가지를 연다
 		}
 	}

@@ -10,6 +10,9 @@ guiTypes = {
 			background = { name = "background" spriteType = "GFX_tiled_decisions_bg_small" alwaystransparent = yes }
 			iconType = { name = "TFRKPHN_cr_banner" position = { x = 8 y = 8 } spriteType = "GFX_TFRKPHN_cr_banner" pdx_tooltip = "TFRKPHN_cr_banner_tt" }
 			instantTextBoxType = { name = "TFRKPHN_cr_top" position = { x = 18 y = 14 } text = "TFRKPHN_cr_top" font = "hoi_18mbs" format = left maxWidth = 460 maxHeight = 24 alwaystransparent = yes }
+			iconType = { name = "TFRKPHN_hs_back" position = { x = 196 y = 82 } spriteType = "GFX_TFRKPHN_heir_back" alwaystransparent = yes }	# heir_scale
+			iconType = { name = "TFRKPHN_hs_icon" position = { x = 446 y = 84 } spriteType = "GFX_TFRKPHN_heir_scale" pdx_tooltip = "TFRKPHN_hs_icon_tt" }	# heir_scale
+			instantTextBoxType = { name = "TFRKPHN_hs_txt" position = { x = 196 y = 96 } text = "TFRKPHN_hs_txt" font = "hoi_16mbs" format = right maxWidth = 244 maxHeight = 20 alwaystransparent = yes }	# heir_scale
 			buttonType = { name = "TFRKPHN_cr_b1" position = { x = 8 y = 136 } spriteType = "GFX_TFRKPHN_cr_b1" pdx_tooltip = "TFRKPHN_cr_b1_tt" clicksound = click_default }
 			buttonType = { name = "TFRKPHN_cr_b2" position = { x = 130 y = 136 } spriteType = "GFX_TFRKPHN_cr_b2" pdx_tooltip = "TFRKPHN_cr_b2_tt" clicksound = click_default }
 			buttonType = { name = "TFRKPHN_cr_b3" position = { x = 252 y = 136 } spriteType = "GFX_TFRKPHN_cr_b3" pdx_tooltip = "TFRKPHN_cr_b3_tt" clicksound = click_default }

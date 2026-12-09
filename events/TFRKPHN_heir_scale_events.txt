@@ -1,0 +1,42 @@
+# [안내] 우공 후계 저울. tools/heir_scale/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7734
+	title = tfrkphn.7734.t
+	desc = tfrkphn.7734.d
+	picture = GFX_TFRKPHN_chop_7172
+	is_triggered_only = yes
+	immediate = { hidden_effect = { TFRKPHN_heir_calc = yes } }
+	option = {
+		name = tfrkphn.7734.a
+		custom_effect_tooltip = TFRKPHN_hs_now_tt
+		custom_effect_tooltip = TFRKPHN_hs_icon_tt
+		hidden_effect = { country_event = { id = tfrkphn.7735 days = 7 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7735
+	title = tfrkphn.7735.t
+	desc = tfrkphn.7735.d
+	picture = GFX_TFRKPHN_chop_7173
+	is_triggered_only = yes
+	immediate = { hidden_effect = { TFRKPHN_heir_calc = yes } }
+	option = {
+		name = tfrkphn.7735.a
+		custom_effect_tooltip = tfrkphn.7735.a_tt
+		if = { limit = { has_variable = TFRKPHN_cr } add_to_variable = { TFRKPHN_cr = 3 } }
+		hidden_effect = { set_variable = { TFRKPHN_heir_say = 4 } TFRKPHN_heir_calc = yes if = { limit = { has_variable = TFRKPHN_cr } TFRKPHN_cr_refresh = yes } country_event = { id = tfrkphn.7172 days = 5 } }
+	}
+	option = {
+		name = tfrkphn.7735.b
+		custom_effect_tooltip = tfrkphn.7735.b_tt
+		if = { limit = { has_variable = TFRKPHN_cr } add_to_variable = { TFRKPHN_cr = -3 } } add_stability = -0.02
+		hidden_effect = { set_variable = { TFRKPHN_heir_say = -4 } TFRKPHN_heir_calc = yes if = { limit = { has_variable = TFRKPHN_cr } TFRKPHN_cr_refresh = yes } country_event = { id = tfrkphn.7172 days = 5 } }
+	}
+	option = {
+		name = tfrkphn.7735.c
+		custom_effect_tooltip = tfrkphn.7735.c_tt
+		add_political_power = 50
+		hidden_effect = { set_variable = { TFRKPHN_heir_say = 0 } TFRKPHN_heir_calc = yes if = { limit = { has_variable = TFRKPHN_cr } TFRKPHN_cr_refresh = yes } country_event = { id = tfrkphn.7172 days = 5 } }
+	}
+}
