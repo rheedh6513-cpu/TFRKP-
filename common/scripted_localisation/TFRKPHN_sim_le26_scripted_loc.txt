@@ -1,59 +1,8 @@
+# [안내] 심상정 루트 2026 지선의 결과. tools/sim_le26/build.py 가 만든다.
 defined_text = {
-	name = TFRKPHN_l6_jp_line
-	text = { trigger = { has_focus_tree = TFRKPHN_sim_tree check_variable = { TFRKPHN_l6_sel = 1 } } localization_key = TFRKPHN_l6_jpl_1 }
-	text = { trigger = { has_focus_tree = TFRKPHN_sim_tree check_variable = { TFRKPHN_l6_sel = 2 } } localization_key = TFRKPHN_l6_jpl_2 }
-	text = { trigger = { has_focus_tree = TFRKPHN_sim_tree check_variable = { TFRKPHN_l6_sel = 4 } } localization_key = TFRKPHN_l6_jpl_4 }
-	text = { trigger = { has_focus_tree = TFRKPHN_sim_tree check_variable = { TFRKPHN_l6_sel = 7 } has_country_flag = TFRKPHN_sim_unity } localization_key = TFRKPHN_l6_jpl_7u }
-	text = { trigger = { has_focus_tree = TFRKPHN_sim_tree check_variable = { TFRKPHN_l6_sel = 7 } } localization_key = TFRKPHN_l6_jpl_7 }
-	text = { trigger = { has_focus_tree = TFRKPHN_sim_tree check_variable = { TFRKPHN_l6_sel = 14 } } localization_key = TFRKPHN_l6_jpl_14 }
-	text = { trigger = { has_focus_tree = TFRKPHN_sim_tree check_variable = { TFRKPHN_l6_sel = 16 } } localization_key = TFRKPHN_l6_jpl_16 }
-	text = { trigger = { has_focus_tree = TFRKPHN_sim_tree check_variable = { TFRKPHN_l6_sel = 17 } has_country_flag = TFRKPHN_sim_unity } localization_key = TFRKPHN_l6_jpl_17u }
-	text = { trigger = { has_focus_tree = TFRKPHN_sim_tree check_variable = { TFRKPHN_l6_sel = 17 } } localization_key = TFRKPHN_l6_jpl_17 }
-	text = { trigger = { has_focus_tree = TFRKPHN_sim_tree has_country_flag = TFRKPHN_sim_unity } localization_key = TFRKPHN_l6_jpl_uni }
-	text = { trigger = { has_focus_tree = TFRKPHN_sim_tree } localization_key = TFRKPHN_l6_jpl_solo }
-	text = { localization_key = TFRKPHN_NA_empty }
-}
-defined_text = {
-	name = TFRKPHN_l6_jpr_1
-	text = { trigger = { has_country_flag = TFRKPHN_g6_1_j } localization_key = TFRKPHN_l6_jpr_1_w }
-	text = { localization_key = TFRKPHN_l6_jpr_1_l }
-}
-defined_text = {
-	name = TFRKPHN_l6_jpr_2
-	text = { trigger = { has_country_flag = TFRKPHN_g6_2_j } localization_key = TFRKPHN_l6_jpr_2_w }
-	text = { localization_key = TFRKPHN_l6_jpr_2_l }
-}
-defined_text = {
-	name = TFRKPHN_l6_jpr_4
-	text = { trigger = { has_country_flag = TFRKPHN_g6_4_j } localization_key = TFRKPHN_l6_jpr_4_w }
-	text = { localization_key = TFRKPHN_l6_jpr_4_l }
-}
-defined_text = {
-	name = TFRKPHN_l6_jpr_7
-	text = { trigger = { has_country_flag = TFRKPHN_g6_7_j has_country_flag = TFRKPHN_sim_unity } localization_key = TFRKPHN_l6_jpr_7_wu }
-	text = { trigger = { has_country_flag = TFRKPHN_sim_unity } localization_key = TFRKPHN_l6_jpr_7_lu }
-	text = { trigger = { has_country_flag = TFRKPHN_g6_7_j } localization_key = TFRKPHN_l6_jpr_7_w }
-	text = { localization_key = TFRKPHN_l6_jpr_7_l }
-}
-defined_text = {
-	name = TFRKPHN_l6_jpr_14
-	text = { trigger = { has_country_flag = TFRKPHN_g6_14_j } localization_key = TFRKPHN_l6_jpr_14_w }
-	text = { localization_key = TFRKPHN_l6_jpr_14_l }
-}
-defined_text = {
-	name = TFRKPHN_l6_jpr_16
-	text = { trigger = { has_country_flag = TFRKPHN_g6_16_j } localization_key = TFRKPHN_l6_jpr_16_w }
-	text = { localization_key = TFRKPHN_l6_jpr_16_l }
-}
-defined_text = {
-	name = TFRKPHN_l6_jpr_17
-	text = { trigger = { has_country_flag = TFRKPHN_g6_17_j has_country_flag = TFRKPHN_sim_unity } localization_key = TFRKPHN_l6_jpr_17_wu }
-	text = { trigger = { has_country_flag = TFRKPHN_sim_unity } localization_key = TFRKPHN_l6_jpr_17_lu }
-	text = { trigger = { has_country_flag = TFRKPHN_g6_17_j } localization_key = TFRKPHN_l6_jpr_17_w }
-	text = { localization_key = TFRKPHN_l6_jpr_17_l }
-}
-defined_text = {
-	name = TFRKPHN_l6_jp_rest
-	text = { trigger = { has_country_flag = TFRKPHN_sim_unity } localization_key = TFRKPHN_l6_jp_rest_u }
-	text = { localization_key = TFRKPHN_l6_jp_rest_s }
+	name = TFRKPHN_sim_le26_dt
+	text = { trigger = { check_variable = { TFRKPHN_sim_le26_g = 4 } } localization_key = TFRKPHN_sim_le26_d4 }
+	text = { trigger = { check_variable = { TFRKPHN_sim_le26_g = 3 } } localization_key = TFRKPHN_sim_le26_d3 }
+	text = { trigger = { check_variable = { TFRKPHN_sim_le26_g = 2 } } localization_key = TFRKPHN_sim_le26_d2 }
+	text = { trigger = { check_variable = { TFRKPHN_sim_le26_g = 1 } } localization_key = TFRKPHN_sim_le26_d1 }
 }

@@ -1,5 +1,6 @@
 # [안내] 심상정 정부 개혁 속도와 확보 의석. sim_tabs_build.py가 만든다.
 TFRKPHN_sim_rf_pace = {
+	if = { limit = { has_variable = TFRKPHN_sim_rift } add_to_variable = { TFRKPHN_sim_rift = -3 } clamp_variable = { var = TFRKPHN_sim_rift min = 0 max = 100 } }	# sim_le26 개혁이 통과하면 당내 불만 -3
 	hidden_effect = {
 		if = { limit = { check_variable = { TFRKPHN_sim_rf_last < 90 } } add_to_variable = { TFRKPHN_sim_people = -10 } clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 } set_country_flag = { flag = TFRKPHN_sim_too_fast days = 180 } }
 		set_variable = { TFRKPHN_sim_rf_last = 0 }

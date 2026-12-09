@@ -1,134 +1,42 @@
-# [안내] 심상정 루트 2026 지방선거 정의당 후보.
-# 정의당 지지 j = 기본 + (민중 지지도 - 30) / 4 (단일 후보 +4). 국민의힘 = v(100-j)/100, 민주당 = (100-v)(100-j)/100, j가 둘보다 크면 당선.
-TFRKPHN_l6_jp_calc = {
-	set_variable = { TFRKPHN_l6_j1 = TFRKPHN_sim_people }
-	subtract_from_variable = { TFRKPHN_l6_j1 = 30 }
-	divide_variable = { TFRKPHN_l6_j1 = 4 }
-	add_to_variable = { TFRKPHN_l6_j1 = 12 }
-	clamp_variable = { var = TFRKPHN_l6_j1 min = 2 max = 60 }
-	round_variable = TFRKPHN_l6_j1
-	set_variable = { TFRKPHN_l6_j2 = TFRKPHN_sim_people }
-	subtract_from_variable = { TFRKPHN_l6_j2 = 30 }
-	divide_variable = { TFRKPHN_l6_j2 = 4 }
-	add_to_variable = { TFRKPHN_l6_j2 = 16 }
-	clamp_variable = { var = TFRKPHN_l6_j2 min = 2 max = 60 }
-	round_variable = TFRKPHN_l6_j2
-	set_variable = { TFRKPHN_l6_j4 = TFRKPHN_sim_people }
-	subtract_from_variable = { TFRKPHN_l6_j4 = 30 }
-	divide_variable = { TFRKPHN_l6_j4 = 4 }
-	add_to_variable = { TFRKPHN_l6_j4 = 24 }
-	clamp_variable = { var = TFRKPHN_l6_j4 min = 2 max = 60 }
-	round_variable = TFRKPHN_l6_j4
-	set_variable = { TFRKPHN_l6_j7 = TFRKPHN_sim_people }
-	subtract_from_variable = { TFRKPHN_l6_j7 = 30 }
-	divide_variable = { TFRKPHN_l6_j7 = 4 }
-	add_to_variable = { TFRKPHN_l6_j7 = 30 }
-	if = { limit = { has_country_flag = TFRKPHN_sim_unity } add_to_variable = { TFRKPHN_l6_j7 = 4 } }
-	clamp_variable = { var = TFRKPHN_l6_j7 min = 2 max = 60 }
-	round_variable = TFRKPHN_l6_j7
-	set_variable = { TFRKPHN_l6_j14 = TFRKPHN_sim_people }
-	subtract_from_variable = { TFRKPHN_l6_j14 = 30 }
-	divide_variable = { TFRKPHN_l6_j14 = 4 }
-	add_to_variable = { TFRKPHN_l6_j14 = 27 }
-	clamp_variable = { var = TFRKPHN_l6_j14 min = 2 max = 60 }
-	round_variable = TFRKPHN_l6_j14
-	set_variable = { TFRKPHN_l6_j16 = TFRKPHN_sim_people }
-	subtract_from_variable = { TFRKPHN_l6_j16 = 30 }
-	divide_variable = { TFRKPHN_l6_j16 = 4 }
-	add_to_variable = { TFRKPHN_l6_j16 = 26 }
-	clamp_variable = { var = TFRKPHN_l6_j16 min = 2 max = 60 }
-	round_variable = TFRKPHN_l6_j16
-	set_variable = { TFRKPHN_l6_j17 = TFRKPHN_sim_people }
-	subtract_from_variable = { TFRKPHN_l6_j17 = 30 }
-	divide_variable = { TFRKPHN_l6_j17 = 4 }
-	add_to_variable = { TFRKPHN_l6_j17 = 18 }
-	if = { limit = { has_country_flag = TFRKPHN_sim_unity } add_to_variable = { TFRKPHN_l6_j17 = 4 } }
-	clamp_variable = { var = TFRKPHN_l6_j17 min = 2 max = 60 }
-	round_variable = TFRKPHN_l6_j17
+# [안내] 심상정 루트 2026 지선의 결과. tools/sim_le26/build.py 가 만든다.
+TFRKPHN_sim_le26_grade = {
+	if = { limit = { check_variable = { TFRKPHN_jt_wa > 8.5 } } set_variable = { TFRKPHN_sim_le26_g = 4 } }
+	else_if = { limit = { check_variable = { TFRKPHN_jt_wa > 5.5 } } set_variable = { TFRKPHN_sim_le26_g = 3 } }
+	else_if = { limit = { check_variable = { TFRKPHN_jt_wa > 2.5 } } set_variable = { TFRKPHN_sim_le26_g = 2 } }
+	else = { set_variable = { TFRKPHN_sim_le26_g = 1 } }
+	set_variable = { TFRKPHN_sim_le26_base = TFRKPHN_jt_wa }
 }
-TFRKPHN_l6_jp_pre = {
-	TFRKPHN_l6_jp_calc = yes
-	if = { limit = { has_country_flag = TFRKPHN_sim_unity } add_to_variable = { TFRKPHN_l6_v3 = -2 } } else = { add_to_variable = { TFRKPHN_l6_v3 = 1 } }
-	if = { limit = { has_country_flag = TFRKPHN_sim_unity } add_to_variable = { TFRKPHN_l6_v6 = -2 } } else = { add_to_variable = { TFRKPHN_l6_v6 = 1 } }
-	if = { limit = { has_country_flag = TFRKPHN_sim_unity } add_to_variable = { TFRKPHN_l6_v8 = -2 } } else = { add_to_variable = { TFRKPHN_l6_v8 = 1 } }
-	if = { limit = { has_country_flag = TFRKPHN_sim_unity } add_to_variable = { TFRKPHN_l6_v9 = -2 } } else = { add_to_variable = { TFRKPHN_l6_v9 = 1 } }
-	if = { limit = { has_country_flag = TFRKPHN_sim_unity } add_to_variable = { TFRKPHN_l6_v10 = -2 } } else = { add_to_variable = { TFRKPHN_l6_v10 = 1 } }
-	if = { limit = { has_country_flag = TFRKPHN_sim_unity } add_to_variable = { TFRKPHN_l6_v11 = -2 } } else = { add_to_variable = { TFRKPHN_l6_v11 = 1 } }
-	if = { limit = { has_country_flag = TFRKPHN_sim_unity } add_to_variable = { TFRKPHN_l6_v12 = -2 } } else = { add_to_variable = { TFRKPHN_l6_v12 = 1 } }
-	if = { limit = { has_country_flag = TFRKPHN_sim_unity } add_to_variable = { TFRKPHN_l6_v13 = -2 } } else = { add_to_variable = { TFRKPHN_l6_v13 = 1 } }
-	if = { limit = { has_country_flag = TFRKPHN_sim_unity } add_to_variable = { TFRKPHN_l6_v15 = -2 } } else = { add_to_variable = { TFRKPHN_l6_v15 = 1 } }
+TFRKPHN_sim_le26_apply = {
+	if = { limit = { NOT = { has_variable = TFRKPHN_sim_rift } } set_variable = { TFRKPHN_sim_rift = 20 } }
+	if = { limit = { check_variable = { TFRKPHN_sim_le26_g = 4 } }
+		add_to_variable = { KOR_NatAsm_JP_seats = 4 } add_to_variable = { KOR_NatAsm_DP_seats = 1 }
+		set_temp_variable = { le_lost = 5 } TFRKPHN_sim_le26_take = yes
+		if = { limit = { has_variable = TFRKPHN_sim_ahn NOT = { has_country_flag = TFRKPHN_sim_ahn_broken } } add_to_variable = { TFRKPHN_sim_ahn = 10 } }
+		add_to_variable = { TFRKPHN_sim_dem = 5 } add_to_variable = { TFRKPHN_sim_rift = -15 }
+	}
+	if = { limit = { check_variable = { TFRKPHN_sim_le26_g = 3 } }
+		add_to_variable = { KOR_NatAsm_JP_seats = 2 } add_to_variable = { KOR_NatAsm_DP_seats = 3 }
+		set_temp_variable = { le_lost = 5 } TFRKPHN_sim_le26_take = yes
+		if = { limit = { has_variable = TFRKPHN_sim_ahn NOT = { has_country_flag = TFRKPHN_sim_ahn_broken } } add_to_variable = { TFRKPHN_sim_ahn = 5 } }
+		add_to_variable = { TFRKPHN_sim_dem = 0 } add_to_variable = { TFRKPHN_sim_rift = -5 }
+	}
+	if = { limit = { check_variable = { TFRKPHN_sim_le26_g = 2 } }
+		add_to_variable = { KOR_NatAsm_JP_seats = 1 } add_to_variable = { KOR_NatAsm_DP_seats = 4 }
+		set_temp_variable = { le_lost = 5 } TFRKPHN_sim_le26_take = yes
+		if = { limit = { has_variable = TFRKPHN_sim_ahn NOT = { has_country_flag = TFRKPHN_sim_ahn_broken } } add_to_variable = { TFRKPHN_sim_ahn = -5 } }
+		add_to_variable = { TFRKPHN_sim_dem = -5 } add_to_variable = { TFRKPHN_sim_rift = 15 }
+	}
+	if = { limit = { check_variable = { TFRKPHN_sim_le26_g = 1 } }
+		add_to_variable = { KOR_NatAsm_JP_seats = 0 } add_to_variable = { KOR_NatAsm_DP_seats = 5 }
+		set_temp_variable = { le_lost = 5 } TFRKPHN_sim_le26_take = yes
+		if = { limit = { has_variable = TFRKPHN_sim_ahn NOT = { has_country_flag = TFRKPHN_sim_ahn_broken } } add_to_variable = { TFRKPHN_sim_ahn = -15 } }
+		add_to_variable = { TFRKPHN_sim_dem = -10 } add_to_variable = { TFRKPHN_sim_rift = 35 }
+	}
+	clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 } clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 } clamp_variable = { var = TFRKPHN_sim_rift min = 0 max = 100 } if = { limit = { has_variable = TFRKPHN_sim_ahn } clamp_variable = { var = TFRKPHN_sim_ahn min = 0 max = 100 } }
+	KOR_rerender_NatAsm = yes
+	TFRKPHN_sim_seats_calc = yes
 }
-TFRKPHN_l6_jp_count = {
-	set_variable = { TFRKPHN_l6_jp_wins = 0 }
-	set_temp_variable = { jq = 100 }
-	subtract_from_temp_variable = { jq = TFRKPHN_l6_j1 }
-	set_temp_variable = { jp_ = TFRKPHN_l6_v1 }
-	multiply_temp_variable = { jp_ = jq }
-	divide_temp_variable = { jp_ = 100 }
-	set_temp_variable = { jd_ = 100 }
-	subtract_from_temp_variable = { jd_ = TFRKPHN_l6_v1 }
-	multiply_temp_variable = { jd_ = jq }
-	divide_temp_variable = { jd_ = 100 }
-	if = { limit = { check_variable = { TFRKPHN_l6_j1 > jp_ } check_variable = { TFRKPHN_l6_j1 > jd_ } } set_country_flag = TFRKPHN_g6_1_j add_to_variable = { TFRKPHN_l6_jp_wins = 1 } }
-	set_temp_variable = { jq = 100 }
-	subtract_from_temp_variable = { jq = TFRKPHN_l6_j2 }
-	set_temp_variable = { jp_ = TFRKPHN_l6_v2 }
-	multiply_temp_variable = { jp_ = jq }
-	divide_temp_variable = { jp_ = 100 }
-	set_temp_variable = { jd_ = 100 }
-	subtract_from_temp_variable = { jd_ = TFRKPHN_l6_v2 }
-	multiply_temp_variable = { jd_ = jq }
-	divide_temp_variable = { jd_ = 100 }
-	if = { limit = { check_variable = { TFRKPHN_l6_j2 > jp_ } check_variable = { TFRKPHN_l6_j2 > jd_ } } set_country_flag = TFRKPHN_g6_2_j add_to_variable = { TFRKPHN_l6_jp_wins = 1 } }
-	set_temp_variable = { jq = 100 }
-	subtract_from_temp_variable = { jq = TFRKPHN_l6_j4 }
-	set_temp_variable = { jp_ = TFRKPHN_l6_v4 }
-	multiply_temp_variable = { jp_ = jq }
-	divide_temp_variable = { jp_ = 100 }
-	set_temp_variable = { jd_ = 100 }
-	subtract_from_temp_variable = { jd_ = TFRKPHN_l6_v4 }
-	multiply_temp_variable = { jd_ = jq }
-	divide_temp_variable = { jd_ = 100 }
-	if = { limit = { check_variable = { TFRKPHN_l6_j4 > jp_ } check_variable = { TFRKPHN_l6_j4 > jd_ } } set_country_flag = TFRKPHN_g6_4_j add_to_variable = { TFRKPHN_l6_jp_wins = 1 } }
-	set_temp_variable = { jq = 100 }
-	subtract_from_temp_variable = { jq = TFRKPHN_l6_j7 }
-	set_temp_variable = { jp_ = TFRKPHN_l6_v7 }
-	multiply_temp_variable = { jp_ = jq }
-	divide_temp_variable = { jp_ = 100 }
-	set_temp_variable = { jd_ = 100 }
-	subtract_from_temp_variable = { jd_ = TFRKPHN_l6_v7 }
-	multiply_temp_variable = { jd_ = jq }
-	divide_temp_variable = { jd_ = 100 }
-	if = { limit = { check_variable = { TFRKPHN_l6_j7 > jp_ } check_variable = { TFRKPHN_l6_j7 > jd_ } } set_country_flag = TFRKPHN_g6_7_j add_to_variable = { TFRKPHN_l6_jp_wins = 1 } }
-	set_temp_variable = { jq = 100 }
-	subtract_from_temp_variable = { jq = TFRKPHN_l6_j14 }
-	set_temp_variable = { jp_ = TFRKPHN_l6_v14 }
-	multiply_temp_variable = { jp_ = jq }
-	divide_temp_variable = { jp_ = 100 }
-	set_temp_variable = { jd_ = 100 }
-	subtract_from_temp_variable = { jd_ = TFRKPHN_l6_v14 }
-	multiply_temp_variable = { jd_ = jq }
-	divide_temp_variable = { jd_ = 100 }
-	if = { limit = { check_variable = { TFRKPHN_l6_j14 > jp_ } check_variable = { TFRKPHN_l6_j14 > jd_ } } set_country_flag = TFRKPHN_g6_14_j add_to_variable = { TFRKPHN_l6_jp_wins = 1 } }
-	set_temp_variable = { jq = 100 }
-	subtract_from_temp_variable = { jq = TFRKPHN_l6_j16 }
-	set_temp_variable = { jp_ = TFRKPHN_l6_v16 }
-	multiply_temp_variable = { jp_ = jq }
-	divide_temp_variable = { jp_ = 100 }
-	set_temp_variable = { jd_ = 100 }
-	subtract_from_temp_variable = { jd_ = TFRKPHN_l6_v16 }
-	multiply_temp_variable = { jd_ = jq }
-	divide_temp_variable = { jd_ = 100 }
-	if = { limit = { check_variable = { TFRKPHN_l6_j16 > jp_ } check_variable = { TFRKPHN_l6_j16 > jd_ } } set_country_flag = TFRKPHN_g6_16_j add_to_variable = { TFRKPHN_l6_jp_wins = 1 } }
-	set_temp_variable = { jq = 100 }
-	subtract_from_temp_variable = { jq = TFRKPHN_l6_j17 }
-	set_temp_variable = { jp_ = TFRKPHN_l6_v17 }
-	multiply_temp_variable = { jp_ = jq }
-	divide_temp_variable = { jp_ = 100 }
-	set_temp_variable = { jd_ = 100 }
-	subtract_from_temp_variable = { jd_ = TFRKPHN_l6_v17 }
-	multiply_temp_variable = { jd_ = jq }
-	divide_temp_variable = { jd_ = 100 }
-	if = { limit = { check_variable = { TFRKPHN_l6_j17 > jp_ } check_variable = { TFRKPHN_l6_j17 > jd_ } } set_country_flag = TFRKPHN_g6_17_j add_to_variable = { TFRKPHN_l6_jp_wins = 1 } }
-	country_event = { id = tfrkphn.7326 days = 2 }
+TFRKPHN_sim_le26_take = {
+	add_to_variable = { KOR_NatAsm_PPP_seats = -3 } add_to_variable = { KOR_NatAsm_DP_seats = -2 }
+	clamp_variable = { var = KOR_NatAsm_PPP_seats min = 0 max = 300 } clamp_variable = { var = KOR_NatAsm_DP_seats min = 0 max = 300 }
 }

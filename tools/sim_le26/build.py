@@ -1,0 +1,138 @@
+# -*- coding: utf-8 -*-
+# [안내] 심상정 루트: 2026 지방선거가 실제로 판을 가르게 (사용자 2026-12-09 15시 32분 "하고 예시 보여줘봐").
+#  예전에는 지선(제3지대 3파전, tri_local / gov_jt)이 지역 버프와 여당 지지율만 움직였다.
+#  이제 연합이 이긴 광역단체장 수(TFRKPHN_jt_wa, 16곳)로 성적을 매기고 다섯 가지가 갈린다:
+#   1) 같은 날 국회의원 재보궐 5석: 정의당이 압승 4 / 선전 2 / 패배 1 / 참패 0석 (나머지는 민주당)
+#   2) 국민의당 연합 유지도: +10 / +5 / -5 / -15
+#   3) 민주당 협력도: +5 / 0 / -5 / -10
+#   4) 정의당 당내 불만(새 값 TFRKPHN_sim_rift, 0~100, 처음 20): -15 / -5 / +15 / +35
+#   5) 다음 총선 기반 TFRKPHN_sim_le26_base = 이긴 광역단체장 수 (2028 총선 계산에 쓸 값)
+#  당내 불만이 60을 넘으면 7641 「책임론」, 85를 넘으면 7642 「세 장의 탈당계」(정의당 3석이 무소속으로). 불만은 매주 0.25씩 가라앉는다.
+#  개혁이 통과할 때마다 당내 불만 -3 (TFRKPHN_sim_rf_pace 에 # sim_le26 줄을 넣는다).
+#  글은 Claude가 쓴 해라체. 다시 돌려도 된다.
+import os
+R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + '/'
+def wr(p, s, bom=False):
+    open(R + p, 'w', encoding='utf-8-sig' if bom else 'utf-8', newline='\n').write(s)
+def esc(t): return t.replace('「', '"').replace('」', '"').replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n')
+HDR = '# [안내] 심상정 루트 2026 지선의 결과. tools/sim_le26/build.py 가 만든다.\n'
+CL = ('clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 } clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 } '
+      'clamp_variable = { var = TFRKPHN_sim_rift min = 0 max = 100 } if = { limit = { has_variable = TFRKPHN_sim_ahn } clamp_variable = { var = TFRKPHN_sim_ahn min = 0 max = 100 } }')
+# 성적: (번호, 하한 jt_wa, 이름, 재보궐 정의당 몫, 연합, 민주당, 불만, 안정도)
+GR = [(4, 8.5, '압승', 4, 10, 5, -15, 0.05), (3, 5.5, '선전', 2, 5, 0, -5, 0.02), (2, 2.5, '패배', 1, -5, -5, 15, -0.02), (1, -1, '참패', 0, -15, -10, 35, -0.05)]
+
+def effects():
+    s = HDR + 'TFRKPHN_sim_le26_grade = {\n'
+    for i, (n, lo, *_ ) in enumerate(GR):
+        kw = 'if' if i == 0 else 'else_if'
+        s += f'\t{kw} = {{ limit = {{ check_variable = {{ TFRKPHN_jt_wa > {lo} }} }} set_variable = {{ TFRKPHN_sim_le26_g = {n} }} }}\n' if lo >= 0 else f'\telse = {{ set_variable = {{ TFRKPHN_sim_le26_g = {n} }} }}\n'
+    s += '\tset_variable = { TFRKPHN_sim_le26_base = TFRKPHN_jt_wa }\n}\n'
+    s += 'TFRKPHN_sim_le26_apply = {\n\tif = { limit = { NOT = { has_variable = TFRKPHN_sim_rift } } set_variable = { TFRKPHN_sim_rift = 20 } }\n'
+    for n, lo, nm, jp, ahn, dem, rift, st in GR:
+        s += (f'\tif = {{ limit = {{ check_variable = {{ TFRKPHN_sim_le26_g = {n} }} }}\n'
+              f'\t\tadd_to_variable = {{ KOR_NatAsm_JP_seats = {jp} }} add_to_variable = {{ KOR_NatAsm_DP_seats = {5 - jp} }}\n'
+              f'\t\tset_temp_variable = {{ le_lost = 5 }} TFRKPHN_sim_le26_take = yes\n'
+              f'\t\tif = {{ limit = {{ has_variable = TFRKPHN_sim_ahn NOT = {{ has_country_flag = TFRKPHN_sim_ahn_broken }} }} add_to_variable = {{ TFRKPHN_sim_ahn = {ahn} }} }}\n'
+              f'\t\tadd_to_variable = {{ TFRKPHN_sim_dem = {dem} }} add_to_variable = {{ TFRKPHN_sim_rift = {rift} }}\n\t}}\n')
+    s += f'\t{CL}\n\tKOR_rerender_NatAsm = yes\n\tTFRKPHN_sim_seats_calc = yes\n}}\n'
+    # 재보궐 5석은 원래 국민의힘 3, 민주당 2 자리였다고 보고 거기서 뺀다
+    s += ('TFRKPHN_sim_le26_take = {\n\tadd_to_variable = { KOR_NatAsm_PPP_seats = -3 } add_to_variable = { KOR_NatAsm_DP_seats = -2 }\n'
+          '\tclamp_variable = { var = KOR_NatAsm_PPP_seats min = 0 max = 300 } clamp_variable = { var = KOR_NatAsm_DP_seats min = 0 max = 300 }\n}\n')
+    wr('common/scripted_effects/TFRKPHN_sim_le26_scripted_effects.txt', s)
+
+def on_actions():
+    wr('common/on_actions/TFRKPHN_sim_le26_on_actions.txt', HDR + '''on_actions = {
+	on_weekly_KOR = {
+		effect = {
+			if = { limit = { has_focus_tree = TFRKPHN_sim_tree has_country_flag = TFRKPHN_l6_done NOT = { has_country_flag = TFRKPHN_sim_le26_done } }
+				set_country_flag = TFRKPHN_sim_le26_done
+				TFRKPHN_sim_le26_grade = yes
+				country_event = { id = tfrkphn.7640 days = 2 }
+			}
+			if = { limit = { has_focus_tree = TFRKPHN_sim_tree has_variable = TFRKPHN_sim_rift }
+				add_to_variable = { TFRKPHN_sim_rift = -0.25 }
+				clamp_variable = { var = TFRKPHN_sim_rift min = 0 max = 100 }
+				if = { limit = { check_variable = { TFRKPHN_sim_rift > 59.5 } NOT = { has_country_flag = TFRKPHN_sim_rift_blame } }
+					set_country_flag = TFRKPHN_sim_rift_blame
+					country_event = { id = tfrkphn.7641 days = 3 }
+				}
+				if = { limit = { check_variable = { TFRKPHN_sim_rift > 84.5 } NOT = { has_country_flag = TFRKPHN_sim_rift_split } }
+					set_country_flag = TFRKPHN_sim_rift_split
+					country_event = { id = tfrkphn.7642 days = 5 }
+				}
+			}
+		}
+	}
+}
+''')
+
+D0 = ('지방선거 다음 날 아침, 대통령실 정무수석실 칠판에는 숫자 두 줄이 적혔다. 위 줄은 광역단체장, 아래 줄은 같은 날 치른 국회의원 재보궐선거 다섯 석이었다. 연합이 이긴 광역단체장은 열여섯 곳 가운데 [?TFRKPHN_jt_wa|0]곳이었다.\n\n'
+      '[TFRKPHN_sim_le26_dt]\n\n'
+      '심상정은 그날 국무회의를 십 분 만에 끝냈다. 장관들이 나간 뒤 그는 칠판 앞에 혼자 남아 아래 줄 숫자를 오래 보았다. 광역단체장은 다음 지선까지 사 년을 가지만, 국회의 다섯 석은 내일 아침 본회의부터 표가 된다.')
+G_TXT = {
+ 4: '압승이었다. 출구조사가 뜨자 국회 정의당 상황실에서는 누군가 의자 위로 올라갔다. 재보궐 다섯 석 가운데 넷을 정의당이 가져갔다. 국민의당 대표는 이튿날 아침 먼저 전화를 걸어 축하한다고 했고, 민주당 원내대표실에서는 개혁 법안 일정을 다시 잡자는 연락이 왔다. 당 안에서 지도부를 흔들던 목소리는 하룻밤 사이에 잦아들었다.',
+ 3: '선전이었다. 수도권은 내줬지만 충청과 호남에서 버텼다. 재보궐 다섯 석 가운데 둘을 정의당이 가져갔다. 국민의당은 축하 논평을 냈고, 민주당은 아무 논평도 내지 않았다. 당 안에서는 이 정도면 됐다는 말과 이 정도로는 모자라다는 말이 반씩 섞였다.',
+ 2: '패배였다. 연합의 색이 칠해진 곳은 지도 군데군데뿐이었다. 재보궐에서는 한 석만 건졌다. 국민의당 쪽에서는 연합 방식을 다시 생각해 봐야 한다는 말이 흘러나왔고, 민주당은 개혁의 속도가 표를 깎았다고 논평했다. 정의당 의원총회는 새벽 두 시까지 이어졌다.',
+ 1: '참패였다. 출구조사 화면에 연합의 색은 거의 없었다. 재보궐 다섯 석도 하나도 건지지 못했다. 국민의당 대표는 연합 협의를 잠시 멈추자는 문자를 보냈다. 민주당은 대통령 탓이라는 논평을 냈다. 정의당 게시판에는 개표가 끝나기도 전에 지도부 사퇴를 요구하는 글이 백 개 넘게 올라왔다.',
+}
+TT = {4: '재보궐 §G정의당 4석§!, 민주당 1석\\n국민의당 연합 §G+10§!, 민주당 협력도 §G+5§!\\n당내 불만 §G-15§!, 안정도 §G+5%§!',
+      3: '재보궐 §G정의당 2석§!, 민주당 3석\\n국민의당 연합 §G+5§!\\n당내 불만 §G-5§!, 안정도 §G+2%§!',
+      2: '재보궐 정의당 1석, §R민주당 4석§!\\n국민의당 연합 §R-5§!, 민주당 협력도 §R-5§!\\n당내 불만 §R+15§!, 안정도 §R-2%§!',
+      1: '재보궐 §R정의당 0석§!, 민주당 5석\\n국민의당 연합 §R-15§!, 민주당 협력도 §R-10§!\\n당내 불만 §R+35§!, 안정도 §R-5%§!'}
+
+EV = {
+ 7641: ('책임론',
+  '의원총회는 비공개로 시작해 두 시간 만에 공개로 바뀌었다. 문을 열라고 요구한 쪽은 노동계 출신 의원들이었다. 「개혁 목록에 노동이 맨 뒤로 밀렸습니다. 그래서 공단에서 졌습니다.」\n\n'
+  '청년 의원들은 다른 말을 했다. 노동만 말하다가 서울과 대학가를 잃었다는 것이었다. 두 쪽 모두 같은 것을 요구했다. 누군가는 책임을 져야 한다.\n\n'
+  '대통령실은 그날 저녁 총리 장혜영과 내무부 장관 권영국을 함께 불렀다. 한 사람은 청년 정치의 얼굴이었고, 다른 한 사람은 노동 변호사였다. 심상정은 두 사람에게 같은 질문을 했다. 「지도부를 바꾸면 수습이 됩니까.」 두 사람의 대답은 달랐다.',
+  [('a', '지도부를 바꾼다', 'add_stability = -0.03 add_political_power = -50', '당내 불만 §G-30§!', -30, ''),
+   ('b', '노동 쪽에 손을 내민다', 'add_political_power = -25', '당내 불만 §G-20§!\\n민중 지지도 §G+5§!\\n국민의당 연합 §R-10§!', -20,
+    'add_to_variable = { TFRKPHN_sim_people = 5 } if = { limit = { has_variable = TFRKPHN_sim_ahn NOT = { has_country_flag = TFRKPHN_sim_ahn_broken } } add_to_variable = { TFRKPHN_sim_ahn = -10 } }'),
+   ('c', '버틴다', 'add_political_power = 25', '당내 불만 §R+10§!', 10, '')]),
+ 7642: ('세 장의 탈당계',
+  '아침 아홉 시, 국회 의안과 옆 정당 업무 창구에 탈당계 세 장이 한꺼번에 접수되었다. 정의당 의원 셋이었다. 모두 노동계에서 국회로 온 사람들이었다.\n\n'
+  '셋은 함께 회견을 열지 않았다. 각자 짧은 글을 올렸다. 당이 대통령의 당이 되는 동안 현장의 당이기를 그만두었다는 내용이 비슷하게 들어 있었다. 무소속으로 남아 개혁 법안에는 사안마다 표를 던지겠다고 했다.\n\n'
+  '정무수석실 칠판에서 정의당 칸의 숫자가 셋 줄었고, 무소속 칸이 셋 늘었다. 담당 행정관은 무소속 칸 옆에 물음표 세 개를 그렸다.',
+  [('a', '물음표 세 개.', 'add_stability = -0.03', '§R정의당 의원 셋이 탈당합니다§!: 정의당 -3석, 무소속 +3석\\n당내 불만은 §Y50§!으로', 0,
+    'add_to_variable = { KOR_NatAsm_JP_seats = -3 } add_to_variable = { KOR_NatAsm_Ind_seats = 3 } set_variable = { TFRKPHN_sim_rift = 50 } KOR_rerender_NatAsm = yes TFRKPHN_sim_seats_calc = yes')]),
+}
+PIC = {7640: 'GFX_TFRKPHN_ph_7113', 7641: 'GFX_TFRKPHN_ph_7105', 7642: 'GFX_TFRKPHN_sk_7253'}
+
+def events():
+    ev = HDR + 'add_namespace = tfrkphn\n'
+    ev += ('country_event = {\n\tid = tfrkphn.7640\n\ttitle = tfrkphn.7640.t\n\tdesc = tfrkphn.7640.d\n\tpicture = ' + PIC[7640] +
+           '\n\tis_triggered_only = yes\n\tfire_only_once = yes\n\toption = {\n\t\tname = tfrkphn.7640.a\n')
+    for n, lo, nm, jp, ahn, dem, rift, st in GR:
+        ev += f'\t\tif = {{ limit = {{ check_variable = {{ TFRKPHN_sim_le26_g = {n} }} }} add_stability = {st} custom_effect_tooltip = TFRKPHN_sim_le26_tt{n} }}\n'
+    ev += '\t\tcustom_effect_tooltip = TFRKPHN_sim_le26_base_tt\n\t\thidden_effect = { TFRKPHN_sim_le26_apply = yes }\n\t}\n}\n'
+    for eid, (t, d, opts) in EV.items():
+        ev += f'country_event = {{\n\tid = tfrkphn.{eid}\n\ttitle = tfrkphn.{eid}.t\n\tdesc = tfrkphn.{eid}.d\n\tpicture = {PIC[eid]}\n\tis_triggered_only = yes\n\tfire_only_once = yes\n'
+        for k, nm, eff, tt, rift, hid in opts:
+            ev += (f'\toption = {{\n\t\tname = tfrkphn.{eid}.{k}\n\t\t{eff}\n\t\tcustom_effect_tooltip = tfrkphn.{eid}.{k}_tt\n'
+                   f'\t\thidden_effect = {{ add_to_variable = {{ TFRKPHN_sim_rift = {rift} }} {hid} {CL} TFRKPHN_sim_seats_calc = yes }}\n\t}}\n')
+        ev += '}\n'
+    wr('events/TFRKPHN_sim_le26_events.txt', ev)
+    L = ['l_korean:', ' # [안내] tools/sim_le26/build.py 가 만든다. Claude가 쓴 글.',
+         ' tfrkphn.7640.t:0 "중간평가"', f' tfrkphn.7640.d:0 "{esc(D0)}"', ' tfrkphn.7640.a:0 "아래 줄을 본다."',
+         ' TFRKPHN_sim_le26_base_tt:0 "다음 총선 기반: 이긴 광역단체장 §Y[?TFRKPHN_sim_le26_base|0]곳§!"']
+    for n in G_TXT:
+        L += [f' TFRKPHN_sim_le26_d{n}:0 "{esc(G_TXT[n])}"', f' TFRKPHN_sim_le26_tt{n}:0 "{TT[n]}"']
+    for eid, (t, d, opts) in EV.items():
+        L += [f' tfrkphn.{eid}.t:0 "{esc(t)}"', f' tfrkphn.{eid}.d:0 "{esc(d)}"']
+        for k, nm, eff, tt, *_ in opts:
+            L += [f' tfrkphn.{eid}.{k}:0 "{esc(nm)}"', f' tfrkphn.{eid}.{k}_tt:0 "{tt}"']
+    wr('localisation/korean/TFRKPHN_sim_le26_l_korean.yml', '\n'.join(L) + '\n', bom=True)
+    sl = HDR + 'defined_text = {\n\tname = TFRKPHN_sim_le26_dt\n'
+    for n in G_TXT:
+        sl += f'\ttext = {{ trigger = {{ check_variable = {{ TFRKPHN_sim_le26_g = {n} }} }} localization_key = TFRKPHN_sim_le26_d{n} }}\n'
+    wr('common/scripted_localisation/TFRKPHN_sim_le26_scripted_loc.txt', sl + '}\n')
+
+def rf_hook():
+    p = R + 'common/scripted_effects/TFRKPHN_sim_tabs_scripted_effects.txt'
+    s = ''.join(l for l in open(p, encoding='utf-8').read().splitlines(True) if '# sim_le26' not in l)
+    i = s.index('TFRKPHN_sim_rf_pace = {'); j = s.index('\n', i) + 1
+    s = s[:j] + '\tif = { limit = { has_variable = TFRKPHN_sim_rift } add_to_variable = { TFRKPHN_sim_rift = -3 } clamp_variable = { var = TFRKPHN_sim_rift min = 0 max = 100 } }\t# sim_le26 개혁이 통과하면 당내 불만 -3\n' + s[j:]
+    open(p, 'w', encoding='utf-8', newline='\n').write(s)
+
+if __name__ == '__main__':
+    effects(); on_actions(); events(); rf_hook(); print('ok')
