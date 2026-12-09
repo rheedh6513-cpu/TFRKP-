@@ -1,8 +1,13 @@
-# [안내] 신민당 대표 허영 초상 (사용자 사진, tools/ahn_cab/build.py). 국회 탭 신민당 풍선말에 쓴다.
+# [안내] 신민당 대표 초상 (사용자 사진, tools/ahn_cab/build.py). 국회 탭 신민당 풍선말에 쓴다. tools/sk_pics/moon_snd.py 가 만든다.
 spriteTypes = {
 	spriteType = {
 		name = "GFX_TFRKPHN_portrait_heo_young"
 		texturefile = "gfx/leaders/KOR/TFRKPHN_heo_young.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_portrait_moon_hyung_bae"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_moon_hyung_bae.png"
 		legacy_lazy_load = no
 	}
 }

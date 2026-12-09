@@ -20,6 +20,10 @@ SND = ('§R신민당§!\\n\\n당 대표 §Y허영§!\\n\\n\\n\\n\\n\\n\\n\\n   �
        '해산된 민주당 사람들이 김부겸, 김동연을 중심으로 모여 세운 당입니다. 이름은 오래전 두 야당이 합쳐 만든 통합 야당에서 따왔습니다.\\n'
        '당 대표는 어느 김씨 쪽에도 속하지 않은 원로 헌법학자 허영이 맡았습니다.')
 L.append(f' TFRKPHN_NA_snd_desc:0 "{SND}"')
+# 7154 「총리 지명」 뒤에는 헌법재판관 출신 문형배가 대표 (tools/sk_pics/moon_snd.py 가 깃발을 세운다)
+MOON = SND.replace('당 대표 §Y허영§!', '당 대표 §Y문형배§!').replace('portrait_heo_young', 'portrait_moon_hyung_bae').replace(
+    '당 대표는 어느 김씨 쪽에도 속하지 않은 원로 헌법학자 허영이 맡았습니다.', '의원내각제 개헌 뒤 당 대표는 헌법재판관 출신 문형배가 맡았습니다.')
+L.append(f' TFRKPHN_NA_snd_desc_moon:0 "{MOON}"')
 for k, pairs in SUB.items():
     v = win[k]
     for a, b in pairs:

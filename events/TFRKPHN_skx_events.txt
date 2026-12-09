@@ -152,6 +152,7 @@ country_event = {
 	desc = tfrkphn.7154.d
 	picture = GFX_TFRKPHN_ph_7154
 	is_triggered_only = yes
+	immediate = { set_country_flag = TFRKPHN_snd_moon }	# 신민당 대표 문형배 (tools/sk_pics/moon_snd.py)
 	option = {
 		name = tfrkphn.7154.a
 		trigger = { has_country_flag = TFRKPHN_parl_lead_3 }

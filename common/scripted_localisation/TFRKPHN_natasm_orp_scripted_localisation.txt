@@ -10,6 +10,7 @@ defined_text = {
 }
 defined_text = {
 	name = TFRKPHN_NA_desc
+	text = { trigger = { check_variable = { KOR_NatAsm_faction = 1 } has_country_flag = TFRKPHN_snd_formed has_country_flag = TFRKPHN_snd_moon } localization_key = TFRKPHN_NA_snd_desc_moon }	# tools/sk_pics/moon_snd.py
 	text = { trigger = { check_variable = { KOR_NatAsm_faction = 1 } has_country_flag = TFRKPHN_snd_formed } localization_key = TFRKPHN_NA_snd_desc }
 	text = { trigger = { check_variable = { KOR_NatAsm_faction = 2 } has_country_flag = TFRKPHN_hjr_formed } localization_key = TFRKPHN_NA_hjr_desc }
 	text = { trigger = { check_variable = { KOR_NatAsm_faction = 1 } has_country_flag = TFRKPHN_dpk_dissolved check_variable = { KOR_NatAsm_DP_seats < 1 } } localization_key = TFRKPHN_dpk_dissolved_party_long }
