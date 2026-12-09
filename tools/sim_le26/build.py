@@ -239,7 +239,7 @@ PAN_D = ('총선을 일흔 날 앞두고 비례대표 명부를 정하는 날이
          '둘째 안은 진보당, 기본소득당, 노동당과 함께 범진보 연합 명부를 내는 것이었다. 진보당의 강성희와 윤종오, 기본소득당의 용혜인이 이미 회의실 밖에서 기다리고 있었다. 갈라져 있던 표를 한데 모으면 의석은 크게 늘어난다. 그러나 국민의당은 그 명부에 이름을 올린 당과는 함께 갈 수 없다고 이미 말해 두었고, 민주당은 진보 표를 빼앗긴다며 펄쩍 뛸 것이었다.\n\n'
          '심상정은 두 안을 한참 보다가 분필을 내려놓았다. 「어느 쪽이든, 정하는 건 오늘입니다.」')
 PAN_OPT = [('a', '정의당 이름으로 간다', '§Y정의당 단독 명부§!: 2028 총선에서 정의당은 §Y최대 70석§!\\n국민의당 연합과 민주당 협력은 그대로입니다.', ''),
-           ('b', '범진보 연합 명부를 낸다', '§Y범진보 연합 명부§!: 2028 총선에서 정의당 쪽 의석 §G×1.3§!, §G최대 90석§!\\n§R국민의당과의 연합이 깨집니다§!\\n민주당 협력도 §R-30§!',
+           ('b', '범진보 연합 명부를 낸다', '§Y범진보 연합 명부§!: 2028 총선에서 정의당 쪽 의석 §G1.3배§!, §G최대 90석§!\\n§R국민의당과의 연합이 깨집니다§!\\n민주당 협력도 §R-30§!',
             'set_country_flag = TFRKPHN_sim_pan set_country_flag = TFRKPHN_sim_ahn_warned if = { limit = { has_variable = TFRKPHN_sim_ahn } set_variable = { TFRKPHN_sim_ahn = 0 } } add_to_variable = { TFRKPHN_sim_dem = -30 } clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 } TFRKPHN_sim_seats_calc = yes')]
 def pan():
     p = R + 'events/TFRKPHN_sim_le26_events.txt'; s = open(p, encoding='utf-8').read()
