@@ -3,14 +3,18 @@
 # GFX_TFRKPHN_sk_<번호> 로 등록한 뒤 그 사건의 picture 줄을 바꾼다. 다시 돌려도 된다.
 # 자르는 위치를 바꾸려면 CROP 에 (x0, y0, x1) 을 적는다 (원본 좌표, 높이는 폭의 절반).
 import os, re, glob, subprocess
-from PIL import Image
+from PIL import Image, ImageFilter
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + '/'
-CROP = {'7163': (0, 50, 800), '7115': (0, 178, 2555), '7245': (0, 70, 500)}
+CROP = {'7163': (0, 50, 800), '7115': (0, 178, 2555), '7245': (0, 70, 500), '7241': (0, 270, 1200)}
+# 흐리게 할 곳 (원본 좌표 x0, y0, x1, y1): 실제 상호가 보이는 간판 등
+BLUR = {'7241': [(450, 365, 805, 430)]}
 srcs = sorted(glob.glob(R + 'tools/sk_pics/src/*.*'))
 made = []
 for s in srcs:
     eid = os.path.splitext(os.path.basename(s))[0]
     im = Image.open(s).convert('RGB')
+    for b in BLUR.get(eid, []):
+        im.paste(im.crop(b).filter(ImageFilter.GaussianBlur(9)), b[:2])
     if eid in CROP:
         x0, y0, x1 = CROP[eid]
     else:
