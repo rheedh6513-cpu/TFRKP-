@@ -48,7 +48,9 @@ TFRKPHN_sim_ge28_run = {
 	set_temp_variable = { g_t = TFRKPHN_sim_rock } multiply_temp_variable = { g_t = 2 } add_to_temp_variable = { g_jp = g_t }
 	if = { limit = { check_variable = { TFRKPHN_sim_rift > 40 } } set_temp_variable = { g_t = TFRKPHN_sim_rift } subtract_from_temp_variable = { g_t = 40 } multiply_temp_variable = { g_t = 0.2 } subtract_from_temp_variable = { g_jp = g_t } }
 	if = { limit = { has_country_flag = TFRKPHN_sim_ec_passed } multiply_temp_variable = { g_jp = 1.6 } }
-	clamp_temp_variable = { var = g_jp min = 3 max = 120 } round_temp_variable = g_jp
+	if = { limit = { has_country_flag = TFRKPHN_sim_pan } multiply_temp_variable = { g_jp = 1.3 } clamp_temp_variable = { var = g_jp min = 3 max = 90 } }
+	else = { clamp_temp_variable = { var = g_jp min = 3 max = 70 } }
+	round_temp_variable = g_jp
 	set_temp_variable = { g_pp = 12 }
 	if = { limit = { has_variable = TFRKPHN_sim_ahn NOT = { has_country_flag = TFRKPHN_sim_ahn_broken } } set_temp_variable = { g_pp = TFRKPHN_sim_ahn } subtract_from_temp_variable = { g_pp = 50 } multiply_temp_variable = { g_pp = 0.2 } add_to_temp_variable = { g_pp = 20 } }
 	round_temp_variable = g_pp

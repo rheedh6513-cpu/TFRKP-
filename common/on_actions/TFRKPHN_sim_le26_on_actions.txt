@@ -25,6 +25,10 @@ on_actions = {
 				TFRKPHN_sim_ge28_run = yes
 				country_event = { id = tfrkphn.7643 }
 			}
+			if = { limit = { has_focus_tree = TFRKPHN_sim_tree date > 2028.1.31 NOT = { has_country_flag = TFRKPHN_sim_pan_asked } }
+				set_country_flag = TFRKPHN_sim_pan_asked
+				country_event = { id = tfrkphn.7644 }
+			}
 		}
 	}
 }

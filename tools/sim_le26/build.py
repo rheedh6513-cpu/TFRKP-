@@ -138,7 +138,8 @@ def rf_hook():
 # ---------- 2028 총선 (2026-12-09 15시 37분 사용자 "이렇게하고") ----------
 # 2028년 4월 12일 심상정 루트에서 7643 「4월 12일」. 의석을 계산해 국회에 넣는다.
 #  정의당 = 6 + 지선 기반(이긴 광역 수) x 2 + (민중 지지도 - 50) x 0.3 + 바위 칸 x 2 - 당내 불만이 40을 넘는 만큼 x 0.2
-#           선거제도 개혁(연동형 비례)이 통과했으면 x 1.6. 3~120석.
+#           선거제도 개혁(연동형 비례)이 통과했으면 x 1.6. 최대 70석 (사용자 15시 40분).
+#           범진보 연합 명부(7644, 깃발 TFRKPHN_sim_pan)를 골랐으면 x 1.3, 최대 90석. 대신 국민의당 연합이 깨지고 민주당 협력도 -30.
 #  국민의당 = 연합이 이어지면 20 + (유지도 - 50) x 0.2, 깨졌으면 12. 무소속 4.
 #  나머지는 민주당 55%, 국민의힘 45% (민주당 협력도가 60을 넘으면 민주당 쪽으로 넘는 만큼 x 0.2%p).
 GE = r"""TFRKPHN_sim_ge28_run = {
@@ -149,7 +150,9 @@ GE = r"""TFRKPHN_sim_ge28_run = {
 	set_temp_variable = { g_t = TFRKPHN_sim_rock } multiply_temp_variable = { g_t = 2 } add_to_temp_variable = { g_jp = g_t }
 	if = { limit = { check_variable = { TFRKPHN_sim_rift > 40 } } set_temp_variable = { g_t = TFRKPHN_sim_rift } subtract_from_temp_variable = { g_t = 40 } multiply_temp_variable = { g_t = 0.2 } subtract_from_temp_variable = { g_jp = g_t } }
 	if = { limit = { has_country_flag = TFRKPHN_sim_ec_passed } multiply_temp_variable = { g_jp = 1.6 } }
-	clamp_temp_variable = { var = g_jp min = 3 max = 120 } round_temp_variable = g_jp
+	if = { limit = { has_country_flag = TFRKPHN_sim_pan } multiply_temp_variable = { g_jp = 1.3 } clamp_temp_variable = { var = g_jp min = 3 max = 90 } }
+	else = { clamp_temp_variable = { var = g_jp min = 3 max = 70 } }
+	round_temp_variable = g_jp
 	set_temp_variable = { g_pp = 12 }
 	if = { limit = { has_variable = TFRKPHN_sim_ahn NOT = { has_country_flag = TFRKPHN_sim_ahn_broken } } set_temp_variable = { g_pp = TFRKPHN_sim_ahn } subtract_from_temp_variable = { g_pp = 50 } multiply_temp_variable = { g_pp = 0.2 } add_to_temp_variable = { g_pp = 20 } }
 	round_temp_variable = g_pp
@@ -230,5 +233,32 @@ def people_desc():
         f' TFRKPHN_sim_people_category_desc:0 "{v}"\n'
         ' TFRKPHN_sim_rift_s1:0 "§G잠잠§!"\n TFRKPHN_sim_rift_s2:0 "§Y술렁임§!"\n TFRKPHN_sim_rift_s3:0 "§O책임론§!"\n TFRKPHN_sim_rift_s4:0 "§R분열 직전§!"\n')
 
+# 2028년 2월 1일 7644 「비례 명부」: 정의당 단독 명부 / 범진보 연합 명부 (사용자 15시 40분 "범진보진영으로 하면 90석까지 되지만 국민의당과 민주당 협력을 잃는")
+PAN_D = ('총선을 일흔 날 앞두고 비례대표 명부를 정하는 날이 왔다. 정의당 당사 회의실 칠판에는 두 가지 안이 적혀 있었다.\n\n'
+         '첫째 안은 지금처럼 정의당 이름으로 명부를 내는 것이었다. 국민의당과의 연합도, 민주당과의 협력도 그대로 간다. 다만 정의당 혼자 얻을 수 있는 의석에는 한계가 있었다.\n\n'
+         '둘째 안은 진보당, 기본소득당, 노동당과 함께 범진보 연합 명부를 내는 것이었다. 진보당의 강성희와 윤종오, 기본소득당의 용혜인이 이미 회의실 밖에서 기다리고 있었다. 갈라져 있던 표를 한데 모으면 의석은 크게 늘어난다. 그러나 국민의당은 그 명부에 이름을 올린 당과는 함께 갈 수 없다고 이미 말해 두었고, 민주당은 진보 표를 빼앗긴다며 펄쩍 뛸 것이었다.\n\n'
+         '심상정은 두 안을 한참 보다가 분필을 내려놓았다. 「어느 쪽이든, 정하는 건 오늘입니다.」')
+PAN_OPT = [('a', '정의당 이름으로 간다', '§Y정의당 단독 명부§!: 2028 총선에서 정의당은 §Y최대 70석§!\\n국민의당 연합과 민주당 협력은 그대로입니다.', ''),
+           ('b', '범진보 연합 명부를 낸다', '§Y범진보 연합 명부§!: 2028 총선에서 정의당 쪽 의석 §G×1.3§!, §G최대 90석§!\\n§R국민의당과의 연합이 깨집니다§!\\n민주당 협력도 §R-30§!',
+            'set_country_flag = TFRKPHN_sim_pan set_country_flag = TFRKPHN_sim_ahn_warned if = { limit = { has_variable = TFRKPHN_sim_ahn } set_variable = { TFRKPHN_sim_ahn = 0 } } add_to_variable = { TFRKPHN_sim_dem = -30 } clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 } TFRKPHN_sim_seats_calc = yes')]
+def pan():
+    p = R + 'events/TFRKPHN_sim_le26_events.txt'; s = open(p, encoding='utf-8').read()
+    if 'tfrkphn.7644' not in s:
+        s += 'country_event = {\n\tid = tfrkphn.7644\n\ttitle = tfrkphn.7644.t\n\tdesc = tfrkphn.7644.d\n\tpicture = GFX_TFRKPHN_sk_7152\n\tis_triggered_only = yes\n\tfire_only_once = yes\n'
+        for k, nm, tt, eff in PAN_OPT:
+            s += f'\toption = {{\n\t\tname = tfrkphn.7644.{k}\n\t\tcustom_effect_tooltip = tfrkphn.7644.{k}_tt\n\t\thidden_effect = {{ {eff} }}\n\t}}\n'
+        s += '}\n'
+    open(p, 'w', encoding='utf-8', newline='\n').write(s)
+    p = R + 'localisation/korean/TFRKPHN_sim_le26_l_korean.yml'; s = open(p, encoding='utf-8-sig').read()
+    if 'tfrkphn.7644' not in s:
+        s += f' tfrkphn.7644.t:0 "비례 명부"\n tfrkphn.7644.d:0 "{esc(PAN_D)}"\n'
+        for k, nm, tt, eff in PAN_OPT: s += f' tfrkphn.7644.{k}:0 "{nm}"\n tfrkphn.7644.{k}_tt:0 "{tt}"\n'
+    open(p, 'w', encoding='utf-8-sig', newline='\n').write(s)
+    p = R + 'common/on_actions/TFRKPHN_sim_le26_on_actions.txt'; s = open(p, encoding='utf-8').read()
+    hook = ('\t\t\tif = { limit = { has_focus_tree = TFRKPHN_sim_tree date > 2028.1.31 NOT = { has_country_flag = TFRKPHN_sim_pan_asked } }\n'
+            '\t\t\t\tset_country_flag = TFRKPHN_sim_pan_asked\n\t\t\t\tcountry_event = { id = tfrkphn.7644 }\n\t\t\t}\n')
+    if 'TFRKPHN_sim_pan_asked' not in s: s = s.replace('\t\t}\n\t}\n}\n', hook + '\t\t}\n\t}\n}\n')
+    open(p, 'w', encoding='utf-8', newline='\n').write(s)
+
 if __name__ == '__main__':
-    effects(); on_actions(); events(); rf_hook(); ge28(); people_desc(); print('ok')
+    effects(); on_actions(); events(); rf_hook(); ge28(); pan(); people_desc(); print('ok')
