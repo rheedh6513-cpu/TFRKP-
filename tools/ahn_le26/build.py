@@ -145,7 +145,7 @@ EV = {
   '둘째 안은 개혁신당, 국민의힘을 떠난 온건파 의원들과 함께 중도 빅텐트 명부를 내는 것이었다. 개혁신당 대표 이준석은 이미 조건을 적은 문서를 보내왔다. 흩어진 중도 표를 한데 모으면 의석은 크게 는다. 그러나 호남 의원들은 보수와 한 명부에 이름을 올릴 수 없다고 했다. 2018년에 그들이 당을 떠난 이유도 같은 것이었다. 정의당은 그 명부가 나오는 날 연합은 끝이라고 미리 말해 두었다.\n\n'
   '대통령은 칠판 앞에서 두 안을 한참 보았다. 비서실장 이태규가 시계를 보았다. 명부 마감은 내일 정오였다.',
   [('a', '국민의당 이름으로 간다', '', '§Y국민의당 단독 명부§!: 2028 총선에서 국민의당 §Y최대 70석§!\\n제3지대라는 이름을 지킵니다.', 0, ''),
-   ('b', '중도 빅텐트 명부를 낸다', '', '§Y중도 빅텐트 명부§!: 2028 총선에서 국민의당 쪽 의석 §G1.3배§!, §G최대 90석§!\\n개혁신당과 온건파 몫 의석도 거대 양당의 과반을 막는 데 셉니다\\n국민의당 당내 불만 §R+25§!\\n§R정의당과의 연합은 끝납니다§!\\n§R총선에서 이겨도 결말은 \\"또 하나의 여당\\"§!입니다', 25,
+   ('b', '중도 빅텐트 명부를 낸다', '', '§Y중도 빅텐트 명부§!: 2028 총선에서 국민의당 쪽 의석 §G1.3배§!, §G최대 90석§!\\n개혁신당과 온건파 몫 의석도 거대 양당의 과반을 막는 데 셉니다\\n국민의당 당내 불만 §R+25§!\\n§R정의당과의 연합은 끝납니다§!\\n§R총선에서 이기면 결말은 \\"또 하나의 여당\\", 지면 \\"흡수\\"§!입니다', 25,
     f'set_country_flag = TFRKPHN_ahn_big set_country_flag = TFRKPHN_ahn_coal_ended if = {{ limit = {{ {SEC} }} set_variable = {{ {V}net = 0 }} }}')]),
 }
 PIC = {7645: 'GFX_TFRKPHN_ph_7113', 7646: 'GFX_TFRKPHN_ph_7105', 7647: 'GFX_TFRKPHN_sk_7253', 7648: 'GFX_TFRKPHN_sk_7152'}
@@ -183,7 +183,7 @@ def events():
     O = ['l_korean:', ' # [안내] tools/ahn_le26/build.py 가 만든다. ahn_y2 의 총선 풍선말을 의석으로 덮는다.',
          f' tfrkphn.7572.a_tt:0 "§G2028년 총선: 거대 양당 모두 과반을 넘지 못했습니다.§!\\n{seats}"',
          f' tfrkphn.7577.a_tt:0 "§R2028년 총선: 거대 양당 가운데 한 곳이 과반을 되찾았습니다.§!\\n{seats}"',
-         ' tfrkphn.7576.a_tt:0 "한 달 뒤 §Y2029년 대통령 선거§! 결과가 나옵니다.\\n2028 총선 승리 + 연합 계통 + 단독 명부: §G제3의 길§! / 그 밖의 승리: §Y또 하나의 여당§! / 패배: §R원점§!"',
+         ' tfrkphn.7576.a_tt:0 "한 달 뒤 §Y2029년 대통령 선거§! 결과가 나옵니다.\\n단독 명부 + 승리: §G제3의 길§! / 빅텐트 + 승리: §Y또 하나의 여당§!\\n단독 명부 + 패배: §R원점§! / 빅텐트 + 패배: §R흡수§!"',
          ' TFRKPHN_ahn_f1_tt:0 "§Y2028년 총선§!을 치릅니다. 거대 양당이 모두 151석에 못 미치면 승리합니다.\\n점수 = 100 - 위험도 셋의 평균 + 안정도(60% 넘으면 +15, 45% 넘으면 +8) + 연합 계통: 연합 유지도의 4분의 1 / 통합 계통: +12 / 개헌안 +5 / 초격차 다섯 칸 +5\\n국민의당 의석 = 점수 x 0.6 - 17 + 지선 기반 x 0.5 - 당내 불만(40 초과분) x 0.2, 단독 최대 70석 / 빅텐트 1.3배 최대 90석\\n지금 국민의당 당내 불만 §Y[?TFRKPHN_ahn_rift|0]§! / 100"']
     wr('localisation/korean/replace/zzzzzzzzzzzzzzzzzz_TFRKPHN_ahn_le26_l_korean.yml', '\n'.join(O) + '\n', bom=True)
 
@@ -220,3 +220,69 @@ def patch():
 
 if __name__ == '__main__':
     effects(); on_actions(); events(); patch(); print('ok')
+
+# ---------- 결말을 심상정 루트와 맞춤 (사용자 2026-12-09 16시 11분 "안철수는 히든을 제외한 4개로 해서 정의당과 맞추자", "히든 포함하면 5개") ----------
+#  단독 성공 7573 제3의 길(권은희) / 빅텐트 성공 7574 또 하나의 여당(유승민) / 단독 실패 7575 원점(정청래) / 빅텐트 실패 7654 흡수(정청래, 국민의당 합당) / 히든 7259.
+#  계통(연합/통합)은 이제 결말을 가르지 않는다. 7573, 7574 본문을 두 계통 모두에 맞게 고쳤다 (ahn_y2.py 원문도 같이).
+T7573_OLD = '그 연합은 2028년 총선을 앞두고 악수로 끝났습니다. 그러나'
+T7573_NEW = '그 연합은 2028년 총선을 앞두고 끝났고, 국민의당은 자기 이름 하나로 총선을 치렀습니다. 그러나'
+T7574 = [('통합내각의 총리였던 그는 국민의당과 국민의힘 온건파가 함께 민 단일 후보로 나섰습니다.',
+          '그는 국민의당과 개혁신당, 국민의힘을 떠난 온건파가 함께 민 중도 빅텐트의 단일 후보로 나섰습니다.'),
+         ('정의당은 이미 연합을 떠났습니다. 통합내각은 국회 과반을 얻는 대신 제3지대라는 이름을 내주었습니다.',
+          '정의당은 빅텐트 명부가 나온 날 연합을 떠났습니다. 국민의당은 거대 양당의 과반을 막는 대신 제3지대라는 이름을 내주었습니다.')]
+YOO_OLD = '안철수 정부의 통합내각 총리였던 그는 2029년 대통령 선거에서 이겼습니다.'
+YOO_NEW = '안철수 정부 시절 중도 빅텐트의 얼굴이 된 그는 2029년 대통령 선거에서 이겼습니다.'
+BR_OLD = ['if = {{ limit = {{ has_country_flag = TFRKPHN_ahn_ge28_win has_country_flag = TFRKPHN_ahn_line_coal NOT = {{ has_country_flag = TFRKPHN_ahn_big }} }} country_event = {{ id = tfrkphn.7573 days = 30 }} }}',
+          'else_if = {{ limit = {{ has_country_flag = TFRKPHN_ahn_ge28_win }} country_event = {{ id = tfrkphn.7574 days = 30 }} }}']
+BR_NEW = ['if = {{ limit = {{ has_country_flag = TFRKPHN_ahn_ge28_win NOT = {{ has_country_flag = TFRKPHN_ahn_big }} }} country_event = {{ id = tfrkphn.7573 days = 30 }} }}',
+          'else_if = {{ limit = {{ has_country_flag = TFRKPHN_ahn_ge28_win }} country_event = {{ id = tfrkphn.7574 days = 30 }} }}\n\t\t\telse_if = {{ limit = {{ has_country_flag = TFRKPHN_ahn_big }} country_event = {{ id = tfrkphn.7654 days = 30 }} }}']
+D7654 = ('2028년 총선에서 중도 빅텐트는 거대 양당의 과반을 막지 못했습니다. 더불어민주당이 과반을 되찾았고, 이듬해 대통령 선거에서는 정청래가 당선되었습니다.\n\n'
+ '빅텐트 명부에 함께 이름을 올렸던 의원들은 총선이 끝나자 하나둘 국민의힘으로 돌아갔습니다. 개혁신당은 독자 노선을 지키겠다고 했지만 의석은 셋으로 줄었습니다. 국민의당에 남은 의원들은 여름이 지나기 전에 국민의힘과의 합당을 결의했습니다. 결의하던 날 권은희 원내대표는 반대표를 던지고 회의장을 나왔습니다. 새 당의 이름은 국민의힘으로 정해졌고, 국민의당이라는 이름은 당헌 부칙의 한 줄로만 남았습니다.\n\n'
+ '호남 의원들 가운데 여럿은 빅텐트 명부에 이름을 올리지 않았습니다. 그들 가운데 몇은 무소속으로 당선된 뒤 민주당에 들어갔습니다. 제3지대를 받치던 두 기둥, 호남의 표와 수도권 중도의 표가 그렇게 양쪽으로 나뉘어 돌아갔습니다.\n\n'
+ '안철수 대통령은 퇴임하는 날 기자들의 질문에 짧게 답했습니다. 합치면 커질 줄 알았는데, 합치는 순간 우리가 누구인지 설명할 수 없게 되었다는 말이었습니다.\n\n'
+ '국정 백신 센터의 로그 맨 아래에는 마지막 줄이 찍혔습니다. 다른 프로그램에 통합되었습니다.')
+E7654 = '''country_event = {
+	id = tfrkphn.7654
+	title = tfrkphn.7654.t
+	desc = tfrkphn.7654.d
+	picture = GFX_TFRKPHN_ph_7030
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7654.a
+		hidden_effect = { set_country_flag = TFRKPHN_ahn_end_absorb }
+		add_stability = -0.05
+		TFRKPHN_ahn_cabinet_clear = yes
+		set_politics = { ruling_party = social_liberal elections_allowed = yes last_election = "[CURRENT_DATE]" election_frequency = 60 }
+		if = { limit = { NOT = { has_character = KOR_jeong_chung_rae_char } } recruit_character = KOR_jeong_chung_rae_char }
+		KOR_jeong_chung_rae_char = {
+			add_country_leader_role = {
+				country_leader = { desc = KOR_jeong_chung_rae_char_desc traits = { } ideology = korean_social_liberal }
+				promote_leader = yes
+			}
+		}
+	}
+}
+'''
+def endings():
+    def sub(p, pairs, enc='utf-8'):
+        s = open(R + p, encoding=enc).read()
+        for a, b in pairs:
+            if b in s: continue
+            assert s.count(a) == 1, (p, a[:30]); s = s.replace(a, b)
+        open(R + p, 'w', encoding=enc, newline='\n').write(s)
+    txt = [(T7573_OLD, T7573_NEW)] + T7574 + [(YOO_OLD, YOO_NEW)]
+    sub('tools/ahn_y2.py', txt + list(zip(BR_OLD, BR_NEW)))
+    sub('localisation/korean/TFRKPHN_ahn_y2_l_korean.yml', txt, 'utf-8-sig')
+    sub('events/TFRKPHN_ahn_y2_events.txt', [(a.replace('{{', '{').replace('}}', '}'), b.replace('{{', '{').replace('}}', '}')) for a, b in zip(BR_OLD, BR_NEW)])
+    p = 'events/TFRKPHN_ahn_le26_events.txt'; s = open(R + p, encoding='utf-8').read()
+    if 'tfrkphn.7654' not in s: s += E7654
+    open(R + p, 'w', encoding='utf-8', newline='\n').write(s)
+    p = 'localisation/korean/TFRKPHN_ahn_le26_l_korean.yml'; s = open(R + p, encoding='utf-8-sig').read()
+    if 'tfrkphn.7654' not in s:
+        assert len(D7654) >= 450
+        s += f' tfrkphn.7654.t:0 "흡수"\n tfrkphn.7654.d:0 "{esc(D7654)}"\n tfrkphn.7654.a:0 "다른 프로그램에 통합되었습니다."\n'
+    open(R + p, 'w', encoding='utf-8-sig', newline='\n').write(s)
+
+if __name__ == '__main__':
+    endings(); print('endings ok')

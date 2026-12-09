@@ -75,3 +75,25 @@ country_event = {
 		hidden_effect = { if = { limit = { NOT = { has_variable = TFRKPHN_ahn_rift } } set_variable = { TFRKPHN_ahn_rift = 20 } } add_to_variable = { TFRKPHN_ahn_rift = 25 } set_country_flag = TFRKPHN_ahn_big set_country_flag = TFRKPHN_ahn_coal_ended if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } set_variable = { TFRKPHN_ahn_net = 0 } } clamp_variable = { var = TFRKPHN_ahn_rift min = 0 max = 100 } if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } clamp_variable = { var = TFRKPHN_ahn_net min = 0 max = 100 } clamp_variable = { var = TFRKPHN_ahn_v3 min = 0 max = 100 } TFRKPHN_ahn_sec_refresh = yes } }
 	}
 }
+country_event = {
+	id = tfrkphn.7654
+	title = tfrkphn.7654.t
+	desc = tfrkphn.7654.d
+	picture = GFX_TFRKPHN_ph_7030
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7654.a
+		hidden_effect = { set_country_flag = TFRKPHN_ahn_end_absorb }
+		add_stability = -0.05
+		TFRKPHN_ahn_cabinet_clear = yes
+		set_politics = { ruling_party = social_liberal elections_allowed = yes last_election = "[CURRENT_DATE]" election_frequency = 60 }
+		if = { limit = { NOT = { has_character = KOR_jeong_chung_rae_char } } recruit_character = KOR_jeong_chung_rae_char }
+		KOR_jeong_chung_rae_char = {
+			add_country_leader_role = {
+				country_leader = { desc = KOR_jeong_chung_rae_char_desc traits = { } ideology = korean_social_liberal }
+				promote_leader = yes
+			}
+		}
+	}
+}

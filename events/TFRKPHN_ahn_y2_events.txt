@@ -151,8 +151,9 @@ country_event = {
 		name = tfrkphn.7576.a
 		custom_effect_tooltip = tfrkphn.7576.a_tt
 		hidden_effect = {
-			if = { limit = { has_country_flag = TFRKPHN_ahn_ge28_win has_country_flag = TFRKPHN_ahn_line_coal NOT = { has_country_flag = TFRKPHN_ahn_big } } country_event = { id = tfrkphn.7573 days = 30 } }
+			if = { limit = { has_country_flag = TFRKPHN_ahn_ge28_win NOT = { has_country_flag = TFRKPHN_ahn_big } } country_event = { id = tfrkphn.7573 days = 30 } }
 			else_if = { limit = { has_country_flag = TFRKPHN_ahn_ge28_win } country_event = { id = tfrkphn.7574 days = 30 } }
+			else_if = { limit = { has_country_flag = TFRKPHN_ahn_big } country_event = { id = tfrkphn.7654 days = 30 } }
 			else = { country_event = { id = tfrkphn.7575 days = 30 } }
 		}
 	}
