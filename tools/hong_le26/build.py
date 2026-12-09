@@ -43,6 +43,7 @@ def effects():
 		set_temp_variable = {{ hg_t = {V}rift }} subtract_from_temp_variable = {{ hg_t = 40 }} multiply_temp_variable = {{ hg_t = 0.3 }} subtract_from_variable = {{ {V}ge = hg_t }}
 	}}
 	if = {{ limit = {{ has_country_flag = TFRKPHN_hg_split }} subtract_from_variable = {{ {V}ge = 8 }} }}
+	if = {{ limit = {{ has_variable = TFRKPHN_nx_adj }} add_to_variable = {{ {V}ge = TFRKPHN_nx_adj }} }}	# le_next 차기 주자
 	round_variable = {V}ge
 }}
 '''

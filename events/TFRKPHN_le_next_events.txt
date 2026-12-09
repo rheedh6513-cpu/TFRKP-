@@ -1,0 +1,43 @@
+# [안내] 차기 주자와 삼김의 지방선거. tools/le_next/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7658
+	title = tfrkphn.7658.t
+	desc = tfrkphn.7658.d
+	picture = GFX_TFRKPHN_ph_7113
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7658.a
+		if = { limit = { has_country_flag = TFRKPHN_nx_fam_hong check_variable = { TFRKPHN_nx_k = 0 } } custom_effect_tooltip = TFRKPHN_nx_tt_h0 }
+		if = { limit = { has_country_flag = TFRKPHN_nx_fam_hong check_variable = { TFRKPHN_nx_k = 1 } } custom_effect_tooltip = TFRKPHN_nx_tt_h1 }
+		if = { limit = { has_country_flag = TFRKPHN_nx_fam_hong check_variable = { TFRKPHN_nx_k = 2 } } custom_effect_tooltip = TFRKPHN_nx_tt_h2 }
+		if = { limit = { has_country_flag = TFRKPHN_nx_fam_jt check_variable = { TFRKPHN_nx_k = 0 } } custom_effect_tooltip = TFRKPHN_nx_tt_j0 }
+		if = { limit = { has_country_flag = TFRKPHN_nx_fam_jt check_variable = { TFRKPHN_nx_k = 1 } } custom_effect_tooltip = TFRKPHN_nx_tt_j1 }
+		if = { limit = { has_country_flag = TFRKPHN_nx_fam_jt check_variable = { TFRKPHN_nx_k = 2 } } custom_effect_tooltip = TFRKPHN_nx_tt_j2 }
+		if = { limit = { has_country_flag = TFRKPHN_nx_fam_jt check_variable = { TFRKPHN_nx_k = 3 } } custom_effect_tooltip = TFRKPHN_nx_tt_j3 }
+	}
+}
+country_event = {
+	id = tfrkphn.7659
+	title = tfrkphn.7659.t
+	desc = tfrkphn.7659.d
+	picture = GFX_TFRKPHN_ph_7113
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7659.a
+		if = { limit = { check_variable = { TFRKPHN_sk_le_g = 4 } } add_stability = 0.05 custom_effect_tooltip = TFRKPHN_sk_le_tt4
+			hidden_effect = { set_variable = { TFRKPHN_sk_le_pt = 1 } if = { limit = { has_variable = TFRKPHN_kms_votes } add_to_variable = { TFRKPHN_kms_votes = 10 } } }
+		}
+		if = { limit = { check_variable = { TFRKPHN_sk_le_g = 3 } } add_stability = 0.02 custom_effect_tooltip = TFRKPHN_sk_le_tt3
+			hidden_effect = { set_variable = { TFRKPHN_sk_le_pt = 0 } if = { limit = { has_variable = TFRKPHN_kms_votes } add_to_variable = { TFRKPHN_kms_votes = 5 } } }
+		}
+		if = { limit = { check_variable = { TFRKPHN_sk_le_g = 2 } } add_stability = -0.02 custom_effect_tooltip = TFRKPHN_sk_le_tt2
+			hidden_effect = { set_variable = { TFRKPHN_sk_le_pt = 0 } if = { limit = { has_variable = TFRKPHN_kms_votes } add_to_variable = { TFRKPHN_kms_votes = -5 } } }
+		}
+		if = { limit = { check_variable = { TFRKPHN_sk_le_g = 1 } } add_stability = -0.05 custom_effect_tooltip = TFRKPHN_sk_le_tt1
+			hidden_effect = { set_variable = { TFRKPHN_sk_le_pt = -1 } if = { limit = { has_variable = TFRKPHN_kms_votes } add_to_variable = { TFRKPHN_kms_votes = -10 } } }
+		}
+	}
+}

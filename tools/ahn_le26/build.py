@@ -57,6 +57,7 @@ def effects():
 	set_temp_variable = {{ g_pp = ahn_s }} multiply_temp_variable = {{ g_pp = 0.6 }} subtract_from_temp_variable = {{ g_pp = 17 }}
 	if = {{ limit = {{ has_variable = {V}le26_base }} set_temp_variable = {{ g_t = {V}le26_base }} multiply_temp_variable = {{ g_t = 0.5 }} add_to_temp_variable = {{ g_pp = g_t }} }}
 	if = {{ limit = {{ check_variable = {{ {V}rift > 40 }} }} set_temp_variable = {{ g_t = {V}rift }} subtract_from_temp_variable = {{ g_t = 40 }} multiply_temp_variable = {{ g_t = 0.2 }} subtract_from_temp_variable = {{ g_pp = g_t }} }}
+	if = {{ limit = {{ has_variable = TFRKPHN_nx_adj }} add_to_temp_variable = {{ g_pp = TFRKPHN_nx_adj }} }}	# le_next 차기 주자
 	if = {{ limit = {{ has_country_flag = TFRKPHN_ahn_split }} subtract_from_temp_variable = {{ g_pp = 6 }} }}
 	set_temp_variable = {{ g_ptn = 0 }}
 	if = {{ limit = {{ has_country_flag = TFRKPHN_ahn_big }}

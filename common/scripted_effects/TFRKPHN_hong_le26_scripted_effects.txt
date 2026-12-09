@@ -37,5 +37,6 @@ TFRKPHN_hg_ge_calc = {
 		set_temp_variable = { hg_t = TFRKPHN_hg_rift } subtract_from_temp_variable = { hg_t = 40 } multiply_temp_variable = { hg_t = 0.3 } subtract_from_variable = { TFRKPHN_hg_ge = hg_t }
 	}
 	if = { limit = { has_country_flag = TFRKPHN_hg_split } subtract_from_variable = { TFRKPHN_hg_ge = 8 } }
+	if = { limit = { has_variable = TFRKPHN_nx_adj } add_to_variable = { TFRKPHN_hg_ge = TFRKPHN_nx_adj } }	# le_next 차기 주자
 	round_variable = TFRKPHN_hg_ge
 }

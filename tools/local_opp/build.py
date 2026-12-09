@@ -11,7 +11,7 @@ def wr(p, s, bom=False):
     open(R + p, 'w', encoding='utf-8-sig' if bom else 'utf-8', newline='\n').write(s)
 HDR = '# [안내] 야당 단체장 지역의 정책 지연. tools/local_opp/build.py 가 만든다.\n'
 POSTS = {525: 4, 869: 4, 870: 1, 871: 1, 1041: 3, 1409: 1, 1410: 1, 1411: 1, 1412: 1}  # 권역 상태: 시도지사 자리 수 (869 는 광주전남 통합이면 3)
-ON = ('OR = { has_government = conservative has_government = nationalist '
+ON = ('NOT = { has_variable = TFRKPHN_sk_le_wins } OR = { has_government = conservative has_government = nationalist '
       'AND = { has_government = authoritarian_democrat OR = { has_country_flag = TFRKPHN_gov_jl_done has_country_flag = TFRKPHN_gov_orp } } '
       'AND = { has_country_flag = TFRKPHN_gov_jt_done OR = { has_government = market_liberal has_government = social_democrat } } }')
 
@@ -33,6 +33,14 @@ def build():
           '\t\tclamp_variable = { var = TFRKPHN_opp_nat min = 0 max = 17 }\n\t\tmultiply_variable = { TFRKPHN_opp_nat = -0.03 }\n'
           '\t\tif = { limit = { check_variable = { TFRKPHN_opp_total > 8.5 } NOT = { has_dynamic_modifier = { modifier = TFRKPHN_local_opp_nat } } } add_dynamic_modifier = { modifier = TFRKPHN_local_opp_nat } }\n'
           '\t\tif = { limit = { check_variable = { TFRKPHN_opp_total < 8.5 } has_dynamic_modifier = { modifier = TFRKPHN_local_opp_nat } } remove_dynamic_modifier = { modifier = TFRKPHN_local_opp_nat } }\n\t}\n')
+    s += ('\telse_if = { limit = { has_variable = TFRKPHN_sk_le_wins } # le_next 삼김의 지방선거: 16 - 여당 승리 수\n'
+          '\t\tset_variable = { TFRKPHN_opp_total = 16 } subtract_from_variable = { TFRKPHN_opp_total = TFRKPHN_sk_le_wins }\n'
+          '\t\tset_variable = { TFRKPHN_opp_nat = TFRKPHN_opp_total } subtract_from_variable = { TFRKPHN_opp_nat = 8 }\n'
+          '\t\tclamp_variable = { var = TFRKPHN_opp_nat min = 0 max = 17 } multiply_variable = { TFRKPHN_opp_nat = -0.03 }\n'
+          '\t\tif = { limit = { check_variable = { TFRKPHN_opp_total > 8.5 } NOT = { has_dynamic_modifier = { modifier = TFRKPHN_local_opp_nat } } } add_dynamic_modifier = { modifier = TFRKPHN_local_opp_nat } }\n'
+          '\t\tif = { limit = { check_variable = { TFRKPHN_opp_total < 8.5 } has_dynamic_modifier = { modifier = TFRKPHN_local_opp_nat } } remove_dynamic_modifier = { modifier = TFRKPHN_local_opp_nat } }\n')
+    for st in POSTS: s += f'\t\t{st} = {{ if = {{ limit = {{ has_dynamic_modifier = {{ modifier = TFRKPHN_local_opp }} }} remove_dynamic_modifier = {{ modifier = TFRKPHN_local_opp }} }} }}\n'
+    s += '\t}\n'
     s += '\telse = {\n'
     for st in POSTS:
         s += f'\t\t{st} = {{ if = {{ limit = {{ has_dynamic_modifier = {{ modifier = TFRKPHN_local_opp }} }} remove_dynamic_modifier = {{ modifier = TFRKPHN_local_opp }} }} }}\n'

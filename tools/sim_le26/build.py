@@ -149,6 +149,7 @@ GE = r"""TFRKPHN_sim_ge28_run = {
 	set_temp_variable = { g_t = TFRKPHN_sim_people } subtract_from_temp_variable = { g_t = 50 } multiply_temp_variable = { g_t = 0.3 } add_to_temp_variable = { g_jp = g_t }
 	set_temp_variable = { g_t = TFRKPHN_sim_rock } multiply_temp_variable = { g_t = 2 } add_to_temp_variable = { g_jp = g_t }
 	if = { limit = { check_variable = { TFRKPHN_sim_rift > 40 } } set_temp_variable = { g_t = TFRKPHN_sim_rift } subtract_from_temp_variable = { g_t = 40 } multiply_temp_variable = { g_t = 0.2 } subtract_from_temp_variable = { g_jp = g_t } }
+	if = { limit = { has_variable = TFRKPHN_nx_adj } add_to_temp_variable = { g_jp = TFRKPHN_nx_adj } }	# le_next 차기 주자
 	if = { limit = { has_country_flag = TFRKPHN_sim_ec_passed } multiply_temp_variable = { g_jp = 1.6 } }
 	if = { limit = { has_country_flag = TFRKPHN_sim_pan } multiply_temp_variable = { g_jp = 1.3 } clamp_temp_variable = { var = g_jp min = 3 max = 90 } }
 	else = { clamp_temp_variable = { var = g_jp min = 3 max = 70 } }
