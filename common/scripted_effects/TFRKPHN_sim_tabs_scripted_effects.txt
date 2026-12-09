@@ -23,6 +23,7 @@ TFRKPHN_sim_seats_calc = {
 		divide_temp_variable = { TFRKPHN_sim_t = 100 }	# sim_ahn
 		add_to_variable = { TFRKPHN_sim_seats = TFRKPHN_sim_t }	# sim_ahn
 	}	# sim_ahn
+	if = { limit = { has_variable = TFRKPHN_sim_seat_bonus } add_to_variable = { TFRKPHN_sim_seats = TFRKPHN_sim_seat_bonus } }	# sim_same 중점 보너스 의석
 	round_variable = TFRKPHN_sim_seats
 	set_variable = { TFRKPHN_sim_seats_f = TFRKPHN_sim_seats }
 	divide_variable = { TFRKPHN_sim_seats_f = 10 }
