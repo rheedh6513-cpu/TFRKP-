@@ -623,8 +623,8 @@ focus_tree = {
 		x = 21	# shift6
 		y = 22
 		cost = 2	# 14일 (end_days.py)
-		allow_branch = { NOT = { has_country_flag = TFRKPHN_kmu_ml_path } NOT = { has_country_flag = TFRKPHN_kmu_yain_path } has_country_flag = TFRKPHN_kmu_hold_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
-		available = { NOT = { has_country_flag = TFRKPHN_kmu_ml_path } NOT = { has_country_flag = TFRKPHN_kmu_yain_path } has_country_flag = TFRKPHN_kmu_hold_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
+		allow_branch = { NOT = { has_country_flag = TFRKPHN_kmu_dem_path } NOT = { has_country_flag = TFRKPHN_kmu_ml_path } NOT = { has_country_flag = TFRKPHN_kmu_yain_path } has_country_flag = TFRKPHN_kmu_hold_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
+		available = { NOT = { has_country_flag = TFRKPHN_kmu_dem_path } NOT = { has_country_flag = TFRKPHN_kmu_ml_path } NOT = { has_country_flag = TFRKPHN_kmu_yain_path } has_country_flag = TFRKPHN_kmu_hold_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
 		prerequisite = { focus = TFRKPHN_cho_k27 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -726,8 +726,8 @@ focus_tree = {
 		x = 26	# shift6
 		y = 22
 		cost = 2	# 14일 (end_days.py)
-		allow_branch = { NOT = { has_country_flag = TFRKPHN_kmu_ml_path } NOT = { has_country_flag = TFRKPHN_kmu_alb_path } has_country_flag = TFRKPHN_kmu_fall_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
-		available = { NOT = { has_country_flag = TFRKPHN_kmu_ml_path } NOT = { has_country_flag = TFRKPHN_kmu_alb_path } has_country_flag = TFRKPHN_kmu_fall_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
+		allow_branch = { NOT = { has_country_flag = TFRKPHN_kmu_dem_path } NOT = { has_country_flag = TFRKPHN_kmu_ml_path } NOT = { has_country_flag = TFRKPHN_kmu_alb_path } has_country_flag = TFRKPHN_kmu_fall_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
+		available = { NOT = { has_country_flag = TFRKPHN_kmu_dem_path } NOT = { has_country_flag = TFRKPHN_kmu_ml_path } NOT = { has_country_flag = TFRKPHN_kmu_alb_path } has_country_flag = TFRKPHN_kmu_fall_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
 		prerequisite = { focus = TFRKPHN_cho_k27 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
@@ -2061,6 +2061,44 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			hidden_effect = { country_event = { id = tfrkphn.7699 hours = 6 } }
+		}
+	}
+	focus = {	# kmu_mirror
+		id = TFRKPHN_cho_kd0
+		icon = GFX_goal_generic_political_pressure
+		x = 21
+		y = 22
+		allow_branch = { has_country_flag = TFRKPHN_kmu_dem_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }
+		available = { has_country_flag = TFRKPHN_kmu_dem_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }
+		cost = 2
+		prerequisite = { focus = TFRKPHN_cho_k27 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7703 hours = 6 } }
+		}
+	}
+	focus = {	# kmu_mirror
+		id = TFRKPHN_cho_kd1
+		icon = GFX_goal_generic_political_pressure
+		x = 21
+		y = 23
+		cost = 2
+		prerequisite = { focus = TFRKPHN_cho_kd0 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7704 hours = 6 } }
+		}
+	}
+	focus = {	# kmu_mirror
+		id = TFRKPHN_cho_kd2
+		icon = GFX_goal_generic_political_pressure
+		x = 21
+		y = 24
+		cost = 2
+		prerequisite = { focus = TFRKPHN_cho_kd1 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { if = { limit = { check_variable = { TFRKPHN_kv_labor > 69.5 } } country_event = { id = tfrkphn.7705 hours = 6 } } else = { country_event = { id = tfrkphn.7706 hours = 6 } } }
 		}
 	}
 }

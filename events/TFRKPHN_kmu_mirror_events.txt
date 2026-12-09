@@ -10,7 +10,7 @@ country_event = {
 	option = {
 		name = tfrkphn.7694.a
 		custom_effect_tooltip = tfrkphn.7694.a_tt
-		hidden_effect = { add_to_variable = { TFRKPHN_kv_labor = 6 } clamp_variable = { var = TFRKPHN_kv_labor min = 0 max = 100 } if = { limit = { has_variable = TFRKPHN_cr } add_to_variable = { TFRKPHN_cr = 3 } clamp_variable = { var = TFRKPHN_cr min = 0 max = 100 } } if = { limit = { has_country_flag = TFRKPHN_kv_init } TFRKPHN_kv_refresh = yes } if = { limit = { has_variable = TFRKPHN_cr } TFRKPHN_cr_refresh = yes } }
+		hidden_effect = { set_country_flag = TFRKPHN_kmu_chalk add_to_variable = { TFRKPHN_kv_labor = 6 } clamp_variable = { var = TFRKPHN_kv_labor min = 0 max = 100 } if = { limit = { has_variable = TFRKPHN_cr } add_to_variable = { TFRKPHN_cr = 3 } clamp_variable = { var = TFRKPHN_cr min = 0 max = 100 } } if = { limit = { has_country_flag = TFRKPHN_kv_init } TFRKPHN_kv_refresh = yes } if = { limit = { has_variable = TFRKPHN_cr } TFRKPHN_cr_refresh = yes } }
 	}
 	option = {
 		name = tfrkphn.7694.b
@@ -124,5 +124,61 @@ country_event = {
 		add_stability = -0.08 add_war_support = 0.05 add_political_power = -50
 		custom_effect_tooltip = tfrkphn.7702.a_tt
 		hidden_effect = { set_country_flag = TFRKPHN_cho2_end set_country_flag = TFRKPHN_kmu_ml_end }
+	}
+}
+country_event = {
+	id = tfrkphn.7703
+	title = tfrkphn.7703.t
+	desc = tfrkphn.7703.d
+	picture = GFX_TFRKPHN_ph_7284
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7703.a
+		add_stability = -0.05 add_political_power = 50
+	}
+}
+country_event = {
+	id = tfrkphn.7704
+	title = tfrkphn.7704.t
+	desc = tfrkphn.7704.d
+	picture = GFX_TFRKPHN_ph_7286
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7704.a
+		add_stability = -0.05
+		custom_effect_tooltip = tfrkphn.7704.a_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_kv_labor = 6 } clamp_variable = { var = TFRKPHN_kv_labor min = 0 max = 100 } if = { limit = { has_country_flag = TFRKPHN_kv_init } TFRKPHN_kv_refresh = yes } if = { limit = { has_variable = TFRKPHN_cr } TFRKPHN_cr_refresh = yes } }
+	}
+	option = {
+		name = tfrkphn.7704.b
+		add_stability = 0.05
+		custom_effect_tooltip = tfrkphn.7704.b_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_kv_labor = -6 } clamp_variable = { var = TFRKPHN_kv_labor min = 0 max = 100 } if = { limit = { has_country_flag = TFRKPHN_kv_init } TFRKPHN_kv_refresh = yes } if = { limit = { has_variable = TFRKPHN_cr } TFRKPHN_cr_refresh = yes } }
+	}
+}
+country_event = {
+	id = tfrkphn.7705
+	title = tfrkphn.7705.t
+	desc = tfrkphn.7705.d
+	picture = GFX_TFRKPHN_ph_7285
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7705.a
+		add_stability = 0.10 add_political_power = 100
+		custom_effect_tooltip = tfrkphn.7705.a_tt
+		hidden_effect = { set_country_flag = TFRKPHN_cho2_end set_country_flag = TFRKPHN_kmu_dem_end set_country_flag = TFRKPHN_kmu_dem_win set_politics = { ruling_party = conservative elections_allowed = yes } KOR_kim_moon_soo_char = { add_country_leader_role = { country_leader = { desc = TFRKPHN_kmu_desc ideology = korean_neoconservatism traits = { TFRKPHN_trait_leader_kmu } } promote_leader = yes } } }
+	}
+}
+country_event = {
+	id = tfrkphn.7706
+	title = tfrkphn.7706.t
+	desc = tfrkphn.7706.d
+	picture = GFX_TFRKPHN_ph_7305
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7706.a
+		add_stability = 0.10
+		custom_effect_tooltip = tfrkphn.7706.a_tt
+		hidden_effect = { set_country_flag = TFRKPHN_cho2_end set_country_flag = TFRKPHN_kmu_dem_end set_country_flag = TFRKPHN_kmu_dem_lose clr_country_flag = TFRKPHN_kmu_pres if = { limit = { NOT = { has_character = KOR_TFRKPHN_woo_won_shik_char } } recruit_character = KOR_TFRKPHN_woo_won_shik_char } set_politics = { ruling_party = social_liberal elections_allowed = yes } KOR_TFRKPHN_woo_won_shik_char = { promote_character = cooperative_democracy_liberal } }
 	}
 }

@@ -38,7 +38,7 @@ EV = {
   '그 바웬사가 봄에 서울에 왔다. 여든을 훌쩍 넘긴 그는 지팡이를 짚고 공항 계단을 내려왔다. 김문수는 그를 청와대가 아니라 구로의 공장 식당으로 데려갔다. 노동자 출신 대통령 두 사람이 식판을 앞에 두고 마주 앉은 사진이 이튿날 신문 1면에 실렸다.\n\n'
   '바웬사는 대통령이 된 뒤의 이야기를 했다. 1995년 다시 선거에 나섰을 때 그의 지지율은 십 퍼센트 남짓까지 떨어져 있었다. 실업은 늘었고, 함께 싸웠던 동지들은 여러 정당으로 갈라져 서로를 탓했다. 그는 결선에서 옛 공산당 각료 출신의 젊은 후보에게 졌다.\n\n'
   '「노조를 만든 사람이 대통령이 되면, 노조가 제일 먼저 등을 돌립니다. 그다음은 같이 싸웠던 동지들이고요. 그래도 칠판에 썼던 그 두 글자는 지우지 마십시오. 대통령은 한 번이지만 그 글자는 평생입니다.」',
-  [('칠판의 두 글자를 지키겠다고 답한다.', '', f'{lab(6)} {cr(3)}', '노동자 지지 §G+6§!\\n광장 열기 §R+3§! (강경파가 반발합니다)'),
+  [('칠판의 두 글자를 지키겠다고 답한다.', '', f'set_country_flag = TFRKPHN_kmu_chalk {lab(6)} {cr(3)}', '노동자 지지 §G+6§!\\n광장 열기 §R+3§! (강경파가 반발합니다)'),
    ('대통령은 다르다고 답한다.', '', f'{lab(-4)} {cr(-2)}', '노동자 지지 §R-4§!\\n광장 열기 §G-2§!')]),
  7695: ('티라나에서 온 의사', 'GFX_TFRKPHN_ph_7289',
   '1990년 12월, 알바니아 티라나의 대학가에서 학생 시위가 시작된 첫날, 심장 전문의 살리 베리샤가 그 대열에 섰다. 그는 스무 해 가까이 노동당, 그러니까 그 나라 공산당의 당원이었다. 그는 곧 새로 세워진 민주당의 얼굴이 되었고, 1992년 알바니아의 첫 비공산계 대통령이 되었다.\n\n'
@@ -102,6 +102,50 @@ FOC = [  # id, 이름, 설명, x, y, 선행, 사건, 길(첫 칸)
  ('ka2', '티라나처럼', '김문수가 물러나고 거국 내각이 들어섭니다.', 26, 24, 'TFRKPHN_cho_ka1', 7699, None),
 ]
 
+# ---- 이상을 되찾는 엔딩 (사용자 2026-12-09 20시 20분, 22분 "다로 하고 엔딩으로") ----
+#  조건: 「그단스크에서 온 손님」에서 칠판을 지킨다고 답했고, 계엄안에 서명하지 않았고, 노동자 지지 60 이상, 나랏빚 60 미만.
+#  국민투표 결과와 상관없이 다른 모든 길보다 먼저 온다.
+#  kd0 칠판 앞으로(7703) -> kd1 둥근 탁자(7704) -> kd2 자유로운 선거: 노동자 지지 70 이상이면 7705 「자유로운 선거」(김문수가 이겨 민주 정부)
+#  아니면 7706 「그단스크처럼」(바웬사처럼 근소하게 지고 정권이 평화롭게 넘어간다). 둘 다 엔딩.
+DEM_WIN = ('hidden_effect = { set_country_flag = TFRKPHN_cho2_end set_country_flag = TFRKPHN_kmu_dem_end set_country_flag = TFRKPHN_kmu_dem_win '
+           'set_politics = { ruling_party = conservative elections_allowed = yes } '
+           'KOR_kim_moon_soo_char = { add_country_leader_role = { country_leader = { desc = TFRKPHN_kmu_desc ideology = korean_neoconservatism traits = { TFRKPHN_trait_leader_kmu } } promote_leader = yes } } }')
+DEM_LOSE = ('hidden_effect = { set_country_flag = TFRKPHN_cho2_end set_country_flag = TFRKPHN_kmu_dem_end set_country_flag = TFRKPHN_kmu_dem_lose clr_country_flag = TFRKPHN_kmu_pres '
+            'if = { limit = { NOT = { has_character = KOR_TFRKPHN_woo_won_shik_char } } recruit_character = KOR_TFRKPHN_woo_won_shik_char } '
+            'set_politics = { ruling_party = social_liberal elections_allowed = yes } KOR_TFRKPHN_woo_won_shik_char = { promote_character = cooperative_democracy_liberal } }')
+EV.update({
+ 7703: ('칠판 앞으로', 'GFX_TFRKPHN_ph_7284',
+  '국민투표 결과가 나온 밤, 김문수는 청와대에 있지 않았다. 그는 수행원 한 명만 데리고 구로의 옛 야학 건물을 찾았다. 건물은 지금 동네 공부방으로 쓰이고 있었다. 불 꺼진 교실 칠판 귀퉁이에 누군가 분필로 써 둔 두 글자가 남아 있었다. 연대. 아이들이 장난으로 쓴 것인지, 오래전부터 지워지지 않고 이어져 온 것인지는 알 수 없었다.\n\n'
+  '그는 교실 맨 뒷자리에 한 시간을 앉아 있었다. 바웬사가 공장 식당에서 한 말을 떠올렸고, 서랍 속에 넣어 둔 베리샤의 기사를 떠올렸다. 생각을 바꿔 나라를 세울 수 있다면, 다시 한 번 바꿀 수도 있을 것이었다.\n\n'
+  '이튿날 아침 그는 국무회의를 직접 열었다. 첫 안건은 국무총리 해임이었다. 강경파 총리는 의결 정족수를 따졌고, 대통령은 기본법 조문을 읽었다. 대통령이 총리를 해임할 권한은 기본법을 만든 강경파가 남겨 둔 것이었다. 그들은 그 조항을 쓸 대통령이 나오리라고 생각하지 않았다.\n\n'
+  '그날 오후 광장 단체들이 청와대 앞에 모였다. 확성기에서 한 단어가 되풀이됐다. 배신자. 김문수는 집무실 창으로 그 소리를 들었다. 전향하던 해 운동권의 옛 동지들에게서 처음 들었던 그 말이, 이번에는 반대편에서 들려왔다. 그는 그때도 지금도 대꾸하지 않았다.',
+  [('총리를 해임한다.', 'add_stability = -0.05 add_political_power = 50', '', '')]),
+ 7704: ('둥근 탁자', 'GFX_TFRKPHN_ph_7286',
+  '한 달 뒤 정부서울청사 대회의실에 둥근 탁자가 놓였다. 모서리가 없는 탁자는 가구 공방 세 곳에서 나눠 짜 맞춘 것이었다. 노조 대표, 야당 대표, 기본법 아래 해산됐던 정당의 옛 당직자, 해직 언론인, 대학 총장이 탁자에 둘러앉았다. 정부 쪽에는 대통령과 법무부 장관만 앉았다.\n\n'
+  '회의는 석 달 동안 이어졌다. 기본법의 비상 명령 조항을 없애는 데 두 주, 해임 명단을 되돌리는 데 한 달, 방송사 주인을 바꾸는 법을 고치는 데 또 한 달이 걸렸다. 회의가 끝날 때마다 합의문 한 장이 나왔고, 저녁 뉴스는 그 한 장을 그대로 읽었다. 방송사들이 정부 발표문이 아닌 문서를 그대로 읽은 것은 몇 해 만이었다.\n\n'
+  '탁자 밖에서는 다른 싸움이 있었다. 광장 단체들은 청사 앞에서 밤샘 농성을 벌였고, 강경파 의원들은 탄핵소추안을 준비했다. 계룡대의 조원진 전 대통령은 아무 말도 하지 않았다. 그 침묵이 더 무섭다고 쓴 신문이 있었다.\n\n'
+  '마지막 주에 법무부 장관이 대통령에게 물었다. 강경파에게도 탁자에 자리 하나를 내주시겠습니까. 그들을 빼면 합의는 빨라지지만, 그들은 끝까지 이 탁자를 인정하지 않을 것입니다.',
+  [('강경파의 자리는 없다.', 'add_stability = -0.05', f'{lab(6)}', '노동자 지지 §G+6§!\\n§Y노동자 지지가 70 이상이면 선거에서 이깁니다.§!'),
+   ('강경파에게도 자리를 낸다.', 'add_stability = 0.05', f'{lab(-6)}', '노동자 지지 §R-6§!\\n§Y노동자 지지가 70 이상이면 선거에서 이깁니다.§!')]),
+ 7705: ('자유로운 선거', 'GFX_TFRKPHN_ph_7285',
+  '기본법 아래 처음으로 공정한 선거가 치러졌다. 방송 토론은 세 번 열렸고, 해산됐던 정당들이 다시 후보를 냈다. 외국 선거 감시단은 보고서에 이번에는 자유롭고 공정했다는 문장을 넣었다. 보고서 끝에 단서 한 줄이 붙지 않은 것은 처음이었다.\n\n'
+  '김문수는 오십일 퍼센트를 얻어 이겼다. 공단 지역과 경기도가 그를 다시 뽑았고, 대도시 청년들의 표는 여러 후보로 갈렸다. 그의 당은 국회 과반에 못 미쳤다. 그는 당선 소감에서 투표함 안의 혁명이라는 말을 다시 쓰지 않았다. 대신 이번 선거는 내가 이긴 선거가 아니라 탁자가 이긴 선거라고 했다.\n\n'
+  '광장 단체 일부는 당을 떠나 새 당을 만들었다. 강경파 의원 마흔 명이 그리로 갔다. 그 당은 다음 지방선거에서 대구와 경북 몇 곳을 가져갔다. 민주주의는 그들에게도 자리를 내주었다.\n\n'
+  '취임식 날 아침 폴란드에서 편지가 한 통 왔다. 보낸 사람은 레흐 바웬사였다. 이번에도 문장은 하나였다. 저도 그 탁자에 앉았던 쪽이었습니다. 김문수는 그 편지를 서랍이 아니라 집무실 벽에 걸었다.',
+  [('탁자가 이긴 선거다.', 'add_stability = 0.10 add_political_power = 100', DEM_WIN, '§G나라가 민주 정부로 돌아오고, 김문수가 다시 대통령이 됩니다.§!')]),
+ 7706: ('그단스크처럼', 'GFX_TFRKPHN_ph_7305',
+  '기본법 아래 처음으로 공정한 선거가 치러졌다. 방송 토론은 세 번 열렸고, 해산됐던 정당들이 다시 후보를 냈다. 외국 선거 감시단은 보고서에 이번에는 자유롭고 공정했다는 문장을 넣었다.\n\n'
+  '김문수는 졌다. 강경파가 새 당을 만들어 따로 후보를 냈고, 그쪽으로 간 표가 승패를 갈랐다. 탁자에 앉았던 우원식 전 국회의장이 근소한 차이로 이겼다. 개표가 끝난 새벽, 김문수는 상대에게 전화를 걸어 축하한다고 했다. 기본법 아래에서 현직 대통령이 선거에 지고 축하 전화를 건 것은 처음이었다.\n\n'
+  '바웬사도 1995년 결선에서 근소한 차이로 졌다. 누가 그의 것을 빼앗아 간 것이 아니라, 그가 연 문으로 다른 사람이 걸어 들어온 것이었다. 공장 식당에서 그 이야기를 들었을 때 김문수는 쓸쓸하다고 생각했다. 지금은 그렇게 생각하지 않았다.\n\n'
+  '그는 경기도의 옛집으로 내려갔다. 이삿짐 상자 맨 위에는 오려 둔 신문 기사 한 장과 폴란드에서 온 편지가 있었다. 그해 겨울 구로의 공부방 칠판 귀퉁이에는 여전히 두 글자가 적혀 있었다. 이번에는 아무도 그것을 지우지 않았다.',
+  [('축하 전화를 건다.', 'add_stability = 0.10', DEM_LOSE, '§G정권이 선거로 평화롭게 넘어갑니다. 우원식이 대통령이 됩니다.§!')]),
+})
+FOC += [
+ ('kd0', '칠판 앞으로', '김문수가 지난 이상을 되찾습니다. 강경파 총리를 해임합니다.', 21, 22, 'TFRKPHN_cho_k27', 7703, 'TFRKPHN_kmu_dem_path'),
+ ('kd1', '둥근 탁자', '노조, 야당, 해직 언론인과 한 탁자에 앉아 기본법을 고칩니다. 1989년 폴란드처럼.', 21, 23, 'TFRKPHN_cho_kd0', 7704, None),
+ ('kd2', '자유로운 선거', '처음으로 공정한 선거를 치릅니다. 노동자 지지가 70 이상이면 이기고, 아니면 바웬사처럼 집니다.', 21, 24, 'TFRKPHN_cho_kd1', 0, None),
+]
+
 def build():
     ev = HDR + 'add_namespace = tfrkphn\n'
     L = ['l_korean:', ' # [안내] tools/kmu_mirror/build.py 가 만든다. Claude가 쓴 글.']
@@ -122,6 +166,7 @@ def build():
         L += [f' tfrkphn.{eid}.t:0 "{esc(t)}"', f' tfrkphn.{eid}.d:0 "{esc(d)}"']
     for k, n, ds, *_ in FOC:
         L += [f' TFRKPHN_cho_{k}:0 "{esc(n)}"', f' TFRKPHN_cho_{k}_desc:0 "{esc(ds)}"']
+    L.append(' TFRKPHN_km7_tt:0 "그단스크에서 온 손님 사건에서 칠판을 지킨다고 답했고, 계엄안에 서명하지 않았고, 노동자 지지 §Y60§! 이상, 나랏빚 §Y60§! 아래면 §G이상을 되찾는 길§!이 다른 모든 길보다 먼저 열립니다."')
     L.append(' TFRKPHN_km6_tt:0 "노동자 지지가 §Y30§! 아래이고 광장 열기가 §Y60§! 이상이면(계엄안에 서명했다면 노동자 지지 §Y40§! 아래) §R폴란드식 계엄§!으로 갑니다. 국민투표에서 지고 나랏빚이 §Y80§!을 넘으면 §R알바니아식 붕괴§!로 갑니다."')
     wr('events/TFRKPHN_kmu_mirror_events.txt', ev)
     wr('localisation/korean/TFRKPHN_kmu_mirror_l_korean.yml', '\n'.join(L) + '\n', bom=True)
@@ -142,12 +187,18 @@ def build():
 }
 ''')
 
-def focus_text():
+def rew(eid):
+    if eid: return f'hidden_effect = {{ country_event = {{ id = tfrkphn.{eid} hours = 6 }} }}'
+    return 'hidden_effect = { if = { limit = { check_variable = { TFRKPHN_kv_labor > 69.5 } } country_event = { id = tfrkphn.7705 hours = 6 } } else = { country_event = { id = tfrkphn.7706 hours = 6 } } }'
+
+def focus_text(only=None):
     out = ''
     for k, n, ds, x, y, pre, eid, flag in FOC:
+        if only and k not in only: continue
+        if not only and k.startswith('kd'): continue
         head = f'\t\tallow_branch = {{ has_country_flag = {flag} {GAW} }}\n\t\tavailable = {{ has_country_flag = {flag} {GAW} }}\n' if flag else ''
         out += (f'\tfocus = {{\t# kmu_mirror\n\t\tid = TFRKPHN_cho_{k}\n\t\ticon = GFX_goal_generic_political_pressure\n\t\tx = {x}\n\t\ty = {y}\n{head}\t\tcost = 2\n'
-                f'\t\tprerequisite = {{ focus = {pre} }}\n\t\tai_will_do = {{ factor = 1 }}\n\t\tcompletion_reward = {{\n\t\t\thidden_effect = {{ country_event = {{ id = tfrkphn.{eid} hours = 6 }} }}\n\t\t}}\n\t}}\n')
+                f'\t\tprerequisite = {{ focus = {pre} }}\n\t\tai_will_do = {{ factor = 1 }}\n\t\tcompletion_reward = {{\n\t\t\t{rew(eid)}\n\t\t}}\n\t}}\n')
     return out
 
 def patch():
@@ -170,6 +221,22 @@ def patch():
         s = s.replace(b, 'has_country_flag = TFRKPHN_kmu_hold_path NOT = { has_country_flag = TFRKPHN_kmu_ml_path } has_variable = TFRKPHN_cr check_variable = { TFRKPHN_cr > 59.5 } }')
         a = '\t\tcustom_effect_tooltip = TFRKPHN_e4_kmu_tt\t# end4\n'; assert s.count(a) == 1
         s = s.replace(a, a + '\t\tcustom_effect_tooltip = TFRKPHN_km6_tt\t# kmu_mirror\n')
+        wr(p, s)
+    p = 'events/TFRKPHN_kmu_events.txt'; s = rd(p)
+    if 'TFRKPHN_kmu_dem_path' not in s:
+        a = '\t\t\tmark_focus_tree_layout_dirty = yes\n'
+        i = s.index('id = tfrkphn.7291'); j = s.index(a, i)
+        s = s[:j] + '\t\t\tif = { limit = { has_country_flag = TFRKPHN_kmu_chalk NOT = { has_country_flag = TFRKPHN_kmu_ml_signed } has_variable = TFRKPHN_kv_labor check_variable = { TFRKPHN_kv_labor > 59.5 } has_variable = TFRKPHN_kb_debt check_variable = { TFRKPHN_kb_debt < 60 } } set_country_flag = TFRKPHN_kmu_dem_path clr_country_flag = TFRKPHN_kmu_ml_path clr_country_flag = TFRKPHN_kmu_alb_path clr_country_flag = TFRKPHN_kmu_yain_path }\t# kmu_mirror 이상을 되찾는 길\n' + s[j:]
+        a = '\t\tcustom_effect_tooltip = TFRKPHN_km6_tt\t# kmu_mirror\n'
+        s = s.replace(a, a + '\t\tcustom_effect_tooltip = TFRKPHN_km7_tt\t# kmu_mirror\n')
+        wr(p, s)
+    p = 'common/national_focus/TFRKPHN_cho_focus.txt'; s = rd(p)
+    if 'TFRKPHN_cho_kd0' not in s:
+        for fid in ('kh0', 'kf0'):
+            i = s.index(f'\t\tid = TFRKPHN_cho_{fid}\n')
+            for key in ('allow_branch = { ', 'available = { '):
+                j = s.index(key, i); s = s[:j + len(key)] + 'NOT = { has_country_flag = TFRKPHN_kmu_dem_path } ' + s[j + len(key):]
+        k = s.rindex('}'); s = s[:k] + focus_text(only=('kd0', 'kd1', 'kd2')) + s[k:]
         wr(p, s)
     # chains.py 의 야인 조건도 같게 (다시 돌려도 맞도록)
     p = 'tools/end4/chains.py'; s = rd(p)

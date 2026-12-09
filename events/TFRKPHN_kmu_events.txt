@@ -111,12 +111,14 @@ country_event = {
 		custom_effect_tooltip = TFRKPHN_kv_stake_tt
 		custom_effect_tooltip = TFRKPHN_e4_kmu_tt	# end4
 		custom_effect_tooltip = TFRKPHN_km6_tt	# kmu_mirror
+		custom_effect_tooltip = TFRKPHN_km7_tt	# kmu_mirror
 		hidden_effect = {
 			if = { limit = { OR = { AND = { has_country_flag = TFRKPHN_kv_init check_variable = { TFRKPHN_kv_vote > 50 } } AND = { NOT = { has_country_flag = TFRKPHN_kv_init } has_stability > 0.45 } } } set_country_flag = TFRKPHN_kmu_hold_path }	# 예상 득표율로 가른다 (kmu_tab.py)
 			else = { set_country_flag = TFRKPHN_kmu_fall_path }
 			if = { limit = { has_variable = TFRKPHN_kv_labor OR = { AND = { check_variable = { TFRKPHN_kv_labor < 30 } has_variable = TFRKPHN_cr check_variable = { TFRKPHN_cr > 59.5 } } AND = { has_country_flag = TFRKPHN_kmu_ml_signed check_variable = { TFRKPHN_kv_labor < 40 } } } } set_country_flag = TFRKPHN_kmu_ml_path }	# kmu_mirror 폴란드식
 			if = { limit = { NOT = { has_country_flag = TFRKPHN_kmu_ml_path } has_country_flag = TFRKPHN_kmu_fall_path has_variable = TFRKPHN_kb_debt check_variable = { TFRKPHN_kb_debt > 79.5 } } set_country_flag = TFRKPHN_kmu_alb_path }	# kmu_mirror 알바니아식
 			if = { limit = { has_country_flag = TFRKPHN_kmu_hold_path NOT = { has_country_flag = TFRKPHN_kmu_ml_path } has_variable = TFRKPHN_cr check_variable = { TFRKPHN_cr > 59.5 } } set_country_flag = TFRKPHN_kmu_yain_path }	# end4 야인 길
+			if = { limit = { has_country_flag = TFRKPHN_kmu_chalk NOT = { has_country_flag = TFRKPHN_kmu_ml_signed } has_variable = TFRKPHN_kv_labor check_variable = { TFRKPHN_kv_labor > 59.5 } has_variable = TFRKPHN_kb_debt check_variable = { TFRKPHN_kb_debt < 60 } } set_country_flag = TFRKPHN_kmu_dem_path clr_country_flag = TFRKPHN_kmu_ml_path clr_country_flag = TFRKPHN_kmu_alb_path clr_country_flag = TFRKPHN_kmu_yain_path }	# kmu_mirror 이상을 되찾는 길
 			mark_focus_tree_layout_dirty = yes
 		}
 	}
