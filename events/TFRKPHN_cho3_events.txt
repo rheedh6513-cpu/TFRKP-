@@ -112,6 +112,7 @@ country_event = {
 		trigger = { TFRKPHN_ru_hold = yes }	# 러시아식 엔딩 (ru_end.py)
 		custom_effect_tooltip = TFRKPHN_ru_hold_tt
 		custom_effect_tooltip = TFRKPHN_kjt_hold_tt
+		custom_effect_tooltip = TFRKPHN_e4_kjt_tt	# end4
 		add_stability = -0.10
 		custom_effect_tooltip = TFRKPHN_kjt_hold_path_tt
 		set_country_flag = TFRKPHN_kjt_hold_path
@@ -123,6 +124,7 @@ country_event = {
 		if = { limit = { check_variable = { TFRKPHN_kp_show > 139.5 } } custom_effect_tooltip = TFRKPHN_ru_fall140_tt }	# 140이 꽉 찼을 때
 		else = { custom_effect_tooltip = TFRKPHN_ru_fall_tt }
 		custom_effect_tooltip = TFRKPHN_kjt_fall_tt
+		custom_effect_tooltip = TFRKPHN_e4_kjt_tt	# end4
 		custom_effect_tooltip = TFRKPHN_kjt_fall_path_tt
 		set_country_flag = TFRKPHN_kjt_fall_path
 		mark_focus_tree_layout_dirty = yes

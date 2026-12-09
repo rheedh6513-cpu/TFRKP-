@@ -1,0 +1,80 @@
+# [안내] 김진태, 김문수 엔딩 넷씩. tools/end4/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7678
+	title = tfrkphn.7678.t
+	desc = tfrkphn.7678.d
+	picture = GFX_TFRKPHN_chop_7181
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7678.a
+		add_stability = 0.02 add_war_support = 0.05 add_political_power = -50
+		custom_effect_tooltip = TFRKPHN_e4_puppet_tt
+		hidden_effect = { set_country_flag = TFRKPHN_cho2_end set_country_flag = TFRKPHN_kjt_hold_end set_country_flag = TFRKPHN_kjt_puppet_end }
+	}
+}
+country_event = {
+	id = tfrkphn.7679
+	title = tfrkphn.7679.t
+	desc = tfrkphn.7679.d
+	picture = GFX_TFRKPHN_chop_7182
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7679.a
+		add_stability = 0.03
+		custom_effect_tooltip = TFRKPHN_kjt_fallen_tt
+		custom_effect_tooltip = TFRKPHN_kjt_fallen_hjr_tt
+		custom_effect_tooltip = TFRKPHN_e4_square_tt
+		hidden_effect = {
+			set_country_flag = TFRKPHN_cho2_end
+			set_country_flag = TFRKPHN_kjt_fallen
+			set_country_flag = TFRKPHN_kjt_square_end
+			clr_country_flag = TFRKPHN_kmu_pres
+			if = { limit = { NOT = { has_character = KOR_TFRKPHN_woo_won_shik_char } } recruit_character = KOR_TFRKPHN_woo_won_shik_char }
+			set_politics = { ruling_party = social_liberal elections_allowed = yes }
+			KOR_TFRKPHN_woo_won_shik_char = { promote_character = cooperative_democracy_liberal }
+			clr_country_flag = TFRKPHN_kjt_pres
+			TFRKPHN_hjr_coalition_set = yes
+			TFRKPHN_hjr_coalition_partners = yes
+		}
+	}
+}
+country_event = {
+	id = tfrkphn.7680
+	title = tfrkphn.7680.t
+	desc = tfrkphn.7680.d
+	picture = GFX_TFRKPHN_ph_7284
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7680.a
+		add_stability = -0.03 add_war_support = 0.05 add_political_power = -50
+		custom_effect_tooltip = TFRKPHN_e4_yain_tt
+		hidden_effect = { set_country_flag = TFRKPHN_cho2_end set_country_flag = TFRKPHN_kmu_yain_end }
+	}
+}
+country_event = {
+	id = tfrkphn.7681
+	title = tfrkphn.7681.t
+	desc = tfrkphn.7681.d
+	picture = GFX_TFRKPHN_ph_7305
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7681.a
+		add_stability = 0.03
+		custom_effect_tooltip = TFRKPHN_kjt_fallen_tt
+		custom_effect_tooltip = TFRKPHN_kjt_fallen_hjr_tt
+		custom_effect_tooltip = TFRKPHN_e4_concede_tt
+		hidden_effect = {
+			set_country_flag = TFRKPHN_cho2_end
+			set_country_flag = TFRKPHN_kjt_fallen
+			set_country_flag = TFRKPHN_kmu_concede_end
+			clr_country_flag = TFRKPHN_kmu_pres
+			if = { limit = { NOT = { has_character = KOR_TFRKPHN_woo_won_shik_char } } recruit_character = KOR_TFRKPHN_woo_won_shik_char }
+			set_politics = { ruling_party = social_liberal elections_allowed = yes }
+			KOR_TFRKPHN_woo_won_shik_char = { promote_character = cooperative_democracy_liberal }
+			clr_country_flag = TFRKPHN_kjt_pres
+			TFRKPHN_hjr_coalition_set = yes
+			TFRKPHN_hjr_coalition_partners = yes
+		}
+	}
+}

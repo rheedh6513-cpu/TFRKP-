@@ -108,6 +108,7 @@ country_event = {
 		name = tfrkphn.7291.a
 		add_political_power = 100
 		custom_effect_tooltip = TFRKPHN_kv_stake_tt
+		custom_effect_tooltip = TFRKPHN_e4_kmu_tt	# end4
 		hidden_effect = {
 			if = { limit = { OR = { AND = { has_country_flag = TFRKPHN_kv_init check_variable = { TFRKPHN_kv_vote > 50 } } AND = { NOT = { has_country_flag = TFRKPHN_kv_init } has_stability > 0.45 } } } set_country_flag = TFRKPHN_kmu_hold_path }	# 예상 득표율로 가른다 (kmu_tab.py)
 			else = { set_country_flag = TFRKPHN_kmu_fall_path }
