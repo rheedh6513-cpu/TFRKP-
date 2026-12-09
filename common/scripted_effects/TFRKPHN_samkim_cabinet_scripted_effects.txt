@@ -4,6 +4,8 @@ TFRKPHN_samkim_cab_kbg = {
 	custom_effect_tooltip = TFRKPHN_samkim_cab_kbg_tt
 	hidden_effect = {
 		set_country_flag = TFRKPHN_sk_kbg_cabinet_set
+		if = { limit = { NOT = { has_character = KOR_TFRKPHN_woo_sang_ho_char } } recruit_character = KOR_TFRKPHN_woo_sang_ho_char }	# sk_cos
+		activate_advisor = TFRKPHN_sk_cos_kbg	# sk_cos 비서실장 우상호
 		add_ideas = TFRKPHN_sk_kbg_im_jong_seok_HM
 		add_ideas = TFRKPHN_sk_kbg_kang_kyung_hwa_FM
 		add_ideas = TFRKPHN_sk_kbg_kim_dong_yeon_EM
@@ -17,6 +19,8 @@ TFRKPHN_samkim_cab_kdy = {
 	custom_effect_tooltip = TFRKPHN_samkim_cab_kdy_tt
 	hidden_effect = {
 		set_country_flag = TFRKPHN_sk_kdy_cabinet_set
+		if = { limit = { NOT = { has_character = KOR_TFRKPHN_kim_yong_jin_char } } recruit_character = KOR_TFRKPHN_kim_yong_jin_char }	# sk_cos
+		activate_advisor = TFRKPHN_sk_cos_kdy	# sk_cos 비서실장 김용진
 		add_ideas = TFRKPHN_sk_kdy_kim_bu_gyeom_HM
 		add_ideas = TFRKPHN_sk_kdy_wi_sung_lac_FM
 		add_ideas = TFRKPHN_sk_kdy_hong_nam_gi_EM
@@ -30,6 +34,8 @@ TFRKPHN_samkim_cab_kms = {
 	custom_effect_tooltip = TFRKPHN_samkim_cab_kms_tt
 	hidden_effect = {
 		set_country_flag = TFRKPHN_sk_kms_cabinet_set
+		if = { limit = { NOT = { has_character = KOR_TFRKPHN_kim_hak_yong_char } } recruit_character = KOR_TFRKPHN_kim_hak_yong_char }	# sk_cos
+		activate_advisor = TFRKPHN_sk_cos_kms	# sk_cos 비서실장 김학용
 		add_ideas = TFRKPHN_sk_kms_kwon_young_se_HM
 		add_ideas = TFRKPHN_sk_kms_cho_tae_yeol_FM
 		add_ideas = TFRKPHN_sk_kms_choi_sang_mok_EM
