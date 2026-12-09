@@ -69,6 +69,7 @@ OH = {
   '투표 날 저녁, 청와대 상황실의 화면에는 투표율이 오 분마다 새로 떴습니다. 수도권의 숫자는 높았고 지방의 숫자는 낮았습니다. 마감 한 시간 전 투표율은 개표 기준선에 한참 모자랐습니다. 대통령은 화면을 끄라고 했습니다. 서울 공화국이라는 별명은 그날 밤 투표함과 함께 정부의 마지막 이름이 되었습니다. 열일곱 해 전과 같은 여름밤이었습니다. 그때처럼 그는 이틀 뒤 기자회견을 열었습니다.'),
 }
 
+PIC_OVR = {7668: 'GFX_TFRKPHN_hp_7668', 7670: 'GFX_TFRKPHN_hp_7670'}  # 사용자 사진 (tools/hong_pics)
 def build():
     wr('common/scripted_effects/TFRKPHN_succ_end_scripted_effects.txt', EFF)
     wr('common/on_actions/TFRKPHN_succ_end_on_actions.txt', HDR + '''on_actions = {
@@ -99,7 +100,7 @@ def build():
     for who, D, pic in (('lee', LEE, 'GFX_TFRKPHN_lee_temp'), ('oh', OH, 'GFX_TFRKPHN_ohend_6786')):
         for eid, (t, cond, st, opt, d) in D.items():
             assert len(d) >= 450, (eid, len(d))
-            ev += (f'country_event = {{\n\tid = tfrkphn.{eid}\n\ttitle = tfrkphn.{eid}.t\n\tdesc = tfrkphn.{eid}.d\n\tpicture = {pic}\n\tis_triggered_only = yes\n\tfire_only_once = yes\n'
+            ev += (f'country_event = {{\n\tid = tfrkphn.{eid}\n\ttitle = tfrkphn.{eid}.t\n\tdesc = tfrkphn.{eid}.d\n\tpicture = {PIC_OVR.get(eid, pic)}\n\tis_triggered_only = yes\n\tfire_only_once = yes\n'
                    f'\toption = {{\n\t\tname = tfrkphn.{eid}.a\n' + (f'\t\tadd_stability = {st}\n' if st else '') +
                    f'\t\tset_country_flag = TFRKPHN_se_{eid}\n\t}}\n}}\n')
             L += [f' tfrkphn.{eid}.t:0 "{esc(t)}"', f' tfrkphn.{eid}.d:0 "{esc(d)}"', f' tfrkphn.{eid}.a:0 "{esc(opt)}"']

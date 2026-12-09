@@ -68,7 +68,7 @@ EV = {
 def build():
     wr('common/scripted_effects/TFRKPHN_hong_succ_scripted_effects.txt', EFF)
     ev = HDR + 'add_namespace = tfrkphn\n'
-    ev += ('country_event = {\n\tid = tfrkphn.7660\n\ttitle = tfrkphn.7660.t\n\tdesc = tfrkphn.7660.d\n\tpicture = GFX_TFRKPHN_successors\n\tis_triggered_only = yes\n\tfire_only_once = yes\n'
+    ev += ('country_event = {\n\tid = tfrkphn.7660\n\ttitle = tfrkphn.7660.t\n\tdesc = tfrkphn.7660.d\n\tpicture = GFX_TFRKPHN_hp_7660\n\tis_triggered_only = yes\n\tfire_only_once = yes\n'
            '\timmediate = { hidden_effect = { TFRKPHN_hong_update_support_display = yes set_variable = { TFRKPHN_conv_adj = 0 } TFRKPHN_conv_calc = yes } }\n'
            '\toption = {\n\t\tname = tfrkphn.7660.a\n\t\tcustom_effect_tooltip = TFRKPHN_conv_race_tt\n'
            '\t\thidden_effect = { set_country_flag = TFRKPHN_conv_race country_event = { id = tfrkphn.7661 days = 15 } country_event = { id = tfrkphn.7662 days = 30 } country_event = { id = tfrkphn.89 days = 45 } }\n\t}\n}\n')
