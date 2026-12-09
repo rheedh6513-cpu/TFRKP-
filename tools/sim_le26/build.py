@@ -96,7 +96,7 @@ EV = {
   [('a', '물음표 세 개.', 'add_stability = -0.03', '§R여영국, 윤소하, 배진교 의원이 탈당합니다§!: 정의당 -3석, 무소속 +3석\\n당내 불만은 §Y50§!으로', 0,
     'add_to_variable = { KOR_NatAsm_JP_seats = -3 } add_to_variable = { KOR_NatAsm_Ind_seats = 3 } set_variable = { TFRKPHN_sim_rift = 50 } KOR_rerender_NatAsm = yes TFRKPHN_sim_seats_calc = yes')]),
 }
-PIC = {7640: 'GFX_TFRKPHN_ph_7113', 7641: 'GFX_TFRKPHN_ph_7105', 7642: 'GFX_TFRKPHN_sk_7253'}
+PIC = {7640: 'GFX_TFRKPHN_ph_7113', 7641: 'GFX_TFRKPHN_ph_7105', 7642: 'GFX_TFRKPHN_sim_three'}
 
 def events():
     ev = HDR + 'add_namespace = tfrkphn\n'
@@ -266,5 +266,8 @@ def pan():
     if 'TFRKPHN_sim_pan_asked' not in s: s = s.replace('\t\t}\n\t}\n}\n', hook + '\t\t}\n\t}\n}\n')
     open(p, 'w', encoding='utf-8', newline='\n').write(s)
 
+# 7642 그림: 사용자가 준 진보정당 대회 사진 tools/sim_le26/src/three.jpg (511x336), y 5 부터 2:1, 이벤트 필터 한 번 (2026-12-09 16시 25분 "세 장").
+def pics_gfx():
+    wr('interface/TFRKPHN_sim_le26_pics.gfx', HDR + 'spriteTypes = {\n\tspriteType = { name = "GFX_TFRKPHN_sim_three" texturefile = "gfx/event_pictures/TFRKPHN_sim_three.png" }\n}\n')
 if __name__ == '__main__':
-    effects(); on_actions(); events(); rf_hook(); ge28(); pan(); people_desc(); print('ok')
+    effects(); on_actions(); events(); rf_hook(); ge28(); pan(); people_desc(); pics_gfx(); print('ok')
