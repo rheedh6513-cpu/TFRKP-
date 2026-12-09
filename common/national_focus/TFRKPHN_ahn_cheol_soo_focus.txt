@@ -283,11 +283,9 @@ focus_tree = {
 		y = 7	# ahn_y2
 		cost = 5	# ahn_y2
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_c4 focus = TFRKPHN_ahn_cheol_soo_u4 }	# ahn_pol
-		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_q8 }	# ahn_pol
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_q8 focus = TFRKPHN_ahn_cheol_soo_q9 focus = TFRKPHN_ahn_cheol_soo_q10 }	# ahn_pol
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_e2 }	# ahn_pol
-		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_q9 }	# ahn_pol
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p10 }	# ahn_pol
-		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_q10 }	# ahn_pol
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_q3 }	# ahn_pol
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_q7 }	# ahn_pol
 		available = { check_variable = { TFRKPHN_ahn_year > 3.5 } }	# ahn_y2
