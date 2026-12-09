@@ -80,7 +80,7 @@ def icon_cards():
     y0, y1 = rows[0], rows[-1] + 1
     xs0 = min(np.where(m[y])[0].min() for y in rows); xs1 = max(np.where(m[y])[0].max() for y in rows) + 1
     made = []
-    keys = [c[2] for c in CAB if c[4].startswith('TFRKPHN_') and c[2] != 'kim_keun_sik'] + [a[0] for a in ADV]
+    keys = [c[2] for c in CAB if c[4].startswith('TFRKPHN_') ] + [a[0] for a in ADV]  # 김근식도 액자 (2026-12-09 23시 사용자 "내각도포함")
     for k in keys:
         src = Image.open(R + K + k + '.png').convert('RGB'); W, H = src.size
         z = 1.3; cw = int(W / z); src = src.crop(((W - cw) // 2, int(H * 0.05), (W - cw) // 2 + cw, H))

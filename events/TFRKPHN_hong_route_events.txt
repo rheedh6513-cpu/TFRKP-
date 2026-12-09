@@ -123,7 +123,7 @@ country_event = {
 	title = tfrkphn.7350.t
 	desc = { text = tfrkphn.7350.d_imp trigger = { has_country_flag = TFRKPHN_imp_done } }
 	desc = { text = tfrkphn.7350.d trigger = { NOT = { has_country_flag = TFRKPHN_imp_done } } }
-	picture = GFX_report_event_kor_start_7
+	picture = GFX_TFRKPHN_hong_press	# 대문 앞 기자들 (2026-12-09 23시 사용자 "사진버그")
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.7350.a
