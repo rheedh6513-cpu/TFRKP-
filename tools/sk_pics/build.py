@@ -5,7 +5,7 @@
 import os, re, glob, subprocess
 from PIL import Image
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + '/'
-CROP = {}
+CROP = {'7163': (0, 50, 800)}
 srcs = sorted(glob.glob(R + 'tools/sk_pics/src/*.*'))
 made = []
 for s in srcs:
