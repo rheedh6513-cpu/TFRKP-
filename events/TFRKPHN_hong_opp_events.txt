@@ -1,0 +1,86 @@
+# [안내] 홍준표 승전 줄기의 야당. tools/hong_opp/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7671
+	title = tfrkphn.7671.t
+	desc = tfrkphn.7671.d
+	picture = GFX_TFRKPHN_ph_7105
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7671.a
+		add_political_power = -50 add_stability = 0.03
+		custom_effect_tooltip = tfrkphn.7671.a_tt
+		hidden_effect = { set_country_flag = TFRKPHN_dp_coop add_to_variable = { TFRKPHN_support_seoul = 2 } clamp_variable = { var = TFRKPHN_support_seoul min = 0 max = 100 } add_to_variable = { TFRKPHN_support_gyeonggi = 2 } clamp_variable = { var = TFRKPHN_support_gyeonggi min = 0 max = 100 } TFRKPHN_hong_update_support_display = yes }
+	}
+	option = {
+		name = tfrkphn.7671.b
+		add_political_power = 50 add_stability = -0.02
+		custom_effect_tooltip = tfrkphn.7671.b_tt
+		hidden_effect = { set_country_flag = TFRKPHN_dp_cold }
+	}
+}
+country_event = {
+	id = tfrkphn.7672
+	title = tfrkphn.7672.t
+	desc = tfrkphn.7672.d
+	picture = GFX_TFRKPHN_ph_7155
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7672.a
+		add_political_power = -25
+		custom_effect_tooltip = tfrkphn.7672.a_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_support_seoul = 2 } clamp_variable = { var = TFRKPHN_support_seoul min = 0 max = 100 } add_to_variable = { TFRKPHN_support_gyeonggi = 2 } clamp_variable = { var = TFRKPHN_support_gyeonggi min = 0 max = 100 } if = { limit = { has_country_flag = TFRKPHN_dp_coop } add_to_variable = { TFRKPHN_support_seoul = 1 } clamp_variable = { var = TFRKPHN_support_seoul min = 0 max = 100 } add_to_variable = { TFRKPHN_support_gyeonggi = 1 } clamp_variable = { var = TFRKPHN_support_gyeonggi min = 0 max = 100 } } TFRKPHN_hong_update_support_display = yes }
+	}
+	option = {
+		name = tfrkphn.7672.b
+		add_political_power = 25
+		custom_effect_tooltip = tfrkphn.7672.b_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_support_gyeongbuk = 2 } clamp_variable = { var = TFRKPHN_support_gyeongbuk min = 0 max = 100 } add_to_variable = { TFRKPHN_support_gyeongnam = 2 } clamp_variable = { var = TFRKPHN_support_gyeongnam min = 0 max = 100 } add_to_variable = { TFRKPHN_support_seoul = -2 } clamp_variable = { var = TFRKPHN_support_seoul min = 0 max = 100 } add_to_variable = { TFRKPHN_support_gyeonggi = -2 } clamp_variable = { var = TFRKPHN_support_gyeonggi min = 0 max = 100 } TFRKPHN_hong_update_support_display = yes }
+	}
+}
+country_event = {
+	id = tfrkphn.7673
+	title = tfrkphn.7673.t
+	desc = tfrkphn.7673.d
+	picture = GFX_TFRKPHN_sk_7253
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7673.a
+		custom_effect_tooltip = tfrkphn.7673.a_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_support_gyeongbuk = 2 } clamp_variable = { var = TFRKPHN_support_gyeongbuk min = 0 max = 100 } add_to_variable = { TFRKPHN_support_gyeongnam = 2 } clamp_variable = { var = TFRKPHN_support_gyeongnam min = 0 max = 100 } add_to_variable = { TFRKPHN_support_seoul = -3 } clamp_variable = { var = TFRKPHN_support_seoul min = 0 max = 100 } add_to_variable = { TFRKPHN_support_gyeonggi = -3 } clamp_variable = { var = TFRKPHN_support_gyeonggi min = 0 max = 100 } if = { limit = { has_variable = TFRKPHN_hg_rift } add_to_variable = { TFRKPHN_hg_rift = 5 } } else = { set_variable = { TFRKPHN_hg_rift = 25 } } TFRKPHN_hong_update_support_display = yes }
+	}
+	option = {
+		name = tfrkphn.7673.b
+		add_political_power = -50
+		custom_effect_tooltip = tfrkphn.7673.b_tt
+		hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_dp_cold } add_to_variable = { TFRKPHN_support_seoul = 1 } clamp_variable = { var = TFRKPHN_support_seoul min = 0 max = 100 } add_to_variable = { TFRKPHN_support_gyeonggi = 1 } clamp_variable = { var = TFRKPHN_support_gyeonggi min = 0 max = 100 } } else = { add_to_variable = { TFRKPHN_support_seoul = 2 } clamp_variable = { var = TFRKPHN_support_seoul min = 0 max = 100 } add_to_variable = { TFRKPHN_support_gyeonggi = 2 } clamp_variable = { var = TFRKPHN_support_gyeonggi min = 0 max = 100 } } TFRKPHN_hong_update_support_display = yes }
+	}
+	option = {
+		name = tfrkphn.7673.c
+		add_stability = 0.01
+		custom_effect_tooltip = tfrkphn.7673.c_tt
+	}
+}
+country_event = {
+	id = tfrkphn.7674
+	title = tfrkphn.7674.t
+	desc = tfrkphn.7674.d
+	picture = GFX_TFRKPHN_ph_7105
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7674.a
+		add_political_power = -50 add_stability = 0.02
+		custom_effect_tooltip = tfrkphn.7674.a_tt
+		hidden_effect = { set_variable = { TFRKPHN_dp_arc = 3 } }
+	}
+	option = {
+		name = tfrkphn.7674.b
+		add_political_power = 25
+		custom_effect_tooltip = tfrkphn.7674.b_tt
+		hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_dp_cold } set_variable = { TFRKPHN_dp_arc = -4 } } else = { set_variable = { TFRKPHN_dp_arc = 2 } } }
+	}
+}

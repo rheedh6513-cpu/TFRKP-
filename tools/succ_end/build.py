@@ -108,3 +108,42 @@ def build():
 
 if __name__ == '__main__':
     build(); print('ok')
+
+# ---------- 퇴임 조갑제 칼럼이 성적표 결말을 안다 (사용자 2026-12-09 18시 3분 "1,3부터") ----------
+#  tools/cho_gj/hong3.py 의 7589(이인제)에는 끝에서 둘째 문단으로, 7590(오세훈)에는 마지막 문단 자리에 [TFRKPHN_cgj_se_lee] / [TFRKPHN_cgj_se_oh].
+#  조갑제 2024년 이후 문체 (-다 단정, 짧게 끊기, 처방형 맺음).
+CGJ = {
+ 'lee': [(7663, LEE[7663][1], '그는 빚을 남기지 않았다. 마지막 국채 증서에 그가 서명했고, 백팔십 석을 넘긴 국회가 그 뒤를 받쳤다. 불사조라는 별명은 이제 비아냥이 아니다. 늦게 출발한 사람이 완주했다는 뜻이다.'),
+         (7664, LEE[7664][1], '그는 통일을 남겼고 빚도 남겼다. 국채 이자가 국방 예산을 넘었다. 통일은 빚을 내서라도 해야 한다는 말은 옳다. 다만 누가 갚는지 말하지 않은 통일은 다음 세대에게 보내는 청구서다.'),
+         (7665, LEE[7665][1], '그는 빚을 다 갚았다. 그러나 국회를 얻지 못했다. 장부가 깨끗한 것과 나라가 바뀐 것은 다른 일이다. 평양의 군정 사무소가 그대로 남은 것이 그 증거다.'),
+         (7666, LEE[7666][1], '그는 빚도 국회도 놓쳤다. 일정표는 짧아졌고 국무회의는 오후로 밀렸다. 나이는 핑계가 될 수 없다. 대통령의 시간은 국민의 시간이다. 멈춘 것은 그의 시계가 아니라 나라의 시계였다.')],
+ 'oh': [(7667, OH[7667][1], '다음 정부의 숙제는 많지 않다. 그는 서울 밖에서도 이겼다. 서울 공화국이라는 말을 지운 보수 대통령은 그가 처음이다. 이 기록을 이어받지 못하면 보수는 다시 영남과 강남의 당으로 줄어들 것이다.'),
+        (7668, OH[7668][1], '다음 정부의 숙제는 서울 밖이다. 그의 정부는 서울 공화국이라는 별명을 얻었다. 수도권에서 이긴 보수가 지방을 잃으면 그것은 승리가 아니라 유예다. 서울을 키우는 데 쓴 숫자 감각을 서울 밖에 쓰지 못하면, 보수는 다음 선거에서 수도권을 얻고 나라를 잃을 것이다.'),
+        (7669, OH[7669][1], '그는 지방에서 이기고 여의도에서 졌다. 철도는 남고 법은 남지 않았다. 국회를 설득하지 못한 대통령의 정책은 다음 국회가 지운다. 다음 정부의 숙제는 서울 밖이 아니라 여의도다.'),
+        (7670, OH[7670][1], '그는 같은 실수를 두 번 했다. 2011년에도 그는 투표에 자리를 걸었다. 정치는 도박이 아니다. 서울 공화국이라는 말을 듣는 정부가 수도권 통합을 국민투표에 부친 것부터 셈이 틀렸다. 보수는 이 실패를 오래 기억해야 한다.')],
+}
+CGJ_DEF = {'lee': '', 'oh': '다음 정부의 숙제는 서울 밖이다. 서울을 키우는 데 쓴 숫자 감각을 서울 밖에 쓰지 못하면, 보수는 다음 선거에서 수도권을 얻고 나라를 잃을 것이다.'}
+def cgj():
+    sl = HDR
+    L = []
+    for who, rows in CGJ.items():
+        sl += f'defined_text = {{\n\tname = TFRKPHN_cgj_se_{who}\n'
+        for eid, cond, txt in rows:
+            sl += f'\ttext = {{ trigger = {{ {cond} }} localization_key = TFRKPHN_cgj_se_{eid} }}\n'
+            L.append(f' TFRKPHN_cgj_se_{eid}:0 "{esc(txt)}"')
+        sl += f'\ttext = {{ localization_key = TFRKPHN_cgj_se_{who}_def }}\n}}\n'
+        L.append(f' TFRKPHN_cgj_se_{who}_def:0 "{esc(CGJ_DEF[who])}"')
+    wr('common/scripted_localisation/TFRKPHN_succ_end_scripted_loc.txt', sl)
+    p = R + 'localisation/korean/TFRKPHN_succ_end_l_korean.yml'; s = open(p, encoding='utf-8-sig').read()
+    s = ''.join(l for l in s.splitlines(True) if 'TFRKPHN_cgj_se_' not in l) + '\n'.join(L) + '\n'
+    open(p, 'w', encoding='utf-8-sig', newline='\n').write(s)
+    p = R + 'tools/cho_gj/hong3.py'; s = open(p, encoding='utf-8').read()
+    if '[TFRKPHN_cgj_se_lee]' not in s:
+        a = "   '통일은 북쪽 주민이 처음으로 자유선거에서 표를 던지는 날 끝난다."
+        assert s.count(a) == 1; s = s.replace(a, "   '[TFRKPHN_cgj_se_lee]',\n" + a)
+        a = "   '다음 정부의 숙제는 서울 밖이다. 서울을 키우는 데 쓴 숫자 감각을 서울 밖에 쓰지 못하면, 보수는 다음 선거에서 수도권을 얻고 나라를 잃을 것이다.'],"
+        assert s.count(a) == 1; s = s.replace(a, "   '[TFRKPHN_cgj_se_oh]'],\t# 성적표 결말에 따라 (tools/succ_end/build.py)")
+    open(p, 'w', encoding='utf-8', newline='\n').write(s)
+
+if __name__ == '__main__':
+    cgj(); print('cgj ok')

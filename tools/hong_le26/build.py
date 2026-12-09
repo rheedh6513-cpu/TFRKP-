@@ -44,6 +44,7 @@ def effects():
 	}}
 	if = {{ limit = {{ has_country_flag = TFRKPHN_hg_split }} subtract_from_variable = {{ {V}ge = 8 }} }}
 	if = {{ limit = {{ has_variable = TFRKPHN_nx_adj }} add_to_variable = {{ {V}ge = TFRKPHN_nx_adj }} }}	# le_next 차기 주자
+	if = {{ limit = {{ has_variable = TFRKPHN_dp_arc }} add_to_variable = {{ {V}ge = TFRKPHN_dp_arc }} }}	# hong_opp 마지막 원내 협상
 	round_variable = {V}ge
 }}
 '''
