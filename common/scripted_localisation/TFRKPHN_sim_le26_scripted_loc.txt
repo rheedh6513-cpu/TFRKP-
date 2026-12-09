@@ -12,14 +12,14 @@ defined_text = {
 	text = { localization_key = TFRKPHN_sim_ge28_lose }
 }
 defined_text = {
+	name = TFRKPHN_sim_ge28_pt
+	text = { trigger = { has_country_flag = TFRKPHN_sim_pan } localization_key = TFRKPHN_sim_ge28_pt_y }
+	text = { localization_key = TFRKPHN_sim_ge28_pt_n }
+}
+defined_text = {
 	name = TFRKPHN_sim_rift_state
 	text = { trigger = { check_variable = { TFRKPHN_sim_rift > 84.5 } } localization_key = TFRKPHN_sim_rift_s4 }
 	text = { trigger = { check_variable = { TFRKPHN_sim_rift > 59.5 } } localization_key = TFRKPHN_sim_rift_s3 }
 	text = { trigger = { check_variable = { TFRKPHN_sim_rift > 39.5 } } localization_key = TFRKPHN_sim_rift_s2 }
 	text = { localization_key = TFRKPHN_sim_rift_s1 }
-}
-defined_text = {
-	name = TFRKPHN_sim_ge28_pt
-	text = { trigger = { has_country_flag = TFRKPHN_sim_pan } localization_key = TFRKPHN_sim_ge28_pt_y }
-	text = { localization_key = TFRKPHN_sim_ge28_pt_n }
 }

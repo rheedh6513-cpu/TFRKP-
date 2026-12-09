@@ -143,6 +143,7 @@ def gui():
     for i in range(1, 5):
         s += f'\t\t\tbuttonType = {{ name = "TFRKPHN_ahn_sec_t{i}" position = {{ x = {TILE_X[i-1]} y = {TILE_Y} }} spriteType = "GFX_TFRKPHN_ahn_sec_tile{i}" pdx_tooltip = "TFRKPHN_ahn_sec_t{i}_tt" clicksound = click_default }}\n'
         s += tb(f'TFRKPHN_ahn_sec_cd{i}', TILE_X[i - 1] + 6, TILE_Y + 4, TILE_W[i - 1] - 12)
+    s += tb('TFRKPHN_ahn_sec_rift', 14, 326, 260)	# 호남계 당내 불만 (tools/ahn_le26/build.py 가 글을 채움)
     s += tb('TFRKPHN_ahn_sec_foot', 10, 326, 480, fmt='right')
     s += tb('TFRKPHN_ahn_sec_k_n', 14, 382, 100)
     for i in range(1, 6):

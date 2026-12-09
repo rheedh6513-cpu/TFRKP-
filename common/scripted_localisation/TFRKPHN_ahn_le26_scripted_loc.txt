@@ -6,3 +6,11 @@ defined_text = {
 	text = { trigger = { check_variable = { TFRKPHN_ahn_le26_g = 2 } } localization_key = TFRKPHN_ahn_le26_d2 }
 	text = { trigger = { check_variable = { TFRKPHN_ahn_le26_g = 1 } } localization_key = TFRKPHN_ahn_le26_d1 }
 }
+defined_text = {
+	name = TFRKPHN_ahn_rift_line
+	text = { trigger = { NOT = { has_variable = TFRKPHN_ahn_rift } } localization_key = TFRKPHN_ahn_rift_l0 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_rift > 84.5 } } localization_key = TFRKPHN_ahn_rift_l4 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_rift > 59.5 } } localization_key = TFRKPHN_ahn_rift_l3 }
+	text = { trigger = { check_variable = { TFRKPHN_ahn_rift > 39.5 } } localization_key = TFRKPHN_ahn_rift_l2 }
+	text = { localization_key = TFRKPHN_ahn_rift_l1 }
+}

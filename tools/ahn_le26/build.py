@@ -126,7 +126,7 @@ TT = {4: '재보궐 §G국민의당 4석§!\\n연합 유지도 §G+8§!, 정치 
 
 EV = {
  7646: ('호남 의원총회',
-  '의원총회는 비공개로 시작해 한 시간 만에 고성이 문밖으로 새어 나왔다. 목소리를 높인 쪽은 호남에서 온 의원들이었다. 「대통령은 대전과 판교만 봅니다. 우리 지역구는 공약표에 한 줄도 없습니다.」\n\n'
+  '의원총회는 비공개로 시작해 한 시간 만에 고성이 문밖으로 새어 나왔다. 목소리를 높인 쪽은 정동영 의원을 비롯한 호남 의원들이었다. 「대통령은 대전과 판교만 봅니다. 우리 지역구는 공약표에 한 줄도 없습니다.」\n\n'
   '원내대표 권은희가 마이크를 잡았지만 소리는 가라앉지 않았다. 몇몇은 2018년의 일을 꺼냈다. 그해에도 국민의당은 호남과 수도권으로 갈라졌다. 그때 떠난 사람들은 끝내 돌아오지 않았다.\n\n'
   '대통령실은 그날 저녁 총리 천정배와 국가정보원장 박지원을 불렀다. 두 사람 모두 호남에서 오래 정치를 한 사람이었다. 대통령은 두 사람에게 같은 질문을 했다. 「무엇을 내주면 남습니까.」 두 사람의 대답은 달랐다.',
   [('a', '호남 몫을 공약표에 올린다', 'add_political_power = -30', '국민의당 당내 불만 §G-25§!\\n정치 위험도 §R+4§!', -25,
@@ -134,10 +134,10 @@ EV = {
    ('b', '지도부를 바꾼다', 'add_stability = -0.03 add_political_power = -50', '국민의당 당내 불만 §G-30§!', -30, ''),
    ('c', '버틴다', 'add_political_power = 25', '국민의당 당내 불만 §R+10§!', 10, '')]),
  7647: ('네 장의 탈당계',
-  '아침 아홉 시, 국회 정당 업무 창구에 탈당계 네 장이 한꺼번에 접수되었다. 국민의당 의원 넷이었다. 모두 호남에 지역구를 둔 사람들이었다.\n\n'
+  '아침 아홉 시, 국회 정당 업무 창구에 탈당계 네 장이 한꺼번에 접수되었다. 정동영, 조배숙, 유성엽, 장병완. 모두 호남에 지역구를 둔 사람들이었다. 십 년 전에도 넷은 같은 까닭으로 국민의당을 나가 따로 당을 꾸린 적이 있었다.\n\n'
   '넷은 광주에서 함께 회견을 열었다. 국민의당이 대통령의 당이 되는 동안 지역의 당이기를 그만두었다고 했다. 새 당을 만들지는 않겠다고 했다. 다음 총선에는 무소속으로 나가겠다고 했다.\n\n'
   '조직국 당직자 정은 상황실 벽의 2028 총선 지역구 표에서 네 칸을 지웠다. 지운 자리에 새로 적을 이름은 아직 없었다.',
-  [('a', '네 칸이 비었다.', 'add_stability = -0.03', '§R호남 의원 넷이 탈당합니다§!\\n2028 총선에서 국민의당 §R-6석§!\\n당내 불만은 §Y50§!으로', 0,
+  [('a', '네 칸이 비었다.', 'add_stability = -0.03', '§R정동영, 조배숙, 유성엽, 장병완 의원이 탈당합니다§!\\n2028 총선에서 국민의당 §R-6석§!\\n당내 불만은 §Y50§!으로', 0,
     f'set_variable = {{ {V}rift = 50 }}')]),
  7648: ('비례 명부',
   '총선을 앞두고 비례대표 명부를 정하는 날이 왔다. 국민의당 중앙당사 회의실 칠판에는 두 가지 안이 적혀 있었다.\n\n'
@@ -286,3 +286,37 @@ def endings():
 
 if __name__ == '__main__':
     endings(); print('endings ok')
+
+# ---------- 국정 백신 센터 화면에 호남계 당내 불만 (사용자 2026-12-09 16시 20분 "2번해") ----------
+#  판 아래쪽 바닥줄(엔진 버전 줄) 왼쪽에 한 줄. ahn_sec.py 의 gui() 에도 같은 줄을 넣어 다시 돌려도 남게 한다.
+RIFT_TB = "\t\t\tinstantTextBoxType = { name = \"TFRKPHN_ahn_sec_rift\" position = { x = 14 y = 326 } text = \"TFRKPHN_ahn_sec_rift\" font = \"hoi_16mbs\" format = left maxWidth = 260 maxHeight = 20 fixedsize = yes alwaystransparent = yes }\n"
+def rift_gui():
+    p = R + 'interface/TFRKPHN_ahn_sec.gui'; s = open(p, encoding='utf-8').read()
+    if 'TFRKPHN_ahn_sec_rift' not in s:
+        a = s.index('\t\t\tinstantTextBoxType = { name = "TFRKPHN_ahn_sec_foot"'); s = s[:a] + RIFT_TB + s[a:]
+    open(p, 'w', encoding='utf-8', newline='\n').write(s)
+    p = R + 'tools/ahn_sec.py'; s = open(p, encoding='utf-8').read()
+    a = "    s += tb('TFRKPHN_ahn_sec_foot', 10, 326, 480, fmt='right')\n"
+    if 'TFRKPHN_ahn_sec_rift' not in s:
+        assert s.count(a) == 1
+        s = s.replace(a, "    s += tb('TFRKPHN_ahn_sec_rift', 14, 326, 260)\t# 호남계 당내 불만 (tools/ahn_le26/build.py 가 글을 채움)\n" + a)
+    open(p, 'w', encoding='utf-8', newline='\n').write(s)
+    p = R + 'common/scripted_localisation/TFRKPHN_ahn_le26_scripted_loc.txt'; s = open(p, encoding='utf-8').read()
+    if 'TFRKPHN_ahn_rift_line' not in s:
+        s += ('defined_text = {\n\tname = TFRKPHN_ahn_rift_line\n'
+              f'\ttext = {{ trigger = {{ NOT = {{ has_variable = {V}rift }} }} localization_key = TFRKPHN_ahn_rift_l0 }}\n'
+              f'\ttext = {{ trigger = {{ check_variable = {{ {V}rift > 84.5 }} }} localization_key = TFRKPHN_ahn_rift_l4 }}\n'
+              f'\ttext = {{ trigger = {{ check_variable = {{ {V}rift > 59.5 }} }} localization_key = TFRKPHN_ahn_rift_l3 }}\n'
+              f'\ttext = {{ trigger = {{ check_variable = {{ {V}rift > 39.5 }} }} localization_key = TFRKPHN_ahn_rift_l2 }}\n'
+              '\ttext = { localization_key = TFRKPHN_ahn_rift_l1 }\n}\n')
+    open(p, 'w', encoding='utf-8', newline='\n').write(s)
+    p = R + 'localisation/korean/TFRKPHN_ahn_le26_l_korean.yml'; s = open(p, encoding='utf-8-sig').read()
+    if 'TFRKPHN_ahn_sec_rift' not in s:
+        n = '§g호남계 불만§! [?TFRKPHN_ahn_rift|0]  '
+        s += (' TFRKPHN_ahn_sec_rift:0 "[TFRKPHN_ahn_rift_line]"\n TFRKPHN_ahn_rift_l0:0 ""\n'
+              f' TFRKPHN_ahn_rift_l1:0 "{n}§G잠잠§!"\n TFRKPHN_ahn_rift_l2:0 "{n}§Y술렁임§!"\n'
+              f' TFRKPHN_ahn_rift_l3:0 "{n}§O책임론§!"\n TFRKPHN_ahn_rift_l4:0 "{n}§R분열 직전§!"\n')
+    open(p, 'w', encoding='utf-8-sig', newline='\n').write(s)
+
+if __name__ == '__main__':
+    rift_gui(); print('rift gui ok')
