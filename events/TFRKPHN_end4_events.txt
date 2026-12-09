@@ -10,7 +10,20 @@ country_event = {
 		name = tfrkphn.7678.a
 		add_stability = 0.02 add_war_support = 0.05 add_political_power = -50
 		custom_effect_tooltip = TFRKPHN_e4_puppet_tt
-		hidden_effect = { set_country_flag = TFRKPHN_cho2_end set_country_flag = TFRKPHN_kjt_hold_end set_country_flag = TFRKPHN_kjt_puppet_end }
+		hidden_effect = { set_country_flag = TFRKPHN_cho2_end set_country_flag = TFRKPHN_kjt_hold_end set_country_flag = TFRKPHN_kjt_puppet_end country_event = { id = tfrkphn.7685 days = 7 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7685
+	title = tfrkphn.7685.t
+	desc = tfrkphn.7685.d
+	picture = GFX_TFRKPHN_chop_7180
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7685.a
+		add_political_power = 25
+		custom_effect_tooltip = TFRKPHN_e4_deep_tt
+		hidden_effect = { set_country_flag = TFRKPHN_kjt_deep_end }
 	}
 }
 country_event = {
