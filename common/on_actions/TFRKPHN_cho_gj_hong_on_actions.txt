@@ -1,0 +1,19 @@
+# [안내] 홍준표 루트 조갑제 칼럼 셋. tools/cho_gj/hong3.py 가 만든다.
+on_actions = {
+	on_weekly_KOR = {
+		effect = {
+			if = { limit = { original_tag = KOR OR = { has_focus_tree = TFRKPHN_lee_in_je_tree has_focus_tree = TFRKPHN_oh_se_hoon_tree } NOT = { has_country_flag = TFRKPHN_cgj_7588 } }
+				set_country_flag = TFRKPHN_cgj_7588
+				country_event = { id = tfrkphn.7588 days = 3 }
+			}
+			if = { limit = { original_tag = KOR has_completed_focus = TFRKPHN_lee_in_je_g4 NOT = { has_country_flag = TFRKPHN_hmp_pres } NOT = { has_country_flag = TFRKPHN_cgj_7589 } }
+				set_country_flag = TFRKPHN_cgj_7589
+				country_event = { id = tfrkphn.7589 days = 3 }
+			}
+			if = { limit = { original_tag = KOR OR = { has_completed_focus = TFRKPHN_oh_se_hoon_g2 has_completed_focus = TFRKPHN_oh_se_hoon_w4 } NOT = { has_country_flag = TFRKPHN_cgj_7590 } }
+				set_country_flag = TFRKPHN_cgj_7590
+				country_event = { id = tfrkphn.7590 days = 3 }
+			}
+		}
+	}
+}
