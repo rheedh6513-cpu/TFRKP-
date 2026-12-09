@@ -5,21 +5,21 @@ TFRKPHN_kjt_cabinet_appoint = {
 	hidden_effect = {
 		set_country_flag = TFRKPHN_kjt_cabinet_set
 		if = { limit = { NOT = { has_idea = TFRKPHN_kjtc_kim_tae_heum_HM } } add_ideas = TFRKPHN_kjtc_kim_tae_heum_HM }
-		if = { limit = { NOT = { has_idea = TFRKPHN_kjtc_park_jin_FM } } add_ideas = TFRKPHN_kjtc_park_jin_FM }
+		if = { limit = { NOT = { has_idea = TFRKPHN_kjtc_lee_yong_joon_FM } } add_ideas = TFRKPHN_kjtc_lee_yong_joon_FM }
 		if = { limit = { NOT = { has_idea = TFRKPHN_kjtc_choo_kyung_ho_EM } } add_ideas = TFRKPHN_kjtc_choo_kyung_ho_EM }
 		if = { limit = { NOT = { has_idea = TFRKPHN_kjtc_jeong_jeom_sig_IM } } add_ideas = TFRKPHN_kjtc_jeong_jeom_sig_IM }
 		if = { limit = { NOT = { has_idea = TFRKPHN_kjtc_kim_kyou_hyun_IntelM } } add_ideas = TFRKPHN_kjtc_kim_kyou_hyun_IntelM }
-		if = { limit = { NOT = { has_idea = TFRKPHN_kjtc_shin_won_sik_TM } } add_ideas = TFRKPHN_kjtc_shin_won_sik_TM }
+		if = { limit = { NOT = { has_idea = TFRKPHN_kjtc_roh_sang_won_TM } } add_ideas = TFRKPHN_kjtc_roh_sang_won_TM }
 	}
 }
 TFRKPHN_kjt_cabinet_clear = {
 	hidden_effect = {
 		if = { limit = { has_idea = TFRKPHN_kjtc_kim_tae_heum_HM } remove_ideas = TFRKPHN_kjtc_kim_tae_heum_HM }
-		if = { limit = { has_idea = TFRKPHN_kjtc_park_jin_FM } remove_ideas = TFRKPHN_kjtc_park_jin_FM }
+		if = { limit = { has_idea = TFRKPHN_kjtc_lee_yong_joon_FM } remove_ideas = TFRKPHN_kjtc_lee_yong_joon_FM }
 		if = { limit = { has_idea = TFRKPHN_kjtc_choo_kyung_ho_EM } remove_ideas = TFRKPHN_kjtc_choo_kyung_ho_EM }
 		if = { limit = { has_idea = TFRKPHN_kjtc_jeong_jeom_sig_IM } remove_ideas = TFRKPHN_kjtc_jeong_jeom_sig_IM }
 		if = { limit = { has_idea = TFRKPHN_kjtc_kim_kyou_hyun_IntelM } remove_ideas = TFRKPHN_kjtc_kim_kyou_hyun_IntelM }
-		if = { limit = { has_idea = TFRKPHN_kjtc_shin_won_sik_TM } remove_ideas = TFRKPHN_kjtc_shin_won_sik_TM }
+		if = { limit = { has_idea = TFRKPHN_kjtc_roh_sang_won_TM } remove_ideas = TFRKPHN_kjtc_roh_sang_won_TM }
 		clr_country_flag = TFRKPHN_kjt_cabinet_set
 	}
 }

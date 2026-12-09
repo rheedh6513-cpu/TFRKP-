@@ -13,11 +13,11 @@ SLOT = {'HM': 'head_minister', 'FM': 'foreign_minister', 'EM': 'economic_ministe
 # (내각, 자리, 아이디 줄기, 이름, 그림, 특성 키, 특성 이름, 특성 효과)
 CAB = [
     ('kjt', 'HM', 'kim_tae_heum', '김태흠', 'TFRKPHN_kim_tae_heum', 'kjt_hm', '충청의 맏형', 'political_power_factor = 0.05\n\t\tstability_factor = 0.02'),
-    ('kjt', 'FM', 'park_jin', '박진', 'KOR_park_jin', 'kjt_fm', '외교관 출신 중진', 'opinion_gain_monthly_factor = 0.10'),
+    ('kjt', 'FM', 'lee_yong_joon', '이용준', 'TFRKPHN_lee_yong_joon', 'kjt_fm', '북핵 협상 회의론자', 'opinion_gain_monthly_factor = 0.05\n\t\twar_support_factor = 0.02'),	# 2026-12-09 사용자: 박진 -> 이용준 (사용자 사진)
     ('kjt', 'EM', 'choo_kyung_ho', '추경호', 'KOR_choo_kyung_hoo', 'kjt_em', '기획재정부 관료', 'consumer_goods_factor = -0.03'),
     ('kjt', 'IM', 'jeong_jeom_sig', '정점식', 'TFRKPHN_jeong_jeom_sig', 'kjt_im', '공안 검사 출신', 'stability_factor = 0.03\n\t\tpolitical_power_factor = -0.02'),
     ('kjt', 'IntelM', 'kim_kyou_hyun', '김규현', 'KOR_kim_kyou_hyun', 'kjt_intel', '외교관 출신 정보 수장', 'decryption_factor = 0.05\n\t\tencryption_factor = 0.05'),
-    ('kjt', 'TM', 'shin_won_sik', '신원식', 'KOR_shin_won_sik', 'kjt_tm', '합참 차장 출신', 'army_org_factor = 0.03\n\t\twar_support_factor = 0.03'),
+    ('kjt', 'TM', 'roh_sang_won', '노상원', 'KOR_roh_sang_won', 'kjt_tm', '정보사령관 출신', 'army_intel_factor = 0.05\n\t\twar_support_factor = 0.03'),	# 2026-12-09 사용자: 신원식 -> 노상원 (본편 장관 그림)
     ('kmu', 'HM', 'won_hee_ryong', '원희룡', 'KOR_won_hee_ryong', 'kmu_hm', '도지사 출신 총리', 'political_power_factor = 0.05\n\t\tproduction_speed_buildings_factor = 0.03'),
     ('kmu', 'FM', 'kim_sung_han', '김성한', 'KOR_kim_sung_han', 'kmu_fm', '안보 전략가', 'opinion_gain_monthly_factor = 0.10'),
     ('kmu', 'EM', 'choi_sang_mok', '최상목', 'KOR_choi_sang_mok', 'kmu_em', '거시 경제 관료', 'consumer_goods_factor = -0.02\n\t\tproduction_speed_buildings_factor = 0.03'),
@@ -83,6 +83,8 @@ ROLE = {'HM': '국무총리', 'FM': '외교부 장관', 'EM': '기획재정부 �
 # 장관 설명 (2026-12-04 사용자 "우공 장관들 설명써줘"). 실제 이력은 2021년까지만 쓴다.
 DESC = {
     'kim_tae_heum': ('1963년 대한민국 충청남도 보령', '김태흠은 충청남도에서 정치를 배웠습니다. 2012년 고향 보령과 서천에서 제19대 국회의원에 당선되었고, 2020년까지 내리 세 번 당선되었습니다. 원내대변인과 최고위원을 지냈습니다.', '김진태 대통령은 우리공화당에 사람이 모자라다는 것을 알았습니다. 충청 의원들을 붙잡아 둘 사람으로 그를 총리에 앉혔습니다. 국회와 정부 사이에서 큰소리를 내는 것이 그가 맡은 일입니다.'),
+    'lee_yong_joon': ('대한민국', '이용준은 외무고시로 외교관이 되어 북핵 문제를 오래 맡았습니다. 외교통상부 북핵 담당 대사와 차관보를 지내고 2010년 주말레이시아 대사가 되었습니다. 협상으로 북한의 핵을 없앨 수 있다는 기대를 일찍부터 의심한 외교관입니다.', '김진태 정부의 외교는 협상이 아니라 대비라고 말합니다. 회담장보다 국방부 회의실에 더 자주 앉습니다.'),
+    'roh_sang_won': ('1962년 대한민국 경상북도 문경', '노상원은 대전고등학교를 나와 육군사관학교 41기에 수석으로 들어갔습니다. 보병으로 시작해 소령 때 정보 병과로 옮겼고, 7사단 대대장과 연대장, 육군참모총장 수석전속부관, 대통령경호실 군사관리관을 거쳐 777사령관과 국군정보사령관을 지냈습니다.', '야전보다 권력의 곁을 지켜 온 군인입니다. 김진태 정부에서 국방부를 맡아, 정보 부대를 대통령의 귀와 손으로 씁니다.'),
     'park_jin': ('1956년 대한민국', '박진은 서울대학교 법과대학을 나와 외무고시에 붙어 외교관이 되었습니다. 옥스퍼드 대학교에서 정치학 박사 학위를 받았고, 김영삼 대통령 곁에서 공보와 통역을 맡았습니다. 2002년 서울 종로에서 국회의원이 된 뒤 세 번 내리 당선되었고, 2020년 서울 강남구 을에서 다시 국회에 들어갔습니다.', '워싱턴과 도쿄에 이름이 알려진 몇 안 되는 여권 인사입니다. 조원진 정부가 남긴 외교의 빈자리를 메우는 것이 그의 일입니다. 동맹국들은 그를 통해서만 청와대와 말을 섞으려 합니다.'),
     'choo_kyung_ho': ('1960년 대한민국 대구 달성', '추경호는 고려대학교 경제학과를 나와 행정고시로 공직에 들어섰습니다. 기획재정부 제1차관, 금융위원회 부위원장, 국무조정실장을 지냈습니다. 2016년 고향 대구 달성군에서 제20대 국회의원에 당선되었고 2020년 다시 당선되었습니다.', '나라 살림을 아는 관료 출신이 우리공화당 정부에 거의 없었습니다. 김진태 대통령은 그에게 예산과 세금을 통째로 맡겼습니다. 그는 천막에서 나온 공약들을 숫자로 바꾸느라 밤을 새웁니다.'),
     'jeong_jeom_sig': ('1965년 대한민국 경상남도 고성', '정점식은 서울대학교 법과대학을 나와 검사가 되었습니다. 대검찰청 공안부장을 지냈고, 법무부에서 통합진보당 위헌정당 해산 심판을 맡은 팀을 이끌었습니다. 2019년 통영과 고성 보궐선거에서 국회의원에 당선되었고 2020년 다시 당선되었습니다.', '공안 검사 출신 내무부 장관입니다. 김진태 대통령처럼 검사 출신입니다. 광장의 시위와 노조의 파업은 이제 그의 책상 위에서 다루어집니다.'),
@@ -105,7 +107,7 @@ def loc():
         L.append(f' {iid(c)}:0 "{c[3]}"')
         L.append(f' {tid(c)}:0 "{c[6]}"')
         L.append(f' {iid(c)}_desc:0 "{desc(c)}"')
-    L.append(' TFRKPHN_kjt_cabinet_tt:0 "조원진 내각이 물러나고 §Y김진태 내각§!이 들어섭니다. 총리 김태흠, 외교 박진, 경제 추경호, 내무 정점식, 정보 김규현, 국방 신원식."')
+    L.append(' TFRKPHN_kjt_cabinet_tt:0 "조원진 내각이 물러나고 §Y김진태 내각§!이 들어섭니다. 총리 김태흠, 외교 이용준, 경제 추경호, 내무 정점식, 정보 김규현, 국방 노상원."')
     L.append(' TFRKPHN_kmu_cabinet_tt:0 "조원진 내각이 물러나고 §Y김문수 내각§!이 들어섭니다. 총리 원희룡, 외교 김성한, 경제 최상목, 내무 이상민, 정보 김태효, 국방 한기호."')
     return '\n'.join(L) + '\n'
 
