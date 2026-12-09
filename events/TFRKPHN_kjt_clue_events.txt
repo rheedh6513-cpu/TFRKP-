@@ -1,0 +1,54 @@
+# [안내] 김진태와 조국, 배후 단서 넷. tools/kjt_clue/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7686
+	title = tfrkphn.7686.t
+	desc = tfrkphn.7686.d
+	picture = GFX_TFRKPHN_chop_7174
+	is_triggered_only = yes
+	trigger = { has_country_flag = TFRKPHN_kjt_pres NOT = { has_country_flag = TFRKPHN_cho2_end } }
+	option = {
+		name = tfrkphn.7686.a
+		custom_effect_tooltip = tfrkphn.7686.a_tt
+		add_political_power = 10
+	}
+}
+country_event = {
+	id = tfrkphn.7687
+	title = tfrkphn.7687.t
+	desc = tfrkphn.7687.d
+	picture = GFX_TFRKPHN_chop_7175
+	is_triggered_only = yes
+	trigger = { has_country_flag = TFRKPHN_kjt_pres NOT = { has_country_flag = TFRKPHN_cho2_end } }
+	option = {
+		name = tfrkphn.7687.a
+		custom_effect_tooltip = tfrkphn.7687.a_tt
+		add_political_power = 10
+	}
+}
+country_event = {
+	id = tfrkphn.7688
+	title = tfrkphn.7688.t
+	desc = tfrkphn.7688.d
+	picture = GFX_TFRKPHN_chop_7176
+	is_triggered_only = yes
+	trigger = { has_country_flag = TFRKPHN_kjt_pres NOT = { has_country_flag = TFRKPHN_cho2_end } }
+	option = {
+		name = tfrkphn.7688.a
+		custom_effect_tooltip = tfrkphn.7688.a_tt
+		add_political_power = 10
+	}
+}
+country_event = {
+	id = tfrkphn.7689
+	title = tfrkphn.7689.t
+	desc = tfrkphn.7689.d
+	picture = GFX_TFRKPHN_chop_7178
+	is_triggered_only = yes
+	trigger = { has_country_flag = TFRKPHN_kjt_pres NOT = { has_country_flag = TFRKPHN_cho2_end } }
+	option = {
+		name = tfrkphn.7689.a
+		custom_effect_tooltip = tfrkphn.7689.a_tt
+		add_political_power = 10
+	}
+}
