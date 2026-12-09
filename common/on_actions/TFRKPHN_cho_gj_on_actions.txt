@@ -1,0 +1,11 @@
+# [안내] 조갑제 칼럼 사건. tools/cho_gj/event.py 가 만든다.
+on_actions = {
+	on_weekly_KOR = {
+		effect = {
+			if = { limit = { has_focus_tree = TFRKPHN_ahn_cheol_soo_tree date > 2027.12.13 NOT = { has_country_flag = TFRKPHN_cho_gj_7587 } }
+				set_country_flag = TFRKPHN_cho_gj_7587
+				country_event = { id = tfrkphn.7587 }
+			}
+		}
+	}
+}

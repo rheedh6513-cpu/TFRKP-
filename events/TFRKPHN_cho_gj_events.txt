@@ -1,0 +1,15 @@
+# [안내] 조갑제 칼럼 사건. tools/cho_gj/event.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7587
+	title = tfrkphn.7587.t
+	desc = tfrkphn.7587.d
+	picture = GFX_TFRKPHN_ph_cho_gj_2
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7587.a
+		custom_effect_tooltip = tfrkphn.7587.a_tt
+		hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v3 = -3 } TFRKPHN_ahn_sec_refresh = yes } }
+	}
+}
