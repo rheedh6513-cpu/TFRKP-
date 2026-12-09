@@ -11,7 +11,7 @@ country_event = {
 	option = {
 		name = tfrkphn.7373.a
 		set_country_flag = TFRKPHN_ai_regime
-		set_cosmetic_tag = TFRKPHN_ai_kor_ct
+		# 국기는 원본 태극기 그대로 (사용자 2026-12-09 16시 29분 "한국은 국기 태극기써", "원본 태극기 있잖아"). 예전: set_cosmetic_tag = TFRKPHN_ai_kor_ct
 		set_politics = { ruling_party = nationalist elections_allowed = no }
 		add_popularity = { ideology = nationalist popularity = 0.6 }
 		add_ideas = TFRKPHN_ai_regime_idea
