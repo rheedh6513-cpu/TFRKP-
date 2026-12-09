@@ -6,6 +6,7 @@ on_actions = {
 				limit = { has_country_flag = TFRKPHN_kjt_pres NOT = { has_country_flag = TFRKPHN_kp_init } }
 				set_country_flag = TFRKPHN_kp_init
 				set_variable = { TFRKPHN_kp_show = 62 } set_variable = { TFRKPHN_kp_real = 48 }
+				if = { limit = { has_variable = TFRKPHN_jl_wg } set_temp_variable = { kp_t = TFRKPHN_jl_wg } subtract_from_temp_variable = { kp_t = 8 } multiply_temp_variable = { kp_t = 1.5 } add_to_variable = { TFRKPHN_kp_real = kp_t } clamp_variable = { var = TFRKPHN_kp_real min = 30 max = 60 } round_variable = TFRKPHN_kp_real }	# cho_opp 지선 성적 (tools/cho_opp/build.py)
 				TFRKPHN_kp_refresh = yes
 			}
 			if = {

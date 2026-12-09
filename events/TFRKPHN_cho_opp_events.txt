@@ -1,0 +1,59 @@
+# [안내] 우공 줄기의 지선 연결과 정권 밖의 얼굴. tools/cho_opp/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7675
+	title = tfrkphn.7675.t
+	desc = tfrkphn.7675.d
+	picture = GFX_TFRKPHN_ph_7105
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7675.a
+		custom_effect_tooltip = tfrkphn.7675.a_tt
+		hidden_effect = { if = { limit = { has_variable = TFRKPHN_cr } add_to_variable = { TFRKPHN_cr = 5 } clamp_variable = { var = TFRKPHN_cr min = 0 max = 100 } } if = { limit = { has_variable = TFRKPHN_kp_real } add_to_variable = { TFRKPHN_kp_real = -2 } clamp_variable = { var = TFRKPHN_kp_real min = 0 max = 100 } } if = { limit = { has_variable = TFRKPHN_cr } TFRKPHN_cr_refresh = yes } if = { limit = { has_variable = TFRKPHN_kp_real } TFRKPHN_kp_refresh = yes } }
+	}
+	option = {
+		name = tfrkphn.7675.b
+		add_stability = -0.01
+		custom_effect_tooltip = tfrkphn.7675.b_tt
+		hidden_effect = { if = { limit = { has_variable = TFRKPHN_kp_real } add_to_variable = { TFRKPHN_kp_real = 1 } clamp_variable = { var = TFRKPHN_kp_real min = 0 max = 100 } } if = { limit = { has_variable = TFRKPHN_cr } TFRKPHN_cr_refresh = yes } if = { limit = { has_variable = TFRKPHN_kp_real } TFRKPHN_kp_refresh = yes } }
+	}
+}
+country_event = {
+	id = tfrkphn.7676
+	title = tfrkphn.7676.t
+	desc = tfrkphn.7676.d
+	picture = GFX_TFRKPHN_ph_7105
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7676.a
+		custom_effect_tooltip = tfrkphn.7676.a_tt
+		hidden_effect = { if = { limit = { has_variable = TFRKPHN_cr } add_to_variable = { TFRKPHN_cr = -3 } clamp_variable = { var = TFRKPHN_cr min = 0 max = 100 } } if = { limit = { has_variable = TFRKPHN_kp_real } add_to_variable = { TFRKPHN_kp_real = 2 } clamp_variable = { var = TFRKPHN_kp_real min = 0 max = 100 } } if = { limit = { has_variable = TFRKPHN_cr } TFRKPHN_cr_refresh = yes } if = { limit = { has_variable = TFRKPHN_kp_real } TFRKPHN_kp_refresh = yes } }
+	}
+	option = {
+		name = tfrkphn.7676.b
+		custom_effect_tooltip = tfrkphn.7676.b_tt
+		hidden_effect = { if = { limit = { has_variable = TFRKPHN_cr } add_to_variable = { TFRKPHN_cr = 3 } clamp_variable = { var = TFRKPHN_cr min = 0 max = 100 } } if = { limit = { has_variable = TFRKPHN_kp_real } add_to_variable = { TFRKPHN_kp_real = -3 } clamp_variable = { var = TFRKPHN_kp_real min = 0 max = 100 } } if = { limit = { has_variable = TFRKPHN_cr } TFRKPHN_cr_refresh = yes } if = { limit = { has_variable = TFRKPHN_kp_real } TFRKPHN_kp_refresh = yes } }
+	}
+}
+country_event = {
+	id = tfrkphn.7677
+	title = tfrkphn.7677.t
+	desc = tfrkphn.7677.d
+	picture = GFX_TFRKPHN_ph_7099
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7677.a
+		add_political_power = -50 add_stability = 0.02
+		custom_effect_tooltip = tfrkphn.7677.a_tt
+		hidden_effect = { if = { limit = { has_variable = TFRKPHN_kp_real } add_to_variable = { TFRKPHN_kp_real = 3 } clamp_variable = { var = TFRKPHN_kp_real min = 0 max = 100 } } if = { limit = { has_variable = TFRKPHN_cr } TFRKPHN_cr_refresh = yes } if = { limit = { has_variable = TFRKPHN_kp_real } TFRKPHN_kp_refresh = yes } }
+	}
+	option = {
+		name = tfrkphn.7677.b
+		add_political_power = 25 add_stability = -0.01
+		custom_effect_tooltip = tfrkphn.7677.b_tt
+		hidden_effect = { if = { limit = { has_variable = TFRKPHN_kp_real } add_to_variable = { TFRKPHN_kp_real = -2 } clamp_variable = { var = TFRKPHN_kp_real min = 0 max = 100 } } if = { limit = { has_variable = TFRKPHN_cr } TFRKPHN_cr_refresh = yes } if = { limit = { has_variable = TFRKPHN_kp_real } TFRKPHN_kp_refresh = yes } }
+	}
+}

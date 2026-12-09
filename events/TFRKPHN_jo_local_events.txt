@@ -62,6 +62,7 @@ country_event = {
 			custom_effect_tooltip = TFRKPHN_ruling_down_tt hidden_effect = { TFRKPHN_ruling_pop_down = yes }
 			if = { limit = { has_variable = TFRKPHN_cr } custom_effect_tooltip = TFRKPHN_jl_cr_m10_tt hidden_effect = { add_to_variable = { TFRKPHN_cr = -10 } clamp_variable = { var = TFRKPHN_cr min = 0 max = 100 } TFRKPHN_cr_refresh = yes } }
 		}
+		custom_effect_tooltip = TFRKPHN_jl_real_tt	# cho_opp
 		custom_effect_tooltip = TFRKPHN_ally_tt
 		hidden_effect = { TFRKPHN_ally_apply = yes }
 	}
