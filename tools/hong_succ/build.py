@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 # [안내] 홍준표 정부 2027 후계를 결과로 가르기 (사용자 2026-12-09 17시 42분 "일단 1번부터 해보자").
 #  예전: 전당대회(tfrkphn.89)에서 정부 지지율이 문턱(50 - (총리 관계 - 50)/5, 실세 총리면 -3)을 넘으면 이인제, 아니면 오세훈.
-#  이제: 후계 사건(tfrkphn.74) 뒤 45일 경선을 연다.
+#  이제: 후계 사건(tfrkphn.74) 뒤 45일 경선을 연다. 경선은 2026년 12월 1일 전에는 열지 않고 기다린다(지선·차기 주자가 판세에 들어가게),
+#   2027년 1월 10일이 지나 74 가 나오면 대선(3월 3일)에 늦으므로 경선 없이 바로 89. (19시 32분 "1번해줘")
 #   7660 「경선 공고」 -> 15일 뒤 7661 「세 번째 후보」(이준석) -> 30일 뒤 7662 「대통령의 한마디」 -> 45일 뒤 전당대회 89.
 #   판세 TFRKPHN_conv_m (양수면 이인제, 음수면 오세훈) =
 #     정부 지지율 - 예전 문턱
@@ -65,6 +66,18 @@ EV = {
    ('c', '백지를 읽는다', 'add_stability = 0.02', '대통령은 경선에 손대지 않습니다\\n안정도 §G+2%§!', 0)]),
 }
 
+def on_actions():
+    wr('common/on_actions/TFRKPHN_hong_succ_on_actions.txt', HDR + '''on_actions = {
+	on_weekly_KOR = {
+		effect = {
+			if = { limit = { has_country_flag = TFRKPHN_conv_wait date > 2026.11.30 NOT = { has_country_flag = TFRKPHN_conv_race } }
+				clr_country_flag = TFRKPHN_conv_wait
+				country_event = { id = tfrkphn.7660 }
+			}
+		}
+	}
+}
+''')
 def build():
     wr('common/scripted_effects/TFRKPHN_hong_succ_scripted_effects.txt', EFF)
     ev = HDR + 'add_namespace = tfrkphn\n'
@@ -92,7 +105,7 @@ def build():
     RULE = ('경선 판세는 §Y이인제 [?TFRKPHN_conv_lee|0] 대 오세훈 [?TFRKPHN_conv_oh|0]§!입니다. 45일 뒤 전당대회에서 앞선 사람이 후보가 됩니다.\\n'
             '판세를 움직이는 것: 정부 지지율과 총리와의 관계, 2026 지선 성적(압승이면 이인제, 지면 오세훈), 국민의힘 수도권 불만과 탈당(오세훈), '
             '야당이 쥔 큰 광역(오세훈), 경선 중 대통령의 선택.')
-    L += [f' TFRKPHN_conv_race_tt:0 "{RULE}"']
+    L += [f' TFRKPHN_conv_race_tt:0 "{RULE}"', ' TFRKPHN_conv_wait_tt:0 "§Y후계 경선§!은 2026년 지방선거와 차기 주자 여론조사가 끝난 뒤, §Y2026년 12월§!에 열립니다."']
     for eid in (7660, 7661, 7662):
         d = EV[eid][2]
         assert len(d) >= 450, (eid, len(d))
@@ -107,8 +120,13 @@ def patch():
     a = '\toption = {\n\t\tname = tfrkphn.74.story_a\n\t\tcountry_event = { id = tfrkphn.89 }\n\t}\n'
     b = ('\toption = {\n\t\tname = tfrkphn.74.story_a\n'
          '\t\tif = { limit = { OR = { has_country_flag = TFRKPHN_amend_rejected has_country_flag = TFRKPHN_pq_lee_out } } country_event = { id = tfrkphn.89 } }\n'
+         '\t\telse_if = { limit = { date > 2027.1.10 } country_event = { id = tfrkphn.89 } }\t# hong_succ 대선(2027.3.3)에 늦으면 경선 없이\n'
+         '\t\telse_if = { limit = { date < 2026.12.1 } custom_effect_tooltip = TFRKPHN_conv_wait_tt hidden_effect = { set_country_flag = TFRKPHN_conv_wait } }\t# hong_succ 지선과 차기 주자 뒤로 미룸\n'
          '\t\telse = { country_event = { id = tfrkphn.7660 } }\t# hong_succ 45일 경선 (tools/hong_succ/build.py)\n\t}\n')
-    if 'hong_succ 45일 경선' not in s:
+    old = '\t\telse = { country_event = { id = tfrkphn.7660 } }\t# hong_succ 45일 경선 (tools/hong_succ/build.py)\n\t}\n'
+    if 'hong_succ 대선(2027.3.3)에 늦으면' not in s and old in s:
+        i = s.index(old); j = s.rindex('\toption = {\n\t\tname = tfrkphn.74.story_a\n', 0, i); s = s[:j] + b + s[i + len(old):]
+    elif 'hong_succ 45일 경선' not in s:
         assert s.count(a) == 1; s = s.replace(a, b)
     # 89: 판세로 가른다
     a = '\timmediate = { hidden_effect = { TFRKPHN_hong_update_support_display = yes } }\n\n\toption = {\n\t\tname = tfrkphn.89.story_a\n'
@@ -121,4 +139,4 @@ def patch():
     open(p, 'w', encoding='utf-8', newline='\n').write(s)
 
 if __name__ == '__main__':
-    build(); patch(); print('ok')
+    build(); patch(); on_actions(); print('ok')

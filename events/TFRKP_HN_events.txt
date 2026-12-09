@@ -1391,6 +1391,8 @@ country_event = {
 	option = {
 		name = tfrkphn.74.story_a
 		if = { limit = { OR = { has_country_flag = TFRKPHN_amend_rejected has_country_flag = TFRKPHN_pq_lee_out } } country_event = { id = tfrkphn.89 } }
+		else_if = { limit = { date > 2027.1.10 } country_event = { id = tfrkphn.89 } }	# hong_succ 대선(2027.3.3)에 늦으면 경선 없이
+		else_if = { limit = { date < 2026.12.1 } custom_effect_tooltip = TFRKPHN_conv_wait_tt hidden_effect = { set_country_flag = TFRKPHN_conv_wait } }	# hong_succ 지선과 차기 주자 뒤로 미룸
 		else = { country_event = { id = tfrkphn.7660 } }	# hong_succ 45일 경선 (tools/hong_succ/build.py)
 	}
 }

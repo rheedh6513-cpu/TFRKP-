@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # [안내] 2번 묶음 나머지 (사용자 2026-12-09 16시 49분 "둘다하고 알려줘").
-#  A) 7658 「차기 주자」: 2027년 1월 15일, 2026 지선 결과로 큰 광역(서울, 경기, 부산)을 누가 쥐었는지 보고 2028 총선 의석을 움직인다.
+#  A) 7658 「차기 주자」: 2026년 12월 초 (19시 32분 후계 경선 안에 들어가도록 2027.1.15 에서 당김), 2026 지선 결과로 큰 광역(서울, 경기, 부산)을 누가 쥐었는지 보고 2028 총선 의석을 움직인다.
 #     홍준표 계열(TFRKPHN_l6_hong_link): 경기(g6_9_d 추미애), 부산(g6_2_d 전재수)을 야당이 쥔 수 k. 서울은 이 계열에서 늘 국민의힘.
 #       k=0 +4석(여권 주자 양향자, 박형준), k=1 -2, k=2 -6. TFRKPHN_hg_ge_calc 에 더한다.
 #     제3지대(안철수·심상정, TFRKPHN_gov_jt_done): 서울(w1), 경기(w9), 부산(w2) 가운데 연합이 못 이긴 수 k.
@@ -82,7 +82,7 @@ def on_actions():
     wr('common/on_actions/TFRKPHN_le_next_on_actions.txt', HDR + f'''on_actions = {{
 	on_weekly_KOR = {{
 		effect = {{
-			if = {{ limit = {{ date > 2027.1.14 date < 2028.4.1 has_country_flag = TFRKPHN_l6_done NOT = {{ has_country_flag = TFRKPHN_nx_star_done }} OR = {{ has_country_flag = TFRKPHN_l6_hong_link has_country_flag = TFRKPHN_gov_jt_done }} }}
+			if = {{ limit = {{ date > 2026.11.30 date < 2028.4.1 has_country_flag = TFRKPHN_l6_done NOT = {{ has_country_flag = TFRKPHN_nx_star_done }} OR = {{ has_country_flag = TFRKPHN_l6_hong_link has_country_flag = TFRKPHN_gov_jt_done }} }}
 				set_country_flag = TFRKPHN_nx_star_done
 				TFRKPHN_nx_star_calc = yes
 				country_event = {{ id = tfrkphn.7658 }}
@@ -97,7 +97,7 @@ def on_actions():
 }}
 ''')
 
-D_STAR = ('새해 둘째 주, 여론조사 회사 세 곳이 같은 날 차기 대통령 적합도 조사를 내놓았다. 정당 지지율 표 아래에 처음으로 이름 열 개가 줄지어 섰다. 국회의원보다 시장과 도지사의 이름이 더 위에 있었다.\n\n'
+D_STAR = ('십이월 첫째 주, 여론조사 회사 세 곳이 같은 날 차기 대통령 적합도 조사를 내놓았다. 정당 지지율 표 아래에 처음으로 이름 열 개가 줄지어 섰다. 국회의원보다 시장과 도지사의 이름이 더 위에 있었다.\n\n'
           '[TFRKPHN_nx_dt]\n\n'
           '정무수석실 행정관은 조사표 세 장을 나란히 붙여 놓고 형광펜을 들었다. 지난 지방선거에서 누가 어느 자리를 가져갔는지가 그대로 이 표의 순서가 되어 있었다. 광역단체장은 매일 아침 지역 방송에 나오고, 공약을 직접 집행하고, 사진을 찍을 현장이 있었다. 국회의원 백 명이 하루 종일 떠들어도 도지사 한 사람의 착공식 사진 한 장을 이기기 어려웠다. 행정관은 형광펜 뚜껑을 닫고 보고서 맨 위에 한 줄을 적었다. 내년 총선은 이 이름들 아래에서 치러진다.\n\n그 보고서는 점심 전에 대통령 책상에 올라갔다. 오후 회의에서 누군가 총선 공천표를 꺼냈고, 회의 내내 아무도 그 표에 손을 대지 않았다.')
 NX = {
