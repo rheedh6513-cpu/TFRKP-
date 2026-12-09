@@ -1,0 +1,7 @@
+# [안내] 제3지대 연합 유지도 규칙 맞추기. tools/coal_sync/build.py 가 만든다.
+defined_text = {
+	name = TFRKPHN_sim_ahn_state
+	text = { trigger = { check_variable = { TFRKPHN_sim_ahn < 30 } } localization_key = TFRKPHN_coal_state_3 }
+	text = { trigger = { check_variable = { TFRKPHN_sim_ahn < 60 } } localization_key = TFRKPHN_coal_state_2 }
+	text = { localization_key = TFRKPHN_coal_state_1 }
+}

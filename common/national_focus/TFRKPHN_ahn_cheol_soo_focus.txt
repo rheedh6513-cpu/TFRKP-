@@ -203,7 +203,8 @@ focus_tree = {
 		available = { has_country_flag = TFRKPHN_ahn_line_coal check_variable = { TFRKPHN_ahn_year > 3.5 } }	# ahn_y2
 		ai_will_do = { factor = 1 }	# ahn_y2
 		completion_reward = {	# ahn_y2
-			country_event = { id = tfrkphn.7570 days = 1 }	# ahn_y2
+			custom_effect_tooltip = TFRKPHN_ahn_c4_tt	# ahn_y2
+			hidden_effect = { if = { limit = { NOT = { has_country_flag = TFRKPHN_ahn_coal_ended } } country_event = { id = tfrkphn.7570 days = 1 } } }	# ahn_y2
 		}	# ahn_y2
 	}	# ahn_y2
 	focus = {	# ahn_y2

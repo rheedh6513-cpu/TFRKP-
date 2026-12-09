@@ -339,7 +339,7 @@ def events():
 '''))
     E.append(ev(7571, f'''	option = {{
 		name = tfrkphn.7571.a
-		add_stability = -0.04
+		add_stability = -0.05
 		custom_effect_tooltip = tfrkphn.7571.a_tt
 		hidden_effect = {{ set_country_flag = TFRKPHN_ahn_jp_left {sec(f"set_variable = {{ {V}net = 0 }} add_to_variable = {{ {V}v3 = 5 }}")} }}
 	}}
@@ -426,7 +426,7 @@ hidden_effect = {{
 FOCUS = (
     fz('c2', 0, 2, [F + 'y1a'], f'{COAL} {yr(2)}', 'add_political_power = 25\ncountry_event = { id = tfrkphn.7565 days = 1 }') +
     fz('c3', 0, 3, [F + 'c2'], f'{COAL} {yr(3)}', 'country_event = { id = tfrkphn.7568 days = 1 }', icon='GFX_goal_generic_political_reform') +
-    fz('c4', 0, 4, [F + 'c3'], f'{COAL} {yr(4)}', 'country_event = { id = tfrkphn.7570 days = 1 }', icon='GFX_goal_generic_handshake') +
+    fz('c4', 0, 4, [F + 'c3'], f'{COAL} {yr(4)}', 'custom_effect_tooltip = TFRKPHN_ahn_c4_tt\nhidden_effect = { if = { limit = { NOT = { has_country_flag = TFRKPHN_ahn_coal_ended } } country_event = { id = tfrkphn.7570 days = 1 } } }', icon='GFX_goal_generic_handshake') +
     fz('u2', 8, 2, [F + 'y1b'], f'{UNITY} {yr(2)}', 'add_political_power = 25\ncountry_event = { id = tfrkphn.7566 days = 1 }') +
     fz('u3', 8, 3, [F + 'u2'], f'{UNITY} {yr(3)}', 'add_offsite_building = { type = industrial_complex level = 1 }\ncountry_event = { id = tfrkphn.7569 days = 1 }', icon='GFX_goal_generic_production') +
     fz('u4', 8, 4, [F + 'u3'], f'{UNITY} {yr(4)}', 'custom_effect_tooltip = TFRKPHN_ahn_u4_tt\nhidden_effect = { if = { limit = { NOT = { has_country_flag = TFRKPHN_ahn_jp_left } } country_event = { id = tfrkphn.7571 days = 1 } } }', icon='GFX_goal_generic_scales') +
@@ -482,6 +482,7 @@ def loc():
     L['tfrkphn.7572.a_tt'] = '§G2028년 총선: 거대 양당 모두 과반을 넘지 못했습니다.§! (점수 [?TFRKPHN_ahn_ge28|0], 75 이상이면 승리)'
     L['tfrkphn.7577.a_tt'] = '§R2028년 총선: 거대 양당이 과반을 되찾았습니다.§! (점수 [?TFRKPHN_ahn_ge28|0], 75 이상이면 승리)'
     L['tfrkphn.7576.a_tt'] = '한 달 뒤 §Y2029년 대통령 선거§! 결과가 나옵니다.\n2028 총선 승리 + 연합 계통: §G제3의 길§! / 승리 + 통합 계통: §Y또 하나의 여당§! / 패배: §R원점§!'
+    L['TFRKPHN_ahn_c4_tt'] = '연합이 아직 이어지고 있다면 §Y합의로 풀립니다§!. 이미 깨졌다면 아무 일도 없습니다.'
     L['TFRKPHN_ahn_u4_tt'] = '아직 남아 있다면 §R정의당이 연합을 떠납니다§!.'
     L['TFRKPHN_ahn_f1_tt'] = '§Y2028년 총선§!을 치릅니다. 점수 75 이상이면 승리합니다.\n점수 = 100 - 위험도 셋의 평균 + 안정도(60% 넘으면 +15, 45% 넘으면 +8)\n연합 계통: 연합 유지도의 4분의 1 / 통합 계통: +12 / 개헌안 +5 / 초격차 다섯 칸 +5'
     F2 = {

@@ -5,11 +5,11 @@ TFRKPHN_ahn_sec_category = {
 		allowed = { original_tag = KOR }
 		visible = { has_country_flag = TFRKPHN_ahn_sec_open }
 		cost = 40
-		days_re_enable = 45
+		days_re_enable = 60
 		fire_only_once = no
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_ahn_coalmeet_tt
-			hidden_effect = { add_to_variable = { TFRKPHN_ahn_net = 8 } set_temp_variable = { ahn_lt = 40 } set_temp_variable = { ahn_ln = 8 } TFRKPHN_ahn_log_push = yes TFRKPHN_ahn_sec_refresh = yes }
+			hidden_effect = { add_to_variable = { TFRKPHN_ahn_net = 10 } set_temp_variable = { ahn_lt = 40 } set_temp_variable = { ahn_ln = 10 } TFRKPHN_ahn_log_push = yes TFRKPHN_ahn_sec_refresh = yes }
 		}
 		ai_will_do = { factor = 1 }
 	}

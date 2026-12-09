@@ -232,7 +232,7 @@ TFRKPHN_ahn_sec_daily = {{
 TFRKPHN_ahn_sec_weekly = {{
 	set_temp_variable = {{ ahn_d = 1 }}
 	if = {{ limit = {{ has_country_flag = TFRKPHN_ahn_drift_half }} set_temp_variable = {{ ahn_d = 0.5 }} }}
-	if = {{ limit = {{ has_country_flag = TFRKPHN_ahn_realtime }} set_temp_variable = {{ ahn_d = 0 }} }}
+	if = {{ limit = {{ has_country_flag = TFRKPHN_ahn_realtime }} set_temp_variable = {{ ahn_d = 0.25 }} }}
 	add_to_variable = {{ {v}v1 = ahn_d }} add_to_variable = {{ {v}v2 = ahn_d }} add_to_variable = {{ {v}v3 = ahn_d }}
 	add_to_variable = {{ {v}acc = ahn_d }} add_to_variable = {{ {v}wk = 1 }}
 	add_to_variable = {{ {v}net = -0.25 }}	# 연합은 저절로 식는다
@@ -334,11 +334,11 @@ TFRKPHN_ahn_sec_category = {{
 		allowed = {{ original_tag = KOR }}
 		visible = {{ has_country_flag = TFRKPHN_ahn_sec_open }}
 		cost = 40
-		days_re_enable = 45
+		days_re_enable = 60
 		fire_only_once = no
 		complete_effect = {{
 			custom_effect_tooltip = TFRKPHN_ahn_coalmeet_tt
-			hidden_effect = {{ add_to_variable = {{ {v}net = 8 }} set_temp_variable = {{ ahn_lt = 40 }} set_temp_variable = {{ ahn_ln = 8 }} TFRKPHN_ahn_log_push = yes TFRKPHN_ahn_sec_refresh = yes }}
+			hidden_effect = {{ add_to_variable = {{ {v}net = 10 }} set_temp_variable = {{ ahn_lt = 40 }} set_temp_variable = {{ ahn_ln = 10 }} TFRKPHN_ahn_log_push = yes TFRKPHN_ahn_sec_refresh = yes }}
 		}}
 		ai_will_do = {{ factor = 1 }}
 	}}
@@ -453,7 +453,7 @@ def sloc_loc():
     L['TFRKPHN_ahn_net_3'] = '유지도 [?TFRKPHN_ahn_net|0]  §R위험§!'
     L['TFRKPHN_ahn_coalmeet'] = '연합 회의'
     L['TFRKPHN_ahn_coalmeet_desc'] = '정의당 쪽과 마주 앉아 다음 달 국회 일정을 맞춥니다. 극우만은 안 된다는 약속으로 맺은 연합은 내버려 두면 식습니다.'
-    L['TFRKPHN_ahn_coalmeet_tt'] = '연합 유지도 §G+8§!, 로그에 남습니다.'
+    L['TFRKPHN_ahn_coalmeet_tt'] = '연합 유지도 §G+10§!, 로그에 남습니다.'
     L['TFRKPHN_ahn_cd_ok'] = '§G배포 가능§!'
     for i in range(1, 5): L[f'TFRKPHN_ahn_cd{i}_wait'] = f'§g[?TFRKPHN_ahn_cd{i}|0]일 뒤§!'
     for i, nm in NAMES.items():
@@ -485,7 +485,7 @@ def sloc_loc():
     L['TFRKPHN_ahn_urg3_tt'] = '§Y국정 백신 센터§!: 정치 위험도 §G-15§! (긴급 패치)'
     L['TFRKPHN_ahn_t06_tt'] = '§Y국정 백신 센터§!: 엔진 버전 +5. 위험도가 매주 오르는 폭이 §G절반§!으로 줄어듭니다. §Y초격차 5-5-5§! 칸이 열립니다.'
     L['TFRKPHN_ahn_t07_tt'] = '§Y국정 백신 센터§!: 엔진 버전 +5. 패치 한 번에 위험도가 §G-16§!씩 내려갑니다.'
-    L['TFRKPHN_ahn_t08_tt'] = '§Y국정 백신 센터§!: §G실시간 감시§!. 위험도가 더는 저절로 오르지 않습니다.'
+    L['TFRKPHN_ahn_t08_tt'] = '§Y국정 백신 센터§!: §G실시간 감시§!. 위험도가 매주 오르는 폭이 §G4분의 1§!로 줄어듭니다. 새 위협은 그래도 생깁니다.'
     out = ['l_korean:', ' # [안내] 안철수 루트 「국정 백신 센터」. tools/ahn_sec.py 가 만든다.']
     for k, val in L.items():
         out.append(f' {k}:0 "{val.replace(chr(34), chr(92)+chr(34)).replace(chr(10), chr(92)+"n")}"')
