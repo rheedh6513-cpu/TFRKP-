@@ -57,3 +57,22 @@ country_event = {
 		hidden_effect = { add_to_variable = { TFRKPHN_sim_rift = 0 } add_to_variable = { KOR_NatAsm_JP_seats = -3 } add_to_variable = { KOR_NatAsm_Ind_seats = 3 } set_variable = { TFRKPHN_sim_rift = 50 } KOR_rerender_NatAsm = yes TFRKPHN_sim_seats_calc = yes clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 } clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 } clamp_variable = { var = TFRKPHN_sim_rift min = 0 max = 100 } if = { limit = { has_variable = TFRKPHN_sim_ahn } clamp_variable = { var = TFRKPHN_sim_ahn min = 0 max = 100 } } TFRKPHN_sim_seats_calc = yes }
 	}
 }
+country_event = {
+	id = tfrkphn.7643
+	title = tfrkphn.7643.t
+	desc = tfrkphn.7643.d
+	picture = GFX_TFRKPHN_ph_7113
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7643.a
+		trigger = { check_variable = { TFRKPHN_sim_seats > 150.5 } }
+		add_stability = 0.05 add_political_power = 100
+		set_country_flag = TFRKPHN_sim_ge28_win
+	}
+	option = {
+		name = tfrkphn.7643.b
+		trigger = { check_variable = { TFRKPHN_sim_seats < 150.5 } }
+		add_stability = -0.03
+	}
+}

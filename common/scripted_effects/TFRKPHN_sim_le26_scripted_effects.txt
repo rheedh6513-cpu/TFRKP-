@@ -40,3 +40,27 @@ TFRKPHN_sim_le26_take = {
 	add_to_variable = { KOR_NatAsm_PPP_seats = -3 } add_to_variable = { KOR_NatAsm_DP_seats = -2 }
 	clamp_variable = { var = KOR_NatAsm_PPP_seats min = 0 max = 300 } clamp_variable = { var = KOR_NatAsm_DP_seats min = 0 max = 300 }
 }
+TFRKPHN_sim_ge28_run = {
+	set_country_flag = TFRKPHN_sim_ge28_done
+	set_temp_variable = { g_jp = 6 }
+	set_temp_variable = { g_t = TFRKPHN_sim_le26_base } multiply_temp_variable = { g_t = 2 } add_to_temp_variable = { g_jp = g_t }
+	set_temp_variable = { g_t = TFRKPHN_sim_people } subtract_from_temp_variable = { g_t = 50 } multiply_temp_variable = { g_t = 0.3 } add_to_temp_variable = { g_jp = g_t }
+	set_temp_variable = { g_t = TFRKPHN_sim_rock } multiply_temp_variable = { g_t = 2 } add_to_temp_variable = { g_jp = g_t }
+	if = { limit = { check_variable = { TFRKPHN_sim_rift > 40 } } set_temp_variable = { g_t = TFRKPHN_sim_rift } subtract_from_temp_variable = { g_t = 40 } multiply_temp_variable = { g_t = 0.2 } subtract_from_temp_variable = { g_jp = g_t } }
+	if = { limit = { has_country_flag = TFRKPHN_sim_ec_passed } multiply_temp_variable = { g_jp = 1.6 } }
+	clamp_temp_variable = { var = g_jp min = 3 max = 120 } round_temp_variable = g_jp
+	set_temp_variable = { g_pp = 12 }
+	if = { limit = { has_variable = TFRKPHN_sim_ahn NOT = { has_country_flag = TFRKPHN_sim_ahn_broken } } set_temp_variable = { g_pp = TFRKPHN_sim_ahn } subtract_from_temp_variable = { g_pp = 50 } multiply_temp_variable = { g_pp = 0.2 } add_to_temp_variable = { g_pp = 20 } }
+	round_temp_variable = g_pp
+	set_temp_variable = { g_r = 296 } subtract_from_temp_variable = { g_r = g_jp } subtract_from_temp_variable = { g_r = g_pp }
+	set_temp_variable = { g_dsh = 0.55 }
+	if = { limit = { check_variable = { TFRKPHN_sim_dem > 60 } } set_temp_variable = { g_t = TFRKPHN_sim_dem } subtract_from_temp_variable = { g_t = 60 } multiply_temp_variable = { g_t = 0.002 } add_to_temp_variable = { g_dsh = g_t } }
+	set_temp_variable = { g_dp = g_r } multiply_temp_variable = { g_dp = g_dsh } round_temp_variable = g_dp
+	set_temp_variable = { g_ppp = g_r } subtract_from_temp_variable = { g_ppp = g_dp }
+	set_variable = { KOR_NatAsm_JP_seats = g_jp } set_variable = { KOR_NatAsm_PP_seats = g_pp } set_variable = { KOR_NatAsm_DP_seats = g_dp }
+	set_variable = { KOR_NatAsm_PPP_seats = g_ppp } set_variable = { KOR_NatAsm_Ind_seats = 4 }
+	if = { limit = { has_variable = KOR_NatAsm_ORP_seats } set_variable = { KOR_NatAsm_ORP_seats = 0 } }
+	KOR_rerender_NatAsm = yes
+	TFRKPHN_sim_seats_calc = yes
+	set_variable = { TFRKPHN_sim_ge28_jp = g_jp }
+}

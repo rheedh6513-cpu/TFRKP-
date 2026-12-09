@@ -134,5 +134,101 @@ def rf_hook():
     s = s[:j] + '\tif = { limit = { has_variable = TFRKPHN_sim_rift } add_to_variable = { TFRKPHN_sim_rift = -3 } clamp_variable = { var = TFRKPHN_sim_rift min = 0 max = 100 } }\t# sim_le26 개혁이 통과하면 당내 불만 -3\n' + s[j:]
     open(p, 'w', encoding='utf-8', newline='\n').write(s)
 
+
+# ---------- 2028 총선 (2026-12-09 15시 37분 사용자 "이렇게하고") ----------
+# 2028년 4월 12일 심상정 루트에서 7643 「4월 12일」. 의석을 계산해 국회에 넣는다.
+#  정의당 = 6 + 지선 기반(이긴 광역 수) x 2 + (민중 지지도 - 50) x 0.3 + 바위 칸 x 2 - 당내 불만이 40을 넘는 만큼 x 0.2
+#           선거제도 개혁(연동형 비례)이 통과했으면 x 1.6. 3~120석.
+#  국민의당 = 연합이 이어지면 20 + (유지도 - 50) x 0.2, 깨졌으면 12. 무소속 4.
+#  나머지는 민주당 55%, 국민의힘 45% (민주당 협력도가 60을 넘으면 민주당 쪽으로 넘는 만큼 x 0.2%p).
+GE = r"""TFRKPHN_sim_ge28_run = {
+	set_country_flag = TFRKPHN_sim_ge28_done
+	set_temp_variable = { g_jp = 6 }
+	set_temp_variable = { g_t = TFRKPHN_sim_le26_base } multiply_temp_variable = { g_t = 2 } add_to_temp_variable = { g_jp = g_t }
+	set_temp_variable = { g_t = TFRKPHN_sim_people } subtract_from_temp_variable = { g_t = 50 } multiply_temp_variable = { g_t = 0.3 } add_to_temp_variable = { g_jp = g_t }
+	set_temp_variable = { g_t = TFRKPHN_sim_rock } multiply_temp_variable = { g_t = 2 } add_to_temp_variable = { g_jp = g_t }
+	if = { limit = { check_variable = { TFRKPHN_sim_rift > 40 } } set_temp_variable = { g_t = TFRKPHN_sim_rift } subtract_from_temp_variable = { g_t = 40 } multiply_temp_variable = { g_t = 0.2 } subtract_from_temp_variable = { g_jp = g_t } }
+	if = { limit = { has_country_flag = TFRKPHN_sim_ec_passed } multiply_temp_variable = { g_jp = 1.6 } }
+	clamp_temp_variable = { var = g_jp min = 3 max = 120 } round_temp_variable = g_jp
+	set_temp_variable = { g_pp = 12 }
+	if = { limit = { has_variable = TFRKPHN_sim_ahn NOT = { has_country_flag = TFRKPHN_sim_ahn_broken } } set_temp_variable = { g_pp = TFRKPHN_sim_ahn } subtract_from_temp_variable = { g_pp = 50 } multiply_temp_variable = { g_pp = 0.2 } add_to_temp_variable = { g_pp = 20 } }
+	round_temp_variable = g_pp
+	set_temp_variable = { g_r = 296 } subtract_from_temp_variable = { g_r = g_jp } subtract_from_temp_variable = { g_r = g_pp }
+	set_temp_variable = { g_dsh = 0.55 }
+	if = { limit = { check_variable = { TFRKPHN_sim_dem > 60 } } set_temp_variable = { g_t = TFRKPHN_sim_dem } subtract_from_temp_variable = { g_t = 60 } multiply_temp_variable = { g_t = 0.002 } add_to_temp_variable = { g_dsh = g_t } }
+	set_temp_variable = { g_dp = g_r } multiply_temp_variable = { g_dp = g_dsh } round_temp_variable = g_dp
+	set_temp_variable = { g_ppp = g_r } subtract_from_temp_variable = { g_ppp = g_dp }
+	set_variable = { KOR_NatAsm_JP_seats = g_jp } set_variable = { KOR_NatAsm_PP_seats = g_pp } set_variable = { KOR_NatAsm_DP_seats = g_dp }
+	set_variable = { KOR_NatAsm_PPP_seats = g_ppp } set_variable = { KOR_NatAsm_Ind_seats = 4 }
+	if = { limit = { has_variable = KOR_NatAsm_ORP_seats } set_variable = { KOR_NatAsm_ORP_seats = 0 } }
+	KOR_rerender_NatAsm = yes
+	TFRKPHN_sim_seats_calc = yes
+	set_variable = { TFRKPHN_sim_ge28_jp = g_jp }
+}
+"""
+
+GE_D = ('2028년 4월 12일 밤, 개표 방송 화면 오른쪽 위에 확보 의석이라는 낯선 칸이 생겼다. 방송사들은 정당별 의석 옆에 연정이 모을 수 있는 숫자를 따로 띄웠다. 정의당 [?TFRKPHN_sim_ge28_jp|0]석, 민주당 [?KOR_NatAsm_DP_seats|0]석, 국민의당 [?KOR_NatAsm_PP_seats|0]석, 국민의힘 [?KOR_NatAsm_PPP_seats|0]석.\n\n'
+        '[TFRKPHN_sim_ge28_dt]\n\n'
+        '정무수석실 칠판의 숫자는 그날 밤 세 번 지워졌다가 다시 적혔다. 새벽 네 시에 마지막으로 적힌 확보 의석은 [?TFRKPHN_sim_seats|0]석이었다.')
+GE_T = {
+ 'win': '과반이었다. 지선에서 이긴 곳마다 지역구가 따라왔고, 비례 의석은 선거제도가 바뀐 만큼 늘었다. 정의당 상황실에서는 아무도 의자 위로 올라가지 않았다. 다들 개헌안 조문부터 다시 펴 보았다. 이제 국회가 문을 막는 일은 없다. 남은 것은 국민투표였다.',
+ 'lose': '과반에 모자랐다. 정의당은 의석을 늘렸지만 연합이 모을 수 있는 숫자는 백오십 선 아래에서 멈췄다. 민주당 원내대표는 축하 전화 끝에 개헌은 다음 국회에서 다시 이야기하자고 했다. 심상정은 그 말을 듣고 한참 아무 말도 하지 않았다.',
+}
+def ge28():
+    p = R + 'common/scripted_effects/TFRKPHN_sim_le26_scripted_effects.txt'
+    s = open(p, encoding='utf-8').read()
+    if 'TFRKPHN_sim_ge28_run' not in s: s += GE
+    open(p, 'w', encoding='utf-8', newline='\n').write(s)
+    p = R + 'common/on_actions/TFRKPHN_sim_le26_on_actions.txt'
+    s = open(p, encoding='utf-8').read()
+    hook = ('\t\t\tif = { limit = { has_focus_tree = TFRKPHN_sim_tree date > 2028.4.11 NOT = { has_country_flag = TFRKPHN_sim_ge28_done } }\n'
+            '\t\t\t\tif = { limit = { NOT = { has_variable = TFRKPHN_sim_le26_base } } set_variable = { TFRKPHN_sim_le26_base = 0 } }\n'
+            '\t\t\t\tif = { limit = { NOT = { has_variable = TFRKPHN_sim_rift } } set_variable = { TFRKPHN_sim_rift = 20 } }\n'
+            '\t\t\t\tTFRKPHN_sim_ge28_run = yes\n\t\t\t\tcountry_event = { id = tfrkphn.7643 }\n\t\t\t}\n')
+    if 'TFRKPHN_sim_ge28_run' not in s:
+        s = s.replace('\t\t}\n\t}\n}\n', hook + '\t\t}\n\t}\n}\n')
+    open(p, 'w', encoding='utf-8', newline='\n').write(s)
+    p = R + 'events/TFRKPHN_sim_le26_events.txt'
+    s = open(p, encoding='utf-8').read()
+    if 'tfrkphn.7643' not in s:
+        s += ('country_event = {\n\tid = tfrkphn.7643\n\ttitle = tfrkphn.7643.t\n\tdesc = tfrkphn.7643.d\n\tpicture = GFX_TFRKPHN_ph_7113\n\tis_triggered_only = yes\n\tfire_only_once = yes\n'
+              '\toption = {\n\t\tname = tfrkphn.7643.a\n\t\ttrigger = { check_variable = { TFRKPHN_sim_seats > 150.5 } }\n\t\tadd_stability = 0.05 add_political_power = 100\n\t\tset_country_flag = TFRKPHN_sim_ge28_win\n\t}\n'
+              '\toption = {\n\t\tname = tfrkphn.7643.b\n\t\ttrigger = { check_variable = { TFRKPHN_sim_seats < 150.5 } }\n\t\tadd_stability = -0.03\n\t}\n}\n')
+    open(p, 'w', encoding='utf-8', newline='\n').write(s)
+    p = R + 'localisation/korean/TFRKPHN_sim_le26_l_korean.yml'
+    s = open(p, encoding='utf-8-sig').read()
+    if 'tfrkphn.7643' not in s:
+        s += (f' tfrkphn.7643.t:0 "4월 12일"\n tfrkphn.7643.d:0 "{esc(GE_D)}"\n tfrkphn.7643.a:0 "조문부터 다시 편다."\n tfrkphn.7643.b:0 "다음 국회를 기다린다."\n'
+              f' TFRKPHN_sim_ge28_win:0 "{esc(GE_T["win"])}"\n TFRKPHN_sim_ge28_lose:0 "{esc(GE_T["lose"])}"\n')
+    open(p, 'w', encoding='utf-8-sig', newline='\n').write(s)
+    p = R + 'common/scripted_localisation/TFRKPHN_sim_le26_scripted_loc.txt'
+    s = open(p, encoding='utf-8').read()
+    if 'TFRKPHN_sim_ge28_dt' not in s:
+        s += ('defined_text = {\n\tname = TFRKPHN_sim_ge28_dt\n\ttext = { trigger = { check_variable = { TFRKPHN_sim_seats > 150.5 } } localization_key = TFRKPHN_sim_ge28_win }\n'
+              '\ttext = { localization_key = TFRKPHN_sim_ge28_lose }\n}\n'
+              'defined_text = {\n\tname = TFRKPHN_sim_rift_state\n'
+              '\ttext = { trigger = { check_variable = { TFRKPHN_sim_rift > 84.5 } } localization_key = TFRKPHN_sim_rift_s4 }\n'
+              '\ttext = { trigger = { check_variable = { TFRKPHN_sim_rift > 59.5 } } localization_key = TFRKPHN_sim_rift_s3 }\n'
+              '\ttext = { trigger = { check_variable = { TFRKPHN_sim_rift > 39.5 } } localization_key = TFRKPHN_sim_rift_s2 }\n'
+              '\ttext = { localization_key = TFRKPHN_sim_rift_s1 }\n}\n')
+    open(p, 'w', encoding='utf-8', newline='\n').write(s)
+
+# 민중 지지도 탭 설명 맨 끝에 당내 불만 줄을 붙인다 (원래 글은 그대로, 가장 높은 z 파일을 덮음)
+def people_desc():
+    import glob, re
+    fs = sorted(glob.glob(R + 'localisation/korean/*.yml')) + sorted(glob.glob(R + 'localisation/korean/replace/*.yml'), key=lambda x: (len(os.path.basename(x).split('_')[0]), os.path.basename(x)))
+    out = 'zzzzzzzzzzzzzzzzzz_TFRKPHN_sim_le26_l_korean.yml'
+    v = None
+    for f in fs:
+        if f.endswith(out): continue
+        m = re.search(r'^ TFRKPHN_sim_people_category_desc:\d? "(.*)"\s*$', open(f, encoding='utf-8-sig', errors='ignore').read(), re.M)
+        if m: v = m.group(1)
+    v += ('\\n\\n§Y정의당 당내 불만§! [?TFRKPHN_sim_rift|0] / 100  [TFRKPHN_sim_rift_state]\\n'
+          '§g지선과 총선 성적, 개혁의 속도로 움직입니다. 60을 넘으면 책임론, 85를 넘으면 탈당이 나옵니다. 개혁이 하나 통과할 때마다 3 줄어듭니다.§!')
+    open(R + 'localisation/korean/replace/' + out, 'w', encoding='utf-8-sig', newline='\n').write(
+        'l_korean:\n # [안내] tools/sim_le26/build.py 가 만든다. 민중 지지도 탭 설명 끝에 당내 불만 줄.\n'
+        f' TFRKPHN_sim_people_category_desc:0 "{v}"\n'
+        ' TFRKPHN_sim_rift_s1:0 "§G잠잠§!"\n TFRKPHN_sim_rift_s2:0 "§Y술렁임§!"\n TFRKPHN_sim_rift_s3:0 "§O책임론§!"\n TFRKPHN_sim_rift_s4:0 "§R분열 직전§!"\n')
+
 if __name__ == '__main__':
-    effects(); on_actions(); events(); rf_hook(); print('ok')
+    effects(); on_actions(); events(); rf_hook(); ge28(); people_desc(); print('ok')

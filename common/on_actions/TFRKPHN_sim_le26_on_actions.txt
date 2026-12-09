@@ -19,6 +19,12 @@ on_actions = {
 					country_event = { id = tfrkphn.7642 days = 5 }
 				}
 			}
+			if = { limit = { has_focus_tree = TFRKPHN_sim_tree date > 2028.4.11 NOT = { has_country_flag = TFRKPHN_sim_ge28_done } }
+				if = { limit = { NOT = { has_variable = TFRKPHN_sim_le26_base } } set_variable = { TFRKPHN_sim_le26_base = 0 } }
+				if = { limit = { NOT = { has_variable = TFRKPHN_sim_rift } } set_variable = { TFRKPHN_sim_rift = 20 } }
+				TFRKPHN_sim_ge28_run = yes
+				country_event = { id = tfrkphn.7643 }
+			}
 		}
 	}
 }
