@@ -116,7 +116,7 @@ country_event = {
 		add_stability = -0.10
 		custom_effect_tooltip = TFRKPHN_kjt_hold_path_tt
 		set_country_flag = TFRKPHN_kjt_hold_path
-		if = { limit = { has_variable = TFRKPHN_kp_real check_variable = { TFRKPHN_kp_real < 40 } } set_country_flag = TFRKPHN_kjt_puppet_path }	# end4 식물 대통령 길
+		if = { limit = { has_variable = TFRKPHN_kp_real check_variable = { TFRKPHN_kp_real < 35 } } set_country_flag = TFRKPHN_kjt_puppet_path }	# end4 식물 대통령 길
 		mark_focus_tree_layout_dirty = yes
 	}
 	option = {

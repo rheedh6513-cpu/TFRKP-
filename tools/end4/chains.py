@@ -2,7 +2,7 @@
 # [안내] 「식물 대통령」과 「야인」에 전용 중점 줄기 (사용자 2026-12-09 20시 "1번").
 #  전에는 두 엔딩이 「겨울」, 「네 번째 압승」 줄기 첫 칸에서 나오고 뒤 여섯 칸이 원래 이야기대로 이어져 어긋났다.
 #  이제 갈림길에서 미리 길을 정한다.
-#    「백사십 퍼센트」(7180)에서 버팀을 고를 때 실제 민심이 40 아래면 TFRKPHN_kjt_puppet_path
+#    「백사십 퍼센트」(7180)에서 버팀을 고를 때 실제 민심이 35 아래면 (광장 덕에만 버틸 때. 2026-12-09 20시 33분 40에서 낮춤) TFRKPHN_kjt_puppet_path
 #    대통령제 국민투표(7291)에서 버팀이고 광장 열기가 60 이상이면 TFRKPHN_kmu_yain_path
 #  그 길에서는 원래 줄기(eh, kh)가 숨고 세 칸짜리 전용 줄기가 열린다.
 #    김진태: pp0 「열흘의 값」(7690) -> pp1 「법제처의 쪽지」(7691) -> pp2 「식물 대통령」(7678, 7일 뒤 7685 「장막 뒤」)
@@ -80,7 +80,7 @@ def patch(rd, wr):
     a = '\t\tset_country_flag = TFRKPHN_kjt_hold_path\n'
     if 'TFRKPHN_kjt_puppet_path' not in s:
         assert s.count(a) == 1
-        s = s.replace(a, a + '\t\tif = { limit = { has_variable = TFRKPHN_kp_real check_variable = { TFRKPHN_kp_real < 40 } } set_country_flag = TFRKPHN_kjt_puppet_path }\t# end4 식물 대통령 길\n')
+        s = s.replace(a, a + '\t\tif = { limit = { has_variable = TFRKPHN_kp_real check_variable = { TFRKPHN_kp_real < 35 } } set_country_flag = TFRKPHN_kjt_puppet_path }\t# end4 식물 대통령 길\n')
         wr(p, s)
     p = 'events/TFRKPHN_kmu_events.txt'; s = rd(p)
     a = '\t\t\telse = { set_country_flag = TFRKPHN_kmu_fall_path }\n'
