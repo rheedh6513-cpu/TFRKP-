@@ -7,7 +7,7 @@ from PIL import Image, ImageFilter
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + '/'
 CROP = {'7163': (0, 50, 800), '7115': (0, 178, 2555), '7245': (0, 70, 500), '7241': (0, 270, 1200), '7253': (0, 30, 683)}
 # 흐리게 할 곳 (원본 좌표 x0, y0, x1, y1): 실제 상호가 보이는 간판 등
-BLUR = {'7241': [(450, 365, 805, 430)]}
+BLUR = {}  # 7241 간판은 사용자 지시로 그대로 둔다 (2026-12-09 14시 20분 "간판 그대로둬")
 srcs = sorted(glob.glob(R + 'tools/sk_pics/src/*.*'))
 made = []
 for s in srcs:
