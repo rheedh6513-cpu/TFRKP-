@@ -76,7 +76,7 @@ def build():
             'none': 'NOT = { has_country_flag = TFRKPHN_woo_h_truth } NOT = { has_country_flag = TFRKPHN_woo_h_forget }'}
     ev = HDR + 'add_namespace = tfrkphn\ncountry_event = {\n\tid = tfrkphn.7737\n\ttitle = tfrkphn.7737.t\n'
     for k in D: ev += f'\tdesc = {{ trigger = {{ {trig[k]} }} text = tfrkphn.7737.d_{k} }}\n'
-    ev += '\tpicture = GFX_TFRKPHN_ph_7051\n\tis_triggered_only = yes\n'
+    ev += '\tpicture = GFX_TFRKPHN_hp_7737\n\tis_triggered_only = yes\n'
     for k, (d, opt, eff, hid, tt) in D.items():
         assert len(d) >= 450, (k, len(d))
         ev += (f'\toption = {{\n\t\tname = tfrkphn.7737.{k}\n\t\ttrigger = {{ {trig[k]} }}\n\t\t{eff}\n'
