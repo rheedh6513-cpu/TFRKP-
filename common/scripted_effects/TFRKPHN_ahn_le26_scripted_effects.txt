@@ -1,0 +1,76 @@
+# [안내] 안철수 루트 2026 지선과 2028 총선. tools/ahn_le26/build.py 가 만든다.
+TFRKPHN_ahn_le26_grade = {
+	if = { limit = { check_variable = { TFRKPHN_jt_wa > 8.5 } } set_variable = { TFRKPHN_ahn_le26_g = 4 } }
+	else_if = { limit = { check_variable = { TFRKPHN_jt_wa > 5.5 } } set_variable = { TFRKPHN_ahn_le26_g = 3 } }
+	else_if = { limit = { check_variable = { TFRKPHN_jt_wa > 2.5 } } set_variable = { TFRKPHN_ahn_le26_g = 2 } }
+	else = { set_variable = { TFRKPHN_ahn_le26_g = 1 } }
+	set_variable = { TFRKPHN_ahn_le26_base = TFRKPHN_jt_wa }
+}
+TFRKPHN_ahn_le26_apply = {
+	if = { limit = { NOT = { has_variable = TFRKPHN_ahn_rift } } set_variable = { TFRKPHN_ahn_rift = 20 } }
+	if = { limit = { NOT = { has_variable = KOR_NatAsm_PP_seats } } set_variable = { KOR_NatAsm_PP_seats = 0 } }
+	if = { limit = { check_variable = { TFRKPHN_ahn_le26_g = 4 } }
+		add_to_variable = { KOR_NatAsm_PP_seats = 4 } add_to_variable = { KOR_NatAsm_DP_seats = 0 } add_to_variable = { KOR_NatAsm_PPP_seats = 1 }
+		add_to_variable = { KOR_NatAsm_PPP_seats = -3 } add_to_variable = { KOR_NatAsm_DP_seats = -2 }
+		add_to_variable = { TFRKPHN_ahn_rift = -15 }
+		if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v3 = -6 } if = { limit = { NOT = { has_country_flag = TFRKPHN_ahn_coal_ended } NOT = { has_country_flag = TFRKPHN_ahn_jp_left } } add_to_variable = { TFRKPHN_ahn_net = 8 } } }
+	}
+	if = { limit = { check_variable = { TFRKPHN_ahn_le26_g = 3 } }
+		add_to_variable = { KOR_NatAsm_PP_seats = 2 } add_to_variable = { KOR_NatAsm_DP_seats = 0 } add_to_variable = { KOR_NatAsm_PPP_seats = 3 }
+		add_to_variable = { KOR_NatAsm_PPP_seats = -3 } add_to_variable = { KOR_NatAsm_DP_seats = -2 }
+		add_to_variable = { TFRKPHN_ahn_rift = -5 }
+		if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v3 = -3 } if = { limit = { NOT = { has_country_flag = TFRKPHN_ahn_coal_ended } NOT = { has_country_flag = TFRKPHN_ahn_jp_left } } add_to_variable = { TFRKPHN_ahn_net = 4 } } }
+	}
+	if = { limit = { check_variable = { TFRKPHN_ahn_le26_g = 2 } }
+		add_to_variable = { KOR_NatAsm_PP_seats = 1 } add_to_variable = { KOR_NatAsm_DP_seats = 1 } add_to_variable = { KOR_NatAsm_PPP_seats = 3 }
+		add_to_variable = { KOR_NatAsm_PPP_seats = -3 } add_to_variable = { KOR_NatAsm_DP_seats = -2 }
+		add_to_variable = { TFRKPHN_ahn_rift = 15 }
+		if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v3 = 3 } if = { limit = { NOT = { has_country_flag = TFRKPHN_ahn_coal_ended } NOT = { has_country_flag = TFRKPHN_ahn_jp_left } } add_to_variable = { TFRKPHN_ahn_net = -4 } } }
+	}
+	if = { limit = { check_variable = { TFRKPHN_ahn_le26_g = 1 } }
+		add_to_variable = { KOR_NatAsm_PP_seats = 0 } add_to_variable = { KOR_NatAsm_DP_seats = 2 } add_to_variable = { KOR_NatAsm_PPP_seats = 3 }
+		add_to_variable = { KOR_NatAsm_PPP_seats = -3 } add_to_variable = { KOR_NatAsm_DP_seats = -2 }
+		add_to_variable = { TFRKPHN_ahn_rift = 35 }
+		if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v3 = 8 } if = { limit = { NOT = { has_country_flag = TFRKPHN_ahn_coal_ended } NOT = { has_country_flag = TFRKPHN_ahn_jp_left } } add_to_variable = { TFRKPHN_ahn_net = -12 } } }
+	}
+	clamp_variable = { var = KOR_NatAsm_PPP_seats min = 0 max = 300 } clamp_variable = { var = KOR_NatAsm_DP_seats min = 0 max = 300 }
+	clamp_variable = { var = TFRKPHN_ahn_rift min = 0 max = 100 } if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } clamp_variable = { var = TFRKPHN_ahn_net min = 0 max = 100 } clamp_variable = { var = TFRKPHN_ahn_v3 min = 0 max = 100 } TFRKPHN_ahn_sec_refresh = yes }
+	KOR_rerender_NatAsm = yes
+}
+TFRKPHN_ahn_ge28_run = {
+	set_temp_variable = { ahn_s = TFRKPHN_ahn_v1 }
+	add_to_temp_variable = { ahn_s = TFRKPHN_ahn_v2 }
+	add_to_temp_variable = { ahn_s = TFRKPHN_ahn_v3 }
+	divide_temp_variable = { ahn_s = 3 }
+	multiply_temp_variable = { ahn_s = -1 }
+	add_to_temp_variable = { ahn_s = 100 }
+	if = { limit = { has_stability > 0.6 } add_to_temp_variable = { ahn_s = 15 } }
+	else_if = { limit = { has_stability > 0.45 } add_to_temp_variable = { ahn_s = 8 } }
+	if = { limit = { has_country_flag = TFRKPHN_ahn_line_coal } set_temp_variable = { ahn_n = TFRKPHN_ahn_net } divide_temp_variable = { ahn_n = 4 } add_to_temp_variable = { ahn_s = ahn_n } }
+	if = { limit = { has_country_flag = TFRKPHN_ahn_line_unity } add_to_temp_variable = { ahn_s = 12 } }
+	if = { limit = { has_country_flag = TFRKPHN_ahn_amend_bill } add_to_temp_variable = { ahn_s = 5 } }
+	if = { limit = { has_country_flag = TFRKPHN_ahn_g5 } add_to_temp_variable = { ahn_s = 5 } }
+	set_variable = { TFRKPHN_ahn_ge28 = ahn_s }
+	set_temp_variable = { g_pp = ahn_s } multiply_temp_variable = { g_pp = 0.6 } subtract_from_temp_variable = { g_pp = 17 }
+	if = { limit = { has_variable = TFRKPHN_ahn_le26_base } set_temp_variable = { g_t = TFRKPHN_ahn_le26_base } multiply_temp_variable = { g_t = 0.5 } add_to_temp_variable = { g_pp = g_t } }
+	if = { limit = { check_variable = { TFRKPHN_ahn_rift > 40 } } set_temp_variable = { g_t = TFRKPHN_ahn_rift } subtract_from_temp_variable = { g_t = 40 } multiply_temp_variable = { g_t = 0.2 } subtract_from_temp_variable = { g_pp = g_t } }
+	if = { limit = { has_country_flag = TFRKPHN_ahn_split } subtract_from_temp_variable = { g_pp = 6 } }
+	set_temp_variable = { g_ptn = 0 }
+	if = { limit = { has_country_flag = TFRKPHN_ahn_big }
+		multiply_temp_variable = { g_pp = 1.3 } clamp_temp_variable = { var = g_pp min = 3 max = 90 }
+		set_temp_variable = { g_ptn = g_pp } multiply_temp_variable = { g_ptn = 0.1 } clamp_temp_variable = { var = g_ptn min = 3 max = 10 } round_temp_variable = g_ptn
+	}
+	else = { clamp_temp_variable = { var = g_pp min = 3 max = 70 } }
+	round_temp_variable = g_pp
+	set_temp_variable = { g_r = 296 } subtract_from_temp_variable = { g_r = g_pp } subtract_from_temp_variable = { g_r = g_ptn }
+	set_temp_variable = { g_dp = g_r } multiply_temp_variable = { g_dp = 0.56 } round_temp_variable = g_dp
+	set_temp_variable = { g_ppp = g_r } subtract_from_temp_variable = { g_ppp = g_dp }
+	set_variable = { KOR_NatAsm_PP_seats = g_pp } set_variable = { KOR_NatAsm_DP_seats = g_dp } set_variable = { KOR_NatAsm_PPP_seats = g_ppp }
+	set_variable = { KOR_NatAsm_Ind_seats = 4 } add_to_variable = { KOR_NatAsm_Ind_seats = g_ptn }
+	if = { limit = { has_variable = KOR_NatAsm_JP_seats } set_variable = { KOR_NatAsm_JP_seats = 0 } }
+	if = { limit = { has_variable = KOR_NatAsm_ORP_seats } set_variable = { KOR_NatAsm_ORP_seats = 0 } }
+	set_variable = { TFRKPHN_ahn_ge28_pp = g_pp } set_variable = { TFRKPHN_ahn_ge28_ptn = g_ptn }
+	KOR_rerender_NatAsm = yes
+	if = { limit = { check_variable = { g_dp < 150.5 } check_variable = { g_ppp < 150.5 } } set_country_flag = TFRKPHN_ahn_ge28_win country_event = { id = tfrkphn.7572 days = 1 } }
+	else = { country_event = { id = tfrkphn.7577 days = 1 } }
+}

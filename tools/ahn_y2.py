@@ -354,7 +354,7 @@ def events():
 		name = tfrkphn.7576.a
 		custom_effect_tooltip = tfrkphn.7576.a_tt
 		hidden_effect = {{
-			if = {{ limit = {{ has_country_flag = TFRKPHN_ahn_ge28_win has_country_flag = TFRKPHN_ahn_line_coal }} country_event = {{ id = tfrkphn.7573 days = 30 }} }}
+			if = {{ limit = {{ has_country_flag = TFRKPHN_ahn_ge28_win has_country_flag = TFRKPHN_ahn_line_coal NOT = {{ has_country_flag = TFRKPHN_ahn_big }} }} country_event = {{ id = tfrkphn.7573 days = 30 }} }}
 			else_if = {{ limit = {{ has_country_flag = TFRKPHN_ahn_ge28_win }} country_event = {{ id = tfrkphn.7574 days = 30 }} }}
 			else = {{ country_event = {{ id = tfrkphn.7575 days = 30 }} }}
 		}}
@@ -405,24 +405,7 @@ def fz(id_, x, y, pre, avail, reward, mutex=None, icon='GFX_goal_generic_politic
 F = 'focus = TFRKPHN_ahn_cheol_soo_'
 yr = lambda n: f'check_variable = {{ {V}year > {n - 0.5} }}'
 COAL = 'has_country_flag = TFRKPHN_ahn_line_coal'; UNITY = 'has_country_flag = TFRKPHN_ahn_line_unity'
-ELECT = f'''custom_effect_tooltip = TFRKPHN_ahn_f1_tt
-hidden_effect = {{
-	set_temp_variable = {{ ahn_s = {V}v1 }}
-	add_to_temp_variable = {{ ahn_s = {V}v2 }}
-	add_to_temp_variable = {{ ahn_s = {V}v3 }}
-	divide_temp_variable = {{ ahn_s = 3 }}
-	multiply_temp_variable = {{ ahn_s = -1 }}
-	add_to_temp_variable = {{ ahn_s = 100 }}
-	if = {{ limit = {{ has_stability > 0.6 }} add_to_temp_variable = {{ ahn_s = 15 }} }}
-	else_if = {{ limit = {{ has_stability > 0.45 }} add_to_temp_variable = {{ ahn_s = 8 }} }}
-	if = {{ limit = {{ {COAL} }} set_temp_variable = {{ ahn_n = {V}net }} divide_temp_variable = {{ ahn_n = 4 }} add_to_temp_variable = {{ ahn_s = ahn_n }} }}
-	if = {{ limit = {{ {UNITY} }} add_to_temp_variable = {{ ahn_s = 12 }} }}
-	if = {{ limit = {{ has_country_flag = TFRKPHN_ahn_amend_bill }} add_to_temp_variable = {{ ahn_s = 5 }} }}
-	if = {{ limit = {{ has_country_flag = TFRKPHN_ahn_g5 }} add_to_temp_variable = {{ ahn_s = 5 }} }}
-	set_variable = {{ {V}ge28 = ahn_s }}
-	if = {{ limit = {{ check_variable = {{ ahn_s > 74.5 }} }} set_country_flag = TFRKPHN_ahn_ge28_win country_event = {{ id = tfrkphn.7572 days = 1 }} }}
-	else = {{ country_event = {{ id = tfrkphn.7577 days = 1 }} }}
-}}'''
+ELECT = 'custom_effect_tooltip = TFRKPHN_ahn_f1_tt\nhidden_effect = { TFRKPHN_ahn_ge28_run = yes }\t# 계산은 tools/ahn_le26/build.py'
 FOCUS = (
     fz('c2', 0, 2, [F + 'y1a'], f'{COAL} {yr(2)}', 'add_political_power = 25\ncountry_event = { id = tfrkphn.7565 days = 1 }') +
     fz('c3', 0, 3, [F + 'c2'], f'{COAL} {yr(3)}', 'country_event = { id = tfrkphn.7568 days = 1 }', icon='GFX_goal_generic_political_reform') +

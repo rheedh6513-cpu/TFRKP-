@@ -292,23 +292,7 @@ focus_tree = {
 		ai_will_do = { factor = 1 }	# ahn_y2
 		completion_reward = {	# ahn_y2
 			custom_effect_tooltip = TFRKPHN_ahn_f1_tt	# ahn_y2
-			hidden_effect = {	# ahn_y2
-				set_temp_variable = { ahn_s = TFRKPHN_ahn_v1 }	# ahn_y2
-				add_to_temp_variable = { ahn_s = TFRKPHN_ahn_v2 }	# ahn_y2
-				add_to_temp_variable = { ahn_s = TFRKPHN_ahn_v3 }	# ahn_y2
-				divide_temp_variable = { ahn_s = 3 }	# ahn_y2
-				multiply_temp_variable = { ahn_s = -1 }	# ahn_y2
-				add_to_temp_variable = { ahn_s = 100 }	# ahn_y2
-				if = { limit = { has_stability > 0.6 } add_to_temp_variable = { ahn_s = 15 } }	# ahn_y2
-				else_if = { limit = { has_stability > 0.45 } add_to_temp_variable = { ahn_s = 8 } }	# ahn_y2
-				if = { limit = { has_country_flag = TFRKPHN_ahn_line_coal } set_temp_variable = { ahn_n = TFRKPHN_ahn_net } divide_temp_variable = { ahn_n = 4 } add_to_temp_variable = { ahn_s = ahn_n } }	# ahn_y2
-				if = { limit = { has_country_flag = TFRKPHN_ahn_line_unity } add_to_temp_variable = { ahn_s = 12 } }	# ahn_y2
-				if = { limit = { has_country_flag = TFRKPHN_ahn_amend_bill } add_to_temp_variable = { ahn_s = 5 } }	# ahn_y2
-				if = { limit = { has_country_flag = TFRKPHN_ahn_g5 } add_to_temp_variable = { ahn_s = 5 } }	# ahn_y2
-				set_variable = { TFRKPHN_ahn_ge28 = ahn_s }	# ahn_y2
-				if = { limit = { check_variable = { ahn_s > 74.5 } } set_country_flag = TFRKPHN_ahn_ge28_win country_event = { id = tfrkphn.7572 days = 1 } }	# ahn_y2
-				else = { country_event = { id = tfrkphn.7577 days = 1 } }	# ahn_y2
-			}	# ahn_y2
+			hidden_effect = { TFRKPHN_ahn_ge28_run = yes }	# 계산은 tools/ahn_le26/build.py	# ahn_y2
 		}	# ahn_y2
 	}	# ahn_y2
 	focus = {	# ahn_y2

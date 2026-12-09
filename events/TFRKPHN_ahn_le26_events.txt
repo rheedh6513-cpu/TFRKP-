@@ -1,0 +1,77 @@
+# [안내] 안철수 루트 2026 지선과 2028 총선. tools/ahn_le26/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7645
+	title = tfrkphn.7645.t
+	desc = tfrkphn.7645.d
+	picture = GFX_TFRKPHN_ph_7113
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7645.a
+		if = { limit = { check_variable = { TFRKPHN_ahn_le26_g = 4 } } add_stability = 0.05 custom_effect_tooltip = TFRKPHN_ahn_le26_tt4 }
+		if = { limit = { check_variable = { TFRKPHN_ahn_le26_g = 3 } } add_stability = 0.02 custom_effect_tooltip = TFRKPHN_ahn_le26_tt3 }
+		if = { limit = { check_variable = { TFRKPHN_ahn_le26_g = 2 } } add_stability = -0.02 custom_effect_tooltip = TFRKPHN_ahn_le26_tt2 }
+		if = { limit = { check_variable = { TFRKPHN_ahn_le26_g = 1 } } add_stability = -0.05 custom_effect_tooltip = TFRKPHN_ahn_le26_tt1 }
+		custom_effect_tooltip = TFRKPHN_ahn_le26_base_tt
+		hidden_effect = { TFRKPHN_ahn_le26_apply = yes }
+	}
+}
+country_event = {
+	id = tfrkphn.7646
+	title = tfrkphn.7646.t
+	desc = tfrkphn.7646.d
+	picture = GFX_TFRKPHN_ph_7105
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7646.a
+		add_political_power = -30
+		custom_effect_tooltip = tfrkphn.7646.a_tt
+		hidden_effect = { if = { limit = { NOT = { has_variable = TFRKPHN_ahn_rift } } set_variable = { TFRKPHN_ahn_rift = 20 } } add_to_variable = { TFRKPHN_ahn_rift = -25 } if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v3 = 4 } } clamp_variable = { var = TFRKPHN_ahn_rift min = 0 max = 100 } if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } clamp_variable = { var = TFRKPHN_ahn_net min = 0 max = 100 } clamp_variable = { var = TFRKPHN_ahn_v3 min = 0 max = 100 } TFRKPHN_ahn_sec_refresh = yes } }
+	}
+	option = {
+		name = tfrkphn.7646.b
+		add_stability = -0.03 add_political_power = -50
+		custom_effect_tooltip = tfrkphn.7646.b_tt
+		hidden_effect = { if = { limit = { NOT = { has_variable = TFRKPHN_ahn_rift } } set_variable = { TFRKPHN_ahn_rift = 20 } } add_to_variable = { TFRKPHN_ahn_rift = -30 }  clamp_variable = { var = TFRKPHN_ahn_rift min = 0 max = 100 } if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } clamp_variable = { var = TFRKPHN_ahn_net min = 0 max = 100 } clamp_variable = { var = TFRKPHN_ahn_v3 min = 0 max = 100 } TFRKPHN_ahn_sec_refresh = yes } }
+	}
+	option = {
+		name = tfrkphn.7646.c
+		add_political_power = 25
+		custom_effect_tooltip = tfrkphn.7646.c_tt
+		hidden_effect = { if = { limit = { NOT = { has_variable = TFRKPHN_ahn_rift } } set_variable = { TFRKPHN_ahn_rift = 20 } } add_to_variable = { TFRKPHN_ahn_rift = 10 }  clamp_variable = { var = TFRKPHN_ahn_rift min = 0 max = 100 } if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } clamp_variable = { var = TFRKPHN_ahn_net min = 0 max = 100 } clamp_variable = { var = TFRKPHN_ahn_v3 min = 0 max = 100 } TFRKPHN_ahn_sec_refresh = yes } }
+	}
+}
+country_event = {
+	id = tfrkphn.7647
+	title = tfrkphn.7647.t
+	desc = tfrkphn.7647.d
+	picture = GFX_TFRKPHN_sk_7253
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7647.a
+		add_stability = -0.03
+		custom_effect_tooltip = tfrkphn.7647.a_tt
+		hidden_effect = { if = { limit = { NOT = { has_variable = TFRKPHN_ahn_rift } } set_variable = { TFRKPHN_ahn_rift = 20 } } add_to_variable = { TFRKPHN_ahn_rift = 0 } set_variable = { TFRKPHN_ahn_rift = 50 } clamp_variable = { var = TFRKPHN_ahn_rift min = 0 max = 100 } if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } clamp_variable = { var = TFRKPHN_ahn_net min = 0 max = 100 } clamp_variable = { var = TFRKPHN_ahn_v3 min = 0 max = 100 } TFRKPHN_ahn_sec_refresh = yes } }
+	}
+}
+country_event = {
+	id = tfrkphn.7648
+	title = tfrkphn.7648.t
+	desc = tfrkphn.7648.d
+	picture = GFX_TFRKPHN_sk_7152
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7648.a
+		custom_effect_tooltip = tfrkphn.7648.a_tt
+		hidden_effect = { if = { limit = { NOT = { has_variable = TFRKPHN_ahn_rift } } set_variable = { TFRKPHN_ahn_rift = 20 } } add_to_variable = { TFRKPHN_ahn_rift = 0 }  clamp_variable = { var = TFRKPHN_ahn_rift min = 0 max = 100 } if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } clamp_variable = { var = TFRKPHN_ahn_net min = 0 max = 100 } clamp_variable = { var = TFRKPHN_ahn_v3 min = 0 max = 100 } TFRKPHN_ahn_sec_refresh = yes } }
+	}
+	option = {
+		name = tfrkphn.7648.b
+		custom_effect_tooltip = tfrkphn.7648.b_tt
+		hidden_effect = { if = { limit = { NOT = { has_variable = TFRKPHN_ahn_rift } } set_variable = { TFRKPHN_ahn_rift = 20 } } add_to_variable = { TFRKPHN_ahn_rift = 25 } set_country_flag = TFRKPHN_ahn_big set_country_flag = TFRKPHN_ahn_coal_ended if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } set_variable = { TFRKPHN_ahn_net = 0 } } clamp_variable = { var = TFRKPHN_ahn_rift min = 0 max = 100 } if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } clamp_variable = { var = TFRKPHN_ahn_net min = 0 max = 100 } clamp_variable = { var = TFRKPHN_ahn_v3 min = 0 max = 100 } TFRKPHN_ahn_sec_refresh = yes } }
+	}
+}
