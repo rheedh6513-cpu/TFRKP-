@@ -1,0 +1,48 @@
+# [안내] 본편 인물 등장 사건. tools/kp_cameo/build.py 가 만든다.
+on_actions = {
+	on_weekly_KOR = {
+		effect = {
+			if = { limit = { has_focus_tree = TFRKPHN_woo_tree } add_to_variable = { TFRKPHN_kpc_w_woo = 1 } }
+			if = { limit = { has_country_flag = TFRKPHN_snd_formed NOT = { has_focus_tree = TFRKPHN_woo_tree } } add_to_variable = { TFRKPHN_kpc_w_snd = 1 } }
+			if = { limit = { has_focus_tree = TFRKPHN_kbg_tree } add_to_variable = { TFRKPHN_kpc_w_kbg = 1 } }
+			if = { limit = { has_focus_tree = TFRKPHN_kdy_tree } add_to_variable = { TFRKPHN_kpc_w_kdy = 1 } }
+			if = { limit = { has_focus_tree = TFRKPHN_kms_tree } add_to_variable = { TFRKPHN_kpc_w_kms = 1 } }
+			if = { limit = { has_focus_tree = TFRKPHN_woo_tree check_variable = { TFRKPHN_kpc_w_woo > 2.5 }  NOT = { has_country_flag = TFRKPHN_kpc_7600 } }
+				set_country_flag = TFRKPHN_kpc_7600
+				country_event = { id = tfrkphn.7600 days = 1 }
+			}
+			if = { limit = { has_focus_tree = TFRKPHN_woo_tree check_variable = { TFRKPHN_kpc_w_woo > 19.5 }  NOT = { has_country_flag = TFRKPHN_kpc_7601 } }
+				set_country_flag = TFRKPHN_kpc_7601
+				country_event = { id = tfrkphn.7601 days = 1 }
+			}
+			if = { limit = { has_focus_tree = TFRKPHN_kbg_tree check_variable = { TFRKPHN_kpc_w_kbg > 29.5 }  NOT = { has_country_flag = TFRKPHN_kpc_7602 } }
+				set_country_flag = TFRKPHN_kpc_7602
+				country_event = { id = tfrkphn.7602 days = 1 }
+			}
+			if = { limit = { has_country_flag = TFRKPHN_snd_formed NOT = { has_focus_tree = TFRKPHN_woo_tree } check_variable = { TFRKPHN_kpc_w_snd > 3.5 }  NOT = { has_country_flag = TFRKPHN_kpc_7603 } }
+				set_country_flag = TFRKPHN_kpc_7603
+				country_event = { id = tfrkphn.7603 days = 1 }
+			}
+			if = { limit = { has_focus_tree = TFRKPHN_kdy_tree check_variable = { TFRKPHN_kpc_w_kdy > 59.5 }  NOT = { has_country_flag = TFRKPHN_kpc_7604 } }
+				set_country_flag = TFRKPHN_kpc_7604
+				country_event = { id = tfrkphn.7604 days = 1 }
+			}
+			if = { limit = { has_focus_tree = TFRKPHN_kms_tree check_variable = { TFRKPHN_kpc_w_kms > 79.5 }  NOT = { has_country_flag = TFRKPHN_kpc_7605 } }
+				set_country_flag = TFRKPHN_kpc_7605
+				country_event = { id = tfrkphn.7605 days = 1 }
+			}
+			if = { limit = { has_focus_tree = TFRKPHN_kdy_tree check_variable = { TFRKPHN_kpc_w_kdy > 19.5 }  NOT = { has_country_flag = TFRKPHN_kpc_7606 } }
+				set_country_flag = TFRKPHN_kpc_7606
+				country_event = { id = tfrkphn.7606 days = 1 }
+			}
+			if = { limit = { has_focus_tree = TFRKPHN_kdy_tree check_variable = { TFRKPHN_kpc_w_kdy > 79.5 } has_country_flag = TFRKPHN_kpc_7606 NOT = { has_country_flag = TFRKPHN_kpc_7607 } }
+				set_country_flag = TFRKPHN_kpc_7607
+				country_event = { id = tfrkphn.7607 days = 1 }
+			}
+			if = { limit = { has_focus_tree = TFRKPHN_kdy_tree check_variable = { TFRKPHN_kpc_w_kdy > -0.5 } has_country_flag = TFRKPHN_kpc_7607 has_completed_focus = TFRKPHN_kdy_t_04 NOT = { has_country_flag = TFRKPHN_kpc_7608 } }
+				set_country_flag = TFRKPHN_kpc_7608
+				country_event = { id = tfrkphn.7608 days = 1 }
+			}
+		}
+	}
+}

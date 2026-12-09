@@ -1,0 +1,110 @@
+# [안내] 본편 인물 등장 사건. tools/kp_cameo/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7600
+	title = tfrkphn.7600.t
+	desc = tfrkphn.7600.d
+	picture = GFX_TFRKPHN_sk_7253
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7600.a
+		add_stability = 0.01
+	}
+}
+country_event = {
+	id = tfrkphn.7601
+	title = tfrkphn.7601.t
+	desc = tfrkphn.7601.d
+	picture = GFX_TFRKPHN_ph_7160
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7601.a
+		add_political_power = 25
+	}
+}
+country_event = {
+	id = tfrkphn.7602
+	title = tfrkphn.7602.t
+	desc = tfrkphn.7602.d
+	picture = GFX_TFRKPHN_ph_7233
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7602.a
+		add_political_power = 25
+	}
+}
+country_event = {
+	id = tfrkphn.7603
+	title = tfrkphn.7603.t
+	desc = tfrkphn.7603.d
+	picture = GFX_TFRKPHN_snd_flag
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7603.a
+		add_stability = 0.01
+	}
+}
+country_event = {
+	id = tfrkphn.7604
+	title = tfrkphn.7604.t
+	desc = tfrkphn.7604.d
+	picture = GFX_TFRKPHN_sk_7097
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7604.a
+		add_political_power = 25
+	}
+}
+country_event = {
+	id = tfrkphn.7605
+	title = tfrkphn.7605.t
+	desc = tfrkphn.7605.d
+	picture = GFX_TFRKPHN_ph_7151
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7605.a
+		add_to_variable = { TFRKPHN_kms_votes = 3 } custom_effect_tooltip = TFRKPHN_kpc_kms_votes_tt
+	}
+}
+country_event = {
+	id = tfrkphn.7606
+	title = tfrkphn.7606.t
+	desc = tfrkphn.7606.d
+	picture = GFX_TFRKPHN_ph_7116
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7606.a
+		add_stability = 0.01
+	}
+}
+country_event = {
+	id = tfrkphn.7607
+	title = tfrkphn.7607.t
+	desc = tfrkphn.7607.d
+	picture = GFX_TFRKPHN_ph_7112
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7607.a
+		add_stability = 0.02
+	}
+}
+country_event = {
+	id = tfrkphn.7608
+	title = tfrkphn.7608.t
+	desc = tfrkphn.7608.d
+	picture = GFX_TFRKPHN_ph_7145
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7608.a
+		add_political_power = 50
+	}
+}
