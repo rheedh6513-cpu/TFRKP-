@@ -1,0 +1,128 @@
+# [안내] 김문수 쪽 거울 인물(바웬사, 베리샤)과 최악의 엔딩 둘. tools/kmu_mirror/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7694
+	title = tfrkphn.7694.t
+	desc = tfrkphn.7694.d
+	picture = GFX_TFRKPHN_ph_7287
+	is_triggered_only = yes
+	trigger = { has_country_flag = TFRKPHN_kmu_pres NOT = { has_country_flag = TFRKPHN_cho2_end } }
+	option = {
+		name = tfrkphn.7694.a
+		custom_effect_tooltip = tfrkphn.7694.a_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_kv_labor = 6 } clamp_variable = { var = TFRKPHN_kv_labor min = 0 max = 100 } if = { limit = { has_variable = TFRKPHN_cr } add_to_variable = { TFRKPHN_cr = 3 } clamp_variable = { var = TFRKPHN_cr min = 0 max = 100 } } if = { limit = { has_country_flag = TFRKPHN_kv_init } TFRKPHN_kv_refresh = yes } if = { limit = { has_variable = TFRKPHN_cr } TFRKPHN_cr_refresh = yes } }
+	}
+	option = {
+		name = tfrkphn.7694.b
+		custom_effect_tooltip = tfrkphn.7694.b_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_kv_labor = -4 } clamp_variable = { var = TFRKPHN_kv_labor min = 0 max = 100 } if = { limit = { has_variable = TFRKPHN_cr } add_to_variable = { TFRKPHN_cr = -2 } clamp_variable = { var = TFRKPHN_cr min = 0 max = 100 } } if = { limit = { has_country_flag = TFRKPHN_kv_init } TFRKPHN_kv_refresh = yes } if = { limit = { has_variable = TFRKPHN_cr } TFRKPHN_cr_refresh = yes } }
+	}
+}
+country_event = {
+	id = tfrkphn.7695
+	title = tfrkphn.7695.t
+	desc = tfrkphn.7695.d
+	picture = GFX_TFRKPHN_ph_7289
+	is_triggered_only = yes
+	trigger = { has_country_flag = TFRKPHN_kmu_pres NOT = { has_country_flag = TFRKPHN_cho2_end } }
+	option = {
+		name = tfrkphn.7695.a
+		add_political_power = -75 add_stability = -0.02
+		custom_effect_tooltip = tfrkphn.7695.a_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_kb_debt = -10 } clamp_variable = { var = TFRKPHN_kb_debt min = 0 max = 200 } if = { limit = { has_country_flag = TFRKPHN_kv_init } TFRKPHN_kv_refresh = yes } if = { limit = { has_variable = TFRKPHN_cr } TFRKPHN_cr_refresh = yes } }
+	}
+	option = {
+		name = tfrkphn.7695.b
+		add_stability = 0.03
+		custom_effect_tooltip = tfrkphn.7695.b_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_kb_debt = 10 } clamp_variable = { var = TFRKPHN_kb_debt min = 0 max = 200 } if = { limit = { has_country_flag = TFRKPHN_kv_init } TFRKPHN_kv_refresh = yes } if = { limit = { has_variable = TFRKPHN_cr } TFRKPHN_cr_refresh = yes } }
+	}
+}
+country_event = {
+	id = tfrkphn.7696
+	title = tfrkphn.7696.t
+	desc = tfrkphn.7696.d
+	picture = GFX_TFRKPHN_ph_7290
+	is_triggered_only = yes
+	trigger = { has_country_flag = TFRKPHN_kmu_pres NOT = { has_country_flag = TFRKPHN_cho2_end } }
+	option = {
+		name = tfrkphn.7696.a
+		custom_effect_tooltip = tfrkphn.7696.a_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_kv_labor = 4 } clamp_variable = { var = TFRKPHN_kv_labor min = 0 max = 100 } if = { limit = { has_variable = TFRKPHN_cr } add_to_variable = { TFRKPHN_cr = 2 } clamp_variable = { var = TFRKPHN_cr min = 0 max = 100 } } if = { limit = { has_country_flag = TFRKPHN_kv_init } TFRKPHN_kv_refresh = yes } if = { limit = { has_variable = TFRKPHN_cr } TFRKPHN_cr_refresh = yes } }
+	}
+	option = {
+		name = tfrkphn.7696.b
+		custom_effect_tooltip = tfrkphn.7696.b_tt
+		hidden_effect = { set_country_flag = TFRKPHN_kmu_ml_signed add_to_variable = { TFRKPHN_kv_labor = -6 } clamp_variable = { var = TFRKPHN_kv_labor min = 0 max = 100 } if = { limit = { has_variable = TFRKPHN_cr } add_to_variable = { TFRKPHN_cr = 5 } clamp_variable = { var = TFRKPHN_cr min = 0 max = 100 } } if = { limit = { has_country_flag = TFRKPHN_kv_init } TFRKPHN_kv_refresh = yes } if = { limit = { has_variable = TFRKPHN_cr } TFRKPHN_cr_refresh = yes } }
+	}
+}
+country_event = {
+	id = tfrkphn.7697
+	title = tfrkphn.7697.t
+	desc = tfrkphn.7697.d
+	picture = GFX_TFRKPHN_ph_7299
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7697.a
+		add_stability = -0.05
+	}
+}
+country_event = {
+	id = tfrkphn.7698
+	title = tfrkphn.7698.t
+	desc = tfrkphn.7698.d
+	picture = GFX_TFRKPHN_ph_7306
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7698.a
+		add_stability = -0.08
+	}
+}
+country_event = {
+	id = tfrkphn.7699
+	title = tfrkphn.7699.t
+	desc = tfrkphn.7699.d
+	picture = GFX_TFRKPHN_ph_7304
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7699.a
+		add_stability = -0.10
+		custom_effect_tooltip = tfrkphn.7699.a_tt
+		hidden_effect = { set_country_flag = TFRKPHN_cho2_end set_country_flag = TFRKPHN_kjt_fallen set_country_flag = TFRKPHN_kmu_alb_end clr_country_flag = TFRKPHN_kmu_pres if = { limit = { NOT = { has_character = KOR_TFRKPHN_woo_won_shik_char } } recruit_character = KOR_TFRKPHN_woo_won_shik_char } set_politics = { ruling_party = social_liberal elections_allowed = yes } KOR_TFRKPHN_woo_won_shik_char = { promote_character = cooperative_democracy_liberal } clr_country_flag = TFRKPHN_kjt_pres TFRKPHN_hjr_coalition_set = yes TFRKPHN_hjr_coalition_partners = yes }
+	}
+}
+country_event = {
+	id = tfrkphn.7700
+	title = tfrkphn.7700.t
+	desc = tfrkphn.7700.d
+	picture = GFX_TFRKPHN_ph_7302
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7700.a
+		add_stability = -0.05
+	}
+}
+country_event = {
+	id = tfrkphn.7701
+	title = tfrkphn.7701.t
+	desc = tfrkphn.7701.d
+	picture = GFX_TFRKPHN_ph_7290
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7701.a
+		add_stability = -0.05 add_war_support = 0.05
+	}
+}
+country_event = {
+	id = tfrkphn.7702
+	title = tfrkphn.7702.t
+	desc = tfrkphn.7702.d
+	picture = GFX_TFRKPHN_ph_7303
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7702.a
+		add_stability = -0.08 add_war_support = 0.05 add_political_power = -50
+		custom_effect_tooltip = tfrkphn.7702.a_tt
+		hidden_effect = { set_country_flag = TFRKPHN_cho2_end set_country_flag = TFRKPHN_kmu_ml_end }
+	}
+}

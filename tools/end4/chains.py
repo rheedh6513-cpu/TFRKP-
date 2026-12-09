@@ -86,5 +86,5 @@ def patch(rd, wr):
     a = '\t\t\telse = { set_country_flag = TFRKPHN_kmu_fall_path }\n'
     if 'TFRKPHN_kmu_yain_path' not in s:
         assert s.count(a) == 1
-        s = s.replace(a, a + '\t\t\tif = { limit = { has_country_flag = TFRKPHN_kmu_hold_path has_variable = TFRKPHN_cr check_variable = { TFRKPHN_cr > 59.5 } } set_country_flag = TFRKPHN_kmu_yain_path }\t# end4 야인 길\n')
+        s = s.replace(a, a + '\t\t\tif = { limit = { has_country_flag = TFRKPHN_kmu_hold_path NOT = { has_country_flag = TFRKPHN_kmu_ml_path } has_variable = TFRKPHN_cr check_variable = { TFRKPHN_cr > 59.5 } } set_country_flag = TFRKPHN_kmu_yain_path }\t# end4 야인 길\n')
         wr(p, s)
