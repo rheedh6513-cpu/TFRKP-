@@ -298,7 +298,7 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_woo_end_tt
-			hidden_effect = { if = { limit = { TFRKPHN_woo_good = yes } country_event = tfrkphn.7051 } else = { country_event = tfrkphn.7052 } }
+			hidden_effect = { TFRKPHN_woo_hand_set = yes if = { limit = { TFRKPHN_woo_good = yes } country_event = tfrkphn.7051 } else = { country_event = tfrkphn.7052 } }
 		}
 	}
 	# Korea Plus 원본의 국방개혁 가지와 대아대전 가지 (woo_army_build.py). 국방개혁 가지는 19번 뒤에 열린다.
