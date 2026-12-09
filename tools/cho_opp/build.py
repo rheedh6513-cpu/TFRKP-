@@ -18,7 +18,7 @@ def cr(n): return f'if = {{ limit = {{ has_variable = TFRKPHN_cr }} add_to_varia
 def kp(n): return f'if = {{ limit = {{ has_variable = TFRKPHN_kp_real }} add_to_variable = {{ TFRKPHN_kp_real = {n} }} clamp_variable = {{ var = TFRKPHN_kp_real min = 0 max = 100 }} }}'
 
 EV = {
- 7675: ('배신자', 'GFX_TFRKPHN_ph_7105',
+ 7675: ('배신자', 'GFX_TFRKPHN_hp_7675',
   '새 헌법이 공포되고 한 달이 지난 아침, 유승민이 국회 앞이 아니라 대구의 한 대학 강당에서 기자회견을 열었다. 국회 정문은 아직 바리케이드로 막혀 있었다. 그는 원고 없이 말했다.\n\n'
   '「저는 보수입니다. 보수는 헌법을 지키는 사람입니다. 국회에 전차를 보낸 정부를 보수라고 부를 수는 없습니다.」\n\n'
   '강당 밖에서는 태극기를 든 사람들이 한 단어를 되풀이해 외쳤다. 배신자. 십여 년 전 그 말이 처음 그에게 붙었을 때도 같은 도시였다. 그때는 원내대표 연설 하나로 그 말을 들었고, 이번에는 기자회견 하나로 들었다.\n\n'
