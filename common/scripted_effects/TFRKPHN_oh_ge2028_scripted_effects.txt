@@ -15,6 +15,7 @@ TFRKPHN_ge28_run = {
 	subtract_from_variable = { TFRKPHN_ge28 = TFRKPHN_ge28_t }
 	add_to_variable = { TFRKPHN_ge28 = TFRKPHN_bk }
 	add_to_variable = { TFRKPHN_ge28 = TFRKPHN_ge28_bonus }
+	TFRKPHN_hg_ge_calc = yes add_to_variable = { TFRKPHN_ge28 = TFRKPHN_hg_ge }	# hong_le26 지선 기반과 당내 불만 (tools/hong_le26/build.py)
 	round_variable = TFRKPHN_ge28
 	clamp_variable = { var = TFRKPHN_ge28 min = 95 max = 210 }
 	set_variable = { KOR_NatAsm_PPP_seats = TFRKPHN_ge28 }

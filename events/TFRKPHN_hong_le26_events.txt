@@ -1,0 +1,59 @@
+# [안내] 홍준표 정부 계열 2026 지선과 2028 총선. tools/hong_le26/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7655
+	title = tfrkphn.7655.t
+	desc = tfrkphn.7655.d
+	picture = GFX_TFRKPHN_ph_7113
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7655.a
+		if = { limit = { check_variable = { TFRKPHN_hg_g = 4 } } add_stability = 0.05 custom_effect_tooltip = TFRKPHN_hg_le26_tt4 }
+		if = { limit = { check_variable = { TFRKPHN_hg_g = 3 } } add_stability = 0.02 custom_effect_tooltip = TFRKPHN_hg_le26_tt3 }
+		if = { limit = { check_variable = { TFRKPHN_hg_g = 2 } } add_stability = -0.02 custom_effect_tooltip = TFRKPHN_hg_le26_tt2 }
+		if = { limit = { check_variable = { TFRKPHN_hg_g = 1 } } add_stability = -0.05 custom_effect_tooltip = TFRKPHN_hg_le26_tt1 }
+		custom_effect_tooltip = TFRKPHN_hg_le26_base_tt
+		hidden_effect = { TFRKPHN_hg_le26_apply = yes }
+	}
+}
+country_event = {
+	id = tfrkphn.7656
+	title = tfrkphn.7656.t
+	desc = tfrkphn.7656.d
+	picture = GFX_TFRKPHN_ph_7105
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7656.a
+		add_stability = -0.01 add_political_power = -30
+		custom_effect_tooltip = tfrkphn.7656.a_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_hg_rift = -25 }  clamp_variable = { var = TFRKPHN_hg_rift min = 0 max = 100 } }
+	}
+	option = {
+		name = tfrkphn.7656.b
+		add_stability = -0.03 add_political_power = -50
+		custom_effect_tooltip = tfrkphn.7656.b_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_hg_rift = -30 }  clamp_variable = { var = TFRKPHN_hg_rift min = 0 max = 100 } }
+	}
+	option = {
+		name = tfrkphn.7656.c
+		add_political_power = 25
+		custom_effect_tooltip = tfrkphn.7656.c_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_hg_rift = 10 }  clamp_variable = { var = TFRKPHN_hg_rift min = 0 max = 100 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7657
+	title = tfrkphn.7657.t
+	desc = tfrkphn.7657.d
+	picture = GFX_TFRKPHN_sk_7253
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7657.a
+		add_stability = -0.03
+		custom_effect_tooltip = tfrkphn.7657.a_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_hg_rift = 0 } add_to_variable = { KOR_NatAsm_PPP_seats = -3 } add_to_variable = { KOR_NatAsm_Ind_seats = 3 } set_variable = { TFRKPHN_hg_rift = 50 } KOR_rerender_NatAsm = yes clamp_variable = { var = TFRKPHN_hg_rift min = 0 max = 100 } }
+	}
+}
