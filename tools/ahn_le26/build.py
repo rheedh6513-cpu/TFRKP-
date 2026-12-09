@@ -148,7 +148,7 @@ EV = {
    ('b', '중도 빅텐트 명부를 낸다', '', '§Y중도 빅텐트 명부§!: 2028 총선에서 국민의당 쪽 의석 §G1.3배§!, §G최대 90석§!\\n개혁신당과 온건파 몫 의석도 거대 양당의 과반을 막는 데 셉니다\\n국민의당 당내 불만 §R+25§!\\n§R정의당과의 연합은 끝납니다§!\\n§R총선에서 이기면 결말은 \\"또 하나의 여당\\", 지면 \\"흡수\\"§!입니다', 25,
     f'set_country_flag = TFRKPHN_ahn_big set_country_flag = TFRKPHN_ahn_coal_ended if = {{ limit = {{ {SEC} }} set_variable = {{ {V}net = 0 }} }}')]),
 }
-PIC = {7645: 'GFX_TFRKPHN_ph_7113', 7646: 'GFX_TFRKPHN_ph_7105', 7647: 'GFX_TFRKPHN_sk_7253', 7648: 'GFX_TFRKPHN_sk_7152'}
+PIC = {7645: 'GFX_TFRKPHN_ph_7113', 7646: 'GFX_TFRKPHN_ph_7105', 7647: 'GFX_TFRKPHN_ahn_mpp', 7648: 'GFX_TFRKPHN_sk_7152'}
 
 def events():
     ev = HDR + 'add_namespace = tfrkphn\n'
@@ -320,3 +320,13 @@ def rift_gui():
 
 if __name__ == '__main__':
     rift_gui(); print('rift gui ok')
+
+# ---------- 7647 그림: 사용자가 준 민주평화당 전국당원대표자대회 사진 (2026-12-09 16시 24분 "민주평화당") ----------
+#  원본 tools/ahn_le26/src/mpp.jpg (706x434) 를 y 30 부터 2:1 로 잘라 500x250, 이벤트 필터는 tools/event_filter.py 로 한 번만 얹었다.
+#  그림을 다시 만들 때: 자른 뒤 python3 tools/event_filter.py --force gfx/event_pictures/TFRKPHN_ahn_mpp.png
+def pics_gfx():
+    open(R + 'interface/TFRKPHN_ahn_le26.gfx', 'w', encoding='utf-8', newline='\n').write(
+        '# [안내] tools/ahn_le26/build.py 가 만든다.\nspriteTypes = {\n\tspriteType = { name = "GFX_TFRKPHN_ahn_mpp" texturefile = "gfx/event_pictures/TFRKPHN_ahn_mpp.png" }\n}\n')
+
+if __name__ == '__main__':
+    pics_gfx(); print('gfx ok')
