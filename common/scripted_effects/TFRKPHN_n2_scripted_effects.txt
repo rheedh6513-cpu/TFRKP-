@@ -4,6 +4,10 @@ TFRKPHN_n2_cab_kdy = {
 	custom_effect_tooltip = TFRKPHN_n2_cab_kdy_tt
 	hidden_effect = {
 		set_country_flag = TFRKPHN_n2_kdy_cabinet_set
+		set_variable = { TFRKPHN_n2_sc = 0 }
+		if = { limit = { has_idea = TFRKPHN_sk_cos_kbg } deactivate_advisor = TFRKPHN_sk_cos_kbg }
+		if = { limit = { has_idea = TFRKPHN_sk_cos_kdy } deactivate_advisor = TFRKPHN_sk_cos_kdy }
+		if = { limit = { has_idea = TFRKPHN_sk_cos_kms } deactivate_advisor = TFRKPHN_sk_cos_kms }
 		add_ideas = TFRKPHN_n2_kdy_chung_sye_kyun_HM
 		add_ideas = TFRKPHN_n2_kdy_kang_kyung_hwa_FM
 		add_ideas = TFRKPHN_n2_kdy_koo_yun_cheol_EM
@@ -17,6 +21,10 @@ TFRKPHN_n2_cab_ijs = {
 	custom_effect_tooltip = TFRKPHN_n2_cab_ijs_tt
 	hidden_effect = {
 		set_country_flag = TFRKPHN_n2_ijs_cabinet_set
+		set_variable = { TFRKPHN_n2_sc = 0 }
+		if = { limit = { has_idea = TFRKPHN_sk_cos_kbg } deactivate_advisor = TFRKPHN_sk_cos_kbg }
+		if = { limit = { has_idea = TFRKPHN_sk_cos_kdy } deactivate_advisor = TFRKPHN_sk_cos_kdy }
+		if = { limit = { has_idea = TFRKPHN_sk_cos_kms } deactivate_advisor = TFRKPHN_sk_cos_kms }
 		add_ideas = TFRKPHN_n2_ijs_kim_gyeong_soo_HM
 		add_ideas = TFRKPHN_n2_ijs_chung_eui_yong_FM
 		add_ideas = TFRKPHN_n2_ijs_hong_nam_gi_EM
@@ -30,6 +38,10 @@ TFRKPHN_n2_cab_kbg = {
 	custom_effect_tooltip = TFRKPHN_n2_cab_kbg_tt
 	hidden_effect = {
 		set_country_flag = TFRKPHN_n2_kbg_cabinet_set
+		set_variable = { TFRKPHN_n2_sc = 0 }
+		if = { limit = { has_idea = TFRKPHN_sk_cos_kbg } deactivate_advisor = TFRKPHN_sk_cos_kbg }
+		if = { limit = { has_idea = TFRKPHN_sk_cos_kdy } deactivate_advisor = TFRKPHN_sk_cos_kdy }
+		if = { limit = { has_idea = TFRKPHN_sk_cos_kms } deactivate_advisor = TFRKPHN_sk_cos_kms }
 		add_ideas = TFRKPHN_n2_kbg_chung_sye_kyun_HM
 		add_ideas = TFRKPHN_n2_kbg_wi_sung_lac_FM
 		add_ideas = TFRKPHN_n2_kbg_koo_yun_cheol_EM
@@ -43,6 +55,10 @@ TFRKPHN_n2_cab_hng = {
 	custom_effect_tooltip = TFRKPHN_n2_cab_hng_tt
 	hidden_effect = {
 		set_country_flag = TFRKPHN_n2_hng_cabinet_set
+		set_variable = { TFRKPHN_n2_sc = 0 }
+		if = { limit = { has_idea = TFRKPHN_sk_cos_kbg } deactivate_advisor = TFRKPHN_sk_cos_kbg }
+		if = { limit = { has_idea = TFRKPHN_sk_cos_kdy } deactivate_advisor = TFRKPHN_sk_cos_kdy }
+		if = { limit = { has_idea = TFRKPHN_sk_cos_kms } deactivate_advisor = TFRKPHN_sk_cos_kms }
 		add_ideas = TFRKPHN_n2_hng_chung_sye_kyun_HM
 		add_ideas = TFRKPHN_n2_hng_wi_sung_lac_FM
 		add_ideas = TFRKPHN_n2_hng_koo_yun_cheol_EM
@@ -56,6 +72,10 @@ TFRKPHN_n2_cab_kys = {
 	custom_effect_tooltip = TFRKPHN_n2_cab_kys_tt
 	hidden_effect = {
 		set_country_flag = TFRKPHN_n2_kys_cabinet_set
+		set_variable = { TFRKPHN_n2_sc = 0 }
+		if = { limit = { has_idea = TFRKPHN_sk_cos_kbg } deactivate_advisor = TFRKPHN_sk_cos_kbg }
+		if = { limit = { has_idea = TFRKPHN_sk_cos_kdy } deactivate_advisor = TFRKPHN_sk_cos_kdy }
+		if = { limit = { has_idea = TFRKPHN_sk_cos_kms } deactivate_advisor = TFRKPHN_sk_cos_kms }
 		add_ideas = TFRKPHN_n2_kys_won_hee_ryong_HM
 		add_ideas = TFRKPHN_n2_kys_park_jin_FM
 		add_ideas = TFRKPHN_n2_kys_yu_eui_dong_EM

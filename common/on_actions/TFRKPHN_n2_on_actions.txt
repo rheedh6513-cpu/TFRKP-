@@ -2,7 +2,7 @@
 on_actions = {
 	on_weekly_KOR = {
 		effect = {
-			if = { limit = { OR = { has_focus_tree = TFRKPHN_n2kdy_tree has_focus_tree = TFRKPHN_n2ijs_tree has_focus_tree = TFRKPHN_n2kbg_tree has_focus_tree = TFRKPHN_n2hng_tree has_focus_tree = TFRKPHN_n2kys_tree } OR = { AND = { date > 2034.6.2 date < 2034.7.1 } AND = { date > 2038.6.2 date < 2038.7.1 } AND = { date > 2042.6.2 date < 2042.7.1 } } NOT = { has_country_flag = TFRKPHN_n2_le_done } }
+			if = { limit = { OR = { has_focus_tree = TFRKPHN_n2kdy_tree has_focus_tree = TFRKPHN_n2ijs_tree has_focus_tree = TFRKPHN_n2kbg_tree has_focus_tree = TFRKPHN_n2hng_tree has_focus_tree = TFRKPHN_n2kys_tree } OR = { AND = { date > 2034.6.2 date < 2034.7.1 } AND = { date > 2038.6.2 date < 2038.7.1 } AND = { date > 2042.6.2 date < 2042.7.1 } } NOT = { has_country_flag = TFRKPHN_n2_le_done } NOT = { has_country_flag = { flag = TFRKPHN_n2_term days < 300 } } }
 				set_country_flag = TFRKPHN_n2_le_done
 				TFRKPHN_n2_le_calc = yes
 				country_event = { id = tfrkphn.7768 }

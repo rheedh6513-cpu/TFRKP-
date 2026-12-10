@@ -31,7 +31,7 @@ def effects():
     o = ['# [안내] tools/nx_trees/mech.py 가 만든다. 다음 대통령 다섯 정부의 내각과 지방선거 계산.']
     for w, rows in CAB.items():
         o += [f'TFRKPHN_n2_cab_{w} = {{', '\tTFRKPHN_clear_all_ministers = yes', f'\tcustom_effect_tooltip = TFRKPHN_n2_cab_{w}_tt', '\thidden_effect = {',
-              f'\t\tset_country_flag = TFRKPHN_n2_{w}_cabinet_set'] + [f'\t\tadd_ideas = {iname(w, k, r)}' for r, k, nm, fac, tr in rows] + ['\t}', '}']
+              f'\t\tset_country_flag = TFRKPHN_n2_{w}_cabinet_set', '\t\tset_variable = { TFRKPHN_n2_sc = 0 }'] + [f'\t\tif = {{ limit = {{ has_idea = TFRKPHN_sk_cos_{x} }} deactivate_advisor = TFRKPHN_sk_cos_{x} }}' for x in ('kbg', 'kdy', 'kms')] + [f'\t\tadd_ideas = {iname(w, k, r)}' for r, k, nm, fac, tr in rows] + ['\t}', '}']
     any_c = ' '.join(f'has_completed_focus = TFRKPHN_n2{w}_{{s}}' for w in P)
     o += ['TFRKPHN_n2_le_calc = {', '\tset_variable = { TFRKPHN_n2_le_wins = 8 }', '\tset_temp_variable = { n2_t = 0 }',
           '\tif = { limit = { has_stability > 0.7 } set_temp_variable = { n2_t = 4 } }', '\telse_if = { limit = { has_stability > 0.6 } set_temp_variable = { n2_t = 2 } }',
@@ -49,7 +49,7 @@ def effects():
     trees = ' '.join(f'has_focus_tree = TFRKPHN_n2{w}_tree' for w in P)
     win = ' '.join(f'AND = {{ date > {y}.6.2 date < {y}.7.1 }}' for y in (2034, 2038, 2042))
     oa = ['# [안내] tools/nx_trees/mech.py 가 만든다. 다음 대통령 임기 안의 지방선거.', 'on_actions = {', '\ton_weekly_KOR = {', '\t\teffect = {',
-          f'\t\t\tif = {{ limit = {{ OR = {{ {trees} }} OR = {{ {win} }} NOT = {{ has_country_flag = TFRKPHN_n2_le_done }} }}',
+          f'\t\t\tif = {{ limit = {{ OR = {{ {trees} }} OR = {{ {win} }} NOT = {{ has_country_flag = TFRKPHN_n2_le_done }} NOT = {{ has_country_flag = {{ flag = TFRKPHN_n2_term days < 300 }} }} }}',
           '\t\t\t\tset_country_flag = TFRKPHN_n2_le_done', '\t\t\t\tTFRKPHN_n2_le_calc = yes', f'\t\t\t\tcountry_event = {{ id = tfrkphn.{LE["ev"]} }}', '\t\t\t}', '\t\t}', '\t}', '}']
     open(R + 'common/on_actions/TFRKPHN_n2_on_actions.txt', 'w', encoding='utf-8', newline='\n').write('\n'.join(oa) + '\n')
     sl = ['# [안내] tools/nx_trees/mech.py 가 만든다.', 'defined_text = {', '\tname = TFRKPHN_n2_party',

@@ -144,6 +144,7 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_n2hng_g0_tt
 			hidden_effect = { add_political_power = 25 }
+			hidden_effect = { if = { limit = { NOT = { has_country_flag = TFRKPHN_n2_le_done } } set_country_flag = TFRKPHN_n2_le_done TFRKPHN_n2_le_calc = yes country_event = { id = tfrkphn.7768 } } }	# mech: 임기 안에 지선이 없었으면 여기서
 		}
 	}
 	focus = {
@@ -201,7 +202,7 @@ focus_tree = {
 	}
 	focus = {
 		id = TFRKPHN_n2hng_e5
-		icon = GFX_goal_generic_positive_trade_relations
+		icon = GFX_goal_generic_production
 		x = 6
 		y = 9
 		cost = 2

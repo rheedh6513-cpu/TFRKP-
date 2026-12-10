@@ -21,7 +21,7 @@ ICON = {'01': 'GFX_goal_generic_political_pressure', '02': 'GFX_goal_generic_con
         '07': 'GFX_goal_generic_secret_weapon', '08': 'GFX_goal_generic_construct_infrastructure', '09': 'GFX_goal_generic_scales',
         '10': 'GFX_goal_generic_political_reform', 'g0': 'GFX_goal_generic_occupy_states_ongoing_war',
         'e1': 'GFX_goal_generic_national_unity', 'e2': 'GFX_goal_generic_propaganda', 'e3': 'GFX_goal_generic_construct_infrastructure',
-        'e4': 'GFX_goal_generic_trade', 'e5': 'GFX_goal_generic_positive_trade_relations', 'g9': 'GFX_goal_generic_political_pressure'}
+        'e4': 'GFX_goal_generic_trade', 'e5': 'GFX_goal_generic_production', 'g9': 'GFX_goal_generic_political_pressure'}
 EFF = {'02': ('add_stability = 0.02', '안정도 §G+2%§!'), '03': ('add_political_power = 50', '정치력 §G+50§!'),
        '04': ('add_stability = 0.01 add_political_power = 25', '안정도 §G+1%§!\n정치력 §G+25§!'), '06': ('add_political_power = 50', '정치력 §G+50§!'),
        '07': ('add_stability = 0.02', '안정도 §G+2%§!'), '08': ('add_offsite_building = { type = industrial_complex level = 1 }', '민간 공장 §G+1§!'),
@@ -54,6 +54,8 @@ def tree(w, p):
                   f'\t\t\t\telse = {{ country_event = {{ id = tfrkphn.{ev["bad"]} days = 1 }} }}', '\t\t\t}']
         else:
             o.append(f'\t\t\tcustom_effect_tooltip = TFRKPHN_n2{w}_{slot}_tt\n\t\t\thidden_effect = {{ {EFF[slot][0]} }}')
+            if slot == 'g0':
+                o.append('\t\t\thidden_effect = { if = { limit = { NOT = { has_country_flag = TFRKPHN_n2_le_done } } set_country_flag = TFRKPHN_n2_le_done TFRKPHN_n2_le_calc = yes country_event = { id = tfrkphn.7768 } } }\t# mech: 임기 안에 지선이 없었으면 여기서')
         o += ['\t\t}', '\t}']
     o.append('}')
     open(R + f'common/national_focus/TFRKPHN_n2{w}_focus.txt', 'w', encoding='utf-8', newline='\n').write('\n'.join(o) + '\n')

@@ -31,7 +31,7 @@ F = [
   '2004년 총선 토론에서 노회찬은 오십 년 같은 판에 구운 삼겹살은 시커메진다며 판을 갈자고 말했습니다. 어려운 제도를 쉬운 말로 바꾸는 것, 그것이 작은 당이 큰 당을 이기는 방법이었습니다.',
   PEO.format(v=5) + ' ' + AHN.format(v=5) + ' ' + SEAT.format(v=5) + ' country_event = { id = tfrkphn.7740 days = 1 }',
   '민중 지지도 §G+5§!\n국민의당과의 연합 유지도 §G+5§!\n확보 의석 §G+5§!\n사건 §Y반찬가게§!'),
- ('m7', 15, 4, 'TFRKPHN_sim_m3', 'GFX_goal_generic_positive_trade_relations', 3.75, '정의당 2중대',
+ ('m7', 15, 4, 'TFRKPHN_sim_m3', 'GFX_goal_generic_trade', 3.75, '정의당 2중대',
   '민주당 2중대라는 비웃음은 오래된 꼬리표입니다. 이번에는 거꾸로입니다. 법안을 먼저 쓰는 쪽은 정의당이고, 민주당이 그 뒤에 이름을 올립니다.',
   'add_political_power = 30 ' + DEM.format(v=10) + ' ' + PEO.format(v=-3),
   '정치력 §G+30§!\n민주당 협력도 §G+10§!\n민중 지지도 §R-3§!'),
