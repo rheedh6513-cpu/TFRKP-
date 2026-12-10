@@ -50,6 +50,7 @@ FACE_A = [(3, 'ysm', K + 'yoo_seong_min.png', 'ahn'), (9, 'kdy', 'gfx/leaders/PD
           # 2026-12-08 사용자 사진: 바른미래 계열 (안철수 줄기), 정의당 계열 (심상정 줄기)
           (6, 'nch', K + 'nam_choong_hee.png', 'ahn'), (8, 'hch', K + 'heo_chul_hoe.png', 'ahn'), (11, 'syh', K + 'shin_yong_han.png', 'ahn'),
           (12, 'kyp', K + 'kim_yong_pil.png', 'ahn'), (15, 'koe', K + 'kwon_oh_eul.png', 'ahn'),
+          (10, 'hyc', K + 'hwang_young_chul.png', 'ahn'), (10, 'ksk', K + 'kang_sun_kyung.png', 'sim'),	# 강원 (사용자 사진 2026-12-10 22시 23분)
           (3, 'hmj', K + 'han_min_jeong.png', 'sim'), (15, 'pch', K + 'park_chang_ho.png', 'sim'), (6, 'kyg', K + 'kim_yun_ki.png', 'sim'),
           (11, 'kjd', K + 'kim_jong_dae.png', 'sim')]
 # 단일화는 성향이 맞는 자리에서만 (사용자 17시 45분 "서로 성향이 전혀 다르면 안되게"). 안철수 줄기 후보 기준

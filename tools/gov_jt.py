@@ -237,3 +237,7 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+# 덧붙이는 손질 (2026-12-10)
+import runpy as _rp
+_rp.run_path(R + 'tools/local_icon/gov_jt_post.py', run_name='__main__')
