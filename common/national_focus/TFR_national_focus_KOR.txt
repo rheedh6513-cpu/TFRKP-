@@ -20378,8 +20378,9 @@ shared_focus = {
 			OR = { has_focus_tree = TFRKPHN_kbg_tree has_focus_tree = TFRKPHN_kdy_tree has_focus_tree = TFRKPHN_kms_tree }	# [홍낙] 삼김 트리도 같다 (woo_army_build.py)
 			AND = { has_focus_tree = TFRKPHN_woo_tree has_completed_focus = TFRKPHN_woo_19 }	# [홍낙] 우원식 트리: 국민 헌법(19번)을 끝낸 뒤 (woo_army_build.py)
 			has_focus_tree = TFRKPHN_oh_se_hoon_tree	# [홍낙] 오세훈 트리도 같다 (army_keep_oh.py)
+			AND = { has_focus_tree = TFRKPHN_ahn_cheol_soo_tree has_completed_focus = TFRKPHN_ahn_cheol_soo_f1 }	# [홍낙] 안철수 트리: 2028 총선(f1)을 찍은 뒤 (2026-12-10 사용자)
 			AND = {	# 원본 조건
-				NOT = { has_focus_tree = TFRKPHN_hong_tree } NOT = { OR = { has_focus_tree = TFRKPHN_lee_in_je_tree has_focus_tree = TFRKPHN_hmp_tree } } NOT = { has_focus_tree = TFRKPHN_cho_tree } NOT = { has_focus_tree = TFRKPHN_kbg_tree } NOT = { has_focus_tree = TFRKPHN_kdy_tree } NOT = { has_focus_tree = TFRKPHN_kms_tree } NOT = { has_focus_tree = TFRKPHN_woo_tree } NOT = { has_focus_tree = TFRKPHN_oh_se_hoon_tree }
+				NOT = { has_focus_tree = TFRKPHN_hong_tree } NOT = { OR = { has_focus_tree = TFRKPHN_lee_in_je_tree has_focus_tree = TFRKPHN_hmp_tree } } NOT = { has_focus_tree = TFRKPHN_cho_tree } NOT = { has_focus_tree = TFRKPHN_kbg_tree } NOT = { has_focus_tree = TFRKPHN_kdy_tree } NOT = { has_focus_tree = TFRKPHN_kms_tree } NOT = { has_focus_tree = TFRKPHN_woo_tree } NOT = { has_focus_tree = TFRKPHN_ahn_cheol_soo_tree } NOT = { has_focus_tree = TFRKPHN_oh_se_hoon_tree }
 				OR = {
 					has_country_flag = KOR_yoon_taiwan_war_victory
 					AND = {
@@ -20403,6 +20404,11 @@ shared_focus = {
 		x = 69
 		y = -2
 		trigger = { has_focus_tree = TFRKPHN_hong_tree }
+	}
+	offset = {	# [홍낙] 안철수 트리에서는 트리 오른쪽 바깥(22, 0) (2026-12-10)
+		x = 35
+		y = -2
+		trigger = { has_focus_tree = TFRKPHN_ahn_cheol_soo_tree }
 	}
 	offset = {	# [홍낙] 삼김 트리에서는 트리 오른쪽 바깥(22, 0) (woo_army_build.py)
 		x = 35
@@ -20429,9 +20435,13 @@ shared_focus = {
 			limit = { has_focus_tree = TFRKPHN_hong_tree }
 			has_completed_focus = TFRKPHN_hong_b03_25
 		}
+		if = {	# [홍낙] 안철수 트리 (2026-12-10)
+			limit = { has_focus_tree = TFRKPHN_ahn_cheol_soo_tree }
+			has_completed_focus = TFRKPHN_ahn_cheol_soo_f1
+		}
 		if = {
 			limit = {
-				NOT = { has_focus_tree = TFRKPHN_hong_tree } NOT = { OR = { has_focus_tree = TFRKPHN_lee_in_je_tree has_focus_tree = TFRKPHN_hmp_tree } } NOT = { has_focus_tree = TFRKPHN_cho_tree } NOT = { has_focus_tree = TFRKPHN_kbg_tree } NOT = { has_focus_tree = TFRKPHN_kdy_tree } NOT = { has_focus_tree = TFRKPHN_kms_tree } NOT = { has_focus_tree = TFRKPHN_woo_tree } NOT = { has_focus_tree = TFRKPHN_oh_se_hoon_tree }
+				NOT = { has_focus_tree = TFRKPHN_hong_tree } NOT = { OR = { has_focus_tree = TFRKPHN_lee_in_je_tree has_focus_tree = TFRKPHN_hmp_tree } } NOT = { has_focus_tree = TFRKPHN_cho_tree } NOT = { has_focus_tree = TFRKPHN_kbg_tree } NOT = { has_focus_tree = TFRKPHN_kdy_tree } NOT = { has_focus_tree = TFRKPHN_kms_tree } NOT = { has_focus_tree = TFRKPHN_woo_tree } NOT = { has_focus_tree = TFRKPHN_ahn_cheol_soo_tree } NOT = { has_focus_tree = TFRKPHN_oh_se_hoon_tree }
 				KOR_is_yoon_path = yes
 			}
 			OR = {
@@ -20441,7 +20451,7 @@ shared_focus = {
 		}
 		if = {
 			limit = {
-				NOT = { has_focus_tree = TFRKPHN_hong_tree } NOT = { OR = { has_focus_tree = TFRKPHN_lee_in_je_tree has_focus_tree = TFRKPHN_hmp_tree } } NOT = { has_focus_tree = TFRKPHN_cho_tree } NOT = { has_focus_tree = TFRKPHN_kbg_tree } NOT = { has_focus_tree = TFRKPHN_kdy_tree } NOT = { has_focus_tree = TFRKPHN_kms_tree } NOT = { has_focus_tree = TFRKPHN_woo_tree } NOT = { has_focus_tree = TFRKPHN_oh_se_hoon_tree }
+				NOT = { has_focus_tree = TFRKPHN_hong_tree } NOT = { OR = { has_focus_tree = TFRKPHN_lee_in_je_tree has_focus_tree = TFRKPHN_hmp_tree } } NOT = { has_focus_tree = TFRKPHN_cho_tree } NOT = { has_focus_tree = TFRKPHN_kbg_tree } NOT = { has_focus_tree = TFRKPHN_kdy_tree } NOT = { has_focus_tree = TFRKPHN_kms_tree } NOT = { has_focus_tree = TFRKPHN_woo_tree } NOT = { has_focus_tree = TFRKPHN_ahn_cheol_soo_tree } NOT = { has_focus_tree = TFRKPHN_oh_se_hoon_tree }
 				KOR_is_lee_path = yes
 				has_country_flag = KOR_lee_taiwan_war_victory_supported
 			}
@@ -20449,7 +20459,7 @@ shared_focus = {
 		}
 		if = {
 			limit = {
-				NOT = { has_focus_tree = TFRKPHN_hong_tree } NOT = { OR = { has_focus_tree = TFRKPHN_lee_in_je_tree has_focus_tree = TFRKPHN_hmp_tree } } NOT = { has_focus_tree = TFRKPHN_cho_tree } NOT = { has_focus_tree = TFRKPHN_kbg_tree } NOT = { has_focus_tree = TFRKPHN_kdy_tree } NOT = { has_focus_tree = TFRKPHN_kms_tree } NOT = { has_focus_tree = TFRKPHN_woo_tree } NOT = { has_focus_tree = TFRKPHN_oh_se_hoon_tree }
+				NOT = { has_focus_tree = TFRKPHN_hong_tree } NOT = { OR = { has_focus_tree = TFRKPHN_lee_in_je_tree has_focus_tree = TFRKPHN_hmp_tree } } NOT = { has_focus_tree = TFRKPHN_cho_tree } NOT = { has_focus_tree = TFRKPHN_kbg_tree } NOT = { has_focus_tree = TFRKPHN_kdy_tree } NOT = { has_focus_tree = TFRKPHN_kms_tree } NOT = { has_focus_tree = TFRKPHN_woo_tree } NOT = { has_focus_tree = TFRKPHN_ahn_cheol_soo_tree } NOT = { has_focus_tree = TFRKPHN_oh_se_hoon_tree }
 				KOR_is_lee_path = yes
 				NOT = { has_country_flag = KOR_lee_taiwan_war_victory_supported }
 			}
@@ -20457,7 +20467,7 @@ shared_focus = {
 		}
 		if = {
 			limit = {
-				NOT = { has_focus_tree = TFRKPHN_hong_tree } NOT = { OR = { has_focus_tree = TFRKPHN_lee_in_je_tree has_focus_tree = TFRKPHN_hmp_tree } } NOT = { has_focus_tree = TFRKPHN_cho_tree } NOT = { has_focus_tree = TFRKPHN_kbg_tree } NOT = { has_focus_tree = TFRKPHN_kdy_tree } NOT = { has_focus_tree = TFRKPHN_kms_tree } NOT = { has_focus_tree = TFRKPHN_woo_tree } NOT = { has_focus_tree = TFRKPHN_oh_se_hoon_tree }
+				NOT = { has_focus_tree = TFRKPHN_hong_tree } NOT = { OR = { has_focus_tree = TFRKPHN_lee_in_je_tree has_focus_tree = TFRKPHN_hmp_tree } } NOT = { has_focus_tree = TFRKPHN_cho_tree } NOT = { has_focus_tree = TFRKPHN_kbg_tree } NOT = { has_focus_tree = TFRKPHN_kdy_tree } NOT = { has_focus_tree = TFRKPHN_kms_tree } NOT = { has_focus_tree = TFRKPHN_woo_tree } NOT = { has_focus_tree = TFRKPHN_ahn_cheol_soo_tree } NOT = { has_focus_tree = TFRKPHN_oh_se_hoon_tree }
 				KOR_is_PPPDKP_path = yes
 			}
 			custom_trigger_tooltip = {
@@ -21314,6 +21324,7 @@ shared_focus = {
 			has_focus_tree = TFRKPHN_cho_tree	# [홍낙] 우리공화당 트리도 같다 (cho_army.py)
 			OR = { has_focus_tree = TFRKPHN_kbg_tree has_focus_tree = TFRKPHN_kdy_tree has_focus_tree = TFRKPHN_kms_tree }	# [홍낙] 삼김 트리도 같다 (woo_army_build.py)
 			has_focus_tree = TFRKPHN_woo_tree	# [홍낙] 우원식 트리도 같다 (woo_army_build.py)
+			has_focus_tree = TFRKPHN_ahn_cheol_soo_tree	# [홍낙] 안철수 트리도 같다 (2026-12-10)
 			has_focus_tree = TFRKPHN_oh_se_hoon_tree	# [홍낙] 오세훈 트리도 같다 (army_keep_oh.py)
 			AND = {
 				OR = {
@@ -21360,6 +21371,7 @@ shared_focus = {
 			has_focus_tree = TFRKPHN_cho_tree	# [홍낙] 우리공화당 트리도 같다 (cho_army.py)
 			OR = { has_focus_tree = TFRKPHN_kbg_tree has_focus_tree = TFRKPHN_kdy_tree has_focus_tree = TFRKPHN_kms_tree }	# [홍낙] 삼김 트리도 같다 (woo_army_build.py)
 			has_focus_tree = TFRKPHN_woo_tree	# [홍낙] 우원식 트리도 같다 (woo_army_build.py)
+			has_focus_tree = TFRKPHN_ahn_cheol_soo_tree	# [홍낙] 안철수 트리도 같다 (2026-12-10)
 			has_focus_tree = TFRKPHN_oh_se_hoon_tree	# [홍낙] 오세훈 트리도 같다 (army_keep_oh.py)
 			AND = {
 				OR = {
@@ -21407,6 +21419,7 @@ shared_focus = {
 			has_focus_tree = TFRKPHN_cho_tree	# [홍낙] 우리공화당 트리도 같다 (cho_army.py)
 			OR = { has_focus_tree = TFRKPHN_kbg_tree has_focus_tree = TFRKPHN_kdy_tree has_focus_tree = TFRKPHN_kms_tree }	# [홍낙] 삼김 트리도 같다 (woo_army_build.py)
 			has_focus_tree = TFRKPHN_woo_tree	# [홍낙] 우원식 트리도 같다 (woo_army_build.py)
+			has_focus_tree = TFRKPHN_ahn_cheol_soo_tree	# [홍낙] 안철수 트리도 같다 (2026-12-10)
 			has_focus_tree = TFRKPHN_oh_se_hoon_tree	# [홍낙] 오세훈 트리도 같다 (army_keep_oh.py)
 			AND = {
 				OR = {
@@ -21592,6 +21605,11 @@ shared_focus = {
 		trigger = { has_focus_tree = TFRKPHN_hong_tree }
 		x = 60
 		y = -9
+	}
+	offset = {	# [홍낙] 안철수 트리: 국방개혁 가지 아래 (22, 11) (2026-12-10)
+		trigger = { has_focus_tree = TFRKPHN_ahn_cheol_soo_tree }
+		x = 11
+		y = 2
 	}
 	offset = {	# [홍낙] 삼김 트리: 국방개혁 가지 아래 (22, 11) (woo_army_build.py)
 		trigger = { OR = { has_focus_tree = TFRKPHN_kbg_tree has_focus_tree = TFRKPHN_kdy_tree has_focus_tree = TFRKPHN_kms_tree } }

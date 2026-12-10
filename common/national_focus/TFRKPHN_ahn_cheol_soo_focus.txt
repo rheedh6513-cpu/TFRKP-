@@ -608,4 +608,7 @@ focus_tree = {
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v3 = -2 } TFRKPHN_ahn_sec_refresh = yes } }	# ahn_pol
 		}	# ahn_pol
 	}	# ahn_pol
+	# Korea Plus 원본의 국방개혁 가지와 대아대전 가지. 국방개혁 가지는 2028 총선(f1) 뒤에 열린다 (2026-12-10 사용자 "2028총선찍으면 본편 군사중점 열리게").
+	shared_focus = KOR_yoon_army_upper
+	shared_focus = KOR_gwr_reserve_forces
 }
