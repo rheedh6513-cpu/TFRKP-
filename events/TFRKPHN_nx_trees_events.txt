@@ -1,0 +1,327 @@
+add_namespace = tfrkphn
+# [안내] tools/nx_trees/build.py 가 만든다. 삼김 다음 대통령 다섯 사람의 사건 (글은 tools/nx_trees/data.py).
+country_event = {
+	id = tfrkphn.7743
+	title = tfrkphn.7743.t
+	desc = tfrkphn.7743.d
+	picture = GFX_TFRKPHN_sk_7141
+	is_triggered_only = yes
+	option = { name = tfrkphn.7743.a add_stability = 0.02 }
+}
+country_event = {
+	id = tfrkphn.7744
+	title = tfrkphn.7744.t
+	desc = tfrkphn.7744.d
+	picture = GFX_TFRKPHN_ph_7057
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7744.a
+		custom_effect_tooltip = TFRKPHN_n2_bold_tt
+		add_stability = -0.03
+		hidden_effect = { add_to_variable = { TFRKPHN_n2_sc = 1 } set_country_flag = TFRKPHN_n2_a_bold }
+	}
+	option = {
+		name = tfrkphn.7744.b
+		add_stability = 0.02
+		add_political_power = 30
+	}
+}
+country_event = {
+	id = tfrkphn.7745
+	title = tfrkphn.7745.t
+	desc = tfrkphn.7745.d
+	picture = GFX_TFRKPHN_ph_7053
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7745.a
+		custom_effect_tooltip = TFRKPHN_n2_bold_tt
+		add_stability = -0.03
+		hidden_effect = { add_to_variable = { TFRKPHN_n2_sc = 1 } set_country_flag = TFRKPHN_n2_b_bold }
+	}
+	option = {
+		name = tfrkphn.7745.b
+		add_stability = 0.02
+		add_political_power = 30
+	}
+}
+country_event = {
+	id = tfrkphn.7746
+	title = tfrkphn.7746.t
+	desc = tfrkphn.7746.d
+	picture = GFX_TFRKPHN_sk_7247
+	is_triggered_only = yes
+	option = { name = tfrkphn.7746.a add_stability = 0.05 set_country_flag = TFRKPHN_n2_good set_global_flag = TFRKPHN_n2_ended }
+}
+country_event = {
+	id = tfrkphn.7747
+	title = tfrkphn.7747.t
+	desc = tfrkphn.7747.d
+	picture = GFX_TFRKPHN_ph_7052
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7747.a
+		set_country_flag = TFRKPHN_n2_bad
+		set_global_flag = TFRKPHN_n2_ended
+		hidden_effect = { country_event = { id = tfrkphn.7161 days = 30 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7748
+	title = tfrkphn.7748.t
+	desc = tfrkphn.7748.d
+	picture = GFX_TFRKPHN_sk_7141
+	is_triggered_only = yes
+	option = { name = tfrkphn.7748.a add_stability = 0.02 }
+}
+country_event = {
+	id = tfrkphn.7749
+	title = tfrkphn.7749.t
+	desc = tfrkphn.7749.d
+	picture = GFX_TFRKPHN_ph_7049
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7749.a
+		custom_effect_tooltip = TFRKPHN_n2_bold_tt
+		add_stability = -0.03
+		hidden_effect = { add_to_variable = { TFRKPHN_n2_sc = 1 } set_country_flag = TFRKPHN_n2_a_bold }
+	}
+	option = {
+		name = tfrkphn.7749.b
+		add_stability = 0.02
+		add_political_power = 30
+	}
+}
+country_event = {
+	id = tfrkphn.7750
+	title = tfrkphn.7750.t
+	desc = tfrkphn.7750.d
+	picture = GFX_TFRKPHN_ph_7047
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7750.a
+		custom_effect_tooltip = TFRKPHN_n2_bold_tt
+		add_stability = -0.03
+		hidden_effect = { add_to_variable = { TFRKPHN_n2_sc = 1 } set_country_flag = TFRKPHN_n2_b_bold }
+	}
+	option = {
+		name = tfrkphn.7750.b
+		add_stability = 0.02
+		add_political_power = 30
+	}
+}
+country_event = {
+	id = tfrkphn.7751
+	title = tfrkphn.7751.t
+	desc = tfrkphn.7751.d
+	picture = GFX_TFRKPHN_sk_7253
+	is_triggered_only = yes
+	option = { name = tfrkphn.7751.a add_stability = 0.05 set_country_flag = TFRKPHN_n2_good set_global_flag = TFRKPHN_n2_ended }
+}
+country_event = {
+	id = tfrkphn.7752
+	title = tfrkphn.7752.t
+	desc = tfrkphn.7752.d
+	picture = GFX_TFRKPHN_ph_7052
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7752.a
+		set_country_flag = TFRKPHN_n2_bad
+		set_global_flag = TFRKPHN_n2_ended
+		hidden_effect = { country_event = { id = tfrkphn.7161 days = 30 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7753
+	title = tfrkphn.7753.t
+	desc = tfrkphn.7753.d
+	picture = GFX_TFRKPHN_sk_7141
+	is_triggered_only = yes
+	option = { name = tfrkphn.7753.a add_stability = 0.02 }
+}
+country_event = {
+	id = tfrkphn.7754
+	title = tfrkphn.7754.t
+	desc = tfrkphn.7754.d
+	picture = GFX_TFRKPHN_ph_7050
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7754.a
+		custom_effect_tooltip = TFRKPHN_n2_bold_tt
+		add_stability = -0.03
+		hidden_effect = { add_to_variable = { TFRKPHN_n2_sc = 1 } set_country_flag = TFRKPHN_n2_a_bold }
+	}
+	option = {
+		name = tfrkphn.7754.b
+		add_stability = 0.02
+		add_political_power = 30
+	}
+}
+country_event = {
+	id = tfrkphn.7755
+	title = tfrkphn.7755.t
+	desc = tfrkphn.7755.d
+	picture = GFX_TFRKPHN_ph_7055
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7755.a
+		custom_effect_tooltip = TFRKPHN_n2_bold_tt
+		add_stability = -0.03
+		hidden_effect = { add_to_variable = { TFRKPHN_n2_sc = 1 } set_country_flag = TFRKPHN_n2_b_bold }
+	}
+	option = {
+		name = tfrkphn.7755.b
+		add_stability = 0.02
+		add_political_power = 30
+	}
+}
+country_event = {
+	id = tfrkphn.7756
+	title = tfrkphn.7756.t
+	desc = tfrkphn.7756.d
+	picture = GFX_TFRKPHN_sk_7115
+	is_triggered_only = yes
+	option = { name = tfrkphn.7756.a add_stability = 0.05 set_country_flag = TFRKPHN_n2_good set_global_flag = TFRKPHN_n2_ended }
+}
+country_event = {
+	id = tfrkphn.7757
+	title = tfrkphn.7757.t
+	desc = tfrkphn.7757.d
+	picture = GFX_TFRKPHN_ph_7052
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7757.a
+		set_country_flag = TFRKPHN_n2_bad
+		set_global_flag = TFRKPHN_n2_ended
+		hidden_effect = { country_event = { id = tfrkphn.7161 days = 30 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7758
+	title = tfrkphn.7758.t
+	desc = tfrkphn.7758.d
+	picture = GFX_TFRKPHN_sk_7141
+	is_triggered_only = yes
+	option = { name = tfrkphn.7758.a add_stability = 0.02 }
+}
+country_event = {
+	id = tfrkphn.7759
+	title = tfrkphn.7759.t
+	desc = tfrkphn.7759.d
+	picture = GFX_TFRKPHN_ph_7057
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7759.a
+		custom_effect_tooltip = TFRKPHN_n2_bold_tt
+		add_stability = -0.03
+		hidden_effect = { add_to_variable = { TFRKPHN_n2_sc = 1 } set_country_flag = TFRKPHN_n2_a_bold }
+	}
+	option = {
+		name = tfrkphn.7759.b
+		add_stability = 0.02
+		add_political_power = 30
+	}
+}
+country_event = {
+	id = tfrkphn.7760
+	title = tfrkphn.7760.t
+	desc = tfrkphn.7760.d
+	picture = GFX_TFRKPHN_ph_7053
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7760.a
+		custom_effect_tooltip = TFRKPHN_n2_bold_tt
+		add_stability = -0.03
+		hidden_effect = { add_to_variable = { TFRKPHN_n2_sc = 1 } set_country_flag = TFRKPHN_n2_b_bold }
+	}
+	option = {
+		name = tfrkphn.7760.b
+		add_stability = 0.02
+		add_political_power = 30
+	}
+}
+country_event = {
+	id = tfrkphn.7761
+	title = tfrkphn.7761.t
+	desc = tfrkphn.7761.d
+	picture = GFX_TFRKPHN_sk_7245
+	is_triggered_only = yes
+	option = { name = tfrkphn.7761.a add_stability = 0.05 set_country_flag = TFRKPHN_n2_good set_global_flag = TFRKPHN_n2_ended }
+}
+country_event = {
+	id = tfrkphn.7762
+	title = tfrkphn.7762.t
+	desc = tfrkphn.7762.d
+	picture = GFX_TFRKPHN_ph_7052
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7762.a
+		set_country_flag = TFRKPHN_n2_bad
+		set_global_flag = TFRKPHN_n2_ended
+		hidden_effect = { country_event = { id = tfrkphn.7161 days = 30 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7763
+	title = tfrkphn.7763.t
+	desc = tfrkphn.7763.d
+	picture = GFX_TFRKPHN_ph_7143
+	is_triggered_only = yes
+	option = { name = tfrkphn.7763.a add_stability = 0.02 }
+}
+country_event = {
+	id = tfrkphn.7764
+	title = tfrkphn.7764.t
+	desc = tfrkphn.7764.d
+	picture = GFX_TFRKPHN_ph_7049
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7764.a
+		custom_effect_tooltip = TFRKPHN_n2_bold_tt
+		add_stability = -0.03
+		hidden_effect = { add_to_variable = { TFRKPHN_n2_sc = 1 } set_country_flag = TFRKPHN_n2_a_bold }
+	}
+	option = {
+		name = tfrkphn.7764.b
+		add_stability = 0.02
+		add_political_power = 30
+	}
+}
+country_event = {
+	id = tfrkphn.7765
+	title = tfrkphn.7765.t
+	desc = tfrkphn.7765.d
+	picture = GFX_TFRKPHN_ph_7050
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7765.a
+		custom_effect_tooltip = TFRKPHN_n2_bold_tt
+		add_stability = -0.03
+		hidden_effect = { add_to_variable = { TFRKPHN_n2_sc = 1 } set_country_flag = TFRKPHN_n2_b_bold }
+	}
+	option = {
+		name = tfrkphn.7765.b
+		add_stability = 0.02
+		add_political_power = 30
+	}
+}
+country_event = {
+	id = tfrkphn.7766
+	title = tfrkphn.7766.t
+	desc = tfrkphn.7766.d
+	picture = GFX_TFRKPHN_sk_7237
+	is_triggered_only = yes
+	option = { name = tfrkphn.7766.a add_stability = 0.05 set_country_flag = TFRKPHN_n2_good set_global_flag = TFRKPHN_n2_ended }
+}
+country_event = {
+	id = tfrkphn.7767
+	title = tfrkphn.7767.t
+	desc = tfrkphn.7767.d
+	picture = GFX_TFRKPHN_ph_7052
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7767.a
+		set_country_flag = TFRKPHN_n2_bad
+		set_global_flag = TFRKPHN_n2_ended
+		hidden_effect = { country_event = { id = tfrkphn.7162 days = 30 } }
+	}
+}

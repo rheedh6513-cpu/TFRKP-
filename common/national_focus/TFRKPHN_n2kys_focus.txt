@@ -1,0 +1,234 @@
+# [안내] tools/nx_trees/build.py 가 만든다. 권영세 정부 (삼김 다음 대통령).
+focus_tree = {
+	id = TFRKPHN_n2kys_tree
+	country = { factor = 0 }
+	default = no
+	continuous_focus_position = { x = 50 y = 1170 }
+	focus = {
+		id = TFRKPHN_n2kys_01
+		icon = GFX_goal_generic_political_pressure
+		x = 5
+		y = 0
+		cost = 3.75
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 100
+			country_event = { id = tfrkphn.7763 days = 1 }
+		}
+	}
+	focus = {
+		id = TFRKPHN_n2kys_02
+		icon = GFX_goal_generic_consumer_goods
+		x = 3
+		y = 1
+		cost = 7.5
+		prerequisite = { focus = TFRKPHN_n2kys_01 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_n2kys_02_tt
+			hidden_effect = { add_stability = 0.02 }
+		}
+	}
+	focus = {
+		id = TFRKPHN_n2kys_03
+		icon = GFX_goal_generic_national_unity
+		x = 3
+		y = 2
+		cost = 7.5
+		prerequisite = { focus = TFRKPHN_n2kys_02 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_n2kys_03_tt
+			hidden_effect = { add_political_power = 50 }
+		}
+	}
+	focus = {
+		id = TFRKPHN_n2kys_04
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 3
+		y = 3
+		cost = 7.5
+		prerequisite = { focus = TFRKPHN_n2kys_03 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_n2kys_04_tt
+			hidden_effect = { add_stability = 0.01 add_political_power = 25 }
+		}
+	}
+	focus = {
+		id = TFRKPHN_n2kys_05
+		icon = GFX_goal_generic_scales
+		x = 3
+		y = 4
+		cost = 7.5
+		prerequisite = { focus = TFRKPHN_n2kys_04 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = { id = tfrkphn.7764 days = 1 }
+		}
+	}
+	focus = {
+		id = TFRKPHN_n2kys_06
+		icon = GFX_goal_generic_production
+		x = 7
+		y = 1
+		cost = 7.5
+		prerequisite = { focus = TFRKPHN_n2kys_01 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_n2kys_06_tt
+			hidden_effect = { add_political_power = 50 }
+		}
+	}
+	focus = {
+		id = TFRKPHN_n2kys_07
+		icon = GFX_goal_generic_secret_weapon
+		x = 7
+		y = 2
+		cost = 7.5
+		prerequisite = { focus = TFRKPHN_n2kys_06 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_n2kys_07_tt
+			hidden_effect = { add_stability = 0.02 }
+		}
+	}
+	focus = {
+		id = TFRKPHN_n2kys_08
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 7
+		y = 3
+		cost = 7.5
+		prerequisite = { focus = TFRKPHN_n2kys_07 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_n2kys_08_tt
+			hidden_effect = { add_offsite_building = { type = industrial_complex level = 1 } }
+		}
+	}
+	focus = {
+		id = TFRKPHN_n2kys_09
+		icon = GFX_goal_generic_scales
+		x = 7
+		y = 4
+		cost = 7.5
+		prerequisite = { focus = TFRKPHN_n2kys_08 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = { id = tfrkphn.7765 days = 1 }
+		}
+	}
+	focus = {
+		id = TFRKPHN_n2kys_10
+		icon = GFX_goal_generic_political_reform
+		x = 5
+		y = 5
+		cost = 7.5
+		prerequisite = { focus = TFRKPHN_n2kys_05 }
+		prerequisite = { focus = TFRKPHN_n2kys_09 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_n2kys_10_tt
+			hidden_effect = { add_political_power = 100 add_stability = 0.03 }
+		}
+	}
+	focus = {
+		id = TFRKPHN_n2kys_g0
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		x = 5
+		y = 7
+		cost = 2
+		prerequisite = { focus = TFRKPHN_n2kys_10 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_n2kys_g0_tt
+			hidden_effect = { add_political_power = 25 }
+		}
+	}
+	focus = {
+		id = TFRKPHN_n2kys_e1
+		icon = GFX_goal_generic_national_unity
+		x = 3
+		y = 8
+		cost = 2
+		prerequisite = { focus = TFRKPHN_n2kys_g0 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_n2kys_e1_tt
+			hidden_effect = { add_stability = 0.01 }
+		}
+	}
+	focus = {
+		id = TFRKPHN_n2kys_e2
+		icon = GFX_goal_generic_propaganda
+		x = 5
+		y = 8
+		cost = 2
+		prerequisite = { focus = TFRKPHN_n2kys_g0 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_n2kys_e2_tt
+			hidden_effect = { add_stability = 0.01 }
+		}
+	}
+	focus = {
+		id = TFRKPHN_n2kys_e3
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 7
+		y = 8
+		cost = 2
+		prerequisite = { focus = TFRKPHN_n2kys_g0 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_n2kys_e3_tt
+			hidden_effect = { add_stability = 0.01 }
+		}
+	}
+	focus = {
+		id = TFRKPHN_n2kys_e4
+		icon = GFX_goal_generic_trade
+		x = 4
+		y = 9
+		cost = 2
+		prerequisite = { focus = TFRKPHN_n2kys_e1 }
+		prerequisite = { focus = TFRKPHN_n2kys_e2 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_n2kys_e4_tt
+			hidden_effect = { add_political_power = 25 }
+		}
+	}
+	focus = {
+		id = TFRKPHN_n2kys_e5
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 6
+		y = 9
+		cost = 2
+		prerequisite = { focus = TFRKPHN_n2kys_e2 }
+		prerequisite = { focus = TFRKPHN_n2kys_e3 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_n2kys_e5_tt
+			hidden_effect = { add_political_power = 25 }
+		}
+	}
+	focus = {
+		id = TFRKPHN_n2kys_g9
+		icon = GFX_goal_generic_political_pressure
+		x = 5
+		y = 10
+		cost = 2
+		prerequisite = { focus = TFRKPHN_n2kys_e4 }
+		prerequisite = { focus = TFRKPHN_n2kys_e5 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_n2_end_tt
+			hidden_effect = {
+				if = { limit = { check_variable = { TFRKPHN_n2_sc > 1.5 } has_stability > 0.4 }
+					country_event = { id = tfrkphn.7766 days = 1 }
+				}
+				else = { country_event = { id = tfrkphn.7767 days = 1 } }
+			}
+		}
+	}
+}
