@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + '/'
 X = 'NOT = { has_focus_tree = TFRKPHN_sim_tree } OR = { has_country_flag = TFRKPHN_ahn_coal_ended has_country_flag = TFRKPHN_ahn_jp_left }'
 FACE = {7: ('lyh', 'gfx/leaders/KOR/TFRKPHN_lee_young_hee.png'), 16: ('kyg', 'gfx/leaders/KOR/TFRKPHN_kim_yu_geun.png'), 17: ('jsc', 'gfx/leaders/KOR/TFRKPHN_jang_sung_chul.png')}	# 사용자 사진 2026-12-10 22시 23분
-P = {7: ('이영희', '국민의당 울산 정치인\\n울산시장 선거 후보 (2018)', 'ulsan', '울산광역시장', 6), 16: ('김유근', '화장품 사업가\\n바른미래당 경남지사 선거 후보 (2018)', 'gyeongnam', '경상남도지사', 4), 17: ('장성철', '바른미래당 제주도당 위원장\\n제주지사 선거 후보 (2018)', 'jeju', '제주특별자치도지사', 6)}
+P = {7: ('이영희', '국민의당 울산 정치인\\n바른미래당 울산시장 선거 후보 (2018)', 'ulsan', '울산광역시장', 6), 16: ('김유근', '화장품 사업가\\n바른미래당 경남지사 선거 후보 (2018)', 'gyeongnam', '경상남도지사', 4), 17: ('장성철', '바른미래당 제주도당 위원장\\n제주지사 선거 후보 (2018)', 'jeju', '제주특별자치도지사', 6)}
 def rd(p): return open(R + p, encoding='utf-8').read()
 def wr(p, s): open(R + p, 'w', encoding='utf-8', newline='\n').write(s)
 # 1. 이름, 이력, 정당 이름표
