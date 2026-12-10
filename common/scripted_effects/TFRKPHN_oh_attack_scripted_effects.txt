@@ -1,12 +1,16 @@
-# [안내] 오세훈 피습 줄기의 탄핵 표결. tools/rival/attack.py 가 만든다.
+# [안내] 오세훈 피습 시도 줄기의 탄핵 표결. tools/rival/attack.py 가 만든다.
+# 찬성 = (300 - 여당 의석) + 여당 이탈표. 이탈표 = 35 (경호구역 연행으로 돌아선 소장파) + (60 - 대결 저울) x 1.5 + 당내 불만 x 0.3, 0~90.
+# 사용자 2026-12-10 19시 45분 "피습은 너무 동정이 커질거같아서 탄핵이 아예 안될듯": 피습 시도로 바꾸고, 무리하면 탄핵이 실제로 가능하게 맞춤.
 TFRKPHN_oh_atk_vote = {
 	set_variable = { TFRKPHN_oh_atk_yes = 300 }
 	if = { limit = { has_variable = KOR_NatAsm_PPP_seats } subtract_from_variable = { TFRKPHN_oh_atk_yes = KOR_NatAsm_PPP_seats } }
 	else = { subtract_from_variable = { TFRKPHN_oh_atk_yes = 170 } }
 	set_temp_variable = { oa_d = 60 }
 	if = { limit = { has_variable = TFRKPHN_riv } subtract_from_temp_variable = { oa_d = TFRKPHN_riv } }
-	multiply_temp_variable = { oa_d = 0.8 }
-	clamp_temp_variable = { var = oa_d min = 0 max = 40 }
+	multiply_temp_variable = { oa_d = 1.5 }
+	add_to_temp_variable = { oa_d = 35 }
+	if = { limit = { has_variable = TFRKPHN_hg_rift } set_temp_variable = { oa_r = TFRKPHN_hg_rift } multiply_temp_variable = { oa_r = 0.3 } add_to_temp_variable = { oa_d = oa_r } }
+	clamp_temp_variable = { var = oa_d min = 0 max = 90 }
 	add_to_variable = { TFRKPHN_oh_atk_yes = oa_d }
 	round_variable = TFRKPHN_oh_atk_yes
 	if = { limit = { check_variable = { TFRKPHN_oh_atk_yes > 199.5 } } country_event = { id = tfrkphn.7802 days = 1 } }

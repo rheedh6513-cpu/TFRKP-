@@ -38,7 +38,7 @@ EV[7799] = ('경호구역', 'GFX_TFRKPHN_hp_7673',
 '여당 안에서도 흔들림이 시작됐다. 수도권 소장파 의원 몇은 경호법 재개정안을 내겠다고 했다. 민정수석은 오히려 지금 물러서면 정부가 위축됐다는 신호가 된다며 집회 단체의 자금 조사를 예정대로 진행하자고 했다. 경호처장은 대통령의 다음 지역 일정이 다음 주 부산이라고 보고했다.\n\n'
 '오세훈은 2011년 시장직을 걸었던 주민투표를 떠올렸다. 그는 그때 물러서지 않았고, 그 결과로 자리를 내려놓았다.',
  [('a', '집회 제한을 되돌린다', 'add_political_power = -75 add_stability = 0.02', riv(-4), rtt(-4) + '\\n이 줄기는 여기서 끝납니다'),
-  ('b', '자금 조사까지 밀고 간다', 'add_political_power = 50 add_stability = -0.03', riv(-8) + ' set_country_flag = TFRKPHN_oh_atk_push', rtt(-8) + '\\n§R야당이 탄핵소추를 준비합니다§!')])
+  ('b', '자금 조사까지 밀고 간다', 'add_political_power = 50 add_stability = -0.03', riv(-12) + ' set_country_flag = TFRKPHN_oh_atk_push', rtt(-12) + '\\n§R야당이 탄핵소추를 준비합니다§!')])
 
 EV[7800] = ('탄핵소추안', 'GFX_TFRKPHN_hp_7672',
 '민주당은 대통령 탄핵소추안을 발의했다. 소추 사유는 세 가지였다. 경호법을 핑계로 헌법이 보장한 집회의 자유를 침해했다는 것, 정부에 비판적인 단체의 자금을 법적 근거 없이 조사했다는 것, 그리고 국회의 재개정 요구를 거부했다는 것이었다. 탄핵소추에는 재적 의원 삼분의 이, 이백 명의 찬성이 필요했다.\n\n'
@@ -46,8 +46,8 @@ EV[7800] = ('탄핵소추안', 'GFX_TFRKPHN_hp_7672',
 '「우리만으로는 이백 명이 안 됩니다. 내일 결과는 여당 의원들의 양심에 달렸습니다. 그분들께 대통령을 끌어내리자고 하지 맙시다. 헌법을 지키자고만 합시다.」\n\n'
 '여당 원내대표실은 밤새 이탈표를 셌다. 피습 직후 대통령에게 박수를 보냈던 의원들 가운데 일부가 그날 저녁 전화를 받지 않았다. 대통령실 정무수석은 대통령에게 두 가지 길을 보고했다. 표결 전에 대국민 담화로 경호법 재개정을 약속하는 길과, 아무것도 약속하지 않고 표결을 기다리는 길이었다. 담화를 하면 이탈표 일부는 돌아오지만 대통령이 잘못을 인정하는 모양이 된다.\n\n'
 '오세훈은 담화 원고를 한 번 읽고, 표결이 끝날 때까지 집무실을 지키겠다고 했다.',
- [('a', '표결 전에 담화로 재개정을 약속한다', 'add_political_power = -100', riv(6) + ' TFRKPHN_oh_atk_vote = yes', rtt(6) + ' 뒤 표결\\n찬성 = 여당이 아닌 의석 + 여당 이탈표 (대결 저울이 낮을수록 많음). 200표 넘으면 가결'),
-  ('b', '그대로 표결을 기다린다', '', 'TFRKPHN_oh_atk_vote = yes', '찬성 = 여당이 아닌 의석 + 여당 이탈표 (대결 저울이 낮을수록 많음). 200표 넘으면 가결')])
+ [('a', '표결 전에 담화로 재개정을 약속한다', 'add_political_power = -100', riv(6) + ' TFRKPHN_oh_atk_vote = yes', rtt(6) + ' 뒤 표결\\n찬성 = 여당이 아닌 의석 + 여당 이탈표 (소장파 35 + 대결 저울이 60보다 낮은 만큼 x 1.5 + 당내 불만). 200표 넘으면 가결'),
+  ('b', '그대로 표결을 기다린다', '', 'TFRKPHN_oh_atk_vote = yes', '찬성 = 여당이 아닌 의석 + 여당 이탈표 (소장파 35 + 대결 저울이 60보다 낮은 만큼 x 1.5 + 당내 불만). 200표 넘으면 가결')])
 
 EV[7801] = ('부결', 'GFX_TFRKPHN_hp_7674',
 '개표 결과는 찬성 [?TFRKPHN_oh_atk_yes|0]표였다. 이백 표에 못 미쳤다. 국회의장이 부결을 선포하자 여당 의석에서 박수가 나왔지만 길지 않았다. 이탈표를 던진 여당 의원들은 표결이 끝나자마자 본회의장을 빠져나갔다.\n\n'
@@ -66,15 +66,19 @@ EV[7802] = ('직무 정지', 'GFX_TFRKPHN_hp_7672',
 '그는 담화 직후 경호법 재개정안에 서명했다. 석 달의 직무 정지 동안 미뤄진 예산과 법안이 책상 위에 쌓여 있었다.',
  [('a', '업무에 복귀한다', 'add_stability = -0.08 add_political_power = -150', 'set_variable = { TFRKPHN_riv = 32 }', '대결 저울이 §R32§!로 떨어집니다\\n석 달의 직무 정지로 미뤄진 일들')])
 
-SE = '''# [안내] 오세훈 피습 줄기의 탄핵 표결. tools/rival/attack.py 가 만든다.
+SE = '''# [안내] 오세훈 피습 시도 줄기의 탄핵 표결. tools/rival/attack.py 가 만든다.
+# 찬성 = (300 - 여당 의석) + 여당 이탈표. 이탈표 = 35 (경호구역 연행으로 돌아선 소장파) + (60 - 대결 저울) x 1.5 + 당내 불만 x 0.3, 0~90.
+# 사용자 2026-12-10 19시 45분 "피습은 너무 동정이 커질거같아서 탄핵이 아예 안될듯": 피습 시도로 바꾸고, 무리하면 탄핵이 실제로 가능하게 맞춤.
 TFRKPHN_oh_atk_vote = {
 	set_variable = { TFRKPHN_oh_atk_yes = 300 }
 	if = { limit = { has_variable = KOR_NatAsm_PPP_seats } subtract_from_variable = { TFRKPHN_oh_atk_yes = KOR_NatAsm_PPP_seats } }
 	else = { subtract_from_variable = { TFRKPHN_oh_atk_yes = 170 } }
 	set_temp_variable = { oa_d = 60 }
 	if = { limit = { has_variable = TFRKPHN_riv } subtract_from_temp_variable = { oa_d = TFRKPHN_riv } }
-	multiply_temp_variable = { oa_d = 0.8 }
-	clamp_temp_variable = { var = oa_d min = 0 max = 40 }
+	multiply_temp_variable = { oa_d = 1.5 }
+	add_to_temp_variable = { oa_d = 35 }
+	if = { limit = { has_variable = TFRKPHN_hg_rift } set_temp_variable = { oa_r = TFRKPHN_hg_rift } multiply_temp_variable = { oa_r = 0.3 } add_to_temp_variable = { oa_d = oa_r } }
+	clamp_temp_variable = { var = oa_d min = 0 max = 90 }
 	add_to_variable = { TFRKPHN_oh_atk_yes = oa_d }
 	round_variable = TFRKPHN_oh_atk_yes
 	if = { limit = { check_variable = { TFRKPHN_oh_atk_yes > 199.5 } } country_event = { id = tfrkphn.7802 days = 1 } }
