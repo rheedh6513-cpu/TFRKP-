@@ -6,8 +6,8 @@ TFRKPHN_heir_calc = {
 	if = { limit = { has_completed_focus = TFRKPHN_cho_s1 } add_to_variable = { TFRKPHN_heir = 1 } }
 	if = { limit = { has_completed_focus = TFRKPHN_cho_s2 } add_to_variable = { TFRKPHN_heir = 1 } }
 	if = { limit = { has_completed_focus = TFRKPHN_cho_s3 } add_to_variable = { TFRKPHN_heir = -1 } }
-	if = { limit = { has_completed_focus = TFRKPHN_cho_j5 } add_to_variable = { TFRKPHN_heir = -1 } }
-	if = { limit = { has_completed_focus = TFRKPHN_cho_j5 } add_to_variable = { TFRKPHN_heir = -1 } }
+	if = { limit = { has_completed_focus = TFRKPHN_cho_j1 } add_to_variable = { TFRKPHN_heir = -1 } }
+	if = { limit = { has_completed_focus = TFRKPHN_cho_j1 } add_to_variable = { TFRKPHN_heir = -1 } }
 	if = { limit = { has_variable = TFRKPHN_heir_adj } add_to_variable = { TFRKPHN_heir = TFRKPHN_heir_adj } }
 	if = { limit = { has_variable = TFRKPHN_heir_say } add_to_variable = { TFRKPHN_heir = TFRKPHN_heir_say } }
 	round_variable = TFRKPHN_heir
