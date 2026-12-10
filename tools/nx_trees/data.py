@@ -144,7 +144,7 @@ P['kbg'] = dict(
 P['hng'] = dict(
  name='홍남기', flag='TFRKPHN_n2_hng',
  ev=dict(open=7758, a=7759, b=7760, good=7761, bad=7762),
- pics=dict(open='GFX_TFRKPHN_sk_7141', a='GFX_TFRKPHN_ph_7057', b='GFX_TFRKPHN_ph_7053', good='GFX_TFRKPHN_sk_7245', bad='GFX_TFRKPHN_ph_7052'),
+ pics=dict(open='GFX_TFRKPHN_hp_7758', a='GFX_TFRKPHN_hp_7759', b='GFX_TFRKPHN_hp_7760', good='GFX_TFRKPHN_hp_7761', bad='GFX_TFRKPHN_hp_7762'),
  F=[
   ('01', '곳간 열쇠', '평생을 경제 관료로 산 사람이 대통령이 되었습니다. 곳간을 지키기만 하지 않고 채우겠다고 약속합니다.'),
   ('02', '재정준칙', '부총리 시절 내놓았다가 여당에게는 때가 아니라는, 야당에게는 맹탕이라는 비판을 받고 국회를 넘지 못한 재정준칙을 다시 냅니다.'),
