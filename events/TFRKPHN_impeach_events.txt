@@ -142,9 +142,10 @@ country_event = {
 		custom_effect_tooltip = TFRKPHN_e21_uni_tt
 		hidden_effect = {
 			set_country_flag = TFRKPHN_e21_talks
-			set_variable = { TFRKPHN_e21_uni = 20 }
+			set_variable = { TFRKPHN_e21_uni = 10 }
 			if = { limit = { has_completed_focus = TFRKPHN_hong_b05_05 } add_to_variable = { TFRKPHN_e21_uni = 20 } }
 			if = { limit = { has_completed_focus = TFRKPHN_hong_b05_03 } add_to_variable = { TFRKPHN_e21_uni = -20 } }
+			clamp_variable = { var = TFRKPHN_e21_uni min = 0 max = 100 }
 			activate_mission = TFRKPHN_e21_deadline
 		}
 	}
