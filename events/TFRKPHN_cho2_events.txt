@@ -134,7 +134,7 @@ country_event = {
 	}
 	option = {
 		name = tfrkphn.7172.b
-		trigger = { check_variable = { TFRKPHN_heir < -0.5 } }	# heir_scale
+		trigger = { NOT = { check_variable = { TFRKPHN_heir > -0.5 } } }	# heir_scale
 		custom_effect_tooltip = TFRKPHN_hs_res_kmu_tt
 		ai_chance = { factor = 50 }
 		add_political_power = 25

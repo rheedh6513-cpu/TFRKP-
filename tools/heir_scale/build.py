@@ -129,7 +129,7 @@ def patch():
         a = '\t\tname = tfrkphn.7172.a\n'; j = s.index(a, i)
         s = s[:j + len(a)] + '\t\ttrigger = { check_variable = { TFRKPHN_heir > -0.5 } }\t# heir_scale\n\t\tcustom_effect_tooltip = TFRKPHN_hs_res_kjt_tt\n' + s[j + len(a):]
         a = '\t\tname = tfrkphn.7172.b\n'; j = s.index(a, i)
-        s = s[:j + len(a)] + '\t\ttrigger = { check_variable = { TFRKPHN_heir < -0.5 } }\t# heir_scale\n\t\tcustom_effect_tooltip = TFRKPHN_hs_res_kmu_tt\n' + s[j + len(a):]
+        s = s[:j + len(a)] + '\t\ttrigger = { NOT = { check_variable = { TFRKPHN_heir > -0.5 } } }\t# heir_scale\n\t\tcustom_effect_tooltip = TFRKPHN_hs_res_kmu_tt\n' + s[j + len(a):]
         wr(p, s)
     # 3) 토요일 광장 탭에 저울 아이콘과 글
     p = 'interface/TFRKPHN_cho_rally.gui'; s = rd(p)
