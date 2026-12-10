@@ -17,7 +17,6 @@ TFRKPHN_jt_setup = {
 	if = { limit = { check_variable = { jt_pop > 1.5 } } divide_temp_variable = { jt_pop = 100 } }
 	set_temp_variable = { jt_a = jt_pop } multiply_temp_variable = { jt_a = 50 } add_to_temp_variable = { jt_a = 12 }
 	clamp_temp_variable = { var = jt_a min = 14 max = 42 }
-	if = { limit = { has_focus_tree = TFRKPHN_sim_tree } TFRKPHN_l6_jp_calc = yes }
 	set_temp_variable = { jt_p = TFRKPHN_l6_v1 }
 	set_temp_variable = { jt_s = jt_a }
 	clr_country_flag = TFRKPHN_jt_cons1
