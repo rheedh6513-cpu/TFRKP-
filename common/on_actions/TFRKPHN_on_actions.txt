@@ -157,7 +157,8 @@ if = { limit = { has_country_flag = TFRKPHN_l6_started has_variable = TFRKPHN_l6
 if = { limit = { has_country_flag = TFRKP_HN_hong_president has_completed_focus = TFRKPHN_hong_b02_02 NOT = { has_country_flag = TFRKPHN_grief_set } } set_country_flag = TFRKPHN_grief_set country_event = { id = tfrkphn.6970 days = 150 } }
 # <<< 홍준표 유족
 # >>> 여당 단체장
-if = { limit = { NOT = { has_country_flag = TFRKPHN_ally_tick } } set_country_flag = { flag = TFRKPHN_ally_tick days = 30 value = 1 } TFRKPHN_ally_apply = yes TFRKPHN_opp_apply = yes }	# local_opp 야당 단체장 (tools/local_opp/build.py)
+if = { limit = { NOT = { has_country_flag = TFRKPHN_ally_tick } } set_country_flag = { flag = TFRKPHN_ally_tick days = 30 value = 1 } TFRKPHN_ally_apply = yes TFRKPHN_opp_apply = yes TFRKPHN_local_icon_pass = yes }
+if = { limit = { NOT = { has_country_flag = TFRKPHN_local_icon_once } } set_country_flag = TFRKPHN_local_icon_once TFRKPHN_ally_apply = yes TFRKPHN_opp_apply = yes TFRKPHN_local_icon_pass = yes }	# local_icon: 예전 저장에서도 바로	# local_opp 야당 단체장 (tools/local_opp/build.py)
 # <<< 여당 단체장
 # >>> 개발 중반 (dev_mid_build.py)
 if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon NOT = { has_country_flag = TFRKPHN_dev_1 } has_completed_focus = TFRKPHN_oh_se_hoon_b01_01 date > 2027.8.31 } set_country_flag = TFRKPHN_dev_1 country_event = { id = tfrkphn.6776 } }
