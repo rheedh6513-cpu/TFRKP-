@@ -115,6 +115,65 @@ for r, items in route.items():
                 NEW[k] = v
     for n, c in C.items(): ticlog[n] += max(0, c[0] - 1)
 
+# 4. 대통령을 이름으로 (사용자 2026-12-10 19시 1분 "전부 고쳐", 본편 분석: 이 모드는 "대통령은"이 본편의 다섯 배)
+#  - 사건 안에 지금 대통령의 이름(X 대통령, 앞에 '전' 없음)이 하나뿐이면 문장 첫머리 '대통령은/이/의/도/에게'를
+#    두 번에 한 번 이름으로 바꾼다.
+#  - 이름이 없으면 첫 번째 '대통령은' 앞에 [KOR.GetLeader] 를 붙여 게임 속 지도자 이름이 나오게 한다.
+PRES = '홍준표 이인제 오세훈 조원진 우원식 김부겸 김동연 김무성 임종석 홍남기 권영세 심상정 안철수 이낙연 김진태 김문수 이정현 이재명 황교안 정진석'.split()
+def has_batchim(w):
+    c = ord(w[-1]) - 0xAC00
+    return 0 <= c < 11172 and c % 28 != 0
+def josa(name, p):
+    b = has_batchim(name)
+    return name + {'은': '은' if b else '는', '이': '이' if b else '가', '의': '의', '도': '도', '에게': '에게'}[p]
+SPAT = re.compile(r'(^|(?<=[.!?] )|(?<=\\n))대통령(은|이|의|도|에게) ')
+pres_log = collections.Counter()
+for k in list(D):
+    if not re.match(r'^tfrkphn\.\d+\.d$', k) or protected(k, D, SRC, HF): continue
+    v = NEW.get(k, D[k])
+    if 'GetLeader]' in v: continue
+    nar = re.sub(r'\\"(.*?)\\"', '', v)
+    names = set()
+    for m in re.finditer(r'(' + '|'.join(PRES) + r') 대통령', nar):
+        pre = nar[max(0, m.start() - 3):m.start()]
+        if not pre.endswith(('전 ', '직 ')): names.add(m.group(1))
+    parts = re.split(r'(\\"(?:[^\\]|\\(?!"))*?\\")', v)
+    cnt = [0]
+    if len(names) == 1:
+        nm = names.pop()
+        def f(m):
+            cnt[0] += 1
+            if cnt[0] % 2 == 0:
+                pres_log['이름'] += 1
+                return m.group(1) + josa(nm, m.group(2)) + ' '
+            return m.group(0)
+    elif not names:
+        n_ = int(k.split('.')[1])
+        # 내각제와 총리 순번 시기(지도자가 총리로 바뀜), 탄핵, 사망, 권한대행 사건은 이름을 넣지 않는다
+        if 7040 <= n_ <= 7165 or 7190 <= n_ <= 7191 or any(w in nar for w in ('권한대행', '파면', '서거', '국가장', '사망', '탄핵', '총리 순번', '공관 열쇠')):
+            continue
+        def f(m):
+            cnt[0] += 1
+            if cnt[0] == 1:
+                pres_log['GetLeader'] += 1
+                return m.group(1) + '[KOR.GetLeader] 대통령' + m.group(2) + ' '
+            return m.group(0)
+    else:
+        continue
+    for i in range(0, len(parts), 2):
+        parts[i] = SPAT.sub(f, parts[i])
+    nv = ''.join(parts)
+    if nv != v: NEW[k] = nv
+
+# 5. 물건, 이름 없는 사람으로 닫던 끝 고치기
+from fix_tail import FIX
+for n, (old, new) in FIX.items():
+    k = 'tfrkphn.%s.d' % n
+    if protected(k, D, SRC, HF): print('사람이 쓴 글이라 건너뜀', k); continue
+    v = NEW.get(k, D[k])
+    if old not in v: print('끝 고치기: 자리 못 찾음', k); continue
+    NEW[k] = v.replace(old, new, 1)
+
 # 쓰기
 NEW = {k: v for k, v in NEW.items() if v != D.get(k)}
 with open(OUT, 'w', encoding='utf-8-sig') as f:
@@ -123,3 +182,4 @@ with open(OUT, 'w', encoding='utf-8-sig') as f:
         f.write(' %s:0 "%s"\n' % (k, NEW[k]))
 print('해라체로 바꾼 본문', len(conv_keys), '덧붙임', len(ADD), '바뀐 키', len(NEW))
 print('버릇 표현 바꾼 수', dict(ticlog))
+print('대통령 이름', dict(pres_log))
