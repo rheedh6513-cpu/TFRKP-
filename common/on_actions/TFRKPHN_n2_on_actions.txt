@@ -7,6 +7,14 @@ on_actions = {
 				TFRKPHN_n2_le_calc = yes
 				country_event = { id = tfrkphn.7768 }
 			}
+			if = { limit = { has_global_flag = PRC_japanese_gaw_victory_global NOT = { has_country_flag = TFRKPHN_n2_gaw_seen } }
+				set_country_flag = TFRKPHN_n2_gaw_seen
+				if = { limit = { has_focus_tree = TFRKPHN_n2kdy_tree } country_event = { id = tfrkphn.7769 days = 1 } }
+				if = { limit = { has_focus_tree = TFRKPHN_n2ijs_tree } country_event = { id = tfrkphn.7770 days = 1 } }
+				if = { limit = { has_focus_tree = TFRKPHN_n2kbg_tree } country_event = { id = tfrkphn.7771 days = 1 } }
+				if = { limit = { has_focus_tree = TFRKPHN_n2hng_tree } country_event = { id = tfrkphn.7772 days = 1 } }
+				if = { limit = { has_focus_tree = TFRKPHN_n2kys_tree } country_event = { id = tfrkphn.7773 days = 1 } }
+			}
 		}
 	}
 }

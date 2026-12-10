@@ -57,6 +57,7 @@ def tree(w, p):
             if slot == 'g0':
                 o.append('\t\t\thidden_effect = { if = { limit = { NOT = { has_country_flag = TFRKPHN_n2_le_done } } set_country_flag = TFRKPHN_n2_le_done TFRKPHN_n2_le_calc = yes country_event = { id = tfrkphn.7768 } } }\t# mech: 임기 안에 지선이 없었으면 여기서')
         o += ['\t\t}', '\t}']
+    o += ['\t# Korea Plus 원본의 국방개혁 가지와 대아대전 가지 (사용자 2026-12-10 12시 25분 "본편 군사중점")', '\tshared_focus = KOR_yoon_army_upper', '\tshared_focus = KOR_gwr_reserve_forces']
     o.append('}')
     open(R + f'common/national_focus/TFRKPHN_n2{w}_focus.txt', 'w', encoding='utf-8', newline='\n').write('\n'.join(o) + '\n')
 

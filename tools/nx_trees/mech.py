@@ -8,7 +8,7 @@
 import os, re, sys
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + '/'
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from data import P, CAB, LE
+from data import P, CAB, LE, WIN
 def esc(t): return t.replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n')
 CAT = {'HM': 'head_minister', 'FM': 'foreign_minister', 'EM': 'economic_minister', 'IM': 'interior_minister', 'IntelM': 'intelligence_minister', 'TM': 'theorist_minister'}
 def iname(w, k, role): return f'TFRKPHN_n2_{w}_{k}_{role}'
@@ -50,7 +50,9 @@ def effects():
     win = ' '.join(f'AND = {{ date > {y}.6.2 date < {y}.7.1 }}' for y in (2034, 2038, 2042))
     oa = ['# [안내] tools/nx_trees/mech.py 가 만든다. 다음 대통령 임기 안의 지방선거.', 'on_actions = {', '\ton_weekly_KOR = {', '\t\teffect = {',
           f'\t\t\tif = {{ limit = {{ OR = {{ {trees} }} OR = {{ {win} }} NOT = {{ has_country_flag = TFRKPHN_n2_le_done }} NOT = {{ has_country_flag = {{ flag = TFRKPHN_n2_term days < 300 }} }} }}',
-          '\t\t\t\tset_country_flag = TFRKPHN_n2_le_done', '\t\t\t\tTFRKPHN_n2_le_calc = yes', f'\t\t\t\tcountry_event = {{ id = tfrkphn.{LE["ev"]} }}', '\t\t\t}', '\t\t}', '\t}', '}']
+          '\t\t\t\tset_country_flag = TFRKPHN_n2_le_done', '\t\t\t\tTFRKPHN_n2_le_calc = yes', f'\t\t\t\tcountry_event = {{ id = tfrkphn.{LE["ev"]} }}', '\t\t\t}', \
+          '\t\t\tif = { limit = { has_global_flag = PRC_japanese_gaw_victory_global NOT = { has_country_flag = TFRKPHN_n2_gaw_seen } }', '\t\t\t\tset_country_flag = TFRKPHN_n2_gaw_seen'] + \
+          [f'\t\t\t\tif = {{ limit = {{ has_focus_tree = TFRKPHN_n2{w}_tree }} country_event = {{ id = tfrkphn.{WIN[w][0]} days = 1 }} }}' for w in P] + ['\t\t\t}', '\t\t}', '\t}', '}']
     open(R + 'common/on_actions/TFRKPHN_n2_on_actions.txt', 'w', encoding='utf-8', newline='\n').write('\n'.join(oa) + '\n')
     sl = ['# [안내] tools/nx_trees/mech.py 가 만든다.', 'defined_text = {', '\tname = TFRKPHN_n2_party',
           '\ttext = { trigger = { has_country_flag = TFRKPHN_n2_kys } localization_key = TFRKPHN_sk_party_hjr }', '\ttext = { localization_key = TFRKPHN_sk_party_new }', '}',
@@ -65,6 +67,9 @@ def event():
     for g, (pt, st) in pts.items():
         o.append(f'\t\tif = {{ limit = {{ check_variable = {{ TFRKPHN_n2_le_g = {g} }} }} add_stability = {st} custom_effect_tooltip = TFRKPHN_n2_le_tt{g} hidden_effect = {{ set_variable = {{ TFRKPHN_n2_le_pt = {pt} }} }} }}')
     o.append('\t}\n}')
+    for w, (n, t, a_, d) in WIN.items():
+        o.append(f'country_event = {{\n\tid = tfrkphn.{n}\n\ttitle = tfrkphn.{n}.t\n\tdesc = tfrkphn.{n}.d\n\tpicture = GFX_TFRKPHN_ph_7248\n\tis_triggered_only = yes\n\tfire_only_once = yes\n'
+                 f'\toption = {{\n\t\tname = tfrkphn.{n}.a\n\t\tadd_stability = 0.05\n\t\tadd_political_power = 100\n\t\tcustom_effect_tooltip = TFRKPHN_n2_win_tt\n\t\thidden_effect = {{ add_to_variable = {{ TFRKPHN_n2_sc = 1 }} }}\n\t}}\n}}')
     open(R + 'events/TFRKPHN_n2_le_events.txt', 'w', encoding='utf-8', newline='\n').write('\n'.join(o) + '\n')
 
 def loc():
@@ -78,6 +83,10 @@ def loc():
     for g, d in LE['d'].items(): L.append(f' TFRKPHN_n2_le_d{g}:0 "{esc(d)}"')
     tt = {4: '안정도 §G+5%§!\n결말 점수 §G+2§!', 3: '안정도 §G+2%§!\n결말 점수 §G+1§!', 2: '안정도 §R-2%§!\n결말 점수 §Y+0§!', 1: '안정도 §R-5%§!\n결말 점수 §R-1§!'}
     for g, t in tt.items(): L.append(f' TFRKPHN_n2_le_tt{g}:0 "{esc(t)}"')
+    for w, (n, t, a_, d) in WIN.items():
+        assert len(d.replace('\n', '')) >= 450, (w, len(d))
+        L += [f' tfrkphn.{n}.t:0 "{t}"', f' tfrkphn.{n}.d:0 "{esc(d)}"', f' tfrkphn.{n}.a:0 "{a_}"']
+    L.append(' TFRKPHN_n2_win_tt:0 "결말 점수 §G+1§! (전쟁을 끝낸 대통령)"')
     L.append(' TFRKPHN_n2_term_tt:0 "임기 넷째 해가 끝나야 고를 수 있습니다."')
     txt = '\n'.join(L) + '\n'
     bad = {c for c in txt if not (('\uac00' <= c <= '\ud7a3') or ord(c) < 128 or c in '§£')}
@@ -103,7 +112,7 @@ def patch():
         for w in P:
             a = f'set_country_flag = TFRKPHN_n2_{w}\t# nx_trees'
             assert s.count(a) == 1, w
-            s = s.replace(a, f'set_country_flag = TFRKPHN_n2_{w} TFRKPHN_n2_cab_{w} = yes set_country_flag = {{ flag = TFRKPHN_n2_term days = 1460 }}\t# nx_trees # nx_cab')
+            s = s.replace(a, f'set_country_flag = TFRKPHN_n2_{w} TFRKPHN_n2_cab_{w} = yes set_country_flag = {{ flag = TFRKPHN_n2_term days = 1460 }} if = {{ limit = {{ has_global_flag = PRC_japanese_gaw_victory_global }} set_country_flag = TFRKPHN_n2_gaw_seen }}\t# nx_trees # nx_cab # nx_win')
     open(fp, 'w', encoding='utf-8', newline='').write(s.replace('\n', nl))
 
 if __name__ == '__main__':
