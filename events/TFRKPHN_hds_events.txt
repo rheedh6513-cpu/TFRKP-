@@ -1,0 +1,20 @@
+add_namespace = tfrkphn
+# [안내] tools/hds/build.py 가 만든다.
+country_event = {
+	id = tfrkphn.7783
+	title = tfrkphn.7783.t
+	desc = tfrkphn.7783.d
+	picture = GFX_TFRKPHN_ph_7057
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7783.a
+		custom_effect_tooltip = tfrkphn.7783.a_tt
+		hidden_effect = { add_stability = 0.03 add_political_power = -50 }
+	}
+	option = {
+		name = tfrkphn.7783.b
+		custom_effect_tooltip = tfrkphn.7783.b_tt
+		hidden_effect = { add_political_power = 30 add_stability = -0.02 }
+	}
+}
