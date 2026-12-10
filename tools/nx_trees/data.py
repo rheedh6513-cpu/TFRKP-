@@ -54,7 +54,7 @@ P['kdy'] = dict(
 P['ijs'] = dict(
  name='임종석', flag='TFRKPHN_n2_ijs',
  ev=dict(open=7748, a=7749, b=7750, good=7751, bad=7752),
- pics=dict(open='GFX_TFRKPHN_sk_7141', a='GFX_TFRKPHN_ph_7049', b='GFX_TFRKPHN_ph_7047', good='GFX_TFRKPHN_sk_7253', bad='GFX_TFRKPHN_ph_7052'),
+ pics=dict(open='GFX_TFRKPHN_hp_7748', a='GFX_TFRKPHN_hp_7749', b='GFX_TFRKPHN_hp_7750', good='GFX_TFRKPHN_hp_7751', bad='GFX_TFRKPHN_hp_7752'),
  F=[
   ('01', '판문점에서 온 사람', '2018년 남북정상회담 준비위원장이 대통령이 되었습니다. 한때 통일을 봉인하자던 사람이 통일된 땅을 맡습니다. 북쪽의 군정을 끝내겠다고 약속합니다.'),
   ('02', '군정을 민정으로', '군정 사령부의 일을 하나씩 민간 행정으로 넘깁니다.'),
