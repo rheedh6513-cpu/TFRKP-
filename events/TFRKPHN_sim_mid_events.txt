@@ -1,0 +1,32 @@
+add_namespace = tfrkphn
+# [안내] tools/sim_mid/build.py 가 만든다. 심상정 트리 가운데 사건.
+country_event = {
+	id = tfrkphn.7740
+	title = tfrkphn.7740.t
+	desc = tfrkphn.7740.d
+	picture = GFX_TFRKPHN_sim_memory
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7740.a
+	}
+}
+country_event = {
+	id = tfrkphn.7741
+	title = tfrkphn.7741.t
+	desc = tfrkphn.7741.d
+	picture = GFX_TFRKPHN_sim_three
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7741.a
+	}
+}
+country_event = {
+	id = tfrkphn.7742
+	title = tfrkphn.7742.t
+	desc = tfrkphn.7742.d
+	picture = GFX_TFRKPHN_sim_same_cvs
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7742.a
+	}
+}
