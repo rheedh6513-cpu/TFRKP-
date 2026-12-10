@@ -1,0 +1,320 @@
+# [안내] tools/nx_trees/mech.py 가 만든다. 삼김 다음 대통령 다섯 정부의 내각.
+ideas = {
+	head_minister = {
+		TFRKPHN_n2_kdy_chung_sye_kyun_HM = {
+			picture = KOR_chung_sye_kyun
+			allowed = { original_tag = KOR }
+			allowed_to_remove = { head_minister_trigger = yes }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_kdy_cabinet_set }
+			traits = {
+				KOR_faction_DPK
+				TFRKPHN_trait_former_speaker
+			}
+		}
+		TFRKPHN_n2_ijs_kim_gyeong_soo_HM = {
+			picture = KOR_kim_gyeong_soo
+			allowed = { original_tag = KOR }
+			allowed_to_remove = { head_minister_trigger = yes }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_ijs_cabinet_set }
+			traits = {
+				KOR_faction_DPK
+				hog_pragmatic_statesman
+			}
+		}
+		TFRKPHN_n2_kbg_chung_sye_kyun_HM = {
+			picture = KOR_chung_sye_kyun
+			allowed = { original_tag = KOR }
+			allowed_to_remove = { head_minister_trigger = yes }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_kbg_cabinet_set }
+			traits = {
+				KOR_faction_DPK
+				TFRKPHN_trait_former_speaker
+			}
+		}
+		TFRKPHN_n2_hng_chung_sye_kyun_HM = {
+			picture = KOR_chung_sye_kyun
+			allowed = { original_tag = KOR }
+			allowed_to_remove = { head_minister_trigger = yes }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_hng_cabinet_set }
+			traits = {
+				KOR_faction_DPK
+				TFRKPHN_trait_former_speaker
+			}
+		}
+		TFRKPHN_n2_kys_won_hee_ryong_HM = {
+			picture = KOR_won_hee_ryong
+			allowed = { original_tag = KOR }
+			allowed_to_remove = { head_minister_trigger = yes }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_kys_cabinet_set }
+			traits = {
+				KOR_faction_PPP
+				hog_patriotic_ideolouge
+			}
+		}
+	}
+	foreign_minister = {
+		TFRKPHN_n2_kdy_kang_kyung_hwa_FM = {
+			picture = KOR_kang_kyung_hwa
+			allowed = { original_tag = KOR }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_kdy_cabinet_set }
+			traits = {
+				KOR_faction_none
+				for_loyal_nationalist
+			}
+		}
+		TFRKPHN_n2_ijs_chung_eui_yong_FM = {
+			picture = KOR_chung_eui_yong
+			allowed = { original_tag = KOR }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_ijs_cabinet_set }
+			traits = {
+				KOR_faction_DPK
+				for_apologetic_clerk
+			}
+		}
+		TFRKPHN_n2_kbg_wi_sung_lac_FM = {
+			picture = KOR_wi_sung_lac
+			allowed = { original_tag = KOR }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_kbg_cabinet_set }
+			traits = {
+				KOR_faction_DPK
+				for_apologetic_clerk
+			}
+		}
+		TFRKPHN_n2_hng_wi_sung_lac_FM = {
+			picture = KOR_wi_sung_lac
+			allowed = { original_tag = KOR }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_hng_cabinet_set }
+			traits = {
+				KOR_faction_DPK
+				for_apologetic_clerk
+			}
+		}
+		TFRKPHN_n2_kys_park_jin_FM = {
+			picture = KOR_park_jin
+			allowed = { original_tag = KOR }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_kys_cabinet_set }
+			traits = {
+				KOR_faction_PPP
+				TFRKPHN_trait_foreign_committee_chair
+			}
+		}
+	}
+	economic_minister = {
+		TFRKPHN_n2_kdy_koo_yun_cheol_EM = {
+			picture = KOR_koo_yun_cheol
+			allowed = { original_tag = KOR }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_kdy_cabinet_set }
+			traits = {
+				KOR_faction_none
+				eco_economic_silent_workhorse
+			}
+		}
+		TFRKPHN_n2_ijs_hong_nam_gi_EM = {
+			picture = KOR_hong_nam_gi
+			allowed = { original_tag = KOR }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_ijs_cabinet_set }
+			traits = {
+				KOR_faction_none
+				eco_balanced_budget_economy
+			}
+		}
+		TFRKPHN_n2_kbg_koo_yun_cheol_EM = {
+			picture = KOR_koo_yun_cheol
+			allowed = { original_tag = KOR }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_kbg_cabinet_set }
+			traits = {
+				KOR_faction_none
+				eco_economic_silent_workhorse
+			}
+		}
+		TFRKPHN_n2_hng_koo_yun_cheol_EM = {
+			picture = KOR_koo_yun_cheol
+			allowed = { original_tag = KOR }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_hng_cabinet_set }
+			traits = {
+				KOR_faction_none
+				eco_economic_silent_workhorse
+			}
+		}
+		TFRKPHN_n2_kys_yu_eui_dong_EM = {
+			picture = KOR_yu_eui_dong
+			allowed = { original_tag = KOR }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_kys_cabinet_set }
+			traits = {
+				KOR_faction_PPP
+				eco_economic_organizer
+			}
+		}
+	}
+	interior_minister = {
+		TFRKPHN_n2_kdy_kim_gyeong_soo_IM = {
+			picture = KOR_kim_gyeong_soo
+			allowed = { original_tag = KOR }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_kdy_cabinet_set }
+			traits = {
+				KOR_faction_DPK
+				sec_prince_of_terror
+			}
+		}
+		TFRKPHN_n2_ijs_lee_won_ook_IM = {
+			picture = KOR_lee_won_ook
+			allowed = { original_tag = KOR }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_ijs_cabinet_set }
+			traits = {
+				KOR_faction_DPK
+				sec_crime_fighter
+			}
+		}
+		TFRKPHN_n2_kbg_kim_gyeong_soo_IM = {
+			picture = KOR_kim_gyeong_soo
+			allowed = { original_tag = KOR }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_kbg_cabinet_set }
+			traits = {
+				KOR_faction_DPK
+				sec_prince_of_terror
+			}
+		}
+		TFRKPHN_n2_hng_lee_won_ook_IM = {
+			picture = KOR_lee_won_ook
+			allowed = { original_tag = KOR }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_hng_cabinet_set }
+			traits = {
+				KOR_faction_DPK
+				sec_crime_fighter
+			}
+		}
+		TFRKPHN_n2_kys_kim_yong_tae_IM = {
+			picture = KOR_kim_yong_tae
+			allowed = { original_tag = KOR }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_kys_cabinet_set }
+			traits = {
+				KOR_faction_PPP
+				sec_man_of_the_people
+			}
+		}
+	}
+	intelligence_minister = {
+		TFRKPHN_n2_kdy_park_sun_won_IntelM = {
+			picture = KOR_park_sun_won
+			allowed = { original_tag = KOR }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_kdy_cabinet_set }
+			traits = {
+				KOR_faction_DPK
+				int_balanced_cryptographer
+			}
+		}
+		TFRKPHN_n2_ijs_suh_hoon_IntelM = {
+			picture = KOR_suh_hoon
+			allowed = { original_tag = KOR }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_ijs_cabinet_set }
+			traits = {
+				KOR_faction_none
+				TFRKPHN_trait_nis_career
+			}
+		}
+		TFRKPHN_n2_kbg_lee_jong_seok_IntelM = {
+			picture = KOR_lee_jong_seok
+			allowed = { original_tag = KOR }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_kbg_cabinet_set }
+			traits = {
+				KOR_faction_none
+				int_decryptor
+			}
+		}
+		TFRKPHN_n2_hng_lee_jong_seok_IntelM = {
+			picture = KOR_lee_jong_seok
+			allowed = { original_tag = KOR }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_hng_cabinet_set }
+			traits = {
+				KOR_faction_none
+				int_decryptor
+			}
+		}
+		TFRKPHN_n2_kys_ha_tae_keung_IntelM = {
+			picture = KOR_ha_tae_keung
+			allowed = { original_tag = KOR }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_kys_cabinet_set }
+			traits = {
+				KOR_faction_PPP
+				int_encryptor
+			}
+		}
+	}
+	theorist_minister = {
+		TFRKPHN_n2_kdy_kim_byung_joo_TM = {
+			picture = KOR_kim_byung_joo
+			allowed = { original_tag = KOR }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_kdy_cabinet_set }
+			traits = {
+				KOR_faction_DPK
+				army_chief_organizational_2
+			}
+		}
+		TFRKPHN_n2_ijs_kim_byung_joo_TM = {
+			picture = KOR_kim_byung_joo
+			allowed = { original_tag = KOR }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_ijs_cabinet_set }
+			traits = {
+				KOR_faction_DPK
+				army_chief_organizational_2
+			}
+		}
+		TFRKPHN_n2_kbg_suh_wook_TM = {
+			picture = KOR_suh_wook
+			allowed = { original_tag = KOR }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_kbg_cabinet_set }
+			traits = {
+				KOR_faction_none
+				hog_reformist_soldier
+			}
+		}
+		TFRKPHN_n2_hng_suh_wook_TM = {
+			picture = KOR_suh_wook
+			allowed = { original_tag = KOR }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_hng_cabinet_set }
+			traits = {
+				KOR_faction_none
+				hog_reformist_soldier
+			}
+		}
+		TFRKPHN_n2_kys_han_ki_ho_TM = {
+			picture = KOR_han_ki_ho
+			allowed = { original_tag = KOR }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_n2_kys_cabinet_set }
+			traits = {
+				KOR_faction_PPP
+				hog_political_protege
+			}
+		}
+	}
+}

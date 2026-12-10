@@ -139,6 +139,7 @@ focus_tree = {
 		y = 7
 		cost = 2
 		prerequisite = { focus = TFRKPHN_n2ijs_10 }
+		available = { NOT = { has_country_flag = TFRKPHN_n2_term } }	# mech: 임기 넷째 해가 끝나야
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_n2ijs_g0_tt
@@ -224,7 +225,9 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_n2_end_tt
 			hidden_effect = {
-				if = { limit = { check_variable = { TFRKPHN_n2_sc > 1.5 } has_stability > 0.4 }
+				set_temp_variable = { n2_total = TFRKPHN_n2_sc }
+				if = { limit = { has_variable = TFRKPHN_n2_le_pt } add_to_temp_variable = { n2_total = TFRKPHN_n2_le_pt } }
+				if = { limit = { check_variable = { n2_total > 2.5 } has_stability > 0.4 }
 					country_event = { id = tfrkphn.7751 days = 1 }
 				}
 				else = { country_event = { id = tfrkphn.7752 days = 1 } }

@@ -1,6 +1,11 @@
 # [안내] 장관 자리 비우기. KP와 이 모드의 모든 장관을 자리별로 지운다. cab_clear_build.py가 만든다 (2026-11-22).
 TFRKPHN_clear_head_minister = {
 	hidden_effect = {
+		if = { limit = { has_idea = TFRKPHN_n2_kdy_chung_sye_kyun_HM } remove_ideas = TFRKPHN_n2_kdy_chung_sye_kyun_HM }	# nx_cab
+		if = { limit = { has_idea = TFRKPHN_n2_ijs_kim_gyeong_soo_HM } remove_ideas = TFRKPHN_n2_ijs_kim_gyeong_soo_HM }	# nx_cab
+		if = { limit = { has_idea = TFRKPHN_n2_kbg_chung_sye_kyun_HM } remove_ideas = TFRKPHN_n2_kbg_chung_sye_kyun_HM }	# nx_cab
+		if = { limit = { has_idea = TFRKPHN_n2_hng_chung_sye_kyun_HM } remove_ideas = TFRKPHN_n2_hng_chung_sye_kyun_HM }	# nx_cab
+		if = { limit = { has_idea = TFRKPHN_n2_kys_won_hee_ryong_HM } remove_ideas = TFRKPHN_n2_kys_won_hee_ryong_HM }	# nx_cab
 		if = { limit = { has_idea = KOR_NCfU_hog_HM } remove_ideas = KOR_NCfU_hog_HM }
 		if = { limit = { has_idea = KOR_ahn_cheol_soo_HM } remove_ideas = KOR_ahn_cheol_soo_HM }
 		if = { limit = { has_idea = KOR_baek_jong_heon_HM } remove_ideas = KOR_baek_jong_heon_HM }
@@ -49,6 +54,11 @@ TFRKPHN_clear_head_minister = {
 }
 TFRKPHN_clear_foreign_minister = {
 	hidden_effect = {
+		if = { limit = { has_idea = TFRKPHN_n2_kdy_kang_kyung_hwa_FM } remove_ideas = TFRKPHN_n2_kdy_kang_kyung_hwa_FM }	# nx_cab
+		if = { limit = { has_idea = TFRKPHN_n2_ijs_chung_eui_yong_FM } remove_ideas = TFRKPHN_n2_ijs_chung_eui_yong_FM }	# nx_cab
+		if = { limit = { has_idea = TFRKPHN_n2_kbg_wi_sung_lac_FM } remove_ideas = TFRKPHN_n2_kbg_wi_sung_lac_FM }	# nx_cab
+		if = { limit = { has_idea = TFRKPHN_n2_hng_wi_sung_lac_FM } remove_ideas = TFRKPHN_n2_hng_wi_sung_lac_FM }	# nx_cab
+		if = { limit = { has_idea = TFRKPHN_n2_kys_park_jin_FM } remove_ideas = TFRKPHN_n2_kys_park_jin_FM }	# nx_cab
 		if = { limit = { has_idea = KOR_cho_hyun_FM } remove_ideas = KOR_cho_hyun_FM }
 		if = { limit = { has_idea = KOR_cho_sei_young_FM } remove_ideas = KOR_cho_sei_young_FM }
 		if = { limit = { has_idea = KOR_cho_tae_yeol_FM } remove_ideas = KOR_cho_tae_yeol_FM }
@@ -82,6 +92,11 @@ TFRKPHN_clear_foreign_minister = {
 }
 TFRKPHN_clear_economic_minister = {
 	hidden_effect = {
+		if = { limit = { has_idea = TFRKPHN_n2_kdy_koo_yun_cheol_EM } remove_ideas = TFRKPHN_n2_kdy_koo_yun_cheol_EM }	# nx_cab
+		if = { limit = { has_idea = TFRKPHN_n2_ijs_hong_nam_gi_EM } remove_ideas = TFRKPHN_n2_ijs_hong_nam_gi_EM }	# nx_cab
+		if = { limit = { has_idea = TFRKPHN_n2_kbg_koo_yun_cheol_EM } remove_ideas = TFRKPHN_n2_kbg_koo_yun_cheol_EM }	# nx_cab
+		if = { limit = { has_idea = TFRKPHN_n2_hng_koo_yun_cheol_EM } remove_ideas = TFRKPHN_n2_hng_koo_yun_cheol_EM }	# nx_cab
+		if = { limit = { has_idea = TFRKPHN_n2_kys_yu_eui_dong_EM } remove_ideas = TFRKPHN_n2_kys_yu_eui_dong_EM }	# nx_cab
 		if = { limit = { has_idea = KOR_cho_seung_rae_EM } remove_ideas = KOR_cho_seung_rae_EM }
 		if = { limit = { has_idea = KOR_cho_sung_chan_EM } remove_ideas = KOR_cho_sung_chan_EM }
 		if = { limit = { has_idea = KOR_choi_sang_mok_EM } remove_ideas = KOR_choi_sang_mok_EM }
@@ -120,6 +135,11 @@ TFRKPHN_clear_economic_minister = {
 }
 TFRKPHN_clear_interior_minister = {
 	hidden_effect = {
+		if = { limit = { has_idea = TFRKPHN_n2_kdy_kim_gyeong_soo_IM } remove_ideas = TFRKPHN_n2_kdy_kim_gyeong_soo_IM }	# nx_cab
+		if = { limit = { has_idea = TFRKPHN_n2_ijs_lee_won_ook_IM } remove_ideas = TFRKPHN_n2_ijs_lee_won_ook_IM }	# nx_cab
+		if = { limit = { has_idea = TFRKPHN_n2_kbg_kim_gyeong_soo_IM } remove_ideas = TFRKPHN_n2_kbg_kim_gyeong_soo_IM }	# nx_cab
+		if = { limit = { has_idea = TFRKPHN_n2_hng_lee_won_ook_IM } remove_ideas = TFRKPHN_n2_hng_lee_won_ook_IM }	# nx_cab
+		if = { limit = { has_idea = TFRKPHN_n2_kys_kim_yong_tae_IM } remove_ideas = TFRKPHN_n2_kys_kim_yong_tae_IM }	# nx_cab
 		if = { limit = { has_idea = KOR_bae_jin_gyo_IM } remove_ideas = KOR_bae_jin_gyo_IM }
 		if = { limit = { has_idea = KOR_choi_min_hee_IM } remove_ideas = KOR_choi_min_hee_IM }
 		if = { limit = { has_idea = KOR_hwang_myeong_seon_IM } remove_ideas = KOR_hwang_myeong_seon_IM }
@@ -159,6 +179,11 @@ TFRKPHN_clear_interior_minister = {
 }
 TFRKPHN_clear_intelligence_minister = {
 	hidden_effect = {
+		if = { limit = { has_idea = TFRKPHN_n2_kdy_park_sun_won_IntelM } remove_ideas = TFRKPHN_n2_kdy_park_sun_won_IntelM }	# nx_cab
+		if = { limit = { has_idea = TFRKPHN_n2_ijs_suh_hoon_IntelM } remove_ideas = TFRKPHN_n2_ijs_suh_hoon_IntelM }	# nx_cab
+		if = { limit = { has_idea = TFRKPHN_n2_kbg_lee_jong_seok_IntelM } remove_ideas = TFRKPHN_n2_kbg_lee_jong_seok_IntelM }	# nx_cab
+		if = { limit = { has_idea = TFRKPHN_n2_hng_lee_jong_seok_IntelM } remove_ideas = TFRKPHN_n2_hng_lee_jong_seok_IntelM }	# nx_cab
+		if = { limit = { has_idea = TFRKPHN_n2_kys_ha_tae_keung_IntelM } remove_ideas = TFRKPHN_n2_kys_ha_tae_keung_IntelM }	# nx_cab
 		if = { limit = { has_idea = KOR_cho_ji_hoon_IntelM } remove_ideas = KOR_cho_ji_hoon_IntelM }
 		if = { limit = { has_idea = KOR_cho_sang_jun_IntelM } remove_ideas = KOR_cho_sang_jun_IntelM }
 		if = { limit = { has_idea = KOR_chung_eui_yong_IntelM } remove_ideas = KOR_chung_eui_yong_IntelM }
@@ -194,6 +219,11 @@ TFRKPHN_clear_intelligence_minister = {
 }
 TFRKPHN_clear_theorist_minister = {
 	hidden_effect = {
+		if = { limit = { has_idea = TFRKPHN_n2_kdy_kim_byung_joo_TM } remove_ideas = TFRKPHN_n2_kdy_kim_byung_joo_TM }	# nx_cab
+		if = { limit = { has_idea = TFRKPHN_n2_ijs_kim_byung_joo_TM } remove_ideas = TFRKPHN_n2_ijs_kim_byung_joo_TM }	# nx_cab
+		if = { limit = { has_idea = TFRKPHN_n2_kbg_suh_wook_TM } remove_ideas = TFRKPHN_n2_kbg_suh_wook_TM }	# nx_cab
+		if = { limit = { has_idea = TFRKPHN_n2_hng_suh_wook_TM } remove_ideas = TFRKPHN_n2_hng_suh_wook_TM }	# nx_cab
+		if = { limit = { has_idea = TFRKPHN_n2_kys_han_ki_ho_TM } remove_ideas = TFRKPHN_n2_kys_han_ki_ho_TM }	# nx_cab
 		if = { limit = { has_idea = KOR_an_gyu_baek_TM } remove_ideas = KOR_an_gyu_baek_TM }
 		if = { limit = { has_idea = KOR_bang_hye_rin_TM } remove_ideas = KOR_bang_hye_rin_TM }
 		if = { limit = { has_idea = KOR_boo_seung_chan_TM } remove_ideas = KOR_boo_seung_chan_TM }

@@ -1,0 +1,84 @@
+# [안내] tools/nx_trees/mech.py 가 만든다. 다음 대통령 다섯 정부의 내각과 지방선거 계산.
+TFRKPHN_n2_cab_kdy = {
+	TFRKPHN_clear_all_ministers = yes
+	custom_effect_tooltip = TFRKPHN_n2_cab_kdy_tt
+	hidden_effect = {
+		set_country_flag = TFRKPHN_n2_kdy_cabinet_set
+		add_ideas = TFRKPHN_n2_kdy_chung_sye_kyun_HM
+		add_ideas = TFRKPHN_n2_kdy_kang_kyung_hwa_FM
+		add_ideas = TFRKPHN_n2_kdy_koo_yun_cheol_EM
+		add_ideas = TFRKPHN_n2_kdy_kim_gyeong_soo_IM
+		add_ideas = TFRKPHN_n2_kdy_park_sun_won_IntelM
+		add_ideas = TFRKPHN_n2_kdy_kim_byung_joo_TM
+	}
+}
+TFRKPHN_n2_cab_ijs = {
+	TFRKPHN_clear_all_ministers = yes
+	custom_effect_tooltip = TFRKPHN_n2_cab_ijs_tt
+	hidden_effect = {
+		set_country_flag = TFRKPHN_n2_ijs_cabinet_set
+		add_ideas = TFRKPHN_n2_ijs_kim_gyeong_soo_HM
+		add_ideas = TFRKPHN_n2_ijs_chung_eui_yong_FM
+		add_ideas = TFRKPHN_n2_ijs_hong_nam_gi_EM
+		add_ideas = TFRKPHN_n2_ijs_lee_won_ook_IM
+		add_ideas = TFRKPHN_n2_ijs_suh_hoon_IntelM
+		add_ideas = TFRKPHN_n2_ijs_kim_byung_joo_TM
+	}
+}
+TFRKPHN_n2_cab_kbg = {
+	TFRKPHN_clear_all_ministers = yes
+	custom_effect_tooltip = TFRKPHN_n2_cab_kbg_tt
+	hidden_effect = {
+		set_country_flag = TFRKPHN_n2_kbg_cabinet_set
+		add_ideas = TFRKPHN_n2_kbg_chung_sye_kyun_HM
+		add_ideas = TFRKPHN_n2_kbg_wi_sung_lac_FM
+		add_ideas = TFRKPHN_n2_kbg_koo_yun_cheol_EM
+		add_ideas = TFRKPHN_n2_kbg_kim_gyeong_soo_IM
+		add_ideas = TFRKPHN_n2_kbg_lee_jong_seok_IntelM
+		add_ideas = TFRKPHN_n2_kbg_suh_wook_TM
+	}
+}
+TFRKPHN_n2_cab_hng = {
+	TFRKPHN_clear_all_ministers = yes
+	custom_effect_tooltip = TFRKPHN_n2_cab_hng_tt
+	hidden_effect = {
+		set_country_flag = TFRKPHN_n2_hng_cabinet_set
+		add_ideas = TFRKPHN_n2_hng_chung_sye_kyun_HM
+		add_ideas = TFRKPHN_n2_hng_wi_sung_lac_FM
+		add_ideas = TFRKPHN_n2_hng_koo_yun_cheol_EM
+		add_ideas = TFRKPHN_n2_hng_lee_won_ook_IM
+		add_ideas = TFRKPHN_n2_hng_lee_jong_seok_IntelM
+		add_ideas = TFRKPHN_n2_hng_suh_wook_TM
+	}
+}
+TFRKPHN_n2_cab_kys = {
+	TFRKPHN_clear_all_ministers = yes
+	custom_effect_tooltip = TFRKPHN_n2_cab_kys_tt
+	hidden_effect = {
+		set_country_flag = TFRKPHN_n2_kys_cabinet_set
+		add_ideas = TFRKPHN_n2_kys_won_hee_ryong_HM
+		add_ideas = TFRKPHN_n2_kys_park_jin_FM
+		add_ideas = TFRKPHN_n2_kys_yu_eui_dong_EM
+		add_ideas = TFRKPHN_n2_kys_kim_yong_tae_IM
+		add_ideas = TFRKPHN_n2_kys_ha_tae_keung_IntelM
+		add_ideas = TFRKPHN_n2_kys_han_ki_ho_TM
+	}
+}
+TFRKPHN_n2_le_calc = {
+	set_variable = { TFRKPHN_n2_le_wins = 8 }
+	set_temp_variable = { n2_t = 0 }
+	if = { limit = { has_stability > 0.7 } set_temp_variable = { n2_t = 4 } }
+	else_if = { limit = { has_stability > 0.6 } set_temp_variable = { n2_t = 2 } }
+	else_if = { limit = { has_stability < 0.3 } set_temp_variable = { n2_t = -4 } }
+	else_if = { limit = { has_stability < 0.4 } set_temp_variable = { n2_t = -2 } }
+	add_to_variable = { TFRKPHN_n2_le_wins = n2_t }
+	if = { limit = { OR = { has_completed_focus = TFRKPHN_n2kdy_05 has_completed_focus = TFRKPHN_n2ijs_05 has_completed_focus = TFRKPHN_n2kbg_05 has_completed_focus = TFRKPHN_n2hng_05 has_completed_focus = TFRKPHN_n2kys_05 } } add_to_variable = { TFRKPHN_n2_le_wins = 1 } }
+	if = { limit = { OR = { has_completed_focus = TFRKPHN_n2kdy_09 has_completed_focus = TFRKPHN_n2ijs_09 has_completed_focus = TFRKPHN_n2kbg_09 has_completed_focus = TFRKPHN_n2hng_09 has_completed_focus = TFRKPHN_n2kys_09 } } add_to_variable = { TFRKPHN_n2_le_wins = 1 } }
+	if = { limit = { has_country_flag = TFRKPHN_n2_kys } add_to_variable = { TFRKPHN_n2_le_wins = -2 } }
+	clamp_variable = { var = TFRKPHN_n2_le_wins min = 1 max = 16 }
+	round_variable = TFRKPHN_n2_le_wins
+	if = { limit = { check_variable = { TFRKPHN_n2_le_wins > 9.5 } } set_variable = { TFRKPHN_n2_le_g = 4 } }
+	else_if = { limit = { check_variable = { TFRKPHN_n2_le_wins > 6.5 } } set_variable = { TFRKPHN_n2_le_g = 3 } }
+	else_if = { limit = { check_variable = { TFRKPHN_n2_le_wins > 3.5 } } set_variable = { TFRKPHN_n2_le_g = 2 } }
+	else = { set_variable = { TFRKPHN_n2_le_g = 1 } }
+}

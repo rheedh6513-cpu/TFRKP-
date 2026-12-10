@@ -230,3 +230,50 @@ P['kys'] = dict(
   '북쪽의 사정도 크게 나아지지 않았습니다. 행정 통합 일정은 국회의 다툼에 묶여 두 번 미뤄졌고, 북쪽 주민들은 남쪽의 정당들이 자기들 문제를 놓고 표를 세는 모습을 지켜보았습니다. 대통령은 북쪽을 찾을 때마다 같은 질문을 받았습니다. 남쪽의 법은 언제 우리에게도 똑같이 적용되느냐는 질문이었습니다.\n\n'
   '퇴임 전날 그는 통일부 장관 시절의 보좌관을 다시 불렀습니다. 두 야당 의원들의 지역 현안 목록을 아직 가지고 있느냐고 물었습니다. 보좌관이 그렇다고 하자, 대통령은 그 목록으로 대화를 한 번도 제대로 시작하지 못했다고 말했습니다. 그리고 그 종이를 파쇄기에 넣으라고 했습니다.'),
 )
+
+# 내각 (사용자 2026-12-10 12시 14분 "2,3"). 자리: HM 총리, FM 외교, EM 경제, IM 내무, IntelM 정보, TM 국방.
+# (자리, 사진 이름, 이름, 계파 특성, 능력 특성). 사진과 특성은 이 모드에서 이미 쓰는 것만 쓴다.
+CAB = {
+ 'kdy': [('HM', 'chung_sye_kyun', '정세균', 'KOR_faction_DPK', 'TFRKPHN_trait_former_speaker'),
+         ('FM', 'kang_kyung_hwa', '강경화', 'KOR_faction_none', 'for_loyal_nationalist'),
+         ('EM', 'koo_yun_cheol', '구윤철', 'KOR_faction_none', 'eco_economic_silent_workhorse'),
+         ('IM', 'kim_gyeong_soo', '김경수', 'KOR_faction_DPK', 'sec_prince_of_terror'),
+         ('IntelM', 'park_sun_won', '박선원', 'KOR_faction_DPK', 'int_balanced_cryptographer'),
+         ('TM', 'kim_byung_joo', '김병주', 'KOR_faction_DPK', 'army_chief_organizational_2')],
+ 'ijs': [('HM', 'kim_gyeong_soo', '김경수', 'KOR_faction_DPK', 'hog_pragmatic_statesman'),
+         ('FM', 'chung_eui_yong', '정의용', 'KOR_faction_DPK', 'for_apologetic_clerk'),
+         ('EM', 'hong_nam_gi', '홍남기', 'KOR_faction_none', 'eco_balanced_budget_economy'),
+         ('IM', 'lee_won_ook', '이원욱', 'KOR_faction_DPK', 'sec_crime_fighter'),
+         ('IntelM', 'suh_hoon', '서훈', 'KOR_faction_none', 'TFRKPHN_trait_nis_career'),
+         ('TM', 'kim_byung_joo', '김병주', 'KOR_faction_DPK', 'army_chief_organizational_2')],
+ 'kbg': [('HM', 'chung_sye_kyun', '정세균', 'KOR_faction_DPK', 'TFRKPHN_trait_former_speaker'),
+         ('FM', 'wi_sung_lac', '위성락', 'KOR_faction_DPK', 'for_apologetic_clerk'),
+         ('EM', 'koo_yun_cheol', '구윤철', 'KOR_faction_none', 'eco_economic_silent_workhorse'),
+         ('IM', 'kim_gyeong_soo', '김경수', 'KOR_faction_DPK', 'sec_prince_of_terror'),
+         ('IntelM', 'lee_jong_seok', '이종석', 'KOR_faction_none', 'int_decryptor'),
+         ('TM', 'suh_wook', '서욱', 'KOR_faction_none', 'hog_reformist_soldier')],
+ 'hng': [('HM', 'chung_sye_kyun', '정세균', 'KOR_faction_DPK', 'TFRKPHN_trait_former_speaker'),
+         ('FM', 'wi_sung_lac', '위성락', 'KOR_faction_DPK', 'for_apologetic_clerk'),
+         ('EM', 'koo_yun_cheol', '구윤철', 'KOR_faction_none', 'eco_economic_silent_workhorse'),
+         ('IM', 'lee_won_ook', '이원욱', 'KOR_faction_DPK', 'sec_crime_fighter'),
+         ('IntelM', 'lee_jong_seok', '이종석', 'KOR_faction_none', 'int_decryptor'),
+         ('TM', 'suh_wook', '서욱', 'KOR_faction_none', 'hog_reformist_soldier')],
+ 'kys': [('HM', 'won_hee_ryong', '원희룡', 'KOR_faction_PPP', 'hog_patriotic_ideolouge'),
+         ('FM', 'park_jin', '박진', 'KOR_faction_PPP', 'TFRKPHN_trait_foreign_committee_chair'),
+         ('EM', 'yu_eui_dong', '유의동', 'KOR_faction_PPP', 'eco_economic_organizer'),
+         ('IM', 'kim_yong_tae', '김용태', 'KOR_faction_PPP', 'sec_man_of_the_people'),
+         ('IntelM', 'ha_tae_keung', '하태경', 'KOR_faction_PPP', 'int_encryptor'),
+         ('TM', 'han_ki_ho', '한기호', 'KOR_faction_PPP', 'hog_political_protege')],
+}
+
+# 다음 정부의 지방선거 (사건 7768). 등급별 마지막 문단.
+LE = dict(
+ ev=7768, title='두 번째 칠판', a='숫자를 지우지 않는다',
+ body='지방선거 다음 날 아침, 정무수석실 칠판에는 숫자 한 줄이 적혔다. 광역단체장 열여섯 자리 가운데 [TFRKPHN_n2_party] 후보가 이긴 곳은 [?TFRKPHN_n2_le_wins|0]곳이었다. 몇 해 전 같은 칠판에 같은 숫자를 적었던 사람은 이제 이 건물에 없었다. 정무수석은 지우개를 들었다가 내려놓고, 지난 정부의 숫자를 칠판 구석에 작게 옮겨 적었다.\n\n'
+      '[TFRKPHN_n2_le_dt]\n\n'
+      '대통령은 그날 오후 국무회의를 마치고 칠판 앞에 섰다. 이긴 곳과 진 곳을 하나씩 짚어 가며, 임기를 시작할 때 그 지역에 무엇을 약속했는지 물었다. 대답은 지난 정부 때와 크게 다르지 않았다. 지킨 약속이 많은 곳은 이겼고, 미룬 약속이 많은 곳은 졌다. 대통령은 칠판의 두 숫자를 나란히 두라고 했다. 남은 임기 동안 그 차이가 이 정부의 성적표가 될 것이었다. 그날 밤 정무수석은 퇴근하면서 칠판 앞에 잠시 섰다가, 분필로 두 숫자 사이에 작은 화살표 하나를 그려 넣었다.',
+ d={4: '압승이었다. 여당 후보들이 수도권과 영남과 호남에서 모두 이겼고, 야당 원내대표는 개표 방송이 끝나기 전에 사퇴를 발표했다. 대통령실에서는 남은 임기 동안 미뤄 둔 일을 할 수 있겠다는 말이 처음 나왔다.',
+    3: '선전이었다. 여당은 절반을 조금 넘게 이겼고, 신문들은 중간평가에서 정부가 버텼다고 썼다. 크게 웃은 사람은 없었지만 크게 걱정한 사람도 없었다.',
+    2: '패배였다. 여당은 절반을 넘기지 못했고, 진 곳 가운데 몇 곳은 지난 선거에서 큰 표 차이로 이겼던 곳이었다. 여당 안에서는 대통령이 너무 많은 일을 한꺼번에 벌였다는 말과, 너무 적게 했다는 말이 같은 날 나왔다.',
+    1: '참패였다. 여당이 이긴 곳은 손에 꼽을 만큼이었고, 개표가 끝나기도 전에 여당 지도부가 물러났다. 다음 날 아침 신문들은 대통령의 남은 임기를 레임덕이라는 한 낱말로 정리했다.'},
+)

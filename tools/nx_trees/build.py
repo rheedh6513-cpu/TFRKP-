@@ -38,6 +38,8 @@ def tree(w, p):
               f'\t\tcost = {3.75 if slot == "01" else (2 if slot[0] in "ge" else 7.5)}']
         for grp in PRE[slot]:
             o.append('\t\tprerequisite = { ' + ' '.join(f'focus = TFRKPHN_n2{w}_{q}' for q in grp) + ' }')
+        if slot == 'g0':
+            o += ['\t\tavailable = { NOT = { has_country_flag = TFRKPHN_n2_term } }\t# mech: 임기 넷째 해가 끝나야']
         o += ['\t\tai_will_do = { factor = 1 }', '\t\tcompletion_reward = {']
         ev = p['ev']
         if slot == '01':
@@ -46,7 +48,8 @@ def tree(w, p):
             o.append(f'\t\t\tcountry_event = {{ id = tfrkphn.{ev["a" if slot == "05" else "b"]} days = 1 }}')
         elif slot == 'g9':
             o += [f'\t\t\tcustom_effect_tooltip = TFRKPHN_n2_end_tt', '\t\t\thidden_effect = {',
-                  '\t\t\t\tif = { limit = { check_variable = { TFRKPHN_n2_sc > 1.5 } has_stability > 0.4 }',
+                  '\t\t\t\tset_temp_variable = { n2_total = TFRKPHN_n2_sc }', '\t\t\t\tif = { limit = { has_variable = TFRKPHN_n2_le_pt } add_to_temp_variable = { n2_total = TFRKPHN_n2_le_pt } }',
+                  '\t\t\t\tif = { limit = { check_variable = { n2_total > 2.5 } has_stability > 0.4 }',
                   f'\t\t\t\t\tcountry_event = {{ id = tfrkphn.{ev["good"]} days = 1 }}', '\t\t\t\t}',
                   f'\t\t\t\telse = {{ country_event = {{ id = tfrkphn.{ev["bad"]} days = 1 }} }}', '\t\t\t}']
         else:
@@ -78,8 +81,8 @@ def events():
 
 def loc():
     L = ['l_korean:', ' # [안내] tools/nx_trees/build.py 가 만든다 (글은 data.py, Claude 초안).',
-         ' TFRKPHN_n2_end_tt:0 "갈림 사건 둘에서 모두 §Y앞의 선택지§!를 골랐고 안정도가 §Y40%§!를 넘으면 좋은 결말, 아니면 아쉬운 결말로 끝납니다."',
-         ' TFRKPHN_n2_bold_tt:0 "결말 점수 §G+1§! (둘 다 모으고 안정도 40%를 넘기면 좋은 결말)"']
+         ' TFRKPHN_n2_end_tt:0 "결말 점수(갈림 사건의 앞 선택지 하나에 §G+1§!, 지방선거 압승 §G+2§! 선전 §G+1§! 참패 §R-1§!)가 §Y3§! 이상이고 안정도가 §Y40%§!를 넘으면 좋은 결말, 아니면 아쉬운 결말로 끝납니다."',
+         ' TFRKPHN_n2_bold_tt:0 "결말 점수 §G+1§! (지방선거 점수와 합쳐 3 이상, 안정도 40% 초과면 좋은 결말)"']
     for w, p in P.items():
         for slot, nm, desc in p['F']:
             L += [f' TFRKPHN_n2{w}_{slot}:0 "{esc(nm)}"', f' TFRKPHN_n2{w}_{slot}_desc:0 "{esc(desc)}"']
