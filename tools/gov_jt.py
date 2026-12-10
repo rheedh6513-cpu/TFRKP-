@@ -92,9 +92,9 @@ def main():
     for n in SEATS:
         L = []
         nm = A_AHN.get(n, '연합 후보'); face = a_face(n, 'ahn')
-        L.append(('jta', f'has_country_flag = TFRKPHN_jt_w{n}_a NOT = {{ has_country_flag = TFRKPHN_gov_jt_sim }}', make(stem(face) if face else 'a_gen', nm, face), jp if n in JP_SEATS_AHN else yeon, nm, face))
+        L.append(('jta', f'has_country_flag = TFRKPHN_jt_w{n}_a NOT = {{ has_country_flag = TFRKPHN_gov_jt_sim }}', make(stem(face) if face else (f'a{n}_gen' if n in A_AHN else 'a_gen'), nm, face), jp if n in JP_SEATS_AHN else yeon, nm, face))
         nm = A_SIM.get(n, '연합 후보'); face = a_face(n, 'sim')
-        L.append(('jts', f'has_country_flag = TFRKPHN_jt_w{n}_a has_country_flag = TFRKPHN_gov_jt_sim', make(stem(face) if face else ('jp_gen' if n in JP_SEATS_SIM else 'a_gen'), nm if '후보' not in nm else ('정의당 후보' if n in JP_SEATS_SIM else '연합 후보'), face), jp if n in JP_SEATS_SIM else yeon, nm, face))
+        L.append(('jts', f'has_country_flag = TFRKPHN_jt_w{n}_a has_country_flag = TFRKPHN_gov_jt_sim', make(stem(face) if face else (f's{n}_gen' if n in A_SIM else ('jp_gen' if n in JP_SEATS_SIM else 'a_gen')), nm if '후보' not in nm else ('정의당 후보' if n in JP_SEATS_SIM else '연합 후보'), face), jp if n in JP_SEATS_SIM else yeon, nm, face))	# 얼굴 없는 실존 후보는 자리마다 이름표 틀 (2026-12-10 21시 30분 강원 연합 후보 이름이 안 뜸)
         face = i_face(n)
         L.append(('jti', f'has_country_flag = TFRKPHN_jt_w{n}_i', make(stem(face) if face else f'i{n}_gen', IND[n], face), ind, IND[n], face))
         if n in U:
