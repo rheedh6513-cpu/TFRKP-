@@ -521,10 +521,10 @@ TFRKPHN_l6_add = {
 	}
 	if = { limit = { has_country_flag = TFRKPHN_l6_hong_link } TFRKPHN_l6_hong_push = yes }
 }
-# 행동 (정치력은 단추에서 뺀다)
+# 행동 (정치력은 단추에서 뺀다). 2026-12-10 21시 38분 사용자 "지지율 버튼이 조금식 더 오르게": 행동마다 지지 +1 (권역 순회는 +0.5)
 TFRKPHN_l6_act1 = {
 	set_temp_variable = { le_i = TFRKPHN_l6_sel }
-	set_temp_variable = { le_d = 2 }
+	set_temp_variable = { le_d = 3 }
 	set_temp_variable = { le_cap = 1 }
 	TFRKPHN_l6_add = yes
 	add_to_variable = { TFRKPHN_l6_med = 1 }
@@ -533,7 +533,7 @@ TFRKPHN_l6_act1 = {
 }
 TFRKPHN_l6_act2 = {
 	set_temp_variable = { le_i = TFRKPHN_l6_sel }
-	set_temp_variable = { le_d = 3 }
+	set_temp_variable = { le_d = 4 }
 	set_temp_variable = { le_cap = 1 }
 	TFRKPHN_l6_add = yes
 	add_to_variable = { TFRKPHN_l6_prom = 1 }
@@ -558,42 +558,42 @@ TFRKPHN_l6_act2 = {
 TFRKPHN_l6_act3 = {
 	set_temp_variable = { le_cap = 1 }
 	if = { limit = { OR = { check_variable = { TFRKPHN_l6_sel = 4 } check_variable = { TFRKPHN_l6_sel = 9 } } }
-		set_temp_variable = { le_i = 4 } set_temp_variable = { le_d = 1 } TFRKPHN_l6_add = yes
-		set_temp_variable = { le_i = 9 } set_temp_variable = { le_d = 1 } TFRKPHN_l6_add = yes
+		set_temp_variable = { le_i = 4 } set_temp_variable = { le_d = 1.5 } TFRKPHN_l6_add = yes
+		set_temp_variable = { le_i = 9 } set_temp_variable = { le_d = 1.5 } TFRKPHN_l6_add = yes
 	}
 	if = { limit = { OR = { check_variable = { TFRKPHN_l6_sel = 6 } check_variable = { TFRKPHN_l6_sel = 8 } check_variable = { TFRKPHN_l6_sel = 11 } check_variable = { TFRKPHN_l6_sel = 12 } } }
-		set_temp_variable = { le_i = 6 } set_temp_variable = { le_d = 1 } TFRKPHN_l6_add = yes
-		set_temp_variable = { le_i = 8 } set_temp_variable = { le_d = 1 } TFRKPHN_l6_add = yes
-		set_temp_variable = { le_i = 11 } set_temp_variable = { le_d = 1 } TFRKPHN_l6_add = yes
-		set_temp_variable = { le_i = 12 } set_temp_variable = { le_d = 1 } TFRKPHN_l6_add = yes
+		set_temp_variable = { le_i = 6 } set_temp_variable = { le_d = 1.5 } TFRKPHN_l6_add = yes
+		set_temp_variable = { le_i = 8 } set_temp_variable = { le_d = 1.5 } TFRKPHN_l6_add = yes
+		set_temp_variable = { le_i = 11 } set_temp_variable = { le_d = 1.5 } TFRKPHN_l6_add = yes
+		set_temp_variable = { le_i = 12 } set_temp_variable = { le_d = 1.5 } TFRKPHN_l6_add = yes
 	}
 	if = { limit = { OR = { check_variable = { TFRKPHN_l6_sel = 5 } check_variable = { TFRKPHN_l6_sel = 13 } check_variable = { TFRKPHN_l6_sel = 14 } } }
-		set_temp_variable = { le_i = 5 } set_temp_variable = { le_d = 1 } TFRKPHN_l6_add = yes
-		set_temp_variable = { le_i = 13 } set_temp_variable = { le_d = 1 } TFRKPHN_l6_add = yes
-		set_temp_variable = { le_i = 14 } set_temp_variable = { le_d = 1 } TFRKPHN_l6_add = yes
+		set_temp_variable = { le_i = 5 } set_temp_variable = { le_d = 1.5 } TFRKPHN_l6_add = yes
+		set_temp_variable = { le_i = 13 } set_temp_variable = { le_d = 1.5 } TFRKPHN_l6_add = yes
+		set_temp_variable = { le_i = 14 } set_temp_variable = { le_d = 1.5 } TFRKPHN_l6_add = yes
 	}
 	if = { limit = { OR = { check_variable = { TFRKPHN_l6_sel = 3 } check_variable = { TFRKPHN_l6_sel = 15 } } }
-		set_temp_variable = { le_i = 3 } set_temp_variable = { le_d = 1 } TFRKPHN_l6_add = yes
-		set_temp_variable = { le_i = 15 } set_temp_variable = { le_d = 1 } TFRKPHN_l6_add = yes
+		set_temp_variable = { le_i = 3 } set_temp_variable = { le_d = 1.5 } TFRKPHN_l6_add = yes
+		set_temp_variable = { le_i = 15 } set_temp_variable = { le_d = 1.5 } TFRKPHN_l6_add = yes
 	}
 	if = { limit = { OR = { check_variable = { TFRKPHN_l6_sel = 2 } check_variable = { TFRKPHN_l6_sel = 7 } check_variable = { TFRKPHN_l6_sel = 16 } } }
-		set_temp_variable = { le_i = 2 } set_temp_variable = { le_d = 1 } TFRKPHN_l6_add = yes
-		set_temp_variable = { le_i = 7 } set_temp_variable = { le_d = 1 } TFRKPHN_l6_add = yes
-		set_temp_variable = { le_i = 16 } set_temp_variable = { le_d = 1 } TFRKPHN_l6_add = yes
+		set_temp_variable = { le_i = 2 } set_temp_variable = { le_d = 1.5 } TFRKPHN_l6_add = yes
+		set_temp_variable = { le_i = 7 } set_temp_variable = { le_d = 1.5 } TFRKPHN_l6_add = yes
+		set_temp_variable = { le_i = 16 } set_temp_variable = { le_d = 1.5 } TFRKPHN_l6_add = yes
 	}
-	if = { limit = { OR = { check_variable = { TFRKPHN_l6_sel = 10 } check_variable = { TFRKPHN_l6_sel = 17 } } } set_temp_variable = { le_i = TFRKPHN_l6_sel } set_temp_variable = { le_d = 1 } TFRKPHN_l6_add = yes }
+	if = { limit = { OR = { check_variable = { TFRKPHN_l6_sel = 10 } check_variable = { TFRKPHN_l6_sel = 17 } } } set_temp_variable = { le_i = TFRKPHN_l6_sel } set_temp_variable = { le_d = 1.5 } TFRKPHN_l6_add = yes }
 	TFRKPHN_l6_draw = yes
 }
 TFRKPHN_l6_act4 = {
 	set_temp_variable = { le_i = TFRKPHN_l6_sel }
-	set_temp_variable = { le_d = 1 }
+	set_temp_variable = { le_d = 2 }
 	set_temp_variable = { le_cap = 1 }
 	TFRKPHN_l6_add = yes
 	TFRKPHN_l6_draw = yes
 }
 TFRKPHN_l6_act5 = {
 	set_temp_variable = { le_i = TFRKPHN_l6_sel }
-	set_temp_variable = { le_d = 2 }
+	set_temp_variable = { le_d = 3 }
 	set_temp_variable = { le_cap = 1 }
 	TFRKPHN_l6_add = yes
 	TFRKPHN_l6_draw = yes
@@ -602,7 +602,7 @@ TFRKPHN_l6_act5 = {
 TFRKPHN_l6_act6 = {
 	set_temp_variable = { le_i = TFRKPHN_l6_sel }
 	random_list = {
-		70 = { set_temp_variable = { le_d = 3 } set_temp_variable = { le_cap = 1 } }
+		70 = { set_temp_variable = { le_d = 4 } set_temp_variable = { le_cap = 1 } }
 		30 = { set_temp_variable = { le_d = -2 } }
 	}
 	TFRKPHN_l6_add = yes
