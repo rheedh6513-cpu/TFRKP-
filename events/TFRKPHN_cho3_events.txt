@@ -121,8 +121,9 @@ country_event = {
 	}
 	option = {
 		name = tfrkphn.7180.b
-		trigger = { NOT = { TFRKPHN_ru_hold = yes } }
-		if = { limit = { check_variable = { TFRKPHN_kp_show > 139.5 } } custom_effect_tooltip = TFRKPHN_ru_fall140_tt }	# 140이 꽉 찼을 때
+		# 버틸 수 있어도 플레이어가 고를 수 있다 (사용자 2026-12-11 "결말 직전에 플레이어가 고르게")
+		if = { limit = { TFRKPHN_ru_hold = yes } custom_effect_tooltip = TFRKPHN_ru_choose_fall_tt }
+		else_if = { limit = { check_variable = { TFRKPHN_kp_show > 139.5 } } custom_effect_tooltip = TFRKPHN_ru_fall140_tt }	# 140이 꽉 찼을 때
 		else = { custom_effect_tooltip = TFRKPHN_ru_fall_tt }
 		custom_effect_tooltip = TFRKPHN_kjt_fall_tt
 		custom_effect_tooltip = TFRKPHN_e4_kjt_tt	# end4
