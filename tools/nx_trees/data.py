@@ -189,7 +189,7 @@ P['hng'] = dict(
 P['kys'] = dict(
  name='권영세', flag='TFRKPHN_n2_kys',
  ev=dict(open=7763, a=7764, b=7765, good=7766, bad=7767),
- pics=dict(open='GFX_TFRKPHN_ph_7143', a='GFX_TFRKPHN_ph_7049', b='GFX_TFRKPHN_ph_7050', good='GFX_TFRKPHN_sk_7237', bad='GFX_TFRKPHN_ph_7052'),
+ pics=dict(open='GFX_TFRKPHN_hp_7763', a='GFX_TFRKPHN_hp_7764', b='GFX_TFRKPHN_hp_7765', good='GFX_TFRKPHN_hp_7766', bad='GFX_TFRKPHN_hp_7767'),
  F=[
   ('01', '셋으로 나뉜 국회', '소수 여당의 대통령이 되었습니다. 법안마다 다른 다수를 만들겠다고 약속합니다.'),
   ('02', '두 야당과 따로 만난다', '신민당에서 갈라진 두 당의 대표를 따로 만납니다.'),
