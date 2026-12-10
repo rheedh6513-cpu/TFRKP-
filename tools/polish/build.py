@@ -14,30 +14,33 @@ from add import ADD, ADD2
 D, SRC, FIRST, HF = load()
 NEW = {}
 
-# 2. 해라체
-conv_keys = select(D, SRC, FIRST, HF)
-conv_parts = set()
-for k in conv_keys:
-    conv_parts.add(k)
-    for r in re.findall(r'\$([^$\s]+)\$', D[k]):
-        if r in D and not protected(r, D, SRC, HF): conv_parts.add(r)
-for k in conv_parts:
-    v = conv(D[k])
-    v = v.replace('기도 한다', '기도 하다')
-    if v != D[k]: NEW[k] = v
-
+# 2. 해라체 바꾸기는 하지 않는다 (2026-12-10 20시 44분 사용자 "원본 비교해서 합니다인건 합니다로해").
+#    원래 합니다체인 본문(conv_keys)은 그대로 두고, 거기에 덧붙이는 글과 끝 고치기를 합니다체로 바꿔 넣는다.
+conv_keys = set(select(D, SRC, FIRST, HF))
+_QP = re.compile(r'(\\"(?:[^\\]|\\(?!"))*?\\")')
+def ham(t):
+    parts = _QP.split(t)
+    for i in range(0, len(parts), 2):
+        def f(m):
+            c = m.group(1)
+            if 0xAC00 <= ord(c) <= 0xD7A3 and (ord(c) - 0xAC00) % 28 == 20:
+                return c + '습니다' + m.group(2)
+            return m.group(0)
+        parts[i] = re.sub(r'(.)다([.?!])', f, parts[i])
+    return ''.join(parts)
 # 3. 덧붙이기
 for n, a in ADD.items():
     k = 'tfrkphn.%s.d' % n
     if k not in D: print('없는 키', k); continue
     if protected(k, D, SRC, HF): print('사람이 쓴 글이라 건너뜀', k); continue
     v = NEW.get(k, D[k])
+    H = ham if k in conv_keys else (lambda t: t)
     if isinstance(a, tuple):
         if a[0] not in v: print('자리 못 찾음', k); continue
-        v = v.replace(a[0], a[1], 1)
+        v = v.replace(a[0], H(a[1]), 1)
     else:
-        v = v.rstrip() + '\\n\\n' + a
-    if n in ADD2: v = v.rstrip() + ' ' + ADD2[n]
+        v = v.rstrip() + '\\n\\n' + H(a)
+    if n in ADD2: v = v.rstrip() + ' ' + H(ADD2[n])
     NEW[k] = v
 
 # 1. 버릇 표현
@@ -171,15 +174,16 @@ for n, (old, new) in FIX.items():
     k = 'tfrkphn.%s.d' % n
     if protected(k, D, SRC, HF): print('사람이 쓴 글이라 건너뜀', k); continue
     v = NEW.get(k, D[k])
+    if k in conv_keys: old, new = ham(old), ham(new)
     if old not in v: print('끝 고치기: 자리 못 찾음', k); continue
     NEW[k] = v.replace(old, new, 1)
 
 # 쓰기
 NEW = {k: v for k, v in NEW.items() if v != D.get(k)}
 with open(OUT, 'w', encoding='utf-8-sig') as f:
-    f.write('l_korean:\n # [안내] tools/polish/build.py 가 만든다. 버릇 표현 줄이기, 합니다체 사건 본문을 해라체로, 짧은 중점 사건에 문단 더하기 (2026-12-10). 지우면 원래 글로 돌아간다.\n')
+    f.write('l_korean:\n # [안내] tools/polish/build.py 가 만든다. 버릇 표현 줄이기, 짧은 중점 사건에 문단 더하기 (2026-12-10). 지우면 원래 글로 돌아간다.\n')
     for k in sorted(NEW, key=lambda k: (evnum(k), k)):
         f.write(' %s:0 "%s"\n' % (k, NEW[k]))
-print('해라체로 바꾼 본문', len(conv_keys), '덧붙임', len(ADD), '바뀐 키', len(NEW))
+print('합니다체 그대로 둔 본문', len(conv_keys), '덧붙임', len(ADD), '바뀐 키', len(NEW))
 print('버릇 표현 바꾼 수', dict(ticlog))
 print('대통령 이름', dict(pres_log))
