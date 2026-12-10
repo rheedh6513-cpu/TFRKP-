@@ -18,6 +18,8 @@ on_actions = {{
 	on_daily_KOR = {{
 		effect = {{
 			if = {{ limit = {{ {COND} NOT = {{ has_dynamic_modifier = {{ modifier = TFRKPHN_jt_pp_mod }} }} }} add_dynamic_modifier = {{ modifier = TFRKPHN_jt_pp_mod }} }}
+			if = {{ limit = {{ has_country_flag = TFRKPHN_gov_jt_done NOT = {{ has_country_flag = TFRKPHN_gov_jt_mfix }} date < 2030.1.1 }} TFRKPHN_gov_jt_mayor_fix = yes }}
+			else_if = {{ limit = {{ has_country_flag = TFRKPHN_gov_jt_done NOT = {{ has_country_flag = TFRKPHN_gov_jt_mfix }} }} set_country_flag = TFRKPHN_gov_jt_mfix }}
 		}}
 	}}
 }}

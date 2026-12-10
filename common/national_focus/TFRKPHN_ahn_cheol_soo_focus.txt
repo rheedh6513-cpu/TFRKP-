@@ -67,6 +67,8 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_t02 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_ahn_rs_5_tt	# ahn_rs
+			hidden_effect = { add_to_variable = { TFRKPHN_ahn_rs = 0.05 } TFRKPHN_ahn_rs_on = yes }	# ahn_rs
 			custom_effect_tooltip = TFRKPHN_ahn_urg2_tt hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } TFRKPHN_ahn_urgent2 = yes } }	# ahn_sec
 			# 의대선호, 공대기피 (ahn_tree2.py)
 			add_political_power = 25
@@ -97,6 +99,8 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_t03 focus = TFRKPHN_ahn_cheol_soo_t04 focus = TFRKPHN_ahn_cheol_soo_t05 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_ahn_rs_5_tt	# ahn_rs
+			hidden_effect = { add_to_variable = { TFRKPHN_ahn_rs = 0.05 } TFRKPHN_ahn_rs_on = yes }	# ahn_rs
 			custom_effect_tooltip = TFRKPHN_ahn_t06_tt hidden_effect = { set_country_flag = TFRKPHN_ahn_555_open set_country_flag = TFRKPHN_ahn_drift_half set_temp_variable = { ahn_e = 5 } TFRKPHN_ahn_engine = yes }	# ahn_sec
 			# OPEN AI의 자산 (ahn_tree2.py)
 			add_political_power = 25
@@ -112,6 +116,8 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_t03 focus = TFRKPHN_ahn_cheol_soo_t04 focus = TFRKPHN_ahn_cheol_soo_t05 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_ahn_rs_3_tt	# ahn_rs
+			hidden_effect = { add_to_variable = { TFRKPHN_ahn_rs = 0.03 } TFRKPHN_ahn_rs_on = yes }	# ahn_rs
 			custom_effect_tooltip = TFRKPHN_ahn_t07_tt hidden_effect = { set_country_flag = TFRKPHN_ahn_patch_plus set_temp_variable = { ahn_e = 5 } TFRKPHN_ahn_engine = yes }	# ahn_sec
 			# 아리스를 보며 (ahn_tree2.py)
 			add_political_power = 25
@@ -128,6 +134,8 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_t07 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_ahn_rs_3_tt	# ahn_rs
+			hidden_effect = { add_to_variable = { TFRKPHN_ahn_rs = 0.03 } TFRKPHN_ahn_rs_on = yes }	# ahn_rs
 			custom_effect_tooltip = TFRKPHN_ahn_t08_tt hidden_effect = { set_country_flag = TFRKPHN_ahn_realtime set_temp_variable = { ahn_lt = 17 } set_temp_variable = { ahn_ln = 0 } TFRKPHN_ahn_log_push = yes TFRKPHN_ahn_sec_refresh = yes }	# ahn_sec
 			# 떠오른 방안 (ahn_tree2.py)
 			add_political_power = 25
@@ -141,7 +149,6 @@ focus_tree = {
 		y = 1	# ahn_y1
 		cost = 5	# ahn_y1
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_b01_01 }	# ahn_y1
-		mutually_exclusive = { focus = TFRKPHN_ahn_cheol_soo_y1b }	# ahn_y1
 		available = { has_country_flag = TFRKPHN_ahn_line_coal }	# ahn_y1
 		ai_will_do = { factor = 1 }	# ahn_y1
 		completion_reward = {	# ahn_y1
@@ -157,7 +164,6 @@ focus_tree = {
 		y = 1	# ahn_y1
 		cost = 5	# ahn_y1
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_b01_01 }	# ahn_y1
-		mutually_exclusive = { focus = TFRKPHN_ahn_cheol_soo_y1a }	# ahn_y1
 		available = { has_country_flag = TFRKPHN_ahn_line_unity }	# ahn_y1
 		ai_will_do = { factor = 1 }	# ahn_y1
 		completion_reward = {	# ahn_y1
@@ -173,7 +179,7 @@ focus_tree = {
 		y = 2	# ahn_y2
 		cost = 5	# ahn_y2
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_y1a }	# ahn_y2
-		available = { has_country_flag = TFRKPHN_ahn_line_coal check_variable = { TFRKPHN_ahn_year > 1.5 } }	# ahn_y2
+		available = { has_country_flag = TFRKPHN_ahn_line_coal custom_trigger_tooltip = { tooltip = TFRKPHN_ahn_yr2_tt check_variable = { TFRKPHN_ahn_year > 1.5 } } }	# ahn_y2
 		ai_will_do = { factor = 1 }	# ahn_y2
 		completion_reward = {	# ahn_y2
 			add_political_power = 25	# ahn_y2
@@ -187,7 +193,7 @@ focus_tree = {
 		y = 3	# ahn_y2
 		cost = 5	# ahn_y2
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_c2 }	# ahn_y2
-		available = { has_country_flag = TFRKPHN_ahn_line_coal check_variable = { TFRKPHN_ahn_year > 2.5 } }	# ahn_y2
+		available = { has_country_flag = TFRKPHN_ahn_line_coal custom_trigger_tooltip = { tooltip = TFRKPHN_ahn_yr3_tt check_variable = { TFRKPHN_ahn_year > 2.5 } } }	# ahn_y2
 		ai_will_do = { factor = 1 }	# ahn_y2
 		completion_reward = {	# ahn_y2
 			country_event = { id = tfrkphn.7568 days = 1 }	# ahn_y2
@@ -200,7 +206,7 @@ focus_tree = {
 		y = 4	# ahn_y2
 		cost = 5	# ahn_y2
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_c3 }	# ahn_y2
-		available = { has_country_flag = TFRKPHN_ahn_line_coal check_variable = { TFRKPHN_ahn_year > 3.5 } }	# ahn_y2
+		available = { has_country_flag = TFRKPHN_ahn_line_coal custom_trigger_tooltip = { tooltip = TFRKPHN_ahn_yr4_tt check_variable = { TFRKPHN_ahn_year > 3.5 } } }	# ahn_y2
 		ai_will_do = { factor = 1 }	# ahn_y2
 		completion_reward = {	# ahn_y2
 			custom_effect_tooltip = TFRKPHN_ahn_c4_tt	# ahn_y2
@@ -214,7 +220,7 @@ focus_tree = {
 		y = 2	# ahn_y2
 		cost = 5	# ahn_y2
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_y1b }	# ahn_y2
-		available = { has_country_flag = TFRKPHN_ahn_line_unity check_variable = { TFRKPHN_ahn_year > 1.5 } }	# ahn_y2
+		available = { has_country_flag = TFRKPHN_ahn_line_unity custom_trigger_tooltip = { tooltip = TFRKPHN_ahn_yr2_tt check_variable = { TFRKPHN_ahn_year > 1.5 } } }	# ahn_y2
 		ai_will_do = { factor = 1 }	# ahn_y2
 		completion_reward = {	# ahn_y2
 			add_political_power = 25	# ahn_y2
@@ -228,7 +234,7 @@ focus_tree = {
 		y = 3	# ahn_y2
 		cost = 5	# ahn_y2
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_u2 }	# ahn_y2
-		available = { has_country_flag = TFRKPHN_ahn_line_unity check_variable = { TFRKPHN_ahn_year > 2.5 } }	# ahn_y2
+		available = { has_country_flag = TFRKPHN_ahn_line_unity custom_trigger_tooltip = { tooltip = TFRKPHN_ahn_yr3_tt check_variable = { TFRKPHN_ahn_year > 2.5 } } }	# ahn_y2
 		ai_will_do = { factor = 1 }	# ahn_y2
 		completion_reward = {	# ahn_y2
 			add_offsite_building = { type = industrial_complex level = 1 }	# ahn_y2
@@ -242,7 +248,7 @@ focus_tree = {
 		y = 4	# ahn_y2
 		cost = 5	# ahn_y2
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_u3 }	# ahn_y2
-		available = { has_country_flag = TFRKPHN_ahn_line_unity check_variable = { TFRKPHN_ahn_year > 3.5 } }	# ahn_y2
+		available = { has_country_flag = TFRKPHN_ahn_line_unity custom_trigger_tooltip = { tooltip = TFRKPHN_ahn_yr4_tt check_variable = { TFRKPHN_ahn_year > 3.5 } } }	# ahn_y2
 		ai_will_do = { factor = 1 }	# ahn_y2
 		completion_reward = {	# ahn_y2
 			custom_effect_tooltip = TFRKPHN_ahn_u4_tt	# ahn_y2
@@ -256,9 +262,11 @@ focus_tree = {
 		y = 5	# ahn_y2
 		cost = 5	# ahn_y2
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_t08 }	# ahn_y2
-		available = { check_variable = { TFRKPHN_ahn_year > 1.5 } }	# ahn_y2
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_ahn_yr2_tt check_variable = { TFRKPHN_ahn_year > 1.5 } } }	# ahn_y2
 		ai_will_do = { factor = 1 }	# ahn_y2
 		completion_reward = {	# ahn_y2
+			custom_effect_tooltip = TFRKPHN_ahn_rs_4_tt	# ahn_rs
+			hidden_effect = { add_to_variable = { TFRKPHN_ahn_rs = 0.04 } TFRKPHN_ahn_rs_on = yes }	# ahn_rs
 			country_event = { id = tfrkphn.7567 days = 1 }	# ahn_y2
 		}	# ahn_y2
 	}	# ahn_y2
@@ -288,7 +296,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p10 }	# ahn_pol
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_q3 }	# ahn_pol
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_q7 }	# ahn_pol
-		available = { check_variable = { TFRKPHN_ahn_year > 3.5 } }	# ahn_y2
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_ahn_yr4_tt check_variable = { TFRKPHN_ahn_year > 3.5 } } }	# ahn_y2
 		ai_will_do = { factor = 1 }	# ahn_y2
 		completion_reward = {	# ahn_y2
 			custom_effect_tooltip = TFRKPHN_ahn_f1_tt	# ahn_y2
@@ -360,6 +368,8 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p2 }	# ahn_pol
 		ai_will_do = { factor = 1 }	# ahn_pol
 		completion_reward = {	# ahn_pol
+			custom_effect_tooltip = TFRKPHN_ahn_rs_4_tt	# ahn_rs
+			hidden_effect = { add_to_variable = { TFRKPHN_ahn_rs = 0.04 } TFRKPHN_ahn_rs_on = yes }	# ahn_rs
 			add_offsite_building = { type = industrial_complex level = 1 }	# ahn_pol
 			add_political_power = 25	# ahn_pol
 			custom_effect_tooltip = TFRKPHN_ahn_p3_tt	# ahn_pol
@@ -460,6 +470,8 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p9 }	# ahn_pol
 		ai_will_do = { factor = 1 }	# ahn_pol
 		completion_reward = {	# ahn_pol
+			custom_effect_tooltip = TFRKPHN_ahn_rs_5_tt	# ahn_rs
+			hidden_effect = { add_to_variable = { TFRKPHN_ahn_rs = 0.05 } TFRKPHN_ahn_rs_on = yes }	# ahn_rs
 			add_political_power = 100	# ahn_pol
 			add_stability = 0.03	# ahn_pol
 			set_country_flag = TFRKPHN_ahn_pol_done	# ahn_pol
@@ -518,6 +530,8 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p0 }	# ahn_pol
 		ai_will_do = { factor = 1 }	# ahn_pol
 		completion_reward = {	# ahn_pol
+			custom_effect_tooltip = TFRKPHN_ahn_rs_7_tt	# ahn_rs
+			hidden_effect = { add_to_variable = { TFRKPHN_ahn_rs = 0.07 } TFRKPHN_ahn_rs_on = yes }	# ahn_rs
 			add_political_power = 25	# ahn_pol
 			custom_effect_tooltip = TFRKPHN_ahn_q4_tt	# ahn_pol
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v2 = -4 } TFRKPHN_ahn_sec_refresh = yes } }	# ahn_pol
@@ -532,6 +546,8 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_q4 }	# ahn_pol
 		ai_will_do = { factor = 1 }	# ahn_pol
 		completion_reward = {	# ahn_pol
+			custom_effect_tooltip = TFRKPHN_ahn_rs_7_tt	# ahn_rs
+			hidden_effect = { add_to_variable = { TFRKPHN_ahn_rs = 0.07 } TFRKPHN_ahn_rs_on = yes }	# ahn_rs
 			add_political_power = 25	# ahn_pol
 			custom_effect_tooltip = TFRKPHN_ahn_q5_tt	# ahn_pol
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v2 = -4 } TFRKPHN_ahn_sec_refresh = yes } }	# ahn_pol
@@ -546,6 +562,8 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_q5 }	# ahn_pol
 		ai_will_do = { factor = 1 }	# ahn_pol
 		completion_reward = {	# ahn_pol
+			custom_effect_tooltip = TFRKPHN_ahn_rs_5_tt	# ahn_rs
+			hidden_effect = { add_to_variable = { TFRKPHN_ahn_rs = 0.05 } TFRKPHN_ahn_rs_on = yes }	# ahn_rs
 			add_stability = 0.01	# ahn_pol
 			custom_effect_tooltip = TFRKPHN_ahn_q6_tt	# ahn_pol
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v2 = -3 } TFRKPHN_ahn_sec_refresh = yes } }	# ahn_pol
@@ -560,6 +578,8 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_q6 }	# ahn_pol
 		ai_will_do = { factor = 1 }	# ahn_pol
 		completion_reward = {	# ahn_pol
+			custom_effect_tooltip = TFRKPHN_ahn_rs_5_tt	# ahn_rs
+			hidden_effect = { add_to_variable = { TFRKPHN_ahn_rs = 0.05 } TFRKPHN_ahn_rs_on = yes }	# ahn_rs
 			add_political_power = 25	# ahn_pol
 			custom_effect_tooltip = TFRKPHN_ahn_q7_tt	# ahn_pol
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v2 = -4 } add_to_variable = { TFRKPHN_ahn_v1 = 2 } TFRKPHN_ahn_sec_refresh = yes } }	# ahn_pol
@@ -574,6 +594,8 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_e1 }	# ahn_pol
 		ai_will_do = { factor = 1 }	# ahn_pol
 		completion_reward = {	# ahn_pol
+			custom_effect_tooltip = TFRKPHN_ahn_rs_3_tt	# ahn_rs
+			hidden_effect = { add_to_variable = { TFRKPHN_ahn_rs = 0.03 } TFRKPHN_ahn_rs_on = yes }	# ahn_rs
 			add_stability = -0.02	# ahn_pol
 			custom_effect_tooltip = TFRKPHN_ahn_q8_tt	# ahn_pol
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v2 = -5 } add_to_variable = { TFRKPHN_ahn_v3 = 2 } TFRKPHN_ahn_sec_refresh = yes } }	# ahn_pol

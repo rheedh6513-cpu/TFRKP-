@@ -84,7 +84,7 @@ def frame_sprites():
 def main():
     make, gfx = frame_sprites()
     jp = '£GFX_KOR_JP_texticon §Y정의당§!'
-    yeon = '§O제3지대 연합§!'
+    yeon = '§O제3지대연합§!'
     orp = '£GFX_TFRKPHN_orp_texticon §G우리공화당§!'
     ind = '§W무소속§!'
     # 칸마다 (깃발 조건, 그림, 이름표)
@@ -169,16 +169,16 @@ def main():
     # 효과
     E = ['# [안내] 제3지대 루트 지방선거 결과를 지역 상자에 적는다. tools/gov_jt.py 가 만든다.', 'TFRKPHN_gov_jt_apply = {', '\tset_country_flag = TFRKPHN_gov_jt_done',
          '\tif = { limit = { has_focus_tree = TFRKPHN_sim_tree } set_country_flag = TFRKPHN_gov_jt_sim }']
-    seoul_clr = 'KOR_seoul_city_mayor_reset_effect = yes clr_country_flag = TFRKPHN_mayor_chung clr_country_flag = TFRKPHN_mayor_yoon clr_country_flag = TFRKPHN_mayor_kimbm clr_country_flag = TFRKPHN_mayor_na clr_country_flag = TFRKPHN_mayor_kms clr_country_flag = TFRKPHN_mayor_jta clr_country_flag = TFRKPHN_mayor_jts clr_country_flag = TFRKPHN_mayor_jti clr_country_flag = TFRKPHN_mayor_jtu'
-    E.append(f'\tif = {{ limit = {{ has_country_flag = TFRKPHN_jt_w1_p }} {seoul_clr} set_country_flag = KOR_seoul_mayor_oh_sehoon }}')
-    E.append(f'\telse_if = {{ limit = {{ has_country_flag = TFRKPHN_jt_w1_d }} {seoul_clr} set_country_flag = KOR_seoul_mayor_jeong_wonoh }}')
+    seoul_clr = 'KOR_seoul_city_mayor_reset_effect = yes clr_country_flag = TFRKPHN_mayor_chung clr_country_flag = TFRKPHN_mayor_yoon clr_country_flag = TFRKPHN_mayor_kimbm clr_country_flag = TFRKPHN_mayor_na clr_country_flag = TFRKPHN_mayor_kms clr_country_flag = TFRKPHN_mayor_jta clr_country_flag = TFRKPHN_mayor_jts clr_country_flag = TFRKPHN_mayor_jti clr_country_flag = TFRKPHN_mayor_jtu clr_country_flag = TFRKPHN_mayor_jtp clr_country_flag = TFRKPHN_mayor_jtd'
+    E.append(f'\tif = {{ limit = {{ has_country_flag = TFRKPHN_jt_w1_p }} {seoul_clr} set_country_flag = KOR_seoul_mayor_kim_jaesub set_country_flag = TFRKPHN_mayor_jtp }}')
+    E.append(f'\telse_if = {{ limit = {{ has_country_flag = TFRKPHN_jt_w1_d }} {seoul_clr} set_country_flag = KOR_seoul_mayor_kim_jaesub set_country_flag = TFRKPHN_mayor_jtd }}')
     E.append(f'\telse_if = {{ limit = {{ has_country_flag = TFRKPHN_jt_w1_a NOT = {{ has_country_flag = TFRKPHN_gov_jt_sim }} }} {seoul_clr} set_country_flag = KOR_seoul_mayor_kim_jaesub set_country_flag = TFRKPHN_mayor_jta }}')
     E.append(f'\telse_if = {{ limit = {{ has_country_flag = TFRKPHN_jt_w1_a }} {seoul_clr} set_country_flag = KOR_seoul_mayor_kim_jaesub set_country_flag = TFRKPHN_mayor_jts }}')
     E.append(f'\telse_if = {{ limit = {{ has_country_flag = TFRKPHN_jt_w1_i }} {seoul_clr} set_country_flag = KOR_seoul_mayor_kim_jaesub set_country_flag = TFRKPHN_mayor_jti }}')
     E.append(f'\telse_if = {{ limit = {{ has_country_flag = TFRKPHN_jt_w1_u }} {seoul_clr} set_country_flag = KOR_seoul_mayor_kim_jaesub set_country_flag = TFRKPHN_mayor_jtu }}')
-    busan_clr = 'KOR_busan_city_mayor_reset_effect = yes clr_country_flag = TFRKPHN_busan_han clr_country_flag = TFRKPHN_busan_seo clr_country_flag = TFRKPHN_busan_jta clr_country_flag = TFRKPHN_busan_jts clr_country_flag = TFRKPHN_busan_jti clr_country_flag = TFRKPHN_busan_jtu'
-    E.append(f'\tif = {{ limit = {{ has_country_flag = TFRKPHN_jt_w2_p }} {busan_clr} set_country_flag = KOR_busan_mayor_park_hyeongjoon }}')
-    E.append(f'\telse_if = {{ limit = {{ has_country_flag = TFRKPHN_jt_w2_d }} {busan_clr} set_country_flag = KOR_busan_mayor_jeon_jaesoo }}')
+    busan_clr = 'KOR_busan_city_mayor_reset_effect = yes clr_country_flag = TFRKPHN_busan_han clr_country_flag = TFRKPHN_busan_seo clr_country_flag = TFRKPHN_busan_jta clr_country_flag = TFRKPHN_busan_jts clr_country_flag = TFRKPHN_busan_jti clr_country_flag = TFRKPHN_busan_jtu clr_country_flag = TFRKPHN_busan_jtp clr_country_flag = TFRKPHN_busan_jtd'
+    E.append(f'\tif = {{ limit = {{ has_country_flag = TFRKPHN_jt_w2_p }} {busan_clr} set_country_flag = KOR_busan_mayor_cho_gyeongtae set_country_flag = TFRKPHN_busan_jtp }}')
+    E.append(f'\telse_if = {{ limit = {{ has_country_flag = TFRKPHN_jt_w2_d }} {busan_clr} set_country_flag = KOR_busan_mayor_cho_gyeongtae set_country_flag = TFRKPHN_busan_jtd }}')
     E.append(f'\telse_if = {{ limit = {{ has_country_flag = TFRKPHN_jt_w2_a NOT = {{ has_country_flag = TFRKPHN_gov_jt_sim }} }} {busan_clr} set_country_flag = KOR_busan_mayor_cho_gyeongtae set_country_flag = TFRKPHN_busan_jta }}')
     E.append(f'\telse_if = {{ limit = {{ has_country_flag = TFRKPHN_jt_w2_a }} {busan_clr} set_country_flag = KOR_busan_mayor_cho_gyeongtae set_country_flag = TFRKPHN_busan_jts }}')
     E.append(f'\telse_if = {{ limit = {{ has_country_flag = TFRKPHN_jt_w2_i }} {busan_clr} set_country_flag = KOR_busan_mayor_cho_gyeongtae set_country_flag = TFRKPHN_busan_jti }}')

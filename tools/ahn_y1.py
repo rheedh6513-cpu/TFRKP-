@@ -58,7 +58,6 @@ FOCUS = '''
 		y = 1	# ahn_y1
 		cost = 5	# ahn_y1
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_b01_01 }	# ahn_y1
-		mutually_exclusive = { focus = TFRKPHN_ahn_cheol_soo_y1b }	# ahn_y1
 		available = { has_country_flag = TFRKPHN_ahn_line_coal }	# ahn_y1
 		ai_will_do = { factor = 1 }	# ahn_y1
 		completion_reward = {	# ahn_y1
@@ -74,7 +73,6 @@ FOCUS = '''
 		y = 1	# ahn_y1
 		cost = 5	# ahn_y1
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_b01_01 }	# ahn_y1
-		mutually_exclusive = { focus = TFRKPHN_ahn_cheol_soo_y1a }	# ahn_y1
 		available = { has_country_flag = TFRKPHN_ahn_line_unity }	# ahn_y1
 		ai_will_do = { factor = 1 }	# ahn_y1
 		completion_reward = {	# ahn_y1

@@ -404,7 +404,7 @@ def fz(id_, x, y, pre, avail, reward, mutex=None, icon='GFX_goal_generic_politic
     for line in reward.strip('\n').split('\n'): s += f'\t\t\t{line}\t{MARK}\n'
     return s + f'\t\t}}\t{MARK}\n\t}}\t{MARK}\n'
 F = 'focus = TFRKPHN_ahn_cheol_soo_'
-yr = lambda n: f'check_variable = {{ {V}year > {n - 0.5} }}'
+yr = lambda n: f'custom_trigger_tooltip = {{ tooltip = TFRKPHN_ahn_yr{n}_tt check_variable = {{ {V}year > {n - 0.5} }} }}'
 COAL = 'has_country_flag = TFRKPHN_ahn_line_coal'; UNITY = 'has_country_flag = TFRKPHN_ahn_line_unity'
 ELECT = 'custom_effect_tooltip = TFRKPHN_ahn_f1_tt\nhidden_effect = { TFRKPHN_ahn_ge28_run = yes }\t# 계산은 tools/ahn_le26/build.py'
 FOCUS = (
