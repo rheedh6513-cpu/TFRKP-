@@ -28,7 +28,7 @@ def bio(icon, name, tag, born=None, edu=None, career='', note=None, world=''):
     if edu: p.append('§Y학력:§!\\n' + edu)
     p.append('§Y이력:§!\\n' + wrap(career))
     if note: p.append('§Y눈에 띄는 일:§!\\n' + wrap(note))
-    p.append(' \\n§Y이 세계에서는:§!\\n' + wrap(world))
+    p.append(' \\n§Y지금은:§!\\n' + wrap(world))
     return '\\n'.join(p)
 
 B = {}
