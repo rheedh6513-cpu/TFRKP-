@@ -13,6 +13,7 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			add_political_power = 100
+			hidden_effect = { TFRKPHN_n2_nk_start = yes }	# north
 			country_event = { id = tfrkphn.7763 days = 1 }
 		}
 	}
@@ -145,6 +146,7 @@ focus_tree = {
 			custom_effect_tooltip = TFRKPHN_n2kys_g0_tt
 			hidden_effect = { add_political_power = 25 }
 			hidden_effect = { if = { limit = { NOT = { has_country_flag = TFRKPHN_n2_le_done } } set_country_flag = TFRKPHN_n2_le_done TFRKPHN_n2_le_calc = yes country_event = { id = tfrkphn.7768 } } }	# mech: 임기 안에 지선이 없었으면 여기서
+			hidden_effect = { if = { limit = { check_variable = { TFRKPHN_n2_nk > 54.5 } } TFRKPHN_n2_nk_crisis = yes } }	# north
 		}
 	}
 	focus = {
@@ -226,12 +228,15 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_n2_end_tt
 			hidden_effect = {
+				if = { limit = { has_country_flag = TFRKPHN_n2_crush } country_event = { id = tfrkphn.7782 days = 1 } }	# north
+				else = {
 				set_temp_variable = { n2_total = TFRKPHN_n2_sc }
 				if = { limit = { has_variable = TFRKPHN_n2_le_pt } add_to_temp_variable = { n2_total = TFRKPHN_n2_le_pt } }
 				if = { limit = { check_variable = { n2_total > 2.5 } has_stability > 0.4 }
 					country_event = { id = tfrkphn.7766 days = 1 }
 				}
 				else = { country_event = { id = tfrkphn.7767 days = 1 } }
+				}	# north
 			}
 		}
 	}

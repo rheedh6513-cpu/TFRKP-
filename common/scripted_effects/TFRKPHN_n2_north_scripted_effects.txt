@@ -1,0 +1,8 @@
+# [안내] tools/nx_trees/north.py 가 만든다. 북쪽의 목소리.
+TFRKPHN_n2_nk_start = {
+	set_variable = { TFRKPHN_n2_nk = 25 }
+	if = { limit = { has_country_flag = TFRKPHN_n2_kys } set_variable = { TFRKPHN_n2_nk = 30 } }
+}
+TFRKPHN_n2_nk_crisis = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_n2_nk_crisis } } set_country_flag = TFRKPHN_n2_nk_crisis country_event = { id = tfrkphn.7778 days = 3 } }
+}
