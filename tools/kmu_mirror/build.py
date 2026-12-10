@@ -114,7 +114,7 @@ DEM_LOSE = ('hidden_effect = { set_country_flag = TFRKPHN_cho2_end set_country_f
             'if = { limit = { NOT = { has_character = KOR_TFRKPHN_woo_won_shik_char } } recruit_character = KOR_TFRKPHN_woo_won_shik_char } '
             'set_politics = { ruling_party = social_liberal elections_allowed = yes } KOR_TFRKPHN_woo_won_shik_char = { promote_character = cooperative_democracy_liberal } }')
 EV.update({
- 7703: ('칠판 앞으로', 'GFX_TFRKPHN_ph_7284',
+ 7703: ('칠판 앞으로', 'GFX_TFRKPHN_hp_7703',
   '국민투표 결과가 나온 밤, 김문수는 청와대에 있지 않았다. 그는 수행원 한 명만 데리고 구로의 옛 야학 건물을 찾았다. 건물은 지금 동네 공부방으로 쓰이고 있었다. 불 꺼진 교실 칠판 귀퉁이에 누군가 분필로 써 둔 두 글자가 남아 있었다. 연대. 아이들이 장난으로 쓴 것인지, 오래전부터 지워지지 않고 이어져 온 것인지는 알 수 없었다.\n\n'
   '그는 교실 맨 뒷자리에 한 시간을 앉아 있었다. 바웬사가 공장 식당에서 한 말을 떠올렸고, 서랍 속에 넣어 둔 베리샤의 기사를 떠올렸다. 생각을 바꿔 나라를 세울 수 있다면, 다시 한 번 바꿀 수도 있을 것이었다.\n\n'
   '이튿날 아침 그는 국무회의를 직접 열었다. 첫 안건은 국무총리 해임이었다. 강경파 총리는 의결 정족수를 따졌고, 대통령은 기본법 조문을 읽었다. 대통령이 총리를 해임할 권한은 기본법을 만든 강경파가 남겨 둔 것이었다. 그들은 그 조항을 쓸 대통령이 나오리라고 생각하지 않았다.\n\n'
