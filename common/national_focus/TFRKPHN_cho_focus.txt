@@ -385,7 +385,7 @@ focus_tree = {
 	focus = {
 		id = TFRKPHN_cho_22
 		icon = GFX_goal_generic_propaganda
-		x = 8	# shift6
+		x = 10	# shift6
 		y = 13
 		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_21 }
@@ -405,7 +405,7 @@ focus_tree = {
 	focus = {
 		id = TFRKPHN_cho_23
 		icon = GFX_goal_generic_political_pressure
-		x = 8	# shift6
+		x = 10	# shift6
 		y = 14
 		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_22 }
@@ -425,7 +425,7 @@ focus_tree = {
 	focus = {
 		id = TFRKPHN_cho_24
 		icon = GFX_goal_generic_production
-		x = 12	# shift6
+		x = 13	# shift6
 		y = 13
 		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_21 }
@@ -1112,7 +1112,7 @@ focus_tree = {
 		id = TFRKPHN_cho_t1
 		allow_branch = { OR = { has_country_flag = TFRKPHN_kjt_route AND = { has_country_flag = TFRKPHN_cho_heir_named NOT = { has_country_flag = TFRKPHN_kmu_route } } } }
 		icon = GFX_goal_generic_political_pressure
-		x = 4
+		x = 7
 		y = 13
 		cost = 25	# 35일
 		prerequisite = { focus = TFRKPHN_cho_21 }
@@ -1147,7 +1147,7 @@ focus_tree = {
 		id = TFRKPHN_cho_t3
 		allow_branch = { OR = { has_country_flag = TFRKPHN_kjt_route AND = { has_country_flag = TFRKPHN_cho_heir_named NOT = { has_country_flag = TFRKPHN_kmu_route } } } }
 		icon = GFX_goal_generic_secret_police
-		x = 4
+		x = 7
 		y = 14
 		cost = 5	# 35일
 		prerequisite = { focus = TFRKPHN_cho_t1 }
