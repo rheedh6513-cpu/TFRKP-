@@ -1,6 +1,6 @@
 # [안내] 2030년 지방선거 상황실의 계산. le26_build.py가 만든다.
 # 변수: TFRKPHN_l6_v1~17 = 자리마다 여당 후보 지지(50을 넘기면 이긴다), TFRKPHN_l6_c1~17 = 딱지 띠 색(1 여당 우세, 2 경합, 3 야당 우세), TFRKPHN_l6_f1~17 = 땅 색 단계(1~6 파랑, 7~12 빨강, 50이 기준), TFRKPHN_l6_n1~17 = 공천(0 아직, 1 지역 기반, 2 중앙 인사, 3 신인),
-#   TFRKPHN_l6_g1~17 = 행동으로 올린 지지(자리마다 8까지), TFRKPHN_l6_p1~17 = 지역 사업 약속을 했으면 1, TFRKPHN_l6_sel = 고른 자리, TFRKPHN_l6_med = 선거 개입 논란, TFRKPHN_l6_prom = 약속 수, TFRKPHN_l6_days = 남은 날, TFRKPHN_l6_wins = 이긴 자리 수
+#   TFRKPHN_l6_g1~17 = 행동으로 올린 지지(자리마다 8까지, 열흘마다 1씩 빠진다), TFRKPHN_l6_p1~17 = 지역 사업 약속을 했으면 1, TFRKPHN_l6_sel = 고른 자리, TFRKPHN_l6_med = 선거 개입 논란, TFRKPHN_l6_prom = 약속 수, TFRKPHN_l6_days = 남은 날, TFRKPHN_l6_wins = 이긴 자리 수
 # 자리 번호: 1 서울시장, 2 부산시장, 3 대구시장, 4 인천시장, 5 광주시장, 6 대전시장, 7 울산시장, 8 세종시장, 9 경기도지사, 10 강원특별자치도지사, 11 충북도지사, 12 충남도지사, 13 전북특별자치도지사, 14 전남도지사, 15 경북도지사, 16 경남도지사, 17 제주도지사
 # 서울(1번)은 서울 지도 탭의 TFRKPHN_sd_avg를 그대로 읽는다.
 TFRKPHN_l6_start = {
@@ -641,6 +641,28 @@ TFRKPHN_l6_daily = {
 	clamp_variable = { var = TFRKPHN_l6_days min = 0 max = 60 }
 	add_to_variable = { TFRKPHN_l6_opp_cd = 1 }
 	if = { limit = { check_variable = { TFRKPHN_l6_opp_cd > 4.5 } } TFRKPHN_l6_opp = yes }
+	# 자리마다 행동으로 올린 지지 한도가 열흘마다 1씩 풀린다 (2026-12-10 21시 35분 사용자 "이 지역에서 올린 지지 10마다 하나씩 빠져서 계속 할수 있으면")
+	add_to_variable = { TFRKPHN_l6_gdc = 1 }
+	if = { limit = { check_variable = { TFRKPHN_l6_gdc > 9.5 } }
+		set_variable = { TFRKPHN_l6_gdc = 0 }
+		if = { limit = { check_variable = { TFRKPHN_l6_g1 > 0.5 } } add_to_variable = { TFRKPHN_l6_g1 = -1 } }
+		if = { limit = { check_variable = { TFRKPHN_l6_g2 > 0.5 } } add_to_variable = { TFRKPHN_l6_g2 = -1 } }
+		if = { limit = { check_variable = { TFRKPHN_l6_g3 > 0.5 } } add_to_variable = { TFRKPHN_l6_g3 = -1 } }
+		if = { limit = { check_variable = { TFRKPHN_l6_g4 > 0.5 } } add_to_variable = { TFRKPHN_l6_g4 = -1 } }
+		if = { limit = { check_variable = { TFRKPHN_l6_g5 > 0.5 } } add_to_variable = { TFRKPHN_l6_g5 = -1 } }
+		if = { limit = { check_variable = { TFRKPHN_l6_g6 > 0.5 } } add_to_variable = { TFRKPHN_l6_g6 = -1 } }
+		if = { limit = { check_variable = { TFRKPHN_l6_g7 > 0.5 } } add_to_variable = { TFRKPHN_l6_g7 = -1 } }
+		if = { limit = { check_variable = { TFRKPHN_l6_g8 > 0.5 } } add_to_variable = { TFRKPHN_l6_g8 = -1 } }
+		if = { limit = { check_variable = { TFRKPHN_l6_g9 > 0.5 } } add_to_variable = { TFRKPHN_l6_g9 = -1 } }
+		if = { limit = { check_variable = { TFRKPHN_l6_g10 > 0.5 } } add_to_variable = { TFRKPHN_l6_g10 = -1 } }
+		if = { limit = { check_variable = { TFRKPHN_l6_g11 > 0.5 } } add_to_variable = { TFRKPHN_l6_g11 = -1 } }
+		if = { limit = { check_variable = { TFRKPHN_l6_g12 > 0.5 } } add_to_variable = { TFRKPHN_l6_g12 = -1 } }
+		if = { limit = { check_variable = { TFRKPHN_l6_g13 > 0.5 } } add_to_variable = { TFRKPHN_l6_g13 = -1 } }
+		if = { limit = { check_variable = { TFRKPHN_l6_g14 > 0.5 } } add_to_variable = { TFRKPHN_l6_g14 = -1 } }
+		if = { limit = { check_variable = { TFRKPHN_l6_g15 > 0.5 } } add_to_variable = { TFRKPHN_l6_g15 = -1 } }
+		if = { limit = { check_variable = { TFRKPHN_l6_g16 > 0.5 } } add_to_variable = { TFRKPHN_l6_g16 = -1 } }
+		if = { limit = { check_variable = { TFRKPHN_l6_g17 > 0.5 } } add_to_variable = { TFRKPHN_l6_g17 = -1 } }
+	}
 	TFRKPHN_l6_draw = yes
 }
 # 선거 개입 논란을 무릅쓰고 일정을 그대로 가면 모든 자리에서 1씩 빠진다
