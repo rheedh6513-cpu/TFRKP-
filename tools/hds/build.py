@@ -17,7 +17,7 @@ OPT = [('지금 서명한다', '안정도 §G+3%§!\n정치력 §R-50§!', 'add_
 def build():
     assert len(D.replace('\n', '')) >= 450
     ev = (f'add_namespace = tfrkphn\n# [안내] tools/hds/build.py 가 만든다.\ncountry_event = {{\n\tid = tfrkphn.{N}\n\ttitle = tfrkphn.{N}.t\n\tdesc = tfrkphn.{N}.d\n'
-          f'\tpicture = GFX_TFRKPHN_ph_7057\n\tis_triggered_only = yes\n\tfire_only_once = yes\n')
+          f'\tpicture = GFX_TFRKPHN_hp_7783\n\tis_triggered_only = yes\n\tfire_only_once = yes\n')
     for i, (nm, tt, eff) in enumerate(OPT):
         k = 'ab'[i]; ev += f'\toption = {{\n\t\tname = tfrkphn.{N}.{k}\n\t\tcustom_effect_tooltip = tfrkphn.{N}.{k}_tt\n\t\thidden_effect = {{ {eff} }}\n\t}}\n'
     open(R + 'events/TFRKPHN_hds_events.txt', 'w', encoding='utf-8', newline='\n').write(ev + '}\n')
