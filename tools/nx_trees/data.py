@@ -9,7 +9,7 @@ P = {}
 P['kdy'] = dict(
  name='김동연', flag='TFRKPHN_n2_kdy',
  ev=dict(open=7743, a=7744, b=7745, good=7746, bad=7747),
- pics=dict(open='GFX_TFRKPHN_sk_7141', a='GFX_TFRKPHN_ph_7057', b='GFX_TFRKPHN_ph_7053', good='GFX_TFRKPHN_sk_7247', bad='GFX_TFRKPHN_ph_7052'),
+ pics=dict(open='GFX_TFRKPHN_hp_7743', a='GFX_TFRKPHN_hp_7744', b='GFX_TFRKPHN_hp_7745', good='GFX_TFRKPHN_hp_7746', bad='GFX_TFRKPHN_hp_7747'),
  F=[
   ('01', '유쾌한 반란', '청계천 판잣집의 소년 가장이 대통령이 되었습니다. 운에 기대지 않아도 되는 나라를 약속합니다.'),
   ('02', '기회소득', '예술인, 장애인, 농어민처럼 사회에 가치를 만들지만 시장에서 값을 받지 못하는 사람들의 일을 나라가 인정합니다. 경기도에서 시작한 제도입니다.'),
