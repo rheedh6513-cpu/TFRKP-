@@ -1,0 +1,14 @@
+# [안내] 오세훈 피습 줄기의 탄핵 표결. tools/rival/attack.py 가 만든다.
+TFRKPHN_oh_atk_vote = {
+	set_variable = { TFRKPHN_oh_atk_yes = 300 }
+	if = { limit = { has_variable = KOR_NatAsm_PPP_seats } subtract_from_variable = { TFRKPHN_oh_atk_yes = KOR_NatAsm_PPP_seats } }
+	else = { subtract_from_variable = { TFRKPHN_oh_atk_yes = 170 } }
+	set_temp_variable = { oa_d = 60 }
+	if = { limit = { has_variable = TFRKPHN_riv } subtract_from_temp_variable = { oa_d = TFRKPHN_riv } }
+	multiply_temp_variable = { oa_d = 0.8 }
+	clamp_temp_variable = { var = oa_d min = 0 max = 40 }
+	add_to_variable = { TFRKPHN_oh_atk_yes = oa_d }
+	round_variable = TFRKPHN_oh_atk_yes
+	if = { limit = { check_variable = { TFRKPHN_oh_atk_yes > 199.5 } } country_event = { id = tfrkphn.7802 days = 1 } }
+	else = { country_event = { id = tfrkphn.7801 days = 1 } }
+}

@@ -1,0 +1,19 @@
+# [안내] 오세훈 피습 줄기. tools/rival/attack.py 가 만든다.
+on_actions = {
+	on_weekly_KOR = {
+		effect = {
+			if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon OR = { has_country_flag = KOR_lee_taiwan_war_victory has_country_flag = KOR_lee_taiwan_war_victory_supported } date > 2029.9.15 date < 2029.11.1 NOT = { has_country_flag = TFRKPHN_oh_atk } }
+				set_country_flag = TFRKPHN_oh_atk
+				if = { limit = { NOT = { has_variable = TFRKPHN_riv } } set_variable = { TFRKPHN_riv = 50 } }
+				country_event = { id = tfrkphn.7797 }
+				country_event = { id = tfrkphn.7798 days = 11 }
+			}
+			if = { limit = { has_country_flag = TFRKPHN_oh_atk_power NOT = { has_country_flag = TFRKPHN_oh_atk_s2 } }
+				set_country_flag = TFRKPHN_oh_atk_s2 country_event = { id = tfrkphn.7799 days = 90 }
+			}
+			if = { limit = { has_country_flag = TFRKPHN_oh_atk_push NOT = { has_country_flag = TFRKPHN_oh_atk_s3 } }
+				set_country_flag = TFRKPHN_oh_atk_s3 country_event = { id = tfrkphn.7800 days = 45 }
+			}
+		}
+	}
+}
