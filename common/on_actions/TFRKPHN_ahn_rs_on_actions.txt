@@ -4,6 +4,15 @@ on_actions = {
 		effect = {
 			if = { limit = { has_focus_tree = TFRKPHN_ahn_cheol_soo_tree NOT = { has_country_flag = TFRKPHN_ahn_rs_init } } TFRKPHN_ahn_rs_retro = yes }
 			if = { limit = { has_focus_tree = TFRKPHN_ahn_cheol_soo_tree has_country_flag = TFRKPHN_e21_ahn NOT = { has_country_flag = TFRKPHN_ahn_desc_set } } TFRKPHN_ahn_leader_desc_set = yes }
+			# 제3지대 연합: 사회민주주의(정의당)와 연정. 연합이 깨지거나 정의당이 떠나면 연정에서도 나간다 (2026-12-10 22시 8분 사용자)
+			if = { limit = { has_focus_tree = TFRKPHN_ahn_cheol_soo_tree has_government = market_liberal NOT = { has_country_flag = TFRKPHN_ahn_sd_coal } NOT = { has_country_flag = TFRKPHN_ahn_coal_ended } NOT = { has_country_flag = TFRKPHN_ahn_jp_left } }
+				set_country_flag = TFRKPHN_ahn_sd_coal
+				set_temp_variable = { coalition_partner_var_temp = token:social_democrat } add_to_coalition = yes
+			}
+			if = { limit = { has_country_flag = TFRKPHN_ahn_sd_coal OR = { has_country_flag = TFRKPHN_ahn_coal_ended has_country_flag = TFRKPHN_ahn_jp_left NOT = { has_focus_tree = TFRKPHN_ahn_cheol_soo_tree } NOT = { has_government = market_liberal } } }
+				clr_country_flag = TFRKPHN_ahn_sd_coal
+				if = { limit = { has_focus_tree = TFRKPHN_ahn_cheol_soo_tree has_government = market_liberal } end_coalition = yes }
+			}
 		}
 	}
 }
