@@ -302,7 +302,7 @@ focus_tree = {
 		y = 8	# ahn_y2
 		cost = 5	# ahn_y2
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_f1 }	# ahn_y2
-		available = { check_variable = { TFRKPHN_ahn_year > 4.5 } }	# ahn_y2
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_ahn_f2_when_tt OR = { check_variable = { TFRKPHN_ahn_year > 4.5 } date > 2028.12.1 } } }	# ahn_y2 (2026-12-10 21시 49분 "2028총선찍어도 패치노트 최종판을 못찍음": 취임 4년 또는 2028년 12월)
 		ai_will_do = { factor = 1 }	# ahn_y2
 		completion_reward = {	# ahn_y2
 			country_event = { id = tfrkphn.7576 days = 1 }	# ahn_y2

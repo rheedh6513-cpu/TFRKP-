@@ -417,7 +417,7 @@ FOCUS = (
     fz('e1', 2, 5, [F + 't08'], yr(2), 'country_event = { id = tfrkphn.7567 days = 1 }', icon='GFX_goal_generic_scientific_exchange') +
     fz('e2', 6, 5, [F + 't08'], '', 'add_political_power = 25\nTFRKPHN_pdto_sure = yes\t# PDTO 확정 가입 (gaw_sure.py, t08 에서 옮김)', icon='GFX_goal_generic_major_alliance') +
     fz('f1', 4, 6, [F + 'c4 ' + F + 'u4', F + 'e1'], yr(4), ELECT, icon='GFX_goal_generic_national_unity') +
-    fz('f2', 4, 7, [F + 'f1'], yr(5), 'country_event = { id = tfrkphn.7576 days = 1 }', icon='GFX_goal_support_democracy')
+    fz('f2', 4, 7, [F + 'f1'], 'custom_trigger_tooltip = { tooltip = TFRKPHN_ahn_f2_when_tt OR = { ' + yr(5) + ' date > 2028.12.1 } }', 'country_event = { id = tfrkphn.7576 days = 1 }', icon='GFX_goal_support_democracy')
 )
 
 def focus_patch():
