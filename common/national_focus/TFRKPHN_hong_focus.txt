@@ -761,7 +761,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		relative_position_id = TFRKPHN_hong_b03_02
 		prerequisite = { focus = TFRKPHN_hong_b03_03 }
-		cost = 3
+		cost = 6
 		x = -8
 		y = 2
 		ai_will_do = { factor = 1 }
@@ -775,6 +775,10 @@ focus_tree = {
 			add_political_power = 75
 			set_temp_variable = { income_var_temp = 10 }
 			add_income_with_inflation = yes
+			# 통합: TFRKPHN_hong_b03_07
+			# tnoh 법안이 된다: 원래 효과는 TFRKPHN_bl_pass_1 로 옮겼다
+			TFRKPHN_bl_submit_1 = yes
+			effect_tooltip = { TFRKPHN_bl_pass_1 = yes }
 		}
 	}
 
@@ -803,28 +807,13 @@ focus_tree = {
 		}
 	}
 
-	focus = {
-		id = TFRKPHN_hong_b03_07
-		icon = GFX_goal_generic_political_pressure
-		relative_position_id = TFRKPHN_hong_b03_02
-		prerequisite = { focus = TFRKPHN_hong_b03_05 }
-		cost = 3
-		x = -8
-		y = 3
-		ai_will_do = { factor = 1 }
-		completion_reward = {
-			# tnoh 법안이 된다: 원래 효과는 TFRKPHN_bl_pass_1 로 옮겼다
-			TFRKPHN_bl_submit_1 = yes
-			effect_tooltip = { TFRKPHN_bl_pass_1 = yes }
-		}
-	}
 
 	focus = {
 		id = TFRKPHN_hong_b03_08
 		icon = GFX_focus_TFRKPHN_hongkacola
 		relative_position_id = TFRKPHN_hong_b03_02
 		prerequisite = { focus = TFRKPHN_hong_b03_06 }
-		prerequisite = { focus = TFRKPHN_hong_b03_07 }
+		prerequisite = { focus = TFRKPHN_hong_b03_05 }
 		cost = 3
 		x = -9
 		y = 4

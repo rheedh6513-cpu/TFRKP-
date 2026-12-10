@@ -25,8 +25,8 @@ on_actions = {
 				set_country_flag = { flag = TFRKPHN_bo_tick days = 30 value = 1 }
 				if = { limit = { has_completed_focus = TFRKPHN_woo_07 } add_to_variable = { TFRKPHN_bo_1 = -1 } } else = { add_to_variable = { TFRKPHN_bo_1 = -3 } }
 				if = { limit = { has_completed_focus = TFRKPHN_woo_10 } add_to_variable = { TFRKPHN_bo_2 = -1 } } else = { add_to_variable = { TFRKPHN_bo_2 = -2 } }
-				if = { limit = { has_completed_focus = TFRKPHN_woo_04 } add_to_variable = { TFRKPHN_bo_3 = -1 } } else = { add_to_variable = { TFRKPHN_bo_3 = -3 } }
-				if = { limit = { has_completed_focus = TFRKPHN_woo_12 } add_to_variable = { TFRKPHN_bo_4 = -1 } } else = { add_to_variable = { TFRKPHN_bo_4 = -4 } }
+				if = { limit = { has_completed_focus = TFRKPHN_woo_02 } add_to_variable = { TFRKPHN_bo_3 = -1 } } else = { add_to_variable = { TFRKPHN_bo_3 = -3 } }
+				if = { limit = { has_completed_focus = TFRKPHN_woo_10 } add_to_variable = { TFRKPHN_bo_4 = -1 } } else = { add_to_variable = { TFRKPHN_bo_4 = -4 } }
 				TFRKPHN_bo_refresh = yes
 				if = { limit = { OR = { check_variable = { TFRKPHN_bo_1 < 20 } check_variable = { TFRKPHN_bo_2 < 20 } check_variable = { TFRKPHN_bo_3 < 20 } check_variable = { TFRKPHN_bo_4 < 20 } } } add_stability = -0.02 }
 			}

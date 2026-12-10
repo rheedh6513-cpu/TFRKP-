@@ -18,112 +18,52 @@ focus_tree = {
 		}
 	}
 	focus = {
-		id = TFRKPHN_n2kdy_02
-		icon = GFX_goal_generic_consumer_goods
-		x = 3
-		y = 1
-		cost = 7.5
-		prerequisite = { focus = TFRKPHN_n2kdy_01 }
-		ai_will_do = { factor = 1 }
-		completion_reward = {
-			custom_effect_tooltip = TFRKPHN_n2kdy_02_tt
-			hidden_effect = { add_stability = 0.02 }
-		}
-	}
-	focus = {
-		id = TFRKPHN_n2kdy_03
-		icon = GFX_goal_generic_national_unity
-		x = 3
-		y = 2
-		cost = 7.5
-		prerequisite = { focus = TFRKPHN_n2kdy_02 }
-		ai_will_do = { factor = 1 }
-		completion_reward = {
-			custom_effect_tooltip = TFRKPHN_n2kdy_03_tt
-			hidden_effect = { add_political_power = 50 }
-		}
-	}
-	focus = {
-		id = TFRKPHN_n2kdy_04
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 3
-		y = 3
-		cost = 7.5
-		prerequisite = { focus = TFRKPHN_n2kdy_03 }
-		ai_will_do = { factor = 1 }
-		completion_reward = {
-			custom_effect_tooltip = TFRKPHN_n2kdy_04_tt
-			hidden_effect = { add_stability = 0.01 add_political_power = 25 }
-		}
-	}
-	focus = {
 		id = TFRKPHN_n2kdy_05
 		icon = GFX_goal_generic_scales
 		x = 3
-		y = 4
-		cost = 7.5
-		prerequisite = { focus = TFRKPHN_n2kdy_04 }
-		ai_will_do = { factor = 1 }
-		completion_reward = {
-			country_event = { id = tfrkphn.7744 days = 1 }
-		}
-	}
-	focus = {
-		id = TFRKPHN_n2kdy_06
-		icon = GFX_goal_generic_production
-		x = 7
 		y = 1
-		cost = 7.5
+		cost = 30
 		prerequisite = { focus = TFRKPHN_n2kdy_01 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			custom_effect_tooltip = TFRKPHN_n2kdy_06_tt
-			hidden_effect = { add_political_power = 50 }
-		}
-	}
-	focus = {
-		id = TFRKPHN_n2kdy_07
-		icon = GFX_goal_generic_secret_weapon
-		x = 7
-		y = 2
-		cost = 7.5
-		prerequisite = { focus = TFRKPHN_n2kdy_06 }
-		ai_will_do = { factor = 1 }
-		completion_reward = {
-			custom_effect_tooltip = TFRKPHN_n2kdy_07_tt
+			country_event = { id = tfrkphn.7744 days = 1 }
+			# 통합: TFRKPHN_n2kdy_02
+			custom_effect_tooltip = TFRKPHN_n2kdy_02_tt
 			hidden_effect = { add_stability = 0.02 }
-		}
-	}
-	focus = {
-		id = TFRKPHN_n2kdy_08
-		icon = GFX_goal_generic_construct_infrastructure
-		x = 7
-		y = 3
-		cost = 7.5
-		prerequisite = { focus = TFRKPHN_n2kdy_07 }
-		ai_will_do = { factor = 1 }
-		completion_reward = {
-			custom_effect_tooltip = TFRKPHN_n2kdy_08_tt
-			hidden_effect = { add_offsite_building = { type = industrial_complex level = 1 } }
+			# 통합: TFRKPHN_n2kdy_03
+			custom_effect_tooltip = TFRKPHN_n2kdy_03_tt
+			hidden_effect = { add_political_power = 50 }
+			# 통합: TFRKPHN_n2kdy_04
+			custom_effect_tooltip = TFRKPHN_n2kdy_04_tt
+			hidden_effect = { add_stability = 0.01 add_political_power = 25 }
 		}
 	}
 	focus = {
 		id = TFRKPHN_n2kdy_09
 		icon = GFX_goal_generic_scales
 		x = 7
-		y = 4
-		cost = 7.5
-		prerequisite = { focus = TFRKPHN_n2kdy_08 }
+		y = 1
+		cost = 30
+		prerequisite = { focus = TFRKPHN_n2kdy_01 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			country_event = { id = tfrkphn.7745 days = 1 }
+			# 통합: TFRKPHN_n2kdy_06
+			custom_effect_tooltip = TFRKPHN_n2kdy_06_tt
+			hidden_effect = { add_political_power = 50 }
+			# 통합: TFRKPHN_n2kdy_07
+			custom_effect_tooltip = TFRKPHN_n2kdy_07_tt
+			hidden_effect = { add_stability = 0.02 }
+			# 통합: TFRKPHN_n2kdy_08
+			custom_effect_tooltip = TFRKPHN_n2kdy_08_tt
+			hidden_effect = { add_offsite_building = { type = industrial_complex level = 1 } }
 		}
 	}
 	focus = {
 		id = TFRKPHN_n2kdy_10
 		icon = GFX_goal_generic_political_reform
 		x = 5
-		y = 5
+		y = 2
 		cost = 7.5
 		prerequisite = { focus = TFRKPHN_n2kdy_05 }
 		prerequisite = { focus = TFRKPHN_n2kdy_09 }
@@ -137,7 +77,7 @@ focus_tree = {
 		id = TFRKPHN_n2kdy_g0
 		icon = GFX_goal_generic_occupy_states_ongoing_war
 		x = 5
-		y = 7
+		y = 3
 		cost = 2
 		prerequisite = { focus = TFRKPHN_n2kdy_10 }
 		available = { NOT = { has_country_flag = TFRKPHN_n2_term } }	# mech: 임기 넷째 해가 끝나야
@@ -153,7 +93,7 @@ focus_tree = {
 		id = TFRKPHN_n2kdy_e1
 		icon = GFX_goal_generic_national_unity
 		x = 3
-		y = 8
+		y = 4
 		cost = 2
 		prerequisite = { focus = TFRKPHN_n2kdy_g0 }
 		ai_will_do = { factor = 1 }
@@ -166,7 +106,7 @@ focus_tree = {
 		id = TFRKPHN_n2kdy_e2
 		icon = GFX_goal_generic_propaganda
 		x = 5
-		y = 8
+		y = 4
 		cost = 2
 		prerequisite = { focus = TFRKPHN_n2kdy_g0 }
 		ai_will_do = { factor = 1 }
@@ -179,7 +119,7 @@ focus_tree = {
 		id = TFRKPHN_n2kdy_e3
 		icon = GFX_goal_generic_construct_infrastructure
 		x = 7
-		y = 8
+		y = 4
 		cost = 2
 		prerequisite = { focus = TFRKPHN_n2kdy_g0 }
 		ai_will_do = { factor = 1 }
@@ -192,7 +132,7 @@ focus_tree = {
 		id = TFRKPHN_n2kdy_e4
 		icon = GFX_goal_generic_trade
 		x = 4
-		y = 9
+		y = 5
 		cost = 2
 		prerequisite = { focus = TFRKPHN_n2kdy_e1 }
 		prerequisite = { focus = TFRKPHN_n2kdy_e2 }
@@ -206,7 +146,7 @@ focus_tree = {
 		id = TFRKPHN_n2kdy_e5
 		icon = GFX_goal_generic_production
 		x = 6
-		y = 9
+		y = 5
 		cost = 2
 		prerequisite = { focus = TFRKPHN_n2kdy_e2 }
 		prerequisite = { focus = TFRKPHN_n2kdy_e3 }
@@ -220,7 +160,7 @@ focus_tree = {
 		id = TFRKPHN_n2kdy_g9
 		icon = GFX_goal_generic_political_pressure
 		x = 5
-		y = 10
+		y = 6
 		cost = 2
 		prerequisite = { focus = TFRKPHN_n2kdy_e4 }
 		prerequisite = { focus = TFRKPHN_n2kdy_e5 }

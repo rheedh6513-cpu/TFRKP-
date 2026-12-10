@@ -17,40 +17,20 @@ focus_tree = {
 		}
 	}
 	focus = {
-		id = TFRKPHN_kdy_t_02
-		icon = GFX_goal_generic_intelligence_exchange
-		x = 1
-		y = 1
-		cost = 7.5	# 패전 루트 0.75배 (defeat_half.py)
-		prerequisite = { focus = TFRKPHN_kdy_t_01 }
-		ai_will_do = { factor = 1 }
-		completion_reward = {
-			add_political_power = 50
-		}
-	}
-	focus = {
 		id = TFRKPHN_kdy_t_03
 		icon = GFX_goal_generic_production
 		x = 1
-		y = 2
-		cost = 7.5	# 패전 루트 0.75배 (defeat_half.py)
-		prerequisite = { focus = TFRKPHN_kdy_t_02 }
+		y = 1
+		cost = 22.5	# 패전 루트 0.75배 (defeat_half.py)
+		prerequisite = { focus = TFRKPHN_kdy_t_01 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			add_stability = 0.05
 			add_war_support = 0.02
 			hidden_effect = { country_event = { id = tfrkphn.7088 days = 1 } }
-		}
-	}
-	focus = {
-		id = TFRKPHN_kdy_t_14
-		icon = GFX_goal_generic_production
-		x = 1
-		y = 3
-		cost = 7.5	# 패전 루트 0.75배 (defeat_half.py)
-		prerequisite = { focus = TFRKPHN_kdy_t_03 }
-		ai_will_do = { factor = 1 }
-		completion_reward = {
+			# 통합: TFRKPHN_kdy_t_02
+			add_political_power = 50
+			# 통합: TFRKPHN_kdy_t_14
 			add_political_power = 50
 			add_stability = 0.02
 		}
@@ -59,9 +39,9 @@ focus_tree = {
 		id = TFRKPHN_kdy_t_04
 		icon = GFX_goal_generic_production
 		x = 1
-		y = 4
+		y = 2
 		cost = 10.5	# 패전 루트 0.75배 (defeat_half.py)
-		prerequisite = { focus = TFRKPHN_kdy_t_14 }
+		prerequisite = { focus = TFRKPHN_kdy_t_03 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			add_stability = 0.08
@@ -116,62 +96,23 @@ focus_tree = {
 		icon = GFX_goal_generic_scales
 		x = 5
 		y = 4
-		cost = 7.5	# 패전 루트 0.75배 (defeat_half.py)
+		cost = 15	# 패전 루트 0.75배 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_kdy_t_07 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			add_stability = 0.04
 			hidden_effect = { country_event = { id = tfrkphn.7091 days = 1 } }
-		}
-	}
-	focus = {
-		id = TFRKPHN_kdy_t_16
-		icon = GFX_goal_generic_scales
-		x = 5
-		y = 5
-		cost = 7.5	# 패전 루트 0.75배 (defeat_half.py)
-		prerequisite = { focus = TFRKPHN_kdy_t_15 }
-		ai_will_do = { factor = 1 }
-		completion_reward = {
+			# 통합: TFRKPHN_kdy_t_16
 			add_stability = 0.03
-		}
-	}
-	focus = {
-		id = TFRKPHN_kdy_t_08
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 9
-		y = 1
-		cost = 7.5	# 패전 루트 0.75배 (defeat_half.py)
-		prerequisite = { focus = TFRKPHN_kdy_t_01 }
-		ai_will_do = { factor = 1 }
-		completion_reward = {
-			# 공장 보상 (focus_fac.py)
-			1041 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
-			add_political_power = 25
-		}
-	}
-	focus = {
-		id = TFRKPHN_kdy_t_09
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 9
-		y = 2
-		cost = 7.5	# 패전 루트 0.75배 (defeat_half.py)
-		prerequisite = { focus = TFRKPHN_kdy_t_08 }
-		ai_will_do = { factor = 1 }
-		completion_reward = {
-			# 공장 보상 (focus_fac.py)
-			525 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
-			add_political_power = 25
-			add_stability = 0.02
 		}
 	}
 	focus = {
 		id = TFRKPHN_kdy_t_13
 		icon = GFX_goal_generic_production
 		x = 9
-		y = 3
-		cost = 7.5	# 패전 루트 0.75배 (defeat_half.py)
-		prerequisite = { focus = TFRKPHN_kdy_t_09 }
+		y = 1
+		cost = 30	# 패전 루트 0.75배 (defeat_half.py)
+		prerequisite = { focus = TFRKPHN_kdy_t_01 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			# 공장 보상 (focus_fac.py)
@@ -180,61 +121,55 @@ focus_tree = {
 			add_political_power = 25
 			add_stability = 0.02
 			hidden_effect = { country_event = { id = tfrkphn.7102 days = 1 } }
-		}
-	}
-	focus = {
-		id = TFRKPHN_kdy_t_17
-		icon = GFX_goal_generic_production
-		x = 9
-		y = 4
-		cost = 7.5	# 패전 루트 0.75배 (defeat_half.py)
-		prerequisite = { focus = TFRKPHN_kdy_t_13 }
-		ai_will_do = { factor = 1 }
-		completion_reward = {
+			# 통합: TFRKPHN_kdy_t_08
+			# 공장 보상 (focus_fac.py)
+			1041 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			add_political_power = 25
+			# 통합: TFRKPHN_kdy_t_09
+			# 공장 보상 (focus_fac.py)
+			525 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
 			add_political_power = 25
 			add_stability = 0.02
-		}
-	}
-	focus = {
-		id = TFRKPHN_kdy_t_10
-		icon = GFX_goal_generic_handshake
-		x = 13
-		y = 1
-		cost = 7.5	# 패전 루트 0.75배 (defeat_half.py)
-		prerequisite = { focus = TFRKPHN_kdy_t_01 }
-		ai_will_do = { factor = 1 }
-		completion_reward = {
-			add_stability = 0.03
-			add_war_support = -0.03
+			# 통합: TFRKPHN_kdy_t_17
+			add_political_power = 25
+			add_stability = 0.02
 		}
 	}
 	focus = {
 		id = TFRKPHN_kdy_t_18
 		icon = GFX_goal_generic_handshake
 		x = 13
-		y = 2
-		cost = 7.5	# 패전 루트 0.75배 (defeat_half.py)
-		prerequisite = { focus = TFRKPHN_kdy_t_10 }
+		y = 1
+		cost = 15	# 패전 루트 0.75배 (defeat_half.py)
+		prerequisite = { focus = TFRKPHN_kdy_t_01 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			TFRKPHN_pdto_sure = yes	# PDTO 확정 가입 (gaw_sure.py)
 			add_stability = 0.05
 			add_war_support = -0.03
 			hidden_effect = { country_event = { id = tfrkphn.7103 days = 1 } }
+			# 통합: TFRKPHN_kdy_t_10
+			add_stability = 0.03
+			add_war_support = -0.03
 		}
 	}
 	focus = {
-		id = TFRKPHN_kdy_t_11
-		icon = GFX_goal_generic_trade
+		id = TFRKPHN_kdy_t_12
+		icon = GFX_goal_generic_national_unity
 		x = 7
-		y = 6
-		cost = 9	# 패전 루트 0.75배 (defeat_half.py)
+		y = 5
+		cost = 10.5	# 패전 루트 0.75배 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_kdy_t_04 }
-		prerequisite = { focus = TFRKPHN_kdy_t_16 }
-		prerequisite = { focus = TFRKPHN_kdy_t_17 }
+		prerequisite = { focus = TFRKPHN_kdy_t_15 }
+		prerequisite = { focus = TFRKPHN_kdy_t_13 }
 		prerequisite = { focus = TFRKPHN_kdy_t_18 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			add_stability = 0.10
+			add_political_power = 100
+			set_country_flag = TFRKPHN_sk_tree_done
+			hidden_effect = { country_event = { id = tfrkphn.7104 days = 1 } }
+			# 통합: TFRKPHN_kdy_t_11
 			# 공장 보상 (focus_fac.py)
 			1409 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
 			1409 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
@@ -242,27 +177,12 @@ focus_tree = {
 			add_political_power = 50
 		}
 	}
-	focus = {
-		id = TFRKPHN_kdy_t_12
-		icon = GFX_goal_generic_national_unity
-		x = 7
-		y = 7
-		cost = 1.5	# 패전 루트 0.75배 (defeat_half.py)
-		prerequisite = { focus = TFRKPHN_kdy_t_11 }
-		ai_will_do = { factor = 1 }
-		completion_reward = {
-			add_stability = 0.10
-			add_political_power = 100
-			set_country_flag = TFRKPHN_sk_tree_done
-			hidden_effect = { country_event = { id = tfrkphn.7104 days = 1 } }
-		}
-	}
 	# 엔딩 (1-3-2-1). PDTO가 대아대전에서 이기면 열린다. ending_1321.py가 끼운다.
 	focus = {
 		id = TFRKPHN_kdy_g0
 		icon = GFX_goal_generic_political_pressure
 		x = 7
-		y = 9
+		y = 6
 		cost = 2	# 14일 (end_days.py)
 		allow_branch = { OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 뒤의 깃발은 시험용 사건 tfrkphn.599가 세운다
 		ai_will_do = { factor = 1 }
@@ -276,7 +196,7 @@ focus_tree = {
 		id = TFRKPHN_kdy_e1
 		icon = GFX_goal_generic_national_unity
 		x = 5
-		y = 10
+		y = 7
 		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_kdy_g0 }
 		ai_will_do = { factor = 1 }
@@ -290,7 +210,7 @@ focus_tree = {
 		id = TFRKPHN_kdy_e2
 		icon = GFX_goal_generic_propaganda
 		x = 7
-		y = 10
+		y = 7
 		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_kdy_g0 }
 		ai_will_do = { factor = 1 }
@@ -305,7 +225,7 @@ focus_tree = {
 		id = TFRKPHN_kdy_e3
 		icon = GFX_goal_generic_construct_civ_factory
 		x = 9
-		y = 10
+		y = 7
 		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_kdy_g0 }
 		ai_will_do = { factor = 1 }
@@ -319,7 +239,7 @@ focus_tree = {
 		id = TFRKPHN_kdy_e4
 		icon = GFX_goal_generic_political_pressure
 		x = 6
-		y = 11
+		y = 8
 		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_kdy_e1 }
 		prerequisite = { focus = TFRKPHN_kdy_e2 }
@@ -335,7 +255,7 @@ focus_tree = {
 		id = TFRKPHN_kdy_e5
 		icon = GFX_goal_generic_national_unity
 		x = 8
-		y = 11
+		y = 8
 		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_kdy_e2 }
 		prerequisite = { focus = TFRKPHN_kdy_e3 }
@@ -352,7 +272,7 @@ focus_tree = {
 		id = TFRKPHN_kdy_g9
 		icon = GFX_goal_generic_construct_civ_factory
 		x = 7
-		y = 12
+		y = 9
 		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_kdy_e4 }
 		prerequisite = { focus = TFRKPHN_kdy_e5 }

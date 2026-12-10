@@ -21,22 +21,12 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 2
 		y = 1
-		cost = 1.5	# 패전 루트 0.75배 (defeat_half.py)
+		cost = 3	# 패전 루트 0.75배 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_woo_init_01 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			add_stability = 0.03
-		}
-	}
-	focus = {
-		id = TFRKPHN_woo_init_03
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 2
-		y = 2
-		cost = 1.5	# 패전 루트 0.75배 (defeat_half.py)
-		prerequisite = { focus = TFRKPHN_woo_init_02 }
-		ai_will_do = { factor = 1 }
-		completion_reward = {
+			# 통합: TFRKPHN_woo_init_03
 			# 공장 보상 (focus_fac.py)
 			1041 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
 			1041 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
@@ -49,23 +39,13 @@ focus_tree = {
 		icon = GFX_goal_generic_police_action
 		x = 8
 		y = 1
-		cost = 1.5	# 패전 루트 0.75배 (defeat_half.py)
+		cost = 3	# 패전 루트 0.75배 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_woo_init_01 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			add_stability = 0.04
 			add_war_support = -0.03
-		}
-	}
-	focus = {
-		id = TFRKPHN_woo_init_05
-		icon = GFX_goal_generic_scales
-		x = 8
-		y = 2
-		cost = 1.5	# 패전 루트 0.75배 (defeat_half.py)
-		prerequisite = { focus = TFRKPHN_woo_init_04 }
-		ai_will_do = { factor = 1 }
-		completion_reward = {
+			# 통합: TFRKPHN_woo_init_05
 			add_stability = 0.02
 			add_political_power = 25
 		}
@@ -75,23 +55,13 @@ focus_tree = {
 		icon = GFX_goal_generic_army_motorized
 		x = 5
 		y = 1
-		cost = 1.5	# 패전 루트 0.75배 (defeat_half.py)
+		cost = 3	# 패전 루트 0.75배 (defeat_half.py)
 		prerequisite = { focus = TFRKPHN_woo_init_01 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			add_stability = 0.02
 			add_war_support = -0.02
-		}
-	}
-	focus = {
-		id = TFRKPHN_woo_init_07
-		icon = GFX_goal_generic_army_doctrines
-		x = 5
-		y = 2
-		cost = 1.5	# 패전 루트 0.75배 (defeat_half.py)
-		prerequisite = { focus = TFRKPHN_woo_init_06 }
-		ai_will_do = { factor = 1 }
-		completion_reward = {
+			# 통합: TFRKPHN_woo_init_07
 			add_stability = 0.03
 			add_political_power = -25
 			TFRKPHN_woo_restore_generals = yes
@@ -101,11 +71,11 @@ focus_tree = {
 		id = TFRKPHN_woo_init_08
 		icon = GFX_goal_generic_political_pressure
 		x = 5
-		y = 3
+		y = 2
 		cost = 0.75	# 패전 루트 0.75배 (defeat_half.py)
-		prerequisite = { focus = TFRKPHN_woo_init_03 }
-		prerequisite = { focus = TFRKPHN_woo_init_05 }
-		prerequisite = { focus = TFRKPHN_woo_init_07 }
+		prerequisite = { focus = TFRKPHN_woo_init_02 }
+		prerequisite = { focus = TFRKPHN_woo_init_04 }
+		prerequisite = { focus = TFRKPHN_woo_init_06 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_woo_init_08_tt
