@@ -178,6 +178,31 @@ for n, (old, new) in FIX.items():
     if old not in v: print('끝 고치기: 자리 못 찾음', k); continue
     NEW[k] = v.replace(old, new, 1)
 
+# 6. 합니다체가 어울리는 글 (2026-12-10 20시 48분 사용자 "합니다 가 어울리는건 바꿔")
+#  가: 처음 쓸 때 합니다체였다가 나중에 해라체로 바뀐 글 (git 기록 비교): 473 475 7548 7551
+#  나: 같은 묶음의 다른 편이 합니다체인 글: 521 523 (522), 6746 (6741~6745 지사 사퇴 뉴스), 6886 (6887 6888)
+#  다: 사용자가 합니다체로 준 채무 제로 글을 바탕으로 한 것: 533 534
+#  라: 엔딩은 합니다체 규칙 (2026-12-01): 김진태, 김문수 엔딩 7678~7693, 모래시계 마무리 528
+#  마: 실제 사실을 설명하는 해설, 뉴스형 보고 (7334 7335 정조대왕급, 충남급과 같은 결): 6718 6738 6890 6900 6929 6728 6729 6730 6790 6791 6792 6889 6891 6892
+from hamnida import conv as to_ham
+HAM_N = [473, 475, 7548, 7551, 521, 523, 6746, 6886, 533, 534,
+         7678, 7679, 7680, 7681, 7685, 7690, 7691, 7692, 7693, 528,
+         6718, 6738, 6890, 6900, 6929, 6728, 6729, 6730, 6790, 6791, 6792, 6889, 6891, 6892]
+_E = dict(D); _E.update(NEW)
+ham_keys = []
+for n in HAM_N:
+    for base in ('tfrkphn.%d.d' % n, 'tfrkphn.%d.merged' % n):
+        if base not in _E: continue
+        cand = [base] + [r for r in re.findall(r'\$([^$\s]+)\$', _E[base]) if r in _E]
+        for k in cand:
+            if k not in ham_keys: ham_keys.append(k)
+ham_done = 0
+for k in ham_keys:
+    if protected(k, D, SRC, HF): print('사람이 쓴 글이라 합니다체로 바꾸지 않음', k); continue
+    v = NEW.get(k, D[k]); nv = to_ham(v)
+    if nv != v: NEW[k] = nv; ham_done += 1
+print('합니다체로 바꾼 키', ham_done)
+
 # 쓰기
 NEW = {k: v for k, v in NEW.items() if v != D.get(k)}
 with open(OUT, 'w', encoding='utf-8-sig') as f:
