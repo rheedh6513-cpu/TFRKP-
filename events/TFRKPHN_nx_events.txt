@@ -16,6 +16,8 @@ country_event = {
 			if = { limit = { check_variable = { TFRKPHN_kbg_resist < 59.5 } } add_to_temp_variable = { TFRKPHN_nx_sc = 1 } }
 			if = { limit = { NOT = { has_country_flag = TFRKPHN_promise_broken } } add_to_temp_variable = { TFRKPHN_nx_sc = 1 } }
 			if = { limit = { has_variable = TFRKPHN_sk_le_pt } add_to_temp_variable = { TFRKPHN_nx_sc = TFRKPHN_sk_le_pt } }	# le_next 삼김의 지방선거
+			if = { limit = { has_country_flag = TFRKPHN_riv_won } add_to_temp_variable = { TFRKPHN_nx_sc = 1 } }	# rival 대결 저울
+			if = { limit = { has_country_flag = TFRKPHN_riv_lost } add_to_temp_variable = { TFRKPHN_nx_sc = -1 } }	# rival 대결 저울
 			if = { limit = { check_variable = { TFRKPHN_nx_sc > 3.5 } } country_event = { id = tfrkphn.7140 days = 20 } }
 			else = { country_event = { id = tfrkphn.7142 days = 20 } }
 		}
@@ -37,6 +39,8 @@ country_event = {
 			if = { limit = { OR = { has_country_flag = TFRKPHN_kdy_debtfree check_variable = { TFRKPHN_kdy_debt < 30 } } } add_to_temp_variable = { TFRKPHN_nx_sc = 1 } }
 			if = { limit = { NOT = { has_country_flag = TFRKPHN_promise_broken } } add_to_temp_variable = { TFRKPHN_nx_sc = 1 } }
 			if = { limit = { has_variable = TFRKPHN_sk_le_pt } add_to_temp_variable = { TFRKPHN_nx_sc = TFRKPHN_sk_le_pt } }	# le_next 삼김의 지방선거
+			if = { limit = { has_country_flag = TFRKPHN_riv_won } add_to_temp_variable = { TFRKPHN_nx_sc = 1 } }	# rival 대결 저울
+			if = { limit = { has_country_flag = TFRKPHN_riv_lost } add_to_temp_variable = { TFRKPHN_nx_sc = -1 } }	# rival 대결 저울
 			if = { limit = { check_variable = { TFRKPHN_nx_sc > 3.5 } } country_event = { id = tfrkphn.7140 days = 20 } }
 			else = { country_event = { id = tfrkphn.7142 days = 20 } }
 		}

@@ -1,0 +1,47 @@
+# [안내] 맞상대 줄기. tools/rival/build.py 가 만든다.
+on_actions = {
+	on_weekly_KOR = {
+		effect = {
+			# 이인제 정부
+			if = { limit = { has_country_flag = TFRKPHN_successor_lee_in_je NOT = { has_country_flag = TFRKPHN_hmp_pres } NOT = { has_country_flag = TFRKPHN_lij_dead } NOT = { has_country_flag = TFRKPHN_lij_bad_end } OR = { has_country_flag = KOR_lee_taiwan_war_victory has_country_flag = KOR_lee_taiwan_war_victory_supported } NOT = { has_country_flag = TFRKPHN_rv_l0 } }
+				set_country_flag = TFRKPHN_rv_l0
+				if = { limit = { NOT = { has_variable = TFRKPHN_riv } } set_variable = { TFRKPHN_riv = 50 } }
+				country_event = { id = tfrkphn.7784 days = 60 }
+				country_event = { id = tfrkphn.7785 days = 300 }
+			}
+			if = { limit = { has_country_flag = TFRKPHN_successor_lee_in_je NOT = { has_country_flag = TFRKPHN_hmp_pres } NOT = { has_country_flag = TFRKPHN_lij_dead } NOT = { has_country_flag = TFRKPHN_lij_bad_end } OR = { has_country_flag = KOR_lee_taiwan_war_victory has_country_flag = KOR_lee_taiwan_war_victory_supported } has_country_flag = TFRKPHN_lge28_done NOT = { has_country_flag = TFRKPHN_rv_l3 } }
+				set_country_flag = TFRKPHN_rv_l3 country_event = { id = tfrkphn.7786 days = 3 }
+			}
+			if = { limit = { has_country_flag = TFRKPHN_successor_lee_in_je NOT = { has_country_flag = TFRKPHN_hmp_pres } NOT = { has_country_flag = TFRKPHN_lij_dead } NOT = { has_country_flag = TFRKPHN_lij_bad_end } OR = { has_country_flag = KOR_lee_taiwan_war_victory has_country_flag = KOR_lee_taiwan_war_victory_supported } date > 2030.4.30 date < 2030.6.1 NOT = { has_country_flag = TFRKPHN_rv_l4 } }
+				set_country_flag = TFRKPHN_rv_l4 country_event = { id = tfrkphn.7787 }
+			}
+			if = { limit = { has_country_flag = TFRKPHN_successor_lee_in_je NOT = { has_country_flag = TFRKPHN_hmp_pres } NOT = { has_country_flag = TFRKPHN_lij_dead } NOT = { has_country_flag = TFRKPHN_lij_bad_end } OR = { has_country_flag = KOR_lee_taiwan_war_victory has_country_flag = KOR_lee_taiwan_war_victory_supported } date > 2031.9.30 NOT = { has_country_flag = TFRKPHN_rv_l5 } }
+				set_country_flag = TFRKPHN_rv_l5 country_event = { id = tfrkphn.7788 }
+			}
+			# 오세훈 정부
+			if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon OR = { has_country_flag = KOR_lee_taiwan_war_victory has_country_flag = KOR_lee_taiwan_war_victory_supported } NOT = { has_country_flag = TFRKPHN_rv_o0 } }
+				set_country_flag = TFRKPHN_rv_o0
+				if = { limit = { NOT = { has_variable = TFRKPHN_riv } } set_variable = { TFRKPHN_riv = 50 } }
+				country_event = { id = tfrkphn.7789 days = 45 }
+				country_event = { id = tfrkphn.7790 days = 260 }
+			}
+			if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon OR = { has_country_flag = KOR_lee_taiwan_war_victory has_country_flag = KOR_lee_taiwan_war_victory_supported } date > 2030.4.30 date < 2030.6.1 NOT = { has_country_flag = TFRKPHN_rv_o3 } }
+				set_country_flag = TFRKPHN_rv_o3 country_event = { id = tfrkphn.7791 }
+			}
+			if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon OR = { has_country_flag = KOR_lee_taiwan_war_victory has_country_flag = KOR_lee_taiwan_war_victory_supported } date > 2031.9.30 NOT = { has_country_flag = TFRKPHN_rv_o4 } }
+				set_country_flag = TFRKPHN_rv_o4 country_event = { id = tfrkphn.7792 }
+			}
+			# 삼김 정부
+			if = { limit = { has_country_flag = TFRKPHN_woo_ended NOT = { has_country_flag = TFRKPHN_rv_s0 } }
+				set_country_flag = TFRKPHN_rv_s0
+				set_variable = { TFRKPHN_riv = 50 }
+				country_event = { id = tfrkphn.7793 days = 60 }
+				country_event = { id = tfrkphn.7794 days = 330 }
+				country_event = { id = tfrkphn.7796 days = 1000 }
+			}
+			if = { limit = { has_country_flag = TFRKPHN_woo_ended date > 2030.6.3 date < 2030.7.15 NOT = { has_country_flag = TFRKPHN_rv_s3 } }
+				set_country_flag = TFRKPHN_rv_s3 country_event = { id = tfrkphn.7795 days = 2 }
+			}
+		}
+	}
+}
