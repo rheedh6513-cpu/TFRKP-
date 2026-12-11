@@ -23,4 +23,6 @@ TFRKPHN_p417_pick = {
 	if = { limit = { OR = { has_focus_tree = TFRKPHN_n2kbg_tree } } set_variable = { TFRKPHN_p417 = 20 } }	# 다음 대통령 (김부겸)
 	if = { limit = { OR = { has_focus_tree = TFRKPHN_n2kdy_tree } } set_variable = { TFRKPHN_p417 = 21 } }	# 다음 대통령 (김동연)
 	if = { limit = { OR = { has_focus_tree = TFRKPHN_n2kys_tree } } set_variable = { TFRKPHN_p417 = 22 } }	# 다음 대통령 n2kys (소수 여당)
+	if = { limit = { has_country_flag = TFRKPHN_kjt_pres } set_variable = { TFRKPHN_p417 = 23 } }	# 김진태
+	if = { limit = { has_country_flag = TFRKPHN_kmu_pres } set_variable = { TFRKPHN_p417 = 24 } }	# 김문수
 }

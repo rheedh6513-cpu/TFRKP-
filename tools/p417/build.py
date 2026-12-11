@@ -14,6 +14,8 @@ ROUTES = [  # 번호, 키, 이름, 트리
  (18, 'n2hng', '다음 대통령 n2hng (경제 관료)', ['n2hng']), (19, 'n2ijs', '다음 대통령 n2ijs (임종석)', ['n2ijs']), (20, 'n2kbg', '다음 대통령 (김부겸)', ['n2kbg']),
  (21, 'n2kdy', '다음 대통령 (김동연)', ['n2kdy']), (22, 'n2kys', '다음 대통령 n2kys (소수 여당)', ['n2kys']),
 ]
+# 트리가 아니라 지금 대통령 깃발로 가르는 루트 (조원진 트리를 같이 쓰는 후계자). 트리 검사 뒤에 덮어쓴다.
+FLAG_ROUTES = [(23, 'kjt', '김진태', 'TFRKPHN_kjt_pres'), (24, 'kmu', '김문수', 'TFRKPHN_kmu_pres')]
 g = {}; exec(open(R + 'tools/scene/fix03.py', encoding='utf-8').read(), g); T0 = g['BASE']
 # 루트별로 따로 정한 글 (사용자가 쓴 것은 한 글자도 바꾸지 않는다)
 OVR = {('lij', 'a'): '1950년 8월 그믐 광주 산곡에서'}  # 2026-12-11 15시 14분 사용자: 이인제 루트에
@@ -22,7 +24,10 @@ eff = ['# [안내] tools/p417/build.py 가 만든다. korea.417 이 열릴 때 �
 for n, k, nm, trees in ROUTES:
     cond = ' '.join('has_focus_tree = TFRKPHN_%s_tree' % t for t in trees)
     eff.append('\tif = { limit = { OR = { %s } } set_variable = { TFRKPHN_p417 = %d } }\t# %s' % (cond, n, nm))
+for n, k, nm, fl in FLAG_ROUTES:
+    eff.append('\tif = { limit = { has_country_flag = %s } set_variable = { TFRKPHN_p417 = %d } }\t# %s' % (fl, n, nm))
 eff.append('}')
+ROUTES += [(n, k, nm, []) for n, k, nm, fl in FLAG_ROUTES]
 open(R + 'common/scripted_effects/TFRKPHN_p417_scripted_effects.txt', 'w', encoding='utf-8').write('\n'.join(eff) + '\n')
 sl = ['# [안내] tools/p417/build.py 가 만든다. korea.417 제목, 글, 선택지를 루트마다 고른다.']
 for part in ('t', 'd', 'a'):
