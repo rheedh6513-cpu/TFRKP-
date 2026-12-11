@@ -55,4 +55,19 @@ if 'TFRKPHN_p417_pick' not in s[i:j]:
     s = s[:j] + 'TFRKPHN_p417_pick = yes\t# 루트별 글 (tools/p417)\n\t\t\t' + s[j:]
     raw = open(p, 'rb').read(); bom = raw.startswith(b'\xef\xbb\xbf')
     open(p, 'wb').write((b'\xef\xbb\xbf' if bom else b'') + s.encode('utf-8'))
+
+# 2026-12-11 16시 25분: 미리 보기 사건 tfrkphn.7820. korea.417 과 같은 제목·글·선택지를 보여 주지만 결말 트리·지도는 건드리지 않는다 (콘솔 시험용).
+ev = """# [안내] tools/p417/build.py 가 만든다. korea.417 루트별 글 미리 보기 (아무 효과 없음).
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7820
+	title = korea.417.t
+	desc = korea.417.desc
+	picture = GFX_report_event_ending
+	is_triggered_only = yes
+	immediate = { hidden_effect = { TFRKPHN_p417_pick = yes } }
+	option = { name = korea.417.a }
+}
+"""
+open(R + 'events/TFRKPHN_p417_events.txt', 'w', encoding='utf-8').write(ev)
 print(len(ROUTES), '루트')
