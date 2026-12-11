@@ -14,6 +14,8 @@ TFRKPHN_nak_ms_refresh = {
 		set_variable = { TFRKPHN_nak_ms_st = TFRKPHN_nak_ms_lv } multiply_variable = { TFRKPHN_nak_ms_st = 0.03 }
 		set_variable = { TFRKPHN_nak_ms_cg = TFRKPHN_nak_ms_lv } multiply_variable = { TFRKPHN_nak_ms_cg = 0.025 }
 		set_variable = { TFRKPHN_nak_ms_f = TFRKPHN_nak_ms } divide_variable = { TFRKPHN_nak_ms_f = 5 } round_variable = TFRKPHN_nak_ms_f add_to_variable = { TFRKPHN_nak_ms_f = 1 }
+		add_to_variable = { TFRKPHN_nak_ms_pp = TFRKPHN_ms_nak_political_power_factor }
+		add_to_variable = { TFRKPHN_nak_ms_st = TFRKPHN_ms_nak_stability_factor }
 		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_nak_minsaeng } } } add_dynamic_modifier = { modifier = TFRKPHN_nak_minsaeng } }
 		force_update_dynamic_modifier = yes
 	}

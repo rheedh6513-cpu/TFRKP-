@@ -23,7 +23,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_nec_root }
 		available = { has_country_flag = TFRKPHN_ljh_nec_rule  }
 		ai_will_do = { factor = 1 }
-		completion_reward = { add_political_power = 100 add_stability = -0.05 add_ideas = TFRKPHN_nec_decree country_event = { id = tfrkphn.7498 days = 25 } }
+		completion_reward = { add_political_power = 100 add_stability = -0.05 TFRKPHN_ms_nec_decree = yes country_event = { id = tfrkphn.7498 days = 25 } }
 	}
 	focus = {
 		id = TFRKPHN_nec_c2
@@ -157,7 +157,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_nec_a4 }
 		available = { has_country_flag = TFRKPHN_ljh_nec_rule  }
 		ai_will_do = { factor = 1 }
-		completion_reward = { add_ideas = TFRKPHN_nec_plan }
+		completion_reward = { TFRKPHN_ms_nec_plan = yes }
 	}
 	focus = {
 		id = TFRKPHN_nec_l1
@@ -168,7 +168,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_nec_a5 }
 		available = { has_country_flag = TFRKPHN_ljh_nec_rule  }
 		ai_will_do = { factor = 1 }
-		completion_reward = { add_ideas = TFRKPHN_nec_free_care }
+		completion_reward = { TFRKPHN_ms_nec_free_care = yes }
 	}
 	focus = {
 		id = TFRKPHN_nec_l2
@@ -268,7 +268,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_nec_root }
 		available = { has_country_flag = TFRKPHN_ljh_nec_rule  }
 		ai_will_do = { factor = 1 }
-		completion_reward = { add_ideas = TFRKPHN_nec_redguard add_manpower = 30000 }
+		completion_reward = { TFRKPHN_ms_nec_redguard = yes add_manpower = 30000 }
 	}
 	focus = {
 		id = TFRKPHN_nec_f2

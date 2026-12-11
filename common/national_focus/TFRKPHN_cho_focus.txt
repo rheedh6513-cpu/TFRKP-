@@ -1513,9 +1513,9 @@ focus_tree = {
 		mutually_exclusive = { focus = TFRKPHN_cho_w6 }
 		available = { has_completed_focus = TFRKPHN_cho_19 NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 3 }
-		completion_reward = { add_ideas = TFRKPHN_cw_ci hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_kp_init NOT = { has_country_flag = TFRKPHN_kp_closed } } add_to_variable = { TFRKPHN_kp_real = -3 } TFRKPHN_kp_refresh = yes } }
+		completion_reward = { TFRKPHN_ms_cw_ci = yes hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_kp_init NOT = { has_country_flag = TFRKPHN_kp_closed } } add_to_variable = { TFRKPHN_kp_real = -3 } TFRKPHN_kp_refresh = yes } }
 			# 통합(갈래): TFRKPHN_cho_w7
-			add_ideas = TFRKPHN_cw_ind random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 1 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			TFRKPHN_ms_cw_ind = yes random_owned_controlled_state = { limit = { free_building_slots = { building = arms_factory size > 1 include_locked = yes } } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
 		}
 	}
 	focus = {
@@ -1527,7 +1527,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_cho_w6 }
 		available = { has_completed_focus = TFRKPHN_cho_19 NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed }  }
 		ai_will_do = { factor = 3 }
-		completion_reward = { add_ideas = TFRKPHN_cw_win custom_effect_tooltip = TFRKPHN_cw_cr10_tt hidden_effect = { set_temp_variable = { cr_add = 10 } TFRKPHN_cr_add = yes } country_event = { id = tfrkphn.7519 days = 1 } }
+		completion_reward = { TFRKPHN_ms_cw_win = yes custom_effect_tooltip = TFRKPHN_cw_cr10_tt hidden_effect = { set_temp_variable = { cr_add = 10 } TFRKPHN_cr_add = yes } country_event = { id = tfrkphn.7519 days = 1 } }
 	}
 	# /cho_war
 	# Korea Plus 원본의 국방개혁 가지와 대아대전 가지 (cho_army.py). 국방개혁 가지는 조원진 20번 뒤에 열린다.

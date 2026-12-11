@@ -7,6 +7,12 @@ TFRKPHN_spirit_kbg = {
 	consumer_goods_factor = TFRKPHN_kbg_sp_cg
 	production_speed_infrastructure_factor = TFRKPHN_kbg_sp_inf
 	industrial_capacity_factory = TFRKPHN_kbg_sp_ic
+	army_org_factor = TFRKPHN_ms_kbg_army_org_factor
+	command_power_gain_mult = TFRKPHN_ms_kbg_command_power_gain_mult
+	production_factory_max_efficiency_factor = TFRKPHN_ms_kbg_production_factory_max_efficiency_factor
+	research_speed_factor = TFRKPHN_ms_kbg_research_speed_factor
+	production_factory_efficiency_gain_factor = TFRKPHN_ms_kbg_production_factory_efficiency_gain_factor
+	trade_opinion_factor = TFRKPHN_ms_kbg_trade_opinion_factor
 }
 TFRKPHN_spirit_kdy = {
 	icon = GFX_idea_TFRKPHN_spirit_kdy
@@ -18,14 +24,21 @@ TFRKPHN_spirit_kdy = {
 	industrial_capacity_factory = TFRKPHN_kdy_sp_ic
 	production_speed_industrial_complex_factor = TFRKPHN_kdy_sp_pic
 	research_speed_factor = TFRKPHN_kdy_sp_rs
+	production_factory_efficiency_gain_factor = TFRKPHN_ms_kdy_production_factory_efficiency_gain_factor
+	encryption_factor = TFRKPHN_ms_kdy_encryption_factor
+	decryption_factor = TFRKPHN_ms_kdy_decryption_factor
+	monthly_population = TFRKPHN_ms_kdy_monthly_population
 }
 TFRKPHN_spirit_kms = {
 	icon = GFX_idea_TFRKPHN_spirit_kms
 	enable = { always = yes }
 	political_power_factor = TFRKPHN_kms_sp_pp
 	stability_factor = TFRKPHN_kms_sp_st
-	drift_defence_factor = 0.10
+	drift_defence_factor = TFRKPHN_ms_kms_drift_defence_factor_t
 	production_speed_buildings_factor = TFRKPHN_kms_sp_bd
 	production_speed_infrastructure_factor = TFRKPHN_kms_sp_inf
 	army_org_factor = TFRKPHN_kms_sp_org
+	war_support_factor = TFRKPHN_ms_kms_war_support_factor
+	army_defence_factor = TFRKPHN_ms_kms_army_defence_factor
+	industrial_capacity_factory = TFRKPHN_ms_kms_industrial_capacity_factory
 }

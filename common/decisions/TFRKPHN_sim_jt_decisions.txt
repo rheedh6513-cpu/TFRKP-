@@ -56,7 +56,7 @@ TFRKPHN_sim_jt_category = {
 		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_sim_def_need_seats_tt check_variable = { TFRKPHN_sim_seats > 150.5 } } custom_trigger_tooltip = { tooltip = TFRKPHN_sim_def_need_people_tt check_variable = { TFRKPHN_sim_people > 50.5 } } }
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_sim_jt_5_tt
-			hidden_effect = { set_country_flag = TFRKPHN_sim_jt_law TFRKPHN_sim_jt_refresh = yes add_stability = 0.025 set_temp_variable = { income_var_temp = -10 } add_income_with_inflation = yes add_ideas = TFRKPHN_sim_idea_jt set_country_flag = TFRKPHN_sim_jt_5_done TFRKPHN_sim_jt_step = yes }
+			hidden_effect = { set_country_flag = TFRKPHN_sim_jt_law TFRKPHN_sim_jt_refresh = yes add_stability = 0.025 set_temp_variable = { income_var_temp = -10 } add_income_with_inflation = yes TFRKPHN_ms_sim_idea_jt = yes set_country_flag = TFRKPHN_sim_jt_5_done TFRKPHN_sim_jt_step = yes }
 		}
 		ai_will_do = { factor = 0 }
 	}

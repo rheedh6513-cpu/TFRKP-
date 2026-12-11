@@ -71,7 +71,7 @@ focus_tree = {
 		cost = 2
 		prerequisite = { focus = TFRKPHN_ggg_b1 }
 		ai_will_do = { factor = 1 }
-		completion_reward = { add_ideas = TFRKPHN_ggg_local }
+		completion_reward = { TFRKPHN_ms_ggg_local = yes }
 	}
 	focus = {
 		id = TFRKPHN_ggg_b3
@@ -81,7 +81,7 @@ focus_tree = {
 		cost = 2
 		prerequisite = { focus = TFRKPHN_ggg_b1 }
 		ai_will_do = { factor = 1 }
-		completion_reward = { add_ideas = TFRKPHN_ggg_militia }
+		completion_reward = { TFRKPHN_ms_ggg_militia = yes }
 	}
 	focus = {
 		id = TFRKPHN_ggg_b4
@@ -165,7 +165,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_ggg_d1 }
 		mutually_exclusive = { focus = TFRKPHN_ggg_d2 }
 		ai_will_do = { factor = 1 }
-		completion_reward = { add_war_support = 0.1 add_stability = -0.05 add_ideas = TFRKPHN_ggg_martial set_country_flag = TFRKPHN_ggg_hardline }
+		completion_reward = { add_war_support = 0.1 add_stability = -0.05 TFRKPHN_ms_ggg_martial = yes set_country_flag = TFRKPHN_ggg_hardline }
 	}
 	focus = {
 		id = TFRKPHN_ggg_d4

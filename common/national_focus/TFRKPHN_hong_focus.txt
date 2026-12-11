@@ -728,7 +728,7 @@ focus_tree = {
 				add_to_variable = { TFRKPHN_sp_jin_pp = 0.05 }
 			}
 			country_event = tfrkphn.52
-			add_ideas = TFRKPHN_national_unity_1
+			TFRKPHN_ms_national_unity_1 = yes
 			add_political_power = 100
 			add_stability = 0.03
 		}
@@ -1449,7 +1449,7 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			country_event = tfrkphn.202
-			swap_ideas = { remove_idea = TFRKPHN_national_unity_1 add_idea = TFRKPHN_national_unity_2 }
+			TFRKPHN_ms_rem_national_unity_1 = yes TFRKPHN_ms_national_unity_2 = yes
 			add_stability = 0.05
 			add_war_support = 0.05
 			add_political_power = 100

@@ -108,5 +108,5 @@ country_event = {
 	picture = GFX_TFRKPHN_nec_fate
 	is_triggered_only = yes
 	fire_only_once = yes
-	option = { name = tfrkphn.7539.a if = { limit = { has_country_flag = TFRKPHN_nec_end_is_mil } add_ideas = TFRKPHN_nec_end_mil_idea } if = { limit = { has_country_flag = TFRKPHN_nec_end_is_bj } add_ideas = TFRKPHN_nec_end_bj_idea } if = { limit = { has_country_flag = TFRKPHN_nec_end_is_py } add_ideas = TFRKPHN_nec_end_py_idea } set_global_flag = TFRKPHN_nec_ending_done }
+	option = { name = tfrkphn.7539.a if = { limit = { has_country_flag = TFRKPHN_nec_end_is_mil } TFRKPHN_ms_nec_end_mil_idea = yes } if = { limit = { has_country_flag = TFRKPHN_nec_end_is_bj } TFRKPHN_ms_nec_end_bj_idea = yes } if = { limit = { has_country_flag = TFRKPHN_nec_end_is_py } TFRKPHN_ms_nec_end_py_idea = yes } set_global_flag = TFRKPHN_nec_ending_done }
 }

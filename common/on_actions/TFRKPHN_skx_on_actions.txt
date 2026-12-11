@@ -2,18 +2,6 @@
 on_actions = {
 	on_weekly_KOR = {
 		effect = {
-			if = { limit = { has_country_flag = TFRKPHN_samkim_end has_idea = TFRKPHN_sp_kbg_civil_army } remove_ideas = TFRKPHN_sp_kbg_civil_army }
-			if = { limit = { has_country_flag = TFRKPHN_samkim_end has_idea = TFRKPHN_sp_kbg_real_name } remove_ideas = TFRKPHN_sp_kbg_real_name }
-			if = { limit = { has_country_flag = TFRKPHN_samkim_end has_idea = TFRKPHN_sp_kbg_local_era } remove_ideas = TFRKPHN_sp_kbg_local_era }
-			if = { limit = { has_country_flag = TFRKPHN_samkim_end has_idea = TFRKPHN_sp_kbg_globalize } remove_ideas = TFRKPHN_sp_kbg_globalize }
-			if = { limit = { has_country_flag = TFRKPHN_samkim_end has_idea = TFRKPHN_sp_kdy_grand_bargain } remove_ideas = TFRKPHN_sp_kdy_grand_bargain }
-			if = { limit = { has_country_flag = TFRKPHN_samkim_end has_idea = TFRKPHN_sp_kdy_venture } remove_ideas = TFRKPHN_sp_kdy_venture }
-			if = { limit = { has_country_flag = TFRKPHN_samkim_end has_idea = TFRKPHN_sp_kdy_broadband } remove_ideas = TFRKPHN_sp_kdy_broadband }
-			if = { limit = { has_country_flag = TFRKPHN_samkim_end has_idea = TFRKPHN_sp_kdy_safety_net } remove_ideas = TFRKPHN_sp_kdy_safety_net }
-			if = { limit = { has_country_flag = TFRKPHN_samkim_end has_idea = TFRKPHN_sp_kms_grand_coalition } remove_ideas = TFRKPHN_sp_kms_grand_coalition }
-			if = { limit = { has_country_flag = TFRKPHN_samkim_end has_idea = TFRKPHN_sp_kms_security_first } remove_ideas = TFRKPHN_sp_kms_security_first }
-			if = { limit = { has_country_flag = TFRKPHN_samkim_end has_idea = TFRKPHN_sp_kms_deregulate } remove_ideas = TFRKPHN_sp_kms_deregulate }
-			if = { limit = { has_country_flag = TFRKPHN_samkim_end has_idea = TFRKPHN_sp_kms_coalition_council } remove_ideas = TFRKPHN_sp_kms_coalition_council }
 			if = { limit = { has_country_flag = TFRKPHN_samkim_end has_dynamic_modifier = { modifier = TFRKPHN_spirit_kbg } } remove_dynamic_modifier = { modifier = TFRKPHN_spirit_kbg } }
 			if = { limit = { has_country_flag = TFRKPHN_samkim_end has_dynamic_modifier = { modifier = TFRKPHN_spirit_kdy } } remove_dynamic_modifier = { modifier = TFRKPHN_spirit_kdy } }
 			if = { limit = { has_country_flag = TFRKPHN_samkim_end has_dynamic_modifier = { modifier = TFRKPHN_spirit_kms } } remove_dynamic_modifier = { modifier = TFRKPHN_spirit_kms } }
@@ -54,10 +42,14 @@ on_actions = {
 				set_variable = { TFRKPHN_kbg_sp_st = TFRKPHN_kbg_resist }
 				multiply_variable = { TFRKPHN_kbg_sp_st = -0.001 }
 				add_to_variable = { TFRKPHN_kbg_sp_st = 0.04 }
-				if = { limit = { has_completed_focus = TFRKPHN_kbg_t_02 NOT = { has_idea = TFRKPHN_sp_kbg_civil_army } } add_ideas = TFRKPHN_sp_kbg_civil_army }
-				if = { limit = { has_completed_focus = TFRKPHN_kbg_t_05 NOT = { has_idea = TFRKPHN_sp_kbg_real_name } } add_ideas = TFRKPHN_sp_kbg_real_name }
-				if = { limit = { has_completed_focus = TFRKPHN_kbg_t_08 NOT = { has_idea = TFRKPHN_sp_kbg_local_era } } add_ideas = TFRKPHN_sp_kbg_local_era }
-				if = { limit = { has_completed_focus = TFRKPHN_kbg_t_10 NOT = { has_idea = TFRKPHN_sp_kbg_globalize } } add_ideas = TFRKPHN_sp_kbg_globalize }
+				if = { limit = { has_completed_focus = TFRKPHN_kbg_t_02 NOT = { has_country_flag = TFRKPHN_msi_sp_kbg_civil_army } } TFRKPHN_ms_sp_kbg_civil_army = yes }
+				if = { limit = { has_completed_focus = TFRKPHN_kbg_t_05 NOT = { has_country_flag = TFRKPHN_msi_sp_kbg_real_name } } TFRKPHN_ms_sp_kbg_real_name = yes }
+				if = { limit = { has_completed_focus = TFRKPHN_kbg_t_08 NOT = { has_country_flag = TFRKPHN_msi_sp_kbg_local_era } } TFRKPHN_ms_sp_kbg_local_era = yes }
+				if = { limit = { has_completed_focus = TFRKPHN_kbg_t_10 NOT = { has_country_flag = TFRKPHN_msi_sp_kbg_globalize } } TFRKPHN_ms_sp_kbg_globalize = yes }
+				add_to_variable = { TFRKPHN_kbg_sp_st = TFRKPHN_ms_kbg_stability_factor }
+				add_to_variable = { TFRKPHN_kbg_sp_pp = TFRKPHN_ms_kbg_political_power_factor }
+				add_to_variable = { TFRKPHN_kbg_sp_inf = TFRKPHN_ms_kbg_production_speed_infrastructure_factor }
+				force_update_dynamic_modifier = yes
 				if = { limit = { check_variable = { TFRKPHN_sk_w > 51.5 } NOT = { has_country_flag = TFRKPHN_rel_7146 } } set_country_flag = TFRKPHN_rel_7146 country_event = tfrkphn.7146 }
 				if = { limit = { check_variable = { TFRKPHN_sk_w > 79.5 } NOT = { has_country_flag = TFRKPHN_rel_7157 } } set_country_flag = TFRKPHN_rel_7157 country_event = tfrkphn.7157 }
 				if = { limit = { check_variable = { TFRKPHN_sk_w > 129.5 } NOT = { has_country_flag = TFRKPHN_rel_7147 } } set_country_flag = TFRKPHN_rel_7147 country_event = tfrkphn.7147 }
@@ -135,10 +127,15 @@ on_actions = {
 				multiply_variable = { TFRKPHN_kdy_sp_bd = 0.005 }
 				set_variable = { TFRKPHN_kdy_sp_st = 0 }
 				if = { limit = { has_country_flag = TFRKPHN_kdy_debtfree } set_variable = { TFRKPHN_kdy_sp_st = 0.05 } }
-				if = { limit = { has_completed_focus = TFRKPHN_kdy_t_05 NOT = { has_idea = TFRKPHN_sp_kdy_grand_bargain } } add_ideas = TFRKPHN_sp_kdy_grand_bargain }
-				if = { limit = { has_completed_focus = TFRKPHN_kdy_t_13 NOT = { has_idea = TFRKPHN_sp_kdy_venture } } add_ideas = TFRKPHN_sp_kdy_venture }
-				if = { limit = { has_completed_focus = TFRKPHN_kdy_t_13 NOT = { has_idea = TFRKPHN_sp_kdy_broadband } } add_ideas = TFRKPHN_sp_kdy_broadband }
-				if = { limit = { has_completed_focus = TFRKPHN_kdy_t_15 NOT = { has_idea = TFRKPHN_sp_kdy_safety_net } } add_ideas = TFRKPHN_sp_kdy_safety_net }
+				if = { limit = { has_completed_focus = TFRKPHN_kdy_t_05 NOT = { has_country_flag = TFRKPHN_msi_sp_kdy_grand_bargain } } TFRKPHN_ms_sp_kdy_grand_bargain = yes }
+				if = { limit = { has_completed_focus = TFRKPHN_kdy_t_13 NOT = { has_country_flag = TFRKPHN_msi_sp_kdy_venture } } TFRKPHN_ms_sp_kdy_venture = yes }
+				if = { limit = { has_completed_focus = TFRKPHN_kdy_t_13 NOT = { has_country_flag = TFRKPHN_msi_sp_kdy_broadband } } TFRKPHN_ms_sp_kdy_broadband = yes }
+				if = { limit = { has_completed_focus = TFRKPHN_kdy_t_15 NOT = { has_country_flag = TFRKPHN_msi_sp_kdy_safety_net } } TFRKPHN_ms_sp_kdy_safety_net = yes }
+				add_to_variable = { TFRKPHN_kdy_sp_st = TFRKPHN_ms_kdy_stability_factor }
+				add_to_variable = { TFRKPHN_kdy_sp_rs = TFRKPHN_ms_kdy_research_speed_factor }
+				add_to_variable = { TFRKPHN_kdy_sp_ic = TFRKPHN_ms_kdy_industrial_capacity_factory }
+				add_to_variable = { TFRKPHN_kdy_sp_cg = TFRKPHN_ms_kdy_consumer_goods_factor }
+				force_update_dynamic_modifier = yes
 				if = { limit = { check_variable = { TFRKPHN_sk_w > 51.5 } NOT = { has_country_flag = TFRKPHN_rel_7148 } } set_country_flag = TFRKPHN_rel_7148 country_event = tfrkphn.7148 }
 				if = { limit = { check_variable = { TFRKPHN_sk_w > 79.5 } NOT = { has_country_flag = TFRKPHN_rel_7158 } } set_country_flag = TFRKPHN_rel_7158 country_event = tfrkphn.7158 }
 				if = { limit = { check_variable = { TFRKPHN_sk_w > 129.5 } NOT = { has_country_flag = TFRKPHN_rel_7149 } } set_country_flag = TFRKPHN_rel_7149 country_event = tfrkphn.7149 }
@@ -179,10 +176,15 @@ on_actions = {
 				clamp_variable = { var = TFRKPHN_kms_sp_pp min = -0.05 max = 0.10 }
 				set_variable = { TFRKPHN_kms_sp_st = TFRKPHN_kms_lvl }
 				multiply_variable = { TFRKPHN_kms_sp_st = 0.004 }
-				if = { limit = { has_completed_focus = TFRKPHN_kms_t_11 NOT = { has_idea = TFRKPHN_sp_kms_grand_coalition } } add_ideas = TFRKPHN_sp_kms_grand_coalition }
-				if = { limit = { has_completed_focus = TFRKPHN_kms_t_11 NOT = { has_idea = TFRKPHN_sp_kms_security_first } } add_ideas = TFRKPHN_sp_kms_security_first }
-				if = { limit = { has_completed_focus = TFRKPHN_kms_t_15 NOT = { has_idea = TFRKPHN_sp_kms_deregulate } } add_ideas = TFRKPHN_sp_kms_deregulate }
-				if = { limit = { has_completed_focus = TFRKPHN_kms_t_12 NOT = { has_idea = TFRKPHN_sp_kms_coalition_council } } add_ideas = TFRKPHN_sp_kms_coalition_council }
+				if = { limit = { has_completed_focus = TFRKPHN_kms_t_11 NOT = { has_country_flag = TFRKPHN_msi_sp_kms_grand_coalition } } TFRKPHN_ms_sp_kms_grand_coalition = yes }
+				if = { limit = { has_completed_focus = TFRKPHN_kms_t_11 NOT = { has_country_flag = TFRKPHN_msi_sp_kms_security_first } } TFRKPHN_ms_sp_kms_security_first = yes }
+				if = { limit = { has_completed_focus = TFRKPHN_kms_t_15 NOT = { has_country_flag = TFRKPHN_msi_sp_kms_deregulate } } TFRKPHN_ms_sp_kms_deregulate = yes }
+				if = { limit = { has_completed_focus = TFRKPHN_kms_t_12 NOT = { has_country_flag = TFRKPHN_msi_sp_kms_coalition_council } } TFRKPHN_ms_sp_kms_coalition_council = yes }
+				add_to_variable = { TFRKPHN_kms_sp_pp = TFRKPHN_ms_kms_political_power_factor }
+				set_variable = { TFRKPHN_ms_kms_drift_defence_factor_t = 0.10 } add_to_variable = { TFRKPHN_ms_kms_drift_defence_factor_t = TFRKPHN_ms_kms_drift_defence_factor }
+				add_to_variable = { TFRKPHN_kms_sp_bd = TFRKPHN_ms_kms_production_speed_buildings_factor }
+				add_to_variable = { TFRKPHN_kms_sp_st = TFRKPHN_ms_kms_stability_factor }
+				force_update_dynamic_modifier = yes
 				if = { limit = { check_variable = { TFRKPHN_sk_w > 51.5 } NOT = { has_country_flag = TFRKPHN_rel_7155 } } set_country_flag = TFRKPHN_rel_7155 country_event = tfrkphn.7155 }
 				if = { limit = { check_variable = { TFRKPHN_sk_w > 79.5 } NOT = { has_country_flag = TFRKPHN_rel_7159 } } set_country_flag = TFRKPHN_rel_7159 country_event = tfrkphn.7159 }
 				if = { limit = { check_variable = { TFRKPHN_sk_w > 109.5 } NOT = { has_country_flag = TFRKPHN_rel_7156 } } set_country_flag = TFRKPHN_rel_7156 country_event = tfrkphn.7156 }

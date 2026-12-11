@@ -263,7 +263,7 @@ country_event = {
 		name = tfrkphn.21.a
 		if = {
 			limit = { has_country_flag = TFRKPHN_hong_people_event_done }
-			add_ideas = TFRKPHN_true_conservative
+			TFRKPHN_ms_true_conservative = yes
 		}
 		else = {
 			custom_effect_tooltip = TFRKPHN_true_conservative_wait_tt
@@ -285,7 +285,7 @@ country_event = {
 		name = tfrkphn.22.a
 		if = {
 			limit = { has_country_flag = TFRKPHN_hong_youth_event_done }
-			add_ideas = TFRKPHN_true_conservative
+			TFRKPHN_ms_true_conservative = yes
 		}
 		else = {
 			custom_effect_tooltip = TFRKPHN_true_conservative_wait_tt
@@ -394,7 +394,7 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.26.a
-		add_ideas = TFRKPHN_intel_restore
+		TFRKPHN_ms_intel_restore = yes
 	}
 }
 # <<< kp 26
@@ -408,7 +408,7 @@ country_event = {
 
 	option = {
 		name = tfrkphn.26.a
-		add_ideas = TFRKPHN_intel_restore
+		TFRKPHN_ms_intel_restore = yes
 	}
 }
 

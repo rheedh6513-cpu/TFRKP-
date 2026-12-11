@@ -105,7 +105,7 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.7399.a
-		add_ideas = TFRKPHN_cho_strait
+		TFRKPHN_ms_cho_strait = yes
 		if = { limit = { has_variable = TFRKPHN_cr } custom_effect_tooltip = TFRKPHN_cho_cr10_tt hidden_effect = { add_to_variable = { TFRKPHN_cr = 10 } clamp_variable = { var = TFRKPHN_cr min = 0 max = 100 } TFRKPHN_cr_refresh = yes } }
 		hidden_effect = {
 			set_country_flag = TFRKPHN_cho_rec4
@@ -145,7 +145,7 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.7401.a
-		add_ideas = TFRKPHN_cho_kuksan
+		TFRKPHN_ms_cho_kuksan = yes
 		set_temp_variable = { industrial_development_var_temp = 0.04 }
 		add_industrial_development = yes
 		if = { limit = { has_variable = TFRKPHN_cr } custom_effect_tooltip = TFRKPHN_cho_cr5_tt hidden_effect = { add_to_variable = { TFRKPHN_cr = 5 } clamp_variable = { var = TFRKPHN_cr min = 0 max = 100 } TFRKPHN_cr_refresh = yes } }

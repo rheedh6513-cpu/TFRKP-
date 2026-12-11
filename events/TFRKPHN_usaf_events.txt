@@ -51,12 +51,12 @@ country_event = {
 		name = tfrkphn.7464.a
 		add_political_power = 50
 		add_timed_idea = { idea = TFRKPHN_opcon_rush days = 180 }
-		add_ideas = TFRKPHN_opcon_own
+		TFRKPHN_ms_opcon_own = yes
 	}
 	option = {
 		name = tfrkphn.7464.b
 		add_political_power = -50
-		add_ideas = TFRKPHN_opcon_own
+		TFRKPHN_ms_opcon_own = yes
 	}
 }
 country_event = {
@@ -69,12 +69,12 @@ country_event = {
 	option = {
 		name = tfrkphn.7465.a
 		add_political_power = -25
-		add_ideas = TFRKPHN_usk_stay
+		TFRKPHN_ms_usk_stay = yes
 	}
 	option = {
 		name = tfrkphn.7465.b
 		add_political_power = -50
 		add_manpower = 3000
-		add_ideas = TFRKPHN_usk_natural
+		TFRKPHN_ms_usk_natural = yes
 	}
 }

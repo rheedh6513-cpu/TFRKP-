@@ -55,7 +55,7 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			# 당 통합 (nak_tree2.py)
-			add_ideas = TFRKPHN_nak_united_party
+			TFRKPHN_ms_nak_united_party = yes
 		}
 	}
 
@@ -70,7 +70,7 @@ focus_tree = {
 		completion_reward = {
 			# 정부조직 계승: 행정가 이낙연, 정치력 위주 (사용자 2026-12-05 21시 22분)
 			add_political_power = 100
-			add_ideas = TFRKPHN_nak_admin	# 기한 없음 (사용자 21시 23분)
+			TFRKPHN_ms_nak_admin = yes	# 기한 없음 (사용자 21시 23분)
 		}
 	}
 
