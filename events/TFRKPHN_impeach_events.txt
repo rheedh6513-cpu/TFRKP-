@@ -56,6 +56,7 @@ country_event = {
 			TFRKPHN_lead_acting_pm = yes	# acting_lee.py, # hmp_pm 사표 뒤면 홍문표
 			mark_focus_tree_layout_dirty = yes
 			activate_mission = TFRKPHN_imp_elec_mission activate_shine_on_focus = TFRKPHN_hong_b05_10 set_variable = { TFRKPHN_imp_elec_cd = 70 }	# 원본처럼 임무로 70일 (autofocus_days.py)
+			country_event = { id = tfrkphn.7120 days = 9 }	# 헌법재판소의 선고: 홍준표 파면 (narr1.py, 2026-12-11)
 			country_event = { id = tfrkphn.7027 days = 10 }
 			country_event = { id = tfrkphn.7545 days = 20 }	# 두 얼굴: 이재명과 정청래 (사용자 2026-12-08)
 			if = { limit = { NOT = { has_country_flag = TFRKPHN_hmp_pm } } country_event = { id = tfrkphn.7321 days = 7 } }	# hmp_pm	# 옆자리: 김무성과 권한대행 이인제 (hk_build.py)
@@ -79,6 +80,17 @@ country_event = {
 		custom_effect_tooltip = TFRKPHN_imp_acting_tt
 		add_stability = -0.10
 		add_political_power = -100
+	}
+}
+country_event = {
+	id = tfrkphn.7120
+	title = tfrkphn.7120.t
+	desc = tfrkphn.7120.d
+	picture = GFX_TFRKPHN_imp_gavel
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7120.a
+		add_stability = 0.02
 	}
 }
 country_event = {
