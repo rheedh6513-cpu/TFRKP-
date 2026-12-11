@@ -30,7 +30,7 @@ on_actions = {
 				else_if = { limit = { has_country_flag = TFRKPHN_samkim_kdy_pm } TFRKPHN_lead_kdy_char = yes }
 				else_if = { limit = { has_country_flag = TFRKPHN_samkim_kbg_pm } TFRKPHN_lead_kbg_char = yes }
 				else_if = { limit = { has_country_flag = TFRKPHN_woo_pres } TFRKPHN_lead_woo_won_shik_char = yes }
-				else_if = { limit = { has_country_flag = TFRKPHN_e21_ahn has_character = KOR_ahn_cheol_soo_char } KOR_ahn_cheol_soo_char = { promote_character = classical_liberalism } }
+				else_if = { limit = { has_country_flag = TFRKPHN_e21_ahn has_character = KOR_ahn_cheol_soo_char } TFRKPHN_ahn_pc_promote = yes }
 				else_if = { limit = { has_country_flag = TFRKPHN_e21_sim_pres has_character = KOR_sim_sang_jung_char } KOR_sim_sang_jung_char = { promote_character = dreaming_realism } }
 				else_if = { limit = { has_country_flag = TFRKPHN_kjt_fallen } TFRKPHN_lead_woo_won_shik_char = yes }
 				else_if = { limit = { has_country_flag = TFRKPHN_kmu_pres has_character = KOR_kim_moon_soo_char } KOR_kim_moon_soo_char = { promote_character = ultra_conservatism } }

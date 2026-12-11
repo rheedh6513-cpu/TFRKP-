@@ -1,0 +1,13 @@
+# [안내] 안철수 지도자 이념을 「실용적 중도주의」로 (2026-12-11). Korea Plus 의 안철수 인물에는 고전적 자유주의 지도자 자리만 있어서,
+# 처음 한 번 실용적 중도주의 지도자 자리를 더해 앉히고, 그 뒤로는 그 자리로 올린다.
+TFRKPHN_ahn_pc_promote = {
+	if = { limit = { has_character = KOR_ahn_cheol_soo_char }
+		KOR_ahn_cheol_soo_char = {
+			if = { limit = { NOT = { has_character_flag = TFRKPHN_ahn_pc } }
+				set_character_flag = TFRKPHN_ahn_pc
+				add_country_leader_role = { country_leader = { ideology = korean_pragmatic_centrism traits = { } expire = "2065.1.1" } promote = yes }
+			}
+			else = { promote_character = korean_pragmatic_centrism }
+		}
+	}
+}

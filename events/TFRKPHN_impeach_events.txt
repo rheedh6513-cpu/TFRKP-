@@ -199,7 +199,7 @@ country_event = {
 			add_popularity = { ideology = market_liberal popularity = 0.25 }
 			set_politics = { ruling_party = market_liberal elections_allowed = yes }
 			if = { limit = { NOT = { has_character = KOR_ahn_cheol_soo_char } } recruit_character = KOR_ahn_cheol_soo_char }
-			KOR_ahn_cheol_soo_char = { promote_character = yes }
+			KOR_ahn_cheol_soo_char = { promote_character = yes } TFRKPHN_ahn_pc_promote = yes
 			TFRKPHN_clear_all_ministers = yes	# # 이전 장관 모두 비우기 (cab_clear_build.py, 2026-11-22)
 			end_coalition = yes
 			TFRKPHN_army_keep_effect = yes	# 본편 군사 가지 기록 보존
