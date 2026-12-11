@@ -1,0 +1,26 @@
+# [안내] tools/p417/build.py 가 만든다. korea.417 이 열릴 때 지금 루트를 적어 둔다.
+TFRKPHN_p417_pick = {
+	set_variable = { TFRKPHN_p417 = 0 }
+	if = { limit = { OR = { has_focus_tree = TFRKPHN_hong_tree } } set_variable = { TFRKPHN_p417 = 1 } }	# 홍준표
+	if = { limit = { OR = { has_focus_tree = TFRKPHN_nak_tree } } set_variable = { TFRKPHN_p417 = 2 } }	# 이낙연
+	if = { limit = { OR = { has_focus_tree = TFRKPHN_woo_tree has_focus_tree = TFRKPHN_woo_init_tree } } set_variable = { TFRKPHN_p417 = 3 } }	# 우원식
+	if = { limit = { OR = { has_focus_tree = TFRKPHN_kbg_tree } } set_variable = { TFRKPHN_p417 = 4 } }	# 김부겸
+	if = { limit = { OR = { has_focus_tree = TFRKPHN_kdy_tree } } set_variable = { TFRKPHN_p417 = 5 } }	# 김동연
+	if = { limit = { OR = { has_focus_tree = TFRKPHN_kms_tree } } set_variable = { TFRKPHN_p417 = 6 } }	# 김무성
+	if = { limit = { OR = { has_focus_tree = TFRKPHN_cho_tree has_focus_tree = TFRKPHN_cho_won_jin_tree } } set_variable = { TFRKPHN_p417 = 7 } }	# 조원진
+	if = { limit = { OR = { has_focus_tree = TFRKPHN_sim_tree } } set_variable = { TFRKPHN_p417 = 8 } }	# 심상정
+	if = { limit = { OR = { has_focus_tree = TFRKPHN_ahn_cheol_soo_tree } } set_variable = { TFRKPHN_p417 = 9 } }	# 안철수
+	if = { limit = { OR = { has_focus_tree = TFRKPHN_oh_se_hoon_tree } } set_variable = { TFRKPHN_p417 = 10 } }	# 오세훈
+	if = { limit = { OR = { has_focus_tree = TFRKPHN_lee_in_je_tree } } set_variable = { TFRKPHN_p417 = 11 } }	# 이인제
+	if = { limit = { OR = { has_focus_tree = TFRKPHN_hmp_tree } } set_variable = { TFRKPHN_p417 = 12 } }	# 홍문표
+	if = { limit = { OR = { has_focus_tree = TFRKPHN_ljh_tree } } set_variable = { TFRKPHN_p417 = 13 } }	# 이준혁
+	if = { limit = { OR = { has_focus_tree = TFRKPHN_nec_tree } } set_variable = { TFRKPHN_p417 = 14 } }	# 국가비상위원회
+	if = { limit = { OR = { has_focus_tree = TFRKPHN_ggg_tree } } set_variable = { TFRKPHN_p417 = 15 } }	# 구국군
+	if = { limit = { OR = { has_focus_tree = TFRKPHN_hwang_kyo_ahn_tree } } set_variable = { TFRKPHN_p417 = 16 } }	# 황교안
+	if = { limit = { OR = { has_focus_tree = TFRKPHN_chung_acting_tree } } set_variable = { TFRKPHN_p417 = 17 } }	# 권한대행 chung_acting
+	if = { limit = { OR = { has_focus_tree = TFRKPHN_n2hng_tree } } set_variable = { TFRKPHN_p417 = 18 } }	# 다음 대통령 n2hng (경제 관료)
+	if = { limit = { OR = { has_focus_tree = TFRKPHN_n2ijs_tree } } set_variable = { TFRKPHN_p417 = 19 } }	# 다음 대통령 n2ijs (임종석)
+	if = { limit = { OR = { has_focus_tree = TFRKPHN_n2kbg_tree } } set_variable = { TFRKPHN_p417 = 20 } }	# 다음 대통령 (김부겸)
+	if = { limit = { OR = { has_focus_tree = TFRKPHN_n2kdy_tree } } set_variable = { TFRKPHN_p417 = 21 } }	# 다음 대통령 (김동연)
+	if = { limit = { OR = { has_focus_tree = TFRKPHN_n2kys_tree } } set_variable = { TFRKPHN_p417 = 22 } }	# 다음 대통령 n2kys (소수 여당)
+}

@@ -1,0 +1,79 @@
+# [안내] tools/p417/build.py 가 만든다. korea.417 제목, 글, 선택지를 루트마다 고른다.
+defined_text = {
+	name = TFRKPHN_p417_t
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 1 } } localization_key = TFRKPHN_p417_hong_t }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 2 } } localization_key = TFRKPHN_p417_nak_t }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 3 } } localization_key = TFRKPHN_p417_woo_t }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 4 } } localization_key = TFRKPHN_p417_kbg_t }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 5 } } localization_key = TFRKPHN_p417_kdy_t }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 6 } } localization_key = TFRKPHN_p417_kms_t }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 7 } } localization_key = TFRKPHN_p417_cho_t }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 8 } } localization_key = TFRKPHN_p417_sim_t }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 9 } } localization_key = TFRKPHN_p417_ahn_t }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 10 } } localization_key = TFRKPHN_p417_oh_t }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 11 } } localization_key = TFRKPHN_p417_lij_t }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 12 } } localization_key = TFRKPHN_p417_hmp_t }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 13 } } localization_key = TFRKPHN_p417_ljh_t }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 14 } } localization_key = TFRKPHN_p417_nec_t }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 15 } } localization_key = TFRKPHN_p417_ggg_t }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 16 } } localization_key = TFRKPHN_p417_hka_t }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 17 } } localization_key = TFRKPHN_p417_chung_t }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 18 } } localization_key = TFRKPHN_p417_n2hng_t }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 19 } } localization_key = TFRKPHN_p417_n2ijs_t }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 20 } } localization_key = TFRKPHN_p417_n2kbg_t }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 21 } } localization_key = TFRKPHN_p417_n2kdy_t }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 22 } } localization_key = TFRKPHN_p417_n2kys_t }
+	text = { localization_key = TFRKPHN_p417_base_t }
+}
+defined_text = {
+	name = TFRKPHN_p417_d
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 1 } } localization_key = TFRKPHN_p417_hong_d }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 2 } } localization_key = TFRKPHN_p417_nak_d }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 3 } } localization_key = TFRKPHN_p417_woo_d }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 4 } } localization_key = TFRKPHN_p417_kbg_d }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 5 } } localization_key = TFRKPHN_p417_kdy_d }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 6 } } localization_key = TFRKPHN_p417_kms_d }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 7 } } localization_key = TFRKPHN_p417_cho_d }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 8 } } localization_key = TFRKPHN_p417_sim_d }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 9 } } localization_key = TFRKPHN_p417_ahn_d }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 10 } } localization_key = TFRKPHN_p417_oh_d }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 11 } } localization_key = TFRKPHN_p417_lij_d }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 12 } } localization_key = TFRKPHN_p417_hmp_d }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 13 } } localization_key = TFRKPHN_p417_ljh_d }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 14 } } localization_key = TFRKPHN_p417_nec_d }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 15 } } localization_key = TFRKPHN_p417_ggg_d }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 16 } } localization_key = TFRKPHN_p417_hka_d }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 17 } } localization_key = TFRKPHN_p417_chung_d }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 18 } } localization_key = TFRKPHN_p417_n2hng_d }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 19 } } localization_key = TFRKPHN_p417_n2ijs_d }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 20 } } localization_key = TFRKPHN_p417_n2kbg_d }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 21 } } localization_key = TFRKPHN_p417_n2kdy_d }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 22 } } localization_key = TFRKPHN_p417_n2kys_d }
+	text = { localization_key = TFRKPHN_p417_base_d }
+}
+defined_text = {
+	name = TFRKPHN_p417_a
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 1 } } localization_key = TFRKPHN_p417_hong_a }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 2 } } localization_key = TFRKPHN_p417_nak_a }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 3 } } localization_key = TFRKPHN_p417_woo_a }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 4 } } localization_key = TFRKPHN_p417_kbg_a }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 5 } } localization_key = TFRKPHN_p417_kdy_a }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 6 } } localization_key = TFRKPHN_p417_kms_a }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 7 } } localization_key = TFRKPHN_p417_cho_a }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 8 } } localization_key = TFRKPHN_p417_sim_a }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 9 } } localization_key = TFRKPHN_p417_ahn_a }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 10 } } localization_key = TFRKPHN_p417_oh_a }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 11 } } localization_key = TFRKPHN_p417_lij_a }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 12 } } localization_key = TFRKPHN_p417_hmp_a }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 13 } } localization_key = TFRKPHN_p417_ljh_a }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 14 } } localization_key = TFRKPHN_p417_nec_a }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 15 } } localization_key = TFRKPHN_p417_ggg_a }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 16 } } localization_key = TFRKPHN_p417_hka_a }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 17 } } localization_key = TFRKPHN_p417_chung_a }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 18 } } localization_key = TFRKPHN_p417_n2hng_a }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 19 } } localization_key = TFRKPHN_p417_n2ijs_a }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 20 } } localization_key = TFRKPHN_p417_n2kbg_a }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 21 } } localization_key = TFRKPHN_p417_n2kdy_a }
+	text = { trigger = { check_variable = { TFRKPHN_p417 = 22 } } localization_key = TFRKPHN_p417_n2kys_a }
+	text = { localization_key = TFRKPHN_p417_base_a }
+}
