@@ -47,8 +47,8 @@ oa = '''# [안내] tools/rise/build.py 가 만든다. 극우가 자라는 과정
 on_actions = {
 	on_weekly_KOR = {
 		effect = {
-			if = { limit = { NOT = { has_country_flag = TFRKPHN_rise1 } date < 2022.5.1 NOT = { has_completed_focus = TFRKPHN_hong_b02_01 } }
-				set_country_flag = TFRKPHN_rise1 country_event = { id = tfrkphn.7810 days = 7 } }
+			if = { limit = { NOT = { has_country_flag = TFRKPHN_rise1 } has_country_flag = TFRKPHN_uscw_begun date < 2022.5.1 NOT = { has_completed_focus = TFRKPHN_hong_b02_01 } }	# 2026-12-11: 미국 내전(korea.64 미국 내전발 금융위기) 뒤에만
+				set_country_flag = TFRKPHN_rise1 country_event = { id = tfrkphn.7810 days = 14 } }
 			if = { limit = { NOT = { has_country_flag = TFRKPHN_rise2 } has_completed_focus = TFRKPHN_hong_b02_01 NOT = { has_completed_focus = TFRKPHN_hong_b02_02 } }
 				set_country_flag = TFRKPHN_rise2 country_event = { id = tfrkphn.7811 days = 11 } }
 			if = { limit = { NOT = { has_country_flag = TFRKPHN_rise3 } has_completed_focus = TFRKPHN_hong_b02_02 NOT = { has_global_flag = PRC_taiwan_war_won } }

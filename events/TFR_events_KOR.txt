@@ -1971,6 +1971,7 @@ country_event = { # 미합중국 금융위기
 		name = korea.64.a
 		unlock_decision_category_tooltip = KOR_new_econimic_crisis_category
 		hidden_effect = {
+			set_country_flag = TFRKPHN_uscw_begun	# 극우 대두 7810 (tools/rise)
 			country_event = { id = korea.1161 hours = 6 }
 			country_event = { id = korea.261 days = 20 }
 			country_event = { id = korea.192 hours = 300 }
