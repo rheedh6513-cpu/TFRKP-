@@ -15,6 +15,8 @@ ROUTES = [  # 번호, 키, 이름, 트리
  (21, 'n2kdy', '다음 대통령 (김동연)', ['n2kdy']), (22, 'n2kys', '다음 대통령 n2kys (소수 여당)', ['n2kys']),
 ]
 g = {}; exec(open(R + 'tools/scene/fix03.py', encoding='utf-8').read(), g); T0 = g['BASE']
+# 루트별로 따로 정한 글 (사용자가 쓴 것은 한 글자도 바꾸지 않는다)
+OVR = {('lij', 'a'): '1950년 8월 그믐 광주 산곡에서'}  # 2026-12-11 15시 14분 사용자: 이인제 루트에
 def esc(v): return v.strip().replace('"', '\\"').replace('\n', '\\n')
 eff = ['# [안내] tools/p417/build.py 가 만든다. korea.417 이 열릴 때 지금 루트를 적어 둔다.', 'TFRKPHN_p417_pick = {', '\tset_variable = { TFRKPHN_p417 = 0 }']
 for n, k, nm, trees in ROUTES:
@@ -33,9 +35,8 @@ loc = ['l_korean:', ' # [안내] tools/p417/build.py 가 만든다. 대아대전
        ' # 바꾸려면 이 파일을 고치지 말고 replace 폴더의 자기 파일에 같은 키를 적는다.']
 for k, nm in [('base', '본편 루트')] + [(r[1], r[2]) for r in ROUTES]:
     loc.append(' # %s' % nm)
-    loc.append(' TFRKPHN_p417_%s_t:0 "%s"' % (k, esc(T0['t'])))
-    loc.append(' TFRKPHN_p417_%s_d:0 "%s"' % (k, esc(T0['d'])))
-    loc.append(' TFRKPHN_p417_%s_a:0 "%s"' % (k, esc(T0['a'])))
+    for part in ('t', 'd', 'a'):
+        loc.append(' TFRKPHN_p417_%s_%s:0 "%s"' % (k, part, esc(OVR.get((k, part), T0[part]))))
 open(R + 'localisation/korean/TFRKPHN_p417_l_korean.yml', 'w', encoding='utf-8-sig').write('\n'.join(loc) + '\n')
 # 사건: 결말 트리를 부르기 전에 루트를 적는다
 p = R + 'events/TFR_events_KOR.txt'; s = open(p, encoding='utf-8-sig').read()
