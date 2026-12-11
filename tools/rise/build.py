@@ -21,15 +21,16 @@ for sec in secs:
     opts = re.findall(r'"([^"]+)"', opt_line)
     EV.append((MAP[num][0], title.strip(), body, opts, MAP[num][1]))
 def esc(t): return t.replace('"', '\\"').replace('「', '\\"').replace('」', '\\"').replace('\n', '\\n')
+KEYS = {7812: 'b'}  # 2026-12-11 사용자 "B만 남겨": 선택지 하나 (이름은 b 그대로)
 loc = ['l_korean:', ' # [안내] tools/rise/build.py 가 만든다.']
 for i, t, b, o, p in EV:
     b = re.sub(r'\n{3,}', '\n\n', b)
     loc.append(' tfrkphn.%d.t:0 "%s"' % (i, t)); loc.append(' tfrkphn.%d.d:0 "%s"' % (i, esc(b)))
-    for k, x in zip('ab', o): loc.append(' tfrkphn.%d.%s:0 "%s"' % (i, k, x))
+    for k, x in zip(KEYS.get(i, 'ab'), o): loc.append(' tfrkphn.%d.%s:0 "%s"' % (i, k, x))
 open(R + 'localisation/korean/TFRKPHN_rise_l_korean.yml', 'w', encoding='utf-8-sig').write('\n'.join(loc) + '\n')
 EFF = {7810: ('add_stability = 0.01', 'add_political_power = 15'),
        7811: ('add_political_power = -10 add_stability = 0.01', 'add_war_support = 0.02'),
-       7812: ('add_stability = 0.02 add_political_power = -15', 'add_war_support = 0.03 add_stability = -0.01'),
+       7812: ('add_war_support = 0.03 add_stability = -0.01',),
        7813: ('add_political_power = -20 add_stability = 0.01', 'add_stability = 0.02 add_political_power = -30'),
        7814: ('add_war_support = 0.02', 'add_political_power = 10'),
        7815: ('add_political_power = -25 add_stability = 0.01', 'add_stability = 0.02 add_war_support = 0.02'),
@@ -39,7 +40,7 @@ for i, t, b, o, p in EV:
     imm = ''
     if i == 7813: imm = '\timmediate = { hidden_effect = { country_event = { id = tfrkphn.7814 days = 15 } country_event = { id = tfrkphn.7815 days = 45 } } }\n'
     ev.append('country_event = {\n\tid = tfrkphn.%d\n\ttitle = tfrkphn.%d.t\n\tdesc = tfrkphn.%d.d\n\tpicture = %s\n\tis_triggered_only = yes\n%s' % (i, i, i, p, imm))
-    for k, eff in zip('ab', EFF[i]):
+    for k, eff in zip(KEYS.get(i, 'ab'), EFF[i]):
         ev.append('\toption = { name = tfrkphn.%d.%s %s }' % (i, k, eff))
     ev.append('}\n')
 open(R + 'events/TFRKPHN_rise_events.txt', 'w', encoding='utf-8').write('\n'.join(ev))
