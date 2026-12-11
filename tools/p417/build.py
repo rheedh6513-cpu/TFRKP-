@@ -38,10 +38,15 @@ for part in ('t', 'd', 'a'):
 open(R + 'common/scripted_localisation/TFRKPHN_p417_scripted_loc.txt', 'w', encoding='utf-8').write('\n'.join(sl) + '\n')
 loc = ['l_korean:', ' # [안내] tools/p417/build.py 가 만든다. 대아대전 뒤 사건 (korea.417) 의 루트별 글. 기본값은 모두 「포성이 멎은 지도」.',
        ' # 바꾸려면 이 파일을 고치지 말고 replace 폴더의 자기 파일에 같은 키를 적는다.']
+# 2026-12-11 16시 15분 사용자: 넣지 않은 루트는 공통 글이 나오게. 루트 칸은 공통 키(all)를 가리키고, 사용자는 all 세 줄만 써도 된다.
+loc.append(' # 공통 (루트 칸을 따로 쓰지 않은 모든 루트)')
+for part in ('t', 'd', 'a'):
+    loc.append(' TFRKPHN_p417_all_%s:0 "%s"' % (part, esc(T0[part])))
 for k, nm in [('base', '본편 루트')] + [(r[1], r[2]) for r in ROUTES]:
     loc.append(' # %s' % nm)
     for part in ('t', 'd', 'a'):
-        loc.append(' TFRKPHN_p417_%s_%s:0 "%s"' % (k, part, esc(OVR.get((k, part), T0[part]))))
+        v = esc(OVR[(k, part)]) if (k, part) in OVR else '$TFRKPHN_p417_all_%s$' % part
+        loc.append(' TFRKPHN_p417_%s_%s:0 "%s"' % (k, part, v))
 open(R + 'localisation/korean/TFRKPHN_p417_l_korean.yml', 'w', encoding='utf-8-sig').write('\n'.join(loc) + '\n')
 # 사건: 결말 트리를 부르기 전에 루트를 적는다
 p = R + 'events/TFR_events_KOR.txt'; s = open(p, encoding='utf-8-sig').read()
