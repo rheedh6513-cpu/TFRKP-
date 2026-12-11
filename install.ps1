@@ -24,6 +24,13 @@ if (-not (Test-Path -LiteralPath (Join-Path $here 'descriptor.mod'))) {
     exit 1
 }
 
+# 0) 사용자가 직접 넣은 시 파일(*_my_poem_*)은 설치가 절대 건드리지 않는다: 복사 전에 따로 빼 두고, 끝나면 그대로 되돌린다
+$poemBak = Join-Path $env:TEMP 'tfrkp_hongnak_my_poem_backup'
+if (Test-Path -LiteralPath $poemBak) { Remove-Item -LiteralPath $poemBak -Recurse -Force }
+$poems = @()
+if (Test-Path -LiteralPath $dst) { $poems = @(Get-ChildItem -LiteralPath $dst -Recurse -File -Filter '*_my_poem_*' -ErrorAction SilentlyContinue) }
+foreach ($f in $poems) { $rel = $f.FullName.Substring($dst.Length).TrimStart('\'); $b = Join-Path $poemBak $rel; New-Item -ItemType Directory -Force -Path (Split-Path $b) | Out-Null; Copy-Item -LiteralPath $f.FullName -Destination $b -Force }
+
 # 1) 모드 폴더 복사
 New-Item -ItemType Directory -Force -Path $dst | Out-Null
 if ((Resolve-Path -LiteralPath $here).Path.TrimEnd('\','/') -ne (Resolve-Path -LiteralPath $dst).Path.TrimEnd('\','/')) {
@@ -37,7 +44,11 @@ if ((Resolve-Path -LiteralPath $here).Path.TrimEnd('\','/') -ne (Resolve-Path -L
 
 # 1-1) 옛 판에서 남은 파일 지우기 (남아 있으면 새 파일과 부딪힙니다)
 $old = @('interface\TFRKPHN_nk.gui','common\scripted_guis\TFRKPHN_nk_scripted_guis.txt','interface\TFRKPHN_bj.gui','common\scripted_guis\TFRKPHN_bj_scripted_guis.txt','common\decisions\categories\TFRKPHN_bj_decision_categories.txt')
-foreach ($o in $old) { $p = Join-Path $dst $o; if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Force; Write-Host "옛 파일 삭제: $o" } }
+foreach ($o in $old) { if ($o -like '*_my_poem_*') { continue }; $p = Join-Path $dst $o; if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Force; Write-Host "옛 파일 삭제: $o" } }
+
+# 1-2) 빼 두었던 시 파일을 원래 자리에 그대로 되돌린다
+foreach ($f in $poems) { $rel = $f.FullName.Substring($dst.Length).TrimStart('\'); $b = Join-Path $poemBak $rel; if (Test-Path -LiteralPath $b) { New-Item -ItemType Directory -Force -Path (Split-Path $f.FullName) | Out-Null; Copy-Item -LiteralPath $b -Destination $f.FullName -Force } }
+if ($poems.Count -gt 0) { Write-Host ("직접 넣은 시 파일 " + $poems.Count + "개는 그대로 두었습니다.") -ForegroundColor Green }
 
 # 2) 런처용 .mod 파일 만들기 (descriptor.mod 내용 + path)
 $lines = Get-Content -LiteralPath (Join-Path $dst 'descriptor.mod') -Encoding UTF8 |
