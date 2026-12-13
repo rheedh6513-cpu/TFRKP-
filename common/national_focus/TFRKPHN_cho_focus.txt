@@ -484,7 +484,7 @@ focus_tree = {
 	}
 	focus = {
 		id = TFRKPHN_cho_27
-		icon = GFX_goal_generic_propaganda
+		icon = GFX_focus_TFRKPHN_cho_f27
 		x = 10	# shift6
 		y = 19
 		cost = 5	# 35일 (cho_more.py)
@@ -1250,7 +1250,7 @@ focus_tree = {
 	focus = {	# cho_more 언론 중재법
 		id = TFRKPHN_cho_q4
 		allow_branch = { OR = { has_country_flag = TFRKPHN_kjt_route AND = { has_country_flag = TFRKPHN_cho_heir_named NOT = { has_country_flag = TFRKPHN_kmu_route } } } }
-		icon = GFX_goal_generic_propaganda
+		icon = GFX_focus_TFRKPHN_cho_fq4
 		x = 8
 		y = 18
 		cost = 5	# 35일
@@ -1266,7 +1266,7 @@ focus_tree = {
 	focus = {	# cho_more 셋째의 집
 		id = TFRKPHN_cho_q6
 		allow_branch = { OR = { has_country_flag = TFRKPHN_kjt_route AND = { has_country_flag = TFRKPHN_cho_heir_named NOT = { has_country_flag = TFRKPHN_kmu_route } } } }
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_TFRKPHN_cho_fq6
 		x = 12
 		y = 17
 		cost = 15	# 35일
@@ -1294,7 +1294,7 @@ focus_tree = {
 	focus = {	# cho_more 안정의 해
 		id = TFRKPHN_cho_q8
 		allow_branch = { OR = { has_country_flag = TFRKPHN_kjt_route AND = { has_country_flag = TFRKPHN_cho_heir_named NOT = { has_country_flag = TFRKPHN_kmu_route } } } }
-		icon = GFX_goal_generic_more_war_support
+		icon = GFX_focus_TFRKPHN_cho_fq8
 		x = 12
 		y = 18
 		cost = 5	# 35일
