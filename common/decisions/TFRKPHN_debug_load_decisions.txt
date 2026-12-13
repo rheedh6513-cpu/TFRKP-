@@ -1,0 +1,143 @@
+# [안내] 디버그 결정: 루트 불러오기 (사용자 2026-12-13). 본편 디버그 탭(debug_decisions)에 붙는다. 게임을 -debug 로 켰을 때만 보인다.
+debug_decisions = {
+	TFRKPHN_dbg_hong = {
+		icon = GFX_decision_icon_KOR_cajole_ppp_icon
+		visible = { is_debug = yes tag = KOR }
+		cost = 0
+		priority = 80
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_dbg_hong_tt
+			hidden_effect = {
+				TFRKPHN_hong_start_effect = yes
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+	TFRKPHN_dbg_main = {
+		icon = GFX_decision_icon_KOR_cajole_ppp_icon
+		visible = { is_debug = yes tag = KOR }
+		cost = 0
+		priority = 80
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_dbg_main_tt
+			hidden_effect = {
+				load_focus_tree = { tree = TFR_tree_KOR keep_completed = yes }
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+	TFRKPHN_dbg_woo = {
+		icon = GFX_decision_icon_KOR_cajole_ppp_icon
+		visible = { is_debug = yes tag = KOR }
+		cost = 0
+		priority = 80
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_dbg_woo_tt
+			hidden_effect = {
+				country_event = { id = tfrkphn.7044 }
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+	TFRKPHN_dbg_kbg = {
+		icon = GFX_decision_icon_KOR_cajole_ppp_icon
+		visible = { is_debug = yes tag = KOR }
+		cost = 0
+		priority = 80
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_dbg_kbg_tt
+			hidden_effect = {
+				country_event = { id = tfrkphn.7065 }
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+	TFRKPHN_dbg_kdy = {
+		icon = GFX_decision_icon_KOR_cajole_ppp_icon
+		visible = { is_debug = yes tag = KOR }
+		cost = 0
+		priority = 80
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_dbg_kdy_tt
+			hidden_effect = {
+				country_event = { id = tfrkphn.7066 }
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+	TFRKPHN_dbg_kms = {
+		icon = GFX_decision_icon_KOR_cajole_ppp_icon
+		visible = { is_debug = yes tag = KOR }
+		cost = 0
+		priority = 80
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_dbg_kms_tt
+			hidden_effect = {
+				country_event = { id = tfrkphn.7067 }
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+	TFRKPHN_dbg_cho = {
+		icon = GFX_decision_icon_KOR_cajole_ppp_icon
+		visible = { is_debug = yes tag = KOR }
+		cost = 0
+		priority = 80
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_dbg_cho_tt
+			hidden_effect = {
+				country_event = { id = tfrkphn.7031 }
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+	TFRKPHN_dbg_ahn = {
+		icon = GFX_decision_icon_KOR_cajole_ppp_icon
+		visible = { is_debug = yes tag = KOR }
+		cost = 0
+		priority = 80
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_dbg_ahn_tt
+			hidden_effect = {
+				country_event = { id = tfrkphn.7030 }
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+	TFRKPHN_dbg_lij = {
+		icon = GFX_decision_icon_KOR_cajole_ppp_icon
+		visible = { is_debug = yes tag = KOR }
+		cost = 0
+		priority = 80
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_dbg_lij_tt
+			hidden_effect = {
+				TFRKPHN_ge2027_lee_in_je_effect = yes
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+	TFRKPHN_dbg_oh = {
+		icon = GFX_decision_icon_KOR_cajole_ppp_icon
+		visible = { is_debug = yes tag = KOR }
+		cost = 0
+		priority = 80
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_dbg_oh_tt
+			hidden_effect = {
+				TFRKPHN_ge2027_oh_se_hoon_effect = yes
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+}
