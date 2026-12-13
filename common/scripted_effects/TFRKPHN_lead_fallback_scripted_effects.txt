@@ -35,8 +35,8 @@ TFRKPHN_lead_kim_jin_tae_char = {
 	if = { limit = { has_country_flag = TFRKPHN_made_kim_jin_tae_char } }
 	else = {
 		if = { limit = { NOT = { has_character = KOR_TFRKPHN_kim_jin_tae_char } } recruit_character = KOR_TFRKPHN_kim_jin_tae_char }
-		if = { limit = { has_character = KOR_TFRKPHN_kim_jin_tae_char } KOR_TFRKPHN_kim_jin_tae_char = { promote_character = ultra_conservatism } }
-		else = { set_country_flag = TFRKPHN_made_kim_jin_tae_char log = "[TFRKPHN] character missing: KOR_TFRKPHN_kim_jin_tae_char" create_country_leader = { name = KOR_TFRKPHN_kim_jin_tae_char desc = TFRKPHN_kjt_desc picture = GFX_portrait_TFRKPHN_kim_jin_tae expire = "2065.1.1" ideology = ultra_conservatism traits = { TFRKPHN_trait_leader_kjt } } }
+		if = { limit = { has_character = KOR_TFRKPHN_kim_jin_tae_char } KOR_TFRKPHN_kim_jin_tae_char = { promote_character = korean_ilminism } }
+		else = { set_country_flag = TFRKPHN_made_kim_jin_tae_char log = "[TFRKPHN] character missing: KOR_TFRKPHN_kim_jin_tae_char" create_country_leader = { name = KOR_TFRKPHN_kim_jin_tae_char desc = TFRKPHN_kjt_desc picture = GFX_portrait_TFRKPHN_kim_jin_tae expire = "2065.1.1" ideology = korean_ilminism traits = { TFRKPHN_trait_leader_kjt } } }
 	}
 }
 TFRKPHN_lead_kms_char = {

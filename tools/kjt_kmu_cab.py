@@ -66,10 +66,10 @@ on_actions = {
 		effect = {
 			if = { limit = { has_country_flag = TFRKPHN_kjt_pres NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } NOT = { has_country_flag = TFRKPHN_imp_done } NOT = { has_country_leader = { character = KOR_TFRKPHN_kim_jin_tae_char ruling_only = yes } } }
 				if = { limit = { NOT = { has_character = KOR_TFRKPHN_kim_jin_tae_char } } recruit_character = KOR_TFRKPHN_kim_jin_tae_char }
-				KOR_TFRKPHN_kim_jin_tae_char = { promote_character = ultra_conservatism }
+				KOR_TFRKPHN_kim_jin_tae_char = { promote_character = korean_ilminism }
 			}
 			if = { limit = { has_country_flag = TFRKPHN_kmu_pres NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } NOT = { has_country_flag = TFRKPHN_imp_done } has_character = KOR_kim_moon_soo_char NOT = { has_country_leader = { character = KOR_kim_moon_soo_char ruling_only = yes } } }
-				KOR_kim_moon_soo_char = { promote_character = ultra_conservatism }
+				KOR_kim_moon_soo_char = { promote_character = korean_conservative_democracy }
 			}
 			# 예전 저장: 이미 대통령이 바뀌었는데 조원진 내각이 남아 있으면
 			if = { limit = { has_country_flag = TFRKPHN_kjt_pres NOT = { has_country_flag = TFRKPHN_kjt_cabinet_set } NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } } TFRKPHN_kjt_cabinet_appoint = yes }
