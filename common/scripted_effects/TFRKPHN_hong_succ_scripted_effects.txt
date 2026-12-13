@@ -5,6 +5,10 @@ TFRKPHN_conv_calc = {
 	if = { limit = { has_country_flag = TFRKPHN_pq_lee_heir } subtract_from_variable = { TFRKPHN_conv_need = 3 } }
 	set_variable = { TFRKPHN_conv_m = 0 }
 	if = { limit = { has_variable = TFRKPHN_support_avg } set_variable = { TFRKPHN_conv_m = TFRKPHN_support_avg } }
+	subtract_from_variable = { TFRKPHN_conv_m = 50 }
+	multiply_variable = { TFRKPHN_conv_m = 0.4 }	# 정부 지지율은 50에서 벗어난 만큼의 40%만 반영하고 ±6으로 묶는다 (2026-12-13: 지지율이 높으면 무조건 이인제가 이기던 문제)
+	clamp_variable = { var = TFRKPHN_conv_m min = -6 max = 6 }
+	add_to_variable = { TFRKPHN_conv_m = 50 }
 	subtract_from_variable = { TFRKPHN_conv_m = TFRKPHN_conv_need }
 	if = { limit = { check_variable = { TFRKPHN_hg_g = 4 } } add_to_variable = { TFRKPHN_conv_m = 3 } }
 	if = { limit = { check_variable = { TFRKPHN_hg_g = 2 } } add_to_variable = { TFRKPHN_conv_m = -2 } }
