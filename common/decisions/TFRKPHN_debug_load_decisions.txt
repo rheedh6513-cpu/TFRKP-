@@ -140,4 +140,33 @@ debug_decisions = {
 			}
 		}
 	}
+	TFRKPHN_dbg_sim = {
+		icon = GFX_decision_icon_KOR_cajole_ppp_icon
+		visible = { is_debug = yes tag = KOR }
+		cost = 0
+		priority = 80
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_dbg_sim_tt
+			hidden_effect = {
+				country_event = { id = tfrkphn.7034 }
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+	TFRKPHN_dbg_kmu = {
+		icon = GFX_decision_icon_KOR_cajole_ppp_icon
+		visible = { is_debug = yes tag = KOR }
+		cost = 0
+		priority = 80
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_dbg_kmu_tt
+			hidden_effect = {
+				if = { limit = { NOT = { has_focus_tree = TFRKPHN_cho_tree } } set_country_flag = TFRKPHN_e21_cho load_focus_tree = { tree = TFRKPHN_cho_tree keep_completed = no } }
+				country_event = { id = tfrkphn.7285 }
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
 }
