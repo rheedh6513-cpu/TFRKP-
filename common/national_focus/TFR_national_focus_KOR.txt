@@ -20704,13 +20704,11 @@ shared_focus = {
 			}
 		}
 		else = {
+			set_technology = { CAS3 = 1 }	# 본편 2026-12 수정 반영 (CAS_equipment_3 기술 이름이 바뀜)
 			add_equipment_to_stockpile = {
 				type = CAS_equipment_3
 				amount = 60
 				producer = KOR
-			}
-			set_technology = {
-				CAS_equipment_3 = 1
 			}
 		}
 	}

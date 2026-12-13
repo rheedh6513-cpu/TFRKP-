@@ -217,18 +217,6 @@ defined_text = {
 	}	
 	text = {
 		trigger = {
-			has_country_leader_ideology = digital_totalitarianism
-		}
-		localization_key = digital_totalitarianism
-	}
-	text = {
-		trigger = {
-			has_country_leader_ideology = digital_totalitarianism
-		}
-		localization_key = digital_totalitarianism
-	}
-	text = {
-		trigger = {
 			has_country_leader_ideology = transhumanism
 		}
 		localization_key = transhumanism
@@ -545,12 +533,6 @@ defined_text = {
 		}
 		localization_key = anti_revisionist_communism
 	}	
-	text = {
-		trigger = {
-			has_country_leader_ideology = orthodox_leninism
-		}
-		localization_key = orthodox_leninism
-	}
 	text = {
 		trigger = {
 			has_country_leader_ideology = left_baathism
@@ -1734,8 +1716,9 @@ defined_text = {
 	text = {
 		trigger = {
 			tag = FRA
-			OR = {
-				has_country_leader_trait = hos_The_Second_De_Gaulle
+			any_character = {
+				is_country_leader = yes
+				has_trait = hos_The_Second_De_Gaulle
 			}
 			has_country_leader_ideology = sovereign_democracy
 		}

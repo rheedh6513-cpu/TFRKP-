@@ -11305,6 +11305,8 @@ country_event = {
 
 	option = {
 		name = korea.552.a
+		JAP = { add_to_faction = KOR }
+		KOR_add_to_pdto_effect = yes
 	}
 }
 
@@ -12503,11 +12505,16 @@ country_event = {
 				}
 			}
 		}
-		set_politics = {
-			ruling_party = market_liberal
-			elections_allowed = yes
-			last_election = "[CURRENT_DATE]"
-			election_frequency = 48
+		meta_effect = {
+			text = {
+				set_politics = {
+					ruling_party = market_liberal
+					elections_allowed = yes
+					last_election = "[CURRENT_DATE]"
+					election_frequency = 48
+				}
+			}
+			CURRENT_DATE = "[?global.date.GetDateStringNoHour]"
 		}
 		KOR_chun_ha_ram_char = {
 			add_country_leader_role = {
@@ -12558,11 +12565,16 @@ country_event = {
 				check_variable = { KOR_LJS_approval_rating_var_visible > 50 }
 			}
 		}
-		set_politics = {
-			ruling_party = social_liberal
-			elections_allowed = yes
-			last_election = "[CURRENT_DATE]"
-			election_frequency = 48
+		meta_effect = {
+			text = {
+				set_politics = {
+					ruling_party = social_liberal
+					elections_allowed = yes
+					last_election = "[CURRENT_DATE]"
+					election_frequency = 48
+				}
+			}
+			CURRENT_DATE = "[?global.date.GetDateStringNoHour]"
 		}
 		KOR_song_yeong_gil_char = {
 			set_portraits = {
@@ -12619,19 +12631,29 @@ country_event = {
 			limit = {
 				has_country_flag = KOR_LJS_constitutional_amendment_passed_flag
 			}
-			set_politics = {
-				ruling_party = social_liberal
-				elections_allowed = yes
-				last_election = "[CURRENT_DATE]"
-				election_frequency = 48
+			meta_effect = {
+				text = {
+					set_politics = {
+						ruling_party = social_liberal
+						elections_allowed = yes
+						last_election = "[CURRENT_DATE]"
+						election_frequency = 48
+					}
+				}
+				CURRENT_DATE = "[?global.date.GetDateStringNoHour]"
 			}
 		}
 		else = {
-			set_politics = {
-				ruling_party = social_liberal
-				elections_allowed = yes
-				last_election = "[CURRENT_DATE]"
-				election_frequency = 60
+			meta_effect = {
+				text = {
+					set_politics = {
+						ruling_party = social_liberal
+						elections_allowed = yes
+						last_election = "[CURRENT_DATE]"
+						election_frequency = 60
+					}
+				}
+				CURRENT_DATE = "[?global.date.GetDateStringNoHour]"
 			}
 		}
 		KOR_jeong_chung_rae_char = {
@@ -27079,6 +27101,7 @@ country_event = {
 	desc = korea.1369.desc
 	picture = GFX_report_event_1369
 
+	is_triggered_only = yes
 	fire_only_once = yes
 
 	option = {
