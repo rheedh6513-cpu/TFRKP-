@@ -240,7 +240,7 @@ country_event = {
 			add_popularity = { ideology = authoritarian_democrat popularity = 0.25 }
 			set_politics = { ruling_party = authoritarian_democrat elections_allowed = yes }
 			if = { limit = { NOT = { has_character = KOR_cho_won_jin_char } } recruit_character = KOR_cho_won_jin_char }
-			KOR_cho_won_jin_char = { remove_country_leader_role = { ideology = ultra_conservatism } add_country_leader_role = { country_leader = { desc = TFRKPHN_cho_desc ideology = ultra_conservatism expire = "2065.1.1" } promote_leader = yes } }
+			KOR_cho_won_jin_char = { remove_country_leader_role = { ideology = ultra_conservatism } add_country_leader_role = { country_leader = { desc = TFRKPHN_cho_desc ideology = korean_national_conservatism expire = "2065.1.1" } promote_leader = yes } }
 			if = { limit = { NOT = { has_idea = KOR_conservation_idea } } add_ideas = KOR_conservation_idea }	# 보수 정신 (사용자 2026-11-21 16시 53분)
 			TFRKPHN_clear_all_ministers = yes	# # 이전 장관 모두 비우기 (cab_clear_build.py, 2026-11-22)
 			TFRKPHN_cho_cabinet_appoint = yes	# 조원진 내각 (cho_cab_build.py)

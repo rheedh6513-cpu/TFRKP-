@@ -1,8 +1,13 @@
-# [안내] 예전 저장 파일: 이미 대통령인 김진태·김문수를 고유 이념(일민주의, 뉴라이트)으로 한 번 옮긴다 (2026-12-13, tools/ideo2).
+# [안내] 예전 저장 파일: 이미 대통령인 조원진·김진태·김문수를 고유 이념(일민주의, 뉴라이트)으로 한 번 옮긴다 (2026-12-13, tools/ideo2).
 # 결말(TFRKPHN_cho2_end)에서 신보수주의로 바뀐 뒤에는 건드리지 않는다.
 on_actions = {
 	on_weekly_KOR = {
 		effect = {
+			if = { limit = { has_country_flag = TFRKPHN_e21_cho NOT = { has_country_flag = TFRKPHN_cho_removed } NOT = { has_country_flag = TFRKPHN_ideo2_cho }
+					has_country_leader = { character = KOR_cho_won_jin_char ruling_only = yes } NOT = { has_country_leader_ideology = korean_national_conservatism } }
+				set_country_flag = TFRKPHN_ideo2_cho
+				KOR_cho_won_jin_char = { add_country_leader_role = { country_leader = { desc = TFRKPHN_cho_desc ideology = korean_national_conservatism expire = "2065.1.1" } promote_leader = yes } }
+			}
 			if = { limit = { has_country_flag = TFRKPHN_kjt_pres NOT = { has_country_flag = TFRKPHN_cho2_end } NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } NOT = { has_country_flag = TFRKPHN_imp_done }
 					has_country_leader = { character = KOR_TFRKPHN_kim_jin_tae_char ruling_only = yes } NOT = { has_country_leader_ideology = korean_ilminism } NOT = { has_country_flag = TFRKPHN_ideo2_kjt } }
 				set_country_flag = TFRKPHN_ideo2_kjt

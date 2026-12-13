@@ -883,7 +883,7 @@ TFRKPHN_ge2027_cho_won_jin_effect = {
 	set_party_name = { ideology = authoritarian_democrat name = TFRKPHN_party_cho_won_jin long_name = TFRKPHN_party_cho_won_jin_long }
 	hidden_effect = {
 		if = { limit = { NOT = { has_character = KOR_cho_won_jin_char } } recruit_character = KOR_cho_won_jin_char }
-		KOR_cho_won_jin_char = { promote_character = ultra_conservatism }
+		KOR_cho_won_jin_char = { add_country_leader_role = { country_leader = { desc = TFRKPHN_cho_desc ideology = korean_national_conservatism expire = "2065.1.1" } promote_leader = yes } }	# 고유 이념 (tools/ideo2/cho.py)
 	}
 	TFRKPHN_term_start_effect = yes
 	set_country_flag = TFRKPHN_e21_cho set_country_flag = TFRKPHN_cho27	# cho27 탄핵 쪽 우공 트리로 합친다
