@@ -21,7 +21,7 @@ KJT_LEAD = '''			set_country_flag = TFRKPHN_kjt_pres
 '''
 KMU_LEAD = '''			set_country_flag = TFRKPHN_kmu_pres
 			if = { limit = { NOT = { has_character = KOR_kim_moon_soo_char } } recruit_character = KOR_kim_moon_soo_char }
-			KOR_kim_moon_soo_char = { add_country_leader_role = { country_leader = { desc = TFRKPHN_kmu_desc ideology = korean_conservative_democracy traits = { TFRKPHN_trait_leader_kmu } } promote_leader = yes } }
+			KOR_kim_moon_soo_char = { add_country_leader_role = { country_leader = { desc = TFRKPHN_kmu_desc ideology = korean_new_right traits = { TFRKPHN_trait_leader_kmu } } promote_leader = yes } }
 '''
 
 def patch_events():

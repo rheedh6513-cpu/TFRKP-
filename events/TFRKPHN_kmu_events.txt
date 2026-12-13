@@ -32,7 +32,7 @@ country_event = {
 			set_country_flag = TFRKPHN_kmu_pres
 			TFRKPHN_kmu_cabinet_appoint = yes	# kjt_kmu_cab 새 내각
 			if = { limit = { NOT = { has_character = KOR_kim_moon_soo_char } } recruit_character = KOR_kim_moon_soo_char }
-			KOR_kim_moon_soo_char = { add_country_leader_role = { country_leader = { desc = TFRKPHN_kmu_desc ideology = korean_conservative_democracy traits = { TFRKPHN_trait_leader_kmu } } promote_leader = yes } }
+			KOR_kim_moon_soo_char = { add_country_leader_role = { country_leader = { desc = TFRKPHN_kmu_desc ideology = korean_new_right traits = { TFRKPHN_trait_leader_kmu } } promote_leader = yes } }
 		}
 		add_political_power = 100
 		add_stability = 0.05
