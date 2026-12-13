@@ -2,11 +2,11 @@
 # 쓰는 법: python3 tools/gemini/import.py 받은파일1.yml 받은파일2.yml ...
 # 내보낸 원문(export.json)과 비교해 아래 줄은 원래 글로 둔다:
 #   내보낸 뒤 모드에서 글이 바뀐 줄, 키가 없거나 새로 생긴 줄, 색 코드(§?)와 $..$ 와 [..] 와 \n 의 개수나 모양이 달라진 줄, 글꼴에 없는 글자가 든 줄, 길이가 60~150% 밖인 줄.
-# 결과: localisation/korean/replace/zzzzzzzzzzzzzzzz_TFRKPHN_gemini2_l_korean.yml (16 z, 받은 것을 모두 합쳐 다시 쓴다).
+# 결과: localisation/korean/replace/zzzzzzzzzzzzzzzzzzzzzz_TFRKPHN_gemini3_l_korean.yml (22 z, 받은 것을 모두 합쳐 다시 쓴다). 내보내기는 tools/gemini/export.py.
 import os, re, sys, json, glob
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + '/'
 E = json.load(open(os.path.join(os.path.dirname(__file__), 'export.json'), encoding='utf-8'))
-OUT = R + 'localisation/korean/replace/zzzzzzzzzzzzzzzz_TFRKPHN_gemini2_l_korean.yml'
+OUT = R + 'localisation/korean/replace/zzzzzzzzzzzzzzzzzzzzzz_TFRKPHN_gemini3_l_korean.yml'	# 2026-12-13: depth(21 z)보다 늦게 읽히게 22 z. 옛 gemini2(16 z)는 그대로 둔다
 # 내보낸 뒤 글이 바뀐 키는 넣지 않는다 (새 글을 옛 글의 다듬은 판으로 덮지 않게).
 def current():
     fs = sorted(glob.glob(R + 'localisation/korean/**/*.yml', recursive=True),
