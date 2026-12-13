@@ -3,7 +3,7 @@ TFRKPHN_vb_category = {
 	icon = generic_economy
 	priority = 240
 	allowed = { original_tag = KOR }
-	visible = { has_country_flag = TFRKPHN_vb_on }
+	visible = { has_country_flag = TFRKPHN_vb_on NOT = { TFRKPHN_vb_over = yes } }
 	visible_when_empty = yes
 }
 TFRKPHN_pq_category = {

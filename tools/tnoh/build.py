@@ -324,7 +324,7 @@ W('common/scripted_effects/TFRKPHN_tnoh_scripted_effects.txt', eff)
 # ---------------------------------------------------------------- 변동치
 W('common/dynamic_modifiers/TFRKPHN_tnoh_dynamic_modifiers.txt', HDR + '''TFRKPHN_vb_mod = {
 	enable = { always = yes }
-	remove_trigger = { NOT = { has_country_flag = TFRKPHN_vb_on } }
+	remove_trigger = { OR = { NOT = { has_country_flag = TFRKPHN_vb_on } TFRKPHN_vb_over = yes } }
 	icon = GFX_idea_TFRKP_placehold_idea
 	consumer_goods_factor = TFRKPHN_vb_m_cg
 	stability_factor = TFRKPHN_vb_m_stab
@@ -374,7 +374,7 @@ W('common/decisions/categories/TFRKPHN_tnoh_categories.txt', HDR + '''TFRKPHN_vb
 	icon = generic_economy
 	priority = 240
 	allowed = { original_tag = KOR }
-	visible = { has_country_flag = TFRKPHN_vb_on }
+	visible = { has_country_flag = TFRKPHN_vb_on NOT = { TFRKPHN_vb_over = yes } }
 	visible_when_empty = yes
 }
 TFRKPHN_pq_category = {
@@ -483,7 +483,7 @@ W('common/on_actions/TFRKPHN_tnoh_on_actions.txt', HDR + '''on_actions = {
 				add_to_variable = { TFRKPHN_vb_tick = 1 }
 				if = { limit = { check_variable = { TFRKPHN_vb_tick > 29.5 } }
 					set_variable = { TFRKPHN_vb_tick = 0 }
-					TFRKPHN_vb_monthly = yes
+					if = { limit = { NOT = { TFRKPHN_vb_over = yes } } TFRKPHN_vb_monthly = yes }	# 오세훈, 이인제 정부에서는 멈춤
 					if = { limit = { has_country_flag = TFRKPHN_pq_on } TFRKPHN_pq_monthly = yes }
 				}
 			}

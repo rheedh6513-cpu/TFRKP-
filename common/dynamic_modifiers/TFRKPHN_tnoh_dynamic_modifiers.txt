@@ -1,7 +1,7 @@
 # [안내] 홍준표 승전 루트 TNO식 장치 (사용자 2026-12-03 0시: TNO 브라질처럼). tnoh/build.py 가 만든다.
 TFRKPHN_vb_mod = {
 	enable = { always = yes }
-	remove_trigger = { NOT = { has_country_flag = TFRKPHN_vb_on } }
+	remove_trigger = { OR = { NOT = { has_country_flag = TFRKPHN_vb_on } TFRKPHN_vb_over = yes } }
 	icon = GFX_idea_TFRKP_placehold_idea
 	consumer_goods_factor = TFRKPHN_vb_m_cg
 	stability_factor = TFRKPHN_vb_m_stab
