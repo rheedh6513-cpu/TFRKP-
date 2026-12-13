@@ -6,7 +6,7 @@ def files():
     fs=glob.glob(L+'**/*.yml',recursive=True)
     return sorted(fs,key=lambda f:((len(re.match(r'z*',os.path.basename(f)).group(0)) if '/replace/' in f else -1),os.path.basename(f)))
 HUMAN_HDR=re.compile(r'사람이 씀|사용자가 쓴|사용자 글|사용자 원안|사용자가 직접')
-HUMAN_IDS={7115,7118,7163,7259,7119,7312,7313,7337,7338,7339,7360,7371,7374,7394,7218,7440,7582,292}
+HUMAN_IDS={7115,7118,7163,7259,7119,7312,7313,7337,7338,7339,7360,7371,7374,7394,7218,7440,7582,292,7262,7830}
 def load():
     D={};SRC={};FIRST={};HF=set()
     for f in files():

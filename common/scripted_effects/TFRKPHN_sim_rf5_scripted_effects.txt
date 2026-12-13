@@ -8,6 +8,7 @@ TFRKPHN_sim_ec_step = {
 		custom_effect_tooltip = TFRKPHN_sim_rock_up_tt
 		TFRKPHN_sim_rf_pace = yes
 		set_country_flag = TFRKPHN_sim_ec_passed
+		country_event = { id = tfrkphn.7830 days = 3 }	# 당신들은 모르겠지 (작가가 쓴 사건, 2026-12-13)
 		clr_country_flag = TFRKPHN_sim_rf_running
 		add_to_variable = { TFRKPHN_sim_rock = 1 }
 		clamp_variable = { var = TFRKPHN_sim_rock min = 0 max = 10 }

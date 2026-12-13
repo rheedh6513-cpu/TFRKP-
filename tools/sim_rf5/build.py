@@ -149,7 +149,8 @@ def step(key, total, rock):
             f'\tif = {{ limit = {{ check_variable = {{ TFRKPHN_sim_{key}_n > {total - 0.5} }} }}\n'
             f'\t\tcustom_effect_tooltip = {tt}\n\t\tTFRKPHN_sim_rf_pace = yes\n'
             f'\t\tset_country_flag = TFRKPHN_sim_{key}_passed\n'
-            '\t\tclr_country_flag = TFRKPHN_sim_rf_running\n' + up +
+            + ('\t\tcountry_event = { id = tfrkphn.7830 days = 3 }\t# 당신들은 모르겠지 (작가가 쓴 사건, 2026-12-13)\n' if key == 'ec' else '')
+            + '\t\tclr_country_flag = TFRKPHN_sim_rf_running\n' + up +
             '\t\tclamp_variable = { var = TFRKPHN_sim_rock min = 0 max = 10 }\n\t\tTFRKPHN_sim_rock_frame = yes\n\t}\n}\n')
 
 def main():
