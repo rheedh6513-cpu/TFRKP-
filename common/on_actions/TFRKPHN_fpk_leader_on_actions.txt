@@ -1,0 +1,17 @@
+# [안내] 자유조선군(FPK) 지도자 바로잡기 (2026-12-13 사용자 화면: 지도자가 임의 생성 인물 "John Walker" 로 나옴).
+# 생길 때 홍창(에이드리언 홍) 승격이 안 먹은 경우, 매주 한 번 확인해서 지도자로 세운다. 예전 저장 파일도 고쳐진다.
+on_actions = {
+	on_weekly_KOR = {
+		effect = {
+			if = { limit = { country_exists = FPK FPK = { has_country_flag = TFRKPHN_free_joseon NOT = { has_country_leader = { character = TFRKPHN_adrian_hong_chang_char ruling_only = yes } } } }
+				FPK = {
+					if = { limit = { NOT = { has_character = TFRKPHN_adrian_hong_chang_char } } recruit_character = TFRKPHN_adrian_hong_chang_char }
+					TFRKPHN_adrian_hong_chang_char = { promote_character = interim_democracy_authoritarioan }
+					if = { limit = { NOT = { has_country_leader = { character = TFRKPHN_adrian_hong_chang_char ruling_only = yes } } }
+						add_country_leader_role = { character = TFRKPHN_adrian_hong_chang_char country_leader = { ideology = interim_democracy_authoritarioan expire = "2065.1.1" } promote = yes }
+					}
+				}
+			}
+		}
+	}
+}
