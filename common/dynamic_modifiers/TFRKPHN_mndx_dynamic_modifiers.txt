@@ -1,4 +1,31 @@
-# [안내] 국방부 탭의 통합 국민정신 네 개 (육군 / 해군 / 공군 / 해병대). 수치는 사업을 끝낼 때마다 변수로 쌓인다. mndx_build.py가 만든다.
+# [안내] 국방부 탭 통합 국민정신 「국방개혁」. 수치는 사업을 끝낼 때마다 변수로 쌓인다.
+# 2026-12-13 육군/해군/공군/해병대 네 개를 하나로 합침 (tools/mndx/merge1.py).
+TFRKPHN_mndx = {
+	icon = GFX_idea_KOR_yoon_common_conservatism_dynamic_modifir_idea
+	army_attack_factor = TFRKPHN_mndx_army_attack_factor
+	army_defence_factor = TFRKPHN_mndx_army_defence_factor
+	army_morale_factor = TFRKPHN_mndx_army_morale_factor
+	stability_factor = TFRKPHN_mndx_stability_factor
+	recon_factor = TFRKPHN_mndx_recon_factor
+	army_intel_factor = TFRKPHN_mndx_army_intel_factor
+	army_speed_factor = TFRKPHN_mndx_army_speed_factor
+	naval_damage_factor = TFRKPHN_mndx_naval_damage_factor
+	naval_speed_factor = TFRKPHN_mndx_naval_speed_factor
+	air_attack_factor = TFRKPHN_mndx_air_attack_factor
+	air_agility_factor = TFRKPHN_mndx_air_agility_factor
+	air_accidents_factor = TFRKPHN_mndx_air_accidents_factor
+	air_defence_factor = TFRKPHN_mndx_air_defence_factor
+	air_range_factor = TFRKPHN_mndx_air_range_factor
+	airforce_intel_factor = TFRKPHN_mndx_airforce_intel_factor
+	navy_intel_factor = TFRKPHN_mndx_navy_intel_factor
+	research_speed_factor = TFRKPHN_mndx_research_speed_factor
+	special_forces_cap = TFRKPHN_mndx_special_forces_cap
+	special_forces_attack_factor = TFRKPHN_mndx_special_forces_attack_factor
+	special_forces_defence_factor = TFRKPHN_mndx_special_forces_defence_factor
+	amphibious_invasion = TFRKPHN_mndx_amphibious_invasion
+	naval_invasion_capacity = TFRKPHN_mndx_naval_invasion_capacity
+}
+# 아래 네 개는 예전 저장 파일을 옮기기(TFRKPHN_mndx_merge)용으로만 남긴다. 새로 붙이는 곳은 없다.
 TFRKPHN_mndx_army = {
 	icon = GFX_idea_KOR_yoon_common_conservatism_dynamic_modifir_idea
 	army_attack_factor = TFRKPHN_mndx_army_army_attack_factor

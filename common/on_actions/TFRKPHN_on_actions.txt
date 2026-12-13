@@ -90,6 +90,7 @@ if = { limit = { NOT = { has_country_flag = TFRKPHN_pw_migrated } } set_country_
 
 # 국방부 탭 국민정신 통합: 예전 저장 파일의 옛 보정치를 한 번 새 것으로 옮긴다
 if = { limit = { NOT = { has_country_flag = TFRKPHN_mndx_migrated } } set_country_flag = TFRKPHN_mndx_migrated TFRKPHN_mndx_migrate = yes }
+if = { limit = { NOT = { has_country_flag = TFRKPHN_mndx_merged } } set_country_flag = TFRKPHN_mndx_merged TFRKPHN_mndx_merge = yes }	# 네 개를 「국방개혁」 하나로 (2026-12-13)
 
 # 중점 「타오르는 불길」 지우기: 양안전쟁이 끝났거나 이미 끝낸 중점이면 트리를 한 번 다시 그린다 (예전 저장 파일 포함)
 if = {

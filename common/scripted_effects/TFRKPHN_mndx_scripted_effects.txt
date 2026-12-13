@@ -2,128 +2,128 @@
 TFRKPHN_mndx_grant_army = {
 	custom_effect_tooltip = TFRKPHN_mndx_grant_army_tt
 	hidden_effect = {
-		add_to_variable = { TFRKPHN_mndx_army_army_attack_factor = 0.05 }
-		add_to_variable = { TFRKPHN_mndx_army_army_defence_factor = 0.05 }
-		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx_army } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx_army } }
+		add_to_variable = { TFRKPHN_mndx_army_attack_factor = 0.05 }
+		add_to_variable = { TFRKPHN_mndx_army_defence_factor = 0.05 }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx } }
 		force_update_dynamic_modifier = yes
 	}
 }
 TFRKPHN_mndx_grant_barracks = {
 	custom_effect_tooltip = TFRKPHN_mndx_grant_barracks_tt
 	hidden_effect = {
-		add_to_variable = { TFRKPHN_mndx_army_army_morale_factor = 0.05 }
-		add_to_variable = { TFRKPHN_mndx_army_stability_factor = 0.02 }
-		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx_army } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx_army } }
+		add_to_variable = { TFRKPHN_mndx_army_morale_factor = 0.05 }
+		add_to_variable = { TFRKPHN_mndx_stability_factor = 0.02 }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx } }
 		force_update_dynamic_modifier = yes
 	}
 }
 TFRKPHN_mndx_grant_drone_command = {
 	custom_effect_tooltip = TFRKPHN_mndx_grant_drone_command_tt
 	hidden_effect = {
-		add_to_variable = { TFRKPHN_mndx_army_recon_factor = 0.1 }
-		add_to_variable = { TFRKPHN_mndx_army_army_intel_factor = 0.05 }
-		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx_army } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx_army } }
+		add_to_variable = { TFRKPHN_mndx_recon_factor = 0.1 }
+		add_to_variable = { TFRKPHN_mndx_army_intel_factor = 0.05 }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx } }
 		force_update_dynamic_modifier = yes
 	}
 }
 TFRKPHN_mndx_grant_army_tiger = {
 	custom_effect_tooltip = TFRKPHN_mndx_grant_army_tiger_tt
 	hidden_effect = {
-		add_to_variable = { TFRKPHN_mndx_army_army_speed_factor = 0.05 }
-		add_to_variable = { TFRKPHN_mndx_army_army_attack_factor = 0.03 }
-		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx_army } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx_army } }
+		add_to_variable = { TFRKPHN_mndx_army_speed_factor = 0.05 }
+		add_to_variable = { TFRKPHN_mndx_army_attack_factor = 0.03 }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx } }
 		force_update_dynamic_modifier = yes
 	}
 }
 TFRKPHN_mndx_grant_navy = {
 	custom_effect_tooltip = TFRKPHN_mndx_grant_navy_tt
 	hidden_effect = {
-		add_to_variable = { TFRKPHN_mndx_navy_naval_damage_factor = 0.05 }
-		add_to_variable = { TFRKPHN_mndx_navy_naval_speed_factor = 0.05 }
-		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx_navy } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx_navy } }
+		add_to_variable = { TFRKPHN_mndx_naval_damage_factor = 0.05 }
+		add_to_variable = { TFRKPHN_mndx_naval_speed_factor = 0.05 }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx } }
 		force_update_dynamic_modifier = yes
 	}
 }
 TFRKPHN_mndx_grant_fa50 = {
 	custom_effect_tooltip = TFRKPHN_mndx_grant_fa50_tt
 	hidden_effect = {
-		add_to_variable = { TFRKPHN_mndx_air_air_attack_factor = 0.05 }
-		add_to_variable = { TFRKPHN_mndx_air_air_agility_factor = 0.05 }
-		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx_air } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx_air } }
+		add_to_variable = { TFRKPHN_mndx_air_attack_factor = 0.05 }
+		add_to_variable = { TFRKPHN_mndx_air_agility_factor = 0.05 }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx } }
 		force_update_dynamic_modifier = yes
 	}
 }
 TFRKPHN_mndx_grant_f4 = {
 	custom_effect_tooltip = TFRKPHN_mndx_grant_f4_tt
 	hidden_effect = {
-		add_to_variable = { TFRKPHN_mndx_air_air_accidents_factor = -0.25 }
-		add_to_variable = { TFRKPHN_mndx_air_air_defence_factor = 0.05 }
-		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx_air } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx_air } }
+		add_to_variable = { TFRKPHN_mndx_air_accidents_factor = -0.25 }
+		add_to_variable = { TFRKPHN_mndx_air_defence_factor = 0.05 }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx } }
 		force_update_dynamic_modifier = yes
 	}
 }
 TFRKPHN_mndx_grant_kc330 = {
 	custom_effect_tooltip = TFRKPHN_mndx_grant_kc330_tt
 	hidden_effect = {
-		add_to_variable = { TFRKPHN_mndx_air_air_range_factor = 0.15 }
-		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx_air } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx_air } }
+		add_to_variable = { TFRKPHN_mndx_air_range_factor = 0.15 }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx } }
 		force_update_dynamic_modifier = yes
 	}
 }
 TFRKPHN_mndx_grant_global_hawk = {
 	custom_effect_tooltip = TFRKPHN_mndx_grant_global_hawk_tt
 	hidden_effect = {
-		add_to_variable = { TFRKPHN_mndx_air_airforce_intel_factor = 0.1 }
-		add_to_variable = { TFRKPHN_mndx_air_army_intel_factor = 0.05 }
-		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx_air } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx_air } }
+		add_to_variable = { TFRKPHN_mndx_airforce_intel_factor = 0.1 }
+		add_to_variable = { TFRKPHN_mndx_army_intel_factor = 0.05 }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx } }
 		force_update_dynamic_modifier = yes
 	}
 }
 TFRKPHN_mndx_grant_space = {
 	custom_effect_tooltip = TFRKPHN_mndx_grant_space_tt
 	hidden_effect = {
-		add_to_variable = { TFRKPHN_mndx_air_army_intel_factor = 0.1 }
-		add_to_variable = { TFRKPHN_mndx_air_navy_intel_factor = 0.1 }
-		add_to_variable = { TFRKPHN_mndx_air_airforce_intel_factor = 0.1 }
-		add_to_variable = { TFRKPHN_mndx_air_research_speed_factor = 0.03 }
-		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx_air } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx_air } }
+		add_to_variable = { TFRKPHN_mndx_army_intel_factor = 0.1 }
+		add_to_variable = { TFRKPHN_mndx_navy_intel_factor = 0.1 }
+		add_to_variable = { TFRKPHN_mndx_airforce_intel_factor = 0.1 }
+		add_to_variable = { TFRKPHN_mndx_research_speed_factor = 0.03 }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx } }
 		force_update_dynamic_modifier = yes
 	}
 }
 TFRKPHN_mndx_grant_sat425 = {
 	custom_effect_tooltip = TFRKPHN_mndx_grant_sat425_tt
 	hidden_effect = {
-		add_to_variable = { TFRKPHN_mndx_air_army_intel_factor = 0.1 }
-		add_to_variable = { TFRKPHN_mndx_air_navy_intel_factor = 0.1 }
-		add_to_variable = { TFRKPHN_mndx_air_airforce_intel_factor = 0.1 }
-		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx_air } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx_air } }
+		add_to_variable = { TFRKPHN_mndx_army_intel_factor = 0.1 }
+		add_to_variable = { TFRKPHN_mndx_navy_intel_factor = 0.1 }
+		add_to_variable = { TFRKPHN_mndx_airforce_intel_factor = 0.1 }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx } }
 		force_update_dynamic_modifier = yes
 	}
 }
 TFRKPHN_mndx_grant_marine_sof = {
 	custom_effect_tooltip = TFRKPHN_mndx_grant_marine_sof_tt
 	hidden_effect = {
-		add_to_variable = { TFRKPHN_mndx_marine_special_forces_cap = 0.1 }
-		add_to_variable = { TFRKPHN_mndx_marine_special_forces_attack_factor = 0.1 }
-		add_to_variable = { TFRKPHN_mndx_marine_special_forces_defence_factor = 0.1 }
-		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx_marine } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx_marine } }
+		add_to_variable = { TFRKPHN_mndx_special_forces_cap = 0.1 }
+		add_to_variable = { TFRKPHN_mndx_special_forces_attack_factor = 0.1 }
+		add_to_variable = { TFRKPHN_mndx_special_forces_defence_factor = 0.1 }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx } }
 		force_update_dynamic_modifier = yes
 	}
 }
 TFRKPHN_mndx_grant_marineon = {
 	custom_effect_tooltip = TFRKPHN_mndx_grant_marineon_tt
 	hidden_effect = {
-		add_to_variable = { TFRKPHN_mndx_marine_amphibious_invasion = 0.15 }
-		add_to_variable = { TFRKPHN_mndx_marine_naval_invasion_capacity = 1 }
-		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx_marine } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx_marine } }
+		add_to_variable = { TFRKPHN_mndx_amphibious_invasion = 0.15 }
+		add_to_variable = { TFRKPHN_mndx_naval_invasion_capacity = 1 }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx } }
 		force_update_dynamic_modifier = yes
 	}
 }
 TFRKPHN_mndx_grant_nwi_command = {
 	custom_effect_tooltip = TFRKPHN_mndx_grant_nwi_command_tt
 	hidden_effect = {
-		add_to_variable = { TFRKPHN_mndx_marine_army_defence_factor = 0.03 }
-		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx_marine } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx_marine } }
+		add_to_variable = { TFRKPHN_mndx_army_defence_factor = 0.03 }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx } }
 		force_update_dynamic_modifier = yes
 	}
 }
@@ -142,4 +142,73 @@ TFRKPHN_mndx_migrate = {
 	if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_mnd_marine_sof } } remove_dynamic_modifier = { modifier = TFRKPHN_mnd_marine_sof } TFRKPHN_mndx_grant_marine_sof = yes }
 	if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_mnd_marineon } } remove_dynamic_modifier = { modifier = TFRKPHN_mnd_marineon } TFRKPHN_mndx_grant_marineon = yes }
 	if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_mnd_nwi_command } } remove_dynamic_modifier = { modifier = TFRKPHN_mnd_nwi_command } TFRKPHN_mndx_grant_nwi_command = yes }
+}
+
+# 예전 저장 파일: 네 개로 나뉘어 있던 국방개혁 국민정신의 수치를 「국방개혁」 하나로 옮긴다 (2026-12-13).
+TFRKPHN_mndx_merge = {
+	if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_mndx_army } }
+		add_to_variable = { TFRKPHN_mndx_army_attack_factor = TFRKPHN_mndx_army_army_attack_factor }
+		clear_variable = TFRKPHN_mndx_army_army_attack_factor
+		add_to_variable = { TFRKPHN_mndx_army_defence_factor = TFRKPHN_mndx_army_army_defence_factor }
+		clear_variable = TFRKPHN_mndx_army_army_defence_factor
+		add_to_variable = { TFRKPHN_mndx_army_morale_factor = TFRKPHN_mndx_army_army_morale_factor }
+		clear_variable = TFRKPHN_mndx_army_army_morale_factor
+		add_to_variable = { TFRKPHN_mndx_stability_factor = TFRKPHN_mndx_army_stability_factor }
+		clear_variable = TFRKPHN_mndx_army_stability_factor
+		add_to_variable = { TFRKPHN_mndx_recon_factor = TFRKPHN_mndx_army_recon_factor }
+		clear_variable = TFRKPHN_mndx_army_recon_factor
+		add_to_variable = { TFRKPHN_mndx_army_intel_factor = TFRKPHN_mndx_army_army_intel_factor }
+		clear_variable = TFRKPHN_mndx_army_army_intel_factor
+		add_to_variable = { TFRKPHN_mndx_army_speed_factor = TFRKPHN_mndx_army_army_speed_factor }
+		clear_variable = TFRKPHN_mndx_army_army_speed_factor
+		remove_dynamic_modifier = { modifier = TFRKPHN_mndx_army }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx } }
+	}
+	if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_mndx_navy } }
+		add_to_variable = { TFRKPHN_mndx_naval_damage_factor = TFRKPHN_mndx_navy_naval_damage_factor }
+		clear_variable = TFRKPHN_mndx_navy_naval_damage_factor
+		add_to_variable = { TFRKPHN_mndx_naval_speed_factor = TFRKPHN_mndx_navy_naval_speed_factor }
+		clear_variable = TFRKPHN_mndx_navy_naval_speed_factor
+		remove_dynamic_modifier = { modifier = TFRKPHN_mndx_navy }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx } }
+	}
+	if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_mndx_air } }
+		add_to_variable = { TFRKPHN_mndx_air_attack_factor = TFRKPHN_mndx_air_air_attack_factor }
+		clear_variable = TFRKPHN_mndx_air_air_attack_factor
+		add_to_variable = { TFRKPHN_mndx_air_agility_factor = TFRKPHN_mndx_air_air_agility_factor }
+		clear_variable = TFRKPHN_mndx_air_air_agility_factor
+		add_to_variable = { TFRKPHN_mndx_air_accidents_factor = TFRKPHN_mndx_air_air_accidents_factor }
+		clear_variable = TFRKPHN_mndx_air_air_accidents_factor
+		add_to_variable = { TFRKPHN_mndx_air_defence_factor = TFRKPHN_mndx_air_air_defence_factor }
+		clear_variable = TFRKPHN_mndx_air_air_defence_factor
+		add_to_variable = { TFRKPHN_mndx_air_range_factor = TFRKPHN_mndx_air_air_range_factor }
+		clear_variable = TFRKPHN_mndx_air_air_range_factor
+		add_to_variable = { TFRKPHN_mndx_airforce_intel_factor = TFRKPHN_mndx_air_airforce_intel_factor }
+		clear_variable = TFRKPHN_mndx_air_airforce_intel_factor
+		add_to_variable = { TFRKPHN_mndx_army_intel_factor = TFRKPHN_mndx_air_army_intel_factor }
+		clear_variable = TFRKPHN_mndx_air_army_intel_factor
+		add_to_variable = { TFRKPHN_mndx_navy_intel_factor = TFRKPHN_mndx_air_navy_intel_factor }
+		clear_variable = TFRKPHN_mndx_air_navy_intel_factor
+		add_to_variable = { TFRKPHN_mndx_research_speed_factor = TFRKPHN_mndx_air_research_speed_factor }
+		clear_variable = TFRKPHN_mndx_air_research_speed_factor
+		remove_dynamic_modifier = { modifier = TFRKPHN_mndx_air }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx } }
+	}
+	if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_mndx_marine } }
+		add_to_variable = { TFRKPHN_mndx_special_forces_cap = TFRKPHN_mndx_marine_special_forces_cap }
+		clear_variable = TFRKPHN_mndx_marine_special_forces_cap
+		add_to_variable = { TFRKPHN_mndx_special_forces_attack_factor = TFRKPHN_mndx_marine_special_forces_attack_factor }
+		clear_variable = TFRKPHN_mndx_marine_special_forces_attack_factor
+		add_to_variable = { TFRKPHN_mndx_special_forces_defence_factor = TFRKPHN_mndx_marine_special_forces_defence_factor }
+		clear_variable = TFRKPHN_mndx_marine_special_forces_defence_factor
+		add_to_variable = { TFRKPHN_mndx_amphibious_invasion = TFRKPHN_mndx_marine_amphibious_invasion }
+		clear_variable = TFRKPHN_mndx_marine_amphibious_invasion
+		add_to_variable = { TFRKPHN_mndx_naval_invasion_capacity = TFRKPHN_mndx_marine_naval_invasion_capacity }
+		clear_variable = TFRKPHN_mndx_marine_naval_invasion_capacity
+		add_to_variable = { TFRKPHN_mndx_army_defence_factor = TFRKPHN_mndx_marine_army_defence_factor }
+		clear_variable = TFRKPHN_mndx_marine_army_defence_factor
+		remove_dynamic_modifier = { modifier = TFRKPHN_mndx_marine }
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_mndx } } } add_dynamic_modifier = { modifier = TFRKPHN_mndx } }
+	}
+	force_update_dynamic_modifier = yes
 }
