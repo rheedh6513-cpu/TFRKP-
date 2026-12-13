@@ -1,14 +1,46 @@
-# [안내] 자유조선군(FPK) 지도자 바로잡기 (2026-12-13 사용자 화면: 지도자가 임의 생성 인물 "John Walker" 로 나옴).
-# 생길 때 홍창(에이드리언 홍) 승격이 안 먹은 경우, 매주 한 번 확인해서 지도자로 세운다. 예전 저장 파일도 고쳐진다.
+# [안내] 북한 내전 세력 지도자 바로잡기 (2026-12-13 사용자 화면: 자유조선군 "John Walker", 이북5도위원회 "Bob White",
+# 군사위원회 "Alex Roberts" 처럼 임의 생성 인물이 지도자로 나옴). 생길 때 승격이 안 먹은 경우 매주 한 번 확인해서 정해진 인물을 세운다.
+# 예전 저장 파일도 고쳐진다.
 on_actions = {
 	on_weekly_KOR = {
 		effect = {
-			if = { limit = { country_exists = FPK FPK = { has_country_flag = TFRKPHN_free_joseon NOT = { has_country_leader = { character = TFRKPHN_adrian_hong_chang_char ruling_only = yes } } } }
+			# 자유조선군: 홍창
+			if = { limit = { country_exists = FPK FPK = { has_cosmetic_tag = TFRKPHN_free_joseon_ct NOT = { has_country_leader = { character = TFRKPHN_adrian_hong_chang_char ruling_only = yes } } } }
 				FPK = {
 					if = { limit = { NOT = { has_character = TFRKPHN_adrian_hong_chang_char } } recruit_character = TFRKPHN_adrian_hong_chang_char }
 					TFRKPHN_adrian_hong_chang_char = { promote_character = interim_democracy_authoritarioan }
 					if = { limit = { NOT = { has_country_leader = { character = TFRKPHN_adrian_hong_chang_char ruling_only = yes } } }
 						add_country_leader_role = { character = TFRKPHN_adrian_hong_chang_char country_leader = { ideology = interim_democracy_authoritarioan expire = "2065.1.1" } promote = yes }
+					}
+				}
+			}
+			# 이북5도위원회: 태영호
+			if = { limit = { country_exists = FPK FPK = { has_cosmetic_tag = NK3_TFRKPHN_ibuk5do NOT = { has_country_leader = { character = TFRKPHN_tae_yeongho_char ruling_only = yes } } } }
+				FPK = {
+					if = { limit = { NOT = { has_character = TFRKPHN_tae_yeongho_char } } recruit_character = TFRKPHN_tae_yeongho_char }
+					TFRKPHN_tae_yeongho_char = { promote_character = ultra_conservatism }
+					if = { limit = { NOT = { has_country_leader = { character = TFRKPHN_tae_yeongho_char ruling_only = yes } } }
+						add_country_leader_role = { character = TFRKPHN_tae_yeongho_char country_leader = { ideology = ultra_conservatism expire = "2065.1.1" } promote = yes }
+					}
+				}
+			}
+			# 조선인민군 군사위원회: 최룡해
+			if = { limit = { country_exists = CPK CPK = { has_country_flag = TFRKPHN_kpa_junta NOT = { has_country_leader = { character = TFRKPHN_cho_ryong_hae_char ruling_only = yes } } } }
+				CPK = {
+					if = { limit = { NOT = { has_character = TFRKPHN_cho_ryong_hae_char } } recruit_character = TFRKPHN_cho_ryong_hae_char }
+					TFRKPHN_cho_ryong_hae_char = { promote_character = military_junta }
+					if = { limit = { NOT = { has_country_leader = { character = TFRKPHN_cho_ryong_hae_char ruling_only = yes } } }
+						add_country_leader_role = { character = TFRKPHN_cho_ryong_hae_char country_leader = { ideology = military_junta expire = "2065.1.1" } promote = yes }
+					}
+				}
+			}
+			# 평양 인민봉기위원회
+			if = { limit = { country_exists = PPK PPK = { has_country_flag = TFRKPHN_pyongyang_uprising NOT = { has_country_leader = { character = TFRKPHN_hwang_jeong_yeop_char ruling_only = yes } } } }
+				PPK = {
+					if = { limit = { NOT = { has_character = TFRKPHN_hwang_jeong_yeop_char } } recruit_character = TFRKPHN_hwang_jeong_yeop_char }
+					TFRKPHN_hwang_jeong_yeop_char = { promote_character = korean_conservatism }
+					if = { limit = { NOT = { has_country_leader = { character = TFRKPHN_hwang_jeong_yeop_char ruling_only = yes } } }
+						add_country_leader_role = { character = TFRKPHN_hwang_jeong_yeop_char country_leader = { ideology = korean_conservatism expire = "2065.1.1" } promote = yes }
 					}
 				}
 			}
