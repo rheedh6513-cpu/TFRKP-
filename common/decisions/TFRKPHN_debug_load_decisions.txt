@@ -184,4 +184,20 @@ TFRKPHN_debug_category = {
 			}
 		}
 	}
+	TFRKPHN_dbg_mayor_chung = {
+		icon = GFX_decision_icon_KOR_cajole_ppp_icon
+		visible = { is_debug = yes tag = KOR }
+		cost = 0
+		priority = 79
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_dbg_mayor_chung_tt
+			hidden_effect = {
+				clr_country_flag = TFRKPHN_sd_run_cho clr_country_flag = TFRKPHN_sd_run_yoon clr_country_flag = TFRKPHN_sd_run_kim clr_country_flag = TFRKPHN_sd_run_na
+				set_country_flag = TFRKPHN_sd_run_chung
+				TFRKPHN_sd_gov_takes_office = yes
+				country_event = { id = tfrkphn.7821 days = 1 }
+			}
+		}
+	}
 }
