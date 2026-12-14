@@ -6,6 +6,7 @@ TFRKPHN_lm_nuked = {
 	if = { limit = { state = 1041 NOT = { has_global_flag = TFRKPHN_lm_gone_icn_tower } } damage_building = { type = landmark_tfrkphn_icn_tower damage = 1 province = 13691 } set_global_flag = TFRKPHN_lm_gone_icn_tower }
 	if = { limit = { state = 1041 NOT = { has_global_flag = TFRKPHN_lm_gone_neatt } } damage_building = { type = landmark_tfrkphn_neatt damage = 1 province = 14244 } set_global_flag = TFRKPHN_lm_gone_neatt }
 	if = { limit = { state = 1409 NOT = { has_global_flag = TFRKPHN_lm_gone_busan_tower } } damage_building = { type = landmark_tfrkphn_busan_tower damage = 1 province = 4056 } set_global_flag = TFRKPHN_lm_gone_busan_tower }
+	if = { limit = { state = 1409 NOT = { has_global_flag = TFRKPHN_lm_gone_busan_port } } damage_building = { type = landmark_tfrkphn_busan_port damage = 1 province = 4056 } set_global_flag = TFRKPHN_lm_gone_busan_port }
 	if = { limit = { state = 1410 NOT = { has_global_flag = TFRKPHN_lm_gone_gwangan_bridge } } damage_building = { type = landmark_tfrkphn_gwangan_bridge damage = 1 province = 14235 } set_global_flag = TFRKPHN_lm_gone_gwangan_bridge }
 	if = { limit = { state = 1410 NOT = { has_global_flag = TFRKPHN_lm_gone_goliath } } damage_building = { type = landmark_tfrkphn_goliath damage = 1 province = 14235 } set_global_flag = TFRKPHN_lm_gone_goliath }
 	if = { limit = { state = 525 NOT = { has_global_flag = TFRKPHN_lm_gone_hanbit } } damage_building = { type = landmark_tfrkphn_hanbit damage = 1 province = 11977 } set_global_flag = TFRKPHN_lm_gone_hanbit }

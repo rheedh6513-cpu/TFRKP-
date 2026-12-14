@@ -6,7 +6,7 @@ import os
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + '/'
 LM = [  # 주, 칸, 이름
     (1041, 13692, 'namsan_tower'), (1041, 14245, 'gyeongbokgung'), (1041, 13691, 'icn_tower'), (1041, 14244, 'neatt'),
-    (1409, 4056, 'busan_tower'), (1410, 14235, 'gwangan_bridge'), (1410, 14235, 'goliath'),
+    (1409, 4056, 'busan_tower'), (1409, 4056, 'busan_port'), (1410, 14235, 'gwangan_bridge'), (1410, 14235, 'goliath'),
     (525, 11977, 'hanbit'), (525, 14238, 'sejong'), (869, 14228, 'acc'), (869, 12085, 'yeosu'), (870, 14237, 'posco'),
     (1043, 13705, 'ryugyong'), (872, 3860, 'paektu'),
 ]

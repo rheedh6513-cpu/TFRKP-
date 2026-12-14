@@ -1,6 +1,33 @@
-# [안내] 부산항 컨테이너 부두 지도 장식 (map/ambient_object.txt). 건물이 아니라 효과도 없고 부서지지 않는다.
+# [안내] 부산항 컨테이너 부두 (랜드마크 건물). 피해를 입으면 원본 항구처럼 모델은 그대로 두고 다섯 군데에서 연기가 난다.
 entity = {
-	name = "tfrkphn_busan_port_deco_entity"
+	name = "building_landmark_tfrkphn_busan_port"
 	pdxmesh = "tfrkphn_busan_port_mesh"
-	scale = 1.0
+	default_state = "idle"
+	state = { name = "idle" animation_blend_time = 0.3 looping = no }
+	scale = 0.08
+}
+entity = {
+	name = "building_landmark_tfrkphn_busan_port_destroyed"
+	pdxmesh = "tfrkphn_busan_port_mesh"
+	locator = { name = "damage_locator_01" position = { -15.5 9.0 -10.0 } }
+	locator = { name = "damage_locator_02" position = { 0.5 9.0 -10.0 } }
+	locator = { name = "damage_locator_03" position = { -8.0 3.0 0.0 } }
+	locator = { name = "damage_locator_04" position = { 8.0 5.0 -15.0 } }
+	locator = { name = "damage_locator_05" position = { 17.0 4.0 5.0 } }
+	default_state = "idle"
+	state = { name = "idle" animation_blend_time = 0.3 looping = no
+		event = { time = 0.1 node = "damage_locator_01" particle = "building_damaged_particle" keep_particle = yes }
+		event = { time = 0.1 node = "damage_locator_02" particle = "building_damaged_particle" keep_particle = yes }
+		event = { time = 0.1 node = "damage_locator_03" particle = "building_damaged_particle" keep_particle = yes }
+		event = { time = 0.1 node = "damage_locator_04" particle = "building_damaged_particle" keep_particle = yes }
+		event = { time = 0.1 node = "damage_locator_05" particle = "building_damaged_particle" keep_particle = yes }
+	}
+	state = { name = "destroy" animation_blend_time = 0.0 looping = no
+		event = { time = 0.1 node = "damage_locator_01" particle = "building_damaged_particle" keep_particle = yes }
+		event = { time = 0.1 node = "damage_locator_02" particle = "building_damaged_particle" keep_particle = yes }
+		event = { time = 0.1 node = "damage_locator_03" particle = "building_damaged_particle" keep_particle = yes }
+		event = { time = 0.1 node = "damage_locator_04" particle = "building_damaged_particle" keep_particle = yes }
+		event = { time = 0.1 node = "damage_locator_05" particle = "building_damaged_particle" keep_particle = yes }
+	}
+	scale = 0.08
 }

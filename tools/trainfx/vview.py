@@ -8,7 +8,7 @@ def load(name):
     r=pdx.parse(B+name+'.mesh'); out=[]
     for sn,sh in r['object'][0].items():
         for m in sh[0].get('mesh',[]):
-            P=np.array(m['p'],np.float32).reshape(-1,3); U=np.array(m['u0'],np.float32).reshape(-1,2); T=np.array(m['tri']).reshape(-1,3)
+            P=np.array(m['p'],np.float32).reshape(-1,3); U=np.array(m['u0'],np.float32).reshape(-1,2) if 'u0' in m else np.zeros((len(P),2),np.float32); T=np.array(m['tri']).reshape(-1,3)
             Pt=P[T].reshape(-1,3); Ut=U[T].reshape(-1,2); n=np.cross(Pt[1::3]-Pt[0::3],Pt[2::3]-Pt[0::3]); n/=np.linalg.norm(n,axis=1)[:,None]+1e-9; Nt=np.repeat(n,3,0)
             d=m['material'][0].get('diff',[''])[0]; f=B+d
             try: tex=Image.open(f).convert('RGB').resize((1024,1024))
