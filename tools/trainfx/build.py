@@ -160,7 +160,17 @@ def ktx_car():
     m=Mesh(); B=(.180,.11,.42,.50)
     m.loft([(-1.47,)+B,(0.09,)+B],R['kc_side'],R['k_roof'],R['dark'],(-1.47,0.09,0.11,0.50),capf=R['k_end'],capb=R['k_end'],arc=6)
     bogies(m,[-1.33,-0.05],ln=0.36,y1=0.11); return m
-V=dict(diesel=diesel(),coach=coach(),cargo=flat('c2','c1'),ktx_power=ktx_power(),ktx_car=ktx_car())
+def short_flat(a):
+    m=Mesh(); m.box(-0.18,0.18,0.115,0.165,-0.66,0.10,R['wframe'],R['deck'],R['wframe'])
+    m.box(-0.165,0.165,0.165,0.505,-0.63,0.07,R[a],R[a+'t'],R[a+'t']); bogies(m,[-0.50,-0.06],ln=0.26); coup(m,-0.67,0.11); return m
+def tanker():
+    m=Mesh(); TK=R['tank']; DK=R['dark']
+    m.box(-0.17,0.17,0.115,0.16,-1.48,0.10,R['wframe'],R['deck'],R['wframe'])
+    m.loft([(-1.42,.09,.20,.30,.36),(-1.36,.15,.17,.32,.47),(0.0,.15,.17,.32,.47),(0.06,.09,.20,.30,.36)],(704,1001,764,1019),(704,1001,764,1019),DK,(-1.42,0.06,0.17,0.47),capf=TK,capb=TK,arc=6)
+    m.box(-0.04,0.04,0.47,0.50,-0.72,-0.64,DK); m.box(-0.012,0.012,0.17,0.47,-0.02,0.0,DK)
+    for z in (-1.0,-0.4): m.box(-0.153,0.153,0.17,0.40,z-0.01,z+0.01,DK)
+    bogies(m,[-1.17,-0.21]); coup(m,-1.49,0.11); return m
+V=dict(short=short_flat('c3'),tank=tanker(),cargo2=flat('c3','c2'),diesel=diesel(),coach=coach(),cargo=flat('c2','c1'),ktx_power=ktx_power(),ktx_car=ktx_car())
 if __name__=='__main__':
     atl.save('atlas.png')
     cg2=flat('c3','c2')

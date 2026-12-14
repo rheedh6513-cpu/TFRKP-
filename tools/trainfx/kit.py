@@ -142,11 +142,17 @@ def write_mix_mesh(path,shape,parts,bones=('root','a','b')):
         b+=b'[[[['+name.encode()+b'\0'+_prop('ix','i',[i])+(_prop('pa','i',[0]) if i else b'')+_prop('tx','f',[1,0,0,0,1,0,0,0,1,0,0,0])
     b+=b'[locator\0'
     open(path,'wb').write(b)
-def write_pose_anim(path,show,bones=('root','a','b')):
+def write_pose_anim(path,show,bones=('root','a','b'),drop=-60.0):
     # 움직임 없는 자세 하나. show 뼈만 제자리에 두고 나머지는 아주 작게 줄여 땅 밑으로 내린다.
     b=b'@@b@'+_prop('pdxasset','i',[1,0])+b'[info\0'+_prop('fps','f',[15.0])+_prop('sa','i',[25])+_prop('j','i',[len(bones)])
     for name in bones:
         hid=(name not in ('root',show))
-        b+=b'[['+name.encode()+b'\0'+_prop('sa','s',[''])+_prop('t','f',[0.0,-6.0 if hid else 0.0,0.0])+_prop('q','f',[0.0,0.0,0.0,1.0])+_prop('s','f',[0.001 if hid else 1.0])
+        b+=b'[['+name.encode()+b'\0'+_prop('sa','s',[''])+_prop('t','f',[0.0,drop if hid else 0.0,0.0])+_prop('q','f',[0.0,0.0,0.0,1.0])+_prop('s','f',[0.001 if hid else 1.0])
     b+=b'[samples\0'
     open(path,'wb').write(b)
+
+def scaled(m,S,Sz,zfront,zoff=-0.1):
+    # 부대 열차 규격(앞이 z=0 근처, 뒤로 뻗음, 훨씬 큰 단위)으로 옮긴 사본
+    n=Mesh(); n.P=[np.array([p[0]*S,p[1]*S,(p[2]-zfront)*Sz+zoff]) for p in m.P]; n.U=list(m.U); n.N=list(m.N)
+    if hasattr(m,'atl'): n.atl=m.atl
+    return n
