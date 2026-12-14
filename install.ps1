@@ -46,6 +46,10 @@ if ((Resolve-Path -LiteralPath $here).Path.TrimEnd('\','/') -ne (Resolve-Path -L
 $old = @('interface\TFRKPHN_nk.gui','common\scripted_guis\TFRKPHN_nk_scripted_guis.txt','interface\TFRKPHN_bj.gui','common\scripted_guis\TFRKPHN_bj_scripted_guis.txt','common\decisions\categories\TFRKPHN_bj_decision_categories.txt')
 foreach ($o in $old) { if ($o -like '*_my_poem_*' -or $o -like '*_my_fix_*') { continue }; $p = Join-Path $dst $o; if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Force; Write-Host "옛 파일 삭제: $o" } }
 
+# 1-1b) final152에서 잘못 넣은 기차 폴더 지우기 (지도 위 기차는 gfx\models\units\trains 를 쓴다)
+$oldDir = Join-Path $dst 'gfx\models\supply'
+if (Test-Path -LiteralPath $oldDir) { Remove-Item -LiteralPath $oldDir -Recurse -Force; Write-Host '옛 폴더 삭제: gfx\models\supply' }
+
 # 1-2) 빼 두었던 시 파일을 원래 자리에 그대로 되돌린다
 foreach ($f in $poems) { $rel = $f.FullName.Substring($dst.Length).TrimStart('\'); $b = Join-Path $poemBak $rel; if (Test-Path -LiteralPath $b) { New-Item -ItemType Directory -Force -Path (Split-Path $f.FullName) | Out-Null; Copy-Item -LiteralPath $b -Destination $f.FullName -Force } }
 if ($poems.Count -gt 0) { Write-Host ("직접 넣은 시 파일과 고친 글 파일 " + $poems.Count + "개는 그대로 두었습니다.") -ForegroundColor Green }
