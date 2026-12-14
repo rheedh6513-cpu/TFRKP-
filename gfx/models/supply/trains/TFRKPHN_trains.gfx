@@ -65,4 +65,40 @@ objectTypes = {
 		}
 		scale = 0.5
 	}
+	pdxmesh = {
+		name = "tfrkphn_train_e8200_mesh"
+		file = "gfx/models/supply/trains/tfrkphn_train_e8200.mesh"
+		meshsettings = {
+			name = "tfrkphn_train_e8200_shape"
+			index = 0
+			texture_diffuse = "tfrkphn_train2_diffuse.dds"
+			texture_normal = "nonormal.dds"
+			texture_specular = "noproperties.dds"
+			shader = "PdxMeshTrain"
+		}
+		scale = 0.5
+	}
+	pdxmesh = {
+		name = "tfrkphn_train_loco_mix_mesh"
+		file = "gfx/models/supply/trains/tfrkphn_train_loco_mix.mesh"
+		animation = { id = "show_a" type = "tfrkphn_train_show_a" }
+		animation = { id = "show_b" type = "tfrkphn_train_show_b" }
+		meshsettings = {
+			name = "tfrkphn_train_loco_mix_shape"
+			index = 0
+			texture_diffuse = "tfrkphn_train_diffuse.dds"
+			texture_normal = "nonormal.dds"
+			texture_specular = "noproperties.dds"
+			shader = "PdxMeshTrain"
+		}
+		meshsettings = {
+			name = "tfrkphn_train_loco_mix_shape"
+			index = 1
+			texture_diffuse = "tfrkphn_train2_diffuse.dds"
+			texture_normal = "nonormal.dds"
+			texture_specular = "noproperties.dds"
+			shader = "PdxMeshTrain"
+		}
+		scale = 0.5
+	}
 }

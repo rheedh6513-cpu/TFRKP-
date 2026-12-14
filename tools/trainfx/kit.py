@@ -100,6 +100,7 @@ def render(meshes,atlas,out,W=1500,H=560,az=38,el=24,zoom=1.0,bg=(92,104,84)):
     ext=max(np.ptp(allP@r),np.ptp(allP@u)*W/H); sc=W*0.94/ext*zoom
     for m,off in meshes:
         P,U,N=m.arrays(); P=P+off
+        A=np.asarray(getattr(m,'atl',atlas).convert('RGB'),np.float32)
         X=(P-c)@r*sc+W/2; Y=H/2-(P-c)@u*sc; Z=(P-c)@f
         for i in range(0,len(P),3):
             n=N[i]
@@ -118,3 +119,34 @@ def render(meshes,atlas,out,W=1500,H=560,az=38,el=24,zoom=1.0,bg=(92,104,84)):
             col=A[vv,uu]*(0.55+0.5*max(0,float(np.dot(n,sun))))
             im=img[y0:y1+1,x0:x1+1]; im[ok]=col[ok]; sub[ok]=zz[ok]
     Image.fromarray(np.clip(img,0,255).astype(np.uint8)).save(out)
+
+def _prop(name,t,vals):
+    nb=name.encode(); out=b'!'+bytes([len(nb)])+nb+t.encode()+struct.pack('<I',len(vals))
+    if t=='i': out+=struct.pack('<%di'%len(vals),*vals)
+    elif t=='f': out+=struct.pack('<%df'%len(vals),*vals)
+    else:
+        for x in vals:
+            sb=x.encode()+b'\0'; out+=struct.pack('<I',len(sb))+sb
+    return out
+def write_mix_mesh(path,shape,parts,bones=('root','a','b')):
+    # parts: [(Mesh, diffuse 이름, 뼈 번호)]. 한 모양 안에 메시 여럿과 뼈대 하나. 뼈마다 통째로 붙여서 애니메이션으로 숨기거나 보인다.
+    b=b'@@b@'+_prop('pdxasset','i',[1,0])+b'[object\0'+b'[['+shape.encode()+b'\0'
+    for m,diff,bi in parts:
+        P,U,N=m.arrays(); n=len(P); ta=np.zeros((n,4),np.float32); ta[:,2]=1; ta[:,3]=1; ta[np.abs(N[:,2])>0.9]=[1,0,0,1]
+        b+=b'[[[mesh\0'+_prop('p','f',P.ravel().tolist())+_prop('n','f',N.ravel().tolist())+_prop('ta','f',ta.ravel().tolist())+_prop('u0','f',U.ravel().tolist())+_prop('tri','i',list(range(n)))
+        b+=b'[[[[aabb\0'+_prop('min','f',P.min(0).tolist())+_prop('max','f',P.max(0).tolist())
+        b+=b'[[[[material\0'+_prop('shader','s',['PdxMeshTrain'])+_prop('diff','s',[diff])+_prop('n','s',['nonormal.dds'])+_prop('spec','s',['noproperties.dds'])
+        b+=b'[[[[skin\0'+_prop('bones','i',[1])+_prop('ix','i',[v for _ in range(n) for v in (bi,-1,-1,-1)])+_prop('w','f',[v for _ in range(n) for v in (1.0,0.0,0.0,0.0)])
+    b+=b'[[[skeleton\0'
+    for i,name in enumerate(bones):
+        b+=b'[[[['+name.encode()+b'\0'+_prop('ix','i',[i])+(_prop('pa','i',[0]) if i else b'')+_prop('tx','f',[1,0,0,0,1,0,0,0,1,0,0,0])
+    b+=b'[locator\0'
+    open(path,'wb').write(b)
+def write_pose_anim(path,show,bones=('root','a','b')):
+    # 움직임 없는 자세 하나. show 뼈만 제자리에 두고 나머지는 아주 작게 줄여 땅 밑으로 내린다.
+    b=b'@@b@'+_prop('pdxasset','i',[1,0])+b'[info\0'+_prop('fps','f',[15.0])+_prop('sa','i',[25])+_prop('j','i',[len(bones)])
+    for name in bones:
+        hid=(name not in ('root',show))
+        b+=b'[['+name.encode()+b'\0'+_prop('sa','s',[''])+_prop('t','f',[0.0,-6.0 if hid else 0.0,0.0])+_prop('q','f',[0.0,0.0,0.0,1.0])+_prop('s','f',[0.001 if hid else 1.0])
+    b+=b'[samples\0'
+    open(path,'wb').write(b)

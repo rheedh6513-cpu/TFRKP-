@@ -1,4 +1,4 @@
-# [안내] TFRKPHN: 지도 위 기관차를 한국 디젤 기관차 모델로 바꾼다. 원본의 증기 기관차 애니메이션과 연기는 쓰지 않는다.
+# [안내] TFRKPHN: 지도 위 기관차. 7500호대 디젤과 8200호대 전기 기관차를 한 모델에 함께 넣고, 동작이 뽑힐 때 확률로 하나만 보이게 한다 (시험).
 animation = {
 	name = "european_train_locomotive_01_idle"
 	file = "european_train_locomotive_01_idle.anim"
@@ -9,11 +9,23 @@ animation = {
 	file = "european_train_locomotive_01_moving.anim"
 }
 
+animation = {
+	name = "tfrkphn_train_show_a"
+	file = "tfrkphn_train_show_a.anim"
+}
+
+animation = {
+	name = "tfrkphn_train_show_b"
+	file = "tfrkphn_train_show_b.anim"
+}
+
 entity = {
 	name = "european_train_locomotive_01_entity"
-	pdxmesh = "tfrkphn_train_diesel_mesh"
+	pdxmesh = "tfrkphn_train_loco_mix_mesh"
 
 	default_state = "idle"
-	state = { name = "idle" }
-	state = { name = "moving" }
+	state = { name = "idle"   animation = "show_a" animation_blend_time = 0.0 looping = yes chance = 1 }
+	state = { name = "idle"   animation = "show_b" animation_blend_time = 0.0 looping = yes chance = 1 }
+	state = { name = "moving" animation = "show_a" animation_blend_time = 0.0 looping = yes chance = 1 }
+	state = { name = "moving" animation = "show_b" animation_blend_time = 0.0 looping = yes chance = 1 }
 }
