@@ -33,6 +33,57 @@ sub(r,0.25,0.25,0.75,0.6,(72,74,78))
 rect(R['dark'],(34,36,40)); rect(R['grey'],(120,124,128)); rect(R['blue'],BL); rect(R['copper'],(150,96,60)); rect(R['lgrey'],(190,192,194))
 rect(R['skirt'],BL); sub(R['skirt'],0,0.8,1,1,(20,60,150)); rect(R['tank'],(84,86,90)); sub(R['tank'],0.1,0.2,0.45,0.8,(104,106,110)); sub(R['tank'],0.55,0.2,0.9,0.8,(104,106,110))
 
+# --- 벌크 시멘트 화차 (회색 원통 탱크, 위 통로와 난간, 해치 넷, 사다리)
+R.update(cem=(0,480,1024,700),cemend=(0,710,120,830),plat=(130,710,330,760),frame2=(340,710,700,740),yel=(710,710,770,760))
+CG=(150,152,156)
+r=R['cem']; rect(r,CG)
+import random; random.seed(7)
+for i in range(400):                                             # 때와 얼룩
+    x=r[0]+random.random()*1024; y=r[1]+random.random()*220; c=random.randint(132,166); d.rectangle([x,y,x+random.randint(6,40),y+random.randint(1,3)],fill=(c,c+2,c+6))
+for u in (0.04,0.15,0.27,0.39,0.5,0.61,0.73,0.85,0.96): sub(r,u-0.003,0,u+0.003,1,(118,120,124)); sub(r,u+0.003,0,u+0.005,1,(176,178,182))   # 둘레 이음 테
+sub(r,0,0.47,1,0.53,(132,134,138))                               # 바닥 쪽 그늘 (둘레의 맨 아래)
+for v0 in (0.18,0.78):                                           # 양 옆의 검은 표찰 (글자 대신 흰 줄)
+    sub(r,0.42,v0,0.58,v0+0.045,(24,24,26)); sub(r,0.435,v0+0.012,0.565,v0+0.032,(214,214,210))
+    for j in range(7): sub(r,0.44+j*0.018,v0+0.012,0.444+j*0.018,v0+0.032,(24,24,26))
+    sub(r,0.70,v0-0.01,0.76,v0+0.055,(24,24,26)); 
+    for j in range(3): sub(r,0.708,v0+j*0.018,0.752,v0+0.008+j*0.018,(200,200,196))
+    sub(r,0.10,v0,0.17,v0+0.04,(24,24,26)); sub(r,0.108,v0+0.01,0.162,v0+0.03,(214,214,210))
+rect(R['cemend'],CG); d.ellipse([R['cemend'][0]+20,R['cemend'][1]+20,R['cemend'][0]+100,R['cemend'][1]+100],outline=(120,122,126),width=3)
+r=R['plat']; rect(r,(124,126,130))
+for i in range(40): sub(r,i/40,0,i/40+0.008,1,(96,98,102))
+rect(R['frame2'],(110,112,116)); sub(R['frame2'],0,0,1,0.2,(140,142,146)); rect(R['yel'],(190,192,196))
+def cement():
+    m=Mesh(); m.atl=atl2; DK=R['dark']; G=R['grey']; LG=R['yel']; FR=R['frame2']; cy=0.335; rr_=0.165
+    # 탱크: 끝이 둥글게 오므라든 원통
+    m.cyl([(-1.42,0.05),(-1.39,0.105),(-1.34,0.145),(-1.27,rr_),(-0.09,rr_),(-0.02,0.145),(0.03,0.105),(0.06,0.05)],cy,R['cem'],n=16,capf=R['cemend'],capb=R['cemend'])
+    # 차대: 가운데 보, 양 끝 발판, 받침
+    m.box(-0.05,0.05,0.115,0.17,-1.48,0.10,FR,FR,FR)
+    for z0,z1 in ((-1.48,-1.30),(-0.08,0.10)): m.box(-0.17,0.17,0.135,0.165,z0,z1,FR,R['plat'],FR)
+    for z in (-1.20,-0.70,-0.16):
+        for x0,x1 in ((-0.16,-0.06),(0.06,0.16)): m.box(x0,x1,0.14,0.26,z-0.025,z+0.025,FR)
+    # 위 통로와 난간
+    m.box(-0.07,0.07,0.50,0.508,-1.30,-0.06,R['plat'],R['plat'],R['plat'])
+    for x in (-0.07,0.07):
+        m.box(x-0.004,x+0.004,0.565,0.572,-1.30,-0.06,LG)
+        for i in range(8):
+            z=-1.30+1.24*i/7; m.box(x-0.004,x+0.004,0.508,0.57,z-0.004,z+0.004,LG)
+    for z in (-1.30,-0.06): m.box(-0.07,0.07,0.565,0.572,z-0.004,z+0.004,LG)
+    # 해치 넷
+    for z in (-1.12,-0.82,-0.52,-0.22):
+        m.cyl([(0,0),(0,0)],0,R['cem']) if False else None
+        m.box(-0.035,0.035,0.50,0.535,z-0.035,z+0.035,G,G,G); m.box(-0.04,0.04,0.535,0.542,z-0.04,z+0.04,DK)
+    # 사다리 (한쪽 끝 양옆), 끝 발판 난간
+    for x in (-0.168,0.168):
+        for zz in (-1.235,-1.205): m.box(x-0.004,x+0.004,0.165,0.50,zz-0.004,zz+0.004,LG)
+        for j in range(8): y=0.19+j*0.04; m.box(x-0.004,x+0.004,y,y+0.006,-1.235,-1.205,LG)
+    for z0,z1 in ((-1.48,-1.31),(-0.07,0.10)):
+        for x in (-0.168,0.168):
+            m.box(x-0.004,x+0.004,0.25,0.257,z0,z1,LG); m.box(x-0.004,x+0.004,0.165,0.255,z0,z0+0.008,LG); m.box(x-0.004,x+0.004,0.165,0.255,z1-0.008,z1,LG)
+    # 하역 배관
+    m.box(-0.02,0.02,0.10,0.14,-0.78,-0.62,G); m.box(-0.012,0.012,0.12,0.18,-0.71,-0.69,G)
+    for z in (-1.17,-0.21): m.box(-0.155,0.155,0.0,0.115,z-0.21,z+0.21,R['bogie'],DK,DK)
+    m.box(-0.03,0.03,0.07,0.11,-1.52,-1.45,DK); m.box(-0.03,0.03,0.07,0.11,0.07,0.14,DK)
+    return m
 def e8200():
     m=Mesh(); m.atl=atl2; B=(.182,.13,.45,.50); DK=R['dark']; G=R['grey']; LG=R['lgrey']; CU=R['copper']
     # 양 끝이 비스듬히 깎인 상자 차체 (앞 유리는 지붕 텍스처 쪽에 그려져 있다)
@@ -59,7 +110,7 @@ def e8200():
         m.box(-0.11,-0.09,0.35,0.365,z-0.02,z+0.02,LG)
     for zb_,zf in ((-1.87,0.25),): m.box(-0.03,0.03,0.07,0.11,zb_-0.03,zb_+0.04,DK); m.box(-0.03,0.03,0.07,0.11,zf-0.04,zf+0.03,DK)
     return m
-E8=e8200()
+E8=e8200(); CEM=cement()
 if __name__=='__main__':
     from build import V,atl
     for m in V.values(): m.atl=atl
@@ -70,3 +121,10 @@ if __name__=='__main__':
     c=Image.new('RGB',(1200,sum(i.height for i in ims)+12),(20,20,20));y=0
     for i in ims: c.paste(i,(0,y)); y+=i.height+6
     c.save('/home/claude/out/기차_8200호대.png'); print(len(E8.P)//3)
+    render([(CEM,np.array([0,0,0.]))],atl2,'pv_t1.png',W=1300,H=480,az=62,el=14)
+    render([(CEM,np.array([0,0,0.]))],atl2,'pv_t2.png',W=1300,H=480,az=125,el=34)
+    render([(V['diesel'],np.array([0,0,0.])),(V['short'],np.array([0,0,-2.14])),(CEM,np.array([0,0,-2.94])),(CEM,np.array([0,0,-4.56])),(V['cargo'],np.array([0,0,-6.18]))],atl2,'pv_t3.png',az=62,el=22)
+    ims=[Image.open(x) for x in ('pv_t1.png','pv_t2.png')]+[Image.open('pv_t3.png').resize((1300,485))]
+    c=Image.new('RGB',(1300,sum(i.height for i in ims)+12),(20,20,20));y=0
+    for i in ims: c.paste(i,(0,y)); y+=i.height+6
+    c.save('/home/claude/out/기차_시멘트화차.png'); print(len(CEM.P)//3)

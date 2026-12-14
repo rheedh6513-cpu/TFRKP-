@@ -3,9 +3,10 @@
 # 원본과 같은 경로의 .asset 을 덮어써 엔티티가 새 모델을 가리키게 한다. 원본 .asset 의 animation 정의는 다른 나라 모델이 쓰므로 그대로 둔다.
 import sys,os,re,glob; sys.path.insert(0,'/home/claude/trainfx')
 from build import *
-from build2 import E8,atl2
+from build2 import E8,CEM,atl2
 VAN='/tmp/h4t/gfx/models/units/trains/'           # 원본 .asset (사용자가 보낸 사본)
 W='/home/claude/work/'; D=W+'gfx/models/units/trains/'; os.makedirs(D,exist_ok=True)
+for f in glob.glob(D+'tfrkphn_train_*.mesh'): os.remove(f)
 OLD=W+'gfx/models/supply/trains/'
 if os.path.isdir(OLD):
     for f in glob.glob(OLD+'*'): os.remove(f)
@@ -16,8 +17,8 @@ write_dds(D+'tfrkphn_train_diffuse.dds',atl); write_dds(D+'tfrkphn_train2_diffus
 S=8.0
 def fit(m,zf,zb,L): return scaled(m,S,L/(zf-zb),zf)
 M={'diesel':fit(V['diesel'],0.25,-1.87,13.0),'e8200':fit(E8,0.25,-1.87,13.0),'coach':fit(V['coach'],0.11,-1.49,11.2),'cargo':fit(V['cargo'],0.11,-1.49,11.2),
-   'cargo2':fit(V['cargo2'],0.11,-1.49,11.2),'tank':fit(V['tank'],0.11,-1.49,10.8),'short':fit(V['short'],0.11,-0.67,5.6)}
-TEX={'e8200':'tfrkphn_train2_diffuse.dds'}
+   'cargo2':fit(V['cargo2'],0.11,-1.49,11.2),'cement':fit(CEM,0.11,-1.49,10.8),'short':fit(V['short'],0.11,-0.67,5.6)}
+TEX={'e8200':'tfrkphn_train2_diffuse.dds','cement':'tfrkphn_train2_diffuse.dds'}
 def ms(shape,i,t): return '\t\tmeshsettings = {\n\t\t\tname = "%s"\n\t\t\tindex = %d\n\t\t\ttexture_diffuse = "%s"\n\t\t\ttexture_normal = "nonormal.dds"\n\t\t\ttexture_specular = "noproperties.dds"\n\t\t\tshader = "PdxMeshTrain"\n\t\t}\n'%(shape,i,t)
 g='# [안내] 지도 위 보급 열차 모델 (7500호대, 8200호대, 무궁화호 객차, 컨테이너 화차, 유조차). tools/trainfx/install.py 가 만든다.\nobjectTypes = {\n'
 for k,m in M.items():
@@ -35,7 +36,7 @@ def ent_mix(name):
     return 'entity = {\n\tname = "%s"\n\tpdxmesh = "tfrkphn_train_loco_mix_mesh"\n\tscale = 0.5\n\n\tdefault_state = "idle"\n%s}\n'%(name,st)
 MAP={'train_locomotive_equipment_1':('diesel',1),'train_locomotive_1_equipment_2':('diesel',1),'train_locomotive_2_equipment_2':('diesel',1),'train_locomotive_equipment_3':('diesel',1),
      'train_coal_equipment_1':('short',0),'train_coal_equipment_2':('short',0),'train_coal_equipment_3':('short',0),
-     'wagon_1':('coach',0),'wagon_2':('cargo',0),'flat_wagon':('cargo2',0),'tank_wagon':('tank',0),'tank_wagon_2':('tank',0)}
+     'wagon_1':('coach',0),'wagon_2':('cargo',0),'flat_wagon':('cargo2',0),'tank_wagon':('cement',0),'tank_wagon_2':('cement',0)}
 for base,(k,loco) in MAP.items():
     van=open(VAN+base+'.asset',encoding='utf-8',errors='ignore').read().replace('\r\n','\n'); head=van[:van.index('entity = {')]
     en=base+'_entity'

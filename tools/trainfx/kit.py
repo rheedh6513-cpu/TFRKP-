@@ -54,6 +54,19 @@ class Mesh:
             pl=p+[p[0]]
             for a,b in zip(pl,pl[1:]):
                 s.tri([(c[0],c[1],z),(a[0],a[1],z),(b[0],b[1],z)],[cuv(*c),cuv(*a),cuv(*b)],out)
+    def cyl(s,secs,cy,rect,n=14,capf=None,capb=None):
+        # z축을 따라 놓인 원통. secs: [(z,반지름)] 뒤->앞. 텍스처: u=z, v=둘레
+        x0,y0,x1,y1=rect; zmin,zmax=secs[0][0],secs[-1][0]
+        def pt(z,r,i): a=2*math.pi*i/n; return (r*math.sin(a),cy+r*math.cos(a),z)
+        def uv(z,i): return ((x0+(x1-x0)*(z-zmin)/(zmax-zmin))/AT,(y0+(y1-y0)*i/n)/AT)
+        for (za,ra),(zb,rb) in zip(secs,secs[1:]):
+            for i in range(n):
+                q=[pt(za,ra,i),pt(zb,rb,i),pt(zb,rb,i+1),pt(za,ra,i+1)]; mid=np.mean(q,0); out=np.array([mid[0],mid[1]-cy,(ra-rb)*0.5*np.sign(zb-za) if False else 0.0])
+                s.quad(q,(0,0,1,1),out,[uv(za,i),uv(zb,i),uv(zb,i+1),uv(za,i+1)])
+        for (z,r),rc,out in ((secs[0],capb,(0,0,-1)),(secs[-1],capf,(0,0,1))):
+            if rc is None: continue
+            cu=((rc[0]+rc[2])/2/AT,(rc[1]+rc[3])/2/AT)
+            for i in range(n): s.tri([(0,cy,z),pt(z,r,i),pt(z,r,i+1)],[cu,cu,cu],out)
     def arrays(s):
         return np.array(s.P,np.float32),np.array(s.U,np.float32),np.array(s.N,np.float32)
 
