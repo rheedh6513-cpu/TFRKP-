@@ -1,0 +1,15 @@
+# [안내] 우원식 루트: 국민의힘이 해산하고 헌정회복연대에 합류한다 (2026-12-14). 「전차에서 내려온 대통령」(TFRKPHN_woo_01) 마흔닷새 뒤.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7832
+	title = tfrkphn.7832.t
+	desc = tfrkphn.7832.d
+	picture = GFX_TFRKPHN_ph_7055
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7832.a
+		add_political_power = 30
+		add_stability = 0.02
+		set_country_flag = TFRKPHN_ppp_folded
+	}
+}
