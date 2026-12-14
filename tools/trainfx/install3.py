@@ -45,7 +45,7 @@ entity = {
 	pdxmesh = "tfrkphn_busan_port_mesh"
 	default_state = "idle"
 	state = { name = "idle" animation_blend_time = 0.3 looping = no }
-	scale = 0.08
+	scale = 0.065
 }
 entity = {
 	name = "building_landmark_tfrkphn_busan_port_destroyed"
@@ -56,7 +56,7 @@ entity = {
 	state = { name = "destroy" animation_blend_time = 0.0 looping = no
 		event = { time = 0 particle = "building_explode_effect" keep_particle = yes }
 '''+ev+'''	}
-	scale = 0.08
+	scale = 0.065
 }
 ''')
 wr('common/buildings/TFRKPHN_port_buildings.txt','''# [안내] 부산항 컨테이너 부두. 랜드마크와 같은 꼴이지만 자리는 dam_spawn 을 빌린다 (부산은 칸이 하나라 landmark_spawn 을 부산타워가 쓴다).
@@ -112,8 +112,8 @@ s=re.sub(r'type=\{\r\n\ttype="tfrkphn_busan_port_deco_entity".*?\r\n\}\r\n','',s
 # 지도 좌표: 원본 항구 모델은 땅 밑으로, 새 부두는 dam_spawn 자리에
 p=W+'map/buildings.txt'; s=open(p,encoding='utf-8',newline='').read()
 s=s.replace('1409;naval_base_spawn;4823.00;3.50;1236.00;1.11;7932','1409;naval_base_spawn;4823.00;9.50;1236.00;1.11;7932')   # 숨기기는 그만둠 (땅 밑에 있는 것이 어색하다는 사용자 판단 2026-12-14)
-s=s.replace('1409;dam_spawn;4823.00;9.50;1236.00;1.11;0\r\n','')
-row='1409;dam_spawn;4824.60;9.50;1234.80;1.11;0\r\n'; anchor='1409;landmark_spawn;4821.50;9.80;1236.50;0.00;0\r\n'   # 원본 항구와 겹치지 않게 남동쪽 바닷가로
+s=re.sub(r'1409;dam_spawn;[^\r\n]*\r\n','',s)
+row='1409;dam_spawn;4826.20;9.50;1234.10;1.11;0\r\n'; anchor='1409;landmark_spawn;4821.50;9.80;1236.50;0.00;0\r\n'   # 원본 항구와 겹치지 않게 남동쪽 바닷가로
 '1409;landmark_spawn;4821.50;9.80;1236.50;0.00;0\r\n'
 if row not in s: assert anchor in s; s=s.replace(anchor,anchor+row)
 open(p,'w',encoding='utf-8',newline='').write(s)
