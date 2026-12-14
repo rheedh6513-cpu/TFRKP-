@@ -15,7 +15,7 @@ if os.path.isdir(OLD):
     except OSError: pass
 write_dds(D+'tfrkphn_train_diffuse.dds',atl); write_dds(D+'tfrkphn_train2_diffuse.dds',atl2)
 S=8.0
-def fit(m,zf,zb,L): return scaled(m,S,L/(zf-zb),zf)
+def fit(m,zf,zb,L): return scaled(m,S,L/(zf-zb),zf,zback=zb)
 M={'diesel':fit(V['diesel'],0.25,-1.87,13.0),'e8200':fit(E8,0.25,-1.87,13.0),'coach':fit(V['coach'],0.11,-1.49,11.2),'cargo':fit(C40,0.11,-1.49,11.2),
    'cargo2':fit(C20,0.11,-1.49,11.2),'cement':fit(CEM,0.11,-1.49,10.8),'parcel':fit(PAR,0.11,-1.49,11.2),'short':fit(CSH,0.11,-0.71,5.9)}
 TEX={'e8200':'tfrkphn_train2_diffuse.dds','cement':'tfrkphn_train2_diffuse.dds','parcel':'tfrkphn_train2_diffuse.dds','cargo':'tfrkphn_train2_diffuse.dds','cargo2':'tfrkphn_train2_diffuse.dds','short':'tfrkphn_train2_diffuse.dds'}

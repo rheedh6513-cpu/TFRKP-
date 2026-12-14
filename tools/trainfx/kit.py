@@ -164,8 +164,9 @@ def write_pose_anim(path,show,bones=('root','a','b'),drop=-60.0):
     b+=b'[samples\0'
     open(path,'wb').write(b)
 
-def scaled(m,S,Sz,zfront,zoff=-0.1):
-    # 부대 열차 규격(앞이 z=0 근처, 뒤로 뻗음, 훨씬 큰 단위)으로 옮긴 사본
-    n=Mesh(); n.P=[np.array([p[0]*S,p[1]*S,(p[2]-zfront)*Sz+zoff]) for p in m.P]; n.U=list(m.U); n.N=list(m.N)
+def scaled(m,S,Sz,zfront,zoff=-0.1,zback=None):
+    # 부대 열차 규격으로 옮긴 사본. 이 규격은 원점이 차량 뒤쪽 끝이고 앞이 -z 다 (게임에서 확인: +z 를 앞으로 두면 거꾸로 달린다).
+    # 세로축으로 반 바퀴 돌려서 놓는다 (거울 뒤집기가 아니라 돌리기라 면 방향은 그대로다).
+    n=Mesh(); n.P=[np.array([-p[0]*S,p[1]*S,-(p[2]-zback)*Sz+zoff]) for p in m.P]; n.U=list(m.U); n.N=[np.array([-q[0],q[1],-q[2]]) for q in m.N]
     if hasattr(m,'atl'): n.atl=m.atl
     return n
