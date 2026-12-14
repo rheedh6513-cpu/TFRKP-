@@ -1,0 +1,19 @@
+# [안내] TFRKPHN: 지도 위 기관차를 한국 디젤 기관차 모델로 바꾼다. 원본의 증기 기관차 애니메이션과 연기는 쓰지 않는다.
+animation = {
+	name = "european_train_locomotive_01_idle"
+	file = "european_train_locomotive_01_idle.anim"
+}
+
+animation = {
+	name = "european_train_locomotive_01_moving"
+	file = "european_train_locomotive_01_moving.anim"
+}
+
+entity = {
+	name = "european_train_locomotive_01_entity"
+	pdxmesh = "tfrkphn_train_diesel_mesh"
+
+	default_state = "idle"
+	state = { name = "idle" }
+	state = { name = "moving" }
+}

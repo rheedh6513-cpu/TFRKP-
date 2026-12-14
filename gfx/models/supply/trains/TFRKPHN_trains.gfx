@@ -1,0 +1,68 @@
+# [안내] 지도 위 보급 열차 모델 (디젤 기관차, 무궁화호 객차, 컨테이너 화차, KTX). tools/trainfx/install.py 가 만든다.
+objectTypes = {
+	pdxmesh = {
+		name = "tfrkphn_train_diesel_mesh"
+		file = "gfx/models/supply/trains/tfrkphn_train_diesel.mesh"
+		meshsettings = {
+			name = "tfrkphn_train_diesel_shape"
+			index = 0
+			texture_diffuse = "tfrkphn_train_diffuse.dds"
+			texture_normal = "nonormal.dds"
+			texture_specular = "noproperties.dds"
+			shader = "PdxMeshTrain"
+		}
+		scale = 0.5
+	}
+	pdxmesh = {
+		name = "tfrkphn_train_coach_mesh"
+		file = "gfx/models/supply/trains/tfrkphn_train_coach.mesh"
+		meshsettings = {
+			name = "tfrkphn_train_coach_shape"
+			index = 0
+			texture_diffuse = "tfrkphn_train_diffuse.dds"
+			texture_normal = "nonormal.dds"
+			texture_specular = "noproperties.dds"
+			shader = "PdxMeshTrain"
+		}
+		scale = 0.5
+	}
+	pdxmesh = {
+		name = "tfrkphn_train_cargo_mesh"
+		file = "gfx/models/supply/trains/tfrkphn_train_cargo.mesh"
+		meshsettings = {
+			name = "tfrkphn_train_cargo_shape"
+			index = 0
+			texture_diffuse = "tfrkphn_train_diffuse.dds"
+			texture_normal = "nonormal.dds"
+			texture_specular = "noproperties.dds"
+			shader = "PdxMeshTrain"
+		}
+		scale = 0.5
+	}
+	pdxmesh = {
+		name = "tfrkphn_train_ktx_power_mesh"
+		file = "gfx/models/supply/trains/tfrkphn_train_ktx_power.mesh"
+		meshsettings = {
+			name = "tfrkphn_train_ktx_power_shape"
+			index = 0
+			texture_diffuse = "tfrkphn_train_diffuse.dds"
+			texture_normal = "nonormal.dds"
+			texture_specular = "noproperties.dds"
+			shader = "PdxMeshTrain"
+		}
+		scale = 0.5
+	}
+	pdxmesh = {
+		name = "tfrkphn_train_ktx_car_mesh"
+		file = "gfx/models/supply/trains/tfrkphn_train_ktx_car.mesh"
+		meshsettings = {
+			name = "tfrkphn_train_ktx_car_shape"
+			index = 0
+			texture_diffuse = "tfrkphn_train_diffuse.dds"
+			texture_normal = "nonormal.dds"
+			texture_specular = "noproperties.dds"
+			shader = "PdxMeshTrain"
+		}
+		scale = 0.5
+	}
+}

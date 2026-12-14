@@ -1,0 +1,120 @@
+import numpy as np, math, struct
+from PIL import Image, ImageDraw
+AT=1024
+class Mesh:
+    def __init__(s): s.P=[];s.U=[];s.N=[]
+    def tri(s,p,uv,out):
+        p=[np.array(q,float) for q in p]; n=np.cross(p[1]-p[0],p[2]-p[0])
+        if np.dot(n,out)<0: p=[p[0],p[2],p[1]]; uv=[uv[0],uv[2],uv[1]]; n=-n
+        n=n/(np.linalg.norm(n)+1e-12)
+        for q,t in zip(p,uv): s.P.append(q); s.U.append(t); s.N.append(n)
+    def quad(s,p,rect,out,uv=None):
+        # p: bl,br,tr,tl ; rect pixels (x0,y0,x1,y1)
+        x0,y0,x1,y1=[v/AT for v in rect]
+        uv=uv or [(x0,y1),(x1,y1),(x1,y0),(x0,y0)]
+        s.tri([p[0],p[1],p[2]],[uv[0],uv[1],uv[2]],out); s.tri([p[0],p[2],p[3]],[uv[0],uv[2],uv[3]],out)
+    def box(s,x0,x1,y0,y1,z0,z1,side,top=None,end=None,bottom=None,front=None):
+        top=top or side; end=end or side; bottom=bottom or end; front=front or end
+        s.quad([(x1,y0,z0),(x1,y0,z1),(x1,y1,z1),(x1,y1,z0)],side,(1,0,0))
+        s.quad([(x0,y0,z0),(x0,y0,z1),(x0,y1,z1),(x0,y1,z0)],side,(-1,0,0))
+        s.quad([(x0,y1,z0),(x0,y1,z1),(x1,y1,z1),(x1,y1,z0)],top,(0,1,0))
+        s.quad([(x0,y0,z0),(x0,y0,z1),(x1,y0,z1),(x1,y0,z0)],bottom,(0,-1,0))
+        s.quad([(x0,y0,z1),(x1,y0,z1),(x1,y1,z1),(x0,y1,z1)],front,(0,0,1))
+        s.quad([(x0,y0,z0),(x1,y0,z0),(x1,y1,z0),(x0,y1,z0)],end,(0,0,-1))
+    def loft(s,secs,side,roof,dark,zr,capf=None,capb=None,arc=5):
+        # secs: list of (z,w,y0,ys,yt) back->front ; side u maps z over zr=(zmin,zmax), v maps y over (ylo,yhi)
+        zmin,zmax,ylo,yhi=zr
+        def prof(w,y0,ys,yt):
+            pts=[(-w,y0),(-w,ys)]
+            for i in range(1,arc):
+                a=math.pi*i/arc; pts.append((-w*math.cos(a)*0.98 if False else -w*math.cos(a), ys+(yt-ys)*math.sin(a)))
+            pts+= [(w,ys),(w,y0)]; return pts
+        def suv(y,z):
+            x0,y0,x1,y1=side; return ((x0+(x1-x0)*(z-zmin)/(zmax-zmin))/AT,(y1-(y1-y0)*(y-ylo)/(yhi-ylo))/AT)
+        def ruv(k,n,z):
+            x0,y0,x1,y1=roof; return ((x0+(x1-x0)*(z-zmin)/(zmax-zmin))/AT,(y0+(y1-y0)*k/n)/AT)
+        PR=[(z,prof(w,a,b,c)) for z,w,a,b,c in secs]
+        for (za,pa),(zb,pb) in zip(PR,PR[1:]):
+            n=len(pa)
+            for k in range(n-1):
+                q=[(pa[k][0],pa[k][1],za),(pb[k][0],pb[k][1],zb),(pb[k+1][0],pb[k+1][1],zb),(pa[k+1][0],pa[k+1][1],za)]
+                mid=np.mean([q[0],q[2]],0); out=np.array([mid[0],mid[1]-0.25,0.0])
+                if k==0 or k==n-2:
+                    uv=[suv(q[0][1],za),suv(q[1][1],zb),suv(q[2][1],zb),suv(q[3][1],za)]; out=np.array([np.sign(mid[0]),0,0])
+                else:
+                    uv=[ruv(k-1,n-3,za),ruv(k-1,n-3,zb),ruv(k,n-3,zb),ruv(k,n-3,za)]
+                s.quad(q,None or (0,0,1,1),out,uv)
+            # bottom
+            s.quad([(pa[0][0],pa[0][1],za),(pb[0][0],pb[0][1],zb),(pb[-1][0],pb[-1][1],zb),(pa[-1][0],pa[-1][1],za)],dark,(0,-1,0))
+        for (z,p),rect,out in ((PR[0],capb,(0,0,-1)),(PR[-1],capf,(0,0,1))):
+            if rect is None: continue
+            xs=[a for a,b in p]; ys=[b for a,b in p]; x0,y0,x1,y1=rect
+            def cuv(a,b): return ((x0+(x1-x0)*(a-min(xs))/(max(xs)-min(xs)+1e-9))/AT,(y1-(y1-y0)*(b-min(ys))/(max(ys)-min(ys)+1e-9))/AT)
+            c=(0,(min(ys)+max(ys))/2)
+            pl=p+[p[0]]
+            for a,b in zip(pl,pl[1:]):
+                s.tri([(c[0],c[1],z),(a[0],a[1],z),(b[0],b[1],z)],[cuv(*c),cuv(*a),cuv(*b)],out)
+    def arrays(s):
+        return np.array(s.P,np.float32),np.array(s.U,np.float32),np.array(s.N,np.float32)
+
+def write_mesh(path,shape,m,diff):
+    P,U,N=m.arrays(); n=len(P)
+    ta=np.zeros((n,4),np.float32); ta[:,2]=1; ta[:,3]=1
+    side=np.abs(N[:,2])>0.9; ta[side]=[1,0,0,1]
+    def prop(name,t,vals):
+        nb=name.encode(); out=b'!'+bytes([len(nb)])+nb+t.encode()+struct.pack('<I',len(vals))
+        if t=='i': out+=struct.pack('<%di'%len(vals),*vals)
+        elif t=='f': out+=struct.pack('<%df'%len(vals),*vals)
+        else:
+            for x in vals:
+                sb=x.encode()+b'\0'; out+=struct.pack('<I',len(sb))+sb
+        return out
+    b=b'@@b@'+prop('pdxasset','i',[1,0])+b'[object\0'+b'[['+shape.encode()+b'\0'+b'[[[mesh\0'
+    b+=prop('p','f',P.ravel().tolist())+prop('n','f',N.ravel().tolist())+prop('ta','f',ta.ravel().tolist())+prop('u0','f',U.ravel().tolist())+prop('tri','i',list(range(n)))
+    mn,mx=P.min(0),P.max(0)
+    b+=b'[[[[aabb\0'+prop('min','f',mn.tolist())+prop('max','f',mx.tolist())
+    b+=b'[[[[material\0'+prop('shader','s',['PdxMeshTrain'])+prop('diff','s',[diff])+prop('n','s',['nonormal.dds'])+prop('spec','s',['noproperties.dds'])
+    b+=b'[locator\0'
+    open(path,'wb').write(b); return n//3
+
+def write_dds(path,img):
+    img=img.convert('RGBA'); w,h=img.size; mips=[]
+    im=img
+    while True:
+        a=np.asarray(im)[:,:,[2,1,0,3]]; mips.append(a.tobytes())
+        if im.size==(1,1): break
+        im=im.resize((max(1,im.size[0]//2),max(1,im.size[1]//2)),Image.LANCZOS)
+    hdr=struct.pack('<4s7I44x',b'DDS ',124,0x1|0x2|0x4|0x8|0x1000|0x20000,h,w,w*4,0,len(mips))
+    hdr+=struct.pack('<2I4s5I',32,0x41,b'\0\0\0\0',32,0xff0000,0xff00,0xff,0xff000000)
+    hdr+=struct.pack('<5I',0x1000|0x400000|0x8,0,0,0,0)
+    assert len(hdr)==128
+    open(path,'wb').write(hdr+b''.join(mips))
+
+def render(meshes,atlas,out,W=1500,H=560,az=38,el=24,zoom=1.0,bg=(92,104,84)):
+    A=np.asarray(atlas.convert('RGB'),np.float32)
+    img=np.zeros((H,W,3),np.float32)+np.array(bg,np.float32); zb=np.full((H,W),1e9)
+    a=math.radians(az); e=math.radians(el)
+    f=-np.array([math.cos(e)*math.sin(a),math.sin(e),math.cos(e)*math.cos(a)]); r=np.cross([0,1,0],f); r/=np.linalg.norm(r); u=np.cross(f,r)
+    sun=np.array([0.45,0.75,0.5]); sun/=np.linalg.norm(sun)
+    allP=np.concatenate([m.arrays()[0]+off for m,off in meshes]); c=(allP.min(0)+allP.max(0))/2
+    ext=max(np.ptp(allP@r),np.ptp(allP@u)*W/H); sc=W*0.94/ext*zoom
+    for m,off in meshes:
+        P,U,N=m.arrays(); P=P+off
+        X=(P-c)@r*sc+W/2; Y=H/2-(P-c)@u*sc; Z=(P-c)@f
+        for i in range(0,len(P),3):
+            n=N[i]
+            if np.dot(n,f)>0.05: continue
+            x,y,z=X[i:i+3],Y[i:i+3],Z[i:i+3]
+            x0,x1=int(max(0,math.floor(x.min()))),int(min(W-1,math.ceil(x.max()))); y0,y1=int(max(0,math.floor(y.min()))),int(min(H-1,math.ceil(y.max())))
+            if x1<x0 or y1<y0: continue
+            gx,gy=np.meshgrid(np.arange(x0,x1+1)+0.5,np.arange(y0,y1+1)+0.5)
+            d=(y[1]-y[2])*(x[0]-x[2])+(x[2]-x[1])*(y[0]-y[2])
+            if abs(d)<1e-9: continue
+            w0=((y[1]-y[2])*(gx-x[2])+(x[2]-x[1])*(gy-y[2]))/d; w1=((y[2]-y[0])*(gx-x[2])+(x[0]-x[2])*(gy-y[2]))/d; w2=1-w0-w1
+            ok=(w0>=-1e-4)&(w1>=-1e-4)&(w2>=-1e-4)
+            zz=w0*z[0]+w1*z[1]+w2*z[2]; sub=zb[y0:y1+1,x0:x1+1]; ok&=zz<sub
+            if not ok.any(): continue
+            uu=np.clip((w0*U[i,0]+w1*U[i+1,0]+w2*U[i+2,0])*AT,0,AT-1).astype(int); vv=np.clip((w0*U[i,1]+w1*U[i+1,1]+w2*U[i+2,1])*AT,0,AT-1).astype(int)
+            col=A[vv,uu]*(0.55+0.5*max(0,float(np.dot(n,sun))))
+            im=img[y0:y1+1,x0:x1+1]; im[ok]=col[ok]; sub[ok]=zz[ok]
+    Image.fromarray(np.clip(img,0,255).astype(np.uint8)).save(out)
