@@ -1,0 +1,15 @@
+# [안내] 지도 장식물 모델 (부산항 컨테이너 부두). tools/trainfx/install3.py 가 만든다.
+objectTypes = {
+	pdxmesh = {
+		name = "tfrkphn_busan_port_mesh"
+		file = "gfx/models/buildings/landmarks/TFRKPHN/tfrkphn_busan_port.mesh"
+		meshsettings = {
+			name = "tfrkphn_busan_portShape"
+			index = 0
+			texture_diffuse = "tfrkphn_port_diffuse.dds"
+			texture_normal = "tfrkphn_port_normal.dds"
+			texture_specular = "tfrkphn_port_specular.dds"
+			shader = "PdxMeshAdvancedSnow"
+		}
+	}
+}
