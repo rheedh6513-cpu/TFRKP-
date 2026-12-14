@@ -13,3 +13,28 @@ country_event = {
 		set_country_flag = TFRKPHN_ppp_folded
 	}
 }
+# [안내] 조원진 줄기: 민주당 해산 뒤 국민의힘이 제1야당이 된다. 「앞에 섰던 사람들」(7132) 스무 날 뒤.
+country_event = {
+	id = tfrkphn.7833
+	title = tfrkphn.7833.t
+	desc = tfrkphn.7833.d
+	picture = GFX_report_event_kor_party1
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7833.a
+		add_political_power = -15
+		set_country_flag = TFRKPHN_ppp_first_opp
+	}
+}
+# [안내] 심상정 루트: 국민의힘 비상대책위원회의 첫 당론. 취임(TFRKPHN_sim_01) 사흘 뒤.
+country_event = {
+	id = tfrkphn.7834
+	title = tfrkphn.7834.t
+	desc = tfrkphn.7834.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7834.a
+		set_country_flag = TFRKPHN_ppp_sim_opp
+	}
+}
