@@ -13,13 +13,16 @@ if os.path.isdir(OLD):
     os.rmdir(OLD)
     try: os.rmdir(W+'gfx/models/supply')
     except OSError: pass
-write_dds(D+'tfrkphn_train_diffuse.dds',atl); write_dds(D+'tfrkphn_train2_diffuse.dds',atl2)
+WA={}
+for nm,im in (('tfrkphn_train',atl),('tfrkphn_train2',atl2)):
+    dif,nrm,spc=weather(im,seed=3 if nm.endswith('n') else 5); WA[nm]=dif
+    write_dds(D+nm+'_diffuse.dds',dif); write_dds(D+nm+'_normal.dds',nrm); write_dds(D+nm+'_specular.dds',spc)
 S=8.0
 def fit(m,zf,zb,L): return scaled(m,S,L/(zf-zb),zf,zback=zb)
 M={'diesel':fit(V['diesel'],0.25,-1.87,13.0),'e8200':fit(E8,0.25,-1.87,13.0),'coach':fit(V['coach'],0.11,-1.49,11.2),'cargo':fit(C40,0.11,-1.49,11.2),
    'cargo2':fit(C20,0.11,-1.49,11.2),'cement':fit(CEM,0.11,-1.49,10.8),'parcel':fit(PAR,0.11,-1.49,11.2),'short':fit(CSH,0.11,-0.71,5.9)}
 TEX={'e8200':'tfrkphn_train2_diffuse.dds','cement':'tfrkphn_train2_diffuse.dds','parcel':'tfrkphn_train2_diffuse.dds','cargo':'tfrkphn_train2_diffuse.dds','cargo2':'tfrkphn_train2_diffuse.dds','short':'tfrkphn_train2_diffuse.dds'}
-def ms(shape,i,t): return '\t\tmeshsettings = {\n\t\t\tname = "%s"\n\t\t\tindex = %d\n\t\t\ttexture_diffuse = "%s"\n\t\t\ttexture_normal = "nonormal.dds"\n\t\t\ttexture_specular = "noproperties.dds"\n\t\t\tshader = "PdxMeshTrain"\n\t\t}\n'%(shape,i,t)
+def ms(shape,i,t): return '\t\tmeshsettings = {\n\t\t\tname = "%s"\n\t\t\tindex = %d\n\t\t\ttexture_diffuse = "%s"\n\t\t\ttexture_normal = "%s"\n\t\t\ttexture_specular = "%s"\n\t\t\tshader = "PdxMeshTrain"\n\t\t}\n'%(shape,i,t,t.replace('_diffuse','_normal'),t.replace('_diffuse','_specular'))
 g='# [안내] 지도 위 보급 열차 모델 (7500호대, 8200호대, 무궁화호 객차, 컨테이너 화차, 유조차). tools/trainfx/install.py 가 만든다.\nobjectTypes = {\n'
 for k,m in M.items():
     n='tfrkphn_train_'+k; t=TEX.get(k,'tfrkphn_train_diffuse.dds'); print(n,write_mesh(D+n+'.mesh',n+'_shape',m,t))
@@ -45,3 +48,15 @@ for base,(k,loco) in MAP.items():
     if base=='train_locomotive_1_equipment_2':   # 한국 전용 애니메이션 정의는 한 파일에만
         txt='animation = {\n\tname = "tfrkphn_train_show_a"\n\tfile = "tfrkphn_train_show_a.anim"\n}\n\nanimation = {\n\tname = "tfrkphn_train_show_b"\n\tfile = "tfrkphn_train_show_b.anim"\n}\n\n'+txt
     open(D+base+'.asset','w',encoding='utf-8',newline='\r\n').write(txt)
+
+# 미리보기 (때 입힌 텍스처로)
+for m in list(V.values()): m.atl=WA['tfrkphn_train']
+for m in (E8,CEM,PAR,C40,C20,CSH): m.atl=WA['tfrkphn_train2']
+o=np.array([0,0,0.])
+render([(V['diesel'],o),(CSH,np.array([0,0,-2.14])),(V['coach'],np.array([0,0,-2.94])),(C40,np.array([0,0,-4.56])),(CEM,np.array([0,0,-6.18])),(PAR,np.array([0,0,-7.80])),(C20,np.array([0,0,-9.42]))],WA['tfrkphn_train'],'pv_w1.png',W=1500,H=520,az=62,el=22,bg=(60,66,52))
+render([(V['diesel'],o)],WA['tfrkphn_train'],'pv_w2.png',W=1500,H=560,az=38,el=16,bg=(60,66,52))
+render([(E8,o),(V['coach'],np.array([0,0,-2.14]))],WA['tfrkphn_train'],'pv_w3.png',W=1500,H=560,az=50,el=18,bg=(60,66,52))
+ims=[Image.open(x) for x in ('pv_w2.png','pv_w3.png','pv_w1.png')]
+c=Image.new('RGB',(1500,sum(i.height for i in ims)+12),(20,20,20));y=0
+for i in ims: c.paste(i,(0,y)); y+=i.height+6
+c.save('/home/claude/out/기차_원본질감.png')

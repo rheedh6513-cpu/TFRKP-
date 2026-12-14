@@ -170,3 +170,26 @@ def scaled(m,S,Sz,zfront,zoff=-0.1,zback=None):
     n=Mesh(); n.P=[np.array([-p[0]*S,p[1]*S,-(p[2]-zback)*Sz+zoff]) for p in m.P]; n.U=list(m.U); n.N=[np.array([-q[0],q[1],-q[2]]) for q in m.N]
     if hasattr(m,'atl'): n.atl=m.atl
     return n
+
+def weather(img,seed=3):
+    # 원본 게임 열차 텍스처의 결에 맞춘다: 채도와 밝기를 낮추고, 면 경계에 어두운 홈과 밝은 닳은 모서리, 얼룩과 흘러내린 때, 고운 알갱이.
+    import cv2
+    rng=np.random.default_rng(seed); a=np.asarray(img.convert('RGB')).astype(np.float32)/255.0; h,w=a.shape[:2]
+    g=a.mean(2,keepdims=True); a=g+(a-g)*0.72; a*=0.80; a=a*np.array([1.02,1.0,0.96],np.float32)          # 채도, 밝기, 살짝 따뜻하게
+    lum=cv2.GaussianBlur(a.mean(2),(0,0),0.8)
+    gx=cv2.Sobel(lum,cv2.CV_32F,1,0,ksize=3); gy=cv2.Sobel(lum,cv2.CV_32F,0,1,ksize=3); edge=np.clip(np.sqrt(gx*gx+gy*gy)*3.0,0,1)
+    groove=cv2.GaussianBlur(edge,(0,0),1.0); wear=np.clip(cv2.GaussianBlur(edge,(0,0),2.2)-groove*0.7,0,1)
+    def noise(scale,amp):
+        n=rng.random((max(2,h//scale),max(2,w//scale))).astype(np.float32); return (cv2.resize(n,(w,h),interpolation=cv2.INTER_CUBIC)-0.5)*amp
+    blot=noise(64,0.16)+noise(24,0.10)+noise(8,0.06)
+    streak=cv2.GaussianBlur(cv2.resize(rng.random((1,w//3)).astype(np.float32),(w,h),interpolation=cv2.INTER_LINEAR),(0,0),sigmaX=1.5,sigmaY=14)-0.5
+    grain=(rng.random((h,w)).astype(np.float32)-0.5)*0.05
+    shade=1.0+blot+streak*0.10+grain-groove*0.35+wear*0.22
+    out=np.clip(a*shade[:,:,None]+wear[:,:,None]*0.03,0,1); out=cv2.GaussianBlur(out,(0,0),0.45)
+    # 법선 맵: 밝기와 홈을 높이로 삼는다. 원본 꼴(R=G=x, B=0, A=y)
+    hgt=cv2.GaussianBlur(lum*0.35-groove*0.9+blot*0.3,(0,0),0.9); nx=-cv2.Sobel(hgt,cv2.CV_32F,1,0,ksize=3)*1.6; ny=-cv2.Sobel(hgt,cv2.CV_32F,0,1,ksize=3)*1.6
+    nx=np.clip(nx,-1,1); ny=np.clip(ny,-1,1); X=(nx*127+128).astype(np.uint8); Y=(ny*127+128).astype(np.uint8)
+    nrm=Image.fromarray(np.dstack([X,X,np.zeros_like(X),Y]),'RGBA')
+    # 속성 맵: 원본 기관차 값 언저리의 무광 금속. 어두운 유리는 조금 더 반들거리게
+    glass=(lum<0.16).astype(np.float32); spec=np.dstack([np.zeros((h,w)),np.full((h,w),128.0),16+glass*70,54+glass*90+wear*40]).clip(0,255).astype(np.uint8)
+    return Image.fromarray((out*255).astype(np.uint8),'RGB'),nrm,Image.fromarray(spec,'RGBA')
