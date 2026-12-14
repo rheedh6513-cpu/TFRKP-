@@ -158,6 +158,68 @@ def parcel():
             x=sx*0.158; m.box(min(x,x+sx*0.006),max(x,x+sx*0.006),0.045,0.075,zc-0.17,zc+0.17,G)
             for dz in (-0.03,0.03): m.box(min(x,x+sx*0.008),max(x,x+sx*0.008),0.075,0.105,zc+dz-0.012,zc+dz+0.012,LG)
     return m
+# --- 컨테이너 화차 (뼈대형 평판 화차 + 컨테이너). 회사 이름은 넣지 않는다.
+CCOL=dict(blue=(36,84,170),red=(190,58,40),white=(222,222,214),orange=(226,120,40),green=(40,128,84),grey=(120,126,134))
+for i,(cn,col) in enumerate(CCOL.items()):
+    x0=430+(i%2)*297; y0=232+(i//2)*54; R['ct_'+cn]=(x0,y0,x0+250,y0+50); R['cp_'+cn]=(x0+254,y0,x0+270,y0+50); R['cd_'+cn]=(x0+274,y0,x0+290,y0+50)
+    dk=tuple(int(c*0.74) for c in col); lt=tuple(min(255,int(c*1.14)) for c in col)
+    r=R['ct_'+cn]; rect(r,col)
+    for j in range(42): sub(r,j/42,0.06,j/42+0.010,0.94,dk); sub(r,j/42+0.010,0.06,j/42+0.014,0.94,lt)
+    sub(r,0,0,1,0.06,lt); sub(r,0,0.94,1,1,dk)
+    rect(R['cp_'+cn],col); rect(R['cd_'+cn],dk)
+R.update(sill=(0,1002,400,1022),hole=(410,1002,700,1022))
+r=R['sill']; rect(r,(58,60,64)); sub(r,0,0,1,0.15,(84,86,90))
+r=R['hole']; rect(r,(58,60,64))
+for j in range(9): d.ellipse([r[0]+12+j*31,r[1]+4,r[0]+28+j*31,r[1]+16],fill=(22,22,24))
+def container(m,z0,z1,cn):
+    T=R['ct_'+cn]; P=R['cp_'+cn]; D=R['cd_'+cn]; LG=R['lgrey']; x=0.165; y0,y1=0.175,0.515
+    m.box(-x,x,y0,y1,z0,z1,T,T,P)
+    for sx in (-1,1):                                            # 네 모서리 기둥과 위아래 틀
+        for z in (z0,z1-0.012): m.box(min(sx*x,sx*(x+0.004)),max(sx*x,sx*(x+0.004)),y0,y1,z,z+0.012,D)
+        m.box(min(sx*x,sx*(x+0.003)),max(sx*x,sx*(x+0.003)),y0,y0+0.012,z0,z1,D); m.box(min(sx*x,sx*(x+0.003)),max(sx*x,sx*(x+0.003)),y1-0.012,y1,z0,z1,D)
+    for z in (z0-0.002,z1-0.012):                                # 모서리 쇠 (위 네 귀)
+        for xx in (-x-0.002,x-0.014): m.box(xx,xx+0.016,y1-0.004,y1+0.006,z,z+0.014,R['dark'])
+    # 뒤쪽 끝의 문: 가운데 이음, 잠금 봉 넷, 손잡이
+    zd=z0-0.004
+    m.box(-0.003,0.003,y0+0.01,y1-0.01,zd,z0,D)
+    for xx in (-0.115,-0.045,0.045,0.115):
+        m.box(xx-0.004,xx+0.004,y0+0.005,y1-0.005,zd-0.002,z0,LG); m.box(xx-0.012,xx+0.012,y0+0.12,y0+0.132,zd-0.004,z0,LG)
+    for yy in (y0+0.06,y0+0.17,y0+0.28):
+        for xx in (-x+0.004,x-0.012): m.box(xx,xx+0.008,yy,yy+0.02,zd,z0,D)    # 경첩
+def flatcar(m,z0=-1.48,z1=0.10):
+    DK=R['dark']; S=R['sill']; H=R['hole']; G=R['grey']; LG=R['lgrey']
+    m.box(-0.045,0.045,0.105,0.17,z0,z1,S,S,S)                                  # 가운데 보
+    for sx in (-1,1):
+        x=sx*0.165; m.box(min(x,x-sx*0.02),max(x,x-sx*0.02),0.125,0.17,z0+0.02,z1-0.02,H,S,S)   # 구멍 뚫린 옆 보
+    n=9
+    for i in range(n):
+        z=z0+0.06+(z1-z0-0.12)*i/(n-1); m.box(-0.165,0.165,0.14,0.165,z-0.012,z+0.012,S)        # 가로 보
+    for z in (z0+0.02,z1-0.06): m.box(-0.17,0.17,0.15,0.172,z,z+0.04,S,R['plat'],S)            # 끝 보
+    for z in (z0+0.185,(z0+z1)/2-0.02,(z0+z1)/2+0.02,z1-0.185):                                 # 컨테이너 고정 받침
+        for xx in (-0.168,0.148): m.box(xx,xx+0.02,0.17,0.178,z-0.012,z+0.012,LG)
+    # 한쪽 끝: 제동 핸들과 난간, 발판
+    m.box(0.13,0.136,0.172,0.30,z0+0.03,z0+0.036,LG); m.box(0.105,0.16,0.27,0.325,z0+0.024,z0+0.030,G)
+    for xx in (-0.17,0.164): m.box(xx,xx+0.006,0.172,0.26,z0+0.022,z0+0.028,LG)
+    m.box(-0.17,0.17,0.255,0.261,z0+0.022,z0+0.028,LG)
+    for sx in (-1,1):
+        for z in (z0+0.02,z1-0.07): m.box(min(sx*0.17,sx*0.19),max(sx*0.17,sx*0.19),0.07,0.082,z,z+0.05,G)
+    m.box(-0.008,0.008,0.085,0.10,z0+0.3,z1-0.3,G)                                               # 제동 배관
+    return m
+def bogie_d(m,zc,ln=0.42):
+    DK=R['dark']; G=R['grey']; LG=R['lgrey']
+    m.box(-0.155,0.155,0.0,0.115,zc-ln/2,zc+ln/2,R['bogie'],DK,DK)
+    for sx in (-1,1):
+        x=sx*0.158; m.box(min(x,x+sx*0.006),max(x,x+sx*0.006),0.045,0.075,zc-ln/2+0.03,zc+ln/2-0.03,G)
+        for dz in (-0.03,0.03): m.box(min(x,x+sx*0.008),max(x,x+sx*0.008),0.075,0.105,zc+dz-0.012,zc+dz+0.012,LG)
+def cwagon(load):
+    # load: [(z0,z1,색)]
+    m=Mesh(); m.atl=atl2; flatcar(m)
+    for z0,z1,cn in load: container(m,z0,z1,cn)
+    bogie_d(m,-1.19); bogie_d(m,-0.19)
+    m.box(-0.03,0.03,0.07,0.11,-1.52,-1.45,R['dark']); m.box(-0.03,0.03,0.07,0.11,0.07,0.14,R['dark']); return m
+def cshort(cn):
+    m=Mesh(); m.atl=atl2; flatcar(m,-0.70,0.10); container(m,-0.61,0.01,cn); bogie_d(m,-0.52,0.26); bogie_d(m,-0.08,0.26)
+    m.box(-0.03,0.03,0.07,0.11,-0.74,-0.67,R['dark']); m.box(-0.03,0.03,0.07,0.11,0.07,0.14,R['dark']); return m
 def e8200():
     m=Mesh(); m.atl=atl2; B=(.182,.13,.45,.50); DK=R['dark']; G=R['grey']; LG=R['lgrey']; CU=R['copper']
     # 양 끝이 비스듬히 깎인 상자 차체 (앞 유리는 지붕 텍스처 쪽에 그려져 있다)
@@ -185,6 +247,7 @@ def e8200():
     for zb_,zf in ((-1.87,0.25),): m.box(-0.03,0.03,0.07,0.11,zb_-0.03,zb_+0.04,DK); m.box(-0.03,0.03,0.07,0.11,zf-0.04,zf+0.03,DK)
     return m
 E8=e8200(); CEM=cement(); PAR=parcel()
+C40=cwagon([(-1.30,-0.08,'red')]); C20=cwagon([(-1.30,-0.71,'blue'),(-0.67,-0.08,'white')]); C20B=cwagon([(-1.30,-0.71,'orange'),(-0.67,-0.08,'grey')]); CSH=cshort('green')
 if __name__=='__main__':
     from build import V,atl
     for m in V.values(): m.atl=atl
@@ -209,3 +272,10 @@ if __name__=='__main__':
     c=Image.new('RGB',(1300,sum(i.height for i in ims)+12),(20,20,20));y=0
     for i in ims: c.paste(i,(0,y)); y+=i.height+6
     c.save('/home/claude/out/기차_소화물차.png'); print(len(PAR.P)//3)
+    render([(C20,np.array([0,0,0.]))],atl2,'pv_k1.png',W=1300,H=470,az=62,el=14)
+    render([(C40,np.array([0,0,0.]))],atl2,'pv_k2.png',W=1300,H=470,az=128,el=30)
+    render([(V['diesel'],np.array([0,0,0.])),(CSH,np.array([0,0,-2.14])),(C40,np.array([0,0,-2.94])),(C20,np.array([0,0,-4.56])),(CEM,np.array([0,0,-6.18])),(C20B,np.array([0,0,-7.80]))],atl2,'pv_k3.png',az=62,el=22)
+    ims=[Image.open(x) for x in ('pv_k1.png','pv_k2.png')]+[Image.open('pv_k3.png').resize((1300,485))]
+    c=Image.new('RGB',(1300,sum(i.height for i in ims)+12),(20,20,20));y=0
+    for i in ims: c.paste(i,(0,y)); y+=i.height+6
+    c.save('/home/claude/out/기차_컨테이너화차.png'); print(len(C20.P)//3,len(C40.P)//3)

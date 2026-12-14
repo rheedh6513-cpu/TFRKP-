@@ -3,7 +3,7 @@
 # 원본과 같은 경로의 .asset 을 덮어써 엔티티가 새 모델을 가리키게 한다. 원본 .asset 의 animation 정의는 다른 나라 모델이 쓰므로 그대로 둔다.
 import sys,os,re,glob; sys.path.insert(0,'/home/claude/trainfx')
 from build import *
-from build2 import E8,CEM,PAR,atl2
+from build2 import E8,CEM,PAR,C40,C20,CSH,atl2
 VAN='/tmp/h4t/gfx/models/units/trains/'           # 원본 .asset (사용자가 보낸 사본)
 W='/home/claude/work/'; D=W+'gfx/models/units/trains/'; os.makedirs(D,exist_ok=True)
 for f in glob.glob(D+'tfrkphn_train_*.mesh'): os.remove(f)
@@ -16,9 +16,9 @@ if os.path.isdir(OLD):
 write_dds(D+'tfrkphn_train_diffuse.dds',atl); write_dds(D+'tfrkphn_train2_diffuse.dds',atl2)
 S=8.0
 def fit(m,zf,zb,L): return scaled(m,S,L/(zf-zb),zf)
-M={'diesel':fit(V['diesel'],0.25,-1.87,13.0),'e8200':fit(E8,0.25,-1.87,13.0),'coach':fit(V['coach'],0.11,-1.49,11.2),'cargo':fit(V['cargo'],0.11,-1.49,11.2),
-   'cargo2':fit(V['cargo2'],0.11,-1.49,11.2),'cement':fit(CEM,0.11,-1.49,10.8),'parcel':fit(PAR,0.11,-1.49,11.2),'short':fit(V['short'],0.11,-0.67,5.6)}
-TEX={'e8200':'tfrkphn_train2_diffuse.dds','cement':'tfrkphn_train2_diffuse.dds','parcel':'tfrkphn_train2_diffuse.dds'}
+M={'diesel':fit(V['diesel'],0.25,-1.87,13.0),'e8200':fit(E8,0.25,-1.87,13.0),'coach':fit(V['coach'],0.11,-1.49,11.2),'cargo':fit(C40,0.11,-1.49,11.2),
+   'cargo2':fit(C20,0.11,-1.49,11.2),'cement':fit(CEM,0.11,-1.49,10.8),'parcel':fit(PAR,0.11,-1.49,11.2),'short':fit(CSH,0.11,-0.71,5.9)}
+TEX={'e8200':'tfrkphn_train2_diffuse.dds','cement':'tfrkphn_train2_diffuse.dds','parcel':'tfrkphn_train2_diffuse.dds','cargo':'tfrkphn_train2_diffuse.dds','cargo2':'tfrkphn_train2_diffuse.dds','short':'tfrkphn_train2_diffuse.dds'}
 def ms(shape,i,t): return '\t\tmeshsettings = {\n\t\t\tname = "%s"\n\t\t\tindex = %d\n\t\t\ttexture_diffuse = "%s"\n\t\t\ttexture_normal = "nonormal.dds"\n\t\t\ttexture_specular = "noproperties.dds"\n\t\t\tshader = "PdxMeshTrain"\n\t\t}\n'%(shape,i,t)
 g='# [안내] 지도 위 보급 열차 모델 (7500호대, 8200호대, 무궁화호 객차, 컨테이너 화차, 유조차). tools/trainfx/install.py 가 만든다.\nobjectTypes = {\n'
 for k,m in M.items():
