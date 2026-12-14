@@ -1,6 +1,6 @@
 # 부산항 컨테이너 부두를 랜드마크 건물로 넣는다. 피해를 입으면 원본 항구처럼 모델은 그대로 두고 연기만 피운다.
 # 부산(1409)은 칸이 하나(4056)이고 landmark_spawn 은 부산타워가 쓰므로, 부산에 없는 dam_spawn 자리를 빌려 쓴다.
-# 부산의 원본 항구 모델은 땅 밑으로 내려 숨긴다 (시험).
+# 원본 항구 모델은 그대로 두고, 새 부두는 그 옆 바닷가에 선다.
 import sys,re,os; sys.path.insert(0,'/home/claude/trainfx')
 from build3 import *
 W='/home/claude/work/'; D=W+'gfx/models/buildings/landmarks/TFRKPHN/'
@@ -110,8 +110,10 @@ p=W+'map/ambient_object.txt'; s=open(p,encoding='utf-8',newline='').read()
 s=re.sub(r'type=\{\r\n\ttype="tfrkphn_busan_port_deco_entity".*?\r\n\}\r\n','',s,flags=re.S); open(p,'w',encoding='utf-8',newline='').write(s)
 # 지도 좌표: 원본 항구 모델은 땅 밑으로, 새 부두는 dam_spawn 자리에
 p=W+'map/buildings.txt'; s=open(p,encoding='utf-8',newline='').read()
-s=s.replace('1409;naval_base_spawn;4823.00;9.50;1236.00;1.11;7932','1409;naval_base_spawn;4823.00;3.50;1236.00;1.11;7932')
-row='1409;dam_spawn;4823.00;9.50;1236.00;1.11;0\r\n'; anchor='1409;landmark_spawn;4821.50;9.80;1236.50;0.00;0\r\n'
+s=s.replace('1409;naval_base_spawn;4823.00;3.50;1236.00;1.11;7932','1409;naval_base_spawn;4823.00;9.50;1236.00;1.11;7932')   # 숨기기는 그만둠 (땅 밑에 있는 것이 어색하다는 사용자 판단 2026-12-14)
+s=s.replace('1409;dam_spawn;4823.00;9.50;1236.00;1.11;0\r\n','')
+row='1409;dam_spawn;4824.60;9.50;1234.80;1.11;0\r\n'; anchor='1409;landmark_spawn;4821.50;9.80;1236.50;0.00;0\r\n'   # 원본 항구와 겹치지 않게 남동쪽 바닷가로
+'1409;landmark_spawn;4821.50;9.80;1236.50;0.00;0\r\n'
 if row not in s: assert anchor in s; s=s.replace(anchor,anchor+row)
 open(p,'w',encoding='utf-8',newline='').write(s)
 # 주 역사: 부산 칸에 건물 배치
