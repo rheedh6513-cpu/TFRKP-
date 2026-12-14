@@ -118,32 +118,85 @@ def ship(m,x0,x1,zc):
         ny=random.choice([2,3,3,4]); 
         for j in range(4): cblock(m,xs,zc-2.0+j*1.0,1,1,max(1,ny-random.choice([0,0,1])),y=2.0)
         xs+=2.55
-def port():
-    m=Mesh(); m.atl=A; AP=R['apron']
-    m.box(-22,22,-2.5,0.8,-12,10,R['quay'],AP,R['quay'],R['dark'],R['quay'])                           # 부두 몸체 (물속까지)
-    for i in range(14): xx=-21+i*3.2; m.box(xx,xx+0.9,-0.6,0.6,-12.35,-12.0,R['fender'])                 # 방충재
-    for i in range(12): xx=-20.5+i*3.7; m.box(xx,xx+0.35,0.8,1.15,-11.8,-11.45,R['dark'])                # 계선주
-    ship(m,-19.5,17.5,-15.2)
-    for i,x in enumerate((-15.5,-7.5,0.5,8.5,16.5)): gantry(m,x,'red' if i%2==0 else 'blu',boom_up=(i==4))
-    # 야적장: 여러 단 컨테이너 더미와 야드 크레인
+def rotm(rx,ry,rz):
+    rx,ry,rz=[math.radians(v) for v in (rx,ry,rz)]
+    X=np.array([[1,0,0],[0,math.cos(rx),-math.sin(rx)],[0,math.sin(rx),math.cos(rx)]]); Y=np.array([[math.cos(ry),0,math.sin(ry)],[0,1,0],[-math.sin(ry),0,math.cos(ry)]]); Z=np.array([[math.cos(rz),-math.sin(rz),0],[math.sin(rz),math.cos(rz),0],[0,0,1]])
+    return Z@Y@X
+def put(m,sub,rot=(0,0,0),t=(0,0,0),pivot=(0,0,0)):
+    # 따로 만든 덩어리를 돌리고 옮겨서 붙인다
+    M=rotm(*rot); pv=np.array(pivot,float); tv=np.array(t,float)
+    for p,u,n in zip(sub.P,sub.U,sub.N): m.P.append(M@(np.array(p)-pv)+pv+tv); m.U.append(u); m.N.append(M@np.array(n))
+def port(wreck=False):
+    rnd=random.Random(11 if not wreck else 23); random.seed(11)
+    m=Mesh(); m.atl=A; AP=R['apron']; DK=R['dark']
+    m.box(-22,22,-2.5,0.8,-12,10,R['quay'],AP,R['quay'],DK,R['quay'])
+    for i in range(14): xx=-21+i*3.2; m.box(xx,xx+0.9,-0.6,0.6,-12.35,-12.0,R['fender'])
+    for i in range(12): xx=-20.5+i*3.7; m.box(xx,xx+0.35,0.8,1.15,-11.8,-11.45,DK)
+    # 배: 부서진 판에서는 옆으로 기울어 반쯤 가라앉는다
+    s=Mesh(); ship(s,-19.5,17.5,-15.2)
+    if wreck: put(m,s,rot=(-24,0,3),t=(0,-1.9,-0.8),pivot=(0,0,-15.2))
+    else: put(m,s)
+    # 안벽 크레인: 부서진 판에서는 넘어지거나 꺾인다
+    fall=[(0,0,0)]*5 if not wreck else [(-78,0,6),(0,0,0),(64,8,0),(-20,0,-70),(0,0,0)]
+    for i,x in enumerate((-15.5,-7.5,0.5,8.5,16.5)):
+        s=Mesh(); gantry(s,x,'red' if i%2==0 else 'blu',boom_up=(i==4))
+        if wreck and i in (1,4):                                       # 서 있지만 붐이 떨어져 나간 것: 위쪽을 깎아 낸다
+            keep=[k for k in range(0,len(s.P),3) if max(s.P[k][1],s.P[k+1][1],s.P[k+2][1])<9.6]
+            s2=Mesh()
+            for k in keep: s2.P+=s.P[k:k+3]; s2.U+=s.U[k:k+3]; s2.N+=s.N[k:k+3]
+            s=s2
+        put(m,s,rot=fall[i],pivot=(x,0.8,-8.5 if fall[i][0]<=0 else -8.5))
+    # 야적장
     for bz in (-3.4,0.0,3.4):
         x=-20.5
         while x<12.5:
             nx=random.choice([2,3,3,4]); ny=random.choice([2,3,3,4,4])
             if x+nx*2.4>13.5: break
-            cblock(m,x,bz,nx,3,ny); x+=nx*2.4+0.5
-    for x,bz in ((-17.0,-3.4),(-4.0,0.0),(7.5,3.4),(-11.0,3.4),(3.0,-3.4)): rtg(m,x,bz-0.5,bz+3.5)
-    # 건물: 운영동, 창고, 정문
-    m.box(14.5,21.0,0.8,3.6,3.0,8.6,R['wall'],R['roofb'],R['wall']); m.box(14.2,21.3,3.6,3.9,2.7,8.9,R['roofb'],R['roofb'],R['roofb'])
-    m.box(15.0,19.0,0.8,5.4,-2.6,1.4,R['wall'],R['grey'],R['wall']); m.box(16.2,17.8,5.4,6.6,-1.4,0.2,R['house'],R['grey'],R['house'])
-    m.box(-21.5,-15.5,0.8,2.6,7.4,9.6,R['wall'],R['roofb'],R['wall'])
-    for x,z in ((-21,-5.6),(-7,-5.6),(7,-5.6),(21,-5.6),(-14,7.0),(0,7.0),(12.5,7.0)): light(m,x,z)
-    for x,z in ((-12,-5.2),(-2,-5.0),(5,-5.3),(11,-5.1),(13.5,6.6),(-6,7.2)):                             # 야드 트럭
-        m.box(x,x+1.9,0.8,1.5,z-0.35,z+0.35,R['truck'],R['wh'],R['truck'])
+            if not wreck: cblock(m,x,bz,nx,3,ny)
+            else:
+                r_=rnd.random()
+                if r_<0.35: cblock(m,x,bz,nx,3,1)                       # 무너져 한 단만 남음
+                elif r_<0.6:
+                    s=Mesh(); cblock(s,x,bz,nx,3,max(1,ny-1)); put(m,s,rot=(rnd.uniform(-10,10),rnd.uniform(-14,14),rnd.uniform(-8,8)),t=(0,-0.2,0),pivot=(x+nx*1.2,0.8,bz+1.5))
+                # 나머지는 빈 터 (불탄 자리)
+                else: m.box(x,x+nx*2.4,0.8,0.84,bz,bz+3,DK)
+            x+=nx*2.4+0.5
+    if wreck:                                                           # 흩어진 컨테이너와 잔해, 그을린 자국
+        for k in range(46):
+            s=Mesh(); cblock(s,0,0,1,1,1,y=0); x=rnd.uniform(-20,13); z=rnd.uniform(-10,9)
+            put(m,s,rot=(rnd.choice([0,0,90,rnd.uniform(-30,30)]),rnd.uniform(0,180),rnd.uniform(-25,25)),t=(x,0.9+rnd.uniform(0,0.4),z))
+        for k in range(30):
+            x=rnd.uniform(-21,20); z=rnd.uniform(-11,9); w=rnd.uniform(1.0,3.5); m.box(x,x+w,0.8,0.83,z,z+rnd.uniform(1.0,3.0),DK)
+        for k in range(40):
+            x=rnd.uniform(-21,20); z=rnd.uniform(-11,9); s=Mesh(); s.box(-0.5,0.5,0,rnd.uniform(0.2,0.6),-0.3,0.3,R['grey'] if k%2 else R['redd']); put(m,s,rot=(rnd.uniform(-40,40),rnd.uniform(0,180),rnd.uniform(-40,40)),t=(x,0.85,z))
+    for k,(x,bz) in enumerate(((-17.0,-3.4),(-4.0,0.0),(7.5,3.4),(-11.0,3.4),(3.0,-3.4))):
+        s=Mesh(); rtg(s,x,bz-0.5,bz+3.5)
+        if wreck: put(m,s,rot=[(0,0,80),(0,0,0),(-75,0,0),(0,0,-60),(15,0,25)][k],pivot=(x,0.8,bz+1.5))
+        else: put(m,s)
+    # 건물: 부서진 판에서는 지붕이 날아가고 벽만 남는다
+    if not wreck:
+        m.box(14.5,21.0,0.8,3.6,3.0,8.6,R['wall'],R['roofb'],R['wall']); m.box(14.2,21.3,3.6,3.9,2.7,8.9,R['roofb'],R['roofb'],R['roofb'])
+        m.box(15.0,19.0,0.8,5.4,-2.6,1.4,R['wall'],R['grey'],R['wall']); m.box(16.2,17.8,5.4,6.6,-1.4,0.2,R['house'],R['grey'],R['house'])
+        m.box(-21.5,-15.5,0.8,2.6,7.4,9.6,R['wall'],R['roofb'],R['wall'])
+    else:
+        m.box(14.5,21.0,0.8,2.2,3.0,3.3,R['wall']); m.box(14.5,14.8,0.8,3.0,3.0,8.6,R['wall']); m.box(14.5,21.0,0.8,1.4,8.3,8.6,R['wall']); m.box(14.8,20.7,0.8,0.9,3.3,8.3,DK)
+        s=Mesh(); s.box(-3.4,3.4,0,0.3,-3.0,3.0,R['roofb']); put(m,s,rot=(18,10,-22),t=(18.5,1.4,5.6))
+        m.box(15.0,19.0,0.8,2.6,-2.6,1.4,R['wall'],DK,R['wall']); m.box(15.0,16.4,2.6,4.4,-2.6,-0.8,R['wall'],DK,R['wall'])
+        m.box(-21.5,-15.5,0.8,1.3,7.4,9.6,R['wall'],DK,R['wall'])
+    for k,(x,z) in enumerate(((-21,-5.6),(-7,-5.6),(7,-5.6),(21,-5.6),(-14,7.0),(0,7.0),(12.5,7.0))):
+        s=Mesh(); light(s,x,z)
+        if wreck and k%2==0: put(m,s,rot=(rnd.choice([-82,82]),0,rnd.uniform(-20,20)),pivot=(x,0.8,z))
+        elif wreck and k==3: put(m,s,rot=(0,0,35),pivot=(x,0.8,z))
+        else: put(m,s)
+    for x,z in ((-12,-5.2),(-2,-5.0),(5,-5.3),(11,-5.1),(13.5,6.6),(-6,7.2)):
+        s=Mesh(); s.box(0,1.9,0,0.7,-0.35,0.35,R['truck'] if not wreck else DK,R['wh'] if not wreck else DK,R['truck'] if not wreck else DK)
+        put(m,s,rot=(0,rnd.uniform(-60,60) if wreck else 0,rnd.choice([0,90]) if wreck else 0),t=(x,0.8 if not wreck else 1.0,z))
     return m
-PORT=port()
+PORT=port(); WRECK=port(True)
 if __name__=='__main__':
     dif,nrm,spc=weather(A,seed=9); PORT.atl=dif
     render([(PORT,np.zeros(3))],dif,'pv_port1.png',W=1500,H=820,az=215,el=30,bg=(44,66,74))
     render([(PORT,np.zeros(3))],dif,'pv_port2.png',W=1500,H=820,az=150,el=22,bg=(44,66,74))
     a=Image.open('pv_port1.png'); b=Image.open('pv_port2.png'); c=Image.new('RGB',(1500,1646),(20,20,20)); c.paste(a,(0,0)); c.paste(b,(0,826)); c.save('/home/claude/out/부산항_미리보기.png'); print(len(PORT.P)//3)
+    WRECK.atl=dif; render([(WRECK,np.zeros(3))],dif,'pv_wr1.png',W=1500,H=820,az=215,el=30,bg=(44,66,74)); render([(WRECK,np.zeros(3))],dif,'pv_wr2.png',W=1500,H=820,az=150,el=22,bg=(44,66,74))
+    a=Image.open('pv_wr1.png'); b_=Image.open('pv_wr2.png'); c=Image.new('RGB',(1500,1646),(20,20,20)); c.paste(a,(0,0)); c.paste(b_,(0,826)); c.save('/home/claude/out/부산항_부서진모습.png'); print(len(WRECK.P)//3)

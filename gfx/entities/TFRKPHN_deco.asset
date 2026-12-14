@@ -1,4 +1,4 @@
-# [안내] 부산항 컨테이너 부두 (랜드마크 건물). 피해를 입으면 원본 항구처럼 모델은 그대로 두고 다섯 군데에서 연기가 난다.
+# [안내] 부산항 컨테이너 부두 (랜드마크 건물). 피해를 입으면 부서진 모형으로 바뀌고 다섯 군데에서 연기가 난다.
 entity = {
 	name = "building_landmark_tfrkphn_busan_port"
 	pdxmesh = "tfrkphn_busan_port_mesh"
@@ -8,7 +8,7 @@ entity = {
 }
 entity = {
 	name = "building_landmark_tfrkphn_busan_port_destroyed"
-	pdxmesh = "tfrkphn_busan_port_mesh"
+	pdxmesh = "tfrkphn_busan_port_destroyed_mesh"
 	locator = { name = "damage_locator_01" position = { -15.5 9.0 -10.0 } }
 	locator = { name = "damage_locator_02" position = { 0.5 9.0 -10.0 } }
 	locator = { name = "damage_locator_03" position = { -8.0 3.0 0.0 } }
@@ -23,6 +23,7 @@ entity = {
 		event = { time = 0.1 node = "damage_locator_05" particle = "building_damaged_particle" keep_particle = yes }
 	}
 	state = { name = "destroy" animation_blend_time = 0.0 looping = no
+		event = { time = 0 particle = "building_explode_effect" keep_particle = yes }
 		event = { time = 0.1 node = "damage_locator_01" particle = "building_damaged_particle" keep_particle = yes }
 		event = { time = 0.1 node = "damage_locator_02" particle = "building_damaged_particle" keep_particle = yes }
 		event = { time = 0.1 node = "damage_locator_03" particle = "building_damaged_particle" keep_particle = yes }

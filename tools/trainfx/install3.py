@@ -6,7 +6,7 @@ from build3 import *
 W='/home/claude/work/'; D=W+'gfx/models/buildings/landmarks/TFRKPHN/'
 dif,nrm,spc=weather(A,seed=9); PORT.atl=dif
 write_dds(D+'tfrkphn_port_diffuse.dds',dif); write_dds(D+'tfrkphn_port_normal.dds',nrm); write_dds(D+'tfrkphn_port_specular.dds',spc)
-print(write_mesh(D+'tfrkphn_busan_port.mesh','tfrkphn_busan_portShape',PORT,'tfrkphn_port_diffuse.dds'))
+print(write_mesh(D+'tfrkphn_busan_port.mesh','tfrkphn_busan_portShape',PORT,'tfrkphn_port_diffuse.dds'),write_mesh(D+'tfrkphn_busan_port_destroyed.mesh','tfrkphn_busan_port_destroyedShape',WRECK,'tfrkphn_port_diffuse.dds'))
 def wr(p,t,bom=False,nl='\r\n'): open(W+p,'w',encoding='utf-8-sig' if bom else 'utf-8',newline=nl).write(t)
 wr('gfx/entities/TFRKPHN_deco.gfx','''# [안내] 부산항 컨테이너 부두 모델. tools/trainfx/install3.py 가 만든다.
 objectTypes = {
@@ -22,12 +22,24 @@ objectTypes = {
 			shader = "PdxMeshAdvancedSnow"
 		}
 	}
+	pdxmesh = {
+		name = "tfrkphn_busan_port_destroyed_mesh"
+		file = "gfx/models/buildings/landmarks/TFRKPHN/tfrkphn_busan_port_destroyed.mesh"
+		meshsettings = {
+			name = "tfrkphn_busan_port_destroyedShape"
+			index = 0
+			texture_diffuse = "tfrkphn_port_diffuse.dds"
+			texture_normal = "tfrkphn_port_normal.dds"
+			texture_specular = "tfrkphn_port_specular.dds"
+			shader = "PdxMeshAdvancedSnow"
+		}
+	}
 }
 ''')
 LOC=[('damage_locator_01','-15.5 9.0 -10.0'),('damage_locator_02','0.5 9.0 -10.0'),('damage_locator_03','-8.0 3.0 0.0'),('damage_locator_04','8.0 5.0 -15.0'),('damage_locator_05','17.0 4.0 5.0')]
 locs=''.join('\tlocator = { name = "%s" position = { %s } }\n'%l for l in LOC)
 ev=''.join('\t\tevent = { time = 0.1 node = "%s" particle = "building_damaged_particle" keep_particle = yes }\n'%l[0] for l in LOC)
-wr('gfx/entities/TFRKPHN_deco.asset','''# [안내] 부산항 컨테이너 부두 (랜드마크 건물). 피해를 입으면 원본 항구처럼 모델은 그대로 두고 다섯 군데에서 연기가 난다.
+wr('gfx/entities/TFRKPHN_deco.asset','''# [안내] 부산항 컨테이너 부두 (랜드마크 건물). 피해를 입으면 부서진 모형으로 바뀌고 다섯 군데에서 연기가 난다.
 entity = {
 	name = "building_landmark_tfrkphn_busan_port"
 	pdxmesh = "tfrkphn_busan_port_mesh"
@@ -37,11 +49,12 @@ entity = {
 }
 entity = {
 	name = "building_landmark_tfrkphn_busan_port_destroyed"
-	pdxmesh = "tfrkphn_busan_port_mesh"
+	pdxmesh = "tfrkphn_busan_port_destroyed_mesh"
 '''+locs+'''	default_state = "idle"
 	state = { name = "idle" animation_blend_time = 0.3 looping = no
 '''+ev+'''	}
 	state = { name = "destroy" animation_blend_time = 0.0 looping = no
+		event = { time = 0 particle = "building_explode_effect" keep_particle = yes }
 '''+ev+'''	}
 	scale = 0.08
 }
@@ -82,8 +95,8 @@ wr('localisation/korean/TFRKPHN_port_l_korean.yml','''l_korean:
  landmark_tfrkphn_busan_port_desc:0 "나라의 수출입 화물 대부분이 드나드는 컨테이너 부두입니다. 안벽 크레인이 밤낮으로 배에서 컨테이너를 내리고 싣습니다."
 ''',bom=True,nl='\n')
 # 아이콘 (작은 것 30x30 두 칸, 큰 것 80x80 두 칸: 멀쩡한 모습과 피해 입은 모습)
-render([(PORT,np.zeros(3))],dif,'/tmp/port_icon.png',W=640,H=640,az=215,el=34,bg=(40,60,70))
-ic=Image.open('/tmp/port_icon.png').convert('RGBA'); g=ic.convert('L').convert('RGBA'); dm=Image.blend(ic,g,0.75).point(lambda v:int(v*0.6))
+render([(PORT,np.zeros(3))],dif,'/tmp/port_icon.png',W=640,H=640,az=215,el=34,bg=(40,60,70)); WRECK.atl=dif; render([(WRECK,np.zeros(3))],dif,'/tmp/port_icon2.png',W=640,H=640,az=215,el=34,bg=(40,60,70))
+ic=Image.open('/tmp/port_icon.png').convert('RGBA'); w2=Image.open('/tmp/port_icon2.png').convert('RGBA'); dm=Image.blend(w2,w2.convert('L').convert('RGBA'),0.5).point(lambda v:int(v*0.75))
 os.makedirs(W+'gfx/interface/buildings/TFRKPHN',exist_ok=True)
 for nm,s in (('tfrkphn_busan_port_icon_small',30),('tfrkphn_busan_port_icon',80)):
     c=Image.new('RGBA',(s*2,s)); c.paste(ic.resize((s,s),Image.LANCZOS),(0,0)); c.paste(dm.resize((s,s),Image.LANCZOS),(s,0)); c.save(W+'gfx/interface/buildings/TFRKPHN/%s.png'%nm)
