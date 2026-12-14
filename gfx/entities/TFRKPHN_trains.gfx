@@ -79,6 +79,19 @@ objectTypes = {
 		scale = 1
 	}
 	pdxmesh = {
+		name = "tfrkphn_train_parcel_mesh"
+		file = "gfx/models/units/trains/tfrkphn_train_parcel.mesh"
+		meshsettings = {
+			name = "tfrkphn_train_parcel_shape"
+			index = 0
+			texture_diffuse = "tfrkphn_train2_diffuse.dds"
+			texture_normal = "nonormal.dds"
+			texture_specular = "noproperties.dds"
+			shader = "PdxMeshTrain"
+		}
+		scale = 1
+	}
+	pdxmesh = {
 		name = "tfrkphn_train_short_mesh"
 		file = "gfx/models/units/trains/tfrkphn_train_short.mesh"
 		meshsettings = {

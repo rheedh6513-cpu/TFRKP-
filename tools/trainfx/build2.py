@@ -84,6 +84,44 @@ def cement():
     for z in (-1.17,-0.21): m.box(-0.155,0.155,0.0,0.115,z-0.21,z+0.21,R['bogie'],DK,DK)
     m.box(-0.03,0.03,0.07,0.11,-1.52,-1.45,DK); m.box(-0.03,0.03,0.07,0.11,0.07,0.14,DK)
     return m
+# --- 소화물차 (택배·우편 수송 객차형 화차). 회사 이름과 로고는 넣지 않는다.
+R.update(pc_side=(0,840,1024,960),pc_roof=(0,962,1024,1000),pc_end=(780,710,900,830),ubox2=(910,710,1020,740))
+PR=(214,44,40); PW=(236,236,232); PO=(240,150,40); PT=(206,170,120)
+r=R['pc_side']; rect(r,PW); sub(r,0,0,1,0.20,PR)                       # 지붕 쪽은 빨강
+sub(r,0.56,0.20,1,1,PR); sub(r,0,0.20,0.06,1,PR)                        # 오른쪽 절반과 왼쪽 끝은 빨강
+for i,(c,w) in enumerate(((PO,0.022),(PW,0.012),(PO,0.016),(PW,0.010))):  # 주황·흰 사선 띠
+    x=0.50+i*0.018; poly(r,[(x+0.06,0.20),(x+0.06+w,0.20),(x+w,1.0),(x,1.0)],c)
+poly(r,[(0.472,0.20),(0.56,0.20),(0.50,1.0),(0.412,1.0)],PW)
+for i,(c,w) in enumerate(((PO,0.022),(PW,0.012),(PO,0.016))):
+    x=0.492+i*0.02; poly(r,[(x+0.066,0.20),(x+0.066+w,0.20),(x+w,1.0),(x,1.0)],c)
+sub(r,0.56,0.20,0.60,1,PR) if False else None
+for (x0,y0,x1,y1) in ((0.08,0.30,0.20,0.92),(0.17,0.62,0.26,0.92),(0.20,0.50,0.30,0.92)):   # 상자 그림 (무늬 없음)
+    sub(r,x0,y0,x1,y1,PT); d.rectangle([r[0]+1024*x0,r[1]+120*y0,r[0]+1024*x1,r[1]+120*y1],outline=(90,70,40))
+    sub(r,x0,y0+(y1-y0)*0.55,x1,y0+(y1-y0)*0.62,PO)
+def door(u,w=0.07):
+    x0=r[0]+1024*u; x1=x0+1024*w; d.rounded_rectangle([x0,r[1]+120*0.30,x1,r[1]+120*0.94],radius=4,outline=(120,120,118),width=2)
+    d.rounded_rectangle([x0+1024*w*0.30,r[1]+120*0.36,x0+1024*w*0.70,r[1]+120*0.60],radius=5,fill=GL)
+door(0.30); door(0.72)
+d.rounded_rectangle([r[0]+1024*0.585,r[1]+120*0.34,r[0]+1024*0.625,r[1]+120*0.46],radius=4,fill=GL); d.rounded_rectangle([r[0]+1024*0.86,r[1]+120*0.38,r[0]+1024*0.885,r[1]+120*0.50],radius=3,fill=GL)
+for j in range(4): sub(r,0.012,0.40+j*0.12,0.045,0.415+j*0.12,(150,30,28))     # 끝 사다리 발판
+sub(r,0,0.94,1,1,(96,96,96))
+r=R['pc_roof']; rect(r,PR)
+for i in range(50): sub(r,i/50,0,i/50+0.002,1,(190,36,34))
+r=R['pc_end']; rect(r,PR); sub(r,0.32,0.18,0.68,0.95,(150,30,28)); sub(r,0.08,0.80,0.16,0.86,(250,220,200)); sub(r,0.84,0.80,0.92,0.86,(250,220,200))
+r=R['ubox2']; rect(r,(70,70,72)); sub(r,0.05,0.15,0.45,0.85,(90,90,92)); sub(r,0.55,0.15,0.95,0.85,(90,90,92))
+def parcel():
+    m=Mesh(); m.atl=atl2; B=(.185,.13,.44,.52); DK=R['dark']
+    m.loft([(-1.47,)+B,(0.09,)+B],R['pc_side'],R['pc_roof'],DK,(-1.47,0.09,0.13,0.52),capf=R['pc_end'],capb=R['pc_end'],arc=7)
+    m.box(-0.175,0.175,0.105,0.13,-1.45,0.07,(4,950,1020,958),DK,DK)
+    m.box(-0.07,0.07,0.515,0.555,-0.45,-0.25,(40,964,200,996),(40,964,200,996),(40,964,200,996))      # 지붕 통풍기
+    for z in (-1.1,-0.2): m.box(-0.03,0.03,0.515,0.53,z-0.03,z+0.03,(40,964,200,996))
+    for z,sg in ((0.09,1),(-1.47,-1)): m.box(-0.07,0.07,0.14,0.46,min(z,z+sg*0.025),max(z,z+sg*0.025),DK)
+    for z0,z1 in ((-0.98,-0.78),(-0.72,-0.50)): m.box(-0.15,0.15,0.035,0.105,z0,z1,R['ubox2'],DK,R['ubox2'])
+    for zc in (-0.94,-0.29):                                                                         # 문 아래 발판
+        for x in (-0.195,0.175): m.box(x,x+0.02,0.075,0.09,zc-0.07,zc+0.07,R['grey'])
+    for z in (-1.19,-0.19): m.box(-0.155,0.155,0.0,0.115,z-0.20,z+0.20,R['bogie'],DK,DK)
+    m.box(-0.03,0.03,0.07,0.11,-1.52,-1.45,DK); m.box(-0.03,0.03,0.07,0.11,0.07,0.14,DK)
+    return m
 def e8200():
     m=Mesh(); m.atl=atl2; B=(.182,.13,.45,.50); DK=R['dark']; G=R['grey']; LG=R['lgrey']; CU=R['copper']
     # 양 끝이 비스듬히 깎인 상자 차체 (앞 유리는 지붕 텍스처 쪽에 그려져 있다)
@@ -110,7 +148,7 @@ def e8200():
         m.box(-0.11,-0.09,0.35,0.365,z-0.02,z+0.02,LG)
     for zb_,zf in ((-1.87,0.25),): m.box(-0.03,0.03,0.07,0.11,zb_-0.03,zb_+0.04,DK); m.box(-0.03,0.03,0.07,0.11,zf-0.04,zf+0.03,DK)
     return m
-E8=e8200(); CEM=cement()
+E8=e8200(); CEM=cement(); PAR=parcel()
 if __name__=='__main__':
     from build import V,atl
     for m in V.values(): m.atl=atl
@@ -128,3 +166,10 @@ if __name__=='__main__':
     c=Image.new('RGB',(1300,sum(i.height for i in ims)+12),(20,20,20));y=0
     for i in ims: c.paste(i,(0,y)); y+=i.height+6
     c.save('/home/claude/out/기차_시멘트화차.png'); print(len(CEM.P)//3)
+    render([(PAR,np.array([0,0,0.]))],atl2,'pv_p1.png',W=1300,H=440,az=70,el=12)
+    render([(PAR,np.array([0,0,0.]))],atl2,'pv_p2.png',W=1300,H=440,az=125,el=30)
+    render([(E8,np.array([0,0,0.])),(V['short'],np.array([0,0,-2.14])),(PAR,np.array([0,0,-2.94])),(V['coach'],np.array([0,0,-4.56])),(CEM,np.array([0,0,-6.18])),(V['cargo'],np.array([0,0,-7.80]))],atl2,'pv_p3.png',az=62,el=22)
+    ims=[Image.open(x) for x in ('pv_p1.png','pv_p2.png')]+[Image.open('pv_p3.png').resize((1300,485))]
+    c=Image.new('RGB',(1300,sum(i.height for i in ims)+12),(20,20,20));y=0
+    for i in ims: c.paste(i,(0,y)); y+=i.height+6
+    c.save('/home/claude/out/기차_소화물차.png'); print(len(PAR.P)//3)
