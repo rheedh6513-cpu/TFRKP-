@@ -36,7 +36,7 @@ D='''국민의힘 전국위원회가 여의도 당사 대회의실에서 당을 
 
 이틀 뒤 헌정회복연대는 국민의힘 출신 의원들을 받아들여 국회 과반에 바짝 다가섰다. 우원식은 그 주 국무회의에서 연대에 들어온 당과 의원들이 한 달에 한 번 대통령과 마주 앉는 협의회를 열자고 제안했고, 국무위원들은 그 자리에서 첫 날짜를 잡았다.'''
 D1=D.replace('\n','\\n')
-open(W+'localisation/korean/TFRKPHN_ppp_l_korean.yml','w',encoding='utf-8-sig',newline='\n').write('l_korean:\n # [안내] 국민의힘이 스스로 해산하는 사건 (2026-12-14). tools/ppp/build.py 가 만든다.\n tfrkphn.7832.t:0 "자진 해산"\n tfrkphn.7832.d:0 "%s"\n tfrkphn.7832.a:0 "살신성인."\n'%D1)
+open(W+'localisation/korean/TFRKPHN_ppp_l_korean.yml','w',encoding='utf-8-sig',newline='\n').write('l_korean:\n # [안내] 국민의힘이 스스로 해산하는 사건 (2026-12-14). tools/ppp/build.py 가 만든다.\n tfrkphn.7832.t:0 "자진 해산"\n tfrkphn.7832.d:0 "%s"\n tfrkphn.7832.a:0 "살신."\n'%D1)
 open(W+'events/TFRKPHN_ppp_events.txt','w',encoding='utf-8',newline='\n').write('''# [안내] 우원식 루트: 국민의힘이 해산하고 헌정회복연대에 합류한다 (2026-12-14). 「전차에서 내려온 대통령」(TFRKPHN_woo_01) 마흔닷새 뒤.
 add_namespace = tfrkphn
 country_event = {
