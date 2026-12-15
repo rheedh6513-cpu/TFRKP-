@@ -2,6 +2,10 @@
 on_actions = {
 	on_daily_KOR = {
 		effect = {
+			if = { limit = { original_tag = KOR has_country_flag = TFRKPHN_woo_pres date > 2026.3.4 date < 2026.6.3 NOT = { has_country_flag = KOR_jinbo_party_all_annexed } NOT = { has_country_flag = TFRKPHN_woo_dlp_done } }
+				set_country_flag = TFRKPHN_woo_dlp_done
+				country_event = { id = korea.850 }	# 본편 민주노동당 창당: 사민주의부터 권위 사회주의까지
+			}
 			if = { limit = { original_tag = KOR has_country_flag = TFRKPHN_woo_pres date > 2026.3.19 date < 2026.6.3 NOT = { has_country_flag = TFRKPHN_woo_le_init } NOT = { has_country_flag = TFRKPHN_l6_done } }
 				set_country_flag = TFRKPHN_woo_le_init
 				set_country_flag = TFRKPHN_l6_started
