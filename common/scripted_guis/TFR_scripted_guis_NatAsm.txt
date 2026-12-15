@@ -7,6 +7,8 @@ scripted_gui = {
 			NatAsm_DP_bar = {
 				frame = KOR_DP_right
 			}
+			NatAsm_SND_bar = { frame = KOR_DP_right }	# TFRKPHN 국회 색 (tools/snd_color)
+			NatAsm_HJR_bar = { frame = KOR_PPP_display }
 			NatAsm_DIS_bar = {	# TFRKPHN 궐석
 				frame = TFRKPHN_dis_display
 			}
@@ -34,6 +36,10 @@ scripted_gui = {
 			NatAsm_member_icon_ind_visible = { check_variable = { KOR_NatAsm_faction = 1 } has_country_flag = TFRKPHN_dpk_indbloc NOT = { has_country_flag = TFRKPHN_snd_formed } }	# natasm_ind
 			NatAsm_member_icon_snd_visible = { check_variable = { KOR_NatAsm_faction = 1 } has_country_flag = TFRKPHN_snd_formed }
 			NatAsm_member_icon_hjr_visible = { check_variable = { KOR_NatAsm_faction = 2 } has_country_flag = TFRKPHN_hjr_formed }
+			NatAsm_DP_bar_visible = { NOT = { has_country_flag = TFRKPHN_snd_formed } }	# TFRKPHN 국회 색 (tools/snd_color)
+			NatAsm_SND_bar_visible = { has_country_flag = TFRKPHN_snd_formed }
+			NatAsm_PPP_bar_visible = { NOT = { has_country_flag = TFRKPHN_hjr_formed } }
+			NatAsm_HJR_bar_visible = { has_country_flag = TFRKPHN_hjr_formed }
 			NatAsm_DIS_bar_visible = { has_country_flag = TFRKPHN_dpk_dissolved check_variable = { TFRKPHN_dis_display > 0 } }	# TFRKPHN 궐석
 			NatAsm_cover_visible = {
 				OR = {
