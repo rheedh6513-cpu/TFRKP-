@@ -367,7 +367,7 @@ country_event = {
 		set_country_flag = TFRKPHN_cho_suspended	# 탄핵소추로 직무정지 (hmj_build.py)
 		custom_effect_tooltip = TFRKPHN_cho_suspended_tt
 		hidden_effect = { TFRKPHN_lead_hmj_char = yes }
-		hidden_effect = { country_event = { id = tfrkphn.7043 days = 60 } }
+		hidden_effect = { country_event = { id = tfrkphn.7043 days = 1 } }	# 국회 진입이 실패하면 파면이 바로 (2026-12-15 사용자, 60일 → 1일)
 	}
 }
 country_event = {
