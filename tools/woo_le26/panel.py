@@ -23,8 +23,8 @@ SRC={'oh':(LD+'TFRKPHN_oh_se_hoon.png','오세훈','연대'),'jwo':(KP+'KOR_chon
 ROWS=[[('서울',['oh','jwo','kjc','kyg']),('경기',['yhj','cma','kjy'])],
       [('부산',['phj','jjs']),('대구',['ckh','kbg','yyh']),('울산',['yjo'])],
       [('경북',['lcw','kjw']),('양 끝의 지도부',['hka','scw','lby'])]]
-PW,PH=52,70; CELL=58; ROWH=116; TOP=40
-BW,BH=484,TOP+ROWH*len(ROWS)+26
+PW,PH=44,59; CELL=48; ROWH=100; TOP=40; LEFT=112
+BW,BH=484,TOP+ROWH*len(ROWS)+8
 bg=Image.new('RGB',(BW,BH),(30,31,34)); d=ImageDraw.Draw(bg)
 for y in range(BH):
     c=int(34+10*y/BH); d.line([(0,y),(BW,y)],fill=(c,c,c+4))
@@ -33,7 +33,7 @@ d.text((12,10),'아홉 번째 지방선거 주요 후보',font=FT,fill=(235,215,
 d.text((BW-12,14),'초상에 마우스를 올리면 소개',font=FB,fill=(160,160,150),anchor='ra')
 pos={}
 for r,row in enumerate(ROWS):
-    y0=TOP+r*ROWH; x=12
+    y0=TOP+r*ROWH; x=LEFT
     for label,ids in row:
         d.text((x,y0),label,font=FR,fill=(235,215,160))
         for i,k in enumerate(ids):
@@ -42,16 +42,25 @@ for r,row in enumerate(ROWS):
             f,n,pt=SRC[k]
             d.rectangle([cx-1,py-1,cx+PW,py+PH],outline=(90,90,90))
             d.rectangle([cx,py+PH+1,cx+PW-1,py+PH+5],fill=COL[pt])
-            d.text((cx+PW//2,py+PH+14),n,font=FB,fill=(235,235,225),anchor='mm')
+            d.text((cx+PW//2,py+PH+13),n,font=FB,fill=(235,235,225),anchor='mm')
             Image.open(f).convert('RGB').resize((PW,PH),Image.LANCZOS).save(OUT+'f_%s.png'%k)
-        x+=len(ids)*CELL+18
-    d.line([(10,y0+ROWH-1),(BW-10,y0+ROWH-1)],fill=(70,70,70))
-# 범례
-lx=12; ly=BH-20
-for pt,nm in (('연대','헌정회복연대'),('민주계','민주계 무소속'),('제3지대','개혁신당'),('우공','우리공화당'),('민노','민주노동당')):
-    d.rectangle([lx,ly+3,lx+10,ly+13],fill=COL[pt]); d.text((lx+14,ly),nm,font=FB,fill=(200,200,190)); lx+=14+FB.getlength(nm)+14
+        x+=len(ids)*CELL+14
+    d.line([(LEFT-4,y0+ROWH-1),(BW-10,y0+ROWH-1)],fill=(70,70,70))
+# 왼쪽 정당 목록: 정당마다 단추 그림 하나. 마우스를 올리면 TFRKPHN_wp_<id> (정당 설명과 이끄는 사람)
+d.line([(LEFT-8,TOP-4),(LEFT-8,BH-8)],fill=(70,70,70))
+d.text((12,TOP-2),'정당',font=FR,fill=(235,215,160))
+PARTY=[('hjr','연대','헌정회복연대'),('dmi','민주계','민주계 무소속'),('rfp','제3지대','개혁신당'),('orp','우공','우리공화당'),('dlp','민노','민주노동당')]
+ppos={}
+for i,(pid,pt,nm) in enumerate(PARTY):
+    im=Image.new('RGB',(92,44),(44,45,50)); dd=ImageDraw.Draw(im)
+    dd.rectangle([0,0,7,43],fill=COL[pt]); dd.rectangle([0,0,91,43],outline=(90,90,90))
+    f=FB if FB.getlength(nm)<78 else ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',11,index=1)
+    dd.text((50,22),nm,font=f,fill=(235,235,225),anchor='mm')
+    im.save(OUT+'p_%s.png'%pid)
+    ppos[pid]=(12,TOP+20+i*52)
 bg.save(OUT+'bg.png')
 g='spriteTypes = {\n\tspriteType = { name = "GFX_TFRKPHN_woo_le_bg" texturefile = "gfx/interface/gui/TFRKPHN_woo_le/bg.png" }\n'
+g+=''.join('\tspriteType = { name = "GFX_TFRKPHN_woo_le_p_%s" texturefile = "gfx/interface/gui/TFRKPHN_woo_le/p_%s.png" }\n'%(k,k) for k in ppos)
 g+=''.join('\tspriteType = { name = "GFX_TFRKPHN_woo_le_f_%s" texturefile = "gfx/interface/gui/TFRKPHN_woo_le/f_%s.png" }\n'%(k,k) for k in SRC)+'}\n'
 open(W+'interface/TFRKPHN_woo_le_panel.gfx','w',encoding='utf-8',newline='\n').write(g)
 gui='''# [안내] 우원식 지방선거 결정 탭 위 후보 패널. tools/woo_le26/panel.py 가 만든다.
@@ -69,7 +78,20 @@ guiTypes = {
 '''%(BH+14,BH+12)
 for k,(x,y) in pos.items():
     gui+='\t\t\ticonType = { name = "TFRKPHN_woo_le_f_%s" position = { x = %d y = %d } spriteType = "GFX_TFRKPHN_woo_le_f_%s" pdx_tooltip = "TFRKPHN_wb_%s" }\n'%(k,x+8,y+6,k,k)
+for k,(x,y) in ppos.items():
+    gui+='\t\t\ticonType = { name = "TFRKPHN_woo_le_p_%s" position = { x = %d y = %d } spriteType = "GFX_TFRKPHN_woo_le_p_%s" pdx_tooltip = "TFRKPHN_wp_%s" }\n'%(k,x+8,y+6,k,k)
 gui+='\t\t}\n\t}\n}\n'
+# 정당 설명
+PD={'hjr':'포격 뒤 헌법을 되살린다는 약속 하나로 보수계, 중도계, 민주계,\\n진보계 네 진영이 손잡은 연정입니다. 우원식 대통령의 정부를\\n떠받칩니다. 이번 선거에는 주로 보수계와 중도계 후보를 냈습니다.\\n \\n§Y이끄는 사람:§! 우원식 대통령',
+ 'dmi':'헌법재판소의 해산 결정으로 더불어민주당은 사라졌고, 법은 그\\n이름과 강령을 다시 쓰지 못하게 막았습니다. 옛 민주당 사람들은\\n무소속으로 등록하고 같은 색 점퍼로 서로를 알아보게 했습니다.\\n연정 안에서 헌정회복연대와 지역마다 후보를 나눕니다.\\n \\n§Y구심점:§! 김부겸',
+ 'rfp':'국민의힘을 떠난 사람들이 세운 제3지대 정당입니다. 연정에도\\n양 끝에도 서지 않고, 단일화를 거부한 채 독자 후보를 냅니다.\\n \\n§Y대표:§! 천하람',
+ 'orp':'박근혜 전 대통령을 따르던 사람들이 만든 정당입니다. 조원진\\n정부의 여당이었고, 그가 물러난 뒤에도 두 번의 탄핵을 의회\\n쿠데타라 부르며 태극기 집회의 표를 모읍니다. 패전 뒤 국민의힘을\\n떠나온 의원들도 함께합니다.\\n \\n§Y이끄는 사람:§! 황교안 상임선거대책위원장, 서청원 상임고문',
+ 'dlp':'연정에 들어가지 않은 좌파들이 모여 만든 정당입니다. 진보당 계열의\\n지역 조직, 노동당 사람들, 혁명적 사회주의 그룹, 정의당을 떠나온\\n청년 당원들이 함께합니다. 재벌 해체와 한미동맹 재검토를 내겁니다.\\n \\n§Y공동대표:§! 윤종오, 이백윤'}
+NM=dict((a,c) for a,b,c in PARTY)
+for v in PD.values():
+    for b in ['아니라','다만','그날 밤','·','…','—']: assert b not in v,b
+y='l_korean:\n # [안내] 우원식 지방선거 패널 정당 설명 (tools/woo_le26/panel.py)\n'+''.join(' TFRKPHN_wp_%s:0 "§Y%s§!\\n%s"\n'%(k,NM[k],v) for k,v in PD.items())
+open(W+'localisation/korean/TFRKPHN_woo_le26_party_l_korean.yml','w',encoding='utf-8-sig',newline='\n').write(y)
 open(W+'interface/TFRKPHN_woo_le_panel.gui','w',encoding='utf-8',newline='\n').write(gui)
 sg='''# [안내] 우원식 지방선거 결정 탭 위 후보 패널. tools/woo_le26/panel.py 가 만든다.
 scripted_gui = {
