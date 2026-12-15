@@ -53,7 +53,7 @@ SD=W+'gfx/interface/TFRKPHN_pick_small/'; os.makedirs(SD,exist_ok=True)
 SM={'cho':W+'gfx/leaders/KOR/TFRKPHN_cho_won_jin_new.png','ahn':W+'gfx/leaders/KOR/TFRKPHN_ahn_cheol_soo.png','sim':KP+'KOR_sim_sang_jung.png',
     'ljm':KP+'KOR_lee_jae_myung_president.png','ljs':KP+'KOR_lee_jun_seok.png'}
 for k,f in SM.items(): Image.open(f).convert('RGB').resize((78,105),Image.LANCZOS).save(SD+'%s.png'%k)
-SP3='\\n'*3; SP4='\\n'*4
+SP3='\\n'*4; SP4='\\n'*5
 def row(ks): return SP3+'  '+' '.join('£GFX_TFRKPHN_ps_%s'%k for k in ks)+SP4
 LOC['TFRKPHN_pick_7031']=('§Y제21대 대통령 선거 후보들§!'+row(['cho','ahn','sim','ljm'])+
  '§Y조원진§! 우리공화당, 30.9퍼센트. 대구 달서병 3선, 대한애국당을 만든 사람\\n'
