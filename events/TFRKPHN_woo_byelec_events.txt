@@ -1,0 +1,38 @@
+# [안내] 우원식 정부 초기 보궐선거 (2026-12-15). tools/woo_byelec/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7884
+	title = tfrkphn.7884.t
+	desc = tfrkphn.7884.d
+	picture = GFX_TFRKPHN_assembly_vote
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { has_country_flag = TFRKPHN_dpk_dissolved NOT = { has_country_flag = TFRKPHN_woo_ge28_done } }
+	option = {
+		name = tfrkphn.7884.a
+		custom_effect_tooltip = TFRKPHN_woo_byelec_tt
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = TFRKPHN_dpk_vac } } set_variable = { TFRKPHN_dpk_vac = 0 } }
+			if = { limit = { NOT = { has_variable = KOR_NatAsm_ORP_seats } } set_variable = { KOR_NatAsm_ORP_seats = 0 } }
+			set_temp_variable = { by_dp = TFRKPHN_dpk_vac }
+			multiply_temp_variable = { by_dp = 0.7 }
+			round_temp_variable = by_dp
+			set_temp_variable = { by_ppp = TFRKPHN_dpk_vac }
+			multiply_temp_variable = { by_ppp = 0.2 }
+			round_temp_variable = by_ppp
+			set_temp_variable = { by_orp = TFRKPHN_dpk_vac }
+			subtract_from_temp_variable = { by_orp = by_dp }
+			subtract_from_temp_variable = { by_orp = by_ppp }
+			add_to_variable = { KOR_NatAsm_DP_seats = by_dp }
+			add_to_variable = { KOR_NatAsm_PPP_seats = by_ppp }
+			add_to_variable = { KOR_NatAsm_ORP_seats = by_orp }
+			set_variable = { TFRKPHN_dpk_vac = 0 }
+			if = { limit = { check_variable = { KOR_NatAsm_DP_seats > 0 } NOT = { has_country_flag = TFRKPHN_snd_formed } }
+				set_country_flag = TFRKPHN_dpk_indbloc
+				set_party_name = { ideology = social_liberal long_name = TFRKPHN_dpk_indbloc_party_long name = TFRKPHN_dpk_indbloc_party }
+			}
+			KOR_rerender_NatAsm = yes
+		}
+		add_political_power = 25
+	}
+}
