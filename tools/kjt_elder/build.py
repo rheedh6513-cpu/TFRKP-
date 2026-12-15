@@ -116,65 +116,60 @@ country_event = { id = tfrkphn.7873 title = tfrkphn.7873.t desc = tfrkphn.7873.d
 ''')
 print('ok',[len(d.replace(chr(10),'')) for d in (D1,D2,D3)])
 
-# ---- 지도자는 윤상현, 국가수반은 김진태 (사용자 2026-12-15 "윤상현으로 바꾸고 tfr독일처럼 국가수반이 김진태로") ----
-open(W+'common/ideas/TFRKPHN_kjt_elder_ideas.txt','w',encoding='utf-8',newline='\n').write('''# [안내] 원로의 자리: 국가수반 김진태 (tools/kjt_elder)
+# ---- TFR 독일 방식 (사용자 2026-12-15 "윤상현으로 바꾸고 tfr독일처럼 국가수반이 김진태로") ----
+# TFR 독일: 지도자 칸 = 국가수반(슈타인마이어, hos_ 특성), 총리(수상)는 내각의 head_minister 칸.
+# 그래서 지도자는 김진태 그대로 두고 국가수반 특성을 붙이며, 윤상현은 정부 수반(head_minister) 칸에 앉힌다.
+import os
+for f in ['common/ideas/TFRKPHN_kjt_elder_ideas.txt','common/scripted_effects/TFRKPHN_kjt_elder_scripted_effects.txt']:
+    if os.path.exists(W+f): os.remove(W+f)
+open(W+'common/ideas/TFRKPHN_kjt_elder_cabinet_ideas.txt','w',encoding='utf-8',newline='\n').write("""# [안내] 원로의 자리: 정부 수반 윤상현 (tools/kjt_elder)
 ideas = {
-	country = {
-		TFRKPHN_kjt_elder_hos = {
-			picture = TFRKPHN_kim_jin_tae
-			allowed_civil_war = { always = yes }
-			removal_cost = -1
-			modifier = {
-				stability_factor = 0.05
-				political_power_factor = 0.10
-				drift_defence_factor = 0.20
+	head_minister = {
+		TFRKPHN_kjt_elder_ysh_HM = {
+			picture = KOR_yoon_sang_hyeon
+			allowed = { original_tag = KOR }
+			allowed_to_remove = { head_minister_trigger = yes }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_kjt_elder_ysh }
+			traits = {
+				TFRKPHN_faction_ORP
+				TFRKPHN_trait_ysh_hm
 			}
 		}
 	}
 }
-''')
-open(W+'common/country_leader/TFRKPHN_ysh_traits.txt','w',encoding='utf-8',newline='\n').write('''# [안내] 원로의 자리: 윤상현 대통령 특성 (tools/kjt_elder)
+""")
+open(W+'common/country_leader/TFRKPHN_ysh_traits.txt','w',encoding='utf-8',newline='\n').write("""# [안내] 원로의 자리: 국가수반 김진태 특성과 정부 수반 윤상현 특성 (tools/kjt_elder)
 leader_traits = {
-	TFRKPHN_trait_leader_ysh = {
+	TFRKPHN_trait_hos_elder = {
 		random = no
-		political_power_factor = -0.10
-		stability_factor = 0.03
+		stability_factor = 0.05
+		political_power_factor = 0.10
+		drift_defence_factor = 0.20
 		ai_will_do = { factor = 1 }
 	}
-}
-''')
-open(W+'common/scripted_effects/TFRKPHN_kjt_elder_scripted_effects.txt','w',encoding='utf-8',newline='\n').write('''# [안내] 원로의 자리: 윤상현을 지도자로 (tools/kjt_elder)
-TFRKPHN_lead_ysh = {
-	if = { limit = { NOT = { has_character = KOR_yoon_sang_hyun_char } } recruit_character = KOR_yoon_sang_hyun_char }
-	if = { limit = { has_character = KOR_yoon_sang_hyun_char NOT = { has_country_flag = TFRKPHN_ysh_role } }
-		set_country_flag = TFRKPHN_ysh_role
-		KOR_yoon_sang_hyun_char = { add_country_leader_role = { country_leader = { desc = TFRKPHN_ysh_desc ideology = korean_ilminism traits = { TFRKPHN_trait_leader_ysh } expire = "2065.1.1" } promote_leader = yes } }
+	TFRKPHN_trait_ysh_hm = {
+		random = no
+		political_power_factor = -0.05
+		stability_factor = 0.03
 	}
-	else_if = { limit = { has_character = KOR_yoon_sang_hyun_char NOT = { has_country_leader = { character = KOR_yoon_sang_hyun_char ruling_only = yes } } } KOR_yoon_sang_hyun_char = { promote_character = korean_ilminism } }
 }
-''')
-# 7872 선택지에 효과
+""")
 EVF=W+'events/TFRKPHN_kjt_elder_events.txt'; t=open(EVF,encoding='utf-8').read()
-t=t.replace('option = { name = tfrkphn.7872.a }','option = { name = tfrkphn.7872.a custom_effect_tooltip = TFRKPHN_kjt_elder_ysh_tt set_country_flag = TFRKPHN_kjt_elder_ysh TFRKPHN_lead_ysh = yes add_ideas = TFRKPHN_kjt_elder_hos }')
+t=t.replace('option = { name = tfrkphn.7872.a }','option = { name = tfrkphn.7872.a custom_effect_tooltip = TFRKPHN_kjt_elder_ysh_tt set_country_flag = TFRKPHN_kjt_elder_ysh hidden_effect = { if = { limit = { has_idea = TFRKPHN_kjtc_kim_tae_heum_HM } remove_ideas = TFRKPHN_kjtc_kim_tae_heum_HM } } add_ideas = TFRKPHN_kjt_elder_ysh_HM add_country_leader_trait = TFRKPHN_trait_hos_elder }')
 open(EVF,'w',encoding='utf-8',newline='\n').write(t)
-# 지킴이: 김진태로 되돌리지 않게
+# 앞서 넣었던 지도자 지킴이 고침은 되돌린다
 p=W+'common/on_actions/TFRKPHN_regime_guard_on_actions.txt'; g=open(p,encoding='utf-8').read()
-a='\t\t\t\telse_if = { limit = { has_country_flag = TFRKPHN_kjt_pres } if = { limit = { has_country_flag = TFRKPHN_kjt_made } }'
-if 'kjt_elder_ysh' not in g:
-    assert g.count(a)==1
-    g=g.replace(a,'\t\t\t\telse_if = { limit = { has_country_flag = TFRKPHN_kjt_elder_ysh } TFRKPHN_lead_ysh = yes }\t# 원로의 자리 (tools/kjt_elder)\n'+a)
-    open(p,'w',encoding='utf-8',newline='').write(g)
+g=g.replace('\t\t\t\telse_if = { limit = { has_country_flag = TFRKPHN_kjt_elder_ysh } TFRKPHN_lead_ysh = yes }\t# 원로의 자리 (tools/kjt_elder)\n','')
+open(p,'w',encoding='utf-8',newline='').write(g)
 p=W+'common/on_actions/TFRKPHN_kjt_kmu_cabinet_on_actions.txt'; g=open(p,encoding='utf-8').read()
-a='if = { limit = { has_country_flag = TFRKPHN_kjt_pres NOT = { has_country_flag = TFRKPHN_kjt_fallen }'
-if 'kjt_elder_ysh' not in g:
-    assert g.count(a)>=1
-    g=g.replace(a,'if = { limit = { has_country_flag = TFRKPHN_kjt_pres NOT = { has_country_flag = TFRKPHN_kjt_elder_ysh } NOT = { has_country_flag = TFRKPHN_kjt_fallen }')
-    open(p,'w',encoding='utf-8',newline='').write(g)
+g=g.replace(' NOT = { has_country_flag = TFRKPHN_kjt_elder_ysh }','')
+open(p,'w',encoding='utf-8',newline='').write(g)
 with open(W+'localisation/korean/TFRKPHN_kjt_elder_l_korean.yml','a',encoding='utf-8',newline='\n') as f:
-    f.write('''\n TFRKPHN_kjt_elder_hos:0 "국가수반: 원로회의 의장 김진태"
- TFRKPHN_kjt_elder_hos_desc:0 "대통령은 윤상현이지만, 국무회의 안건은 매주 삼청동 국가원로회의를 거쳐 돌아옵니다. 원로회의 의장 김진태는 결재하지 않고 의견만 냅니다. 그 의견과 다른 결정이 나온 적은 없습니다."
- TFRKPHN_kjt_elder_ysh_tt:0 "§Y윤상현§!이 대통령이 됩니다. §Y김진태§!는 국가원로회의 의장으로 국가수반 자리에 남습니다."
- TFRKPHN_trait_leader_ysh:0 "원로회의의 대통령"
- TFRKPHN_ysh_desc:0 "출생: 1962년 대한민국 충청남도 청양군\\n\\n이력: 인천 동구 미추홀구을 국회의원\\n\\n윤상현은 자리를 바꾸던 시절 김진태와 대통령 자리를 한 차례 주고받았습니다. 김진태가 불출마를 선언하고 후계자로 그의 이름을 부르자 여당은 그를 대통령 후보로 추대했고, 그는 득표율 61퍼센트로 당선되었습니다.\\n\\n대통령이 된 뒤에도 국무회의 안건은 매주 삼청동 국가원로회의를 거쳐 돌아옵니다. 신문은 그를 대통령이라 부르지만, 외국 대사들은 신임장을 낸 뒤 삼청동에 들르는 길을 먼저 익혔습니다."
-''')
-print('hos ok')
+    f.write("""
+ TFRKPHN_kjt_elder_ysh_tt:0 "§Y김진태§!는 국가원로회의 의장으로 국가수반 자리에 남고, §Y윤상현§!이 대통령으로 정부를 이끕니다."
+ TFRKPHN_kjt_elder_ysh_HM:0 "윤상현"
+ TFRKPHN_trait_hos_elder:0 "국가원로회의 의장"
+ TFRKPHN_trait_ysh_hm:0 "원로회의의 대통령"
+""")
+print('tfr ok')

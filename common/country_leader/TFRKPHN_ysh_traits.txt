@@ -1,9 +1,15 @@
-# [안내] 원로의 자리: 윤상현 대통령 특성 (tools/kjt_elder)
+# [안내] 원로의 자리: 국가수반 김진태 특성과 정부 수반 윤상현 특성 (tools/kjt_elder)
 leader_traits = {
-	TFRKPHN_trait_leader_ysh = {
+	TFRKPHN_trait_hos_elder = {
 		random = no
-		political_power_factor = -0.10
-		stability_factor = 0.03
+		stability_factor = 0.05
+		political_power_factor = 0.10
+		drift_defence_factor = 0.20
 		ai_will_do = { factor = 1 }
+	}
+	TFRKPHN_trait_ysh_hm = {
+		random = no
+		political_power_factor = -0.05
+		stability_factor = 0.03
 	}
 }
