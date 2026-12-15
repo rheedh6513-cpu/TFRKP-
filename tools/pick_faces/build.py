@@ -44,18 +44,18 @@ edit('events/TFRKPHN_hong_succ_events.txt',[('tfrkphn.7660.a','TFRKPHN_pick_7660
 print('ok')
 
 # ---- 3순위: 결과 사건 (2026-12-16 "그래")
-# 21대 대선 결과(7031)는 다섯 명이라 작은 얼굴(78x105)을 한 줄로, 소개는 한 줄씩. 장동혁은 초상이 없어 이름만.
+# 21대 대선 결과(7031)는 다섯 명이라 작은 얼굴(78x105)을 한 줄로, 소개는 한 줄씩.
 # 22대 총선(7319)은 각 당을 이끄는 얼굴 한 줄. 서울시장 보궐(7617) 나경원, 대선 결과 홍준표(241), 이인제(245), 오세훈(246, 346).
 from PIL import Image
 import os
 KP='/tmp/claude-0/-home-claude/055f542b-8f03-5118-8c48-a2ad76f47cfc/scratchpad/kpl/leaders/KOR/'
 SD=W+'gfx/interface/TFRKPHN_pick_small/'; os.makedirs(SD,exist_ok=True)
 SM={'cho':W+'gfx/leaders/KOR/TFRKPHN_cho_won_jin_new.png','ahn':W+'gfx/leaders/KOR/TFRKPHN_ahn_cheol_soo.png','sim':KP+'KOR_sim_sang_jung.png',
-    'ljm':KP+'KOR_lee_jae_myung_president.png','ljs':KP+'KOR_lee_jun_seok.png'}
+    'ljm':KP+'KOR_lee_jae_myung_president.png','ljs':KP+'KOR_lee_jun_seok.png','jdh':W+'gfx/leaders/KOR/TFRKPHN_jang_dong_hyuk.png'}
 for k,f in SM.items(): Image.open(f).convert('RGB').resize((78,105),Image.LANCZOS).save(SD+'%s.png'%k)
 SP3='\\n'*4; SP4='\\n'*5
 def row(ks): return SP3+'  '+' '.join('£GFX_TFRKPHN_ps_%s'%k for k in ks)+SP4
-LOC['TFRKPHN_pick_7031']=('§Y제21대 대통령 선거 후보들§!'+row(['cho','ahn','sim','ljm'])+
+LOC['TFRKPHN_pick_7031']=('§Y제21대 대통령 선거 후보들§!'+row(['cho','ahn','sim','ljm','jdh'])+
  '§Y조원진§! 우리공화당, 30.9퍼센트. 대구 달서병 3선, 대한애국당을 만든 사람\\n'
  '§Y안철수§! 국민의당, 30.3퍼센트. 의사이자 백신 개발자, 국민의당 창당\\n'
  '§Y심상정§! 정의당, 18.6퍼센트. 구로공단 노동운동가, 정의당 대표\\n'
