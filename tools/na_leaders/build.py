@@ -42,9 +42,49 @@ loc['TFRKPHN_NA_hjr_full']=L['TFRKPHN_NA_hjr_desc']+'\\n'+block('kms')
 loc['TFRKPHN_NA_ind_full']=L['TFRKPHN_NA_ind_desc']+'\\n'+block('kbg')
 loc['TFRKPHN_NA_orp_full_cho']=L['TFRKPHN_NA_orp_desc']+'\\n'+block('cwj')
 loc['TFRKPHN_NA_orp_full_hka']=L['TFRKPHN_NA_orp_desc']+'\\n'+block('hka')
+
+# ---- 실제 역사의 이전 당 대표들 (2026-12-16 사용자 "실제 역사에서 그 이전 당대표들도, 당 대표가 바뀌면 지도자도 바뀌게")
+# 게임은 2020.1.1에 시작한다. 날짜로 고른다. 2022년 3월 대선부터는 이 모드의 역사(홍준표 정부)라 이준석, 이재명이 계속 이끈다.
+# 초상이 없는 사람(이해찬, 김태년, 윤호중, 박지현, 김종인, 심재철)은 그림 없이 소개만. 그림이 오면 PIC 에 넣고 다시 돌린다.
+H={
+ 'lhc':(None,bio('이해찬','1952년, 충청남도 청양','서울대학교 사회학과','1974년 민청학련 사건으로 옥고를 치렀습니다. 1988년 서울 관악을에서\n처음 국회의원에 당선된 뒤 일곱 번 당선됐고, 교육부 장관과\n국무총리를 지냈습니다. 2018년 민주당 대표가 됐습니다.')),
+ 'lny':('gfx/leaders/KOR/KOR_lee_nak_yon.png',bio('이낙연','1952년, 전라남도 영광','서울대학교 법학과','동아일보 기자로 일하다 2000년 국회의원에 처음 당선됐고, 다섯 번\n당선됐습니다. 2014년 전라남도지사, 2017년 국무총리가 됐고,\n2020년 8월 민주당 대표가 됐습니다.')),
+ 'ktn':(None,bio('김태년','1964년, 전라남도 순천','','경기 성남 수정에서 세 번 국회의원에 당선됐고, 2020년 원내대표가\n됐습니다. 이낙연이 대선 경선을 위해 물러나자 당 대표 직무를\n대행했습니다.')),
+ 'syg':('gfx/leaders/KOR/KOR_song_young_gill_president.png',bio('송영길','1963년, 전라남도 고흥','연세대학교 경영학과','인천 계양을에서 다섯 번 국회의원에 당선됐고, 2010년 인천시장이\n됐습니다. 2021년 5월 민주당 대표가 됐습니다.')),
+ 'yhj':(None,bio('윤호중','1963년, 경기도 가평','서울대학교 철학과','경기 구리에서 네 번 국회의원에 당선됐고, 2021년 원내대표가\n됐습니다. 2022년 대선에서 진 뒤 공동비상대책위원장을 맡았습니다.')),
+ 'pjh':(None,bio('박지현','1996년','','대학생 시절 텔레그램 성착취 사건을 처음 세상에 알린 추적단\n불꽃의 활동가입니다. 2022년 스물여섯 살에 공동비상대책위원장을\n맡았습니다.')),
+ 'wsh':('gfx/leaders/KOR/TFRKPHN_woo_sang_ho.png',bio('우상호','1962년, 강원도 철원','연세대학교 국어국문학과','1987년 연세대 총학생회장으로 6월 항쟁에 섰습니다. 서울 서대문갑에서\n네 번 국회의원에 당선됐고, 2016년 원내대표를 지냈습니다. 2022년\n6월 비상대책위원장을 맡았습니다.')),
+ 'hka2':('gfx/leaders/KOR/KOR_hwang_kyo_ahn.png',bio('황교안','1957년, 서울','경기고등학교, 성균관대학교 법학과','공안 검사로 오래 일했고 법무부 장관과 국무총리를 지냈으며, 2016년\n대통령 권한대행을 맡았습니다. 2019년 자유한국당 대표가 됐고,\n2020년 2월 미래통합당을 출범시켰습니다.')),
+ 'sjc':(None,bio('심재철','1958년, 광주','서울대학교 국어국문학과','1980년 서울대 총학생회장으로 서울의 봄을 이끌었습니다. MBC 기자를\n거쳐 경기 안양 동안을에서 다섯 번 국회의원에 당선됐고, 국회부의장과\n원내대표를 지냈습니다. 총선 패배 뒤 대표 권한대행을 맡았습니다.')),
+ 'jhy':('gfx/leaders/KOR/KOR_joo_ho_young.png',bio('주호영','1960년, 경상북도 울진','영남대학교 법학과','판사로 일하다 2004년 대구 수성을에서 처음 국회의원에 당선됐고,\n다섯 번 당선됐습니다. 특임장관을 지냈고, 원내대표로서 대표\n권한대행을 맡았습니다.')),
+ 'kji':(None,bio('김종인','1940년, 서울','독일 뮌스터대학교 경제학 박사','비례대표로 다섯 번 국회의원이 됐고, 보건사회부 장관과 청와대\n경제수석을 지냈습니다. 1987년 헌법의 경제민주화 조항을 만들었습니다.\n2016년 민주당 비상대책위원회 대표를 지냈고, 2020년 6월 미래통합당\n비상대책위원장이 됐습니다.')),
+}
+for k,(f,b) in H.items():
+    for x in BAN: assert x not in b,(k,x)
+    P[k]=(f,b.replace('\n','\\n'))
+def blockm(ks,title='당을 이끄는 사람'):
+    pics=[k for k in ks if P[k][0]]
+    s='\\n§W------------§!\\n§Y%s§!'%title
+    if pics: s+=PAD+'   '+'   '.join('£GFX_TFRKPHN_nl_%s'%k for k in pics)+PAD2
+    else: s+='\\n'
+    return s+'\\n \\n'.join(P[k][1] for k in ks)
+DPT=[('2020.8.29',['lhc'],'당을 이끄는 사람'),('2021.3.9',['lny'],'당을 이끄는 사람'),('2021.5.2',['ktn'],'당 대표 직무대행'),('2022.3.11',['syg'],'당을 이끄는 사람'),
+     ('2022.6.10',['yhj','pjh'],'공동비상대책위원장'),('2022.8.28',['wsh'],'비상대책위원장'),(None,['ljm'],'당을 이끄는 사람')]
+PPT=[('2020.4.16',['hka2'],'당을 이끄는 사람'),('2020.5.8',['sjc'],'당 대표 권한대행'),('2020.6.1',['jhy'],'당 대표 권한대행'),('2021.4.8',['kji'],'비상대책위원장'),
+     ('2021.6.11',['jhy'],'당 대표 권한대행'),(None,['ljs'],'당을 이끄는 사람')]
+SLX='# [안내] 국회 탭 민주당계, 보수정당 칸의 당 지도자를 날짜로 고른다. tools/na_leaders/build.py 가 만든다.\n'
+for nm,T in (('dp',DPT),('ppp',PPT)):
+    SLX+='defined_text = {\n\tname = TFRKPHN_NA_%s_lead\n'%nm
+    for i,(d,ks,ti) in enumerate(T):
+        key='TFRKPHN_NA_%s_lead%d'%(nm,i); loc[key]=blockm(ks,ti)
+        SLX+='\ttext = { %slocalization_key = %s }\n'%(('trigger = { date < %s } '%d) if d else '',key)
+    SLX+='}\n'
+open(W+'common/scripted_localisation/TFRKPHN_na_leaders_scripted_loc.txt','w',encoding='utf-8',newline='\n').write(SLX)
+loc['TFRKPHN_NA_dp_full']='[GetNatAsmPartyDesc][TFRKPHN_NA_dp_lead]'
+loc['TFRKPHN_NA_ppp_full']='[GetNatAsmPartyDesc][TFRKPHN_NA_ppp_lead]'
 y='l_korean:\n # [안내] 국회 탭 정당 설명의 당 지도자 (tools/na_leaders/build.py)\n'+''.join(' %s:0 "%s"\n'%(k,v) for k,v in loc.items())
 open(W+'localisation/korean/TFRKPHN_na_leaders_l_korean.yml','w',encoding='utf-8-sig',newline='\n').write(y)
-g='spriteTypes = {\n'+''.join('\tspriteType = {\n\t\tname = "GFX_TFRKPHN_nl_%s"\n\t\ttexturefile = "%s"\n\t\tlegacy_lazy_load = no\n\t}\n'%(k,f) for k,(f,b) in P.items())+'}\n'
+g='spriteTypes = {\n'+''.join('\tspriteType = {\n\t\tname = "GFX_TFRKPHN_nl_%s"\n\t\ttexturefile = "%s"\n\t\tlegacy_lazy_load = no\n\t}\n'%(k,f) for k,(f,b) in P.items() if f)+'}\n'
 open(W+'interface/TFRKPHN_na_leaders.gfx','w',encoding='utf-8',newline='\n').write(g)
 p=W+'common/scripted_localisation/TFRKPHN_natasm_orp_scripted_localisation.txt'
 raw=open(p,'rb').read(); bom=raw[:3]==b'\xef\xbb\xbf'; s=raw.decode('utf-8-sig'); crlf='\r\n' in s; s=s.replace('\r\n','\n')
