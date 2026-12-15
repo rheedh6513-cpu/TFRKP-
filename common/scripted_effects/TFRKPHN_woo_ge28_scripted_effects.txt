@@ -1,0 +1,26 @@
+# [안내] 우원식 루트 23대 총선 의석과 신민당 합류. tools/woo_ge28/build.py 가 만든다.
+TFRKPHN_woo_ge28 = {
+	set_country_flag = TFRKPHN_woo_ge28_done
+	set_variable = { KOR_NatAsm_PPP_seats = 104 }	# 헌정회복연대 (2번 칸)
+	set_variable = { KOR_NatAsm_DP_seats = 92 }	# 민주계 (1번 칸, 뒤에 신민당)
+	set_variable = { KOR_NatAsm_PP_seats = 38 }	# 제3지대
+	set_variable = { KOR_NatAsm_JP_seats = 22 }	# 진보 정당
+	set_variable = { KOR_NatAsm_ORP_seats = 26 }	# 우리공화당
+	set_variable = { KOR_NatAsm_Ind_seats = 18 }
+	set_variable = { TFRKPHN_dpk_vac = 0 }
+	if = { limit = { has_country_flag = TFRKPHN_dpk_dissolved NOT = { has_country_flag = TFRKPHN_snd_formed } }
+		set_country_flag = TFRKPHN_dpk_indbloc
+		set_party_name = { ideology = social_liberal long_name = TFRKPHN_dpk_indbloc_party_long name = TFRKPHN_dpk_indbloc_party }
+	}
+	KOR_rerender_NatAsm = yes
+}
+TFRKPHN_snd_merge = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_woo_ge28_done } } TFRKPHN_woo_ge28 = yes }	# 총선을 건너뛴 판에서도 의석이 비지 않게
+	set_temp_variable = { snd_in = 30 }
+	if = { limit = { check_variable = { KOR_NatAsm_PP_seats < 30 } } set_temp_variable = { snd_in = KOR_NatAsm_PP_seats } }
+	subtract_from_variable = { KOR_NatAsm_PP_seats = snd_in }
+	add_to_variable = { KOR_NatAsm_DP_seats = snd_in }
+	clr_country_flag = TFRKPHN_dpk_indbloc
+	set_party_name = { ideology = social_liberal long_name = TFRKPHN_snd_party_long name = TFRKPHN_snd_party }
+	KOR_rerender_NatAsm = yes
+}

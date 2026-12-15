@@ -315,6 +315,7 @@ focus_tree = {
 		available = { date > 2028.4.1 OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_woo_ge28_tt hidden_effect = { TFRKPHN_woo_ge28 = yes }	# 23대 총선 의석 (tools/woo_ge28)
 			add_political_power = 25	# b1215
 			custom_effect_tooltip = TFRKPHN_woo_end_tt
 			hidden_effect = { TFRKPHN_woo_hand_set = yes if = { limit = { TFRKPHN_woo_good = yes } country_event = tfrkphn.7051 } else = { country_event = tfrkphn.7052 } }

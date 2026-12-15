@@ -21,6 +21,7 @@ country_event = {
 	option = {
 		name = tfrkphn.7082.a
 		set_country_flag = TFRKPHN_snd_formed	# 국회 탭 이름 (natasm_dp.py)
+		custom_effect_tooltip = TFRKPHN_snd_merge_tt hidden_effect = { TFRKPHN_snd_merge = yes }	# 신민당이 민주당 칸을 이어받음 (tools/woo_ge28)
 		add_political_power = 25
 		hidden_effect = { country_event = { id = tfrkphn.7062 days = 14 } }
 	}
