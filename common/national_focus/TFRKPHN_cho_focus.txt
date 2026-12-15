@@ -568,6 +568,13 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_cho_k23 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_cho_tt_birth20	# 저출산 대응 20단계 (사용자 2026-12-15)
+			hidden_effect = {	# KP 효과는 10, 20... 에 딱 닿을 때만 국민정신을 바꾸므로 1씩 스무 번 올린다
+				for_loop_effect = {
+					start = 0 end = 20 compare = less_than add = 1 value = TFRKPHN_i
+					if = { limit = { check_variable = { KOR_korea_no_sex_var < 50 } } set_temp_variable = { KOR_korea_no_sex_var_temp = 1 } KOR_aging_population_check_up_effect = yes }
+				}
+			}
 			custom_effect_tooltip = TFRKPHN_cb_k24_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_mp = 0.03 } add_to_variable = { TFRKPHN_cb_stab = 0.01 } force_update_dynamic_modifier = yes } }
 			hidden_effect = { country_event = { id = tfrkphn.7288 hours = 6 } }

@@ -370,5 +370,6 @@ for i,f,fid,pic,t,d,a in EV:
         s=s[:k+1]+f'\t\t\tcountry_event = {{ id = tfrkphn.{i} days = 3 }}\t# 되살린 칸의 사건 (tools/restore_ev)\n'+s[k+1:]
         open(p,'w',encoding='utf-8',newline='').write(s)
     print(i,t,n,'자')
+loc.append(' TFRKPHN_cho_tt_birth20:0 "저출산 대응 단계가 §G20단계§! 상승합니다.\\n§g10단계마다 고령화 국민정신이 한 칸 나아집니다. 최대 50단계입니다.§!"')
 open(W+'localisation/korean/TFRKPHN_restore_ev_l_korean.yml','w',encoding='utf-8-sig',newline='\n').write('\n'.join(loc)+'\n')
 open(W+'events/TFRKPHN_restore_ev_events.txt','w',encoding='utf-8',newline='\n').write('\n'.join(ev)+'\n')
