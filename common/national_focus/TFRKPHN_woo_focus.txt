@@ -57,6 +57,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_woo_03 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			country_event = { id = tfrkphn.7857 days = 3 }	# 되살린 칸의 사건 (tools/restore_ev)
 			custom_effect_tooltip = TFRKPHN_woo_openp5_tt
 			hidden_effect = { add_to_variable = { TFRKPHN_woo_open = 5 } clamp_variable = { var = TFRKPHN_woo_open min = 0 max = 100 } TFRKPHN_woo_check = yes }
 			add_stability = 0.02
@@ -131,6 +132,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_woo_08 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			country_event = { id = tfrkphn.7858 days = 3 }	# 되살린 칸의 사건 (tools/restore_ev)
 			custom_effect_tooltip = TFRKPHN_woo_openp5_tt
 			hidden_effect = { add_to_variable = { TFRKPHN_woo_open = 5 } clamp_variable = { var = TFRKPHN_woo_open min = 0 max = 100 } TFRKPHN_woo_check = yes }
 			add_political_power = 25
@@ -191,6 +193,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_woo_12 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			country_event = { id = tfrkphn.7859 days = 3 }	# 되살린 칸의 사건 (tools/restore_ev)
 			custom_effect_tooltip = TFRKPHN_woo_openp5_tt
 			hidden_effect = { add_to_variable = { TFRKPHN_woo_open = 5 } clamp_variable = { var = TFRKPHN_woo_open min = 0 max = 100 } TFRKPHN_woo_check = yes }
 			add_stability = 0.02

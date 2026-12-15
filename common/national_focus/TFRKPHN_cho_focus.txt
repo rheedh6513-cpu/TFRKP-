@@ -967,7 +967,7 @@ focus_tree = {
 	}
 	focus = {
 		id = TFRKPHN_cho_ef4
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_TFRKPHN_cho_fef4
 		x = 14	# kjt_maidan
 		y = 24
 		cost = 2	# 14일 (end_days.py)
@@ -981,7 +981,7 @@ focus_tree = {
 	}
 	focus = {
 		id = TFRKPHN_cho_ef5
-		icon = GFX_goal_generic_propaganda
+		icon = GFX_focus_TFRKPHN_cho_fef5
 		x = 14	# kjt_maidan
 		y = 25
 		cost = 2	# 14일 (end_days.py)
@@ -1136,6 +1136,7 @@ focus_tree = {
 		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			country_event = { id = tfrkphn.7867 days = 3 }	# 되살린 칸의 사건 (tools/restore_ev)
 			custom_effect_tooltip = TFRKPHN_cb_j2_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_mp = 0.05 } add_to_variable = { TFRKPHN_cb_def = 0.03 } force_update_dynamic_modifier = yes } }
 			army_experience = 15
@@ -1272,6 +1273,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_cho_21 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			country_event = { id = tfrkphn.7868 days = 3 }	# 되살린 칸의 사건 (tools/restore_ev)
 			custom_effect_tooltip = TFRKPHN_cb_t4_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_con = 0.02 } force_update_dynamic_modifier = yes } }
 			add_political_power = 50
@@ -1591,6 +1593,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_cho_r2 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			country_event = { id = tfrkphn.7869 days = 3 }	# 되살린 칸의 사건 (tools/restore_ev)
 			custom_effect_tooltip = TFRKPHN_cb_r3_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_stab = 0.02 } force_update_dynamic_modifier = yes } }
 			add_stability = 0.03
@@ -1733,6 +1736,7 @@ focus_tree = {
 		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			country_event = { id = tfrkphn.7866 days = 3 }	# 되살린 칸의 사건 (tools/restore_ev)
 			custom_effect_tooltip = TFRKPHN_cb_p4_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_res = 0.04 } force_update_dynamic_modifier = yes } }
 			add_tech_bonus = { name = TFRKPHN_cho_p4 bonus = 1 uses = 1 category = electronics }
@@ -1813,6 +1817,7 @@ focus_tree = {
 		available = { has_completed_focus = TFRKPHN_cho_19 NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed }  }
 		ai_will_do = { factor = 3 }
 		completion_reward = { add_political_power = 100 add_stability = 0.03 }
+			country_event = { id = tfrkphn.7870 days = 3 }	# 되살린 칸의 사건 (tools/restore_ev)
 	}
 	focus = {
 		id = TFRKPHN_cho_w4

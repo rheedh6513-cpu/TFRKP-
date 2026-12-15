@@ -53,6 +53,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_kbg_t_03 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			country_event = { id = tfrkphn.7860 days = 3 }	# 되살린 칸의 사건 (tools/restore_ev)
 			add_stability = 0.05
 			add_war_support = -0.03
 		}
@@ -226,6 +227,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_kbg_t_10 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			country_event = { id = tfrkphn.7861 days = 3 }	# 되살린 칸의 사건 (tools/restore_ev)
 			TFRKPHN_pdto_sure = yes	# PDTO 확정 가입 (gaw_sure.py)
 			add_stability = 0.03
 			add_political_power = 25
