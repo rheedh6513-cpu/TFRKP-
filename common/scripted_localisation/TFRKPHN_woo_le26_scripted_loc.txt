@@ -14,6 +14,7 @@ defined_text = {
 }
 defined_text = {
 	name = TFRKPHN_woo_le_seoul
+	text = { trigger = { NOT = { check_variable = { TFRKPHN_woo_le_c > 8 } } } localization_key = TFRKPHN_woo_le_seoul_lost }
 	text = { trigger = { has_country_flag = TFRKPHN_woo_le_u_oh } localization_key = TFRKPHN_woo_le_seoul_oh }
 	text = { trigger = { has_country_flag = TFRKPHN_woo_le_u_jwo } localization_key = TFRKPHN_woo_le_seoul_jwo }
 	text = { localization_key = TFRKPHN_woo_le_seoul_none }

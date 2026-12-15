@@ -14,9 +14,9 @@ def chk(t,minlen=630):
     n=len(re.sub(r'\[[^\]]*\]','',t).replace('\n',''))
     assert n>=minlen,(n,t[:30]); return n
 EV={}
-EV[7896]=('집회와 투표 사이','선거 상황판을 펼친다.','''3월 하순, 중앙선거관리위원회가 제9회 전국동시지방선거 일정을 공고했다. 두 해 사이에 대통령 두 명이 탄핵으로 물러난 나라에서 치르는 첫 전국 선거였다. 민주당은 해산되었고 국민의힘 사람들은 헌정회복연대로 옮겨 갔다. 옛 민주당 사람들은 당명을 쓸 수 없어 무소속으로 출마를 준비했다.
+EV[7896]=('집회와 투표 사이','선거 상황판을 펼친다.','''중앙선거관리위원회가 6월 3일에 치를 제9회 전국동시지방선거 일정을 다시 공고했다. 두 해 사이에 대통령 두 명이 탄핵으로 물러난 나라에서 치르는 첫 전국 선거였다. 민주당은 해산되었고 국민의힘 사람들은 헌정회복연대로 옮겨 갔다. 옛 민주당 사람들은 당명을 쓸 수 없어 무소속으로 출마를 준비했다.
 
-광장은 비어 있지 않았다. 토요일마다 서울역과 광화문에는 태극기를 든 사람들이 모였고, 청년 애국단은 완장을 차고 행렬 앞에 섰다. 그들은 두 번의 탄핵을 의회 쿠데타라고 불렀고, 우리공화당은 그 행렬에서 후보를 골랐다. 일요일에는 반대편 사람들이 같은 자리를 메웠다. 이달 초 연정 밖의 좌파들이 모여 창당한 민주노동당이 그 자리의 주인이었다. 그들은 재벌 해체와 한미동맹 재검토를 외치며 울산에 윤종오, 경기에 김재연을 세우는 등 광역단체장 후보를 냈고, 노동자연대 회원들은 그 유세장에서 신문을 나눠 주었다. 그들은 연정을 탄핵 세력의 연장이라고 불렀다.
+광장은 비어 있지 않았다. 토요일마다 서울역과 광화문에는 태극기를 든 사람들이 모였고, 청년 애국단은 완장을 차고 행렬 앞에 섰다. 그들은 두 번의 탄핵을 의회 쿠데타라고 불렀고, 우리공화당은 그 행렬에서 후보를 골랐다. 일요일에는 반대편 사람들이 같은 자리를 메웠다. 얼마 전 연정 밖의 좌파들이 모여 창당한 민주노동당이 그 자리의 주인이었다. 그들은 재벌 해체와 한미동맹 재검토를 외치며 울산에 윤종오, 경기에 김재연을 세우는 등 광역단체장 후보를 냈고, 노동자연대 회원들은 그 유세장에서 신문을 나눠 주었다. 그들은 연정을 탄핵 세력의 연장이라고 불렀다.
 
 여론조사 회사들은 숫자를 내놓기를 망설였다. 응답을 거부하는 사람이 절반을 넘었고, 응답한 사람들의 표는 양쪽 끝으로 몰렸다. 서울에서는 헌정회복연대의 오세훈과 민주계 무소속 정원오가 둘 다 물러서지 않았고, 개혁신당의 김정철과 민주노동당의 권영국이 그 틈을 노렸다. 부산에서도 현직 박형준과 전재수가 같은 처지였다. 민주계 무소속 후보들은 아직 같은 점퍼 색을 정하지도 못했다.
 
@@ -35,14 +35,14 @@ EV[7898]=('노동자연대의 사무실','멈춘 사업장과 협상한다.','''
 연정 안의 진보 쪽 의원들이 가장 곤란해졌다. 국가보안법 폐지를 오래 주장해 온 그들이 그 법으로 사람을 잡아들인 정부에 앉아 있었다. 진보 정당 출신 의원 한 명은 비공개 연정 회의에서 기소를 거둬 달라고 요구했다가 받아들여지지 않자 자리를 떴다.
 
 한번 시작한 수사를 거둬들일 길은 없었다. 우원식 대통령은 다음 날 아침 청와대에서 노동계 대표들을 만났다. 그는 사업장 문제와 수사는 따로 다루겠다고 말한 뒤, 노동부 장관에게 멈춘 사업장들과 직접 협상하라고 지시했다.''')
-EV[7899]=('민주노동당 창당','일부만 건너갔다.','''3월 초, 서울 영등포의 한 노동회관 강당에서 민주노동당 창당 대회가 열렸다. 연정에 들어가지 않은 좌파들이 한자리에 모였다. 진보당 계열의 지역 조직과 노동당 사람들, 혁명적 사회주의를 내건 작은 그룹들이 같은 강령에 서명했다. 이십여 년 전 국회에 처음 진보 정당 의원을 보냈던 당의 이름을 다시 쓰기로 한 것은 표결 끝에 정해졌다. 공동대표로는 진보당 계열의 윤종오와 노동당 계열의 이백윤이 뽑혔고, 진보당 대표를 지낸 김재연은 경기지사 후보를 맡았다.
+EV[7899]=('민주노동당 창당','일부만 건너갔다.','''서울 영등포의 한 노동회관 강당에서 민주노동당 창당 대회가 열렸다. 연정에 들어가지 않은 좌파들이 한자리에 모였다. 진보당 계열의 지역 조직과 노동당 사람들, 혁명적 사회주의를 내건 작은 그룹들이 같은 강령에 서명했다. 이십여 년 전 국회에 처음 진보 정당 의원을 보냈던 당의 이름을 다시 쓰기로 한 것은 표결 끝에 정해졌다. 공동대표로는 진보당 계열의 윤종오와 노동당 계열의 이백윤이 뽑혔고, 진보당 대표를 지낸 김재연은 경기지사 후보를 맡았다.
 
 창당 준비위원회는 몇 주 전부터 연정 안의 사회민주주의자들에게 사람을 보냈다. 정의당 출신으로 헌정회복연대에 들어간 의원들에게 함께 새 당을 만들자고 제안했다. 의원들은 오래 고민하지 않았다. 그들은 연정 안에서 노동법 개정안을 손에 쥐고 있었고, 그것을 놓고 거리로 나갈 생각은 없다고 답했다.
 
 거절은 깔끔하게 끝나지 않았다. 정의당 계열의 청년 당원 수백 명과 지역위원장 몇 사람이 탈당계를 내고 창당 대회에 왔다. 노동 변호사 권영국도 그 가운데 있었고, 그는 그 자리에서 서울시장 후보로 나서겠다고 밝혔다. 그들은 연정이 탄핵 뒤의 질서를 지키는 데만 매달린다고 말했다. 창당 대회 단상에서는 재벌 해체와 한미동맹 재검토를 담은 강령이 박수로 통과되었다.
 
 연정 안의 진보 쪽 의원들은 그날 저녁 자기 당원들이 빠져나간 명단을 받아 보았다. 우원식 대통령은 다음 날 그 의원들을 청와대로 불러 노동법 개정안을 지방선거 전에 국회에 올리자고 말했고, 정무수석에게 일정표를 다시 짜라고 지시했다.''')
-EV[7900]=('태극기 선대위','대구에서 시작한다.','''3월 하순, 우리공화당은 대구 달서구의 실내 체육관에서 지방선거 선거대책위원회 출범식을 열었다. 조원진이 물러난 뒤 당을 이끌 얼굴을 찾던 당원들은 황교안 전 국무총리를 상임선거대책위원장으로 다시 앞에 세웠다. 대통령 권한대행을 지낸 사람이 원외 정당의 지방선거를 맡게 되었다.
+EV[7900]=('태극기 선대위','대구에서 시작한다.','''우리공화당은 대구 달서구의 실내 체육관에서 지방선거 선거대책위원회 출범식을 열었다. 조원진이 물러난 뒤 당을 이끌 얼굴을 찾던 당원들은 황교안 전 국무총리를 상임선거대책위원장으로 다시 앞에 세웠다. 대통령 권한대행을 지낸 사람이 원외 정당의 지방선거를 맡게 되었다.
 
 단상 옆자리에는 서청원 상임고문이 앉았다. 여덟 번 국회의원을 지낸 그는 연단에 올라 대구와 경북에서 한 번만 더 믿어 달라고 말했다. 체육관을 채운 사람들은 태극기를 흔들었고, 몇몇은 두 번의 탄핵을 받아들이지 않겠다는 손팻말을 들었다. 당 사무국은 체육관 밖에도 대형 화면을 세웠고, 자리를 얻지 못한 사람들이 주차장에 서서 연설을 지켜보았다. 행사가 끝날 무렵 체육관 입구에는 입당 원서를 받는 책상이 네 개나 놓여 있었다.
 
@@ -68,6 +68,7 @@ DT={'arr_both':'선거를 앞두고 양쪽 끝의 조직 담당자들이 모두 
  'out_lo':'연정은 과반을 잃었다. 양 끝에서 올라온 단체장들이 광역 자치단체의 절반 넘게 차지했다.'}
 DT.update({'seoul_oh':'서울에서는 정원오가 물러난 뒤 오세훈이 김정철과 권영국을 누르고 시장직을 지켰다.',
  'seoul_jwo':'서울에서는 오세훈이 물러난 뒤 정원오가 김정철과 권영국을 누르고 시장이 되었다.',
+ 'seoul_lost':'서울에서는 연정 후보가 끝까지 버텼지만, 거리의 분노를 등에 업은 김정철이 근소한 차이로 시장실을 차지했다.',
  'seoul_none':'서울에서는 오세훈과 정원오가 끝까지 함께 나와 표를 나눴고, 오세훈이 김정철을 한 자릿수 차이로 겨우 따돌렸다.',
  'busan_r':'부산에서는 연정 후보들의 표가 흩어진 틈에 우리공화당 후보가 시장실을 차지했다.',
  'busan_oh':'부산에서는 서울을 내준 대가로 연정 단일 후보가 된 전재수가 박형준 지지층 일부의 이탈에도 시장이 되었다.',
@@ -143,17 +144,19 @@ on_actions = {
 		effect = {
 			if = { limit = { original_tag = KOR has_country_flag = TFRKPHN_woo_pres date > 2026.3.4 date < 2026.6.3 NOT = { has_country_flag = KOR_jinbo_party_all_annexed } NOT = { has_country_flag = TFRKPHN_woo_dlp_done } }
 				set_country_flag = TFRKPHN_woo_dlp_done
+				set_country_flag = { flag = TFRKPHN_woo_dlp_wait days = 10 }
 				country_event = { id = tfrkphn.7899 }	# 민주노동당 창당 (사민주의는 연정에 남는다)
 			}
-			if = { limit = { original_tag = KOR has_country_flag = TFRKPHN_woo_pres date > 2026.3.19 date < 2026.6.3 NOT = { has_country_flag = TFRKPHN_woo_le_init } NOT = { has_country_flag = TFRKPHN_l6_done } }
+			if = { limit = { original_tag = KOR has_country_flag = TFRKPHN_woo_pres date > 2026.3.19 date < 2026.6.3 has_country_flag = TFRKPHN_woo_dlp_done OR = { NOT = { has_country_flag = TFRKPHN_woo_dlp_wait } date > 2026.5.20 } NOT = { has_country_flag = TFRKPHN_woo_le_init } NOT = { has_country_flag = TFRKPHN_l6_done } }
 				set_country_flag = TFRKPHN_woo_le_init
+				set_country_flag = { flag = TFRKPHN_woo_le_wait days = 5 }
 				set_country_flag = TFRKPHN_l6_started
 				set_variable = { TFRKPHN_woo_collapse = 45 }
 				set_variable = { TFRKPHN_woo_reform = 20 }
 				TFRKPHN_woo_le_calc = yes
 				country_event = { id = tfrkphn.7896 }
 			}
-			if = { limit = { original_tag = KOR has_country_flag = TFRKPHN_woo_le_init date > 2026.3.24 NOT = { has_country_flag = TFRKPHN_woo_orp_sdc } }
+			if = { limit = { original_tag = KOR has_country_flag = TFRKPHN_woo_le_init NOT = { has_country_flag = TFRKPHN_woo_le_wait } date < 2026.6.3 NOT = { has_country_flag = TFRKPHN_woo_orp_sdc } }
 				set_country_flag = TFRKPHN_woo_orp_sdc
 				country_event = { id = tfrkphn.7900 }
 			}
@@ -222,7 +225,7 @@ SL+='defined_text = {\n\tname = TFRKPHN_woo_le_out\n'
 SL+='\ttext = { trigger = { check_variable = { TFRKPHN_woo_le_c > 11 } } localization_key = TFRKPHN_woo_le_out_hi }\n'
 SL+='\ttext = { trigger = { check_variable = { TFRKPHN_woo_le_c > 8 } } localization_key = TFRKPHN_woo_le_out_mid }\n'
 SL+='\ttext = { localization_key = TFRKPHN_woo_le_out_lo }\n}\n'
-SL+='defined_text = {\n\tname = TFRKPHN_woo_le_seoul\n\ttext = { trigger = { has_country_flag = TFRKPHN_woo_le_u_oh } localization_key = TFRKPHN_woo_le_seoul_oh }\n\ttext = { trigger = { has_country_flag = TFRKPHN_woo_le_u_jwo } localization_key = TFRKPHN_woo_le_seoul_jwo }\n\ttext = { localization_key = TFRKPHN_woo_le_seoul_none }\n}\n'
+SL+='defined_text = {\n\tname = TFRKPHN_woo_le_seoul\n\ttext = { trigger = { NOT = { check_variable = { TFRKPHN_woo_le_c > 8 } } } localization_key = TFRKPHN_woo_le_seoul_lost }\n\ttext = { trigger = { has_country_flag = TFRKPHN_woo_le_u_oh } localization_key = TFRKPHN_woo_le_seoul_oh }\n\ttext = { trigger = { has_country_flag = TFRKPHN_woo_le_u_jwo } localization_key = TFRKPHN_woo_le_seoul_jwo }\n\ttext = { localization_key = TFRKPHN_woo_le_seoul_none }\n}\n'
 SL+='defined_text = {\n\tname = TFRKPHN_woo_le_daegu\n\ttext = { trigger = { check_variable = { TFRKPHN_woo_le_r > 1 } } localization_key = TFRKPHN_woo_le_daegu_r }\n\ttext = { localization_key = TFRKPHN_woo_le_daegu_n }\n}\n'
 SL+='defined_text = {\n\tname = TFRKPHN_woo_le_ulsan\n\ttext = { trigger = { check_variable = { TFRKPHN_woo_le_l > 1 } } localization_key = TFRKPHN_woo_le_ulsan_l }\n\ttext = { localization_key = TFRKPHN_woo_le_ulsan_n }\n}\n'
 SL+='defined_text = {\n\tname = TFRKPHN_woo_le_busan\n\ttext = { trigger = { check_variable = { TFRKPHN_woo_le_r > 3 } } localization_key = TFRKPHN_woo_le_busan_r }\n\ttext = { trigger = { has_country_flag = TFRKPHN_woo_le_u_oh } localization_key = TFRKPHN_woo_le_busan_oh }\n\ttext = { trigger = { has_country_flag = TFRKPHN_woo_le_u_jwo } localization_key = TFRKPHN_woo_le_busan_jwo }\n\ttext = { localization_key = TFRKPHN_woo_le_busan_none }\n}\n'
