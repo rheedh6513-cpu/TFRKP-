@@ -18,7 +18,7 @@ country_event = {
 			random = { chance = 25 add_to_variable = { TFRKPHN_ahn_v2 = 6 } set_temp_variable = { ahn_lt = 5 } set_temp_variable = { ahn_ln = 6 } TFRKPHN_ahn_log_push = yes }
 			TFRKPHN_ahn_sec_refresh = yes
 		}
-		ai_will_do = { factor = 1 }
+		ai_chance = { factor = 1 }
 	}
 	option = {
 		name = tfrkphn.7553.b
@@ -32,7 +32,7 @@ country_event = {
 			TFRKPHN_ahn_sec_refresh = yes
 		}
 		hidden_effect = { add_to_variable = { TFRKPHN_ahn_v3 = -3 } TFRKPHN_ahn_sec_refresh = yes }
-		ai_will_do = { factor = 1 }
+		ai_chance = { factor = 1 }
 	}
 	option = {
 		name = tfrkphn.7553.c
@@ -46,7 +46,7 @@ country_event = {
 			random = { chance = 50 add_to_variable = { TFRKPHN_ahn_v3 = 6 } set_temp_variable = { ahn_lt = 6 } set_temp_variable = { ahn_ln = 6 } TFRKPHN_ahn_log_push = yes }
 			TFRKPHN_ahn_sec_refresh = yes
 		}
-		ai_will_do = { factor = 1 }
+		ai_chance = { factor = 1 }
 	}
 }
 country_event = {
@@ -67,7 +67,7 @@ country_event = {
 			random = { chance = 25 add_to_variable = { TFRKPHN_ahn_v3 = 6 } set_temp_variable = { ahn_lt = 6 } set_temp_variable = { ahn_ln = 6 } TFRKPHN_ahn_log_push = yes }
 			TFRKPHN_ahn_sec_refresh = yes
 		}
-		ai_will_do = { factor = 1 }
+		ai_chance = { factor = 1 }
 	}
 	option = {
 		name = tfrkphn.7554.b
@@ -81,7 +81,7 @@ country_event = {
 			TFRKPHN_ahn_sec_refresh = yes
 		}
 		add_political_power = 25
-		ai_will_do = { factor = 1 }
+		ai_chance = { factor = 1 }
 	}
 	option = {
 		name = tfrkphn.7554.c
@@ -95,7 +95,7 @@ country_event = {
 			random = { chance = 50 add_to_variable = { TFRKPHN_ahn_v1 = 8 } set_temp_variable = { ahn_lt = 4 } set_temp_variable = { ahn_ln = 8 } TFRKPHN_ahn_log_push = yes }
 			TFRKPHN_ahn_sec_refresh = yes
 		}
-		ai_will_do = { factor = 1 }
+		ai_chance = { factor = 1 }
 	}
 }
 country_event = {
@@ -117,7 +117,7 @@ country_event = {
 			TFRKPHN_ahn_sec_refresh = yes
 		}
 		hidden_effect = { add_to_variable = { TFRKPHN_ahn_net = 5 } TFRKPHN_ahn_sec_refresh = yes }
-		ai_will_do = { factor = 1 }
+		ai_chance = { factor = 1 }
 	}
 	option = {
 		name = tfrkphn.7555.b
@@ -131,7 +131,7 @@ country_event = {
 			TFRKPHN_ahn_sec_refresh = yes
 		}
 		add_stability = 0.01 hidden_effect = { add_to_variable = { TFRKPHN_ahn_net = -4 } TFRKPHN_ahn_sec_refresh = yes }
-		ai_will_do = { factor = 1 }
+		ai_chance = { factor = 1 }
 	}
 	option = {
 		name = tfrkphn.7555.c
@@ -145,7 +145,7 @@ country_event = {
 			TFRKPHN_ahn_sec_refresh = yes
 		}
 		add_popularity = { ideology = market_liberal popularity = -0.02 } hidden_effect = { add_to_variable = { TFRKPHN_ahn_net = -3 } TFRKPHN_ahn_sec_refresh = yes }
-		ai_will_do = { factor = 1 }
+		ai_chance = { factor = 1 }
 	}
 }
 country_event = {

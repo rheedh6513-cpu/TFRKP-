@@ -125,7 +125,7 @@ TFRKPHN_ljh_standoff_category = {
 		visible = { has_country_flag = TFRKPHN_ljh_standoff }
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_ljh_so_blockade_tt
-			hidden_effect = { ROK = { add_stability = -0.05 set_temp_variable = { income_var_temp = -20 } add_income_with_inflation = yes } add_to_global_variable = { TFRKPHN_nv_k = 2 } }
+			hidden_effect = { ROK = { add_stability = -0.05 set_temp_variable = { income_var_temp = -20 } add_income_with_inflation = yes } add_to_variable = { global.TFRKPHN_nv_k = 2 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -136,7 +136,7 @@ TFRKPHN_ljh_standoff_category = {
 		visible = { has_country_flag = TFRKPHN_ljh_standoff }
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_ljh_so_westsea_tt
-			hidden_effect = { add_war_support = 0.03 add_to_global_variable = { TFRKPHN_nv_k = 3 } }
+			hidden_effect = { add_war_support = 0.03 add_to_variable = { global.TFRKPHN_nv_k = 3 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -149,7 +149,7 @@ TFRKPHN_ljh_standoff_category = {
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_nv_k1_tt
 			
-			hidden_effect = { add_to_global_variable = { TFRKPHN_nv_k = 2 } }
+			hidden_effect = { add_to_variable = { global.TFRKPHN_nv_k = 2 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -162,7 +162,7 @@ TFRKPHN_ljh_standoff_category = {
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_nv_k2_tt
 			
-			hidden_effect = { add_to_global_variable = { TFRKPHN_nv_k = 3 } }
+			hidden_effect = { add_to_variable = { global.TFRKPHN_nv_k = 3 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -175,7 +175,7 @@ TFRKPHN_ljh_standoff_category = {
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_nv_k3_tt
 			set_temp_variable = { income_var_temp = -10 } add_income_with_inflation = yes
-			hidden_effect = { add_to_global_variable = { TFRKPHN_nv_k = 1 } }
+			hidden_effect = { add_to_variable = { global.TFRKPHN_nv_k = 1 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -188,7 +188,7 @@ TFRKPHN_ljh_standoff_category = {
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_gd_k1_tt
 			
-			hidden_effect = { add_to_global_variable = { TFRKPHN_gd_k = 3 } }
+			hidden_effect = { add_to_variable = { global.TFRKPHN_gd_k = 3 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -201,7 +201,7 @@ TFRKPHN_ljh_standoff_category = {
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_gd_k2_tt
 			
-			hidden_effect = { add_to_global_variable = { TFRKPHN_gd_k = 2 } }
+			hidden_effect = { add_to_variable = { global.TFRKPHN_gd_k = 2 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -214,7 +214,7 @@ TFRKPHN_ljh_standoff_category = {
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_gd_k3_tt
 			add_stability = -0.01
-			hidden_effect = { add_to_global_variable = { TFRKPHN_gd_k = 1 } }
+			hidden_effect = { add_to_variable = { global.TFRKPHN_gd_k = 1 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -227,7 +227,7 @@ TFRKPHN_ljh_standoff_category = {
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_cc_k3_tt
 			
-			hidden_effect = { add_to_global_variable = { TFRKPHN_cc_k = 3 } }
+			hidden_effect = { add_to_variable = { global.TFRKPHN_cc_k = 3 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -240,7 +240,7 @@ TFRKPHN_ljh_standoff_category = {
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_cc_k4_tt
 			add_stability = -0.01
-			hidden_effect = { add_to_global_variable = { TFRKPHN_cc_k = 2 } }
+			hidden_effect = { add_to_variable = { global.TFRKPHN_cc_k = 2 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -253,7 +253,7 @@ TFRKPHN_ljh_standoff_category = {
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_cc_k5_tt
 			add_manpower = -2000
-			hidden_effect = { add_to_global_variable = { TFRKPHN_cc_k = 1 } }
+			hidden_effect = { add_to_variable = { global.TFRKPHN_cc_k = 1 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -266,7 +266,7 @@ TFRKPHN_ljh_standoff_category = {
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_cc_k6_tt
 			
-			hidden_effect = { add_to_global_variable = { TFRKPHN_cc_k = 2 } }
+			hidden_effect = { add_to_variable = { global.TFRKPHN_cc_k = 2 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -277,7 +277,7 @@ TFRKPHN_ljh_standoff_category = {
 		visible = { has_global_flag = TFRKPHN_cc_open }
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_cc_k1_tt
-			hidden_effect = { add_to_global_variable = { TFRKPHN_cc_k = 1 } }
+			hidden_effect = { add_to_variable = { global.TFRKPHN_cc_k = 1 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -288,7 +288,7 @@ TFRKPHN_ljh_standoff_category = {
 		visible = { has_global_flag = TFRKPHN_cc_open }
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_cc_k2_tt
-			hidden_effect = { add_to_global_variable = { TFRKPHN_cc_k = 2 } }
+			hidden_effect = { add_to_variable = { global.TFRKPHN_cc_k = 2 } }
 		}
 		ai_will_do = { factor = 0 }
 	}

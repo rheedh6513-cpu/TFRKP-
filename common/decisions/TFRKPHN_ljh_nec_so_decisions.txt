@@ -44,7 +44,7 @@ TFRKPHN_ljh_nec_so_category = {
 		available = { has_global_flag = TFRKPHN_nk_talk has_global_flag = TFRKPHN_cc_open }
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_nk_r4_tt
-			hidden_effect = { add_to_global_variable = { TFRKPHN_cc_r = 3 } }
+			hidden_effect = { add_to_variable = { global.TFRKPHN_cc_r = 3 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -69,7 +69,7 @@ TFRKPHN_ljh_nec_so_category = {
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_nv_r1_tt
 			
-			hidden_effect = { add_to_global_variable = { TFRKPHN_nv_r = 2 } }
+			hidden_effect = { add_to_variable = { global.TFRKPHN_nv_r = 2 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -82,7 +82,7 @@ TFRKPHN_ljh_nec_so_category = {
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_nv_r2_tt
 			
-			hidden_effect = { add_to_global_variable = { TFRKPHN_nv_r = 3 } }
+			hidden_effect = { add_to_variable = { global.TFRKPHN_nv_r = 3 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -95,7 +95,7 @@ TFRKPHN_ljh_nec_so_category = {
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_nv_r3_tt
 			add_stability = -0.01
-			hidden_effect = { add_to_global_variable = { TFRKPHN_nv_r = 1 } }
+			hidden_effect = { add_to_variable = { global.TFRKPHN_nv_r = 1 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -108,7 +108,7 @@ TFRKPHN_ljh_nec_so_category = {
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_gd_r1_tt
 			
-			hidden_effect = { add_to_global_variable = { TFRKPHN_gd_r = 2 } }
+			hidden_effect = { add_to_variable = { global.TFRKPHN_gd_r = 2 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -121,7 +121,7 @@ TFRKPHN_ljh_nec_so_category = {
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_gd_r2_tt
 			
-			hidden_effect = { add_to_global_variable = { TFRKPHN_gd_r = 3 } }
+			hidden_effect = { add_to_variable = { global.TFRKPHN_gd_r = 3 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -134,7 +134,7 @@ TFRKPHN_ljh_nec_so_category = {
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_gd_r3_tt
 			add_stability = -0.01
-			hidden_effect = { add_to_global_variable = { TFRKPHN_gd_r = 1 } }
+			hidden_effect = { add_to_variable = { global.TFRKPHN_gd_r = 1 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -147,7 +147,7 @@ TFRKPHN_ljh_nec_so_category = {
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_cc_r3_tt
 			
-			hidden_effect = { add_to_global_variable = { TFRKPHN_cc_r = 3 } }
+			hidden_effect = { add_to_variable = { global.TFRKPHN_cc_r = 3 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -160,7 +160,7 @@ TFRKPHN_ljh_nec_so_category = {
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_cc_r4_tt
 			add_stability = -0.01
-			hidden_effect = { add_to_global_variable = { TFRKPHN_cc_r = 2 } }
+			hidden_effect = { add_to_variable = { global.TFRKPHN_cc_r = 2 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -173,7 +173,7 @@ TFRKPHN_ljh_nec_so_category = {
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_cc_r5_tt
 			add_manpower = -2000
-			hidden_effect = { add_to_global_variable = { TFRKPHN_cc_r = 1 } }
+			hidden_effect = { add_to_variable = { global.TFRKPHN_cc_r = 1 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -186,7 +186,7 @@ TFRKPHN_ljh_nec_so_category = {
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_cc_r6_tt
 			
-			hidden_effect = { add_to_global_variable = { TFRKPHN_cc_r = 2 } }
+			hidden_effect = { add_to_variable = { global.TFRKPHN_cc_r = 2 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -197,7 +197,7 @@ TFRKPHN_ljh_nec_so_category = {
 		visible = { has_global_flag = TFRKPHN_cc_open OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no } }
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_cc_r1_tt
-			hidden_effect = { add_to_global_variable = { TFRKPHN_cc_r = 1 } }
+			hidden_effect = { add_to_variable = { global.TFRKPHN_cc_r = 1 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -208,7 +208,7 @@ TFRKPHN_ljh_nec_so_category = {
 		visible = { has_global_flag = TFRKPHN_cc_open OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no } }
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_cc_r2_tt
-			hidden_effect = { add_to_global_variable = { TFRKPHN_cc_r = 2 } }
+			hidden_effect = { add_to_variable = { global.TFRKPHN_cc_r = 2 } }
 		}
 		ai_will_do = { factor = 0 }
 	}

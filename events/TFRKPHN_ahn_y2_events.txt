@@ -48,7 +48,7 @@ country_event = {
 		name = tfrkphn.7567.a
 		custom_effect_tooltip = tfrkphn.7567.a_tt
 		hidden_effect = { set_country_flag = TFRKPHN_ahn_552_slow if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_v2 = -5 } TFRKPHN_ahn_sec_refresh = yes } }
-		ai_will_do = { factor = 2 }
+		ai_chance = { factor = 2 }
 	}
 	option = {
 		name = tfrkphn.7567.b
@@ -201,7 +201,7 @@ country_event = {
 		name = tfrkphn.7575.a
 		hidden_effect = { set_country_flag = TFRKPHN_ahn_end_reset }
 		TFRKPHN_ahn_cabinet_clear = yes
-		set_politics = { ruling_party = social_liberal elections_allowed = yes last_election = "[CURRENT_DATE]" election_frequency = 60 }
+		set_politics = { ruling_party = social_liberal elections_allowed = yes election_frequency = 60 }
 		if = { limit = { NOT = { has_character = KOR_jeong_chung_rae_char } } recruit_character = KOR_jeong_chung_rae_char }
 		KOR_jeong_chung_rae_char = {
 			add_country_leader_role = {

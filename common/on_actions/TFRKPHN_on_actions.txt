@@ -32,8 +32,8 @@ on_actions = {
 		}
 	}
 	on_daily_KOR = {
-		if = { limit = { tag = KOR } TFRKPHN_gen_dedupe = yes }	# 장군 중복 정리 (사용자 2026-12-07)
 		effect = {
+			if = { limit = { tag = KOR } TFRKPHN_gen_dedupe = yes }	# 장군 중복 정리 (사용자 2026-12-07, effect 안으로 옮김 2026-12-15)
 			if = { limit = { has_country_flag = TFRKPHN_fb_on is_ai = no } set_temp_variable = { fb_flap = 0 } TFRKPHN_fb_step = yes }	# 옥새런 놀이 (fb_build.py)
 			if = { limit = { has_global_flag = TFRKPHN_kj_nuke_open } TFRKPHN_kj_daily = yes }
 			# 대통령 임기: 대선일이 되면 4년 중임(현직 재출마 가능) 또는 단임(현직 출마 불가) 대선을 치른다

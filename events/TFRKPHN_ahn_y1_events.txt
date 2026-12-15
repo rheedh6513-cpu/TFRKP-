@@ -16,7 +16,7 @@ country_event = {
 			set_country_flag = TFRKPHN_ahn_line_coal
 			if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_net = 10 } TFRKPHN_ahn_sec_refresh = yes }
 		}
-		ai_will_do = { factor = 1 }
+		ai_chance = { factor = 1 }
 	}
 	option = {
 		name = tfrkphn.7560.b
@@ -27,7 +27,7 @@ country_event = {
 			set_country_flag = TFRKPHN_ahn_line_unity
 			if = { limit = { has_country_flag = TFRKPHN_ahn_sec_open } add_to_variable = { TFRKPHN_ahn_net = -15 } add_to_variable = { TFRKPHN_ahn_v3 = -10 } TFRKPHN_ahn_sec_refresh = yes }
 		}
-		ai_will_do = { factor = 1 }
+		ai_chance = { factor = 1 }
 	}
 }
 country_event = {
