@@ -1,6 +1,19 @@
 # [안내] 우원식 정부의 2026 지방선거 (2026-12-15). tools/woo_le26/build.py 가 만든다.
 add_namespace = tfrkphn
 country_event = {
+	id = tfrkphn.7899
+	title = tfrkphn.7899.t
+	desc = tfrkphn.7899.d
+	picture = GFX_report_event_850
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7899.a
+		set_party_name = { ideology = libertarian_socialist long_name = KOR_libertarian_socialist_party_DLP_long name = KOR_libertarian_socialist_party_DLP }
+		set_party_name = { ideology = communist long_name = KOR_communist_party_DLP_long name = KOR_communist_party_DLP }
+		set_country_flag = TFRKPHN_woo_dlp
+	}
+}
+country_event = {
 	id = tfrkphn.7896
 	title = tfrkphn.7896.t
 	desc = tfrkphn.7896.d
