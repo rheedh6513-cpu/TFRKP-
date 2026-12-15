@@ -12,10 +12,13 @@ defined_text = {
 	name = TFRKPHN_NA_desc
 	text = { trigger = { check_variable = { KOR_NatAsm_faction = 1 } has_country_flag = TFRKPHN_snd_formed has_country_flag = TFRKPHN_snd_moon } localization_key = TFRKPHN_NA_snd_desc_moon }	# tools/sk_pics/moon_snd.py
 	text = { trigger = { check_variable = { KOR_NatAsm_faction = 1 } has_country_flag = TFRKPHN_snd_formed } localization_key = TFRKPHN_NA_snd_desc }
-	text = { trigger = { check_variable = { KOR_NatAsm_faction = 2 } has_country_flag = TFRKPHN_hjr_formed } localization_key = TFRKPHN_NA_hjr_desc }
+	text = { trigger = { check_variable = { KOR_NatAsm_faction = 2 } has_country_flag = TFRKPHN_hjr_formed } localization_key = TFRKPHN_NA_hjr_full }
 	text = { trigger = { check_variable = { KOR_NatAsm_faction = 1 } has_country_flag = TFRKPHN_dpk_dissolved check_variable = { KOR_NatAsm_DP_seats < 1 } } localization_key = TFRKPHN_dpk_dissolved_party_long }
-	text = { trigger = { check_variable = { KOR_NatAsm_faction = 6 } } localization_key = TFRKPHN_NA_orp_desc }
-	text = { trigger = { check_variable = { KOR_NatAsm_faction = 1 } has_country_flag = TFRKPHN_dpk_indbloc NOT = { has_country_flag = TFRKPHN_snd_formed } } localization_key = TFRKPHN_NA_ind_desc }	# natasm_ind
+	text = { trigger = { check_variable = { KOR_NatAsm_faction = 6 } has_country_flag = TFRKPHN_woo_pres } localization_key = TFRKPHN_NA_orp_full_hka }
+	text = { trigger = { check_variable = { KOR_NatAsm_faction = 6 } } localization_key = TFRKPHN_NA_orp_full_cho }
+	text = { trigger = { check_variable = { KOR_NatAsm_faction = 1 } has_country_flag = TFRKPHN_dpk_indbloc NOT = { has_country_flag = TFRKPHN_snd_formed } } localization_key = TFRKPHN_NA_ind_full }	# natasm_ind
+	text = { trigger = { check_variable = { KOR_NatAsm_faction = 1 } NOT = { check_variable = { NA_show_DPK = 3 } } } localization_key = TFRKPHN_NA_dp_full }	# tools/na_leaders
+	text = { trigger = { check_variable = { KOR_NatAsm_faction = 2 } } localization_key = TFRKPHN_NA_ppp_full }
 	text = { localization_key = TFRKPHN_NA_kp_desc }
 }
 defined_text = {
