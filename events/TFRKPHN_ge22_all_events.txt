@@ -1,0 +1,32 @@
+# [안내] 홍준표 정부 22대 총선: 불참했거나 전쟁 중일 때 (2026-12-15). tools/ge22_all/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7883
+	title = tfrkphn.7319.t
+	desc = { text = tfrkphn.7883.d_war trigger = { has_completed_focus = TFRKPHN_hong_b02_02 } }
+	desc = { text = tfrkphn.7883.d_peace trigger = { NOT = { has_completed_focus = TFRKPHN_hong_b02_02 } } }
+	picture = GFX_TFRKPHN_assembly_vote
+	is_triggered_only = yes
+	fire_only_once = yes
+	immediate = {
+		hidden_effect = {
+			set_country_flag = TFRKPHN_ge2024_done
+			set_country_flag = KOR_election_of_NA_2024
+			set_country_flag = TFRKPHN_ge22_orp_done	# 뒤에 패전이 나도 패전 총선 의석으로 다시 바꾸지 않는다
+		}
+	}
+	option = {
+		name = tfrkphn.7883.a
+		if = { limit = { has_completed_focus = TFRKPHN_hong_b02_02 }
+			set_variable = { KOR_NatAsm_PPP_seats = 164 } set_variable = { KOR_NatAsm_DP_seats = 122 } set_variable = { KOR_NatAsm_PP_seats = 8 } set_variable = { KOR_NatAsm_JP_seats = 4 } set_variable = { KOR_NatAsm_Ind_seats = 2 }
+			add_stability = 0.03
+		}
+		else = {
+			set_variable = { KOR_NatAsm_PPP_seats = 138 } set_variable = { KOR_NatAsm_DP_seats = 146 } set_variable = { KOR_NatAsm_PP_seats = 8 } set_variable = { KOR_NatAsm_JP_seats = 6 } set_variable = { KOR_NatAsm_Ind_seats = 2 }
+			add_political_power = -30
+		}
+		if = { limit = { has_variable = KOR_NatAsm_ORP_seats } set_variable = { KOR_NatAsm_ORP_seats = 0 } }
+		KOR_rerender_NatAsm = yes
+		custom_effect_tooltip = KOR_NatAsm_changed_tt
+	}
+}

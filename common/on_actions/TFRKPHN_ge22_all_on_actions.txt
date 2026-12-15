@@ -1,0 +1,21 @@
+# [안내] 홍준표 정부 22대 총선이 길마다 꼭 한 번 치러지게 (2026-12-15). tools/ge22_all/build.py 가 만든다.
+# 승전 151은 TFRKPHN_on_actions.txt 에 그대로 있다. 여기서는 패전과 불참, 전쟁 중을 맡는다.
+on_actions = {
+	on_daily_KOR = {
+		effect = {
+			if = { limit = { tag = KOR NOT = { date < 2024.4.10 } has_country_flag = TFRKP_HN_hong_president NOT = { has_country_flag = TFRKPHN_ge2024_done } NOT = { has_country_flag = KOR_election_of_NA_2024 } NOT = { has_country_flag = TFRKPHN_ge22_all_sent } }
+				if = { limit = { has_completed_focus = TFRKPHN_hong_b02_02 has_global_flag = PRC_taiwan_war_lost }
+					# 승전: tfrkphn.151 이 맡는다
+				}
+				else_if = { limit = { has_completed_focus = TFRKPHN_hong_b02_02 has_global_flag = PRC_taiwan_war_won }
+					set_country_flag = TFRKPHN_ge22_all_sent
+					set_country_flag = KOR_election_of_NA_2024	# 패전 총선 (ge22_orp70, 7319) 이 돈다
+				}
+				else = {
+					set_country_flag = TFRKPHN_ge22_all_sent
+					country_event = { id = tfrkphn.7883 }
+				}
+			}
+		}
+	}
+}
