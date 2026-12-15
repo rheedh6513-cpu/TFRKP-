@@ -17,7 +17,7 @@ TFRKPHN_sk_category = {
 	}
 	TFRKPHN_sk_policy = {
 		icon = GFX_decision_generic_political_discourse
-		cost = 75
+		cost = 0	# 정치력 들지 않게 (2026-12-15 사용자, 원래 75)
 		fire_only_once = yes
 		visible = { has_country_flag = TFRKPHN_sk_talks }
 		complete_effect = {
@@ -30,7 +30,7 @@ TFRKPHN_sk_category = {
 	}
 	TFRKPHN_sk_poll = {
 		icon = GFX_decision_generic_political_discourse
-		cost = 50
+		cost = 0	# 정치력 들지 않게 (2026-12-15 사용자, 원래 50)
 		fire_only_once = yes
 		visible = { has_country_flag = TFRKPHN_sk_talks }
 		complete_effect = {
@@ -43,7 +43,7 @@ TFRKPHN_sk_category = {
 	}
 	TFRKPHN_sk_gov = {
 		icon = GFX_decision_generic_political_discourse
-		cost = 50
+		cost = 0	# 정치력 들지 않게 (2026-12-15 사용자, 원래 50)
 		fire_only_once = yes
 		visible = { has_country_flag = TFRKPHN_sk_talks }
 		complete_effect = {
@@ -56,7 +56,7 @@ TFRKPHN_sk_category = {
 	}
 	TFRKPHN_sk_meet = {
 		icon = GFX_decision_generic_political_discourse
-		cost = 25
+		cost = 0	# 정치력 들지 않게 (2026-12-15 사용자, 원래 25)
 		fire_only_once = yes
 		visible = { has_country_flag = TFRKPHN_sk_talks }
 		complete_effect = {
