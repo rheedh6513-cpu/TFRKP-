@@ -1,0 +1,9 @@
+# [안내] 원로의 자리: 윤상현을 지도자로 (tools/kjt_elder)
+TFRKPHN_lead_ysh = {
+	if = { limit = { NOT = { has_character = KOR_yoon_sang_hyun_char } } recruit_character = KOR_yoon_sang_hyun_char }
+	if = { limit = { has_character = KOR_yoon_sang_hyun_char NOT = { has_country_flag = TFRKPHN_ysh_role } }
+		set_country_flag = TFRKPHN_ysh_role
+		KOR_yoon_sang_hyun_char = { add_country_leader_role = { country_leader = { desc = TFRKPHN_ysh_desc ideology = korean_ilminism traits = { TFRKPHN_trait_leader_ysh } expire = "2065.1.1" } promote_leader = yes } }
+	}
+	else_if = { limit = { has_character = KOR_yoon_sang_hyun_char NOT = { has_country_leader = { character = KOR_yoon_sang_hyun_char ruling_only = yes } } } KOR_yoon_sang_hyun_char = { promote_character = korean_ilminism } }
+}
