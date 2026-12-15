@@ -223,7 +223,7 @@ focus_tree = {
 	focus = {
 		id = TFRKPHN_cho_13
 		icon = GFX_focus_TFRKPHN_cho_f13
-		x = 7	# shift6
+		x = 8	# shift6
 		y = 7
 		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_12 focus = TFRKPHN_cho_x3 }
@@ -241,7 +241,7 @@ focus_tree = {
 	focus = {
 		id = TFRKPHN_cho_14
 		icon = GFX_goal_generic_trade
-		x = 13	# shift6
+		x = 12	# shift6
 		y = 7
 		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_12 focus = TFRKPHN_cho_x3 }
@@ -262,7 +262,7 @@ focus_tree = {
 	focus = {
 		id = TFRKPHN_cho_15
 		icon = GFX_focus_TFRKPHN_cho_f15
-		x = 7	# shift6
+		x = 8	# shift6
 		y = 8
 		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_13 }
@@ -319,7 +319,7 @@ focus_tree = {
 	focus = {
 		id = TFRKPHN_cho_18
 		icon = GFX_focus_TFRKPHN_cho_f18
-		x = 7	# shift6
+		x = 8	# shift6
 		y = 9
 		cost = 5	# 35일 (cho_more.py)
 		prerequisite = { focus = TFRKPHN_cho_15 }
@@ -993,7 +993,7 @@ focus_tree = {
 	}
 	focus = {
 		id = TFRKPHN_cho_ef6
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_TFRKPHN_cho_fef6
 		x = 14	# kjt_maidan
 		y = 26
 		cost = 2	# 14일 (end_days.py)
@@ -1007,7 +1007,7 @@ focus_tree = {
 		id = TFRKPHN_cho_s1
 		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
 		icon = GFX_focus_TFRKPHN_cho_fs1
-		x = 16
+		x = 14
 		y = 7
 		cost = 5	# 35일 (2026-12-03 사용자)
 		prerequisite = { focus = TFRKPHN_cho_12 focus = TFRKPHN_cho_x3 }
@@ -1025,7 +1025,7 @@ focus_tree = {
 		id = TFRKPHN_cho_s2
 		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
 		icon = GFX_focus_TFRKPHN_cho_fs2
-		x = 16
+		x = 14
 		y = 8
 		cost = 5	# 35일 (2026-12-03 사용자)
 		prerequisite = { focus = TFRKPHN_cho_s1 }
@@ -1043,7 +1043,7 @@ focus_tree = {
 		id = TFRKPHN_cho_s3
 		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
 		icon = GFX_focus_TFRKPHN_cho_fs3
-		x = 16
+		x = 14
 		y = 9
 		cost = 5	# 35일 (2026-12-03 사용자)
 		prerequisite = { focus = TFRKPHN_cho_s2 }
@@ -1060,7 +1060,7 @@ focus_tree = {
 		id = TFRKPHN_cho_s4
 		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
 		icon = GFX_goal_generic_national_unity
-		x = 18
+		x = 16
 		y = 7
 		cost = 5	# 35일 (2026-12-03 사용자)
 		prerequisite = { focus = TFRKPHN_cho_12 focus = TFRKPHN_cho_x3 }
@@ -1078,7 +1078,7 @@ focus_tree = {
 		id = TFRKPHN_cho_s5
 		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
 		icon = GFX_goal_generic_trade
-		x = 18
+		x = 16
 		y = 8
 		cost = 5	# 35일 (2026-12-03 사용자)
 		prerequisite = { focus = TFRKPHN_cho_s4 }
@@ -1095,7 +1095,7 @@ focus_tree = {
 		id = TFRKPHN_cho_s6
 		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
 		icon = GFX_goal_generic_production
-		x = 18
+		x = 16
 		y = 9
 		cost = 5	# 35일 (2026-12-03 사용자)
 		prerequisite = { focus = TFRKPHN_cho_s5 }
@@ -1112,7 +1112,7 @@ focus_tree = {
 		id = TFRKPHN_cho_j1
 		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
 		icon = GFX_focus_TFRKPHN_cho_fj1
-		x = 20
+		x = 18
 		y = 7
 		cost = 5	# 35일
 		prerequisite = { focus = TFRKPHN_cho_12 focus = TFRKPHN_cho_x3 }
@@ -1129,7 +1129,7 @@ focus_tree = {
 		id = TFRKPHN_cho_j2
 		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
 		icon = GFX_goal_generic_army_doctrines
-		x = 20
+		x = 18
 		y = 8
 		cost = 5	# 35일
 		prerequisite = { focus = TFRKPHN_cho_j1 }
@@ -1147,7 +1147,7 @@ focus_tree = {
 		id = TFRKPHN_cho_j3
 		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
 		icon = GFX_goal_generic_propaganda
-		x = 20
+		x = 18
 		y = 9
 		cost = 5	# 35일
 		prerequisite = { focus = TFRKPHN_cho_j2 }
@@ -1164,7 +1164,7 @@ focus_tree = {
 		id = TFRKPHN_cho_j4
 		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
 		icon = GFX_goal_generic_production
-		x = 22
+		x = 20
 		y = 7
 		cost = 5	# 35일
 		prerequisite = { focus = TFRKPHN_cho_12 focus = TFRKPHN_cho_x3 }
@@ -1184,7 +1184,7 @@ focus_tree = {
 		id = TFRKPHN_cho_j5
 		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
 		icon = GFX_focus_TFRKPHN_cho_fj3
-		x = 22
+		x = 20
 		y = 8
 		cost = 5	# 35일
 		prerequisite = { focus = TFRKPHN_cho_j4 }
@@ -1201,7 +1201,7 @@ focus_tree = {
 		id = TFRKPHN_cho_j6
 		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
 		icon = GFX_goal_generic_more_war_support
-		x = 22
+		x = 20
 		y = 9
 		cost = 5	# 35일
 		prerequisite = { focus = TFRKPHN_cho_j5 }
@@ -1682,7 +1682,7 @@ focus_tree = {
 	focus = {	# cho_pol 천막 국무회의
 		id = TFRKPHN_cho_p1
 		icon = GFX_focus_TFRKPHN_cho_fp1
-		x = 2
+		x = 4
 		y = 7
 		cost = 5	# 35일
 		prerequisite = { focus = TFRKPHN_cho_12 focus = TFRKPHN_cho_x3 }
@@ -1698,7 +1698,7 @@ focus_tree = {
 	focus = {	# cho_pol 대통령 직통 민원
 		id = TFRKPHN_cho_p2
 		icon = GFX_focus_TFRKPHN_cho_fp2
-		x = 2
+		x = 4
 		y = 8
 		cost = 5	# 35일
 		prerequisite = { focus = TFRKPHN_cho_p1 }
@@ -1713,7 +1713,7 @@ focus_tree = {
 	focus = {	# cho_pol 공직 기강 감찰
 		id = TFRKPHN_cho_p3
 		icon = GFX_focus_TFRKPHN_cho_fp3
-		x = 2
+		x = 4
 		y = 9
 		cost = 5	# 35일
 		prerequisite = { focus = TFRKPHN_cho_p2 }
@@ -1729,7 +1729,7 @@ focus_tree = {
 	focus = {	# cho_pol 과학기술 비상회의
 		id = TFRKPHN_cho_p4
 		icon = GFX_goal_generic_scientific_exchange
-		x = 4
+		x = 6
 		y = 7
 		cost = 5	# 35일
 		prerequisite = { focus = TFRKPHN_cho_12 focus = TFRKPHN_cho_x3 }
@@ -1745,7 +1745,7 @@ focus_tree = {
 	focus = {	# cho_pol 국방과학연구소 증원
 		id = TFRKPHN_cho_p5
 		icon = GFX_goal_generic_army_doctrines
-		x = 4
+		x = 6
 		y = 8
 		cost = 5	# 35일
 		prerequisite = { focus = TFRKPHN_cho_p4 }
@@ -1760,7 +1760,7 @@ focus_tree = {
 	focus = {	# cho_pol 사단 전투력 점검
 		id = TFRKPHN_cho_p6
 		icon = GFX_goal_generic_military_sphere
-		x = 4
+		x = 6
 		y = 9
 		cost = 5	# 35일
 		prerequisite = { focus = TFRKPHN_cho_p5 }
@@ -1777,7 +1777,7 @@ focus_tree = {
 	focus = {
 		id = TFRKPHN_cho_w0
 		icon = GFX_goal_generic_political_pressure
-		x = 48
+		x = 35
 		y = 11
 		cost = 5
 		allow_branch = { has_completed_focus = TFRKPHN_cho_19 NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } }
@@ -1788,7 +1788,7 @@ focus_tree = {
 	focus = {
 		id = TFRKPHN_cho_w1
 		icon = GFX_goal_generic_political_pressure
-		x = 44
+		x = 31
 		y = 12
 		cost = 5
 		prerequisite = { focus = TFRKPHN_cho_w0 }
@@ -1799,7 +1799,7 @@ focus_tree = {
 	focus = {
 		id = TFRKPHN_cho_w2
 		icon = GFX_goal_generic_political_pressure
-		x = 48
+		x = 35
 		y = 12
 		cost = 5
 		prerequisite = { focus = TFRKPHN_cho_w0 }
@@ -1810,7 +1810,7 @@ focus_tree = {
 	focus = {
 		id = TFRKPHN_cho_w3
 		icon = GFX_goal_generic_political_pressure
-		x = 52
+		x = 39
 		y = 12
 		cost = 5
 		prerequisite = { focus = TFRKPHN_cho_w0 }
@@ -1822,7 +1822,7 @@ focus_tree = {
 	focus = {
 		id = TFRKPHN_cho_w4
 		icon = GFX_goal_generic_political_pressure
-		x = 46
+		x = 33
 		y = 13
 		cost = 5
 		prerequisite = { focus = TFRKPHN_cho_w1 }
@@ -1833,7 +1833,7 @@ focus_tree = {
 	focus = {
 		id = TFRKPHN_cho_w5
 		icon = GFX_goal_generic_political_pressure
-		x = 50
+		x = 37
 		y = 13
 		cost = 5
 		prerequisite = { focus = TFRKPHN_cho_w2 focus = TFRKPHN_cho_w3 }
@@ -1844,7 +1844,7 @@ focus_tree = {
 	focus = {
 		id = TFRKPHN_cho_w6
 		icon = GFX_goal_generic_political_pressure
-		x = 46
+		x = 33
 		y = 14
 		cost = 5
 		prerequisite = { focus = TFRKPHN_cho_w4 focus = TFRKPHN_cho_w5 }
@@ -1856,7 +1856,7 @@ focus_tree = {
 	focus = {
 		id = TFRKPHN_cho_w7
 		icon = GFX_goal_generic_political_pressure
-		x = 50
+		x = 37
 		y = 14
 		cost = 5
 		prerequisite = { focus = TFRKPHN_cho_w4 focus = TFRKPHN_cho_w5 }
@@ -1869,7 +1869,7 @@ focus_tree = {
 	focus = {
 		id = TFRKPHN_cho_w8
 		icon = GFX_goal_generic_political_pressure
-		x = 48
+		x = 35
 		y = 15
 		cost = 5
 		prerequisite = { focus = TFRKPHN_cho_w6 focus = TFRKPHN_cho_w7 }
