@@ -9,7 +9,7 @@ country_event = {
 	option = {
 		name = tfrkphn.7061.a
 		add_political_power = 25
-		hidden_effect = { country_event = { id = tfrkphn.7082 days = 14 } if = { limit = { has_country_flag = TFRKPHN_dpk_two_faces } country_event = { id = tfrkphn.7546 days = 7 } } }	# 7546 명부 (사용자 2026-12-08)
+		hidden_effect = { country_event = { id = tfrkphn.7082 days = 5 } if = { limit = { has_country_flag = TFRKPHN_dpk_two_faces } country_event = { id = tfrkphn.7546 days = 7 } } }	# 7546 명부 (사용자 2026-12-08)
 	}
 }
 country_event = {
@@ -23,7 +23,7 @@ country_event = {
 		set_country_flag = TFRKPHN_snd_formed	# 국회 탭 이름 (natasm_dp.py)
 		custom_effect_tooltip = TFRKPHN_snd_merge_tt hidden_effect = { TFRKPHN_snd_merge = yes }	# 신민당이 민주당 칸을 이어받음 (tools/woo_ge28)
 		add_political_power = 25
-		hidden_effect = { country_event = { id = tfrkphn.7062 days = 14 } }
+		hidden_effect = { country_event = { id = tfrkphn.7062 days = 5 } }
 	}
 }
 country_event = {
@@ -35,7 +35,7 @@ country_event = {
 	option = {
 		name = tfrkphn.7062.a
 		add_political_power = 25
-		hidden_effect = { country_event = { id = tfrkphn.7063 days = 14 } }
+		hidden_effect = { country_event = { id = tfrkphn.7063 days = 5 } }
 	}
 }
 country_event = {
