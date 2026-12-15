@@ -526,6 +526,7 @@ focus_tree = {
 		cost = 2.25	# 패전 루트 0.75배 (defeat_half.py)
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7876 days = 2 } }	# 나락 가지 사건 (tools/hong_fall)
 			add_stability = -0.05
 			add_political_power = -50
 			custom_effect_tooltip = TFRKPHN_defeat_sup_m5_tt hidden_effect = { set_temp_variable = { TFRKPHN_support_delta = -5 } TFRKPHN_support_add_all = yes }
@@ -544,6 +545,7 @@ focus_tree = {
 		cost = 2.25	# 패전 루트 0.75배 (defeat_half.py)
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7877 days = 2 } }	# 나락 가지 사건 (tools/hong_fall)
 			add_war_support = 0.05
 			add_stability = -0.03
 			add_political_power = 50
@@ -561,6 +563,7 @@ focus_tree = {
 		cost = 2.25	# 패전 루트 0.75배 (defeat_half.py)
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7878 days = 2 } }	# 나락 가지 사건 (tools/hong_fall)
 			add_stability = 0.05
 			add_political_power = -75
 		}
@@ -577,6 +580,7 @@ focus_tree = {
 		cost = 2.25	# 패전 루트 0.75배 (defeat_half.py)
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7879 days = 2 } }	# 나락 가지 사건 (tools/hong_fall)
 			add_stability = 0.02
 			add_political_power = -25
 			custom_effect_tooltip = TFRKPHN_defeat_sup_p2_tt hidden_effect = { set_temp_variable = { TFRKPHN_support_delta = 2 } TFRKPHN_support_add_all = yes }
@@ -593,6 +597,7 @@ focus_tree = {
 		cost = 2.25	# 패전 루트 0.75배 (defeat_half.py)
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7880 days = 2 } }	# 나락 가지 사건 (tools/hong_fall)
 			add_stability = -0.05
 			custom_effect_tooltip = TFRKPHN_defeat_sup_m5_tt hidden_effect = { set_temp_variable = { TFRKPHN_support_delta = -5 } TFRKPHN_support_add_all = yes }
 		}
@@ -609,6 +614,7 @@ focus_tree = {
 		cost = 2.25	# 패전 루트 0.75배 (defeat_half.py)
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7881 days = 2 } }	# 나락 가지 사건 (tools/hong_fall)
 			add_political_power = 50
 			add_stability = -0.02
 			custom_effect_tooltip = TFRKPHN_defeat_sup_m3_tt hidden_effect = { set_temp_variable = { TFRKPHN_support_delta = -3 } TFRKPHN_support_add_all = yes }
@@ -628,6 +634,7 @@ focus_tree = {
 		cost = 2.25	# 패전 루트 0.75배 (defeat_half.py)
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7882 days = 2 } }	# 나락 가지 사건 (tools/hong_fall)
 			add_war_support = 0.05
 			add_political_power = -50
 			add_stability = -0.03
@@ -1767,7 +1774,7 @@ focus_tree = {
 		}
 		relative_position_id = TFRKPHN_hong_b03_01
 		cost = 2
-		x = 15
+		x = 2	# 오른쪽 끝에서 승리의 날 옆으로 (2026-12-15, 원래 15)
 		y = 1
 		prerequisite = { focus = TFRKPHN_hong_b03_01 }
 		# 제22대 국회의원 총선거(2024.4.10)가 끝난 뒤에만 선택할 수 있다

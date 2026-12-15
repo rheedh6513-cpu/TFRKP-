@@ -10,7 +10,7 @@ for f in fs:
     for m in re.finditer(r'^\s*([\w.\-]+):\d*\s*"(.*)"\s*$',open(f,encoding='utf-8-sig').read(),re.M):
         keys[m.group(1)]=m.group(2);src[m.group(1)]=n
 # 늘리지 않는 글: 서울런 문제(6900~6999), 도장 놀이, 공사 중 안내, 참모총장 이름 (기능 글)
-EXCL=set(range(6900,7000))|{571,7544,421,422,7379,140}	# 7379 시험 사건, 140 짤 사건
+EXCL=set(range(6900,7000))|{571,7544,421,422,7379,140,204}	# 7379 시험 사건, 140 짤 사건, 204 는 804(합친 글)로 대신 뜬다
 ev={k:v for k,v in keys.items() if re.match(r'tfrkphn\.\d+\.(d|desc)$',k) and int(k.split('.')[1]) not in HUMAN|EXCL}
 import os
 DONE=set()
