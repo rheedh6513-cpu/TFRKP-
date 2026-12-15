@@ -8989,7 +8989,8 @@ country_event = { #조혁당 입갤
 country_event = { #개혁신당 입갤
 	id = korea.353
 	title = korea.353.t
-	desc = korea.353.desc
+	desc = { text = korea.353.desc_hong trigger = { has_country_flag = TFRKP_HN_PPP_hong } }	# 홍준표 루트 (tools/rp_hong)
+	desc = { text = korea.353.desc trigger = { NOT = { has_country_flag = TFRKP_HN_PPP_hong } } }
 	picture = GFX_report_event_polite_4
 
 	is_triggered_only = yes
