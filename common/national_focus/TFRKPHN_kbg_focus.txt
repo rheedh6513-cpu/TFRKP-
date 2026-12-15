@@ -39,6 +39,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_kbg_t_02 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			country_event = { id = tfrkphn.7839 days = 3 }	# 되살린 칸의 사건 (tools/restore_ev)
 			add_stability = 0.03
 			add_war_support = -0.02
 		}
@@ -135,6 +136,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_kbg_t_07 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			country_event = { id = tfrkphn.7841 days = 3 }	# 되살린 칸의 사건 (tools/restore_ev)
 			add_political_power = 50
 			add_stability = -0.02
 		}
@@ -164,6 +166,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_kbg_t_08 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			country_event = { id = tfrkphn.7842 days = 3 }	# 되살린 칸의 사건 (tools/restore_ev)
 			add_stability = 0.03
 			add_political_power = 25
 		}
@@ -193,6 +196,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_kbg_t_15 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			country_event = { id = tfrkphn.7840 days = 3 }	# 되살린 칸의 사건 (tools/restore_ev)
 			add_stability = 0.03
 			add_political_power = 25
 		}

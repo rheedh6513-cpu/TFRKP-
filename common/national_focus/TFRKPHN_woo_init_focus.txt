@@ -92,6 +92,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_woo_init_06 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			country_event = { id = tfrkphn.7835 days = 3 }	# 되살린 칸의 사건 (tools/restore_ev)
 			add_stability = 0.03
 			add_political_power = -25
 			TFRKPHN_woo_restore_generals = yes
