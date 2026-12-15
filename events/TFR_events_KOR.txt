@@ -34309,6 +34309,10 @@ country_event = {
 			}
 			set_country_flag = speaker_woo_won_shik
 		}
+		else_if = {	# TFRKP Hong Nak: 홍준표 정부에서 22대 총선을 이기지 못했으면(패전, 불참, 전시) 우원식 국회의장 (2026-12-15 사용자 "22대 총선에선 우원식")
+			limit = { has_country_flag = TFRKP_HN_hong_president }
+			set_country_flag = speaker_woo_won_shik
+		}
 		else_if = { #이재명 - 빛재명
 			limit = {
 				has_country_flag = KOR_lee_taiwan_war_victory
