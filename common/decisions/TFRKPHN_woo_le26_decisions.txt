@@ -1,0 +1,68 @@
+# [안내] 우원식 정부의 2026 지방선거 결정. tools/woo_le26/build.py 가 만든다.
+TFRKPHN_woo_le_category = {
+	TFRKPHN_woo_le_unite = {
+		icon = generic_political_discourse
+		custom_cost_trigger = { check_variable = { TFRKPHN_woo_reform > 14.99 } } custom_cost_text = TFRKPHN_woo_rf15_cost
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_woo_rf15_tt hidden_effect = { subtract_from_variable = { TFRKPHN_woo_reform = 15 } }
+			set_country_flag = TFRKPHN_woo_le_unite custom_effect_tooltip = TFRKPHN_woo_le_unite_tt
+			hidden_effect = { clamp_variable = { var = TFRKPHN_woo_collapse min = 0 max = 100 } TFRKPHN_woo_le_calc = yes }
+		}
+		ai_will_do = { factor = 1 }
+	}
+	TFRKPHN_woo_le_market = {
+		icon = generic_political_discourse
+		cost = 50 days_re_enable = 20
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_woo_col_m5_tt hidden_effect = { add_to_variable = { TFRKPHN_woo_collapse = -5 } }
+			hidden_effect = { clamp_variable = { var = TFRKPHN_woo_collapse min = 0 max = 100 } TFRKPHN_woo_le_calc = yes }
+		}
+		ai_will_do = { factor = 1 }
+	}
+	TFRKPHN_woo_le_fiscal = {
+		icon = generic_political_discourse
+		custom_cost_trigger = { check_variable = { TFRKPHN_woo_reform > 19.99 } } custom_cost_text = TFRKPHN_woo_rf20_cost
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_woo_rf20_tt hidden_effect = { subtract_from_variable = { TFRKPHN_woo_reform = 20 } }
+			custom_effect_tooltip = TFRKPHN_woo_col_m8_tt hidden_effect = { add_to_variable = { TFRKPHN_woo_collapse = -8 } }
+			hidden_effect = { clamp_variable = { var = TFRKPHN_woo_collapse min = 0 max = 100 } TFRKPHN_woo_le_calc = yes }
+		}
+		ai_will_do = { factor = 1 }
+	}
+	TFRKPHN_woo_le_arrest_r = {
+		icon = generic_political_discourse
+		custom_cost_trigger = { check_variable = { TFRKPHN_woo_reform > 34.99 } } custom_cost_text = TFRKPHN_woo_rf35_cost
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_woo_rf35_tt hidden_effect = { subtract_from_variable = { TFRKPHN_woo_reform = 35 } }
+			custom_effect_tooltip = TFRKPHN_woo_irrev_tt
+			set_country_flag = TFRKPHN_woo_arrest_r
+			add_stability = -0.02
+			custom_effect_tooltip = TFRKPHN_woo_col_m12_tt
+			custom_effect_tooltip = TFRKPHN_woo_open_m10_tt
+			custom_effect_tooltip = TFRKPHN_woo_le_arrest_r_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_woo_collapse = -12 } add_to_variable = { TFRKPHN_woo_open = -10 } clamp_variable = { var = TFRKPHN_woo_open min = 0 max = 100 } country_event = { id = tfrkphn.7897 } }
+			hidden_effect = { clamp_variable = { var = TFRKPHN_woo_collapse min = 0 max = 100 } TFRKPHN_woo_le_calc = yes }
+		}
+		ai_will_do = { factor = 1 }
+	}
+	TFRKPHN_woo_le_arrest_l = {
+		icon = generic_political_discourse
+		custom_cost_trigger = { check_variable = { TFRKPHN_woo_reform > 34.99 } } custom_cost_text = TFRKPHN_woo_rf35_cost
+		fire_only_once = yes
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_woo_rf35_tt hidden_effect = { subtract_from_variable = { TFRKPHN_woo_reform = 35 } }
+			custom_effect_tooltip = TFRKPHN_woo_irrev_tt
+			set_country_flag = TFRKPHN_woo_arrest_l
+			add_stability = -0.02
+			custom_effect_tooltip = TFRKPHN_woo_col_m12_tt
+			custom_effect_tooltip = TFRKPHN_woo_open_m10_tt
+			custom_effect_tooltip = TFRKPHN_woo_le_arrest_l_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_woo_collapse = -12 } add_to_variable = { TFRKPHN_woo_open = -10 } clamp_variable = { var = TFRKPHN_woo_open min = 0 max = 100 } country_event = { id = tfrkphn.7898 } }
+			hidden_effect = { clamp_variable = { var = TFRKPHN_woo_collapse min = 0 max = 100 } TFRKPHN_woo_le_calc = yes }
+		}
+		ai_will_do = { factor = 1 }
+	}
+}

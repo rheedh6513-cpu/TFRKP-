@@ -1,15 +1,45 @@
 # [안내] 우원식 정부의 2026 지방선거 (2026-12-15). tools/woo_le26/build.py 가 만든다.
 add_namespace = tfrkphn
 country_event = {
+	id = tfrkphn.7896
+	title = tfrkphn.7896.t
+	desc = tfrkphn.7896.d
+	picture = GFX_TFRKPHN_angry_rally
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7896.a
+	}
+}
+country_event = {
+	id = tfrkphn.7897
+	title = tfrkphn.7897.t
+	desc = tfrkphn.7897.d
+	picture = GFX_TFRKPHN_gwanghwamun_rally
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7897.a
+	}
+}
+country_event = {
+	id = tfrkphn.7898
+	title = tfrkphn.7898.t
+	desc = tfrkphn.7898.d
+	picture = GFX_report_event_generic_rally_1
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7898.a
+	}
+}
+country_event = {
 	id = tfrkphn.7895
 	title = tfrkphn.7895.t
 	desc = tfrkphn.7895.d
 	picture = GFX_report_event_kor_election_season
 	is_triggered_only = yes
-	fire_only_once = yes
 	option = {
 		name = tfrkphn.7895.a
-		add_stability = -0.03
-		add_political_power = 25
+		if = { limit = { check_variable = { TFRKPHN_woo_le_c > 11 } } add_stability = 0.03 add_political_power = 50 }
+		else_if = { limit = { check_variable = { TFRKPHN_woo_le_c > 8 } } add_stability = -0.03 add_political_power = 25 }
+		else = { add_stability = -0.08 custom_effect_tooltip = TFRKPHN_woo_col_p10_tt hidden_effect = { add_to_variable = { TFRKPHN_woo_collapse = 10 } clamp_variable = { var = TFRKPHN_woo_collapse min = 0 max = 100 } } }
 	}
 }

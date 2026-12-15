@@ -1,0 +1,14 @@
+# [안내] 우원식 정부 지방선거 결과 글. tools/woo_le26/build.py 가 만든다.
+defined_text = {
+	name = TFRKPHN_woo_le_arr
+	text = { trigger = { has_country_flag = TFRKPHN_woo_arrest_r has_country_flag = TFRKPHN_woo_arrest_l } localization_key = TFRKPHN_woo_le_arr_both }
+	text = { trigger = { has_country_flag = TFRKPHN_woo_arrest_r } localization_key = TFRKPHN_woo_le_arr_r }
+	text = { trigger = { has_country_flag = TFRKPHN_woo_arrest_l } localization_key = TFRKPHN_woo_le_arr_l }
+	text = { localization_key = TFRKPHN_woo_le_arr_none }
+}
+defined_text = {
+	name = TFRKPHN_woo_le_out
+	text = { trigger = { check_variable = { TFRKPHN_woo_le_c > 11 } } localization_key = TFRKPHN_woo_le_out_hi }
+	text = { trigger = { check_variable = { TFRKPHN_woo_le_c > 8 } } localization_key = TFRKPHN_woo_le_out_mid }
+	text = { localization_key = TFRKPHN_woo_le_out_lo }
+}
