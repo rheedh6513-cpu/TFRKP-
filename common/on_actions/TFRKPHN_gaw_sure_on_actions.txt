@@ -18,6 +18,7 @@ on_actions = {
 					has_country_flag = TFRKPHN_kju_op_done
 					has_war_with = PRC
 					NOT = { has_global_flag = TFRKP_GAW_is_started_flag }
+					NOT = { AND = { has_country_flag = TFRKPHN_successor_lee_in_je NOT = { has_country_flag = TFRKPHN_hmp_pres } date < 2030.1.1 } }	# 이인제 루트는 2030년부터 (tools/lee_gaw2030)
 					NOT = { AND = { has_global_flag = PRC_ongoing_taiwan_war NOT = { has_global_flag = PRC_taiwan_war_won } NOT = { has_global_flag = PRC_taiwan_war_lost } } }	# 양안전 중에는 대아대전이 아니다 (taiwan_fix.py)
 				}
 				set_global_flag = TFRKP_GAW_is_started_flag

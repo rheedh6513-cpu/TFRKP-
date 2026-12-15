@@ -1,0 +1,26 @@
+# [안내] 이인제 루트 대아대전은 2030년부터. tools/lee_gaw2030/build.py 가 만든다.
+on_actions = {
+	on_daily_KOR = {
+		effect = {
+			if = { limit = { tag = KOR has_country_flag = TFRKPHN_successor_lee_in_je NOT = { has_country_flag = TFRKPHN_hmp_pres } NOT = { has_global_flag = TFRKP_GAW_is_started_flag } NOT = { has_global_flag = PRC_japanese_gaw_victory_global } NOT = { has_global_flag = PRC_chinese_gaw_victory_global } }
+				if = { limit = { date < 2030.1.1 }
+					if = { limit = { NOT = { has_global_flag = TFRKP_GAW_PYONGYANG_TIMER_FLAG } } set_global_flag = TFRKP_GAW_PYONGYANG_TIMER_FLAG set_country_flag = TFRKPHN_lg30_hold }	# 평양 점령 즉시 개입을 막는다
+					if = { limit = { country_exists = PRC }
+						PRC = {
+							if = { limit = { has_active_mission = PRC_wu_qi_operation_mission } add_days_mission_timeout = { mission = PRC_wu_qi_operation_mission days = 1 } }
+							if = { limit = { has_active_mission = PRC_korean_war_joining } add_days_mission_timeout = { mission = PRC_korean_war_joining days = 1 } }
+						}
+					}
+				}
+				else_if = { limit = { has_country_flag = TFRKPHN_lg30_hold NOT = { has_country_flag = TFRKPHN_lg30_open } }
+					set_country_flag = TFRKPHN_lg30_open
+					clr_global_flag = TFRKP_GAW_PYONGYANG_TIMER_FLAG
+					if = { limit = { country_exists = PRC PRC = { NOT = { has_war_with = KOR } } OR = { AND = { country_exists = PRK has_war_with = PRK } 1043 = { is_controlled_by = KOR } } }
+						set_global_flag = TFRKP_GAW_PYONGYANG_TIMER_FLAG
+						PRC = { TFRKP_GAW_timer_clear_effect = yes }	# 본편의 평양 점령 뒤 개입과 같다
+					}
+				}
+			}
+		}
+	}
+}
