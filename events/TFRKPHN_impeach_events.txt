@@ -116,6 +116,7 @@ country_event = {
 	}
 	option = {
 		name = tfrkphn.7024.a
+		if = { limit = { has_country_flag = TFRKPHN_ge22_war } hidden_effect = { country_event = { id = tfrkphn.7887 days = 20 } } }	# 전시 총선 판의 두 번째 탈당 (tools/orp_wave2)
 		custom_effect_tooltip = TFRKPHN_imp_orp_tt
 		add_stability = -0.03
 	}
@@ -380,9 +381,9 @@ country_event = {
 		hidden_effect = { if = { limit = { is_ai = no } scoped_play_song = "one_minute_of_silence" scoped_play_song = "TFRKP_TFRKPHN_IMPEACH" } }	# 탄핵곡 (2026-12-04 사용자 "탄핵되면 이 노래나오게")
 		hidden_effect = {
 			set_country_flag = TFRKPHN_cho_removed
-			set_politics = { ruling_party = conservative elections_allowed = yes }
+			set_politics = { ruling_party = authoritarian_democrat elections_allowed = yes }	# 홍문종(우리공화당) 권한대행 그대로 (tools/acting_hmj)
 			# acting_lee.py: 이인제 데려오기는 아래 우회로가 한다
-			TFRKPHN_lead_lee_in_je = yes	# acting_lee.py
+			TFRKPHN_lead_hmj_char = yes	# 권한대행은 직무 정지 때의 홍문종 그대로 (tools/acting_hmj, 원래 이인제)
 		}
 	}
 	option = {

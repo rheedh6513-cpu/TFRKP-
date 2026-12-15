@@ -1,0 +1,24 @@
+# [안내] 전시 총선 뒤 패전한 판의 두 번째 집단 탈당 (2026-12-15). tools/orp_wave2/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7887
+	title = tfrkphn.7887.t
+	desc = tfrkphn.7887.d
+	picture = GFX_TFRKPHN_ph_7024
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { has_country_flag = TFRKPHN_ge22_war has_global_flag = PRC_taiwan_war_won }
+	option = {
+		name = tfrkphn.7887.a
+		custom_effect_tooltip = TFRKPHN_orp_wave2_tt
+		hidden_effect = {
+			if = { limit = { NOT = { has_variable = KOR_NatAsm_ORP_seats } } set_variable = { KOR_NatAsm_ORP_seats = 0 } }
+			set_temp_variable = { w2 = 40 }
+			if = { limit = { check_variable = { KOR_NatAsm_PPP_seats < 40 } } set_temp_variable = { w2 = KOR_NatAsm_PPP_seats } }
+			subtract_from_variable = { KOR_NatAsm_PPP_seats = w2 }
+			add_to_variable = { KOR_NatAsm_ORP_seats = w2 }
+			KOR_rerender_NatAsm = yes
+		}
+		add_stability = -0.03
+	}
+}
