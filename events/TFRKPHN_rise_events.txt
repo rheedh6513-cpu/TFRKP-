@@ -75,6 +75,6 @@ country_event = {
 	picture = GFX_TFRKPHN_gwanghwamun_night
 	is_triggered_only = yes
 
-	option = { name = tfrkphn.7814.a add_war_support = 0.02 }
-	option = { name = tfrkphn.7814.b add_political_power = 10 }
+	option = { name = tfrkphn.7814.a add_war_support = 0.02 hidden_effect = { country_event = { id = tfrkphn.7885 days = 12 } } }
+	option = { name = tfrkphn.7814.b add_political_power = 10 hidden_effect = { country_event = { id = tfrkphn.7885 days = 12 } } }
 }
