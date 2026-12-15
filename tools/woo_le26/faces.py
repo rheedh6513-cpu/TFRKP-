@@ -5,7 +5,7 @@ KP='/tmp/claude-0/-home-claude/055f542b-8f03-5118-8c48-a2ad76f47cfc/scratchpad/k
 L=W+'gfx/leaders/KOR/'
 F=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',17,index=1)
 f2=ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',12,index=1)
-COL={'연대':(40,34,130),'민주계':(196,48,40),'제3지대':(236,120,20),'우공':(150,20,30),'민노':(225,170,0)}
+COL={'연대':(40,34,130),'민주계':(196,48,40),'제3지대':(236,120,20),'우공':(0,167,60),'민노':(225,170,0)}
 def pic(out, people):
     im=Image.new('RGB',(500,250)); d=ImageDraw.Draw(im)
     for y in range(250):
