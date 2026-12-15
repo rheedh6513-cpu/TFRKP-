@@ -1,5 +1,5 @@
 # [안내] 우원식 지방선거 후보 소개 (2026-12-16 사용자 "이력도 함께").
-# 결정 탭에 누를 수 없는 소개 결정 셋을 둔다: 수도권, 영남, 양 끝의 지도부. 마우스를 올리면 출생, 학력, 이력, 지금은.
+# 결정 탭 위 패널(panel.py)에 지역별 후보 초상을 놓고, 초상에 마우스를 올리면 출생, 학력, 이력, 이 선거에서가 뜬다(조원진 루트 3파전처럼).
 # 기존 지방선거 후보 소개에서 출생~이력을 가져오고, 지금은 칸만 이 판에 맞게 새로 쓴다. 새 인물은 직접 쓴다(검색 확인).
 # build.py 가 끝에서 이 파일을 실행한다.
 import re,sys
@@ -56,29 +56,10 @@ B['scw']=new('서청원','우공','1943년 4월 3일, 충청남도 천원군(지
 B['lby']=new('이백윤','민노','1977년 5월 25일, 서울','중앙대학교 (제적)',
  '학생운동으로 대학에서 제적된 뒤 동희오토 사내하청 노동자로\\n일하며 금속노조 동희오토사내하청지회장을 지냈습니다. 사회변혁\\n노동자당 충남도당 위원장을 거쳐 2022년 노동당 대선 후보로\\n나섰고, 노동당 대표를 지냈습니다.',
  '민주노동당 공동대표입니다. 노동당 계열을 이끌고 창당\\n대회에 왔습니다.')
-G={'cap':('후보 소개: 서울과 경기',['oh','jwo','kjc','kyg','yhj','cma','kjy']),
-   'yn':('후보 소개: 영남',['phj','jjs','ckh','kbg','yyh','lcw','kjw','yjo']),
-   'ends':('후보 소개: 양 끝의 지도부',['hka','scw','lby'])}
 for v in B.values():
     for b in BAN: assert b not in v,(b,v[:20])
-loc={}
-for g,(n,ks) in G.items():
-    loc['TFRKPHN_woo_le_info_%s'%g]=n
-    loc['TFRKPHN_woo_le_info_%s_desc'%g]='\\n\\n'.join(B[k] for k in ks)
-loc['TFRKPHN_woo_le_info_tt']='후보 소개입니다. 누르는 결정이 아닙니다.'
-y='l_korean:\n # [안내] 우원식 지방선거 후보 소개 (tools/woo_le26/bios.py)\n'+''.join(' %s:0 "%s"\n'%(k,v) for k,v in loc.items())
+loc={'TFRKPHN_wb_'+k:v for k,v in B.items()}
+y='l_korean:\n # [안내] 우원식 지방선거 후보 소개 (tools/woo_le26/bios.py). 결정 탭 패널의 초상에 마우스를 올리면 뜬다.\n'+''.join(' %s:0 "%s"\n'%(k,v) for k,v in loc.items())
 open(W+'localisation/korean/TFRKPHN_woo_le26_bios_l_korean.yml','w',encoding='utf-8-sig',newline='\n').write(y)
-p=W+'common/decisions/TFRKPHN_woo_le26_decisions.txt'
-s=open(p,encoding='utf-8').read()
-if 'TFRKPHN_woo_le_info_cap' not in s:
-    blk=''.join('''	TFRKPHN_woo_le_info_%s = {
-		icon = generic_research
-		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_woo_le_info_tt always = no } }
-		ai_will_do = { factor = 0 }
-	}
-'''%g for g in G)
-    s=s.rstrip()
-    assert s.endswith('}')
-    s=s[:-1]+blk+'}\n'
-    open(p,'w',encoding='utf-8',newline='\n').write(s)
-print('bios', {g:len(loc['TFRKPHN_woo_le_info_%s_desc'%g]) for g in G})
+print('bios',len(loc))
+exec(open(W+'tools/woo_le26/panel.py',encoding='utf-8').read())
