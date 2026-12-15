@@ -20,7 +20,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_stability = 0.03
 			hidden_effect = { country_event = { id = tfrkphn.6722 days = 1 } }
 		}
@@ -36,7 +36,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_stability = 0.04
 			custom_effect_tooltip = TFRKPHN_oh_fx_a1_tt
 			hidden_effect = { TFRKPHN_nr_start = yes }
@@ -56,7 +56,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_popularity = { ideology = conservative popularity = 0.03 }
 			custom_effect_tooltip = TFRKPHN_oh_fx_a2_tt
 			hidden_effect = { set_variable = { TFRKPHN_sd_delta = 2 } TFRKPHN_sd_add_north = yes set_variable = { TFRKPHN_sd_delta = 2 } TFRKPHN_sd_add_sw = yes TFRKPHN_sd_refresh = yes country_event = { id = tfrkphn.6982 days = 20 } }
@@ -75,7 +75,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_stability = 0.03
 			custom_effect_tooltip = TFRKPHN_oh_fx_a2b_tt
 			hidden_effect = { set_variable = { TFRKPHN_sd_delta = 3 } TFRKPHN_sd_add_se = yes TFRKPHN_sd_refresh = yes }
@@ -92,7 +92,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_stability = 0.02
 			custom_effect_tooltip = TFRKPHN_oh_fx_a3_tt
 			hidden_effect = { add_to_variable = { TFRKPHN_nr1 = 5 } TFRKPHN_nr_apply = yes }
@@ -110,7 +110,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_popularity = { ideology = conservative popularity = 0.03 }
 			hidden_effect = { country_event = { id = tfrkphn.6702 days = 1 } }
 		}
@@ -127,7 +127,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_stability = 0.03
 		}
 	}
@@ -142,7 +142,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_stability = 0.03
 			custom_effect_tooltip = TFRKPHN_oh_fx_a5_tt
 			hidden_effect = { add_to_variable = { TFRKPHN_nr1 = 10 } add_to_variable = { TFRKPHN_nr3 = 10 } TFRKPHN_nr_apply = yes }
@@ -160,7 +160,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_war_support = 0.03
 			custom_effect_tooltip = TFRKPHN_oh_fx_a6_tt
 			hidden_effect = { add_to_variable = { TFRKPHN_nr2 = 15 } TFRKPHN_nr_apply = yes }
@@ -178,7 +178,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			custom_effect_tooltip = TFRKPHN_oh_fx_b1_tt
 			hidden_effect = { 1041 = { if = { limit = { is_owned_by = KOR } add_extra_state_shared_building_slots = 2 } } TFRKPHN_hs_apply = yes }
 			hidden_effect = { country_event = { id = tfrkphn.6705 days = 1 } }
@@ -195,7 +195,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			custom_effect_tooltip = TFRKPHN_oh_fx_b2_tt
 			hidden_effect = { every_owned_state = { add_extra_state_shared_building_slots = 1 } }
 		}
@@ -211,7 +211,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			custom_effect_tooltip = TFRKPHN_oh_fx_b3_tt
 			hidden_effect = { 1041 = { if = { limit = { is_owned_by = KOR } add_extra_state_shared_building_slots = 1 add_building_construction = { type = office_park level = 1 instant_build = yes } } } }
 			hidden_effect = { country_event = { id = tfrkphn.6706 days = 1 } }
@@ -228,7 +228,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			custom_effect_tooltip = TFRKPHN_oh_fx_b5_tt
 			hidden_effect = { set_variable = { TFRKPHN_sd_delta = 2 } TFRKPHN_sd_add_north = yes TFRKPHN_sd_refresh = yes add_to_variable = { TFRKPHN_hs = 2 } clamp_variable = { var = TFRKPHN_hs min = 0 max = 31 } TFRKPHN_hs_apply = yes }
 		}
@@ -244,7 +244,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_stability = 0.02
 			custom_effect_tooltip = TFRKPHN_oh_fx_b6_tt
 			hidden_effect = { set_variable = { TFRKPHN_sd_delta = 1 } TFRKPHN_sd_add_se = yes set_variable = { TFRKPHN_sd_delta = 1 } TFRKPHN_sd_add_north = yes set_variable = { TFRKPHN_sd_delta = 1 } TFRKPHN_sd_add_sw = yes TFRKPHN_sd_refresh = yes add_to_variable = { TFRKPHN_hs = 2 } clamp_variable = { var = TFRKPHN_hs min = 0 max = 31 } TFRKPHN_hs_apply = yes }
@@ -262,7 +262,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			custom_effect_tooltip = TFRKPHN_oh_fx_b7_tt
 			hidden_effect = { TFRKPHN_mega_up_1 = yes }
 		}
@@ -278,7 +278,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			custom_effect_tooltip = TFRKPHN_oh_fx_b4_tt
 			hidden_effect = { set_variable = { TFRKPHN_sd_delta = 2 } TFRKPHN_sd_add_sw = yes TFRKPHN_sd_refresh = yes }
 		}
@@ -295,7 +295,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_stability = 0.02
 			custom_effect_tooltip = TFRKPHN_oh_fx_b8_tt
 			hidden_effect = { 1041 = { if = { limit = { is_owned_by = KOR } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } 525 = { if = { limit = { is_owned_by = KOR } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } 869 = { if = { limit = { is_owned_by = KOR } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } 870 = { if = { limit = { is_owned_by = KOR } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } 871 = { if = { limit = { is_owned_by = KOR } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } 1409 = { if = { limit = { is_owned_by = KOR } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } 1410 = { if = { limit = { is_owned_by = KOR } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } 1411 = { if = { limit = { is_owned_by = KOR } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } 1412 = { if = { limit = { is_owned_by = KOR } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } add_to_variable = { TFRKPHN_hs = 4 } clamp_variable = { var = TFRKPHN_hs min = 0 max = 31 } TFRKPHN_hs_apply = yes }
@@ -312,7 +312,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_stability = 0.02
 			custom_effect_tooltip = TFRKPHN_oh_fx_c1_tt
 			hidden_effect = { add_to_variable = { TFRKPHN_sd_gap = -1 } TFRKPHN_sd_refresh = yes set_variable = { TFRKPHN_sd_delta = 1 } TFRKPHN_sd_add_north = yes TFRKPHN_sd_refresh = yes set_temp_variable = { poverty_development_var_temp = 0.1 } add_poverty_development = yes set_variable = { TFRKPHN_sl = 4 } TFRKPHN_sl_apply = yes }
@@ -330,7 +330,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			custom_effect_tooltip = TFRKPHN_oh_fx_c2_tt
 			hidden_effect = { set_variable = { TFRKPHN_sd_delta = 2 } TFRKPHN_sd_add_north = yes TFRKPHN_sd_refresh = yes set_variable = { TFRKPHN_dd = 2 } TFRKPHN_dd_apply = yes }
 		}
@@ -346,7 +346,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			custom_effect_tooltip = TFRKPHN_oh_fx_c3_tt
 			hidden_effect = { set_variable = { TFRKPHN_sd_delta = 2 } TFRKPHN_sd_add_sw = yes TFRKPHN_sd_refresh = yes set_variable = { TFRKPHN_sd_delta = 1 } TFRKPHN_sd_add_north = yes TFRKPHN_sd_refresh = yes add_to_variable = { TFRKPHN_sl = 10 } clamp_variable = { var = TFRKPHN_sl min = 0 max = 50 } TFRKPHN_sl_apply = yes }
 			hidden_effect = { country_event = { id = tfrkphn.6709 days = 1 } }
@@ -363,7 +363,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_stability = 0.03
 			custom_effect_tooltip = TFRKPHN_oh_fx_c5_tt
 			hidden_effect = { add_to_variable = { TFRKPHN_sd_gap = -1 } TFRKPHN_sd_refresh = yes set_variable = { TFRKPHN_sd_delta = 2 } TFRKPHN_sd_add_se = yes set_variable = { TFRKPHN_sd_delta = 2 } TFRKPHN_sd_add_north = yes set_variable = { TFRKPHN_sd_delta = 2 } TFRKPHN_sd_add_sw = yes TFRKPHN_sd_refresh = yes add_to_variable = { TFRKPHN_dd = 8 } clamp_variable = { var = TFRKPHN_dd min = 0 max = 60 } TFRKPHN_dd_apply = yes }
@@ -380,7 +380,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			custom_effect_tooltip = TFRKPHN_oh_fx_c6_tt
 			hidden_effect = { set_variable = { TFRKPHN_sd_delta = 2 } TFRKPHN_sd_add_sw = yes TFRKPHN_sd_refresh = yes add_to_variable = { TFRKPHN_sl = 3 } clamp_variable = { var = TFRKPHN_sl min = 0 max = 50 } TFRKPHN_sl_apply = yes }
 			hidden_effect = { country_event = { id = tfrkphn.6710 days = 1 } }
@@ -398,7 +398,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			custom_effect_tooltip = TFRKPHN_oh_fx_c7_tt
 			hidden_effect = { set_variable = { TFRKPHN_sd_delta = 1 } TFRKPHN_sd_add_se = yes set_variable = { TFRKPHN_sd_delta = 1 } TFRKPHN_sd_add_north = yes set_variable = { TFRKPHN_sd_delta = 1 } TFRKPHN_sd_add_sw = yes TFRKPHN_sd_refresh = yes }
 		}
@@ -414,7 +414,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_stability = 0.02
 			custom_effect_tooltip = TFRKPHN_oh_fx_c8_tt
 			hidden_effect = { set_variable = { TFRKPHN_sd_delta = 2 } TFRKPHN_sd_add_north = yes TFRKPHN_sd_refresh = yes }
@@ -431,7 +431,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			custom_effect_tooltip = TFRKPHN_oh_fx_c4_tt
 			hidden_effect = { add_to_variable = { TFRKPHN_sd_gap = -1 } TFRKPHN_sd_refresh = yes add_to_variable = { TFRKPHN_sl = 5 } clamp_variable = { var = TFRKPHN_sl min = 0 max = 50 } TFRKPHN_sl_apply = yes }
 		}
@@ -447,7 +447,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			custom_effect_tooltip = TFRKPHN_oh_fx_d1_tt
 			hidden_effect = { 1041 = { if = { limit = { is_owned_by = KOR } add_extra_state_shared_building_slots = 1 add_building_construction = { type = office_park level = 1 instant_build = yes } } } }
 			hidden_effect = { country_event = { id = tfrkphn.6711 days = 1 } }
@@ -465,7 +465,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			custom_effect_tooltip = TFRKPHN_oh_fx_d2_tt
 			hidden_effect = { 1041 = { if = { limit = { is_owned_by = KOR } add_extra_state_shared_building_slots = 2 add_building_construction = { type = office_park level = 1 instant_build = yes } add_building_construction = { type = office_park level = 1 instant_build = yes } } } set_variable = { TFRKPHN_sd_delta = 2 } TFRKPHN_sd_add_sw = yes TFRKPHN_sd_refresh = yes }
 			hidden_effect = { country_event = { id = tfrkphn.6712 days = 1 } }
@@ -483,7 +483,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			custom_effect_tooltip = TFRKPHN_oh_fx_d2b_tt
 			hidden_effect = { 1041 = { if = { limit = { is_owned_by = KOR } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } 525 = { if = { limit = { is_owned_by = KOR } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } add_to_variable = { TFRKPHN_uni = 10 } clamp_variable = { var = TFRKPHN_uni min = 0 max = 50 } TFRKPHN_uni_apply = yes }
 		}
@@ -499,7 +499,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			custom_effect_tooltip = TFRKPHN_oh_fx_d3_tt
 			hidden_effect = { 1409 = { if = { limit = { is_owned_by = KOR } add_extra_state_shared_building_slots = 1 add_building_construction = { type = office_park level = 1 instant_build = yes } } } }
 			hidden_effect = { country_event = { id = tfrkphn.6728 days = 1 } }
@@ -517,7 +517,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			custom_effect_tooltip = TFRKPHN_oh_fx_d4_tt
 			hidden_effect = { 1041 = { if = { limit = { is_owned_by = KOR } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } set_variable = { TFRKPHN_sd_delta = 1 } TFRKPHN_sd_add_north = yes TFRKPHN_sd_refresh = yes }
 		}
@@ -534,7 +534,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			custom_effect_tooltip = TFRKPHN_oh_fx_d4b_tt
 			hidden_effect = { 1041 = { if = { limit = { is_owned_by = KOR } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } 1409 = { if = { limit = { is_owned_by = KOR } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } set_variable = { TFRKPHN_sd_delta = 1 } TFRKPHN_sd_add_north = yes TFRKPHN_sd_refresh = yes }
 		}
@@ -550,7 +550,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			custom_effect_tooltip = TFRKPHN_oh_fx_d5_tt
 			hidden_effect = { 1041 = { if = { limit = { is_owned_by = KOR } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } 525 = { if = { limit = { is_owned_by = KOR } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } 1411 = { if = { limit = { is_owned_by = KOR } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } 1409 = { if = { limit = { is_owned_by = KOR } add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } }
 			hidden_effect = { country_event = { id = tfrkphn.6729 days = 1 } }
@@ -567,7 +567,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_stability = 0.02
 			custom_effect_tooltip = TFRKPHN_oh_fx_d6_tt
 			hidden_effect = { 525 = { if = { limit = { is_owned_by = KOR } add_extra_state_shared_building_slots = 1 add_building_construction = { type = office_park level = 1 instant_build = yes } } } }
@@ -585,7 +585,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			custom_effect_tooltip = TFRKPHN_oh_fx_m1_tt
 			hidden_effect = { set_variable = { TFRKPHN_ex_n = 0 } set_variable = { TFRKPHN_ex_gripe = 0 } country_event = { id = tfrkphn.697 days = 730 } }
 		}
@@ -601,7 +601,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			custom_effect_tooltip = TFRKPHN_oh_fx_m2_tt
 			hidden_effect = { 1041 = { if = { limit = { is_owned_by = KOR } add_extra_state_shared_building_slots = 1 add_building_construction = { type = office_park level = 1 instant_build = yes } } } add_to_variable = { TFRKPHN_ex_rs = 0.01 } TFRKPHN_ex_refresh = yes }
 		}
@@ -617,7 +617,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_stability = 0.02
 			custom_effect_tooltip = TFRKPHN_oh_fx_m3_tt
 			hidden_effect = { add_to_variable = { TFRKPHN_ex_gripe = -2 } clamp_variable = { var = TFRKPHN_ex_gripe min = 0 } }
@@ -636,7 +636,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			custom_effect_tooltip = TFRKPHN_oh_fx_m4_tt
 			hidden_effect = { set_country_flag = TFRKPHN_ex_rooted add_to_variable = { TFRKPHN_ex_rs = 0.02 } add_to_variable = { TFRKPHN_ex_bv = 0.02 } TFRKPHN_ex_refresh = yes }
 		}
@@ -652,7 +652,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_stability = 0.02
 			custom_effect_tooltip = TFRKPHN_oh_fx_e1_tt
 			hidden_effect = { set_variable = { TFRKPHN_sd_delta = 1 } TFRKPHN_sd_add_north = yes TFRKPHN_sd_refresh = yes TFRKPHN_sf_apply = yes }
@@ -669,7 +669,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			custom_effect_tooltip = TFRKPHN_oh_fx_e2_tt
 			hidden_effect = { set_variable = { TFRKPHN_sd_delta = 1 } TFRKPHN_sd_add_se = yes set_variable = { TFRKPHN_sd_delta = 1 } TFRKPHN_sd_add_north = yes set_variable = { TFRKPHN_sd_delta = 1 } TFRKPHN_sd_add_sw = yes TFRKPHN_sd_refresh = yes }
 		}
@@ -685,7 +685,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			custom_effect_tooltip = TFRKPHN_oh_fx_e3_tt
 			hidden_effect = { 869 = { if = { limit = { is_owned_by = KOR } add_extra_state_shared_building_slots = 1 add_building_construction = { type = energy_farm level = 1 instant_build = yes } } } 1410 = { if = { limit = { is_owned_by = KOR } add_extra_state_shared_building_slots = 1 add_building_construction = { type = energy_farm level = 1 instant_build = yes } } } }
 			hidden_effect = { country_event = { id = tfrkphn.6715 days = 1 } }
@@ -702,7 +702,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_stability = 0.02
 			custom_effect_tooltip = TFRKPHN_oh_fx_e4_tt
 			hidden_effect = { set_variable = { TFRKPHN_sd_delta = 1 } TFRKPHN_sd_add_north = yes set_variable = { TFRKPHN_sd_delta = 1 } TFRKPHN_sd_add_sw = yes TFRKPHN_sd_refresh = yes TFRKPHN_hg_init = yes }
@@ -720,9 +720,9 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			custom_effect_tooltip = TFRKPHN_oh_fx_e5_tt
-			hidden_effect = { add_political_power = 50 }
+			hidden_effect = { add_political_power = 30 }	# b1215
 			hidden_effect = { country_event = { id = tfrkphn.6730 days = 1 } }
 		}
 	}
@@ -737,7 +737,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_stability = 0.02
 			custom_effect_tooltip = TFRKPHN_oh_fx_e6_tt
 			hidden_effect = { set_variable = { TFRKPHN_sd_delta = 2 } TFRKPHN_sd_add_north = yes TFRKPHN_sd_refresh = yes }
@@ -754,7 +754,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_war_support = 0.02
 			hidden_effect = { country_event = { id = tfrkphn.6717 days = 1 } }
 		}
@@ -771,7 +771,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_war_support = 0.03
 			hidden_effect = { country_event = { id = tfrkphn.6724 days = 1 } }
 		}
@@ -788,7 +788,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_stability = 0.02
 			hidden_effect = { country_event = { id = tfrkphn.6725 days = 1 } }
 		}
@@ -804,7 +804,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_war_support = 0.02
 			hidden_effect = { country_event = { id = tfrkphn.6718 days = 1 } }
 		}
@@ -821,9 +821,9 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			TFRKPHN_pdto_sure = yes	# PDTO 확정 가입 (gaw_sure.py)
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			custom_effect_tooltip = TFRKPHN_oh_fx_h4_tt
-			hidden_effect = { add_political_power = 50 }
+			hidden_effect = { add_political_power = 30 }	# b1215
 			hidden_effect = { country_event = { id = tfrkphn.6726 days = 1 } }
 		}
 	}
@@ -838,7 +838,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_stability = 0.02
 			hidden_effect = { country_event = { id = tfrkphn.6719 days = 1 } }
 		}
@@ -854,7 +854,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_war_support = 0.03
 			hidden_effect = { country_event = { id = tfrkphn.6727 days = 1 } }
 		}
@@ -875,7 +875,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_stability = 0.05
 		}
 	}
@@ -890,7 +890,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_stability = 0.03
 			hidden_effect = { country_event = { id = tfrkphn.6720 days = 1 } }
 		}
@@ -906,7 +906,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_popularity = { ideology = conservative popularity = 0.05 }
 		}
 	}
@@ -921,7 +921,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 30	# b1215
 			add_stability = 0.05
 			hidden_effect = { country_event = { id = tfrkphn.6721 days = 1 } }
 		}
