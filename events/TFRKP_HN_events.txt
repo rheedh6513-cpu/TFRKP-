@@ -2770,6 +2770,7 @@ country_event = {
 	immediate = { hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_successor_lee_in_je } news_event = { id = tfrkphn.7018 hours = 6 } } else_if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon } news_event = { id = tfrkphn.7019 hours = 6 } } } }	# 재선 세계 뉴스 (elec27_news.py)
 	option = {
 		name = tfrkphn.241.a
+		custom_effect_tooltip = TFRKPHN_pick_241	# tools/pick_faces
 		# 4년 중임제: 현직 재선 (두 번째 임기, 다음 대선에는 나올 수 없다)
 		if = { limit = { has_country_flag = TFRKPHN_successor_lee_in_je } add_to_variable = { TFRKPHN_lee_terms = 1 } }
 		if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon } add_to_variable = { TFRKPHN_oh_terms = 1 } }
@@ -2789,6 +2790,7 @@ country_event = {
 	immediate = { hidden_effect = { news_event = { id = tfrkphn.6995 hours = 6 } } }	# 세계 뉴스 (elec27_news.py)
 	option = {
 		name = tfrkphn.245.a
+		custom_effect_tooltip = TFRKPHN_pick_245	# tools/pick_faces
 		custom_effect_tooltip = TFRKPHN_lee_path_tt	# 홍준표의 우경화 문구와 맞물림 (oh_path_tt.py)
 		custom_effect_tooltip = TFRKPHN_ge2027_lee_in_je_tt
 		TFRKPHN_ge2027_lee_in_je_effect = yes
@@ -2805,6 +2807,7 @@ country_event = {
 
 	option = {
 		name = tfrkphn.246.a
+		custom_effect_tooltip = TFRKPHN_pick_246	# tools/pick_faces
 		custom_effect_tooltip = TFRKPHN_oh_path_tt	# 홍준표의 우경화 문구와 맞물림 (oh_path_tt.py)
 		custom_effect_tooltip = TFRKPHN_ge2027_oh_se_hoon_tt
 		TFRKPHN_ge2027_oh_se_hoon_effect = yes
@@ -2821,6 +2824,7 @@ country_event = {
 
 	option = {
 		name = tfrkphn.246.a
+		custom_effect_tooltip = TFRKPHN_pick_246	# tools/pick_faces
 		custom_effect_tooltip = TFRKPHN_oh_path_tt	# 홍준표의 우경화 문구와 맞물림 (oh_path_tt.py)
 		custom_effect_tooltip = TFRKPHN_ge2027_oh_se_hoon_tt
 		TFRKPHN_ge2027_oh_se_hoon_effect = yes
