@@ -8,7 +8,7 @@ for f in sorted(glob.glob(W+'tools/len650/b[0-9]*.py')):
     sp=importlib.util.spec_from_file_location('m',f); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m); T.update(m.T)
 bad=0
 for k,v in T.items():
-    assert int(k.split('.')[1]) not in HUMAN,k
+    assert int(re.findall(r'\d+',k)[0]) not in HUMAN,k
     for b in BAN:
         if b in v: print('금지',k,b); bad+=1
     n=len(v.replace('\n',''))

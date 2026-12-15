@@ -3,8 +3,10 @@
 import sys,json,re,importlib.util
 W='/home/claude/work/'
 sys.path.insert(0,W+'tools/woo_le26')
-from _loc import load
-L=load(); S=json.load(open('/tmp/scan2.json'))
+import _loc,glob as _g
+_o=_g.glob
+_g.glob=lambda p,**k:[f for f in _o(p,**k) if '_wlen_' not in f]
+L=_loc.load(); _g.glob=_o; S=json.load(open('/tmp/scan2.json'))
 src,dst=sys.argv[1],sys.argv[2]
 sp=importlib.util.spec_from_file_location('a',src); a=importlib.util.module_from_spec(sp); sp.loader.exec_module(a)
 out=['# [안내] 650자 늘리기 묶음 (gen.py 가 %s 에서 만든다). 고치려면 %s 를 고치고 다시 돌린다.\nT={}\n'%(src.split('/')[-1],src.split('/')[-1])]
