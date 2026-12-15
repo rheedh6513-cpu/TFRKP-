@@ -16,9 +16,9 @@ def chk(t,minlen=630):
 EV={}
 EV[7896]=('집회와 투표 사이','선거 상황판을 펼친다.','''3월 하순, 중앙선거관리위원회가 제9회 전국동시지방선거 일정을 공고했다. 두 해 사이에 대통령 두 명이 탄핵으로 물러난 나라에서 치르는 첫 전국 선거였다. 민주당은 해산되었고 국민의힘 사람들은 헌정회복연대로 옮겨 갔다. 옛 민주당 사람들은 당명을 쓸 수 없어 무소속으로 출마를 준비했다.
 
-광장은 비어 있지 않았다. 토요일마다 서울역과 광화문에는 태극기를 든 사람들이 모였고, 청년 애국단은 완장을 차고 행렬 앞에 섰다. 그들은 두 번의 탄핵을 의회 쿠데타라고 불렀고, 우리공화당은 그 행렬에서 후보를 골랐다. 일요일에는 반대편 사람들이 같은 자리를 메웠다. 이달 초 연정 밖의 좌파들이 모여 창당한 민주노동당이 그 자리의 주인이었다. 그들은 재벌 해체와 한미동맹 재검토를 외치며 울산에 윤종오를 세우는 등 광역단체장 후보를 냈고, 노동자연대 회원들은 그 유세장에서 신문을 나눠 주었다. 그들은 연정을 탄핵 세력의 연장이라고 불렀다.
+광장은 비어 있지 않았다. 토요일마다 서울역과 광화문에는 태극기를 든 사람들이 모였고, 청년 애국단은 완장을 차고 행렬 앞에 섰다. 그들은 두 번의 탄핵을 의회 쿠데타라고 불렀고, 우리공화당은 그 행렬에서 후보를 골랐다. 일요일에는 반대편 사람들이 같은 자리를 메웠다. 이달 초 연정 밖의 좌파들이 모여 창당한 민주노동당이 그 자리의 주인이었다. 그들은 재벌 해체와 한미동맹 재검토를 외치며 울산에 윤종오, 경기에 김재연을 세우는 등 광역단체장 후보를 냈고, 노동자연대 회원들은 그 유세장에서 신문을 나눠 주었다. 그들은 연정을 탄핵 세력의 연장이라고 불렀다.
 
-여론조사 회사들은 숫자를 내놓기를 망설였다. 응답을 거부하는 사람이 절반을 넘었고, 응답한 사람들의 표는 양쪽 끝으로 몰렸다. 서울에서는 헌정회복연대의 오세훈과 민주계 무소속 정원오가 둘 다 물러서지 않았고, 개혁신당의 김정철이 그 틈을 노렸다. 민주계 무소속 후보들은 아직 같은 점퍼 색을 정하지도 못했다.
+여론조사 회사들은 숫자를 내놓기를 망설였다. 응답을 거부하는 사람이 절반을 넘었고, 응답한 사람들의 표는 양쪽 끝으로 몰렸다. 서울에서는 헌정회복연대의 오세훈과 민주계 무소속 정원오가 둘 다 물러서지 않았고, 개혁신당의 김정철과 민주노동당의 권영국이 그 틈을 노렸다. 부산에서도 현직 박형준과 전재수가 같은 처지였다. 민주계 무소속 후보들은 아직 같은 점퍼 색을 정하지도 못했다.
 
 청와대 정무수석실은 두 개의 숫자를 따로 적어 올렸다. 하나는 거리의 분노가 얼마나 쌓였는지였고, 다른 하나는 연정이 아직 쓸 수 있는 개혁의 힘이었다. 우원식 대통령은 보고서를 읽고 선거일까지 매주 그 두 숫자를 직접 보고받겠다고 지시했다.''')
 EV[7897]=('집회 조직 담당자들','수사는 법대로 간다.','''서울중앙지검은 새벽에 우리공화당 집회 조직 담당자들의 자택과 당 사무실을 압수수색했다. 검찰이 문제 삼은 것은 지난 몇 달 동안 서울역과 광화문 주말 집회에서 나온 연설이었다. 검찰은 두 번의 탄핵을 인정하지 말자는 연설과 선거 불복을 부추기는 구호가 선거를 방해하려는 선동에 해당한다고 보고, 조직 담당자들을 집시법과 공직선거법 위반으로 체포했다.
@@ -35,11 +35,11 @@ EV[7898]=('노동자연대의 사무실','멈춘 사업장과 협상한다.','''
 연정 안의 진보 쪽 의원들이 가장 곤란해졌다. 국가보안법 폐지를 오래 주장해 온 그들이 그 법으로 사람을 잡아들인 정부에 앉아 있었다. 진보 정당 출신 의원 한 명은 비공개 연정 회의에서 기소를 거둬 달라고 요구했다가 받아들여지지 않자 자리를 떴다.
 
 한번 시작한 수사를 거둬들일 길은 없었다. 우원식 대통령은 다음 날 아침 청와대에서 노동계 대표들을 만났다. 그는 사업장 문제와 수사는 따로 다루겠다고 말한 뒤, 노동부 장관에게 멈춘 사업장들과 직접 협상하라고 지시했다.''')
-EV[7899]=('민주노동당 창당','일부만 건너갔다.','''3월 초, 서울 영등포의 한 노동회관 강당에서 민주노동당 창당 대회가 열렸다. 연정에 들어가지 않은 좌파들이 한자리에 모였다. 진보당 계열의 지역 조직과 노동당 사람들, 혁명적 사회주의를 내건 작은 그룹들이 같은 강령에 서명했다. 이십여 년 전 국회에 처음 진보 정당 의원을 보냈던 당의 이름을 다시 쓰기로 한 것은 표결 끝에 정해졌다. 공동대표로는 진보당 계열의 윤종오와 노동당 계열의 이백윤이 뽑혔다.
+EV[7899]=('민주노동당 창당','일부만 건너갔다.','''3월 초, 서울 영등포의 한 노동회관 강당에서 민주노동당 창당 대회가 열렸다. 연정에 들어가지 않은 좌파들이 한자리에 모였다. 진보당 계열의 지역 조직과 노동당 사람들, 혁명적 사회주의를 내건 작은 그룹들이 같은 강령에 서명했다. 이십여 년 전 국회에 처음 진보 정당 의원을 보냈던 당의 이름을 다시 쓰기로 한 것은 표결 끝에 정해졌다. 공동대표로는 진보당 계열의 윤종오와 노동당 계열의 이백윤이 뽑혔고, 진보당 대표를 지낸 김재연은 경기지사 후보를 맡았다.
 
 창당 준비위원회는 몇 주 전부터 연정 안의 사회민주주의자들에게 사람을 보냈다. 정의당 출신으로 헌정회복연대에 들어간 의원들에게 함께 새 당을 만들자고 제안했다. 의원들은 오래 고민하지 않았다. 그들은 연정 안에서 노동법 개정안을 손에 쥐고 있었고, 그것을 놓고 거리로 나갈 생각은 없다고 답했다.
 
-거절은 깔끔하게 끝나지 않았다. 정의당 계열의 청년 당원 수백 명과 지역위원장 몇 사람이 탈당계를 내고 창당 대회에 왔다. 그들은 연정이 탄핵 뒤의 질서를 지키는 데만 매달린다고 말했다. 창당 대회 단상에서는 재벌 해체와 한미동맹 재검토를 담은 강령이 박수로 통과되었다.
+거절은 깔끔하게 끝나지 않았다. 정의당 계열의 청년 당원 수백 명과 지역위원장 몇 사람이 탈당계를 내고 창당 대회에 왔다. 노동 변호사 권영국도 그 가운데 있었고, 그는 그 자리에서 서울시장 후보로 나서겠다고 밝혔다. 그들은 연정이 탄핵 뒤의 질서를 지키는 데만 매달린다고 말했다. 창당 대회 단상에서는 재벌 해체와 한미동맹 재검토를 담은 강령이 박수로 통과되었다.
 
 연정 안의 진보 쪽 의원들은 그날 저녁 자기 당원들이 빠져나간 명단을 받아 보았다. 우원식 대통령은 다음 날 그 의원들을 청와대로 불러 노동법 개정안을 지방선거 전에 국회에 올리자고 말했고, 정무수석에게 일정표를 다시 짜라고 지시했다.''')
 EV[7900]=('태극기 선대위','대구에서 시작한다.','''3월 하순, 우리공화당은 대구 달서구의 실내 체육관에서 지방선거 선거대책위원회 출범식을 열었다. 조원진이 물러난 뒤 당을 이끌 얼굴을 찾던 당원들은 황교안 전 국무총리를 상임선거대책위원장으로 다시 앞에 세웠다. 대통령 권한대행을 지낸 사람이 원외 정당의 지방선거를 맡게 되었다.
@@ -55,7 +55,7 @@ EV[7895]=('양 끝에서 올라온 사람들','시도지사들을 부른다.',''
 
 헌정회복연대와 민주계 무소속은 막판까지 서로 후보를 양보하며 표를 모았다. 여러 곳에서 마지막 승부는 연정 후보와 한쪽 끝의 후보가 맞붙는 구도가 되었다. 서울과 경기의 개표는 새벽까지 이어졌다.
 
-개표가 끝나자 광역단체장 열일곱 자리의 주인이 정해졌다. 헌정회복연대가 [?TFRKPHN_woo_le_h|0]곳, 민주계 무소속이 [?TFRKPHN_woo_le_d|0]곳을 가져갔다. 우리공화당은 [?TFRKPHN_woo_le_r|0]곳, 민주노동당은 [?TFRKPHN_woo_le_l|0]곳, 제3지대는 [?TFRKPHN_woo_le_t|0]곳에서 이겼다. [TFRKPHN_woo_le_out] [TFRKPHN_woo_le_seoul] [TFRKPHN_woo_le_daegu] [TFRKPHN_woo_le_ulsan] 기초단체장 선거에서도 당적 없는 당선자가 역대 가장 많이 나왔다.
+개표가 끝나자 광역단체장 열일곱 자리의 주인이 정해졌다. 헌정회복연대가 [?TFRKPHN_woo_le_h|0]곳, 민주계 무소속이 [?TFRKPHN_woo_le_d|0]곳을 가져갔다. 우리공화당은 [?TFRKPHN_woo_le_r|0]곳, 민주노동당은 [?TFRKPHN_woo_le_l|0]곳, 제3지대는 [?TFRKPHN_woo_le_t|0]곳에서 이겼다. [TFRKPHN_woo_le_out] [TFRKPHN_woo_le_seoul] [TFRKPHN_woo_le_daegu] [TFRKPHN_woo_le_ulsan] [TFRKPHN_woo_le_busan] [TFRKPHN_woo_le_gg] 기초단체장 선거에서도 당적 없는 당선자가 역대 가장 많이 나왔다.
 
 우원식 대통령은 개표 다음 날 결과를 받아들인다고 밝혔다. 그는 새 시도지사 열일곱 명을 모두 청와대로 불렀고, 탄핵 때 서로 반대편 광장에 섰던 단체장들을 같은 탁자에 앉힌 뒤 첫 안건으로 지방 재정 분권을 올렸다.''')
 for k,(t,a,d) in EV.items(): chk(t+a,0); print(k,chk(d))
@@ -66,9 +66,15 @@ DT={'arr_both':'선거를 앞두고 양쪽 끝의 조직 담당자들이 모두 
  'out_hi':'연정은 예상보다 많은 곳을 지켰고, 양 끝의 후보들은 대부분 막판에 밀려났다.',
  'out_mid':'연정은 겨우 과반을 지켰다. 영남과 호남의 몇몇 당선자는 당선 소감에서 연정에 협조하지 않겠다고 밝혔다.',
  'out_lo':'연정은 과반을 잃었다. 양 끝에서 올라온 단체장들이 광역 자치단체의 절반 넘게 차지했다.'}
-DT.update({'seoul_oh':'서울에서는 정원오가 물러난 뒤 오세훈이 김정철과 민주노동당 후보를 누르고 시장직을 지켰다.',
- 'seoul_jwo':'서울에서는 오세훈이 물러난 뒤 정원오가 김정철과 민주노동당 후보를 누르고 시장이 되었다.',
+DT.update({'seoul_oh':'서울에서는 정원오가 물러난 뒤 오세훈이 김정철과 권영국을 누르고 시장직을 지켰다.',
+ 'seoul_jwo':'서울에서는 오세훈이 물러난 뒤 정원오가 김정철과 권영국을 누르고 시장이 되었다.',
  'seoul_none':'서울에서는 오세훈과 정원오가 끝까지 함께 나와 표를 나눴고, 오세훈이 김정철을 한 자릿수 차이로 겨우 따돌렸다.',
+ 'busan_r':'부산에서는 연정 후보들의 표가 흩어진 틈에 우리공화당 후보가 시장실을 차지했다.',
+ 'busan_oh':'부산에서는 서울을 내준 대가로 연정 단일 후보가 된 전재수가 박형준 지지층 일부의 이탈에도 시장이 되었다.',
+ 'busan_jwo':'부산에서는 서울을 내준 대가로 연정 단일 후보가 된 박형준이 시장직을 지켰다.',
+ 'busan_none':'부산에서는 박형준과 전재수가 끝까지 함께 나와 표를 나눴고, 박형준이 근소하게 앞섰다.',
+ 'gg_l':'경기에서는 김재연이 양향자와 추미애를 누르고 당선되었다.',
+ 'gg_n':'경기에서는 김재연이 양향자와 추미애의 접전 사이에서 3위에 머물렀다.',
  'daegu_r':'대구에서는 황교안과 서청원이 유세를 이끈 우리공화당 후보가 추경호와 김부겸을 모두 눌렀다.',
  'daegu_n':'대구에서는 추경호가 우리공화당 후보를 간신히 따돌렸다.',
  'ulsan_l':'울산에서는 윤종오가 당선되어 민주노동당의 첫 광역단체장이 되었다.',
@@ -123,7 +129,6 @@ TFRKPHN_woo_le_calc = {
 	set_variable = { TFRKPHN_woo_le_h = TFRKPHN_woo_le_c }
 	multiply_variable = { TFRKPHN_woo_le_h = 0.56 }
 	round_variable = TFRKPHN_woo_le_h
-	if = { limit = { has_country_flag = TFRKPHN_woo_le_u_jwo check_variable = { TFRKPHN_woo_le_h > 0 } } subtract_from_variable = { TFRKPHN_woo_le_h = 1 } }
 	set_variable = { TFRKPHN_woo_le_d = TFRKPHN_woo_le_c }
 	subtract_from_variable = { TFRKPHN_woo_le_d = TFRKPHN_woo_le_h }
 }
@@ -192,7 +197,7 @@ def dec(k,cost,body,once=True,pp=None,extra=''):
 '''%(k,c,('cost = %d '%pp if pp else ''),('fire_only_once = yes' if once else 'days_re_enable = 20')+extra,sub,body)
 D='# [안내] 우원식 정부의 2026 지방선거 결정. tools/woo_le26/build.py 가 만든다.\nTFRKPHN_woo_le_category = {\n'
 D+=dec('unite',15,'set_country_flag = TFRKPHN_woo_le_unite set_country_flag = TFRKPHN_woo_le_u_oh custom_effect_tooltip = TFRKPHN_woo_le_unite_tt',extra='\n\t\tavailable = { NOT = { has_country_flag = TFRKPHN_woo_le_unite } }')
-D+=dec('unite_j',15,'set_country_flag = TFRKPHN_woo_le_unite set_country_flag = TFRKPHN_woo_le_u_jwo custom_effect_tooltip = TFRKPHN_woo_le_unite_tt custom_effect_tooltip = TFRKPHN_woo_le_unite_j_tt',extra='\n\t\tavailable = { NOT = { has_country_flag = TFRKPHN_woo_le_unite } }')
+D+=dec('unite_j',15,'set_country_flag = TFRKPHN_woo_le_unite set_country_flag = TFRKPHN_woo_le_u_jwo custom_effect_tooltip = TFRKPHN_woo_le_unite_tt',extra='\n\t\tavailable = { NOT = { has_country_flag = TFRKPHN_woo_le_unite } }')
 D+=dec('market',0,'custom_effect_tooltip = TFRKPHN_woo_col_m5_tt hidden_effect = { add_to_variable = { TFRKPHN_woo_collapse = -5 } }',once=False,pp=50)
 D+=dec('fiscal',20,'custom_effect_tooltip = TFRKPHN_woo_col_m8_tt hidden_effect = { add_to_variable = { TFRKPHN_woo_collapse = -8 } }')
 for s,e in (('r',7897),('l',7898)):
@@ -218,6 +223,8 @@ SL+='\ttext = { localization_key = TFRKPHN_woo_le_out_lo }\n}\n'
 SL+='defined_text = {\n\tname = TFRKPHN_woo_le_seoul\n\ttext = { trigger = { has_country_flag = TFRKPHN_woo_le_u_oh } localization_key = TFRKPHN_woo_le_seoul_oh }\n\ttext = { trigger = { has_country_flag = TFRKPHN_woo_le_u_jwo } localization_key = TFRKPHN_woo_le_seoul_jwo }\n\ttext = { localization_key = TFRKPHN_woo_le_seoul_none }\n}\n'
 SL+='defined_text = {\n\tname = TFRKPHN_woo_le_daegu\n\ttext = { trigger = { check_variable = { TFRKPHN_woo_le_r > 1 } } localization_key = TFRKPHN_woo_le_daegu_r }\n\ttext = { localization_key = TFRKPHN_woo_le_daegu_n }\n}\n'
 SL+='defined_text = {\n\tname = TFRKPHN_woo_le_ulsan\n\ttext = { trigger = { check_variable = { TFRKPHN_woo_le_l > 1 } } localization_key = TFRKPHN_woo_le_ulsan_l }\n\ttext = { localization_key = TFRKPHN_woo_le_ulsan_n }\n}\n'
+SL+='defined_text = {\n\tname = TFRKPHN_woo_le_busan\n\ttext = { trigger = { check_variable = { TFRKPHN_woo_le_r > 3 } } localization_key = TFRKPHN_woo_le_busan_r }\n\ttext = { trigger = { has_country_flag = TFRKPHN_woo_le_u_oh } localization_key = TFRKPHN_woo_le_busan_oh }\n\ttext = { trigger = { has_country_flag = TFRKPHN_woo_le_u_jwo } localization_key = TFRKPHN_woo_le_busan_jwo }\n\ttext = { localization_key = TFRKPHN_woo_le_busan_none }\n}\n'
+SL+='defined_text = {\n\tname = TFRKPHN_woo_le_gg\n\ttext = { trigger = { check_variable = { TFRKPHN_woo_le_l > 2 } } localization_key = TFRKPHN_woo_le_gg_l }\n\ttext = { localization_key = TFRKPHN_woo_le_gg_n }\n}\n'
 open(W+'common/scripted_localisation/TFRKPHN_woo_le26_scripted_loc.txt','w',encoding='utf-8',newline='\n').write(SL)
 # ---- 글
 L={}
@@ -225,8 +232,8 @@ for k,(t,a,d) in EV.items(): L['tfrkphn.%d.t'%k]=t; L['tfrkphn.%d.d'%k]=d; L['tf
 for k,v in DT.items(): L['TFRKPHN_woo_le_'+k]=v
 L['TFRKPHN_woo_le_category']='아홉 번째 지방선거'
 L['TFRKPHN_woo_le_category_desc']='두 번의 탄핵 뒤 처음 치르는 전국 선거입니다. 광장의 분노가 클수록 양 끝의 후보들이 이깁니다.\\n\\n§R무너짐§!: [?TFRKPHN_woo_collapse|0] / 100 (날마다 조금씩 오릅니다)\\n§G개혁 동력§!: [?TFRKPHN_woo_reform|0] / 100 (날마다 조금씩 모입니다)\\n\\n§Y지금 선거를 치른다면§! (광역단체장 17곳)\\n헌정회복연대 §Y[?TFRKPHN_woo_le_h|0]§!, 민주계 무소속 §Y[?TFRKPHN_woo_le_d|0]§!, 우리공화당 §R[?TFRKPHN_woo_le_r|0]§!, 민주노동당 §R[?TFRKPHN_woo_le_l|0]§!, 제3지대 §Y[?TFRKPHN_woo_le_t|0]§!\\n\\n선거일은 §Y6월 3일§!입니다. 연정(헌정회복연대와 민주계 무소속)이 §G12곳§! 이상이면 안정도가 오르고, §R9곳§!보다 적으면 위기가 옵니다.'
-for k,n,d in (('unite','단일화: 서울은 오세훈','헌정회복연대와 민주계 무소속이 지역마다 한 사람만 내보냅니다. 서울에서는 정원오가 물러나고 오세훈이 연정 단일 후보가 됩니다. 표가 갈리지 않으면 양 끝의 후보들이 막판에 밀려납니다.'),
-              ('unite_j','단일화: 서울은 정원오','헌정회복연대와 민주계 무소속이 지역마다 한 사람만 내보냅니다. 서울에서는 오세훈이 물러나고 정원오가 연정 단일 후보가 됩니다. 민주계 무소속 쪽에 한 곳이 더 돌아갑니다.'),
+for k,n,d in (('unite','단일화: 서울은 오세훈','헌정회복연대와 민주계 무소속이 지역마다 한 사람만 내보냅니다. 서울에서는 정원오가 물러나 오세훈이 연정 단일 후보가 되고, 대신 부산은 전재수가 맡습니다. 표가 갈리지 않으면 양 끝의 후보들이 막판에 밀려납니다.'),
+              ('unite_j','단일화: 서울은 정원오','헌정회복연대와 민주계 무소속이 지역마다 한 사람만 내보냅니다. 서울에서는 오세훈이 물러나 정원오가 연정 단일 후보가 되고, 대신 부산은 박형준이 맡습니다.'),
               ('market','광장 대신 시장으로','대통령이 직접 전통시장과 공단을 돌며 연정 후보들의 손을 들어 줍니다. 광장의 분노가 조금 가라앉습니다.'),
               ('fiscal','지방 재정 분권 공약','지방 세수의 몫을 늘리겠다고 약속합니다. 버려졌다고 느끼던 지역의 분노가 꽤 가라앉습니다.'),
               ('arrest_r','우리공화당 집회 조직 체포','주말 집회의 탄핵 불복 연설을 선거 방해 선동으로 보고, 우리공화당 집회 조직 담당자들을 집시법과 공직선거법 위반으로 체포합니다.\\n\\n§R이 결정은 되돌릴 수 없습니다.§! 체포된 사람들은 선거 전에 풀려나지 않고, 열린 나라를 내건 정부의 이름에 흠이 남습니다.'),
@@ -240,7 +247,6 @@ for c in (5,8,12): L['TFRKPHN_woo_col_m%d_tt'%c]='§R무너짐§!: §G-%d§!'%c
 L['TFRKPHN_woo_col_p10_tt']='§R무너짐§!: §R+10§!'
 L['TFRKPHN_woo_open_m10_tt']='§Y개방§!: §R-10§!'
 L['TFRKPHN_woo_irrev_tt']='§R되돌릴 수 없습니다.§!'
-L['TFRKPHN_woo_le_unite_j_tt']='헌정회복연대의 예상 당선 §Y한 곳§!이 민주계 무소속으로 넘어갑니다.'
 L['TFRKPHN_woo_le_unite_tt']='우리공화당과 민주노동당의 예상 당선이 §G한 곳씩§! 줄어듭니다.'
 L['TFRKPHN_woo_le_arrest_r_tt']='우리공화당의 예상 당선이 §G세 곳§! 줄어듭니다.'
 L['TFRKPHN_woo_le_arrest_l_tt']='민주노동당의 예상 당선이 §G두 곳§! 줄어듭니다.'
