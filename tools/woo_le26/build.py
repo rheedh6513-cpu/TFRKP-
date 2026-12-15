@@ -46,7 +46,7 @@ EV[7900]=('태극기 선대위','대구에서 시작한다.','''3월 하순, 우
 
 단상 옆자리에는 서청원 상임고문이 앉았다. 여덟 번 국회의원을 지낸 그는 연단에 올라 대구와 경북에서 한 번만 더 믿어 달라고 말했다. 체육관을 채운 사람들은 태극기를 흔들었고, 몇몇은 두 번의 탄핵을 받아들이지 않겠다는 손팻말을 들었다. 당 사무국은 체육관 밖에도 대형 화면을 세웠고, 자리를 얻지 못한 사람들이 주차장에 서서 연설을 지켜보았다. 행사가 끝날 무렵 체육관 입구에는 입당 원서를 받는 책상이 네 개나 놓여 있었다.
 
-출범식의 관심은 대구시장 선거에 쏠렸다. 당은 지역에서 집회를 이끌어 온 사람을 후보로 내세웠고, 헌정회복연대 추경호와 민주계 무소속 김부겸 사이에서 삼파전을 치르겠다고 밝혔다. 지역 언론은 보수 표가 둘로 갈리면 김부겸이 어부지리를 얻을 수도 있다고 내다봤다. 헌정회복연대 대구시당은 그날 저녁 긴급 회의를 열었다.
+출범식의 관심은 대구시장 선거에 쏠렸다. 당은 박근혜 전 대통령의 변호를 맡았던 유영하를 후보로 내세웠고, 헌정회복연대 추경호와 민주계 무소속 김부겸 사이에서 삼파전을 치르겠다고 밝혔다. 지역 언론은 보수 표가 둘로 갈리면 김부겸이 어부지리를 얻을 수도 있다고 내다봤다. 경북지사 후보로는 지난 탈당 행렬 때 국민의힘을 떠나온 김재원이 나서 현직 이철우와 맞붙었다. 헌정회복연대 대구시당은 그날 저녁 긴급 회의를 열었다.
 
 황교안은 출범식이 끝난 뒤 기자들 앞에 섰다. 그는 연정이 탄핵으로 만든 질서를 지키는 데만 매달린다고 비판한 뒤, 서청원과 함께 대구 서문시장으로 첫 유세를 떠났다.''')
 EV[7895]=('양 끝에서 올라온 사람들','시도지사들을 부른다.','''6월 3일, 제9회 전국동시지방선거가 치러졌다. 두 해 사이에 대통령 두 명이 탄핵으로 물러났고, 민주당은 해산되었으며, 국민의힘 사람들은 헌정회복연대로 옮겨 갔다. 유권자 상당수는 어느 정당도 믿지 않았다. 투표율은 지난 지방선거보다 낮았고, 투표장에 나온 사람들은 화가 나 있었다.
@@ -55,7 +55,7 @@ EV[7895]=('양 끝에서 올라온 사람들','시도지사들을 부른다.',''
 
 헌정회복연대와 민주계 무소속은 막판까지 서로 후보를 양보하며 표를 모았다. 여러 곳에서 마지막 승부는 연정 후보와 한쪽 끝의 후보가 맞붙는 구도가 되었다. 서울과 경기의 개표는 새벽까지 이어졌다.
 
-개표가 끝나자 광역단체장 열일곱 자리의 주인이 정해졌다. 헌정회복연대가 [?TFRKPHN_woo_le_h|0]곳, 민주계 무소속이 [?TFRKPHN_woo_le_d|0]곳을 가져갔다. 우리공화당은 [?TFRKPHN_woo_le_r|0]곳, 민주노동당은 [?TFRKPHN_woo_le_l|0]곳, 제3지대는 [?TFRKPHN_woo_le_t|0]곳에서 이겼다. [TFRKPHN_woo_le_out] [TFRKPHN_woo_le_seoul] [TFRKPHN_woo_le_daegu] [TFRKPHN_woo_le_ulsan] [TFRKPHN_woo_le_busan] [TFRKPHN_woo_le_gg] 기초단체장 선거에서도 당적 없는 당선자가 역대 가장 많이 나왔다.
+개표가 끝나자 광역단체장 열일곱 자리의 주인이 정해졌다. 헌정회복연대가 [?TFRKPHN_woo_le_h|0]곳, 민주계 무소속이 [?TFRKPHN_woo_le_d|0]곳을 가져갔다. 우리공화당은 [?TFRKPHN_woo_le_r|0]곳, 민주노동당은 [?TFRKPHN_woo_le_l|0]곳, 제3지대는 [?TFRKPHN_woo_le_t|0]곳에서 이겼다. [TFRKPHN_woo_le_out] [TFRKPHN_woo_le_seoul] [TFRKPHN_woo_le_daegu] [TFRKPHN_woo_le_gb] [TFRKPHN_woo_le_ulsan] [TFRKPHN_woo_le_busan] [TFRKPHN_woo_le_gg] 기초단체장 선거에서도 당적 없는 당선자가 역대 가장 많이 나왔다.
 
 우원식 대통령은 개표 다음 날 결과를 받아들인다고 밝혔다. 그는 새 시도지사 열일곱 명을 모두 청와대로 불렀고, 탄핵 때 서로 반대편 광장에 섰던 단체장들을 같은 탁자에 앉힌 뒤 첫 안건으로 지방 재정 분권을 올렸다.''')
 for k,(t,a,d) in EV.items(): chk(t+a,0); print(k,chk(d))
@@ -75,8 +75,10 @@ DT.update({'seoul_oh':'서울에서는 정원오가 물러난 뒤 오세훈이 �
  'busan_none':'부산에서는 박형준과 전재수가 끝까지 함께 나와 표를 나눴고, 박형준이 근소하게 앞섰다.',
  'gg_l':'경기에서는 김재연이 양향자와 추미애를 누르고 당선되었다.',
  'gg_n':'경기에서는 김재연이 양향자와 추미애의 접전 사이에서 3위에 머물렀다.',
- 'daegu_r':'대구에서는 황교안과 서청원이 유세를 이끈 우리공화당 후보가 추경호와 김부겸을 모두 눌렀다.',
- 'daegu_n':'대구에서는 추경호가 우리공화당 후보를 간신히 따돌렸다.',
+ 'daegu_r':'대구에서는 황교안과 서청원이 유세를 이끈 유영하가 추경호와 김부겸을 모두 눌렀다.',
+ 'daegu_n':'대구에서는 추경호가 유영하를 간신히 따돌렸다.',
+ 'gb_r':'경북에서는 김재원이 이철우를 누르고 도지사가 되었다.',
+ 'gb_n':'경북에서는 이철우가 김재원을 따돌리고 3선에 성공했다.',
  'ulsan_l':'울산에서는 윤종오가 당선되어 민주노동당의 첫 광역단체장이 되었다.',
  'ulsan_n':'울산에서는 윤종오가 연정 후보에게 근소한 차이로 졌다.'})
 for v in DT.values(): chk(v,0)
@@ -225,6 +227,7 @@ SL+='defined_text = {\n\tname = TFRKPHN_woo_le_daegu\n\ttext = { trigger = { che
 SL+='defined_text = {\n\tname = TFRKPHN_woo_le_ulsan\n\ttext = { trigger = { check_variable = { TFRKPHN_woo_le_l > 1 } } localization_key = TFRKPHN_woo_le_ulsan_l }\n\ttext = { localization_key = TFRKPHN_woo_le_ulsan_n }\n}\n'
 SL+='defined_text = {\n\tname = TFRKPHN_woo_le_busan\n\ttext = { trigger = { check_variable = { TFRKPHN_woo_le_r > 3 } } localization_key = TFRKPHN_woo_le_busan_r }\n\ttext = { trigger = { has_country_flag = TFRKPHN_woo_le_u_oh } localization_key = TFRKPHN_woo_le_busan_oh }\n\ttext = { trigger = { has_country_flag = TFRKPHN_woo_le_u_jwo } localization_key = TFRKPHN_woo_le_busan_jwo }\n\ttext = { localization_key = TFRKPHN_woo_le_busan_none }\n}\n'
 SL+='defined_text = {\n\tname = TFRKPHN_woo_le_gg\n\ttext = { trigger = { check_variable = { TFRKPHN_woo_le_l > 2 } } localization_key = TFRKPHN_woo_le_gg_l }\n\ttext = { localization_key = TFRKPHN_woo_le_gg_n }\n}\n'
+SL+='defined_text = {\n\tname = TFRKPHN_woo_le_gb\n\ttext = { trigger = { check_variable = { TFRKPHN_woo_le_r > 0 } } localization_key = TFRKPHN_woo_le_gb_r }\n\ttext = { localization_key = TFRKPHN_woo_le_gb_n }\n}\n'
 open(W+'common/scripted_localisation/TFRKPHN_woo_le26_scripted_loc.txt','w',encoding='utf-8',newline='\n').write(SL)
 # ---- 글
 L={}

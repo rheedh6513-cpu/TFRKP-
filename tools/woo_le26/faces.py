@@ -21,7 +21,7 @@ def pic(out, people):
         d.text((x+pw//2,y+ph+29),lab,font=f2,fill=(245,240,230),anchor='mm')
     im.save(W+'gfx/event_pictures/'+out)
 pic('TFRKPHN_woo_le_seoul.png',[(L+'TFRKPHN_oh_se_hoon.png','오세훈','연대'),(KP+'KOR_chong_won_oh.png','정원오','민주계'),(L+'TFRKPHN_kim_jung_cheol.png','김정철','제3지대'),(KP+'KOR_kwon_young_gook.png','권영국','민노')])
-pic('TFRKPHN_woo_le_orp.png',[(KP+'KOR_hwang_kyo_ahn.png','황교안','우공'),(L+'TFRKPHN_seo_cheong_won.png','서청원','우공')])
+pic('TFRKPHN_woo_le_orp.png',[(KP+'KOR_hwang_kyo_ahn.png','황교안','우공'),(L+'TFRKPHN_seo_cheong_won.png','서청원','우공'),(L+'TFRKPHN_yoo_young_ha.png','유영하','우공'),(L+'TFRKPHN_kim_jae_won.png','김재원','우공')])
 pic('TFRKPHN_woo_le_dlp.png',[(KP+'KOR_yoon_jong_o.png','윤종오','민노'),(KP+'KOR_lee_baek_yoon.png','이백윤','민노'),(KP+'KOR_kwon_young_gook.png','권영국','민노'),(KP+'KOR_kim_jae_yeon.png','김재연','민노')])
 g='spriteTypes = {\n'+''.join('\tspriteType = { name = "GFX_TFRKPHN_woo_le_%s" texturefile = "gfx/event_pictures/TFRKPHN_woo_le_%s.png" }\n'%(k,k) for k in ('seoul','orp','dlp'))+'}\n'
 open(W+'interface/TFRKPHN_woo_le26_pics.gfx','w',encoding='utf-8',newline='\n').write(g)
