@@ -312,7 +312,7 @@ focus_tree = {
 		y = 7
 		cost = 2	# 14일 (end_days.py)
 		prerequisite = { focus = TFRKPHN_woo_19 }
-		available = { date > 2028.4.1 OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
+		# 날짜와 대아대전 조건을 뺐다: 우원식 마지막 칸을 찍으면 바로 삼김으로 (2026-12-15 사용자 "우원식 3김이 너무 긴거같아")
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_woo_ge28_tt hidden_effect = { TFRKPHN_woo_ge28 = yes }	# 23대 총선 의석 (tools/woo_ge28)
