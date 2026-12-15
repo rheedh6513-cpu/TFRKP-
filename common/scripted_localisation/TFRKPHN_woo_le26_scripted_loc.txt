@@ -12,3 +12,19 @@ defined_text = {
 	text = { trigger = { check_variable = { TFRKPHN_woo_le_c > 8 } } localization_key = TFRKPHN_woo_le_out_mid }
 	text = { localization_key = TFRKPHN_woo_le_out_lo }
 }
+defined_text = {
+	name = TFRKPHN_woo_le_seoul
+	text = { trigger = { has_country_flag = TFRKPHN_woo_le_u_oh } localization_key = TFRKPHN_woo_le_seoul_oh }
+	text = { trigger = { has_country_flag = TFRKPHN_woo_le_u_jwo } localization_key = TFRKPHN_woo_le_seoul_jwo }
+	text = { localization_key = TFRKPHN_woo_le_seoul_none }
+}
+defined_text = {
+	name = TFRKPHN_woo_le_daegu
+	text = { trigger = { check_variable = { TFRKPHN_woo_le_r > 1 } } localization_key = TFRKPHN_woo_le_daegu_r }
+	text = { localization_key = TFRKPHN_woo_le_daegu_n }
+}
+defined_text = {
+	name = TFRKPHN_woo_le_ulsan
+	text = { trigger = { check_variable = { TFRKPHN_woo_le_l > 1 } } localization_key = TFRKPHN_woo_le_ulsan_l }
+	text = { localization_key = TFRKPHN_woo_le_ulsan_n }
+}

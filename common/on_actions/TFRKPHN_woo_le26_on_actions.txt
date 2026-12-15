@@ -14,6 +14,10 @@ on_actions = {
 				TFRKPHN_woo_le_calc = yes
 				country_event = { id = tfrkphn.7896 }
 			}
+			if = { limit = { original_tag = KOR has_country_flag = TFRKPHN_woo_le_init date > 2026.3.24 NOT = { has_country_flag = TFRKPHN_woo_orp_sdc } }
+				set_country_flag = TFRKPHN_woo_orp_sdc
+				country_event = { id = tfrkphn.7900 }
+			}
 			if = { limit = { original_tag = KOR has_country_flag = TFRKPHN_woo_le_init NOT = { has_country_flag = TFRKPHN_woo_le26_done } }
 				add_to_variable = { TFRKPHN_woo_collapse = 0.1 }
 				add_to_variable = { TFRKPHN_woo_reform = 0.2 }

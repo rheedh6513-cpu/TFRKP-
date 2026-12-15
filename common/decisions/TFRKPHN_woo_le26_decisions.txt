@@ -4,9 +4,22 @@ TFRKPHN_woo_le_category = {
 		icon = generic_political_discourse
 		custom_cost_trigger = { check_variable = { TFRKPHN_woo_reform > 14.99 } } custom_cost_text = TFRKPHN_woo_rf15_cost
 		fire_only_once = yes
+		available = { NOT = { has_country_flag = TFRKPHN_woo_le_unite } }
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_woo_rf15_tt hidden_effect = { subtract_from_variable = { TFRKPHN_woo_reform = 15 } }
-			set_country_flag = TFRKPHN_woo_le_unite custom_effect_tooltip = TFRKPHN_woo_le_unite_tt
+			set_country_flag = TFRKPHN_woo_le_unite set_country_flag = TFRKPHN_woo_le_u_oh custom_effect_tooltip = TFRKPHN_woo_le_unite_tt
+			hidden_effect = { clamp_variable = { var = TFRKPHN_woo_collapse min = 0 max = 100 } TFRKPHN_woo_le_calc = yes }
+		}
+		ai_will_do = { factor = 1 }
+	}
+	TFRKPHN_woo_le_unite_j = {
+		icon = generic_political_discourse
+		custom_cost_trigger = { check_variable = { TFRKPHN_woo_reform > 14.99 } } custom_cost_text = TFRKPHN_woo_rf15_cost
+		fire_only_once = yes
+		available = { NOT = { has_country_flag = TFRKPHN_woo_le_unite } }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_woo_rf15_tt hidden_effect = { subtract_from_variable = { TFRKPHN_woo_reform = 15 } }
+			set_country_flag = TFRKPHN_woo_le_unite set_country_flag = TFRKPHN_woo_le_u_jwo custom_effect_tooltip = TFRKPHN_woo_le_unite_tt custom_effect_tooltip = TFRKPHN_woo_le_unite_j_tt
 			hidden_effect = { clamp_variable = { var = TFRKPHN_woo_collapse min = 0 max = 100 } TFRKPHN_woo_le_calc = yes }
 		}
 		ai_will_do = { factor = 1 }
