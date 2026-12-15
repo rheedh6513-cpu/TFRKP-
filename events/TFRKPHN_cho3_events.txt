@@ -117,6 +117,8 @@ country_event = {
 		custom_effect_tooltip = TFRKPHN_kjt_hold_path_tt
 		set_country_flag = TFRKPHN_kjt_hold_path
 		if = { limit = { has_variable = TFRKPHN_kp_real check_variable = { TFRKPHN_kp_real < 35 } } set_country_flag = TFRKPHN_kjt_puppet_path }	# end4 식물 대통령 길
+		if = { limit = { NOT = { has_country_flag = TFRKPHN_kjt_puppet_path } has_variable = TFRKPHN_kp_real check_variable = { TFRKPHN_kp_real > 49.5 } check_variable = { TFRKPHN_kp_show > 99.5 } } set_country_flag = TFRKPHN_kjt_elder_path }	# 원로의 자리 (tools/kjt_elder)
+		custom_effect_tooltip = TFRKPHN_kjt_elder_path_tt
 		mark_focus_tree_layout_dirty = yes
 	}
 	option = {
