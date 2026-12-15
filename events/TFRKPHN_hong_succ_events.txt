@@ -10,6 +10,7 @@ country_event = {
 	immediate = { hidden_effect = { TFRKPHN_hong_update_support_display = yes set_variable = { TFRKPHN_conv_adj = 0 } TFRKPHN_conv_calc = yes } }
 	option = {
 		name = tfrkphn.7660.a
+		custom_effect_tooltip = TFRKPHN_pick_7660	# tools/pick_faces
 		custom_effect_tooltip = TFRKPHN_conv_race_tt
 		hidden_effect = { set_country_flag = TFRKPHN_conv_race country_event = { id = tfrkphn.7661 days = 15 } country_event = { id = tfrkphn.7662 days = 30 } country_event = { id = tfrkphn.89 days = 45 } }
 	}

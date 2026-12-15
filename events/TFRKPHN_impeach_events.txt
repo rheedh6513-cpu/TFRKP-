@@ -172,12 +172,14 @@ country_event = {
 	immediate = { hidden_effect = { set_country_flag = TFRKPHN_e21_unified } }
 	option = {
 		name = tfrkphn.7028.ahn
+		custom_effect_tooltip = TFRKPHN_pick_7028_ahn	# tools/pick_faces
 		custom_effect_tooltip = TFRKPHN_e21_pick_ahn_tt
 		set_country_flag = TFRKPHN_e21_cand_ahn
 		add_stability = 0.02
 	}
 	option = {
 		name = tfrkphn.7028.sim
+		custom_effect_tooltip = TFRKPHN_pick_7028_sim	# tools/pick_faces
 		custom_effect_tooltip = TFRKPHN_e21_pick_sim_tt
 		set_country_flag = TFRKPHN_e21_cand_sim
 		add_stability = 0.02
