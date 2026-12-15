@@ -150,7 +150,7 @@ if = { limit = { has_country_flag = TFRKPHN_successor_lee_in_je date > 2028.4.12
 if = { limit = { has_country_flag = TFRKPHN_successor_lee_in_je NOT = { has_country_flag = TFRKPHN_lee_home } OR = { has_completed_focus = TFRKPHN_lee_in_je_g4 date > 2032.3.1 } } set_country_flag = TFRKPHN_lee_home country_event = { id = tfrkphn.7012 days = 20 } }
 # <<< 이인제 총선과 귀향
 # >>> 2026 지방선거 상황실 (le26_build.py)
-if = { limit = { original_tag = KOR date > 2026.4.3 date < 2026.6.1 NOT = { has_country_flag = TFRKPHN_l6_started } has_country_flag = TFRKPHN_gj_merged } set_country_flag = TFRKPHN_l6_started country_event = { id = tfrkphn.6751 } }
+if = { limit = { original_tag = KOR date > 2026.4.3 date < 2026.6.1 NOT = { has_country_flag = TFRKPHN_l6_started } has_country_flag = TFRKPHN_gj_merged NOT = { has_country_flag = TFRKPHN_hjr_formed } NOT = { has_country_flag = TFRKPHN_dpk_dissolved } NOT = { has_country_flag = TFRKPHN_woo_pres } } set_country_flag = TFRKPHN_l6_started country_event = { id = tfrkphn.6751 } }
 if = { limit = { has_country_flag = TFRKPHN_l6_started has_variable = TFRKPHN_l6_days NOT = { has_country_flag = TFRKPHN_l6_done } } TFRKPHN_l6_daily = yes }
 if = { limit = { has_country_flag = TFRKPHN_l6_started has_variable = TFRKPHN_l6_days date > 2026.6.2 NOT = { has_country_flag = TFRKPHN_l6_done } NOT = { has_country_flag = TFRKPHN_l6_jo } NOT = { has_country_flag = TFRKPHN_l6_tri } } TFRKPHN_l6_count = yes } # tri_local	# jo_local
 # <<< 2026 지방선거 상황실
