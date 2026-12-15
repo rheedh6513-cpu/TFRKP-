@@ -1468,10 +1468,8 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_q3_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_con = 0.03 } force_update_dynamic_modifier = yes } }
-			random_owned_controlled_state = {
-				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-			}
+			custom_effect_tooltip = TFRKPHN_gangwon_zone_tt	# 강원 특구 (tools/gangwon_zone)
+			hidden_effect = { 871 = { if = { limit = { is_owned_by = KOR } add_dynamic_modifier = { modifier = TFRKPHN_gangwon_zone } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } }
 		}
 	}
 	focus = {	# cho_more 언론 중재법
@@ -1502,10 +1500,9 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_q5_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_res = 0.05 } add_to_variable = { TFRKPHN_cb_ic = 0.03 } force_update_dynamic_modifier = yes } }
-			random_owned_controlled_state = {
-				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-			}
+			custom_effect_tooltip = TFRKPHN_gangwon_semi_tt	# 반도체 공장 원주 (tools/gangwon_zone)
+			hidden_effect = { 871 = { if = { limit = { is_owned_by = KOR } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } }
+			if = { limit = { 871 = { has_dynamic_modifier = { modifier = TFRKPHN_gangwon_zone } } } add_tech_bonus = { name = TFRKPHN_cho_q5 bonus = 1 uses = 2 category = electronics } }
 		}
 	}
 	focus = {	# cho_more 셋째의 집
@@ -1610,7 +1607,7 @@ focus_tree = {
 	focus = {	# cho_more 두 개의 명부
 		id = TFRKPHN_cho_r4
 		allow_branch = { has_country_flag = TFRKPHN_kmu_route }
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_TFRKPHN_cho_fr4
 		x = 22
 		y = 20
 		cost = 5	# 35일
