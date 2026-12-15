@@ -52,7 +52,7 @@ for k,v in F.items():
         if o in F and o>k: a,b=pos(k),pos(o); dr.line([a,b],fill=(200,60,60),width=2)
 import json
 REM=json.load(open('/tmp/cho_rem.json'))
-DONE={'17','22','26','24','23','25','t1','t3','q1','q6','q4','q8','27','kl0','ef0','eh1','kl1','eh3','eh4','kl2','eh5','eh6','eh0','pp0','eh2','pp1','pp2','ef1','ef2','ef3','ef4','ef5','ef6','k21','k23','m1','m3','m2','m5','m4','m6','k24','k25','k26','r2','r3','r4','r5','r6'}
+DONE={'17','22','26','24','23','25','t1','t3','q1','q6','q4','q8','27','kl0','ef0','eh1','kl1','eh3','eh4','kl2','eh5','eh6','eh0','pp0','eh2','pp1','pp2','ef1','ef2','ef3','ef4','ef5','ef6','k21','k23','m1','m3','m2','m5','m4','m6','k24','k25','k26','r2','r3','r4','r5','r6','r7','r8'}
 NUM={'TFRKPHN_cho_'+r[1]:r[0] for r in REM if r[1] not in DONE}
 for k,v in F.items():
     cx,cy=pos(k)
