@@ -605,7 +605,7 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_k26_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_org = 0.03 } add_to_variable = { TFRKPHN_cb_ws = 0.02 } add_to_variable = { TFRKPHN_cb_atk = 0.03 } force_update_dynamic_modifier = yes } }
-			hidden_effect = { country_event = { id = tfrkphn.7290 hours = 6 } }
+			hidden_effect = { country_event = { id = tfrkphn.7874 hours = 6 } }	# kmu_coup2 전조 → 7290
 		}
 	}
 	focus = {
