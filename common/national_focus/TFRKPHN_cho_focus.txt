@@ -365,7 +365,7 @@ focus_tree = {
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_stab = 0.01 } force_update_dynamic_modifier = yes } }
 			mark_focus_tree_layout_dirty = yes	# 국방개혁 가지를 연다 (cho_army.py)
 			custom_effect_tooltip = TFRKPHN_cho_army_tt
-			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_kmu_route } country_event = { id = tfrkphn.7284 days = 1 } } else = { country_event = { id = tfrkphn.7173 days = 1 } } }	# 김문수 쪽이면 7284 (kmu_build.py)
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_kmu_route } country_event = { id = tfrkphn.7894 days = 1 } } else = { country_event = { id = tfrkphn.7173 days = 1 } } }	# 김문수 쪽이면 7284 (kmu_build.py)
 		}
 	}
 	focus = {

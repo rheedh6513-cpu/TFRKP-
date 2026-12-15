@@ -17,7 +17,14 @@ D_WAR='''2024년 4월 10일, 전쟁 중에 제22대 국회의원 총선거가 �
 개표 결과 국민의힘이 164석, 더불어민주당이 122석을 얻었습니다. 제3지대 정당이 8석, 진보 정당이 4석, 무소속이 2석이었습니다. 여당은 단독 과반을 넘겼지만 개헌선에는 미치지 못했습니다. 접경 지역과 군 도시에서는 여당 후보들이 큰 차이로 이겼습니다. 대도시의 젊은 유권자 사이에서는 반전 구호를 내건 진보 정당 후보들이 예상보다 많은 표를 얻었습니다.
 
 홍준표 대통령은 개표가 끝난 새벽 국민이 전쟁을 끝까지 책임지라는 명령을 내렸다고 말했습니다. 그는 같은 날 오전 국가안전보장회의를 열고 전시 추가 경정 예산안을 국회에 내라고 지시했습니다.'''
-for d in (D_PEACE,D_WAR):
+D_PRE='''2024년 4월 10일, 제22대 국회의원 총선거가 치러졌습니다. 대만해협의 긴장이 날마다 뉴스 첫머리를 차지했지만 아직 전쟁은 터지지 않았습니다. 투표율은 육십칠 퍼센트를 넘었고, 개표 방송은 새벽까지 이어졌습니다.
+
+선거의 쟁점은 홍준표 정부 두 해의 성적표였습니다. 국민의힘은 수출 회복과 강한 안보를 앞세웠고, 대만해협에서 무슨 일이 생기면 정부가 단호하게 대처하겠다고 했습니다. 더불어민주당은 대통령의 독단적인 국정 운영과 물가를 심판해 달라고 호소했고, 한반도를 남의 전쟁에 끌어들여서는 안 된다고 경고했습니다. 접경 지역과 수도권 외곽에서는 안보 걱정이, 대도시에서는 생활비 걱정이 표심을 갈랐습니다. 사전 투표 첫날 대만 총통부가 비상 회의를 열었다는 속보가 나오자 투표소 줄이 한동안 길어졌습니다.
+
+개표 결과 더불어민주당이 146석, 국민의힘이 138석을 얻었습니다. 제3지대 정당이 8석, 진보 정당이 6석, 무소속이 2석을 가져갔습니다. 어느 당도 과반을 넘지 못했습니다. 여당은 원내 1당을 내줬지만 대통령 거부권을 지킬 수 있는 의석은 남겼습니다.
+
+홍준표 대통령은 이튿날 아침 결과를 겸허히 받아들인다는 짧은 입장을 냈습니다. 그는 여야 대표를 청와대로 초청해 남은 임기 동안 경제 법안부터 함께 처리하자고 제안했고, 대만해협 상황에 대비한 초당적 안보 협의체를 만들자고 했습니다.'''
+for d in (D_PEACE,D_WAR,D_PRE):
     for b in BAN: assert b not in d,b
     n=len(d.replace('\n','')); assert n>=630,n; print(n)
 EV='''# [안내] 홍준표 정부 22대 총선: 불참했거나 전쟁 중일 때 (2026-12-15). tools/ge22_all/build.py 가 만든다.
@@ -26,7 +33,8 @@ country_event = {
 	id = tfrkphn.7883
 	title = tfrkphn.7319.t
 	desc = { text = tfrkphn.7883.d_war trigger = { has_completed_focus = TFRKPHN_hong_b02_02 } }
-	desc = { text = tfrkphn.7883.d_peace trigger = { NOT = { has_completed_focus = TFRKPHN_hong_b02_02 } } }
+	desc = { text = tfrkphn.7883.d_peace trigger = { NOT = { has_completed_focus = TFRKPHN_hong_b02_02 } has_completed_focus = TFRKPHN_hong_b02_01 } }
+	desc = { text = tfrkphn.7883.d_pre trigger = { NOT = { has_completed_focus = TFRKPHN_hong_b02_01 } } }	# 아직 전쟁 전
 	picture = GFX_TFRKPHN_assembly_vote
 	is_triggered_only = yes
 	fire_only_once = yes
@@ -81,5 +89,6 @@ open(W+'common/on_actions/TFRKPHN_ge22_all_on_actions.txt','w',encoding='utf-8',
 L='l_korean:\n # [안내] 홍준표 정부 22대 총선 (불참, 전쟁 중) (tools/ge22_all)\n'
 L+=' tfrkphn.7883.d_peace:0 "%s"\n'%D_PEACE.replace('\n','\\n')
 L+=' tfrkphn.7883.d_war:0 "%s"\n'%D_WAR.replace('\n','\\n')
+L+=' tfrkphn.7883.d_pre:0 "%s"\n'%D_PRE.replace('\n','\\n')
 L+=' tfrkphn.7883.a:0 "새 국회가 열린다."\n'
 open(W+'localisation/korean/TFRKPHN_ge22_all_l_korean.yml','w',encoding='utf-8-sig',newline='\n').write(L)
