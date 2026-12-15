@@ -74,7 +74,7 @@ for f,i,t,a,d in E:
 ev='# [안내] 홍준표 패전 「나락」 가지의 사건 (2026-12-15). tools/hong_fall/build.py 가 만든다.\nadd_namespace = tfrkphn\n'
 pics={7876:'GFX_report_event_kor_china_defeat',7877:'GFX_TFRKPHN_e21_taegeuk',7878:'GFX_TFRKPHN_imp_doc',7879:'GFX_TFRKPHN_imp_ev',7880:'GFX_TFRKPHN_e21_poll',7881:'GFX_TFRKPHN_imp_alone',7882:'GFX_TFRKPHN_imp_crowd'}
 for f,i,t,a,d in E:
-    ev+='country_event = {\n\tid = tfrkphn.%d\n\ttitle = tfrkphn.%d.t\n\tdesc = tfrkphn.%d.d\n\tpicture = %s\n\tis_triggered_only = yes\n\toption = {\n\t\tname = tfrkphn.%d.a\n\t}\n}\n'%(i,i,i,pics[i],i)
+    ev+='country_event = {\n\tid = tfrkphn.%d\n\ttitle = tfrkphn.%d.t\n\tdesc = tfrkphn.%d.d\n\tpicture = %s\n\tis_triggered_only = yes\n\toption = {\n\t\tname = tfrkphn.%d.a\n%s\t}\n}\n'%(i,i,i,pics[i],i,('\t\thidden_effect = { country_event = { id = tfrkphn.7892 days = 15 } }\t# 거부권의 국회 (tools/dpk_fall)\n' if i==7876 else ''))
 open(W+'events/TFRKPHN_hong_fall_events.txt','w',encoding='utf-8',newline='\n').write(ev)
 loc='l_korean:\n # [안내] 홍준표 패전 「나락」 가지의 사건 글 (tools/hong_fall)\n'
 for f,i,t,a,d in E:

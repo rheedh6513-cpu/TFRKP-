@@ -261,6 +261,7 @@ focus_tree = {
 		y = 1
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7891 days = 1 } }	# 대만지원법 표결 (tools/dpk_fall)
 			country_event = tfrkphn.730	hidden_effect = { country_event = { id = tfrkphn.709 days = 60 } }	# 대만 파병 반대 시민대행진
 			# tnow 전시 내각
 			hidden_effect = { country_event = { id = tfrkphn.7431 days = 5 } }
