@@ -17,7 +17,7 @@ def pic(out, people):
         im.paste(p,(x,y))
         d.rectangle([x,y+ph-4,x+pw,y+ph+40],fill=COL[party])
         d.text((x+pw//2,y+ph+10),name,font=F,fill=(255,255,255),anchor='mm')
-        lab={'연대':'헌정회복연대','민주계':'민주계 무소속','제3지대':'개혁신당','우공':'우리공화당','민노':'민주노동당'}[party]
+        lab={'연대':'헌정회복연대','민주계':'신민당','제3지대':'개혁신당','우공':'우리공화당','민노':'민주노동당'}[party]
         d.text((x+pw//2,y+ph+29),lab,font=f2,fill=(245,240,230),anchor='mm')
     im.save(W+'gfx/event_pictures/'+out)
 pic('TFRKPHN_woo_le_seoul.png',[(L+'TFRKPHN_oh_se_hoon.png','오세훈','연대'),(KP+'KOR_chong_won_oh.png','정원오','민주계'),(L+'TFRKPHN_kim_jung_cheol.png','김정철','제3지대'),(KP+'KOR_kwon_young_gook.png','권영국','민노')])

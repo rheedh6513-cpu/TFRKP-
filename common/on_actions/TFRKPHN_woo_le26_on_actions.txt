@@ -2,6 +2,10 @@
 on_actions = {
 	on_daily_KOR = {
 		effect = {
+			if = { limit = { original_tag = KOR has_country_flag = TFRKPHN_woo_pres has_country_flag = TFRKPHN_dpk_dissolved date > 2026.2.28 date < 2026.6.3 NOT = { has_country_flag = TFRKPHN_snd_formed } NOT = { has_country_flag = TFRKPHN_woo_snd_done } }
+				set_country_flag = TFRKPHN_woo_snd_done
+				country_event = { id = tfrkphn.7901 }	# 신민당 창당 (snd_early.py)
+			}
 			if = { limit = { original_tag = KOR has_country_flag = TFRKPHN_woo_pres date > 2026.3.4 date < 2026.6.3 NOT = { has_country_flag = KOR_jinbo_party_all_annexed } NOT = { has_country_flag = TFRKPHN_woo_dlp_done } }
 				set_country_flag = TFRKPHN_woo_dlp_done
 				set_country_flag = { flag = TFRKPHN_woo_dlp_wait days = 10 }
