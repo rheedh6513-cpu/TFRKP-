@@ -1,0 +1,43 @@
+# [안내] 민주당 해산의 계기와 뒷이야기 (2026-12-15). tools/dpk_case/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7888
+	title = tfrkphn.7888.t
+	desc = tfrkphn.7888.d
+	picture = GFX_TFRKPHN_cho_dpk_case
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7888.a
+		add_political_power = 20
+		add_stability = -0.02
+		hidden_effect = { country_event = { id = tfrkphn.7889 days = 7 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7889
+	title = tfrkphn.7889.t
+	desc = tfrkphn.7889.d
+	picture = GFX_TFRKPHN_imp_doc
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7889.a
+		add_stability = -0.03
+		hidden_effect = { country_event = { id = tfrkphn.7131 days = 7 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7890
+	title = tfrkphn.7890.t
+	desc = tfrkphn.7890.d
+	picture = GFX_TFRKPHN_imp_doc
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { has_country_flag = TFRKPHN_dpk_dissolved }
+	option = {
+		name = tfrkphn.7890.a
+		add_stability = 0.03
+		add_political_power = 25
+	}
+}

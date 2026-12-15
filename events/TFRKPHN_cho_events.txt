@@ -13,7 +13,7 @@ country_event = {
 		if = {	# 완장(05)을 건너뛰었으면 민주당 해산(7131)도 여기서 띄운다 (2026-11-22)
 			limit = { NOT = { has_country_flag = TFRKPHN_dpk_case } }
 			set_country_flag = TFRKPHN_dpk_case
-			country_event = tfrkphn.7131
+			country_event = tfrkphn.7888	# 해산 계기 사건부터 (tools/dpk_case)
 		}
 	}
 }
@@ -93,7 +93,7 @@ country_event = {
 		add_war_support = 0.02
 		add_stability = -0.02
 		set_country_flag = TFRKPHN_dpk_case
-		country_event = { id = tfrkphn.7131 days = 15 }
+		country_event = { id = tfrkphn.7888 days = 5 }	# 해산 계기 사건부터 (tools/dpk_case, 원래 7131 15일 뒤)
 	}
 }
 country_event = {
