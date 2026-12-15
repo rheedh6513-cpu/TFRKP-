@@ -87,6 +87,32 @@ PD={'hjr':'포격 뒤 헌법을 되살린다는 약속 하나로 보수계, 중�
  'rfp':'국민의힘을 떠난 사람들이 세운 제3지대 정당입니다. 연정에도\\n양 끝에도 서지 않고, 단일화를 거부한 채 독자 후보를 냅니다.\\n \\n§Y대표:§! 천하람',
  'orp':'박근혜 전 대통령을 따르던 사람들이 만든 정당입니다. 조원진\\n정부의 여당이었고, 그가 물러난 뒤에도 두 번의 탄핵을 의회\\n쿠데타라 부르며 태극기 집회의 표를 모읍니다. 패전 뒤 국민의힘을\\n떠나온 의원들도 함께합니다.\\n \\n§Y이끄는 사람:§! 황교안 상임선거대책위원장, 서청원 상임고문',
  'dlp':'연정에 들어가지 않은 좌파들이 모여 만든 정당입니다. 진보당 계열의\\n지역 조직, 노동당 사람들, 혁명적 사회주의 그룹, 정의당을 떠나온\\n청년 당원들이 함께합니다. 재벌 해체와 한미동맹 재검토를 내겁니다.\\n \\n§Y공동대표:§! 윤종오, 이백윤'}
+# 당 지도자: 초상(툴팁 안 그림, 국회 탭 정당 설명과 같은 방식)과 소개
+LB={}
+LB['kms']=new('김무성','연대','1951년, 부산','한양대학교 경영학과',
+ '상도동계에서 정치를 배웠습니다. 1996년 부산 남구에서 처음 국회의원에\\n당선된 뒤 여섯 번 당선됐고, 2014년부터 두 해 가까이 새누리당\\n대표를 지냈습니다. 2016년 탄핵에 힘을 보탰고 2020년 국회를\\n떠났습니다.',
+ '헌정회복연대의 보수계를 이끌며 연정의 표를 묶습니다.')
+LB['heo']=new('허영','민주계','1936년, 충청남도 부여','대전고등학교, 경희대학교 법학과, 독일 뮌헨대학교 헌법학 박사',
+ '독일 본 대학과 바이로이트 대학 교수를 거쳐 1982년부터 연세대\\n법대에서 헌법을 가르쳤습니다. 한국공법학회장을 지냈고, 2011년\\n초대 헌법재판연구원장을 맡았습니다. 헌법학계의 원로입니다.',
+ '어느 계파에도 속하지 않은 신민당 대표로, 창당 석 달 만에\\n지방선거 공천을 이끕니다.')
+LB['chr']=new('천하람','제3지대','1986년, 대구','고려대학교 법학',
+ '변호사로 일하다 정치에 들어섰고, 보수 정당으로는 드물게 전라남도\\n순천에서 기반을 쌓으려 여러 번 도전했습니다. 국민의힘을 떠나\\n개혁신당을 세웠습니다.',
+ '개혁신당 대표로, 단일화 없이 김정철을 서울시장에 세웠습니다.')
+for v in LB.values():
+    for b in ['아니라','다만','·','…']: assert b not in v,b
+LS={'kms':LD+'TFRKPHN_kms.png','heo':LD+'TFRKPHN_heo_young.png','chr':'gfx/leaders/KOR/KOR_chun_ha_ram.png','hka':'gfx/leaders/KOR/KOR_hwang_kyo_ahn.png','scw':LD+'TFRKPHN_seo_cheong_won.png','yjo':'gfx/leaders/KOR/KOR_yoon_jong_o.png','lby':'gfx/leaders/KOR/KOR_lee_baek_yoon.png'}
+LEAD={'hjr':['kms'],'dmi':['heo'],'rfp':['chr'],'orp':['hka','scw'],'dlp':['yjo','lby']}
+def lbio(k): return LB[k] if k in LB else B[k]
+PAD='\\n'*8; PAD2='\\n'*9
+for pid,ks in LEAD.items():
+    pics='   '+'   '.join('£GFX_TFRKPHN_wl_%s'%k for k in ks)
+    PD[pid]+='\\n \\n------------------------------------'+PAD+pics+PAD2+'\\n \\n'.join(lbio(k) for k in ks)
+lg='spriteTypes = {\n'
+for k,f in LS.items():
+    tf=f.replace(W,'')
+    lg+='\tspriteType = {\n\t\tname = "GFX_TFRKPHN_wl_%s"\n\t\ttexturefile = "%s"\n\t\tlegacy_lazy_load = no\n\t}\n'%(k,tf)
+lg+='}\n'
+open(W+'interface/TFRKPHN_woo_le_leaders.gfx','w',encoding='utf-8',newline='\n').write(lg)
 NM=dict((a,c) for a,b,c in PARTY)
 for v in PD.values():
     for b in ['아니라','다만','그날 밤','·','…','—']: assert b not in v,b
