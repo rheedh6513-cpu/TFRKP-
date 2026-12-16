@@ -7070,6 +7070,7 @@ country_event = { #제22대 대선 (승전버지)
 	picture = GFX_report_event_32pe_win
 
 	is_triggered_only = yes
+	trigger = { NOT = { has_global_flag = TFRKP_HN_G_hong } }	# TFRKP Hong Nak: 홍준표 당선 판에서는 2027 대선을 모드가 정한다 (김재섭이 지도자로 올라가던 문제, 2026-12-16)
 
 	immediate = {
 		hidden_effect = {
