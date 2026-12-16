@@ -1534,6 +1534,7 @@ focus_tree = {
 			custom_effect_tooltip = TFRKPHN_cb_q7_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_mp = 0.03 } add_to_variable = { TFRKPHN_cb_org = 0.02 } add_to_variable = { TFRKPHN_cb_def = 0.03 } force_update_dynamic_modifier = yes } }
 			add_manpower = 20000
+			country_event = { id = tfrkphn.7903 days = 3 }	# cho_q7_ev
 			add_war_support = 0.02
 		}
 	}

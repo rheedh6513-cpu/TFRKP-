@@ -1,0 +1,14 @@
+# [안내] 조원진 중점 「상비 예비군」(q7) 사흘 뒤의 사건 (2026-12-16, 사용자 요청: 재입대하는 꿈인 줄 알았는데 깨어 보니 진짜였다, 조금 우습게). 지어낸 인물.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7903
+	title = tfrkphn.7903.t
+	desc = tfrkphn.7903.d
+	picture = GFX_TFRKPHN_mil_b_reserve
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7903.a
+		add_manpower = 5000
+	}
+}
