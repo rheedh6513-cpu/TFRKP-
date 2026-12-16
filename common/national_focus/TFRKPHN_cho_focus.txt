@@ -1508,7 +1508,7 @@ focus_tree = {
 	focus = {	# cho_more 셋째의 집
 		id = TFRKPHN_cho_q6
 		allow_branch = { OR = { has_country_flag = TFRKPHN_kjt_route AND = { has_country_flag = TFRKPHN_cho_heir_named NOT = { has_country_flag = TFRKPHN_kmu_route } } } }
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_TFRKPHN_cho_fq6
 		x = 12
 		y = 18
 		cost = 5	# 35일
@@ -1524,7 +1524,7 @@ focus_tree = {
 	focus = {	# cho_more 상비 예비군
 		id = TFRKPHN_cho_q7
 		allow_branch = { OR = { has_country_flag = TFRKPHN_kjt_route AND = { has_country_flag = TFRKPHN_cho_heir_named NOT = { has_country_flag = TFRKPHN_kmu_route } } } }
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_focus_TFRKPHN_cho_fq7
 		x = 12
 		y = 19
 		cost = 5	# 35일
