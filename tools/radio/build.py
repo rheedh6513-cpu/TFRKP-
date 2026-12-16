@@ -9,7 +9,7 @@ songs=[]
 for ln in open(os.path.join(H,'songs.txt'),encoding='utf-8'):
     ln=ln.strip()
     if not ln or ln.startswith('#'): continue
-    p=[x.strip() for x in ln.split('|')]+['','']
+    p=[x.strip() for x in ln.split('|')]+['','','']
     f,name,cond=p[0],p[1],p[2]
     if f.startswith('@'):   # 이미 다른 곳(music/TFRKPHN)에 정의된 곡을 빌려 온다: @곡키 | 이름(- 면 원래 이름 그대로) | 조건
         assert cond in ('','war','peace'); songs.append((None,name,cond,f[1:])); continue
@@ -17,7 +17,7 @@ for ln in open(os.path.join(H,'songs.txt'),encoding='utf-8'):
     assert name,'이름이 비었다: '+f
     assert cond in ('','war','peace'),'조건은 war, peace, 빈칸 가운데 하나: '+cond
     for ch in '「」×·…': assert ch not in name,'게임 글꼴에 없는 글자: '+ch
-    key='TFRKPHN_RADIO_'+f[:-4].upper()
+    key=p[3] or 'TFRKPHN_RADIO_'+f[:-4].upper()   # 넷째 칸: 사건에서 이미 쓰는 곡 키를 그대로 쓸 때
     songs.append((f,name,cond,key))
 assert songs,'곡이 하나는 있어야 한다'
 assert len({s[3] for s in songs})==len(songs),'같은 파일이 두 번 있다'
