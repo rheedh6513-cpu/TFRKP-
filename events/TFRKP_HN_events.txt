@@ -1408,8 +1408,24 @@ country_event = {
 
 	immediate = { hidden_effect = { TFRKPHN_hong_update_support_display = yes TFRKPHN_conv_calc = yes } }	# hong_succ
 
+	# 2027 경선: 정해진 길(개헌 부결, 총리 사표)이 없으면 플레이어가 고른다 (2026-12-16 사용자 "27대선 경선은 선택이 좋을듯")
+	option = {
+		name = tfrkphn.89.lee
+		trigger = { NOT = { has_country_flag = TFRKPHN_amend_rejected } NOT = { has_country_flag = TFRKPHN_pq_lee_out } }
+		custom_effect_tooltip = TFRKPHN_conv_pick_tt
+		ai_chance = { base = 1 modifier = { factor = 3 check_variable = { TFRKPHN_conv_m > 0 } } }
+		country_event = { id = tfrkphn.90 }
+	}
+	option = {
+		name = tfrkphn.89.oh
+		trigger = { NOT = { has_country_flag = TFRKPHN_amend_rejected } NOT = { has_country_flag = TFRKPHN_pq_lee_out } }
+		custom_effect_tooltip = TFRKPHN_conv_pick_tt
+		ai_chance = { base = 1 modifier = { factor = 3 check_variable = { TFRKPHN_conv_m < 0.01 } } }
+		country_event = { id = tfrkphn.91 }
+	}
 	option = {
 		name = tfrkphn.89.story_a
+		trigger = { OR = { has_country_flag = TFRKPHN_amend_rejected has_country_flag = TFRKPHN_pq_lee_out } }
 		if = { limit = { has_country_flag = TFRKPHN_amend_rejected } custom_effect_tooltip = TFRKPHN_conv_rejected_tt }
 		else = { custom_effect_tooltip = TFRKPHN_conv_tt }
 		# 개헌 부결이면 무조건 오세훈 (amend_oh_fix.py)
