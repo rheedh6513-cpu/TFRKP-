@@ -25,7 +25,7 @@ miss=[s[0] for s in songs if s[0] and not os.path.exists(W+'music/TFRKPHN_radio/
 if miss: print('[주의] 아직 없는 노래 파일:',', '.join(miss))
 T={'':'','war':'\t\tmodifier = { factor = 0 has_war = no }\n','peace':'\t\tmodifier = { factor = 0 has_war = yes }\n'}
 o=['# [안내] 홍낙 라디오 곡 목록. tools/radio/build.py 가 만든다 (고치려면 tools/radio/songs.txt).\nmusic_station = "%s"\n'%ST]
-for f,n,c,k in songs: o.append('\nmusic = {\n\tsong = "%s"\n\tchance = {\n\t\tfactor = 1\n%s\t}\n}\n'%(k,T[c]))
+for f,n,c,k in songs: o.append('\nmusic = {\n\tsong = "%s"\n\tchance = {\n\t\tfactor = 1\n\t\tmodifier = { factor = 4 tag = KOR }\n%s\t}\n}\n'%(k,T[c]))
 open(W+'music/TFRKPHN_radio/TFRKPHN_radio.txt','w',encoding='utf-8',newline='\n').write(''.join(o))
 open(W+'music/TFRKPHN_radio/TFRKPHN_radio.asset','w',encoding='utf-8',newline='\n').write(''.join('music = {\n\tname = "%s"\n\tfile = "%s"\n\tvolume = 0.8\n}\n'%(k,f) for f,n,c,k in songs if f))
 gui=open('/tmp/kpnew/interface/TFRKP_sp_station.gui',encoding='utf-8-sig').read() if os.path.exists('/tmp/kpnew/interface/TFRKP_sp_station.gui') else None
