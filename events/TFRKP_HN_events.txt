@@ -3044,7 +3044,8 @@ country_event = {
 news_event = {
 	id = tfrkphn.253
 	title = tfrkphn.253.t
-	desc = TFRKPHN_lg_253_a
+	desc = { trigger = { KOR = { has_country_flag = TFRKPHN_oh_gaw30 } } text = tfrkphn.253.d_oh }	# 오세훈 루트: 중국이 먼저 친다 (oh_gaw2030)
+	desc = { trigger = { NOT = { KOR = { has_country_flag = TFRKPHN_oh_gaw30 } } } text = TFRKPHN_lg_253_a }
 	picture = GFX_TFRKPHN_kju_target_news
 	major = yes
 	is_triggered_only = yes
