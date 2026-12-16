@@ -30,7 +30,7 @@ NAME={'kbg':'김부겸','kdy':'김동연','kms':'김무성'}
 def mod(d): return ''.join('\t\t\t\t%s = %s\n'%(k,v) for k,v in d.items())
 I=['# [안내] 삼김 버프 국민정신. tools/hcr_buff/build.py 가 만든다.\nideas = {\n\tcountry = {\n']
 for i,d in enumerate(ST,1):
-    I.append('\t\tTFRKPHN_hcr_%d = {\n\t\t\tpicture = generic_democratic_drift_bonus\n\t\t\tallowed = { original_tag = KOR }\n\t\t\tremoval_cost = -1\n\t\t\tmodifier = {\n%s\t\t\t}\n\t\t}\n'%(i,mod(d)))
+    I.append('\t\tTFRKPHN_hcr_%d = {\n\t\t\tpicture = KOR_constitutional_order_idea\n\t\t\tallowed = { original_tag = KOR }\n\t\t\tremoval_cost = -1\n\t\t\tmodifier = {\n%s\t\t\t}\n\t\t}\n'%(i,mod(d)))
 for t,(n,d,_) in PER.items():
     I.append('\t\tTFRKPHN_hcr_%s = {\n\t\t\tpicture = TFRKPHN_spirit_%s\n\t\t\tallowed = { original_tag = KOR }\n\t\t\tremoval_cost = -1\n\t\t\tmodifier = {\n%s\t\t\t}\n\t\t}\n'%(t,t,mod(d)))
 I.append('\t}\n}\n')

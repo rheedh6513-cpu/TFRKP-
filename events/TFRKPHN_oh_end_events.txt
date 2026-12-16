@@ -177,7 +177,7 @@ country_event = {
 	picture = GFX_TFRKPHN_ohend_6786
 	is_triggered_only = yes
 		immediate = {
-		if = { limit = { check_variable = { TFRKPHN_rc_score < 1.5 } } TFRKPHN_oh_pres_char = { set_portraits = { civilian = { large = GFX_portrait_KOR_oh_se_hoon_low } } } }
+		if = { limit = { check_variable = { TFRKPHN_rc_score < 1.5 } has_character = TFRKPHN_oh_pres_char } TFRKPHN_oh_pres_char = { set_portraits = { civilian = { large = GFX_portrait_KOR_oh_se_hoon_low } } } }
 	}
 	option = {
 		name = tfrkphn.6786.a
@@ -193,7 +193,7 @@ country_event = {
 	picture = GFX_TFRKPHN_ohend_6786
 	is_triggered_only = yes
 	immediate = {
-		if = { limit = { check_variable = { TFRKPHN_rc_score < 1.5 } } TFRKPHN_oh_pres_char = { set_portraits = { civilian = { large = GFX_portrait_KOR_oh_se_hoon_low } } } }
+		if = { limit = { check_variable = { TFRKPHN_rc_score < 1.5 } has_character = TFRKPHN_oh_pres_char } TFRKPHN_oh_pres_char = { set_portraits = { civilian = { large = GFX_portrait_KOR_oh_se_hoon_low } } } }
 	}
 	option = {
 		name = tfrkphn.6786.a
