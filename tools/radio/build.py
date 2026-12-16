@@ -33,8 +33,10 @@ tpl=os.path.join(H,'station_gui.tpl')
 if gui: open(tpl,'w',encoding='utf-8',newline='\n').write(gui.replace('\r\n','\n'))   # 본편 슈퍼이벤트 방송국 틀을 한 번 떠 둔다
 gui=open(tpl,encoding='utf-8').read()
 gui=gui.replace('tfrkp_superevents_faceplate',ST+'_faceplate').replace('tfrkp_superevents_stations_entry',ST+'_stations_entry').replace('GFX_radio_tfrkp_superevents_stations_album_art','GFX_'+ST+'_album_art')
+# 본편 슈퍼이벤트 방송국은 고를 수 없게 그림 버튼에 alwaystransparent 를 걸어 두었다. 홍낙 라디오는 골라야 하니 뺀다.
+i=gui.index(ST+'_stations_entry'); gui=gui[:i]+gui[i:].replace('\t\t\talwaystransparent = yes\n','').replace('clicksound = decisions_ui_button','clicksound = click_close')
 open(W+'interface/TFRKPHN_radio.gui','w',encoding='utf-8',newline='\n').write('# [안내] 홍낙 라디오 화면 (본편 TFRKP_sp_station.gui 와 같은 꼴). tools/radio/build.py 가 만든다.\n'+gui)
-open(W+'interface/TFRKPHN_radio.gfx','w',encoding='utf-8',newline='\n').write('# [안내] 홍낙 라디오 표지. tools/radio/build.py 가 만든다.\nspriteTypes = {\n\tspriteType = {\n\t\tname = "GFX_%s_album_art"\n\t\ttexturefile = "gfx/interface/TFRKPHN_radio_album_art.png"\n\t\tnoOfFrames = 2\n\t\talwaystransparent = yes\n\t}\n}\n'%ST)
+open(W+'interface/TFRKPHN_radio.gfx','w',encoding='utf-8',newline='\n').write('# [안내] 홍낙 라디오 표지. tools/radio/build.py 가 만든다.\nspriteTypes = {\n\tspriteType = {\n\t\tname = "GFX_%s_album_art"\n\t\ttexturefile = "gfx/interface/TFRKPHN_radio_album_art.png"\n\t\tnoOfFrames = 2\n\t}\n}\n'%ST)
 L=['﻿l_korean:\n # [안내] 홍낙 라디오 이름과 곡 이름. tools/radio/build.py 가 만든다.\n %s_TITLE:0 "홍낙 라디오"\n'%ST]
 for f,n,c,k in songs:
     if n!='-': L.append(' %s:0 "%s"\n'%(k,n.replace('"','\\"')))
