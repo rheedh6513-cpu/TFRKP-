@@ -865,7 +865,7 @@ TFRKPHN_ge2027_oh_se_hoon_effect = {
 	add_popularity = { ideology = conservative popularity = 0.15 }
 	hidden_effect = {
 		if = { limit = { NOT = { has_character = KOR_oh_se_hoon_char } } recruit_character = KOR_oh_se_hoon_char }
-		KOR_oh_se_hoon_char = { promote_character = korean_warm_conservatism }
+		KOR_oh_se_hoon_char = { add_country_leader_role = { country_leader = { desc = KOR_oh_se_hoon_char_desc ideology = korean_warm_conservatism traits = { TFRKPHN_trait_leader_comeback } expire = "2065.1.1" } promote_leader = yes } }	# 본편 인물 정의가 이기면 이 이념 역할이 없어 promote 가 안 됐다 (2026-12-16)
 	}
 	TFRKPHN_term_start_effect = yes
 	TFRKPHN_army_keep_effect = yes	# 국방개혁 가지 기록 보존 (오세훈)
