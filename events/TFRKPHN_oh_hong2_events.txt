@@ -1,0 +1,42 @@
+# [안내] 오세훈 정부에서 홍준표 전 대통령이 등장하는 사건 둘 (2026-12-17, 사용자: 이인제 루트처럼 등장해야). 게임 속 이야기. 2020년 무소속 대구 수성을 당선은 사실.
+add_namespace = tfrkphn
+# 내가 건 비상: 「돌아오지 못한 이들의 이름」(6704) 이레 뒤
+country_event = {
+	id = tfrkphn.7904
+	title = tfrkphn.7904.t
+	desc = tfrkphn.7904.d
+	picture = GFX_TFRKPHN_hong_press
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7904.a
+		add_political_power = -15
+		add_stability = 0.01
+	}
+	option = {
+		name = tfrkphn.7904.b
+		add_political_power = 15
+		add_stability = -0.01
+		if = { limit = { has_variable = TFRKPHN_riv } add_to_variable = { TFRKPHN_riv = 2 } clamp_variable = { var = TFRKPHN_riv min = 0 max = 100 } }
+	}
+}
+# 부르면 간다: 2028년 총선 한 달 전
+country_event = {
+	id = tfrkphn.7905
+	title = tfrkphn.7905.t
+	desc = tfrkphn.7905.d
+	picture = GFX_TFRKPHN_hong_speech
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7905.a
+		add_popularity = { ideology = conservative popularity = 0.03 }
+		add_stability = -0.01
+		if = { limit = { has_variable = TFRKPHN_riv } add_to_variable = { TFRKPHN_riv = 3 } clamp_variable = { var = TFRKPHN_riv min = 0 max = 100 } }
+	}
+	option = {
+		name = tfrkphn.7905.b
+		add_political_power = 25
+		if = { limit = { has_variable = TFRKPHN_riv } add_to_variable = { TFRKPHN_riv = -1 } clamp_variable = { var = TFRKPHN_riv min = 0 max = 100 } }
+	}
+}
