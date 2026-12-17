@@ -91,24 +91,65 @@ class Card:
 
 HONG_GRIM = 'TFRKPHN_hong_joon_pyo'  # 홍준표는 게임 속 초상화만 쓴다 (사용자 2026-12-17)
 # 한 장에 한 장면 (2026-12-17 사용자 "나머지도 한장씩")
-def one(fn, title, bg, head, sub, people, tags=(), dark=0.42, hsize=68, vertical=False, q=None):
+def box(c, x0, y0, x1, y1):
+    c.im = Image.alpha_composite(c.im, glow_layer((W, H), lambda dd: dd.rounded_rectangle([x0, y0, x1, y1], 10, outline=NEON + (255,), width=2, fill=(12, 4, 10, 215)), 5, 1))
+
+def wrap(d, t, f, width):
+    out = []
+    for para in t.split('\n'):
+        cur = ''
+        for w in para.split(' '):
+            tt = (cur + ' ' + w).strip()
+            if d.textlength(tt, font=f) > width and cur: out.append(cur); cur = w
+            else: cur = tt
+        out.append(cur)
+    return out
+
+# 한 장에 한 장면. 글은 모두 네모 칸 안에, 가운데 정렬 (2026-12-17 사용자 "글씨 모두 네모칸에 들어가게, 정가운데 위치")
+def one(fn, title, bg, head, sub, people, tags=(), dark=0.42, hsize=56, vertical=False, q=None):
     c = Card(title)
     c.panel(30, 72, 1140, 573, bg, dark)
-    if vertical: c.head(head, 1120, 92, hsize, vertical=True)
-    else: c.head(head, 60, 100, hsize)
-    sy = 100 + int(hsize * 1.12) * (head.count('\n') + 1) + 14
-    if vertical: sy = 110
-    if sub: c.text(sub, 62, sy, 20)
-    qb = sy + 30
-    if q: qb = c.quote(q[0], q[1], sy + 42, width=980 if vertical else 1060)
-    py = max(350, qb + 22)
-    if len(people) == 1:
-        pw = min(170, int((640 - py) * 156 / 210))
-        n, nm, sb = people[0]; c.portrait(n, 60, py, pw, nm, sb)
-    else:
-        pw = min(150, int((600 - py) * 156 / 210))
-        for k2, (n, nm, sb) in enumerate(people): c.portrait(n, 80 + k2 * 230, py, pw, nm, sb, 'below')
-    for q, t in enumerate(tags): c.tag(t, 640, 470 + q * 55, 20)
+    d = ImageDraw.Draw(c.im); CX = 600; MAXW = 980
+    fh = font(FB, hsize); fs = font(FR, 19); fq = font(FBo, 21); fw = font(FR, 16)
+    rows = []  # (글, 글꼴, 색, 줄 높이)
+    for l in head.split('\n'): rows.append((l, fh, (255, 255, 255, 255), int(hsize * 1.15)))
+    if sub: rows.append(('', fs, None, 8)); rows += [(l, fs, (235, 225, 230, 255), 28) for l in wrap(d, sub, fs, MAXW)]
+    if q:
+        rows.append(('', fs, None, 10))
+        rows += [(l, fq, (255, 205, 218, 255), 31) for l in wrap(d, '\u201c' + q[0] + '\u201d', fq, MAXW)]
+        rows.append(('- ' + q[1], fw, (255, 150, 175, 255), 26))
+    tw = max(d.textlength(t, font=f) for t, f, col, lh in rows if t)
+    th = sum(lh for *_, lh in rows)
+    bx0 = CX - tw / 2 - 26; bx1 = CX + tw / 2 + 26; by0 = 92; by1 = by0 + th + 28
+    box(c, bx0, by0, bx1, by1)
+    d = ImageDraw.Draw(c.im); y = by0 + 14
+    for t, f, col, lh in rows:
+        if t: d.text((CX, y), t, font=f, fill=col, anchor='ma')
+        y += lh
+    # 초상: 가운데 한 줄, 이름은 초상 아래 네모 칸
+    ty = 596 if tags else 640
+    n = len(people); gap = 40
+    avail = ty - 14 - (by1 + 18) - 52
+    pw = int(min(130 if n == 1 else 112, avail * 156 / 210)); ph = int(pw * 210 / 156)
+    lw = max(pw, 170)
+    total = n * lw + (n - 1) * gap; x = CX - total / 2; py = by1 + 18
+    for n0, nm, sb in people:
+        p = pt(n0).resize((pw, ph), Image.LANCZOS); px = int(x + (lw - pw) / 2)
+        c.im.alpha_composite(p, (px, py))
+        c.im = Image.alpha_composite(c.im, glow_layer((W, H), lambda dd: dd.rectangle([px, py, px + pw, py + ph], outline=NEON2 + (255,), width=2), 5, 2))
+        box(c, x, py + ph + 6, x + lw, py + ph + 52)
+        d = ImageDraw.Draw(c.im)
+        d.text((x + lw / 2, py + ph + 10), nm, font=font(FB, 19), fill=(255, 255, 255, 255), anchor='ma')
+        d.text((x + lw / 2, py + ph + 33), sb, font=font(FR, 13), fill=(235, 220, 228, 255), anchor='ma')
+        x += lw + gap
+    # 태그: 가운데 한 줄
+    if tags:
+        ft = font(FBo, 16); d = ImageDraw.Draw(c.im)
+        ws = [d.textlength(t, font=ft) + 24 for t in tags]; total = sum(ws) + 14 * (len(ws) - 1); x = CX - total / 2
+        for t, w0 in zip(tags, ws):
+            box(c, x, ty, x + w0, ty + 34)
+            ImageDraw.Draw(c.im).text((x + w0 / 2, ty + 8), t, font=ft, fill=(255, 220, 228, 255), anchor='ma')
+            x += w0 + 14
     c.save(fn)
 
 one('01_참전', "HONG'S WAR", 'landing_fleet', '약속은 지킨다', '대만지원법이 국회를 넘었다. 대한민국은 바다를 건넌다.',
@@ -117,52 +158,36 @@ one('02_승리의_날', 'VICTORY', 'hong_tribute', '승리의 날', '대만은 �
     [('TFRKPHN_hong_joon_pyo_victory', '홍준표', '승전 대통령')], ['진, 충, 보, 국 네 갈래', '모래시계의 칼, 채무 제로, G7의 문턱', '홍준표의 대한민국'], q=('선진국 시대에 걸맞게 체제를 개혁할 만한 사람이, 그런 강한 추진력이 있는 사람이 홍준표밖에 더 있나.', '홍준표, 2021년 8월 인터뷰'))
 one('03_최악의_결과', 'DEFEAT', 'imp_crowd', '최악의 결과', '무엇을 골랐든 결과는 같았다. 여론조사 숫자는 한 자리까지 내려갔다.',
     [(HONG_GRIM, '홍준표', '패전 대통령')], ['책임회피냐 역공이냐', '흩어진 책임, 두 개의 국정조사'], q=('이번 대선의 패배는 우리가 자초한 결과입니다. 보수는 안일했고 나태했습니다.', '홍준표, 2017년 6월 당 대표 출마 선언'))
-one('04_다시_성장이다', 'AFTER HONG', 'oh_conv', '다시\n성장이다', '이긴 전쟁의 청구서를 서울과 수도권이 가장 많이 내고 있다.',
+one('04_다시_성장이다', 'AFTER HONG', 'oh_conv', '다시 성장이다', '이긴 전쟁의 청구서를 서울과 수도권이 가장 많이 내고 있다.',
     [('TFRKPHN_oh_se_hoon', '오세훈', '서울시장, 소장파의 후보'), ('TFRKPHN_yoo_seong_min', '유승민', '소장파 대표')], ['당내 저울: 소장파', '이준석의 출마, 빈 대표 자리'], q=('진영을 넘어 미래를 위한 합의의 정치를 합시다.', '유승민, 2015년 4월 8일 교섭단체 대표연설'))
 one('05_한라에서_백두를_보네', 'AFTER HONG', 'lee_oath', '한라에서 백두를 보네', '시작한 일을 끝내는 사람이 필요하다.',
-    [('TFRKPHN_lee_in_je', '이인제', '국무총리, 친홍계의 후보'), ('TFRKPHN_yoon_han_hong', '윤한홍', '친홍계 대표')], ['당내 저울: 친홍계', '대통령의 한마디, 봉투 속 이름'], hsize=44, vertical=True, q=('민심은 바닷물과 같아 평행을 이룰 것.', '이인제, 2017년 2월 방송 토론'))
+    [('TFRKPHN_lee_in_je', '이인제', '국무총리, 친홍계의 후보'), ('TFRKPHN_yoon_han_hong', '윤한홍', '친홍계 대표')], ['당내 저울: 친홍계', '대통령의 한마디, 봉투 속 이름'], hsize=50, q=('민심은 바닷물과 같아 평행을 이룰 것.', '이인제, 2017년 2월 방송 토론'))
 one('06_백두에서_한라를_걷네', 'PRESIDENT LEE IN-JE', 'north_ready', '백두에서\n한라를 걷네', '가장 늙은 대통령이 가장 먼 길을 간다.',
     [('TFRKPHN_lee_in_je', '이인제', '대한민국 제21대 대통령')], ['북진, 그리고 통일', '대아대전', '대통령의 건강'], q=('13대 국회의원에 도전할 때도 한 점에서 출발했다.', '이인제, 2017년 2월 방송 토론'))
 one('07_맞상대', 'PRESIDENT LEE IN-JE', 'hp_7671', '맞상대', '센 쪽은 누르고 약한 쪽은 붙든다.',
     [('KOR_lee_jae_myung_president', '이재명', '더불어민주당')], ['억강부약, 초과이윤세', '물러나지 않는 대표', '다음 이름'], q=('특권과 반칙에 기반한 강자의 욕망을 절제시키고 약자의 삶을 보듬는 억강부약 정치로 모두 함께 잘 사는 대동세상을 향해가야 합니다.', '이재명, 2021년 7월 1일 대선 출마 선언'))
-one('08_끝까지_채운_임기', 'PRESIDENT OH SE-HOON', 'oh_inaug', '끝까지\n채운 임기', '서울시장 자리를 두 번 내려놓은 사람이 이번에는 끝까지 왔다.',
+one('08_끝까지_채운_임기', 'PRESIDENT OH SE-HOON', 'oh_inaug', '끝까지 채운 임기', '서울시장 자리를 두 번 내려놓은 사람이 이번에는 끝까지 왔다.',
     [('TFRKPHN_oh_se_hoon', '오세훈', '대한민국 제21대 대통령')], ['따뜻한 보수', '서울시처럼 운영한 나라', '2030 대아대전'], q=('과잉복지는 반드시 증세를 가져오거나 미래세대에게 무거운 빚을 지운다.', '오세훈, 2011년 8월 26일'))
 one('09_동대문의_오후', 'PRESIDENT OH SE-HOON', 'oh_walk', '동대문의 오후', '차까지 열다섯 걸음. 오늘은 저희 모두 국민의힘입니다.',
     [('TFRKPHN_oh_se_hoon', '오세훈', '대통령')], ['동정의 날들', '경호구역', '탄핵소추안'], q=('누군가는 반드시 해야 할 일이었다. 후회는 없다.', '오세훈, 2011년 8월 26일 서울시장 이임사'))
-one('10_찬성_200표', 'THE FALL', 'imp_gavel', '찬성\n200표', '패전 대통령에게 남은 것은 탄핵소추안 가결뿐이었다.',
-    [(HONG_GRIM, '홍준표', '탄핵소추')], ['여당 안의 탄핵파', '여당 내의 배신'], hsize=76, q=('DJ가 대통령이 됐을 때 새정치국민회의 의석이 79석이었어요. DJ정권 내내 여소야대였는데 정권 운영이 가능했던 건 대통령의 통치력이고 정치력 때문이죠.', '홍준표, 2025년 4월 인터뷰'))
+one('10_찬성_200표', 'THE FALL', 'imp_gavel', '찬성 200표', '패전 대통령에게 남은 것은 탄핵소추안 가결뿐이었다.',
+    [(HONG_GRIM, '홍준표', '탄핵소추')], ['여당 안의 탄핵파', '여당 내의 배신'], hsize=60, q=('DJ가 대통령이 됐을 때 새정치국민회의 의석이 79석이었어요. DJ정권 내내 여소야대였는데 정권 운영이 가능했던 건 대통령의 통치력이고 정치력 때문이죠.', '홍준표, 2025년 4월 인터뷰'))
 one('11_제21대_대통령_선거', 'THE FALL', 'ph_7030', '제21대 대통령 선거', '두 거대 정당이 함께 무너진 자리.',
-    [('TFRKPHN_ahn_cheol_soo', '안철수', '제3지대 연합'), ('KOR_sim_sang_jung', '심상정', '제3지대 연합'), ('TFRKPHN_cho_won_jin_new', '조원진', '우리공화당')], hsize=60, dark=0.5, q=('이제는 34년 묵은 낡은 양당체제의 불판을 갈아야 한다.', '심상정, 2021년 8월 대선 출마 선언'))
-one('12_안철수', 'PRESIDENT AHN CHEOL-SOO', 'ph_7028', '제3지대\n대통령', '극우만은 안 된다며 맺은 임시 타협.',
+    [('TFRKPHN_ahn_cheol_soo', '안철수', '제3지대 연합'), ('KOR_sim_sang_jung', '심상정', '제3지대 연합'), ('TFRKPHN_cho_won_jin_new', '조원진', '우리공화당')], dark=0.5, q=('이제는 34년 묵은 낡은 양당체제의 불판을 갈아야 한다.', '심상정, 2021년 8월 대선 출마 선언'))
+one('12_안철수', 'PRESIDENT AHN CHEOL-SOO', 'ph_7028', '제3지대 대통령', '극우만은 안 된다며 맺은 임시 타협.',
     [('TFRKPHN_ahn_cheol_soo', '안철수', '대한민국 제21대 대통령')], ['아리스를 보며', '5-5-2, 동맹 서명', '제3의 길 / 또 하나의 여당 / 원점 / 흡수'], q=('세상을 움직이는 것은 진심이다. 진심의 정치를 하겠다.', '안철수, 2012년 9월 19일 대선 출마 선언'))
 one('13_심상정', 'PRESIDENT SIM SANG-JUNG', 'sim_inaug', '갈아엎자\n불평등 세상', '10대 개혁, 시지프스의 바위.',
     [('KOR_sim_sang_jung', '심상정', '대한민국 제21대 대통령')], ['70년 불판 갈기', '주4일제 복지국가', '강남역에 서서'], q=('저 심상정, 오직 국민에게만 빚을 진 사람입니다.', '심상정, 2021년 8월 대선 출마 선언'))
-one('14_광화문의_대통령', 'OUR REPUBLIC', 'ph_7031', '광화문의\n대통령', '천막에서 청와대로.',
+one('14_광화문의_대통령', 'OUR REPUBLIC', 'ph_7031', '광화문의 대통령', '천막에서 청와대로.',
     [('TFRKPHN_cho_won_jin_new', '조원진', '우리공화당 대통령')], ['안보 생중계', '천막에서 벙커로', '다가오는 전쟁'], q=('우리 당은 대통령 후보를 반드시 내겠다.', '조원진, 2020년 7월 우리공화당 대표 수락 연설'))
 one('15_후계자', 'OUR REPUBLIC', 'kjt_decl', '후계자', '광장을 물려받은 사람.',
     [('TFRKPHN_kim_jin_tae', '김진태', '시국특별선언')], ['수사 카드', '발포 명령을 내리지 않는다'], q=('사적으로 친한 것과 공적으로 서로 신뢰하는 것은 분명히 다릅니다.', '김진태, 2022년 4월 인터뷰'))
 one('16_투표함의_대통령', 'OUR REPUBLIC', 'cho_ev_7519', '투표함의 대통령', '공단의 표, 다리와 공항.',
     [('KOR_kim_moon_soo', '김문수', '대통령')], ['개표 결과를 그대로 발표하게 한다', '인정'], q=('제 한몸이 산산이 부서지더라도, 반드시 승리하겠습니다.', '김문수, 2025년 5월 3일 대선 후보 수락 연설'))
 
-# 7 헌정 회복 (우원식)
-c = Card('CONSTITUTION RESTORED')
-c.panel(30, 72, 1140, 573, 'ph_7051', 0.42)
-c.head('헌정 회복을 위한\n임시 지도자', 60, 100, 68)
-c.text('헌정을 되살릴 때까지만 나라를 맡고, 다음 총선 때 물러나겠다고 약속한 대통령.', 62, 280, 20)
-c.quote('국회의장단 선출은 국회에 부여된 헌법적 의무입니다.', '우원식, 2024년 6월 5일 국회의장 당선 인사', 322)
-c.portrait('TFRKPHN_woo_won_shik', 60, 405, 170, '우원식', '헌정회복연대')
-c.tag('진실 위원회냐 망각의 협약이냐', 640, 470, 20)
-c.tag('여의도 협약, 국민 헌법', 640, 525, 20)
-c.tag('전차에서 내려온 사람 / 너무 이른 봄', 640, 580, 20)
-c.save('17_헌정회복')
-
-# 8 세 사람의 시대 (삼김)
-c = Card('THREE KIMS')
-c.panel(30, 72, 1140, 573, Image.open(W0 + 'tools/teaser/samkim_bg.jpg').convert('RGB'), 0.42)
-c.head('세 사람의 시대', 1120, 92, 52, vertical=True)
-for i, (n, nm, sub) in enumerate([('TFRKPHN_kbg', '김부겸', '개혁의 칼'), ('TFRKPHN_kdy', '김동연', '빚을 갚는 나라'), ('TFRKPHN_kms', '김무성', '내각제의 꿈')]):
-    c.portrait(n, 80 + i * 230, 360, 150, nm, sub, 'below')
-c.tag('신민당, 단일화 협상, 세 사람의 저녁', 60, 96, 20)
-c.tag('장기, 체스, 바둑', 60, 150, 20)
-c.quote('정치의 주인은 시민이고 정치인은 머슴.', '김부겸, 2026년 3월 30일', 210)
-c.save('18_세사람의_시대')
+one('17_헌정회복', 'CONSTITUTION RESTORED', 'ph_7051', '헌정 회복을 위한\n임시 지도자', '헌정을 되살릴 때까지만 나라를 맡고, 다음 총선 때 물러나겠다고 약속한 대통령.',
+    [('TFRKPHN_woo_won_shik', '우원식', '헌정회복연대')], ['진실 위원회냐 망각의 협약이냐', '여의도 협약, 국민 헌법', '전차에서 내려온 사람 / 너무 이른 봄'],
+    q=('국회의장단 선출은 국회에 부여된 헌법적 의무입니다.', '우원식, 2024년 6월 5일 국회의장 당선 인사'))
+one('18_세사람의_시대', 'THREE KIMS', Image.open(W0 + 'tools/teaser/samkim_bg.jpg').convert('RGB'), '세 사람의 시대', '신민당, 단일화 협상, 세 사람의 저녁.',
+    [('TFRKPHN_kbg', '김부겸', '개혁의 칼'), ('TFRKPHN_kdy', '김동연', '빚을 갚는 나라'), ('TFRKPHN_kms', '김무성', '내각제의 꿈')], ['장기, 체스, 바둑'],
+    q=('정치의 주인은 시민이고 정치인은 머슴.', '김부겸, 2026년 3월 30일'))
