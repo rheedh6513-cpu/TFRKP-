@@ -111,6 +111,7 @@ def one(fn, title, bg, head, sub, people, tags=(), dark=0.42, hsize=56, vertical
     c = Card(title)
     c.panel(30, 72, 1140, 573, bg, dark)
     d = ImageDraw.Draw(c.im); CX = 600; MAXW = 980
+    sub = ''  # 제목 아래 설명 줄은 넣지 않는다 (사용자 2026-12-18 "너가 추가한 말은 빼")
     fh = font(FB, hsize); fs = font(FR, 19); fq = font(FBo, 21); fw = font(FR, 16)
     rows = []  # (글, 글꼴, 색, 줄 높이)
     for l in head.split('\n'): rows.append((l, fh, (255, 255, 255, 255), int(hsize * 1.15)))
