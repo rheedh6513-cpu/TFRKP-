@@ -1,0 +1,21 @@
+# [안내] 홍준표 대통령이 개헌을 앞두고 이회창 전 총리를 찾아간다 (2026-12-17 사용자 사진 "이회창 홍준표").
+# 실제 사실: 1996년 총선 신한국당 선대위 의장 이회창, 홍준표 송파갑 첫 출마. 대법관, 감사원장, 국무총리, 1997·2002 대선 낙선, 별명 대쪽. 대화는 간접화법만.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7910
+	title = tfrkphn.7910.t
+	desc = tfrkphn.7910.d
+	picture = GFX_TFRKPHN_ph_7910
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7910.a
+		add_stability = 0.02
+		add_political_power = -40
+	}
+	option = {
+		name = tfrkphn.7910.b
+		add_political_power = 30
+		add_stability = -0.01
+	}
+}
