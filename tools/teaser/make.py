@@ -89,7 +89,7 @@ class Card:
     def save(self, n):
         p = OUT + '/%s.png' % n; self.im.convert('RGB').save(p); print(p)
 
-HONG_GRIM = ev('hong_neutral').crop((95, 12, 250, 220)).convert('RGBA')
+HONG_GRIM = 'TFRKPHN_hong_joon_pyo'  # 홍준표는 게임 속 초상화만 쓴다 (사용자 2026-12-17)
 # 한 장에 한 장면 (2026-12-17 사용자 "나머지도 한장씩")
 def one(fn, title, bg, head, sub, people, tags=(), dark=0.42, hsize=68, vertical=False, q=None):
     c = Card(title)
