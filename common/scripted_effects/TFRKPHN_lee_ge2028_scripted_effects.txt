@@ -19,7 +19,7 @@ TFRKPHN_lge28_run = {
 	if = { limit = { OR = { has_completed_focus = TFRKPHN_lee_in_je_h6 has_completed_focus = TFRKPHN_hmp_h6 } } add_to_variable = { TFRKPHN_lge28 = 3 } }
 	add_to_variable = { TFRKPHN_lge28 = TFRKPHN_lge28_bonus }
 	TFRKPHN_hg_ge_calc = yes add_to_variable = { TFRKPHN_lge28 = TFRKPHN_hg_ge }	# hong_le26 지선 기반과 당내 불만 (tools/hong_le26/build.py)
-	clamp_variable = { var = TFRKPHN_lge28 min = 165 max = 210 }	# 최소 165석 (사용자 2026-12-17 "이인제 최소 165석으로". 그 전: 사용자 2026-12-07 처음 180, 2026-12-09 16시 43분 "최소를 160석으로": 지선 성적과 당내 불만이 의석에 반영되게)
+	clamp_variable = { var = TFRKPHN_lge28 min = 160 max = 210 }	# 최소 160석 (사용자 2026-12-07 처음 180, 2026-12-09 16시 43분 "최소를 160석으로": 지선 성적과 당내 불만이 의석에 반영되게)
 	# 그 위에 보수주의 지지율: 40%를 넘는 1%p마다 0.8석, 최대 +25 (사용자 2026-12-07 "보수주의 지지율에 따라도 변동치있게")
 	set_temp_variable = { lge_cp = party_popularity@conservative }
 	multiply_temp_variable = { lge_cp = 100 }
