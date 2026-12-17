@@ -1,0 +1,25 @@
+# [안내] 야당 참패 때 대표 교체. tools/dp_ldr/build.py 가 만든다.
+on_actions = {
+	on_weekly_KOR = {
+		effect = {
+			# 2026 지선 여당 압승
+			if = { limit = { original_tag = KOR OR = { has_country_flag = KOR_lee_taiwan_war_victory has_country_flag = KOR_lee_taiwan_war_victory_supported } has_country_flag = TFRKPHN_hg_le26_done check_variable = { TFRKPHN_hg_g = 4 } NOT = { has_country_flag = TFRKPHN_dp_ljm_out } }
+				set_country_flag = TFRKPHN_dp_ljm_out
+				country_event = { id = tfrkphn.7907 days = 3 }
+			}
+			# 2028 총선 여당 200석 이상 (이인제, 오세훈 정부)
+			if = { limit = { original_tag = KOR OR = { has_country_flag = KOR_lee_taiwan_war_victory has_country_flag = KOR_lee_taiwan_war_victory_supported } OR = { has_country_flag = TFRKPHN_lge28_done has_country_flag = TFRKPHN_ge28_done } NOT = { has_country_flag = TFRKPHN_dp_ge28_chk } }
+				set_country_flag = TFRKPHN_dp_ge28_chk
+				if = { limit = { check_variable = { KOR_NatAsm_PPP_seats > 199.5 } }
+					if = { limit = { NOT = { has_country_flag = TFRKPHN_dp_ljm_out } }
+						set_country_flag = TFRKPHN_dp_ljm_out set_country_flag = TFRKPHN_dp_out_ge
+						country_event = { id = tfrkphn.7907 days = 2 }
+					}
+					else_if = { limit = { has_country_flag = TFRKPHN_dp_ldr_jcr NOT = { has_country_flag = TFRKPHN_dp_ldr_kmsk } }
+						country_event = { id = tfrkphn.7908 days = 2 }
+					}
+				}
+			}
+		}
+	}
+}

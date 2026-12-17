@@ -1,6 +1,8 @@
 # [안내] 국회 탭 민주당계, 보수정당 칸의 당 지도자를 날짜로 고른다. tools/na_leaders/build.py 가 만든다.
 defined_text = {
 	name = TFRKPHN_NA_dp_lead
+	text = { trigger = { has_country_flag = TFRKPHN_dp_ldr_kmsk } localization_key = TFRKPHN_NA_dp_lead_kmsk }	# 야당 참패 뒤 대표 교체 (tools/dp_ldr)
+	text = { trigger = { has_country_flag = TFRKPHN_dp_ldr_jcr } localization_key = TFRKPHN_NA_dp_lead_jcr }
 	text = { trigger = { date < 2020.8.29 } localization_key = TFRKPHN_NA_dp_lead0 }
 	text = { trigger = { date < 2021.3.9 } localization_key = TFRKPHN_NA_dp_lead1 }
 	text = { trigger = { date < 2021.5.2 } localization_key = TFRKPHN_NA_dp_lead2 }

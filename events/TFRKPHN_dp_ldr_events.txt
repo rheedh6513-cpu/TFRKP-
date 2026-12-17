@@ -1,0 +1,33 @@
+# [안내] 야당 대표 사퇴와 교체. tools/dp_ldr/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7907
+	title = tfrkphn.7907.t
+	desc = { text = tfrkphn.7907.d_ge trigger = { has_country_flag = TFRKPHN_dp_out_ge } }
+	desc = { text = tfrkphn.7907.d_l6 trigger = { NOT = { has_country_flag = TFRKPHN_dp_out_ge } } }
+	picture = GFX_TFRKPHN_hp_7671
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7907.a
+		custom_effect_tooltip = tfrkphn.7907.tt
+		hidden_effect = { set_country_flag = TFRKPHN_dp_ldr_jcr }
+		add_political_power = 20
+		if = { limit = { has_variable = TFRKPHN_riv } add_to_variable = { TFRKPHN_riv = 3 } clamp_variable = { var = TFRKPHN_riv min = 0 max = 100 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7908
+	title = tfrkphn.7908.t
+	desc = tfrkphn.7908.d
+	picture = GFX_TFRKPHN_hp_7671
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7908.a
+		custom_effect_tooltip = tfrkphn.7908.tt
+		hidden_effect = { set_country_flag = TFRKPHN_dp_ldr_kmsk }
+		add_political_power = 20
+		if = { limit = { has_variable = TFRKPHN_riv } add_to_variable = { TFRKPHN_riv = 3 } clamp_variable = { var = TFRKPHN_riv min = 0 max = 100 } }
+	}
+}

@@ -59,6 +59,8 @@ H={
  'jhy':('gfx/leaders/KOR/KOR_joo_ho_young.png',bio('주호영','1960년, 경상북도 울진','영남대학교 법학과','판사로 일하다 2004년 대구 수성을에서 처음 국회의원에 당선됐고,\n다섯 번 당선됐습니다. 특임장관을 지냈고, 원내대표로서 대표\n권한대행을 맡았습니다.')),
  'yhh':('gfx/leaders/KOR/TFRKPHN_yoon_han_hong.png',bio('윤한홍','','','행정고시로 공직에 들어와 서울시청에서 열여덟 해, 청와대에서 다섯 해를\n일했습니다. 홍준표 경남지사 아래서 행정부지사를 지낸 대표적인\n친홍계입니다. 2016년 창원 마산회원에서 국회의원에 당선된 뒤 내리\n세 번 당선됐습니다.\n§Y지금은:§! 이인제 정부에서 국민의힘을 이끌며 홍준표 정부의 노선을\n지킵니다.')),
  'ysm':('gfx/leaders/KOR/TFRKPHN_yoo_seong_min.png',bio('유승민','1958년, 대구','서울대학교 경제학과, 미국 위스콘신대학교 경제학 박사','한국개발연구원 연구위원을 거쳐 2004년 국회에 들어왔고, 대구 동을에서\n네 번 당선됐습니다. 2015년 새누리당 원내대표를 지냈고, 2017년\n바른정당 대선 후보로 나섰습니다. 보수 개혁파의 맏형입니다.\n§Y지금은:§! 오세훈 정부에서 소장파를 이끌고 국민의힘 대표가 됐습니다.')),
+ 'jcr':('gfx/leaders/KOR/KOR_jeong_chung_rae.png',bio('정청래','1965년, 충청남도 금산','건국대학교 산업공학과','1989년 주한 미국대사관저 점거 농성으로 옥고를 치렀습니다. 2004년 서울\n마포을에서 처음 국회의원에 당선된 뒤 네 번 당선됐습니다. 2016년\n공천에서 배제되고도 당을 떠나지 않았습니다.')),
+ 'kmsk':('gfx/leaders/KOR/KOR_kim_min_seok.png',bio('김민석','1964년, 서울','서울대학교 사회학과','서울대 총학생회장으로 학생운동을 이끌다 옥고를 치렀습니다. 1996년\n서른두 살에 서울 영등포을에서 국회의원에 당선됐고, 2002년 서울시장\n선거에 나섰습니다. 2020년 같은 지역구에서 다시 국회에 들어왔습니다.')),
  'kji':('gfx/leaders/KOR/TFRKPHN_kim_chong_in.png',bio('김종인','1940년, 서울','독일 뮌스터대학교 경제학 박사','비례대표로 다섯 번 국회의원이 됐고, 보건사회부 장관과 청와대\n경제수석을 지냈습니다. 1987년 헌법의 경제민주화 조항을 만들었습니다.\n2016년 민주당 비상대책위원회 대표를 지냈고, 2020년 6월 미래통합당\n비상대책위원장이 됐습니다.')),
 }
 for k,(f,b) in H.items():
@@ -77,6 +79,10 @@ PPT=[('2020.4.16',['hka2'],'당을 이끄는 사람'),('2020.5.8',['sjc'],'당 �
 SLX='# [안내] 국회 탭 민주당계, 보수정당 칸의 당 지도자를 날짜로 고른다. tools/na_leaders/build.py 가 만든다.\n'
 for nm,T in (('dp',DPT),('ppp',PPT)):
     SLX+='defined_text = {\n\tname = TFRKPHN_NA_%s_lead\n'%nm
+    if nm=='dp':
+        SLX+='\ttext = { trigger = { has_country_flag = TFRKPHN_dp_ldr_kmsk } localization_key = TFRKPHN_NA_dp_lead_kmsk }\t# 야당 참패 뒤 대표 교체 (tools/dp_ldr)\n'
+        SLX+='\ttext = { trigger = { has_country_flag = TFRKPHN_dp_ldr_jcr } localization_key = TFRKPHN_NA_dp_lead_jcr }\n'
+        loc['TFRKPHN_NA_dp_lead_kmsk']=blockm(['kmsk']); loc['TFRKPHN_NA_dp_lead_jcr']=blockm(['jcr'])
     if nm=='ppp':
         loc['TFRKPHN_NA_ppp_lead_yhh']=blockm(['yhh'],'당을 이끄는 사람 (친홍계)'); loc['TFRKPHN_NA_ppp_lead_ysm']=blockm(['ysm'],'당을 이끄는 사람 (소장파)')
         SLX+='\ttext = { trigger = { has_country_flag = TFRKPHN_ppp_ldr_yhh } localization_key = TFRKPHN_NA_ppp_lead_yhh }\t# 경선 중 대표 선출 (tfrkphn.7906)\n'
