@@ -1,0 +1,24 @@
+# [안내] 본편(TFR) 미국 쪽(USB 등)에 있는 로버트 B. 에이브럼스 장군(USA_robert_b._abrams_char)을 지운다 (2026-12-17 사용자).
+# 홍낙에서는 미 8군 편입 때 한국군에 같은 인물(KOR_TFRKPHN_robert_abrams)이 들어오므로 두 명이 되지 않게 한다.
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = { has_character = USA_robert_b._abrams_char }
+				retire_character = USA_robert_b._abrams_char
+			}
+		}
+	}
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { NOT = { has_global_flag = TFRKPHN_usb_abrams_gone } }
+				set_global_flag = TFRKPHN_usb_abrams_gone
+				every_country = {
+					limit = { has_character = USA_robert_b._abrams_char }
+					retire_character = USA_robert_b._abrams_char
+				}
+			}
+		}
+	}
+}
