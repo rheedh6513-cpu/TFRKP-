@@ -1,0 +1,19 @@
+# [안내] 홍준표 대통령 임기 중 2023년 봄 「달성의 사저」(tfrkphn.7909)
+on_actions = {
+	on_weekly_KOR = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = KOR
+					has_global_flag = TFRKP_HN_G_hong
+					has_country_leader = { character = KOR_hong_joon_pyo_char ruling_only = yes }
+					date > 2023.4.1
+					date < 2027.3.1
+					NOT = { has_country_flag = TFRKPHN_park_visit_done }
+				}
+				set_country_flag = TFRKPHN_park_visit_done
+				country_event = { id = tfrkphn.7909 days = 2 }
+			}
+		}
+	}
+}
