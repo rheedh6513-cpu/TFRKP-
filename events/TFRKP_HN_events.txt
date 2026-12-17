@@ -1413,6 +1413,7 @@ country_event = {
 		name = tfrkphn.89.lee
 		trigger = { NOT = { has_country_flag = TFRKPHN_amend_rejected } NOT = { has_country_flag = TFRKPHN_pq_lee_out } }
 		custom_effect_tooltip = TFRKPHN_conv_pick_tt
+		hidden_effect = { if = { limit = { check_variable = { TFRKPHN_conv_m > 0 } } add_war_support = 0.05 } else = { add_stability = 0.05 } }	# conv_faction
 		ai_chance = { base = 1 modifier = { factor = 3 check_variable = { TFRKPHN_conv_m > 0 } } }
 		country_event = { id = tfrkphn.90 }
 	}
@@ -1420,6 +1421,7 @@ country_event = {
 		name = tfrkphn.89.oh
 		trigger = { NOT = { has_country_flag = TFRKPHN_amend_rejected } NOT = { has_country_flag = TFRKPHN_pq_lee_out } }
 		custom_effect_tooltip = TFRKPHN_conv_pick_tt
+		hidden_effect = { if = { limit = { check_variable = { TFRKPHN_conv_m > 0 } } add_war_support = 0.05 } else = { add_stability = 0.05 } }	# conv_faction
 		ai_chance = { base = 1 modifier = { factor = 3 check_variable = { TFRKPHN_conv_m < 0.01 } } }
 		country_event = { id = tfrkphn.91 }
 	}
