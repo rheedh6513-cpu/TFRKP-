@@ -78,95 +78,52 @@ class Card:
         p = OUT + '/%s.png' % n; self.im.convert('RGB').save(p); print(p)
 
 HONG_GRIM = ev('hong_neutral').crop((95, 12, 250, 220)).convert('RGBA')
-# 1 개입
-c = Card('HONG\'S WAR')
-c.panel(30, 72, 700, 573, 'landing_fleet', 0.5)
-c.head('약속은\n지킨다', 60, 100, 72)
-c.portrait('TFRKPHN_hong_joon_pyo_war', 60, 350, 170, '홍준표', '대한민국 제20대 대통령')
-c.tag('대만지원법 통과, 양안전쟁 참전', 400, 600)
-c.panel(760, 72, 410, 280, 'hong_tribute', 0.5)
-c.head('승리의 날', 785, 92, 44)
-c.text('대만은 살아남았고 대한민국은 승전국이 됩니다.', 785, 150, 16)
-c.portrait('TFRKPHN_hong_joon_pyo_victory', 785, 190, 100, '승전', '진, 충, 보, 국 네 갈래', 'right')
-c.panel(760, 365, 410, 280, 'imp_crowd', 0.45)
-c.head('최악의 결과', 785, 385, 44)
-c.text('패전, 그리고 국회의 탄핵소추안.', 785, 443, 16)
-c.portrait(HONG_GRIM, 785, 480, 100, '패전', '책임회피냐 역공이냐', 'right')
-c.save('01_홍준표의_전쟁')
+# 한 장에 한 장면 (2026-12-17 사용자 "나머지도 한장씩")
+def one(fn, title, bg, head, sub, people, tags=(), dark=0.42, hsize=68, vertical=False):
+    c = Card(title)
+    c.panel(30, 72, 1140, 573, bg, dark)
+    if vertical: c.head(head, 1120, 92, hsize, vertical=True)
+    else: c.head(head, 60, 100, hsize)
+    if sub: c.text(sub, 62, 100 + int(hsize * 1.12) * (head.count('\n') + 1) + 14, 20)
+    if len(people) == 1:
+        n, nm, sb = people[0]; c.portrait(n, 60, 360, 170, nm, sb)
+    else:
+        for q, (n, nm, sb) in enumerate(people): c.portrait(n, 80 + q * 230, 350, 150, nm, sb, 'below')
+    for q, t in enumerate(tags): c.tag(t, 640, 470 + q * 55, 20)
+    c.save(fn)
 
-# 2 경선
-c = Card('AFTER HONG')
-c.panel(30, 72, 560, 470, 'oh_conv', 0.4)
-c.head('다시\n성장이다', 60, 92, 66)
-c.portrait('TFRKPHN_oh_se_hoon', 60, 300, 150, '오세훈', '서울시장, 소장파의 후보')
-c.portrait('TFRKPHN_yoo_seong_min', 440, 330, 110, '유승민', '소장파 대표', 'below')
-c.panel(610, 72, 560, 470, 'lee_oath', 0.4)
-c.head('한라에서 백두를 보네', 1130, 88, 41, vertical=True)
-c.portrait('TFRKPHN_lee_in_je', 640, 300, 150, '이인제', '국무총리, 친홍계의 후보')
-c.portrait('TFRKPHN_yoon_han_hong', 640, 92, 110, '윤한홍', '친홍계 대표', 'below')
-c.tag('당내 저울  친홍계 대 소장파', 30, 560, 20)
-c.tag('후보는 대통령이 고른다: 봉투 속 이름은?', 30, 610, 20)
-c.text('이준석의 출마, 빈 대표 자리, 대통령의 한마디', 1170, 622, 17, anchor='ra')
-c.save('02_홍준표_이후')
-
-# 3 이인제
-c = Card('PRESIDENT LEE IN-JE')
-c.panel(30, 72, 740, 573, 'north_ready', 0.45)
-c.head('백두에서\n한라를 걷네', 60, 92, 70)
-c.portrait('TFRKPHN_lee_in_je', 60, 380, 150, '이인제', '대한민국 제21대 대통령')
-c.tag('북진, 그리고 통일', 480, 600)
-c.panel(790, 72, 380, 280, 'hp_7671', 0.45)
-c.head('맞상대', 810, 90, 40)
-c.portrait('KOR_lee_jae_myung_president', 810, 150, 90, '이재명', '억강부약, 초과이윤세')
-c.panel(790, 365, 380, 280, 'hong_return', 0.45)
-c.head('전임자의 글', 810, 383, 40)
-c.text('누구 덕분에 대통령이 됐는데.', 810, 440, 17)
-c.text('막걸리 두 병, 핵에는 핵, 맨 뒷줄.', 810, 470, 17)
-c.tag('대아대전  /  대통령의 건강', 810, 600)
-c.save('03_이인제_정부')
-
-# 4 오세훈
-c = Card('PRESIDENT OH SE-HOON')
-c.panel(30, 72, 740, 573, 'oh_inaug', 0.45)
-c.head('끝까지\n채운 임기', 60, 92, 70)
-c.portrait('TFRKPHN_oh_se_hoon', 60, 380, 150, '오세훈', '대한민국 제21대 대통령')
-c.tag('따뜻한 보수, 서울시처럼 운영한 나라', 360, 600)
-c.panel(790, 72, 380, 280, 'oh_walk', 0.45)
-c.head('동대문의 오후', 810, 90, 38)
-c.text('차까지 열다섯 걸음.', 810, 145, 17)
-c.text('오늘은 저희 모두 국민의힘입니다.', 810, 175, 17)
-c.panel(790, 365, 380, 280, 'hong_speech', 0.45)
-c.head('부르면 간다', 810, 383, 40)
-c.text('홍준표 전 대통령의 비상과 유세.', 810, 440, 17)
-c.tag('2030 대아대전  /  동주공제', 810, 600)
-c.save('04_오세훈_정부')
-
-# 5 패전
-c = Card('THE FALL')
-c.panel(30, 72, 560, 573, 'imp_gavel', 0.45)
-c.head('찬성\n200표', 60, 92, 76)
-c.text('패전 대통령에게 남은 것은 탄핵소추안 가결뿐이었다.', 60, 270, 18)
-c.portrait(HONG_GRIM, 60, 380, 150, '홍준표', '탄핵소추')
-c.panel(610, 72, 560, 573, 'ph_7030', 0.5)
-c.head('제21대\n대통령 선거', 640, 92, 56)
-c.portrait('TFRKPHN_ahn_cheol_soo', 640, 330, 120, '안철수', '제3지대 연합', 'below')
-c.portrait('KOR_sim_sang_jung', 820, 330, 120, '심상정', '제3지대 연합', 'below')
-c.portrait('TFRKPHN_cho_won_jin_new', 1000, 330, 120, '조원진', '우리공화당', 'below')
-c.save('05_패전과_탄핵')
-
-# 6 우리공화당
-c = Card('OUR REPUBLIC')
-c.panel(30, 72, 740, 573, 'ph_7031', 0.45)
-c.head('광화문의\n대통령', 60, 92, 72)
-c.portrait('TFRKPHN_cho_won_jin_new', 60, 380, 150, '조원진', '우리공화당 대통령')
-c.tag('안보 생중계, 천막에서 벙커로, 다가오는 전쟁', 300, 600)
-c.panel(790, 72, 380, 280, 'kjt_decl', 0.45)
-c.head('후계자', 810, 90, 40)
-c.portrait('TFRKPHN_kim_jin_tae', 810, 150, 90, '김진태', '시국특별선언')
-c.panel(790, 365, 380, 280, 'cho_ev_7519', 0.45)
-c.head('투표함의 대통령', 810, 383, 36)
-c.portrait('KOR_kim_moon_soo', 810, 440, 90, '김문수', '공단의 표, 다리와 공항')
-c.save('06_우리공화당_정부')
+one('01_참전', "HONG'S WAR", 'landing_fleet', '약속은 지킨다', '대만지원법이 국회를 넘었다. 대한민국은 바다를 건넌다.',
+    [('TFRKPHN_hong_joon_pyo_war', '홍준표', '대한민국 제20대 대통령')], ['양안전쟁 참전', '의용군과 장병, 이름 없는 사람들'])
+one('02_승리의_날', 'VICTORY', 'hong_tribute', '승리의 날', '대만은 살아남았고, 대한민국은 승전국이 됩니다.',
+    [('TFRKPHN_hong_joon_pyo_victory', '홍준표', '승전 대통령')], ['진, 충, 보, 국 네 갈래', '모래시계의 칼, 채무 제로, G7의 문턱', '홍준표의 대한민국'])
+one('03_최악의_결과', 'DEFEAT', 'imp_crowd', '최악의 결과', '무엇을 골랐든 결과는 같았다. 여론조사 숫자는 한 자리까지 내려갔다.',
+    [(HONG_GRIM, '홍준표', '패전 대통령')], ['책임회피냐 역공이냐', '흩어진 책임, 두 개의 국정조사'])
+one('04_다시_성장이다', 'AFTER HONG', 'oh_conv', '다시\n성장이다', '이긴 전쟁의 청구서를 서울과 수도권이 가장 많이 내고 있다.',
+    [('TFRKPHN_oh_se_hoon', '오세훈', '서울시장, 소장파의 후보'), ('TFRKPHN_yoo_seong_min', '유승민', '소장파 대표')], ['당내 저울: 소장파', '이준석의 출마, 빈 대표 자리'])
+one('05_한라에서_백두를_보네', 'AFTER HONG', 'lee_oath', '한라에서 백두를 보네', '시작한 일을 끝내는 사람이 필요하다.',
+    [('TFRKPHN_lee_in_je', '이인제', '국무총리, 친홍계의 후보'), ('TFRKPHN_yoon_han_hong', '윤한홍', '친홍계 대표')], ['당내 저울: 친홍계', '대통령의 한마디, 봉투 속 이름'], hsize=44, vertical=True)
+one('06_백두에서_한라를_걷네', 'PRESIDENT LEE IN-JE', 'north_ready', '백두에서\n한라를 걷네', '가장 늙은 대통령이 가장 먼 길을 간다.',
+    [('TFRKPHN_lee_in_je', '이인제', '대한민국 제21대 대통령')], ['북진, 그리고 통일', '대아대전', '대통령의 건강'])
+one('07_맞상대', 'PRESIDENT LEE IN-JE', 'hp_7671', '맞상대', '센 쪽은 누르고 약한 쪽은 붙든다.',
+    [('KOR_lee_jae_myung_president', '이재명', '더불어민주당')], ['억강부약, 초과이윤세', '물러나지 않는 대표', '다음 이름'])
+one('08_전임자의_글', 'PRESIDENT LEE IN-JE', 'hong_return', '전임자의 글', '누구 덕분에 대통령이 됐는데.',
+    [(HONG_GRIM, '홍준표', '전 대통령')], ['막걸리 두 병', '핵에는 핵', '맨 뒷줄'])
+one('09_끝까지_채운_임기', 'PRESIDENT OH SE-HOON', 'oh_inaug', '끝까지\n채운 임기', '서울시장 자리를 두 번 내려놓은 사람이 이번에는 끝까지 왔다.',
+    [('TFRKPHN_oh_se_hoon', '오세훈', '대한민국 제21대 대통령')], ['따뜻한 보수', '서울시처럼 운영한 나라', '2030 대아대전'])
+one('10_동대문의_오후', 'PRESIDENT OH SE-HOON', 'oh_walk', '동대문의 오후', '차까지 열다섯 걸음. 오늘은 저희 모두 국민의힘입니다.',
+    [('TFRKPHN_oh_se_hoon', '오세훈', '대통령')], ['동정의 날들', '경호구역', '탄핵소추안'])
+one('11_부르면_간다', 'PRESIDENT OH SE-HOON', 'hong_speech', '부르면 간다', '부를 거면 연설문에 손대지 마라.',
+    [(HONG_GRIM, '홍준표', '전 대통령')], ['내가 건 비상', '2028 총선 영남 유세', '전쟁 앞의 충성 선언, 동주공제'])
+one('12_찬성_200표', 'THE FALL', 'imp_gavel', '찬성\n200표', '패전 대통령에게 남은 것은 탄핵소추안 가결뿐이었다.',
+    [(HONG_GRIM, '홍준표', '탄핵소추')], ['여당 안의 탄핵파', '여당 내의 배신'], hsize=76)
+one('13_제21대_대통령_선거', 'THE FALL', 'ph_7030', '제21대 대통령 선거', '두 거대 정당이 함께 무너진 자리.',
+    [('TFRKPHN_ahn_cheol_soo', '안철수', '제3지대 연합'), ('KOR_sim_sang_jung', '심상정', '제3지대 연합'), ('TFRKPHN_cho_won_jin_new', '조원진', '우리공화당')], hsize=60, dark=0.5)
+one('14_광화문의_대통령', 'OUR REPUBLIC', 'ph_7031', '광화문의\n대통령', '천막에서 청와대로.',
+    [('TFRKPHN_cho_won_jin_new', '조원진', '우리공화당 대통령')], ['안보 생중계', '천막에서 벙커로', '다가오는 전쟁'])
+one('15_후계자', 'OUR REPUBLIC', 'kjt_decl', '후계자', '광장을 물려받은 사람.',
+    [('TFRKPHN_kim_jin_tae', '김진태', '시국특별선언')], ['수사 카드', '발포 명령을 내리지 않는다'])
+one('16_투표함의_대통령', 'OUR REPUBLIC', 'cho_ev_7519', '투표함의 대통령', '공단의 표, 다리와 공항.',
+    [('KOR_kim_moon_soo', '김문수', '대통령')], ['개표 결과를 그대로 발표하게 한다', '인정'])
 
 # 7 헌정 회복 (우원식)
 c = Card('CONSTITUTION RESTORED')
@@ -177,7 +134,7 @@ c.portrait('TFRKPHN_woo_won_shik', 60, 360, 170, '우원식', '헌정회복연�
 c.tag('진실 위원회냐 망각의 협약이냐', 640, 470, 20)
 c.tag('여의도 협약, 국민 헌법', 640, 525, 20)
 c.tag('전차에서 내려온 사람 / 너무 이른 봄', 640, 580, 20)
-c.save('07_헌정회복')
+c.save('17_헌정회복')
 
 # 8 세 사람의 시대 (삼김)
 c = Card('THREE KIMS')
@@ -187,4 +144,4 @@ for i, (n, nm, sub) in enumerate([('TFRKPHN_kbg', '김부겸', '개혁의 칼'),
     c.portrait(n, 80 + i * 230, 360, 150, nm, sub, 'below')
 c.tag('신민당, 단일화 협상, 세 사람의 저녁', 60, 96, 20)
 c.tag('장기, 체스, 바둑', 60, 150, 20)
-c.save('08_세사람의_시대')
+c.save('18_세사람의_시대')
