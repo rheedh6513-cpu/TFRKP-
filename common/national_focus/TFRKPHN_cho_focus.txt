@@ -240,7 +240,7 @@ focus_tree = {
 	}
 	focus = {
 		id = TFRKPHN_cho_14
-		icon = GFX_goal_generic_trade
+		icon = GFX_focus_TFRKPHN_cho_f14
 		x = 12	# shift6
 		y = 7
 		cost = 5	# 35일 (cho_more.py)
@@ -532,7 +532,7 @@ focus_tree = {
 	}
 	focus = {
 		id = TFRKPHN_cho_k22
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_TFRKPHN_cho_fk22
 		x = 22	# shift6
 		y = 13
 		cost = 5	# 35일 (cho_more.py)
@@ -1066,7 +1066,7 @@ focus_tree = {
 	focus = {	# cho_legit2 해협을 잊지 않는다
 		id = TFRKPHN_cho_s4
 		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_TFRKPHN_cho_fs4
 		x = 16
 		y = 7
 		cost = 5	# 35일 (2026-12-03 사용자)
@@ -1084,7 +1084,7 @@ focus_tree = {
 	focus = {	# cho_legit2 중국 없는 공급망
 		id = TFRKPHN_cho_s5
 		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
-		icon = GFX_goal_generic_trade
+		icon = GFX_focus_TFRKPHN_cho_fs5
 		x = 16
 		y = 8
 		cost = 5	# 35일 (2026-12-03 사용자)
@@ -1101,7 +1101,7 @@ focus_tree = {
 	focus = {	# cho_legit3 국산화 총력
 		id = TFRKPHN_cho_s6
 		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
-		icon = GFX_goal_generic_production
+		icon = GFX_focus_TFRKPHN_cho_fs6
 		x = 16
 		y = 9
 		cost = 5	# 35일 (2026-12-03 사용자)
@@ -1135,7 +1135,7 @@ focus_tree = {
 	focus = {	# cho_more 향토예비군 재건
 		id = TFRKPHN_cho_j2
 		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_focus_TFRKPHN_cho_fj2
 		x = 18
 		y = 8
 		cost = 5	# 35일
@@ -1153,7 +1153,7 @@ focus_tree = {
 	focus = {	# cho_more 새 교과서
 		id = TFRKPHN_cho_j3
 		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
-		icon = GFX_goal_generic_propaganda
+		icon = GFX_focus_TFRKPHN_cho_fj3
 		x = 18
 		y = 9
 		cost = 5	# 35일
@@ -1170,7 +1170,7 @@ focus_tree = {
 	focus = {	# cho_more 돌아온 공장
 		id = TFRKPHN_cho_j4
 		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
-		icon = GFX_goal_generic_production
+		icon = GFX_focus_TFRKPHN_cho_fj4
 		x = 20
 		y = 7
 		cost = 5	# 35일
@@ -1207,7 +1207,7 @@ focus_tree = {
 	focus = {	# cho_more 국방 성금
 		id = TFRKPHN_cho_j6
 		allow_branch = { OR = { has_country_flag = TFRKPHN_cho_shell_fired has_country_flag = TFRKPHN_cho27 } }
-		icon = GFX_goal_generic_more_war_support
+		icon = GFX_focus_TFRKPHN_cho_fj6
 		x = 20
 		y = 9
 		cost = 5	# 35일
@@ -1240,7 +1240,7 @@ focus_tree = {
 	focus = {	# cho_more 재벌 세무조사
 		id = TFRKPHN_cho_t2
 		allow_branch = { OR = { has_country_flag = TFRKPHN_kjt_route AND = { has_country_flag = TFRKPHN_cho_heir_named NOT = { has_country_flag = TFRKPHN_kmu_route } } } }
-		icon = GFX_goal_generic_consumer_goods
+		icon = GFX_focus_TFRKPHN_cho_ft2
 		x = 4
 		y = 14
 		cost = 5	# 35일
@@ -1273,7 +1273,7 @@ focus_tree = {
 	focus = {	# cho_more 강원의 사람들
 		id = TFRKPHN_cho_t4
 		allow_branch = { OR = { has_country_flag = TFRKPHN_kjt_route AND = { has_country_flag = TFRKPHN_cho_heir_named NOT = { has_country_flag = TFRKPHN_kmu_route } } } }
-		icon = GFX_goal_generic_political_reform
+		icon = GFX_focus_TFRKPHN_cho_ft4
 		x = 6
 		y = 13
 		cost = 5	# 35일
@@ -1289,7 +1289,7 @@ focus_tree = {
 	focus = {	# cho_more 국민 체력장
 		id = TFRKPHN_cho_t5
 		allow_branch = { OR = { has_country_flag = TFRKPHN_kjt_route AND = { has_country_flag = TFRKPHN_cho_heir_named NOT = { has_country_flag = TFRKPHN_kmu_route } } } }
-		icon = GFX_goal_generic_allies_build_infantry
+		icon = GFX_focus_TFRKPHN_cho_ft5
 		x = 6
 		y = 14
 		cost = 5	# 35일
@@ -1305,7 +1305,7 @@ focus_tree = {
 	focus = {	# cho_more 동계 체전
 		id = TFRKPHN_cho_t6
 		allow_branch = { OR = { has_country_flag = TFRKPHN_kjt_route AND = { has_country_flag = TFRKPHN_cho_heir_named NOT = { has_country_flag = TFRKPHN_kmu_route } } } }
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_TFRKPHN_cho_ft6
 		x = 6
 		y = 15
 		cost = 5	# 35일
@@ -1733,7 +1733,7 @@ focus_tree = {
 	}
 	focus = {	# cho_pol 과학기술 비상회의
 		id = TFRKPHN_cho_p4
-		icon = GFX_goal_generic_scientific_exchange
+		icon = GFX_focus_TFRKPHN_cho_fp4
 		x = 6
 		y = 7
 		cost = 5	# 35일
@@ -1749,7 +1749,7 @@ focus_tree = {
 	}
 	focus = {	# cho_pol 국방과학연구소 증원
 		id = TFRKPHN_cho_p5
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_focus_TFRKPHN_cho_fp5
 		x = 6
 		y = 8
 		cost = 5	# 35일
@@ -1764,7 +1764,7 @@ focus_tree = {
 	}
 	focus = {	# cho_pol 사단 전투력 점검
 		id = TFRKPHN_cho_p6
-		icon = GFX_goal_generic_military_sphere
+		icon = GFX_focus_TFRKPHN_cho_fp6
 		x = 6
 		y = 9
 		cost = 5	# 35일
@@ -1781,7 +1781,7 @@ focus_tree = {
 	# cho_war: 우공만의 전쟁 중점 (tools/cho_war.py)
 	focus = {
 		id = TFRKPHN_cho_w0
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_TFRKPHN_cho_fw0
 		x = 35
 		y = 11
 		cost = 5
@@ -1792,7 +1792,7 @@ focus_tree = {
 	}
 	focus = {
 		id = TFRKPHN_cho_w1
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_TFRKPHN_cho_fw1
 		x = 31
 		y = 12
 		cost = 5
@@ -1803,7 +1803,7 @@ focus_tree = {
 	}
 	focus = {
 		id = TFRKPHN_cho_w2
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_TFRKPHN_cho_fw2
 		x = 35
 		y = 12
 		cost = 5
@@ -1814,7 +1814,7 @@ focus_tree = {
 	}
 	focus = {
 		id = TFRKPHN_cho_w3
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_TFRKPHN_cho_fw3
 		x = 39
 		y = 12
 		cost = 5
@@ -1825,7 +1825,7 @@ focus_tree = {
 	}
 	focus = {
 		id = TFRKPHN_cho_w4
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_TFRKPHN_cho_fw4
 		x = 33
 		y = 13
 		cost = 5
@@ -1836,7 +1836,7 @@ focus_tree = {
 	}
 	focus = {
 		id = TFRKPHN_cho_w5
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_TFRKPHN_cho_fw5
 		x = 37
 		y = 13
 		cost = 5
@@ -1847,7 +1847,7 @@ focus_tree = {
 	}
 	focus = {
 		id = TFRKPHN_cho_w6
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_TFRKPHN_cho_fw6
 		x = 33
 		y = 14
 		cost = 5
@@ -1859,7 +1859,7 @@ focus_tree = {
 	}
 	focus = {
 		id = TFRKPHN_cho_w7
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_TFRKPHN_cho_fw7
 		x = 37
 		y = 14
 		cost = 5
@@ -1871,7 +1871,7 @@ focus_tree = {
 	}
 	focus = {
 		id = TFRKPHN_cho_w8
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_TFRKPHN_cho_fw8
 		x = 35
 		y = 15
 		cost = 5
