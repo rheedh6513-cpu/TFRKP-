@@ -165,7 +165,7 @@ one('05_한라에서_백두를_보네', 'AFTER HONG', 'lee_oath', '한라에서 
 one('06_백두에서_한라를_걷네', 'PRESIDENT LEE IN-JE', 'north_ready', '백두에서\n한라를 걷네', '가장 늙은 대통령이 가장 먼 길을 간다.',
     [('TFRKPHN_lee_in_je', '이인제', '대한민국 제21대 대통령')], ['북진, 그리고 통일', '대아대전', '대통령의 건강'], q=('13대 국회의원에 도전할 때도 한 점에서 출발했다.', '이인제, 2017년 2월 방송 토론'))
 one('07_맞상대', 'PRESIDENT LEE IN-JE', 'hp_7671', '맞상대', '센 쪽은 누르고 약한 쪽은 붙든다.',
-    [('KOR_lee_jae_myung_president', '이재명', '더불어민주당')], ['억강부약, 초과이윤세', '물러나지 않는 대표', '다음 이름'], q=('특권과 반칙에 기반한 강자의 욕망을 절제시키고 약자의 삶을 보듬는 억강부약 정치로 모두 함께 잘 사는 대동세상을 향해가야 합니다.', '이재명, 2021년 7월 1일 대선 출마 선언'))
+    [('KOR_lee_jae_myung_president', '이재명', '더불어민주당 대표'), ('KOR_jeong_chung_rae', '정청래', '참패 뒤 새 대표')], ['억강부약, 초과이윤세', '물러나지 않는 대표, 패장의 사퇴', '다음 이름'], q=('특권과 반칙에 기반한 강자의 욕망을 절제시키고 약자의 삶을 보듬는 억강부약 정치로 모두 함께 잘 사는 대동세상을 향해가야 합니다.', '이재명, 2021년 7월 1일 대선 출마 선언'))
 one('08_끝까지_채운_임기', 'PRESIDENT OH SE-HOON', 'oh_inaug', '끝까지 채운 임기', '서울시장 자리를 두 번 내려놓은 사람이 이번에는 끝까지 왔다.',
     [('TFRKPHN_oh_se_hoon_pres', '오세훈', '대한민국 제21대 대통령')], ['따뜻한 보수', '서울시처럼 운영한 나라', '2030 대아대전'], q=('과잉복지는 반드시 증세를 가져오거나 미래세대에게 무거운 빚을 지운다.', '오세훈, 2011년 8월 26일'))
 one('09_동대문의_오후', 'PRESIDENT OH SE-HOON', 'oh_walk', '동대문의 오후', '차까지 열다섯 걸음. 오늘은 저희 모두 국민의힘입니다.',
@@ -191,3 +191,37 @@ one('17_헌정회복', 'CONSTITUTION RESTORED', 'ph_7051', '헌정 회복을 위
 one('18_세사람의_시대', 'THREE KIMS', Image.open(W0 + 'tools/teaser/samkim_bg.jpg').convert('RGB'), '세 사람의 시대', '신민당, 단일화 협상, 세 사람의 저녁.',
     [('TFRKPHN_kbg', '김부겸', '개혁의 칼'), ('TFRKPHN_kdy', '김동연', '빚을 갚는 나라'), ('TFRKPHN_kms', '김무성', '내각제의 꿈')], ['장기, 체스, 바둑'],
     q=('정치의 주인은 시민이고 정치인은 머슴.', '김부겸, 2026년 3월 30일'))
+
+one('19_국가장', 'PRESIDENT LEE IN-JE', 'ph_7080', '국가장', '연단 위의 현기증, 닫힌 병실, 새벽의 비보.',
+    [('TFRKPHN_lee_in_je', '이인제', '대한민국 제21대 대통령'), ('TFRKPHN_chung_jin_suk', '정진석', '대통령 권한대행')], ['대통령의 건강', '일정 비우기, 주치의의 경고'],
+    q=('당선 가능성 여부를 따져 행동하는 것은 방법이 아니라고 생각한다.', '이인제, 2017년 2월 방송 토론'), dark=0.38)
+
+# 20 루트 갈림길: 선을 먼저 긋고 칸을 위에 얹는다
+c = Card('ROUTE MAP')
+c.panel(30, 72, 1140, 573, 'hong_tribute', 0.18)
+N = [('st', 600, 92, '홍준표, 대만에 개입하다', '대만지원법, 양안전쟁 참전', 'TFRKPHN_hong_joon_pyo_war', 230),
+     ('win', 330, 182, '승전', '승리의 날', None, 130),
+     ('lose', 860, 182, '패전', '최악의 결과, 탄핵소추', None, 170),
+     ('conv', 330, 268, '2027 경선', '친홍계 대 소장파', None, 160),
+     ('lee', 215, 360, '이인제 정부', '북진과 통일, 대아대전', 'TFRKPHN_lee_in_je', 170),
+     ('oh', 470, 360, '오세훈 정부', '다시 성장, 2030 대아대전', 'TFRKPHN_oh_se_hoon_pres', 180),
+     ('nat', 215, 452, '국가장', '과로 끝에 쓰러지면', None, 150),
+     ('e21', 860, 268, '제21대 대통령 선거', '두 거대 정당이 무너진 자리', None, 220),
+     ('ahn', 680, 360, '안철수 정부', '제3지대 연합', 'TFRKPHN_ahn_cheol_soo', 140),
+     ('sim', 872, 360, '심상정 정부', '10대 개혁', 'KOR_sim_sang_jung', 130),
+     ('cho', 1068, 360, '조원진 정부', '우리공화당', 'TFRKPHN_cho_won_jin_new', 140),
+     ('kjt', 975, 452, '장기 집권', '김진태, 김문수', None, 140),
+     ('woo', 1112, 452, '헌정 회복', '우원식', None, 100),
+     ('sk', 1045, 540, '세 사람의 시대', '김부겸, 김동연, 김무성', None, 210)]
+NODES = {k: (x, y, 62) for k, x, y, *_ in N}
+for a, b in [('st', 'win'), ('st', 'lose'), ('win', 'conv'), ('conv', 'lee'), ('conv', 'oh'), ('lee', 'nat'), ('lose', 'e21'), ('e21', 'ahn'), ('e21', 'sim'), ('e21', 'cho'), ('cho', 'kjt'), ('cho', 'woo'), ('woo', 'sk')]:
+    xa, ya, ha = NODES[a]; xb, yb, hb = NODES[b]; y0 = ya + ha; ym = (y0 + yb) / 2
+    c.im = Image.alpha_composite(c.im, glow_layer((W, H), lambda dd: dd.line([(xa, y0), (xa, ym), (xb, ym), (xb, yb)], fill=NEON + (255,), width=3), 4, 1))
+for k, x, y, title, sub, face, w in N:
+    box(c, x - w / 2, y, x + w / 2, y + 62)
+    d = ImageDraw.Draw(c.im)
+    d.text((x, y + 7), title, font=font(FB, 17), fill=(255, 255, 255, 255), anchor='ma')
+    d.text((x, y + 34), sub, font=font(FR, 12), fill=(255, 200, 215, 255), anchor='ma')
+    if face:
+        p = pt(face).resize((36, 48), Image.LANCZOS); c.im.alpha_composite(p, (int(x - w / 2 - 41), int(y + 7)))
+c.save('20_루트_갈림길')
