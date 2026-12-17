@@ -79,6 +79,8 @@ for nm,T in (('dp',DPT),('ppp',PPT)):
     SLX+='defined_text = {\n\tname = TFRKPHN_NA_%s_lead\n'%nm
     if nm=='ppp':
         loc['TFRKPHN_NA_ppp_lead_yhh']=blockm(['yhh'],'당을 이끄는 사람 (친홍계)'); loc['TFRKPHN_NA_ppp_lead_ysm']=blockm(['ysm'],'당을 이끄는 사람 (소장파)')
+        SLX+='\ttext = { trigger = { has_country_flag = TFRKPHN_ppp_ldr_yhh } localization_key = TFRKPHN_NA_ppp_lead_yhh }\t# 경선 중 대표 선출 (tfrkphn.7906)\n'
+        SLX+='\ttext = { trigger = { has_country_flag = TFRKPHN_ppp_ldr_ysm } localization_key = TFRKPHN_NA_ppp_lead_ysm }\n'
         SLX+='\ttext = { trigger = { has_country_flag = TFRKPHN_successor_lee_in_je } localization_key = TFRKPHN_NA_ppp_lead_yhh }\t# 이인제 당선이면 친홍계\n'
         SLX+='\ttext = { trigger = { has_country_flag = TFRKPHN_successor_oh_se_hoon } localization_key = TFRKPHN_NA_ppp_lead_ysm }\t# 오세훈 당선이면 소장파\n'
     for i,(d,ks,ti) in enumerate(T):
