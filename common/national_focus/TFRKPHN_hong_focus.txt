@@ -65,7 +65,7 @@ focus_tree = {
 	focus = {
 		id = TFRKPHN_hong_b01_03
 		icon = GFX_focus_TFRKPHN_bar_exam
-		x = 3
+		x = 4
 		y = 2
 		cost = 4
 		prerequisite = { focus = TFRKPHN_hong_b01_02 }
@@ -98,7 +98,7 @@ focus_tree = {
 	focus = {
 		id = TFRKPHN_hong_b01_05
 		icon = GFX_focus_TFRKPHN_phased_volunteer
-		x = 9
+		x = 8
 		y = 2
 		cost = 4
 		prerequisite = { focus = TFRKPHN_hong_b01_02 }
@@ -113,7 +113,7 @@ focus_tree = {
 	focus = {
 		id = TFRKPHN_hong_b01_06
 		icon = GFX_focus_TFRKPHN_suneung_expand
-		x = 2
+		x = 3
 		y = 3
 		cost = 4
 		prerequisite = { focus = TFRKPHN_hong_b01_03 }
@@ -129,8 +129,8 @@ focus_tree = {
 	focus = {
 		id = TFRKPHN_hong_b01_07
 		icon = GFX_focus_TFRKPHN_police_bureau
-		x = 4
-		y = 4
+		x = 5
+		y = 3
 		cost = 4
 		prerequisite = { focus = TFRKPHN_hong_b01_03 }
 		prerequisite = { focus = TFRKPHN_hong_b01_04 }
@@ -164,7 +164,7 @@ focus_tree = {
 		id = TFRKPHN_hong_b01_09
 		icon = GFX_focus_TFRKPHN_nuclear_sharing
 		x = 9
-		y = 4
+		y = 3
 		cost = 4
 		prerequisite = { focus = TFRKPHN_hong_b01_05 }
 		prerequisite = { focus = TFRKPHN_hong_b01_04 }
@@ -181,8 +181,8 @@ focus_tree = {
 	focus = {
 		id = TFRKPHN_hong_b01_10
 		icon = GFX_focus_TFRKPHN_livelihood_conservative
-		x = 3
-		y = 5
+		x = 4
+		y = 4
 		cost = 4
 		prerequisite = { focus = TFRKPHN_hong_b01_06 focus = TFRKPHN_hong_b01_07 focus = TFRKPHN_hong_b01_08 focus = TFRKPHN_hong_b01_09 }
 		ai_will_do = { factor = 1 }
@@ -197,7 +197,7 @@ focus_tree = {
 		id = TFRKPHN_hong_b01_11
 		icon = GFX_focus_TFRKPHN_security_conservative
 		x = 8
-		y = 5
+		y = 4
 		cost = 4
 		prerequisite = { focus = TFRKPHN_hong_b01_06 focus = TFRKPHN_hong_b01_07 focus = TFRKPHN_hong_b01_08 focus = TFRKPHN_hong_b01_09 }
 		ai_will_do = { factor = 1 }
@@ -219,7 +219,7 @@ focus_tree = {
 			NOT = { has_completed_focus = TFRKPHN_hong_b01_13 }
 		}
 		x = 6
-		y = 6
+		y = 5
 		cost = 4
 		prerequisite = { focus = TFRKPHN_hong_b01_10 focus = TFRKPHN_hong_b01_11 }
 		ai_will_do = { factor = 1 }

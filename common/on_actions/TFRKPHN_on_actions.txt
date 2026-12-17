@@ -405,6 +405,16 @@ if = {
 	set_country_flag = TFRKPHN_hong_war_portrait_done
 	KOR_hong_joon_pyo_char = { set_portraits = { civilian = { large = GFX_portrait_KOR_hong_joon_pyo } } }
 }
+# 양안전쟁 패전(한국이 싸운 쪽이 짐): 홍준표 초상화를 패전 얼굴로 (사용자 2026-12-18, 한 번)
+if = {
+	limit = {
+		has_global_flag = PRC_taiwan_war_won
+		OR = { has_country_flag = KOR_lee_taiwan_war_defeat has_country_flag = KOR_lee_taiwan_war_defeat_supported }
+		NOT = { has_country_flag = TFRKPHN_hong_defeat_portrait }
+	}
+	set_country_flag = TFRKPHN_hong_defeat_portrait
+	KOR_hong_joon_pyo_char = { set_portraits = { civilian = { large = GFX_portrait_KOR_hong_joon_pyo_defeat } } }
+}
 # 양안전쟁 승전(중국 패배): 홍준표 초상화를 웃는 얼굴로 (참전 여부와 상관없이 한 번)
 if = {
 	limit = {
