@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # [안내] 홍준표 승전 계열에서 야당(민주당)이 참패하면 대표가 물러나고 실제로 바뀐다 (2026-12-17 사용자, "사퇴 뒤에도 맞상대 유지").
-#  - 2026 지선에서 여당 압승(TFRKPHN_hg_g = 4) 또는 2028 총선에서 여당 200석 이상(개헌선) -> 이재명 사퇴, 정청래 대표 (tfrkphn.7907).
+#  - 2026 지선에서 여당이 광역 13곳 이상(TFRKPHN_l6_wins, 사용자 2026-12-17 "13곳 이상으로") 또는 2028 총선에서 여당 200석 이상(개헌선) -> 이재명 사퇴, 정청래 대표 (tfrkphn.7907).
 #  - 이재명이 이미 물러난 뒤 2028 총선에서 다시 참패 -> 정청래 사퇴, 김민석 대표 (tfrkphn.7908).
 #  - 이재명은 '전 대표'로 남아 다음 대선 주자로 계속 맞선다. 맞상대 사건(7784~7800)에 '전 대표' 글(_ex)을 만들어 끼운다.
 #  - 7786 「물러나지 않는 대표」는 이재명이 물러났으면 뜨지 않는다.
@@ -110,8 +110,8 @@ open(W + 'common/on_actions/TFRKPHN_dp_ldr_on_actions.txt', 'w', encoding='utf-8
 on_actions = {
 	on_weekly_KOR = {
 		effect = {
-			# 2026 지선 여당 압승
-			if = { limit = { original_tag = KOR %s has_country_flag = TFRKPHN_hg_le26_done check_variable = { TFRKPHN_hg_g = 4 } NOT = { has_country_flag = %s } }
+			# 2026 지선 여당 광역 13곳 이상
+			if = { limit = { original_tag = KOR %s has_country_flag = TFRKPHN_hg_le26_done check_variable = { TFRKPHN_l6_wins > 12.5 } NOT = { has_country_flag = %s } }
 				set_country_flag = %s
 				country_event = { id = tfrkphn.7907 days = 3 }
 			}

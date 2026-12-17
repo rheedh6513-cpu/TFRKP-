@@ -2,8 +2,8 @@
 on_actions = {
 	on_weekly_KOR = {
 		effect = {
-			# 2026 지선 여당 압승
-			if = { limit = { original_tag = KOR OR = { has_country_flag = KOR_lee_taiwan_war_victory has_country_flag = KOR_lee_taiwan_war_victory_supported } has_country_flag = TFRKPHN_hg_le26_done check_variable = { TFRKPHN_hg_g = 4 } NOT = { has_country_flag = TFRKPHN_dp_ljm_out } }
+			# 2026 지선 여당 광역 13곳 이상
+			if = { limit = { original_tag = KOR OR = { has_country_flag = KOR_lee_taiwan_war_victory has_country_flag = KOR_lee_taiwan_war_victory_supported } has_country_flag = TFRKPHN_hg_le26_done check_variable = { TFRKPHN_l6_wins > 12.5 } NOT = { has_country_flag = TFRKPHN_dp_ljm_out } }
 				set_country_flag = TFRKPHN_dp_ljm_out
 				country_event = { id = tfrkphn.7907 days = 3 }
 			}
