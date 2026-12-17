@@ -72,6 +72,6 @@ TFRKPHN_lead_oh_pres = {
 	if = { limit = { has_government = conservative NOT = { has_country_leader_ideology = korean_warm_conservatism } check_variable = { TFRKPHN_oh_made_n < 3 } }
 		add_to_variable = { TFRKPHN_oh_made_n = 1 }
 		log = "[TFRKPHN] character missing or not promoted: TFRKPHN_oh_pres_char, create_country_leader"
-		create_country_leader = { name = KOR_oh_se_hoon_char desc = KOR_oh_se_hoon_char_desc picture = GFX_portrait_KOR_oh_se_hoon expire = "2065.1.1" ideology = korean_warm_conservatism traits = { TFRKPHN_trait_leader_comeback } }
+		create_country_leader = { name = KOR_oh_se_hoon_char desc = KOR_oh_se_hoon_char_desc picture = GFX_portrait_TFRKPHN_oh_pres expire = "2065.1.1" ideology = korean_warm_conservatism traits = { TFRKPHN_trait_leader_comeback } }
 	}
 }
