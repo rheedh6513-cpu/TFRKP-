@@ -22,6 +22,7 @@ TFRKPHN_jt_setup = {
 	clr_country_flag = TFRKPHN_jt_cons1
 	if = { limit = { has_focus_tree = TFRKPHN_sim_tree check_variable = { jt_p > 54.5 } } set_country_flag = TFRKPHN_jt_cons1 }	# 국민의힘 우위: 민주당 대신 우공
 	if = { limit = { has_focus_tree = TFRKPHN_sim_tree has_variable = TFRKPHN_l6_j1 } set_temp_variable = { jt_s = TFRKPHN_l6_j1 } add_to_temp_variable = { jt_s = 4 } }
+	if = { limit = { has_focus_tree = TFRKPHN_sim_tree } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_bonus } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_r1 } }	# sim_land
 	set_temp_variable = { jt_q = 100 } subtract_from_temp_variable = { jt_q = jt_s }
 	multiply_temp_variable = { jt_p = jt_q } divide_temp_variable = { jt_p = 100 }
 	set_variable = { TFRKPHN_jt_t1 = jt_p } round_variable = TFRKPHN_jt_t1
@@ -32,6 +33,7 @@ TFRKPHN_jt_setup = {
 	clr_country_flag = TFRKPHN_jt_cons2
 	if = { limit = { has_focus_tree = TFRKPHN_sim_tree check_variable = { jt_p > 54.5 } } set_country_flag = TFRKPHN_jt_cons2 }	# 국민의힘 우위: 민주당 대신 우공
 	if = { limit = { has_focus_tree = TFRKPHN_sim_tree has_variable = TFRKPHN_l6_j2 } set_temp_variable = { jt_s = TFRKPHN_l6_j2 } add_to_temp_variable = { jt_s = 4 } }
+	if = { limit = { has_focus_tree = TFRKPHN_sim_tree } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_bonus } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_r2 } }	# sim_land
 	set_temp_variable = { jt_q = 100 } subtract_from_temp_variable = { jt_q = jt_s }
 	multiply_temp_variable = { jt_p = jt_q } divide_temp_variable = { jt_p = 100 }
 	set_variable = { TFRKPHN_jt_t2 = jt_p } round_variable = TFRKPHN_jt_t2
@@ -41,6 +43,7 @@ TFRKPHN_jt_setup = {
 	set_temp_variable = { jt_s = jt_a }
 	clr_country_flag = TFRKPHN_jt_cons3
 	if = { limit = { has_focus_tree = TFRKPHN_sim_tree check_variable = { jt_p > 54.5 } } set_country_flag = TFRKPHN_jt_cons3 }	# 국민의힘 우위: 민주당 대신 우공
+	if = { limit = { has_focus_tree = TFRKPHN_sim_tree } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_bonus } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_r3 } }	# sim_land
 	set_temp_variable = { jt_q = 100 } subtract_from_temp_variable = { jt_q = jt_s }
 	multiply_temp_variable = { jt_p = jt_q } divide_temp_variable = { jt_p = 100 }
 	set_variable = { TFRKPHN_jt_t3 = jt_p } round_variable = TFRKPHN_jt_t3
@@ -51,6 +54,7 @@ TFRKPHN_jt_setup = {
 	clr_country_flag = TFRKPHN_jt_cons4
 	if = { limit = { has_focus_tree = TFRKPHN_sim_tree check_variable = { jt_p > 54.5 } } set_country_flag = TFRKPHN_jt_cons4 }	# 국민의힘 우위: 민주당 대신 우공
 	if = { limit = { has_focus_tree = TFRKPHN_sim_tree has_variable = TFRKPHN_l6_j4 } set_temp_variable = { jt_s = TFRKPHN_l6_j4 } add_to_temp_variable = { jt_s = 4 } }
+	if = { limit = { has_focus_tree = TFRKPHN_sim_tree } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_bonus } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_r4 } }	# sim_land
 	set_temp_variable = { jt_q = 100 } subtract_from_temp_variable = { jt_q = jt_s }
 	multiply_temp_variable = { jt_p = jt_q } divide_temp_variable = { jt_p = 100 }
 	set_variable = { TFRKPHN_jt_t4 = jt_p } round_variable = TFRKPHN_jt_t4
@@ -60,6 +64,7 @@ TFRKPHN_jt_setup = {
 	set_temp_variable = { jt_s = jt_a }
 	clr_country_flag = TFRKPHN_jt_cons6
 	if = { limit = { has_focus_tree = TFRKPHN_sim_tree check_variable = { jt_p > 54.5 } } set_country_flag = TFRKPHN_jt_cons6 }	# 국민의힘 우위: 민주당 대신 우공
+	if = { limit = { has_focus_tree = TFRKPHN_sim_tree } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_bonus } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_r6 } }	# sim_land
 	set_temp_variable = { jt_q = 100 } subtract_from_temp_variable = { jt_q = jt_s }
 	multiply_temp_variable = { jt_p = jt_q } divide_temp_variable = { jt_p = 100 }
 	set_variable = { TFRKPHN_jt_t6 = jt_p } round_variable = TFRKPHN_jt_t6
@@ -70,6 +75,7 @@ TFRKPHN_jt_setup = {
 	clr_country_flag = TFRKPHN_jt_cons7
 	if = { limit = { has_focus_tree = TFRKPHN_sim_tree check_variable = { jt_p > 54.5 } } set_country_flag = TFRKPHN_jt_cons7 }	# 국민의힘 우위: 민주당 대신 우공
 	if = { limit = { has_focus_tree = TFRKPHN_sim_tree has_variable = TFRKPHN_l6_j7 } set_temp_variable = { jt_s = TFRKPHN_l6_j7 } add_to_temp_variable = { jt_s = 4 } }
+	if = { limit = { has_focus_tree = TFRKPHN_sim_tree } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_bonus } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_r7 } }	# sim_land
 	set_temp_variable = { jt_q = 100 } subtract_from_temp_variable = { jt_q = jt_s }
 	multiply_temp_variable = { jt_p = jt_q } divide_temp_variable = { jt_p = 100 }
 	set_variable = { TFRKPHN_jt_t7 = jt_p } round_variable = TFRKPHN_jt_t7
@@ -79,6 +85,7 @@ TFRKPHN_jt_setup = {
 	set_temp_variable = { jt_s = jt_a }
 	clr_country_flag = TFRKPHN_jt_cons8
 	if = { limit = { has_focus_tree = TFRKPHN_sim_tree check_variable = { jt_p > 54.5 } } set_country_flag = TFRKPHN_jt_cons8 }	# 국민의힘 우위: 민주당 대신 우공
+	if = { limit = { has_focus_tree = TFRKPHN_sim_tree } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_bonus } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_r8 } }	# sim_land
 	set_temp_variable = { jt_q = 100 } subtract_from_temp_variable = { jt_q = jt_s }
 	multiply_temp_variable = { jt_p = jt_q } divide_temp_variable = { jt_p = 100 }
 	set_variable = { TFRKPHN_jt_t8 = jt_p } round_variable = TFRKPHN_jt_t8
@@ -88,6 +95,7 @@ TFRKPHN_jt_setup = {
 	set_temp_variable = { jt_s = jt_a }
 	clr_country_flag = TFRKPHN_jt_cons9
 	if = { limit = { has_focus_tree = TFRKPHN_sim_tree check_variable = { jt_p > 54.5 } } set_country_flag = TFRKPHN_jt_cons9 }	# 국민의힘 우위: 민주당 대신 우공
+	if = { limit = { has_focus_tree = TFRKPHN_sim_tree } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_bonus } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_r9 } }	# sim_land
 	set_temp_variable = { jt_q = 100 } subtract_from_temp_variable = { jt_q = jt_s }
 	multiply_temp_variable = { jt_p = jt_q } divide_temp_variable = { jt_p = 100 }
 	set_variable = { TFRKPHN_jt_t9 = jt_p } round_variable = TFRKPHN_jt_t9
@@ -97,6 +105,7 @@ TFRKPHN_jt_setup = {
 	set_temp_variable = { jt_s = jt_a }
 	clr_country_flag = TFRKPHN_jt_cons10
 	if = { limit = { has_focus_tree = TFRKPHN_sim_tree check_variable = { jt_p > 54.5 } } set_country_flag = TFRKPHN_jt_cons10 }	# 국민의힘 우위: 민주당 대신 우공
+	if = { limit = { has_focus_tree = TFRKPHN_sim_tree } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_bonus } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_r10 } }	# sim_land
 	set_temp_variable = { jt_q = 100 } subtract_from_temp_variable = { jt_q = jt_s }
 	multiply_temp_variable = { jt_p = jt_q } divide_temp_variable = { jt_p = 100 }
 	set_variable = { TFRKPHN_jt_t10 = jt_p } round_variable = TFRKPHN_jt_t10
@@ -106,6 +115,7 @@ TFRKPHN_jt_setup = {
 	set_temp_variable = { jt_s = jt_a }
 	clr_country_flag = TFRKPHN_jt_cons11
 	if = { limit = { has_focus_tree = TFRKPHN_sim_tree check_variable = { jt_p > 54.5 } } set_country_flag = TFRKPHN_jt_cons11 }	# 국민의힘 우위: 민주당 대신 우공
+	if = { limit = { has_focus_tree = TFRKPHN_sim_tree } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_bonus } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_r11 } }	# sim_land
 	set_temp_variable = { jt_q = 100 } subtract_from_temp_variable = { jt_q = jt_s }
 	multiply_temp_variable = { jt_p = jt_q } divide_temp_variable = { jt_p = 100 }
 	set_variable = { TFRKPHN_jt_t11 = jt_p } round_variable = TFRKPHN_jt_t11
@@ -115,6 +125,7 @@ TFRKPHN_jt_setup = {
 	set_temp_variable = { jt_s = jt_a }
 	clr_country_flag = TFRKPHN_jt_cons12
 	if = { limit = { has_focus_tree = TFRKPHN_sim_tree check_variable = { jt_p > 54.5 } } set_country_flag = TFRKPHN_jt_cons12 }	# 국민의힘 우위: 민주당 대신 우공
+	if = { limit = { has_focus_tree = TFRKPHN_sim_tree } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_bonus } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_r12 } }	# sim_land
 	set_temp_variable = { jt_q = 100 } subtract_from_temp_variable = { jt_q = jt_s }
 	multiply_temp_variable = { jt_p = jt_q } divide_temp_variable = { jt_p = 100 }
 	set_variable = { TFRKPHN_jt_t12 = jt_p } round_variable = TFRKPHN_jt_t12
@@ -124,6 +135,7 @@ TFRKPHN_jt_setup = {
 	set_temp_variable = { jt_s = jt_a }
 	clr_country_flag = TFRKPHN_jt_cons13
 	if = { limit = { has_focus_tree = TFRKPHN_sim_tree check_variable = { jt_p > 54.5 } } set_country_flag = TFRKPHN_jt_cons13 }	# 국민의힘 우위: 민주당 대신 우공
+	if = { limit = { has_focus_tree = TFRKPHN_sim_tree } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_bonus } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_r13 } }	# sim_land
 	set_temp_variable = { jt_q = 100 } subtract_from_temp_variable = { jt_q = jt_s }
 	multiply_temp_variable = { jt_p = jt_q } divide_temp_variable = { jt_p = 100 }
 	set_variable = { TFRKPHN_jt_t13 = jt_p } round_variable = TFRKPHN_jt_t13
@@ -134,6 +146,7 @@ TFRKPHN_jt_setup = {
 	clr_country_flag = TFRKPHN_jt_cons14
 	if = { limit = { has_focus_tree = TFRKPHN_sim_tree check_variable = { jt_p > 54.5 } } set_country_flag = TFRKPHN_jt_cons14 }	# 국민의힘 우위: 민주당 대신 우공
 	if = { limit = { has_focus_tree = TFRKPHN_sim_tree has_variable = TFRKPHN_l6_j14 } set_temp_variable = { jt_s = TFRKPHN_l6_j14 } add_to_temp_variable = { jt_s = 4 } }
+	if = { limit = { has_focus_tree = TFRKPHN_sim_tree } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_bonus } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_r14 } }	# sim_land
 	set_temp_variable = { jt_q = 100 } subtract_from_temp_variable = { jt_q = jt_s }
 	multiply_temp_variable = { jt_p = jt_q } divide_temp_variable = { jt_p = 100 }
 	set_variable = { TFRKPHN_jt_t14 = jt_p } round_variable = TFRKPHN_jt_t14
@@ -143,6 +156,7 @@ TFRKPHN_jt_setup = {
 	set_temp_variable = { jt_s = jt_a }
 	clr_country_flag = TFRKPHN_jt_cons15
 	if = { limit = { has_focus_tree = TFRKPHN_sim_tree check_variable = { jt_p > 54.5 } } set_country_flag = TFRKPHN_jt_cons15 }	# 국민의힘 우위: 민주당 대신 우공
+	if = { limit = { has_focus_tree = TFRKPHN_sim_tree } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_bonus } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_r15 } }	# sim_land
 	set_temp_variable = { jt_q = 100 } subtract_from_temp_variable = { jt_q = jt_s }
 	multiply_temp_variable = { jt_p = jt_q } divide_temp_variable = { jt_p = 100 }
 	set_variable = { TFRKPHN_jt_t15 = jt_p } round_variable = TFRKPHN_jt_t15
@@ -153,6 +167,7 @@ TFRKPHN_jt_setup = {
 	clr_country_flag = TFRKPHN_jt_cons16
 	if = { limit = { has_focus_tree = TFRKPHN_sim_tree check_variable = { jt_p > 54.5 } } set_country_flag = TFRKPHN_jt_cons16 }	# 국민의힘 우위: 민주당 대신 우공
 	if = { limit = { has_focus_tree = TFRKPHN_sim_tree has_variable = TFRKPHN_l6_j16 } set_temp_variable = { jt_s = TFRKPHN_l6_j16 } add_to_temp_variable = { jt_s = 4 } }
+	if = { limit = { has_focus_tree = TFRKPHN_sim_tree } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_bonus } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_r16 } }	# sim_land
 	set_temp_variable = { jt_q = 100 } subtract_from_temp_variable = { jt_q = jt_s }
 	multiply_temp_variable = { jt_p = jt_q } divide_temp_variable = { jt_p = 100 }
 	set_variable = { TFRKPHN_jt_t16 = jt_p } round_variable = TFRKPHN_jt_t16
@@ -163,6 +178,7 @@ TFRKPHN_jt_setup = {
 	clr_country_flag = TFRKPHN_jt_cons17
 	if = { limit = { has_focus_tree = TFRKPHN_sim_tree check_variable = { jt_p > 54.5 } } set_country_flag = TFRKPHN_jt_cons17 }	# 국민의힘 우위: 민주당 대신 우공
 	if = { limit = { has_focus_tree = TFRKPHN_sim_tree has_variable = TFRKPHN_l6_j17 } set_temp_variable = { jt_s = TFRKPHN_l6_j17 } add_to_temp_variable = { jt_s = 4 } }
+	if = { limit = { has_focus_tree = TFRKPHN_sim_tree } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_bonus } add_to_temp_variable = { jt_s = TFRKPHN_sim_l6_r17 } }	# sim_land
 	set_temp_variable = { jt_q = 100 } subtract_from_temp_variable = { jt_q = jt_s }
 	multiply_temp_variable = { jt_p = jt_q } divide_temp_variable = { jt_p = 100 }
 	set_variable = { TFRKPHN_jt_t17 = jt_p } round_variable = TFRKPHN_jt_t17
