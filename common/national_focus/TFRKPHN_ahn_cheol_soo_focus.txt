@@ -633,4 +633,322 @@ focus_tree = {
 	# Korea Plus 원본의 국방개혁 가지와 대아대전 가지. 국방개혁 가지는 2028 총선(f1) 뒤에 열린다 (2026-12-10 사용자 "2028총선찍으면 본편 군사중점 열리게").
 	shared_focus = KOR_yoon_army_upper
 	shared_focus = KOR_gwr_reserve_forces
+	# >>> ahn_ai (tools/ahn_ai/build.py)
+	focus = {
+		id = TFRKPHN_ahn_cheol_soo_ai01
+		icon = GFX_goal_generic_scientific_exchange
+		x = 4
+		y = 5
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_t08 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 50 add_stability = 0.01
+		}
+	}
+	focus = {
+		id = TFRKPHN_ahn_cheol_soo_ai02
+		icon = GFX_goal_generic_scientific_exchange
+		x = 3
+		y = 6
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_ai01 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_ahn_cheol_soo_ai02_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_ahn_net = 10 } TFRKPHN_ahn_sec_refresh = yes add_stability = 0.01 }
+		}
+	}
+	focus = {
+		id = TFRKPHN_ahn_cheol_soo_ai03
+		icon = GFX_goal_generic_scientific_exchange
+		x = 3
+		y = 7
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_ai02 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_ahn_cheol_soo_ai03_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_ahn_v3 = -5 } TFRKPHN_ahn_sec_refresh = yes add_stability = -0.01 add_political_power = 25 }
+		}
+	}
+	focus = {
+		id = TFRKPHN_ahn_cheol_soo_ai04
+		icon = GFX_goal_generic_scientific_exchange
+		x = 3
+		y = 8
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_ai03 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_ahn_cheol_soo_ai04_tt
+			hidden_effect = { add_political_power = 50 add_to_variable = { TFRKPHN_ahn_v3 = -3 } TFRKPHN_ahn_sec_refresh = yes }
+		}
+	}
+	focus = {
+		id = TFRKPHN_ahn_cheol_soo_ai05
+		icon = GFX_goal_generic_scientific_exchange
+		x = 3
+		y = 9
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_ai04 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_ahn_cheol_soo_ai05_tt
+			hidden_effect = { add_political_power = 100 add_stability = -0.03 add_to_variable = { TFRKPHN_ahn_v3 = 8 } TFRKPHN_ahn_sec_refresh = yes }
+		}
+	}
+	focus = {
+		id = TFRKPHN_ahn_cheol_soo_ai06
+		icon = GFX_goal_generic_scientific_exchange
+		x = 4
+		y = 6
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_ai01 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = { name = TFRKPHN_ahn_cheol_soo_ai06 bonus = 1 uses = 1 category = electronics }
+		}
+	}
+	focus = {
+		id = TFRKPHN_ahn_cheol_soo_ai07
+		icon = GFX_goal_generic_scientific_exchange
+		x = 4
+		y = 7
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_ai06 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_stability = -0.01 add_tech_bonus = { name = TFRKPHN_ahn_cheol_soo_ai07 bonus = 1 uses = 2 category = electronics }
+		}
+	}
+	focus = {
+		id = TFRKPHN_ahn_cheol_soo_ai08
+		icon = GFX_goal_generic_scientific_exchange
+		x = 4
+		y = 8
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_ai07 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_ahn_cheol_soo_ai08_tt
+			hidden_effect = { add_stability = -0.03 add_to_variable = { TFRKPHN_ahn_v2 = 10 } TFRKPHN_ahn_sec_refresh = yes add_tech_bonus = { name = TFRKPHN_ahn_cheol_soo_ai08 bonus = 1 uses = 2 category = artificial_intelligence } }
+		}
+	}
+	focus = {
+		id = TFRKPHN_ahn_cheol_soo_ai09
+		icon = GFX_goal_generic_scientific_exchange
+		x = 4
+		y = 9
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_ai08 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+	focus = {
+		id = TFRKPHN_ahn_cheol_soo_ai10
+		icon = GFX_goal_generic_scientific_exchange
+		x = 5
+		y = 6
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_ai01 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_ahn_cheol_soo_ai10_tt
+			hidden_effect = { add_political_power = 50 army_experience = 25 add_to_variable = { TFRKPHN_ahn_v1 = 5 } TFRKPHN_ahn_sec_refresh = yes }
+		}
+	}
+	focus = {
+		id = TFRKPHN_ahn_cheol_soo_ai11
+		icon = GFX_goal_generic_scientific_exchange
+		x = 5
+		y = 7
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_ai10 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_ahn_cheol_soo_ai11_tt
+			hidden_effect = { add_political_power = 75 add_stability = -0.02 add_to_variable = { TFRKPHN_ahn_v1 = 8 } TFRKPHN_ahn_sec_refresh = yes }
+		}
+	}
+	focus = {
+		id = TFRKPHN_ahn_cheol_soo_ai12
+		icon = GFX_goal_generic_scientific_exchange
+		x = 5
+		y = 8
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_ai11 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_war_support = 0.05 add_tech_bonus = { name = TFRKPHN_ahn_cheol_soo_ai12 bonus = 1 uses = 1 category = nuclear }
+		}
+	}
+	focus = {
+		id = TFRKPHN_ahn_cheol_soo_ai13
+		icon = GFX_goal_generic_scientific_exchange
+		x = 5
+		y = 9
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_ai12 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_ahn_cheol_soo_ai13_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_ahn_v1 = -10 } add_to_variable = { TFRKPHN_ahn_v3 = -5 } TFRKPHN_ahn_sec_refresh = yes }
+		}
+	}
+	focus = {
+		id = TFRKPHN_ahn_cheol_soo_ai14
+		icon = GFX_goal_generic_scientific_exchange
+		x = 4
+		y = 10
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_ai05 }
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_ai09 }
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_ai13 }
+		available = { has_country_flag = TFRKPHN_ahn_babel_done }	# 바벨탑 5단계 (사용자 원안)
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			set_country_flag = TFRKPHN_ahn_ego add_tech_bonus = { name = TFRKPHN_ahn_cheol_soo_ai14 bonus = 2 uses = 1 category = artificial_intelligence }
+		}
+	}
+	focus = {
+		id = TFRKPHN_ahn_cheol_soo_ai15
+		icon = GFX_goal_generic_scientific_exchange
+		x = 4
+		y = 11
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_ai14 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_research_slot = 1 add_political_power = 100
+		}
+	}
+	focus = {
+		id = TFRKPHN_ahn_cheol_soo_ai16
+		icon = GFX_goal_generic_scientific_exchange
+		x = 4
+		y = 12
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_ai15 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_ahn_cheol_soo_ai16_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_ahn_v1 = -10 } add_to_variable = { TFRKPHN_ahn_v2 = -10 } add_to_variable = { TFRKPHN_ahn_v3 = -10 } TFRKPHN_ahn_sec_refresh = yes }
+		}
+	}
+	focus = {
+		id = TFRKPHN_ahn_cheol_soo_ai17
+		icon = GFX_goal_generic_scientific_exchange
+		x = 3
+		y = 13
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_ai16 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			random_owned_controlled_state = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } random_owned_controlled_state = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = TFRKPHN_ahn_cheol_soo_ai18
+		icon = GFX_goal_generic_scientific_exchange
+		x = 3
+		y = 14
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_ai17 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_stability = 0.05 add_political_power = -50
+		}
+	}
+	focus = {
+		id = TFRKPHN_ahn_cheol_soo_ai19
+		icon = GFX_goal_generic_scientific_exchange
+		x = 4
+		y = 13
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_ai16 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_ahn_cheol_soo_ai19_tt
+			hidden_effect = { add_tech_bonus = { name = TFRKPHN_ahn_cheol_soo_ai19 bonus = 1 uses = 3 category = artificial_intelligence } add_to_variable = { TFRKPHN_ahn_v2 = 5 } TFRKPHN_ahn_sec_refresh = yes }
+		}
+	}
+	focus = {
+		id = TFRKPHN_ahn_cheol_soo_ai20
+		icon = GFX_goal_generic_scientific_exchange
+		x = 4
+		y = 14
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_ai19 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 100 add_stability = -0.02
+		}
+	}
+	focus = {
+		id = TFRKPHN_ahn_cheol_soo_ai21
+		icon = GFX_goal_generic_scientific_exchange
+		x = 5
+		y = 13
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_ai16 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = { name = TFRKPHN_ahn_cheol_soo_ai21 bonus = 1 uses = 2 category = land_doctrine } army_experience = 25
+		}
+	}
+	focus = {
+		id = TFRKPHN_ahn_cheol_soo_ai22
+		icon = GFX_goal_generic_scientific_exchange
+		x = 5
+		y = 14
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_ai21 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_ahn_cheol_soo_ai22_tt
+			hidden_effect = { army_experience = 50 add_war_support = 0.05 add_to_variable = { TFRKPHN_ahn_v1 = -5 } TFRKPHN_ahn_sec_refresh = yes }
+		}
+	}
+	focus = {
+		id = TFRKPHN_ahn_cheol_soo_ai23
+		icon = GFX_goal_generic_scientific_exchange
+		x = 4
+		y = 15
+		cost = 5
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_ai18 }
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_ai20 }
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_ai22 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_ahn_cheol_soo_ai23_tt
+			hidden_effect = { set_country_flag = TFRKPHN_ahn_singularity country_event = { id = tfrkphn.7912 days = 15 } }
+		}
+	}
+	# <<< ahn_ai
 }
