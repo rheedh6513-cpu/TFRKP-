@@ -312,14 +312,8 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_sim_p0 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			if = { limit = { NOT = { has_country_flag = TFRKPHN_sim_lb_passed } }
-				custom_effect_tooltip = TFRKPHN_sim_p1_before_tt
-				hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 5 } clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 } clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 } if = { limit = { has_variable = TFRKPHN_sim_ahn } clamp_variable = { var = TFRKPHN_sim_ahn min = 0 max = 100 } } TFRKPHN_sim_seats_calc = yes }
-			}
-			else = {
-				custom_effect_tooltip = TFRKPHN_sim_p1_after_tt
-				hidden_effect = { add_stability = 0.02 add_political_power = 25 }
-			}
+			custom_effect_tooltip = TFRKPHN_sim_p1_new_tt
+			hidden_effect = { country_event = { id = tfrkphn.6411 } }
 		}
 	}
 	focus = {

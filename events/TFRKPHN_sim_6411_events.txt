@@ -1,0 +1,25 @@
+# [안내] 심상정 루트 노동존중사회 사건. tools/sim_labor/events.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.6411
+	title = tfrkphn.6411.t
+	desc = tfrkphn.6411.d
+	picture = GFX_TFRKPHN_ph_7034	# 임시: 심상정 대통령 사진을 빌림
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.6411.a
+		add_political_power = 25
+	}
+}
+country_event = {
+	id = tfrkphn.7911
+	title = tfrkphn.7911.t
+	desc = tfrkphn.7911.d
+	picture = GFX_TFRKPHN_ph_7911
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7911.a
+	}
+}

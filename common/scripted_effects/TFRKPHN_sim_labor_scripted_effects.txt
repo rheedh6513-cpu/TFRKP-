@@ -21,7 +21,7 @@ TFRKPHN_sim_lb_step = {
 	clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 }
 	clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 }
 	TFRKPHN_sim_seats_calc = yes
-	if = { limit = { check_variable = { TFRKPHN_sim_lb_n > 5.5 } }
+	if = { limit = { check_variable = { TFRKPHN_sim_lb_n > 8.5 } }
 		custom_effect_tooltip = TFRKPHN_sim_rock_up_tt
 		TFRKPHN_sim_rf_pace = yes
 		set_country_flag = TFRKPHN_sim_lb_passed
