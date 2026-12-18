@@ -1694,41 +1694,12 @@ focus_tree = {
 		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			custom_effect_tooltip = TFRKPHN_cb_p1_tt	# cho_buff
-			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_pp = 0.02 } add_to_variable = { TFRKPHN_cb_stab = 0.01 } force_update_dynamic_modifier = yes } }
-			add_political_power = 60
-			add_stability = 0.02
-		}
-	}
-	focus = {	# cho_pol 대통령 직통 민원
-		id = TFRKPHN_cho_p2
-		icon = GFX_focus_TFRKPHN_cho_fp2
-		x = 4
-		y = 8
-		cost = 3.75	# x0.75 (원래 5)
-		prerequisite = { focus = TFRKPHN_cho_p1 }
-		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
-		ai_will_do = { factor = 1 }
-		completion_reward = {
-			custom_effect_tooltip = TFRKPHN_cb_p2_tt	# cho_buff
-			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_stab = 0.02 } force_update_dynamic_modifier = yes } }
-			add_stability = 0.03
-		}
-	}
-	focus = {	# cho_pol 공직 기강 감찰
-		id = TFRKPHN_cho_p3
-		icon = GFX_focus_TFRKPHN_cho_fp3
-		x = 4
-		y = 9
-		cost = 3.75	# x0.75 (원래 5)
-		prerequisite = { focus = TFRKPHN_cho_p2 }
-		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
-		ai_will_do = { factor = 1 }
-		completion_reward = {
-			custom_effect_tooltip = TFRKPHN_cb_p3_tt	# cho_buff
-			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_pp = 0.02 } add_to_variable = { TFRKPHN_cb_ic = 0.02 } force_update_dynamic_modifier = yes } }
-			add_political_power = 80
-			add_stability = -0.01
+			custom_effect_tooltip = TFRKPHN_cb_p1_tt	# cho_buff (p2·p3 합침, 2026-12-18)
+			custom_effect_tooltip = TFRKPHN_cb_p2_tt
+			custom_effect_tooltip = TFRKPHN_cb_p3_tt
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_pp = 0.04 } add_to_variable = { TFRKPHN_cb_stab = 0.03 } add_to_variable = { TFRKPHN_cb_ic = 0.02 } force_update_dynamic_modifier = yes } }
+			add_political_power = 140
+			add_stability = 0.04
 		}
 	}
 	focus = {	# cho_pol 과학기술 비상회의
@@ -1742,43 +1713,16 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			country_event = { id = tfrkphn.7866 days = 3 }	# 되살린 칸의 사건 (tools/restore_ev)
-			custom_effect_tooltip = TFRKPHN_cb_p4_tt	# cho_buff
-			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_res = 0.04 } force_update_dynamic_modifier = yes } }
+			custom_effect_tooltip = TFRKPHN_cb_p4_tt	# cho_buff (p5·p6 합침, 2026-12-18)
+			custom_effect_tooltip = TFRKPHN_cb_p5_tt
+			custom_effect_tooltip = TFRKPHN_cb_p6_tt
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_res = 0.07 } add_to_variable = { TFRKPHN_cb_atk = 0.06 } add_to_variable = { TFRKPHN_cb_def = 0.03 } force_update_dynamic_modifier = yes } }
 			add_tech_bonus = { name = TFRKPHN_cho_p4 bonus = 1 uses = 1 category = electronics }
-		}
-	}
-	focus = {	# cho_pol 국방과학연구소 증원
-		id = TFRKPHN_cho_p5
-		icon = GFX_focus_TFRKPHN_cho_fp5
-		x = 6
-		y = 8
-		cost = 3.75	# x0.75 (원래 5)
-		prerequisite = { focus = TFRKPHN_cho_p4 }
-		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
-		ai_will_do = { factor = 1 }
-		completion_reward = {
-			custom_effect_tooltip = TFRKPHN_cb_p5_tt	# cho_buff
-			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_res = 0.03 } add_to_variable = { TFRKPHN_cb_atk = 0.03 } force_update_dynamic_modifier = yes } }
 			add_tech_bonus = { name = TFRKPHN_cho_p5 bonus = 1 uses = 1 category = infantry_weapons }
-		}
-	}
-	focus = {	# cho_pol 사단 전투력 점검
-		id = TFRKPHN_cho_p6
-		icon = GFX_focus_TFRKPHN_cho_fp6
-		x = 6
-		y = 9
-		cost = 3.75	# x0.75 (원래 5)
-		prerequisite = { focus = TFRKPHN_cho_p5 }
-		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
-		ai_will_do = { factor = 1 }
-		completion_reward = {
-			custom_effect_tooltip = TFRKPHN_cb_p6_tt	# cho_buff
-			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_atk = 0.03 } add_to_variable = { TFRKPHN_cb_def = 0.03 } force_update_dynamic_modifier = yes } }
 			add_tech_bonus = { name = TFRKPHN_cho_p6 bonus = 1 uses = 1 category = land_doctrine }
 			army_experience = 25
 		}
 	}
-	# cho_war: 우공만의 전쟁 중점 (tools/cho_war.py)
 	focus = {
 		id = TFRKPHN_cho_w0
 		icon = GFX_focus_TFRKPHN_cho_fw0
@@ -1791,17 +1735,6 @@ focus_tree = {
 		completion_reward = { add_war_support = 0.10 custom_effect_tooltip = TFRKPHN_cw_cr10_tt hidden_effect = { set_temp_variable = { cr_add = 10 } TFRKPHN_cr_add = yes } country_event = { id = tfrkphn.7517 days = 1 } }
 	}
 	focus = {
-		id = TFRKPHN_cho_w1
-		icon = GFX_focus_TFRKPHN_cho_fw1
-		x = 31
-		y = 12
-		cost = 3.75	# x0.75 (원래 5)
-		prerequisite = { focus = TFRKPHN_cho_w0 }
-		available = { has_completed_focus = TFRKPHN_cho_19 NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed }  }
-		ai_will_do = { factor = 3 }
-		completion_reward = { division_template = { name = "Taegeukgi Uiyongdae" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } } support = { engineer = { x = 0 y = 0 } } } 1041 = { create_unit = { division = "division_template = \"Taegeukgi Uiyongdae\" start_experience_factor = 0.2 start_equipment_factor = 0.8" owner = KOR count = 3 } } custom_effect_tooltip = TFRKPHN_cw_cr-5_tt hidden_effect = { set_temp_variable = { cr_add = -5 } TFRKPHN_cr_add = yes } }
-	}
-	focus = {
 		id = TFRKPHN_cho_w2
 		icon = GFX_focus_TFRKPHN_cho_fw2
 		x = 35
@@ -1810,7 +1743,8 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_cho_w0 }
 		available = { has_completed_focus = TFRKPHN_cho_19 NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed }  }
 		ai_will_do = { factor = 3 }
-		completion_reward = { add_war_support = 0.05 custom_effect_tooltip = TFRKPHN_cw_cr10_tt hidden_effect = { set_temp_variable = { cr_add = 10 } TFRKPHN_cr_add = yes } hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_kp_init NOT = { has_country_flag = TFRKPHN_kp_closed } } add_to_variable = { TFRKPHN_kp_real = 3 } TFRKPHN_kp_refresh = yes } } country_event = { id = tfrkphn.7518 days = 1 } }
+		completion_reward = { division_template = { name = "Taegeukgi Uiyongdae" regiments = { infantry = { x = 0 y = 0 } infantry = { x = 0 y = 1 } infantry = { x = 0 y = 2 } infantry = { x = 1 y = 0 } infantry = { x = 1 y = 1 } infantry = { x = 1 y = 2 } } support = { engineer = { x = 0 y = 0 } } } 1041 = { create_unit = { division = "division_template = \"Taegeukgi Uiyongdae\" start_experience_factor = 0.2 start_equipment_factor = 0.8" owner = KOR count = 3 } } custom_effect_tooltip = TFRKPHN_cw_cr-5_tt hidden_effect = { set_temp_variable = { cr_add = -5 } TFRKPHN_cr_add = yes }	# w1 태극기 의용대 합침 (2026-12-18)
+			 add_war_support = 0.05 custom_effect_tooltip = TFRKPHN_cw_cr10_tt hidden_effect = { set_temp_variable = { cr_add = 10 } TFRKPHN_cr_add = yes } hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_kp_init NOT = { has_country_flag = TFRKPHN_kp_closed } } add_to_variable = { TFRKPHN_kp_real = 3 } TFRKPHN_kp_refresh = yes } } country_event = { id = tfrkphn.7518 days = 1 } }
 	}
 	focus = {
 		id = TFRKPHN_cho_w3
@@ -1829,7 +1763,7 @@ focus_tree = {
 		x = 33
 		y = 14
 		cost = 3.75	# x0.75 (원래 5)
-		prerequisite = { focus = TFRKPHN_cho_w1 focus = TFRKPHN_cho_w2 focus = TFRKPHN_cho_w3 }	# w4·w5 지움 (2026-12-18)
+		prerequisite = { focus = TFRKPHN_cho_w2 focus = TFRKPHN_cho_w3 }	# w1·w4·w5 지움 (2026-12-18)
 		mutually_exclusive = { focus = TFRKPHN_cho_w7 }
 		available = { has_completed_focus = TFRKPHN_cho_19 NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 3 }
@@ -1841,7 +1775,7 @@ focus_tree = {
 		x = 37
 		y = 14
 		cost = 3.75	# x0.75 (원래 5)
-		prerequisite = { focus = TFRKPHN_cho_w1 focus = TFRKPHN_cho_w2 focus = TFRKPHN_cho_w3 }	# w4·w5 지움 (2026-12-18)
+		prerequisite = { focus = TFRKPHN_cho_w2 focus = TFRKPHN_cho_w3 }	# w1·w4·w5 지움 (2026-12-18)
 		mutually_exclusive = { focus = TFRKPHN_cho_w6 }
 		available = { has_completed_focus = TFRKPHN_cho_19 NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } has_country_flag = TFRKPHN_kmu_pres }
 		ai_will_do = { factor = 3 }

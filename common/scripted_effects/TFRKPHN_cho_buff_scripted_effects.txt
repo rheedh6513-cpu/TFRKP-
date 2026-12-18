@@ -101,12 +101,8 @@ TFRKPHN_cb_start = {
 		if = { limit = { has_completed_focus = TFRKPHN_cho_r6 } add_to_variable = { TFRKPHN_cb_ic = 0.02 } }
 		if = { limit = { has_completed_focus = TFRKPHN_cho_r7 } add_to_variable = { TFRKPHN_cb_mp = 0.02 } }
 		if = { limit = { has_completed_focus = TFRKPHN_cho_r8 } add_to_variable = { TFRKPHN_cb_stab = 0.02 } add_to_variable = { TFRKPHN_cb_pp = 0.02 } }
-		if = { limit = { has_completed_focus = TFRKPHN_cho_p1 } add_to_variable = { TFRKPHN_cb_pp = 0.02 } add_to_variable = { TFRKPHN_cb_stab = 0.01 } }
-		if = { limit = { has_completed_focus = TFRKPHN_cho_p2 } add_to_variable = { TFRKPHN_cb_stab = 0.02 } }
-		if = { limit = { has_completed_focus = TFRKPHN_cho_p3 } add_to_variable = { TFRKPHN_cb_pp = 0.02 } add_to_variable = { TFRKPHN_cb_ic = 0.02 } }
-		if = { limit = { has_completed_focus = TFRKPHN_cho_p4 } add_to_variable = { TFRKPHN_cb_res = 0.04 } }
-		if = { limit = { has_completed_focus = TFRKPHN_cho_p5 } add_to_variable = { TFRKPHN_cb_res = 0.03 } add_to_variable = { TFRKPHN_cb_atk = 0.03 } }
-		if = { limit = { has_completed_focus = TFRKPHN_cho_p6 } add_to_variable = { TFRKPHN_cb_atk = 0.03 } add_to_variable = { TFRKPHN_cb_def = 0.03 } }
+		if = { limit = { has_completed_focus = TFRKPHN_cho_p1 } add_to_variable = { TFRKPHN_cb_pp = 0.04 } add_to_variable = { TFRKPHN_cb_stab = 0.03 } add_to_variable = { TFRKPHN_cb_ic = 0.02 } }
+		if = { limit = { has_completed_focus = TFRKPHN_cho_p4 } add_to_variable = { TFRKPHN_cb_res = 0.07 } add_to_variable = { TFRKPHN_cb_atk = 0.06 } add_to_variable = { TFRKPHN_cb_def = 0.03 } }
 		add_dynamic_modifier = { modifier = TFRKPHN_cb_mod }
 		force_update_dynamic_modifier = yes
 	}
