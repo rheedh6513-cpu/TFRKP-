@@ -40,14 +40,26 @@ EV = {
   '범진보 명부는 진보 정당 역사에서 가장 많은 표를 모았습니다. 그러나 국민의당은 명부가 발표된 날 연합을 떠났고, 민주당은 진보 표를 빼앗겼다며 개혁 법안 협상을 멈췄습니다. 정의당과 함께 명부를 낸 당들의 의석을 다 더해도 과반에는 한참 모자랐습니다.\n\n'
   '여섯 당은 총선 다음 달 공동 원내 모임을 만들었지만 오래가지 못했습니다. 첫 안건부터 갈렸습니다. 기본소득당은 기본소득을, 진보당은 노동 법안을 맨 앞에 두자고 했습니다. 정의당 의원총회는 세 번 열렸고 세 번 모두 결론 없이 끝났습니다. 가을이 오기 전에 공동 모임의 간판이 내려갔습니다. 각 당은 자기 깃발을 다시 따로 들었습니다.\n\n'
   '민주당이 원내 1당으로 국회를 이끌었습니다. 개혁 법안 몇 개는 민주당 안으로 바뀌어 통과되었습니다. 이름도 조문도 처음과 달랐습니다.\n\n'
-  '심상정 대통령은 남은 임기를 거부권 없이 보냈습니다. 퇴임하는 날 그는 집무실 책상의 시지프스 그림엽서를 챙겨 나왔습니다. 바위는 비탈 중간에 멈춰 있었습니다. 굴러떨어지지는 않았습니다. 다음에 밀 사람들이 어느 깃발 아래 모일지는 아무도 정하지 못했습니다.'),
+  '심상정 대통령은 남은 임기를 거부권 없이 보냈습니다. 이듬해 대선에서는 민주당 정청래 후보가 이겼습니다. 퇴임하는 날 심상정은 집무실 책상의 시지프스 그림엽서를 챙겨 나왔습니다. 바위는 비탈 중간에 멈춰 있었습니다. 굴러떨어지지는 않았습니다. 다음에 밀 사람들이 어느 깃발 아래 모일지는 아무도 정하지 못했습니다.'),
  7653: ('다음 국회', 'GFX_TFRKPHN_ph_7105', -0.03, '다음 국회를 기다립니다.',
   '2028년 총선이 끝나고 두 달이 지났습니다. 개헌안은 국회 본회의에 오르지 못했습니다. 민주당 원내대표는 축하 전화에서 했던 말을 지켰습니다. 개헌은 다음 국회에서 다시 이야기하자는 말이었습니다.\n\n'
   '정의당은 단독 명부로 창당 이래 손꼽히는 의석을 얻었습니다. 국민의당과의 연합도 깨지지 않았습니다. 그러나 세 당을 다 더해도 과반에는 조금 모자랐습니다. 그 조금이 4년이었습니다.\n\n'
   '정의당은 그 4년 동안 다른 당이 되어 갔습니다. 상임위원장 자리 둘을 맡았고, 예산 협상에서 지역구 사업을 챙기는 의원이 늘었습니다. 당 대변인은 이제 거리 집회보다 국회 정론관에 더 자주 섰습니다. 당원 게시판에는 우리도 기성 정당이 되었다는 글과, 그래서 법이 바뀌고 있다는 글이 번갈아 올라왔습니다. 두 글 모두 틀리지 않았습니다.\n\n'
   '심상정 대통령은 남은 임기 동안 개혁 법안 몇 개를 민주당과 함께 통과시켰습니다. 선거제도는 절반만 바뀌었습니다. 다음 총선은 지난번보다 조금 덜 거대 양당의 선거가 될 것이었습니다.\n\n'
-  '퇴임하는 날 그는 집무실 책상에 시지프스 그림엽서를 두고 나왔습니다. 엽서 뒷면에는 아무것도 적지 않았습니다. 다음 사람이 적을 자리였습니다.'),
+  '이듬해 대선에서는 민주당 정청래 후보가 이겼습니다. 퇴임하는 날 심상정은 집무실 책상에 시지프스 그림엽서를 두고 나왔습니다. 엽서 뒷면에는 아무것도 적지 않았습니다. 다음 사람이 적을 자리였습니다.'),
 }
+ 
+# 결말 뒤 지도자 (2026-12-18 사용자 "그래"): 성공 둘은 장혜영 총리(본편 인물 KOR_jang_hye_young_char), 실패 둘은 정청래 대통령 (안철수 원점과 같은 방식).
+JHY = ('\t\tif = { limit = { has_idea = TFRKPHN_sim_jang_hye_young_HM } remove_ideas = TFRKPHN_sim_jang_hye_young_HM }\n'
+       '\t\tset_politics = { ruling_party = social_democrat elections_allowed = yes }\n'
+       '\t\tif = { limit = { NOT = { has_character = KOR_jang_hye_young_char } } recruit_character = KOR_jang_hye_young_char }\n'
+       '\t\tKOR_jang_hye_young_char = { add_country_leader_role = { country_leader = { desc = TFRKPHN_sim_jhy_pm_desc traits = { } ideology = dreaming_realism } promote_leader = yes } }\n')
+JCR = ('\t\tTFRKPHN_clear_all_ministers = yes\n'
+       '\t\tset_politics = { ruling_party = social_liberal elections_allowed = yes election_frequency = 60 }\n'
+       '\t\tif = { limit = { NOT = { has_character = KOR_jeong_chung_rae_char } } recruit_character = KOR_jeong_chung_rae_char }\n'
+       '\t\tKOR_jeong_chung_rae_char = { add_country_leader_role = { country_leader = { desc = KOR_jeong_chung_rae_char_desc traits = { } ideology = korean_social_liberal } promote_leader = yes } }\n')
+EXTRA = {7650: JHY, 7651: JHY, 7652: JCR, 7653: JCR}
+JHY_DESC = '장혜영은 대한민국 첫 의원내각제 정부의 국무총리입니다. 다큐멘터리 감독으로 일하다 심상정의 영입으로 정의당에 들어왔고, 심상정 정부에서 정부수반을 맡았습니다. 2028년 9월 개헌 국민투표가 끝난 뒤 국회가 그를 첫 총리로 뽑았습니다. 이제 대통령은 의전을 맡고, 나라 살림은 국회의 과반이 고른 총리가 꾸립니다.'
 
 def build():
     wr('common/scripted_effects/TFRKPHN_sim_end_scripted_effects.txt', EFF)
@@ -55,9 +67,10 @@ def build():
     L = ['l_korean:', ' # [안내] tools/sim_end/build.py 가 만든다. Claude가 쓴 결말 글 (합니다체).']
     for eid, (t, pic, st, opt, d) in EV.items():
         ev += (f'country_event = {{\n\tid = tfrkphn.{eid}\n\ttitle = tfrkphn.{eid}.t\n\tdesc = tfrkphn.{eid}.d\n\tpicture = {pic}\n\tis_triggered_only = yes\n\tfire_only_once = yes\n'
-               f'\toption = {{\n\t\tname = tfrkphn.{eid}.a\n\t\tadd_stability = {st}\n\t\tset_country_flag = TFRKPHN_sim_end_{eid}\n\t\tset_global_flag = TFRKPHN_sim_ended\n\t}}\n}}\n')
+               f'\toption = {{\n\t\tname = tfrkphn.{eid}.a\n\t\tadd_stability = {st}\n\t\tset_country_flag = TFRKPHN_sim_end_{eid}\n\t\tset_global_flag = TFRKPHN_sim_ended\n' + EXTRA.get(eid, '') + '\t}\n}\n')
         L += [f' tfrkphn.{eid}.t:0 "{esc(t)}"', f' tfrkphn.{eid}.d:0 "{esc(d)}"', f' tfrkphn.{eid}.a:0 "{esc(opt)}"']
         assert len(d) >= 450, (eid, len(d))
+    L += [f' TFRKPHN_sim_jhy_pm_desc:0 "{esc(JHY_DESC)}"']
     wr('events/TFRKPHN_sim_end_events.txt', ev)
     wr('localisation/korean/TFRKPHN_sim_end_l_korean.yml', '\n'.join(L) + '\n', bom=True)
     # 7643 두 선택지의 TFRKPHN_sim_end_go 호출은 2026-12-09 events/TFRKPHN_sim_le26_events.txt 와 tools/sim_le26/build.py 에 직접 넣었다.

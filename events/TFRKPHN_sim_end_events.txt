@@ -12,6 +12,10 @@ country_event = {
 		add_stability = 0.1
 		set_country_flag = TFRKPHN_sim_end_7650
 		set_global_flag = TFRKPHN_sim_ended
+		if = { limit = { has_idea = TFRKPHN_sim_jang_hye_young_HM } remove_ideas = TFRKPHN_sim_jang_hye_young_HM }
+		set_politics = { ruling_party = social_democrat elections_allowed = yes }
+		if = { limit = { NOT = { has_character = KOR_jang_hye_young_char } } recruit_character = KOR_jang_hye_young_char }
+		KOR_jang_hye_young_char = { add_country_leader_role = { country_leader = { desc = TFRKPHN_sim_jhy_pm_desc traits = { } ideology = dreaming_realism } promote_leader = yes } }
 	}
 }
 country_event = {
@@ -26,6 +30,10 @@ country_event = {
 		add_stability = 0.08
 		set_country_flag = TFRKPHN_sim_end_7651
 		set_global_flag = TFRKPHN_sim_ended
+		if = { limit = { has_idea = TFRKPHN_sim_jang_hye_young_HM } remove_ideas = TFRKPHN_sim_jang_hye_young_HM }
+		set_politics = { ruling_party = social_democrat elections_allowed = yes }
+		if = { limit = { NOT = { has_character = KOR_jang_hye_young_char } } recruit_character = KOR_jang_hye_young_char }
+		KOR_jang_hye_young_char = { add_country_leader_role = { country_leader = { desc = TFRKPHN_sim_jhy_pm_desc traits = { } ideology = dreaming_realism } promote_leader = yes } }
 	}
 }
 country_event = {
@@ -40,6 +48,10 @@ country_event = {
 		add_stability = -0.05
 		set_country_flag = TFRKPHN_sim_end_7652
 		set_global_flag = TFRKPHN_sim_ended
+		TFRKPHN_clear_all_ministers = yes
+		set_politics = { ruling_party = social_liberal elections_allowed = yes election_frequency = 60 }
+		if = { limit = { NOT = { has_character = KOR_jeong_chung_rae_char } } recruit_character = KOR_jeong_chung_rae_char }
+		KOR_jeong_chung_rae_char = { add_country_leader_role = { country_leader = { desc = KOR_jeong_chung_rae_char_desc traits = { } ideology = korean_social_liberal } promote_leader = yes } }
 	}
 }
 country_event = {
@@ -54,5 +66,9 @@ country_event = {
 		add_stability = -0.03
 		set_country_flag = TFRKPHN_sim_end_7653
 		set_global_flag = TFRKPHN_sim_ended
+		TFRKPHN_clear_all_ministers = yes
+		set_politics = { ruling_party = social_liberal elections_allowed = yes election_frequency = 60 }
+		if = { limit = { NOT = { has_character = KOR_jeong_chung_rae_char } } recruit_character = KOR_jeong_chung_rae_char }
+		KOR_jeong_chung_rae_char = { add_country_leader_role = { country_leader = { desc = KOR_jeong_chung_rae_char_desc traits = { } ideology = korean_social_liberal } promote_leader = yes } }
 	}
 }
