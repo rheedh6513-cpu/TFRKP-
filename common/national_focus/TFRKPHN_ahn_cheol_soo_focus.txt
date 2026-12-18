@@ -144,6 +144,7 @@ focus_tree = {
 
 	focus = {	# ahn_y1
 		id = TFRKPHN_ahn_cheol_soo_y1a	# ahn_y1 연합 계통 첫 칸
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_political_pressure	# ahn_y1
 		x = 0	# ahn_y1
 		y = 1	# ahn_y1
@@ -159,6 +160,7 @@ focus_tree = {
 	}	# ahn_y1
 	focus = {	# ahn_y1
 		id = TFRKPHN_ahn_cheol_soo_y1b	# ahn_y1 통합 계통 첫 칸
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_political_pressure	# ahn_y1
 		x = 8	# ahn_y1
 		y = 1	# ahn_y1
@@ -174,6 +176,7 @@ focus_tree = {
 	}	# ahn_y1
 	focus = {	# ahn_y2
 		id = TFRKPHN_ahn_cheol_soo_c2	# ahn_y2
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_political_pressure	# ahn_y2
 		x = 0	# ahn_y2
 		y = 2	# ahn_y2
@@ -188,6 +191,7 @@ focus_tree = {
 	}	# ahn_y2
 	focus = {	# ahn_y2
 		id = TFRKPHN_ahn_cheol_soo_c3	# ahn_y2
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_political_reform	# ahn_y2
 		x = 0	# ahn_y2
 		y = 3	# ahn_y2
@@ -201,6 +205,7 @@ focus_tree = {
 	}	# ahn_y2
 	focus = {	# ahn_y2
 		id = TFRKPHN_ahn_cheol_soo_c4	# ahn_y2
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_handshake	# ahn_y2
 		x = 0	# ahn_y2
 		y = 4	# ahn_y2
@@ -215,6 +220,7 @@ focus_tree = {
 	}	# ahn_y2
 	focus = {	# ahn_y2
 		id = TFRKPHN_ahn_cheol_soo_u2	# ahn_y2
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_political_pressure	# ahn_y2
 		x = 8	# ahn_y2
 		y = 2	# ahn_y2
@@ -229,6 +235,7 @@ focus_tree = {
 	}	# ahn_y2
 	focus = {	# ahn_y2
 		id = TFRKPHN_ahn_cheol_soo_u3	# ahn_y2
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_production	# ahn_y2
 		x = 8	# ahn_y2
 		y = 3	# ahn_y2
@@ -243,6 +250,7 @@ focus_tree = {
 	}	# ahn_y2
 	focus = {	# ahn_y2
 		id = TFRKPHN_ahn_cheol_soo_u4	# ahn_y2
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_scales	# ahn_y2
 		x = 8	# ahn_y2
 		y = 4	# ahn_y2
@@ -257,6 +265,7 @@ focus_tree = {
 	}	# ahn_y2
 	focus = {	# ahn_y2
 		id = TFRKPHN_ahn_cheol_soo_e1	# ahn_y2
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_scientific_exchange	# ahn_y2
 		x = 2	# ahn_y2
 		y = 5	# ahn_y2
@@ -272,6 +281,7 @@ focus_tree = {
 	}	# ahn_y2
 	focus = {	# ahn_y2
 		id = TFRKPHN_ahn_cheol_soo_e2	# ahn_y2
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_major_alliance	# ahn_y2
 		x = 6	# ahn_y2
 		y = 5	# ahn_y2
@@ -287,15 +297,10 @@ focus_tree = {
 	focus = {	# ahn_y2
 		id = TFRKPHN_ahn_cheol_soo_f1	# ahn_y2
 		icon = GFX_goal_generic_national_unity	# ahn_y2
-		x = 9	# ahn_y2
-		y = 7	# ahn_y2
+		x = 4	# ahn_y2
+		y = 16	# ahn_y2
 		cost = 5	# ahn_y2
-		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_c4 focus = TFRKPHN_ahn_cheol_soo_u4 }	# ahn_pol
-		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_q8 focus = TFRKPHN_ahn_cheol_soo_q9 focus = TFRKPHN_ahn_cheol_soo_q10 }	# ahn_pol
-		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_e2 }	# ahn_pol
-		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_p10 }	# ahn_pol
-		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_q3 }	# ahn_pol
-		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_q7 }	# ahn_pol
+		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_ai23 }	# 특이점 뒤 (2026-12-18)
 		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_ahn_yr4_tt check_variable = { TFRKPHN_ahn_year > 3.5 } } }	# ahn_y2
 		ai_will_do = { factor = 1 }	# ahn_y2
 		completion_reward = {	# ahn_y2
@@ -306,8 +311,8 @@ focus_tree = {
 	focus = {	# ahn_y2
 		id = TFRKPHN_ahn_cheol_soo_f2	# ahn_y2
 		icon = GFX_goal_support_democracy	# ahn_y2
-		x = 9	# ahn_y2
-		y = 8	# ahn_y2
+		x = 4	# ahn_y2
+		y = 17	# ahn_y2
 		cost = 5	# ahn_y2
 		prerequisite = { focus = TFRKPHN_ahn_cheol_soo_f1 }	# ahn_y2
 		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_ahn_f2_when_tt OR = { check_variable = { TFRKPHN_ahn_year > 4.5 } date > 2028.12.1 } } }	# ahn_y2 (2026-12-10 21시 49분 "2028총선찍어도 패치노트 최종판을 못찍음": 취임 4년 또는 2028년 12월)
@@ -318,6 +323,7 @@ focus_tree = {
 	}	# ahn_y2
 	focus = {	# ahn_pol
 		id = TFRKPHN_ahn_cheol_soo_p0	# ahn_pol
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_political_reform	# ahn_pol
 		x = 12	# ahn_pol
 		y = 1	# ahn_pol
@@ -332,6 +338,7 @@ focus_tree = {
 	}	# ahn_pol
 	focus = {	# ahn_pol
 		id = TFRKPHN_ahn_cheol_soo_p1	# ahn_pol
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_production	# ahn_pol
 		x = 10	# ahn_pol
 		y = 2	# ahn_pol
@@ -346,6 +353,7 @@ focus_tree = {
 	}	# ahn_pol
 	focus = {	# ahn_pol
 		id = TFRKPHN_ahn_cheol_soo_p2	# ahn_pol
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_scales	# ahn_pol
 		x = 10	# ahn_pol
 		y = 3	# ahn_pol
@@ -361,6 +369,7 @@ focus_tree = {
 	}	# ahn_pol
 	focus = {	# ahn_pol
 		id = TFRKPHN_ahn_cheol_soo_p3	# ahn_pol
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_construct_civ_factory	# ahn_pol
 		x = 10	# ahn_pol
 		y = 4	# ahn_pol
@@ -378,6 +387,7 @@ focus_tree = {
 	}	# ahn_pol
 	focus = {	# ahn_pol
 		id = TFRKPHN_ahn_cheol_soo_p4	# ahn_pol
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_consumer_goods	# ahn_pol
 		x = 12	# ahn_pol
 		y = 2	# ahn_pol
@@ -390,6 +400,7 @@ focus_tree = {
 	}	# ahn_pol
 	focus = {	# ahn_pol
 		id = TFRKPHN_ahn_cheol_soo_p5	# ahn_pol
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_national_unity	# ahn_pol
 		x = 12	# ahn_pol
 		y = 3	# ahn_pol
@@ -404,6 +415,7 @@ focus_tree = {
 	}	# ahn_pol
 	focus = {	# ahn_pol
 		id = TFRKPHN_ahn_cheol_soo_p6	# ahn_pol
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_propaganda	# ahn_pol
 		x = 12	# ahn_pol
 		y = 4	# ahn_pol
@@ -419,6 +431,7 @@ focus_tree = {
 	}	# ahn_pol
 	focus = {	# ahn_pol
 		id = TFRKPHN_ahn_cheol_soo_p7	# ahn_pol
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_army_doctrines	# ahn_pol
 		x = 14	# ahn_pol
 		y = 2	# ahn_pol
@@ -433,6 +446,7 @@ focus_tree = {
 	}	# ahn_pol
 	focus = {	# ahn_pol
 		id = TFRKPHN_ahn_cheol_soo_p8	# ahn_pol
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_police_action	# ahn_pol
 		x = 14	# ahn_pol
 		y = 3	# ahn_pol
@@ -447,6 +461,7 @@ focus_tree = {
 	}	# ahn_pol
 	focus = {	# ahn_pol
 		id = TFRKPHN_ahn_cheol_soo_p9	# ahn_pol
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_more_war_support	# ahn_pol
 		x = 14	# ahn_pol
 		y = 4	# ahn_pol
@@ -461,6 +476,7 @@ focus_tree = {
 	}	# ahn_pol
 	focus = {	# ahn_pol
 		id = TFRKPHN_ahn_cheol_soo_p10	# ahn_pol
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_trade	# ahn_pol
 		x = 12	# ahn_pol
 		y = 5	# ahn_pol
@@ -481,6 +497,7 @@ focus_tree = {
 	}	# ahn_pol
 	focus = {	# ahn_pol
 		id = TFRKPHN_ahn_cheol_soo_q1	# ahn_pol
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_political_reform	# ahn_pol
 		x = 16	# ahn_pol
 		y = 2	# ahn_pol
@@ -495,6 +512,7 @@ focus_tree = {
 	}	# ahn_pol
 	focus = {	# ahn_pol
 		id = TFRKPHN_ahn_cheol_soo_q2	# ahn_pol
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_political_rally	# ahn_pol
 		x = 16	# ahn_pol
 		y = 3	# ahn_pol
@@ -509,6 +527,7 @@ focus_tree = {
 	}	# ahn_pol
 	focus = {	# ahn_pol
 		id = TFRKPHN_ahn_cheol_soo_q3	# ahn_pol
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_handshake	# ahn_pol
 		x = 16	# ahn_pol
 		y = 4	# ahn_pol
@@ -523,6 +542,7 @@ focus_tree = {
 	}	# ahn_pol
 	focus = {	# ahn_pol
 		id = TFRKPHN_ahn_cheol_soo_q4	# ahn_pol
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_scientific_exchange	# ahn_pol
 		x = 18	# ahn_pol
 		y = 2	# ahn_pol
@@ -539,6 +559,7 @@ focus_tree = {
 	}	# ahn_pol
 	focus = {	# ahn_pol
 		id = TFRKPHN_ahn_cheol_soo_q5	# ahn_pol
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_political_pressure	# ahn_pol
 		x = 18	# ahn_pol
 		y = 3	# ahn_pol
@@ -555,6 +576,7 @@ focus_tree = {
 	}	# ahn_pol
 	focus = {	# ahn_pol
 		id = TFRKPHN_ahn_cheol_soo_q6	# ahn_pol
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_construct_civ_factory	# ahn_pol
 		x = 18	# ahn_pol
 		y = 4	# ahn_pol
@@ -571,6 +593,7 @@ focus_tree = {
 	}	# ahn_pol
 	focus = {	# ahn_pol
 		id = TFRKPHN_ahn_cheol_soo_q7	# ahn_pol
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_secret_weapon	# ahn_pol
 		x = 18	# ahn_pol
 		y = 5	# ahn_pol
@@ -587,6 +610,7 @@ focus_tree = {
 	}	# ahn_pol
 	focus = {	# ahn_pol
 		id = TFRKPHN_ahn_cheol_soo_q8	# ahn_pol
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_scales	# ahn_pol
 		x = 2	# ahn_pol
 		y = 6	# ahn_pol
@@ -603,6 +627,7 @@ focus_tree = {
 	}	# ahn_pol
 	focus = {	# ahn_pol
 		id = TFRKPHN_ahn_cheol_soo_q9	# ahn_pol
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_construct_infrastructure	# ahn_pol
 		x = 10	# ahn_pol
 		y = 5	# ahn_pol
@@ -618,6 +643,7 @@ focus_tree = {
 	}	# ahn_pol
 	focus = {	# ahn_pol
 		id = TFRKPHN_ahn_cheol_soo_q10	# ahn_pol
+		allow_branch = { always = no }	# 더미 (사용자 2026-12-18)
 		icon = GFX_goal_generic_production	# ahn_pol
 		x = 14	# ahn_pol
 		y = 5	# ahn_pol
