@@ -1824,34 +1824,12 @@ focus_tree = {
 		completion_reward = { add_political_power = 100 add_stability = 0.03 country_event = { id = tfrkphn.7870 days = 3 } }	# 되살린 칸의 사건 (tools/restore_ev, 괄호 안으로 옮김)
 	}
 	focus = {
-		id = TFRKPHN_cho_w4
-		icon = GFX_focus_TFRKPHN_cho_fw4
-		x = 33
-		y = 13
-		cost = 3.75	# x0.75 (원래 5)
-		prerequisite = { focus = TFRKPHN_cho_w1 }
-		available = { has_completed_focus = TFRKPHN_cho_19 NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed }  }
-		ai_will_do = { factor = 3 }
-		completion_reward = { add_manpower = 30000 army_experience = 25 hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_atk = 0.03 } force_update_dynamic_modifier = yes } } }
-	}
-	focus = {
-		id = TFRKPHN_cho_w5
-		icon = GFX_focus_TFRKPHN_cho_fw5
-		x = 37
-		y = 13
-		cost = 3.75	# x0.75 (원래 5)
-		prerequisite = { focus = TFRKPHN_cho_w2 focus = TFRKPHN_cho_w3 }
-		available = { has_completed_focus = TFRKPHN_cho_19 NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed }  }
-		ai_will_do = { factor = 3 }
-		completion_reward = { add_war_support = 0.05 add_stability = 0.02 hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_def = 0.03 } force_update_dynamic_modifier = yes } } }
-	}
-	focus = {
 		id = TFRKPHN_cho_w6
 		icon = GFX_focus_TFRKPHN_cho_fw6
 		x = 33
 		y = 14
 		cost = 3.75	# x0.75 (원래 5)
-		prerequisite = { focus = TFRKPHN_cho_w4 focus = TFRKPHN_cho_w5 }
+		prerequisite = { focus = TFRKPHN_cho_w1 focus = TFRKPHN_cho_w2 focus = TFRKPHN_cho_w3 }	# w4·w5 지움 (2026-12-18)
 		mutually_exclusive = { focus = TFRKPHN_cho_w7 }
 		available = { has_completed_focus = TFRKPHN_cho_19 NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 3 }
@@ -1863,7 +1841,7 @@ focus_tree = {
 		x = 37
 		y = 14
 		cost = 3.75	# x0.75 (원래 5)
-		prerequisite = { focus = TFRKPHN_cho_w4 focus = TFRKPHN_cho_w5 }
+		prerequisite = { focus = TFRKPHN_cho_w1 focus = TFRKPHN_cho_w2 focus = TFRKPHN_cho_w3 }	# w4·w5 지움 (2026-12-18)
 		mutually_exclusive = { focus = TFRKPHN_cho_w6 }
 		available = { has_completed_focus = TFRKPHN_cho_19 NOT = { has_country_flag = TFRKPHN_kjt_fallen } NOT = { has_country_flag = TFRKPHN_hjr_formed } has_country_flag = TFRKPHN_kmu_pres }
 		ai_will_do = { factor = 3 }
