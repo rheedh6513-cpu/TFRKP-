@@ -559,8 +559,7 @@ if = {
 	}
 	else_if = {	# tnoh 총리가 사표를 냈으면 지지도 50 이상 홍문표, 아니면 오세훈
 		limit = { has_country_flag = TFRKPHN_pq_lee_out }
-		if = { limit = { check_variable = { TFRKPHN_support_avg > 49.99 } } country_event = { id = tfrkphn.7443 } }
-		else = { country_event = { id = tfrkphn.702 } }
+		country_event = { id = tfrkphn.702 }	# 출시판에서 홍문표 막음 (2026-12-18), 원래: 지지도 50 이상이면 7443
 	}
 	else_if = {	# 지지도 50 미만이면 무조건 오세훈 (amend_oh_fix.py)
 		limit = { check_variable = { TFRKPHN_support_avg < 50 } }

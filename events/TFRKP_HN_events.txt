@@ -87,6 +87,7 @@ country_event = {
 
 	option = {
 		name = tfrkphn.2.b
+		trigger = { always = no }	# 출시판에서 이낙연 줄기 막음 (사용자 2026-12-18 "둘다막아")
 		ai_chance = {
 			base = 50
 			modifier = { factor = 100 has_country_flag = TFRKP_HN_PPP_hong }
@@ -1437,8 +1438,7 @@ country_event = {
 		}
 		else_if = {	# tnoh 총리가 사표를 냈으면 지지도 50 이상 홍문표, 아니면 오세훈 # hmp_succ
 			limit = { has_country_flag = TFRKPHN_pq_lee_out }
-			if = { limit = { check_variable = { TFRKPHN_support_avg > 49.99 } } country_event = { id = tfrkphn.7442 } }
-			else = { country_event = { id = tfrkphn.91 } }
+			country_event = { id = tfrkphn.91 }	# 출시판에서 홍문표 막음 (2026-12-18), 원래: 지지도 50 이상이면 7442
 		}
 		else_if = {	# hong_succ 경선 판세가 양수면 이인제 (예전 문턱은 TFRKPHN_conv_calc 안에 들어 있다)
 			limit = { check_variable = { TFRKPHN_conv_m > 0 } }
