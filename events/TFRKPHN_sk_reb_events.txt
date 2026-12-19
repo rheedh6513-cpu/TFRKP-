@@ -1,0 +1,46 @@
+# [안내] 합당 반대파의 작은 당. tools/sk_reb/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7924
+	title = tfrkphn.7924.t
+	desc = tfrkphn.7924.d
+	picture = GFX_TFRKPHN_ph_7922
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7924.a
+		custom_effect_tooltip = tfrkphn.7924.a_tt
+		hidden_effect = { if = { limit = { check_variable = { TFRKPHN_sk_reb > 9.5 } } add_to_variable = { TFRKPHN_sk_reb = 3 } add_stability = -0.02 } else = { add_to_variable = { TFRKPHN_sk_reb = -2 } } clamp_variable = { var = TFRKPHN_sk_reb min = 0 max = 40 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7925
+	title = tfrkphn.7925.t
+	desc = tfrkphn.7925.d
+	picture = GFX_TFRKPHN_ph_7922
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7925.a
+		custom_effect_tooltip = tfrkphn.7925.a_tt
+		hidden_effect = { add_stability = -0.03 add_to_variable = { TFRKPHN_sk_reb = 3 } TFRKPHN_sk_reb_split = yes clamp_variable = { var = TFRKPHN_sk_reb min = 0 max = 40 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7926
+	title = tfrkphn.7926.t
+	desc = tfrkphn.7926.d
+	picture = GFX_TFRKPHN_ph_7922
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7926.a
+		custom_effect_tooltip = tfrkphn.7926.a_tt
+		hidden_effect = { add_political_power = -75 add_stability = -0.01 set_country_flag = TFRKPHN_sk_reb_pact clamp_variable = { var = TFRKPHN_sk_reb min = 0 max = 40 } }
+	}
+	option = {
+		name = tfrkphn.7926.b
+		custom_effect_tooltip = tfrkphn.7926.b_tt
+		hidden_effect = { add_political_power = 25 set_country_flag = TFRKPHN_sk_reb_refused clamp_variable = { var = TFRKPHN_sk_reb min = 0 max = 40 } }
+	}
+}
