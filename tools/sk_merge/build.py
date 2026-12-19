@@ -11,6 +11,15 @@ BODY = '''합당 결의 대회는 일산의 전시장에서 열렸다. 대의원
 회의장 뒤쪽 대의원석에서 몇 사람이 따라 일어났다. 대부분은 앉은 채로 앞사람의 뒤통수만 보았다. 방송 카메라는 끌려 나가는 초선 의원을 따라 돌아갔고, 생중계 화면 아래로는 합당 결의 대회라는 자막이 그대로 흘렀다.
 
 사회자는 마이크를 내려놓고 단상 옆을 보았다. 청와대에서 온 정무수석이 그 자리에 서 있었다. 모든 눈이 그에게 쏠렸다. 정무수석은 휴대전화를 들고 회의장 밖 복도로 나갔다.'''
+BODY2 = '''축하연은 결의 대회 사흘 뒤 여의도의 한 호텔 연회장에서 열렸다. 단상 뒤 현수막의 흰 천은 이번에는 처음부터 걷혀 있었다. 세 당의 이름은 이제 한 줄로 줄어 있었다.
+
+대통령은 두 당 대표 사이에 섰다. 사진기자들이 앞줄로 몰리자 세 사람은 잔을 높이 들었다. 잔이 부딪히는 순간 플래시가 한꺼번에 터졌다. 한 대표의 잔에서 술이 넘쳐 소매를 적셨지만 그는 웃음을 거두지 않았다. 다음 날 아침 신문들은 모두 그 사진을 1면에 실었다.
+
+연회장 뒤편 원탁의 사정은 달랐다. 어제까지 국회 단상에서 서로를 몰아세우던 의원들이 같은 테이블의 이름표를 받았다. 누구도 먼저 수저를 들지 않았다. 한 재선 의원은 명함을 꺼냈다가 옛 당의 이름이 찍힌 것을 보고 도로 넣었다.
+
+같은 시각 의원회관의 한 사무실에는 무소속이 된 의원 여덟이 모여 있었다. 결의 대회에서 끌려 나갔던 초선 의원이 화이트보드에 새 당의 정강 초안을 적었다. 첫 줄에는 국민이 준 의석을 국민에게 묻지 않고 옮기지 않는다고 적혔다. 사무실 전화는 저녁 내내 울렸고, 대부분은 지역구의 당원들이었다.
+
+축하연이 끝날 무렵 청와대 정무수석이 대통령에게 쪽지 한 장을 건넸다. 새 여당의 의석수와 의원회관에서 들려온 소식이 함께 적혀 있었다. 대통령은 쪽지를 접어 안주머니에 넣고 남은 잔을 비웠다.'''
 def esc(t): return t.replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n')
 KMS = 'has_focus_tree = TFRKPHN_kms_tree'
 SK = 'OR = { has_focus_tree = TFRKPHN_kbg_tree has_focus_tree = TFRKPHN_kdy_tree has_focus_tree = TFRKPHN_kms_tree }'
@@ -36,6 +45,7 @@ country_event = {{
 		add_stability = -0.05
 		add_political_power = 100
 		set_country_flag = TFRKPHN_sk_merged
+		country_event = {{ id = tfrkphn.7923 days = 3 }}
 		hidden_effect = {{
 			if = {{ limit = {{ {KMS} }}
 				add_to_variable = {{ KOR_NatAsm_PPP_seats = KOR_NatAsm_PP_seats }} add_to_variable = {{ KOR_NatAsm_PPP_seats = KOR_NatAsm_ORP_seats }}
@@ -58,6 +68,19 @@ country_event = {{
 		add_political_power = -50
 	}}
 }}
+country_event = {{
+	id = tfrkphn.7923
+	title = tfrkphn.7923.t
+	desc = tfrkphn.7923.d
+	picture = GFX_TFRKPHN_ph_7923
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {{
+		name = tfrkphn.7923.a
+		add_political_power = 25
+		set_country_flag = TFRKPHN_sk_rebels
+	}}
+}}
 '''
 open(R + 'events/TFRKPHN_sk_merge_events.txt', 'w', encoding='utf-8', newline='\n').write(EV)
 open(R + 'common/on_actions/TFRKPHN_sk_merge_on_actions.txt', 'w', encoding='utf-8', newline='\n').write(f'''# [안내] 3김 「합당」 시계. tools/sk_merge/build.py 가 만든다. 3김 트리를 받은 첫 주에 540일 뒤로 예약 (그때 여당이 과반이면 뜨지 않음).
@@ -76,6 +99,6 @@ L = ['l_korean:', ' # [안내] tools/sk_merge/build.py 가 만든다. Claude 글
      ' tfrkphn.7922.t:0 "합당"', f' tfrkphn.7922.d:0 "{esc(BODY)}"',
      ' tfrkphn.7922.a:0 "결의안을 통과시킨다."', ' tfrkphn.7922.b:0 "1990년의 그 사람처럼"',
      ' tfrkphn.7922.a_tt:0 "세 당이 하나가 되어 여당이 과반을 넘깁니다.\\n김무성 정부: 헌정회복연대에 제3지대와 우리공화당이 합쳐집니다.\\n김부겸, 김동연 정부: 신민당에 제3지대와 헌정회복연대 절반이 합쳐집니다.\\n§R반대한 의원 8명이 무소속으로 떠납니다.§!"',
-     ' tfrkphn.7922.b_tt:0 "여소야대가 그대로 남습니다."']
+     ' tfrkphn.7922.b_tt:0 "여소야대가 그대로 남습니다."', ' tfrkphn.7923.t:0 "창당 축하연"', f' tfrkphn.7923.d:0 "{esc(BODY2)}"', ' tfrkphn.7923.a:0 "잔을 비운다."']
 open(R + 'localisation/korean/TFRKPHN_sk_merge_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write('\n'.join(L) + '\n')
-print(len(BODY.replace('\n', '')))
+print(len(BODY.replace('\n', '')), len(BODY2.replace('\n', '')))
