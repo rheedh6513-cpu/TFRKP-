@@ -1,0 +1,19 @@
+# [안내] 3김 기반을 23대 총선 의석에. tools/sk_seed/build.py 가 만든다.
+TFRKPHN_sk_seed_seats = {
+	set_temp_variable = { sk_a = TFRKPHN_sk_bkms } divide_temp_variable = { sk_a = 2 } round_temp_variable = sk_a
+	set_temp_variable = { sk_b = TFRKPHN_sk_bkbg } divide_temp_variable = { sk_b = 2 } round_temp_variable = sk_b
+	set_temp_variable = { sk_c = TFRKPHN_sk_bkdy } divide_temp_variable = { sk_c = 2 } round_temp_variable = sk_c
+	add_to_variable = { KOR_NatAsm_PPP_seats = sk_a }
+	add_to_variable = { KOR_NatAsm_DP_seats = sk_b }
+	add_to_variable = { KOR_NatAsm_PP_seats = sk_c }
+	set_temp_variable = { sk_t = sk_a } add_to_temp_variable = { sk_t = sk_b } add_to_temp_variable = { sk_t = sk_c }
+	# 무소속에서 먼저(4석은 남김), 모자라면 우리공화당(4석 남김), 그래도 모자라면 진보 정당에서 뺀다
+	set_temp_variable = { sk_k = KOR_NatAsm_Ind_seats } subtract_from_temp_variable = { sk_k = 4 } clamp_temp_variable = { var = sk_k min = 0 }
+	if = { limit = { check_variable = { sk_k > sk_t } } set_temp_variable = { sk_k = sk_t } }
+	subtract_from_variable = { KOR_NatAsm_Ind_seats = sk_k } subtract_from_temp_variable = { sk_t = sk_k }
+	set_temp_variable = { sk_k = KOR_NatAsm_ORP_seats } subtract_from_temp_variable = { sk_k = 4 } clamp_temp_variable = { var = sk_k min = 0 }
+	if = { limit = { check_variable = { sk_k > sk_t } } set_temp_variable = { sk_k = sk_t } }
+	subtract_from_variable = { KOR_NatAsm_ORP_seats = sk_k } subtract_from_temp_variable = { sk_t = sk_k }
+	subtract_from_variable = { KOR_NatAsm_JP_seats = sk_t }
+	if = { limit = { check_variable = { TFRKPHN_sk_bkms > 14.5 } } country_event = { id = tfrkphn.7921 days = 1 } }
+}

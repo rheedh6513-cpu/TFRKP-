@@ -316,7 +316,7 @@ focus_tree = {
 		# 날짜와 대아대전 조건을 뺐다: 우원식 마지막 칸을 찍으면 바로 삼김으로 (2026-12-15 사용자 "우원식 3김이 너무 긴거같아")
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			custom_effect_tooltip = TFRKPHN_woo_ge28_tt hidden_effect = { TFRKPHN_woo_ge28 = yes }	# 23대 총선 의석 (tools/woo_ge28)
+			custom_effect_tooltip = TFRKPHN_woo_ge28_tt hidden_effect = { TFRKPHN_woo_ge28 = yes TFRKPHN_sk_seed_seats = yes } custom_effect_tooltip = TFRKPHN_sk_seed_tt	# 23대 총선 의석 (tools/woo_ge28)
 			add_political_power = 25	# b1215
 			custom_effect_tooltip = TFRKPHN_woo_end_tt
 			hidden_effect = { TFRKPHN_woo_hand_set = yes if = { limit = { TFRKPHN_woo_good = yes } country_event = tfrkphn.7051 } else = { country_event = tfrkphn.7052 } }

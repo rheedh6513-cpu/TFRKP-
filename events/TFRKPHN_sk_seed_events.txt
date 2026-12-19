@@ -1,0 +1,90 @@
+# [안내] 3김 복선. tools/sk_seed/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7917
+	title = tfrkphn.7917.t
+	desc = tfrkphn.7917.d
+	picture = GFX_TFRKPHN_ph_7050
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7917.a
+		custom_effect_tooltip = tfrkphn.7917.a_tt
+		add_stability = -0.01
+		hidden_effect = { add_to_variable = { TFRKPHN_sk_bkbg = 15 } }
+	}
+	option = {
+		name = tfrkphn.7917.b
+		custom_effect_tooltip = tfrkphn.7917.b_tt
+		add_stability = 0.01
+		hidden_effect = { add_to_variable = { TFRKPHN_sk_bkbg = 5 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7918
+	title = tfrkphn.7918.t
+	desc = tfrkphn.7918.d
+	picture = GFX_TFRKPHN_ph_7050
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7918.a
+		custom_effect_tooltip = tfrkphn.7918.a_tt
+		add_stability = -0.02 add_political_power = 50
+		hidden_effect = { add_to_variable = { TFRKPHN_sk_bkdy = 15 } }
+	}
+	option = {
+		name = tfrkphn.7918.b
+		custom_effect_tooltip = tfrkphn.7918.b_tt
+		add_stability = 0.01
+		hidden_effect = { add_to_variable = { TFRKPHN_sk_bkdy = 5 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7919
+	title = tfrkphn.7919.t
+	desc = tfrkphn.7919.d
+	picture = GFX_TFRKPHN_ph_7050
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7919.a
+		custom_effect_tooltip = tfrkphn.7919.a_tt
+		add_stability = 0.01
+		hidden_effect = { add_to_variable = { TFRKPHN_sk_bkms = 15 } }
+	}
+	option = {
+		name = tfrkphn.7919.b
+		custom_effect_tooltip = tfrkphn.7919.b_tt
+		add_political_power = 25
+		hidden_effect = { add_to_variable = { TFRKPHN_sk_bkms = 8 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7920
+	title = tfrkphn.7920.t
+	desc = tfrkphn.7920.d
+	picture = GFX_TFRKPHN_ph_7050
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7920.a
+		custom_effect_tooltip = tfrkphn.7920.a_tt
+		hidden_effect = { add_to_variable = { TFRKPHN_sk_bkbg = 5 } add_to_variable = { TFRKPHN_sk_bkdy = 5 } add_to_variable = { TFRKPHN_sk_bkms = 5 } }
+	}
+	option = {
+		name = tfrkphn.7920.b
+		add_political_power = 50
+	}
+}
+country_event = {
+	id = tfrkphn.7921
+	title = tfrkphn.7921.t
+	desc = tfrkphn.7921.d
+	picture = GFX_TFRKPHN_ph_7051
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7921.a
+	}
+}
