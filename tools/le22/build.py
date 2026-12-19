@@ -42,6 +42,6 @@ on_actions = {
 }
 ''')
 L = ['l_korean:', ' # [안내] tools/le22/build.py 가 만든다. 실제 결과.',
-     ' tfrkphn.7927.t:0 "제8회 지방선거, 국민의힘 12곳 민주당 5곳"', f' tfrkphn.7927.d:0 "{esc(B)}"', f' tfrkphn.7927.d_h:0 "{esc(A)}"', ' tfrkphn.7927.a:0 "지방의 지도가 바뀌었습니다."']
+     ' tfrkphn.7927.t:0 "제8회 지방선거, 국민의힘 12곳 민주당 5곳"', f' tfrkphn.7927.d:0 "{esc(B)}"', f' tfrkphn.7927.d_h:0 "{esc(A)}"', ' tfrkphn.7927.a:0 "확인"']
 open(R + 'localisation/korean/TFRKPHN_le22_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write('\n'.join(L) + '\n')
 print(len(A.replace('\n', '')), len(B.replace('\n', '')))
