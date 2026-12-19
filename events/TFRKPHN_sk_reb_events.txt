@@ -3,7 +3,8 @@ add_namespace = tfrkphn
 country_event = {
 	id = tfrkphn.7924
 	title = tfrkphn.7924.t
-	desc = tfrkphn.7924.d
+	desc = { text = tfrkphn.7924.d_g trigger = { check_variable = { TFRKPHN_sk_reb_gov > 0.5 } } }
+	desc = { text = tfrkphn.7924.d trigger = { NOT = { check_variable = { TFRKPHN_sk_reb_gov > 0.5 } } } }
 	picture = GFX_TFRKPHN_ph_7922
 	is_triggered_only = yes
 	fire_only_once = yes

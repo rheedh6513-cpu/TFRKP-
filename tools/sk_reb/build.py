@@ -40,7 +40,8 @@ def esc(t): return t.replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\
 ev = ['# [안내] 합당 반대파의 작은 당. tools/sk_reb/build.py 가 만든다.', 'add_namespace = tfrkphn']
 L = ['l_korean:', ' # [안내] tools/sk_reb/build.py 가 만든다. Claude 글.']
 for eid, (title, body, opts) in T.items():
-    ev += ['country_event = {', f'\tid = tfrkphn.{eid}', f'\ttitle = tfrkphn.{eid}.t', f'\tdesc = tfrkphn.{eid}.d', '\tpicture = GFX_TFRKPHN_ph_7922', '\tis_triggered_only = yes', '\tfire_only_once = yes']
+    DESC = [f'\tdesc = tfrkphn.{eid}.d'] if eid != 7924 else ['\tdesc = { text = tfrkphn.7924.d_g trigger = { check_variable = { TFRKPHN_sk_reb_gov > 0.5 } } }', '\tdesc = { text = tfrkphn.7924.d trigger = { NOT = { check_variable = { TFRKPHN_sk_reb_gov > 0.5 } } } }']
+    ev += ['country_event = {', f'\tid = tfrkphn.{eid}', f'\ttitle = tfrkphn.{eid}.t'] + DESC + [ '\tpicture = GFX_TFRKPHN_ph_7922', '\tis_triggered_only = yes', '\tfire_only_once = yes']
     for k, n, eff, tt in opts:
         ev += ['\toption = {', f'\t\tname = tfrkphn.{eid}.{k}', f'\t\tcustom_effect_tooltip = tfrkphn.{eid}.{k}_tt', '\t\thidden_effect = { ' + eff + ' clamp_variable = { var = TFRKPHN_sk_reb min = 0 max = 40 } }' if 'sk_reb' in eff else '\t\t' + eff, '\t}']
         if 'add_stability' in eff and 'hidden_effect' in ev[-2]:
@@ -48,6 +49,8 @@ for eid, (title, body, opts) in T.items():
         L.append(f' tfrkphn.{eid}.{k}_tt:0 "{esc(tt)}"')
     ev.append('}')
     L += [f' tfrkphn.{eid}.t:0 "{esc(title)}"', f' tfrkphn.{eid}.d:0 "{esc(body)}"'] + [f' tfrkphn.{eid}.{k}:0 "{esc(n)}"' for k, n, *_ in opts]
+G = T[7924][1].replace('개표가 끝나 갈 무렵 광역의원 당선자 명단에 그 당의 이름이 몇 줄 올라왔다.', '개표가 끝나 갈 무렵 광역의원 당선자 명단에 그 당의 이름이 몇 줄 올라왔다. 새벽 2시에는 광역단체장 당선 확정 자막에 그 당의 이름이 처음으로 떴다. 의원회관 사무실 한 칸에서 시작한 지 몇 해 만에 얻은 광역단체장 자리가 §Y[?TFRKPHN_sk_reb_gov|0]§!곳이었다.')
+L.append(f' tfrkphn.7924.d_g:0 "{esc(G)}"')
 open(R + 'events/TFRKPHN_sk_reb_events.txt', 'w', encoding='utf-8', newline='\n').write('\n'.join(ev) + '\n')
 L.append(' TFRKPHN_sk_reb_start_tt:0 "의원회관에서 작은 당이 생깁니다. 새 당 지지율 §Y5%§!에서 시작 (김무성 정부라면 §Y10%§!). 안정도가 낮으면 자라고, 2030 지방선거와 다음 대선에 영향을 줍니다."')
 open(R + 'localisation/korean/TFRKPHN_sk_reb_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write('\n'.join(L) + '\n')

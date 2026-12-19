@@ -45,6 +45,13 @@ TFRKPHN_sk_le_calc = {
 		if = { limit = { check_variable = { TFRKPHN_brd_kms_res = 3 } } add_to_variable = { TFRKPHN_sk_le_wins = -1 } }
 	}
 	if = { limit = { has_country_flag = TFRKPHN_promise_broken } add_to_variable = { TFRKPHN_sk_le_wins = -2 } }
+	if = { limit = { has_country_flag = TFRKPHN_sk_rebels }	# sk_reb 작은 당이 여당 표를 가져간다
+		set_temp_variable = { sk_r = TFRKPHN_sk_reb } divide_temp_variable = { sk_r = 10 } round_temp_variable = sk_r	# sk_reb
+		subtract_from_variable = { TFRKPHN_sk_le_wins = sk_r }	# sk_reb
+		set_variable = { TFRKPHN_sk_reb_gov = 0 }	# sk_reb
+		if = { limit = { check_variable = { TFRKPHN_sk_reb > 19.5 } } set_variable = { TFRKPHN_sk_reb_gov = 1 } }	# sk_reb
+		if = { limit = { check_variable = { TFRKPHN_sk_reb > 29.5 } } set_variable = { TFRKPHN_sk_reb_gov = 2 } }	# sk_reb
+	}	# sk_reb
 	clamp_variable = { var = TFRKPHN_sk_le_wins min = 1 max = 16 }
 	round_variable = TFRKPHN_sk_le_wins
 	if = { limit = { check_variable = { TFRKPHN_sk_le_wins > 9.5 } } set_variable = { TFRKPHN_sk_le_g = 4 } }
