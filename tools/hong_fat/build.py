@@ -78,3 +78,19 @@ t = t.replace("if = {{ limit = {{ original_tag = KOR {HONG} date > 2024.9.30", "
 t = t.replace("# 홍준표 정부가 대만전쟁에서 이긴 판,", "# 2026-12-20 사용자: 승전 판에서는 방탄 대신 보수 피로 줄기(tools/hong_fat). always = no 로 꺼 둠. 홍준표 정부가 대만전쟁에서 이긴 판,")
 open(q, 'w', encoding='utf-8').write(t)
 for e, (a1, b1, c1) in T.items(): print(e, len(b1.replace('\n', '')))
+
+# 2027 전당대회(tfrkphn.89): 소장파의 밤(7930)까지 갔으면 '역대 가장 치열한 전당대회' 문단을 앞에 붙인 판 (사용자 2026-12-20)
+exec(open(R + 'tools/bluehouse/build.py').read().split("L=load(); out=[]")[0].replace("or f==OUT", ""))
+_L = load(); story = _L['tfrkphn.89.story']
+HF = ('이번 전당대회는 국민의힘 역사에서 가장 치열한 전당대회로 기록되었다. 광장의 집회와 소장파의 성명을 지나며 당은 반으로 갈라져 있었다. '
+      '친홍계는 이긴 정부를 그대로 잇자고 했고, 소장파는 이긴 뒤의 속도를 바꾸자고 했다. 선거인단 등록은 역대 가장 많았다. '
+      '투표 전날 밤까지 두 캠프는 상대의 연설문 초안을 구해 읽었고, 지역 당원협의회마다 버스가 새로 대절되었다.\\n\\n')
+with open(R + 'localisation/korean/TFRKPHN_hong_fat_l_korean.yml', 'a', encoding='utf-8') as f:
+    f.write(' tfrkphn.89.story_hf:0 "' + HF + story + '"\n')
+e = R + 'events/TFRKP_HN_events.txt'; raw = open(e, 'rb').read(); bom = raw.startswith(b'\xef\xbb\xbf'); u = raw.decode('utf-8-sig')
+a = '\tid = tfrkphn.89\r\n\ttitle = tfrkphn.89.t\r\n\tdesc = tfrkphn.89.story\r\n' if '\r\n' in u else '\tid = tfrkphn.89\n\ttitle = tfrkphn.89.t\n\tdesc = tfrkphn.89.story\n'
+nl = '\r\n' if '\r\n' in u else '\n'
+if 'tfrkphn.89.story_hf' not in u:
+    assert a in u
+    u = u.replace(a, a.replace('\tdesc = tfrkphn.89.story' + nl, '\tdesc = { text = tfrkphn.89.story_hf trigger = { has_country_flag = TFRKPHN_hfat3 } }\t# hong_fat' + nl + '\tdesc = { text = tfrkphn.89.story trigger = { NOT = { has_country_flag = TFRKPHN_hfat3 } } }' + nl))
+    open(e, 'wb').write((b'\xef\xbb\xbf' if bom else b'') + u.encode('utf-8'))
