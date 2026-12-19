@@ -1,0 +1,56 @@
+# [안내] 승전 홍준표 정부의 보수 피로. tools/hong_fat/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7928
+	title = tfrkphn.7928.t
+	desc = tfrkphn.7928.d
+	picture = GFX_TFRKPHN_angry_rally
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7928.a
+		custom_effect_tooltip = tfrkphn.7928.a_tt
+		hidden_effect = { add_political_power = -50 add_to_variable = { TFRKPHN_hfat_adj = -10 } }
+	}
+	option = {
+		name = tfrkphn.7928.b
+		custom_effect_tooltip = tfrkphn.7928.b_tt
+		hidden_effect = { add_political_power = 50 add_war_support = 0.02 add_to_variable = { TFRKPHN_hfat_adj = 5 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7929
+	title = tfrkphn.7929.t
+	desc = tfrkphn.7929.d
+	picture = GFX_TFRKPHN_oh_podium
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7929.a
+		custom_effect_tooltip = tfrkphn.7929.a_tt
+		hidden_effect = { add_political_power = 25 add_to_variable = { TFRKPHN_hfat_adj = 5 } }
+	}
+	option = {
+		name = tfrkphn.7929.b
+		custom_effect_tooltip = tfrkphn.7929.b_tt
+		hidden_effect = { add_stability = 0.01 add_to_variable = { TFRKPHN_hfat_adj = -3 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7930
+	title = tfrkphn.7930.t
+	desc = tfrkphn.7930.d
+	picture = GFX_TFRKPHN_oh_party
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7930.a
+		custom_effect_tooltip = tfrkphn.7930.a_tt
+		hidden_effect = { add_stability = 0.02 add_political_power = -50 add_to_variable = { TFRKPHN_hfat_adj = -15 } }
+	}
+	option = {
+		name = tfrkphn.7930.b
+		custom_effect_tooltip = tfrkphn.7930.b_tt
+		hidden_effect = { add_stability = -0.02 add_political_power = 50 add_to_variable = { TFRKPHN_hfat_adj = 10 } if = { limit = { has_variable = TFRKPHN_hg_rift } add_to_variable = { TFRKPHN_hg_rift = 10 } } }
+	}
+}

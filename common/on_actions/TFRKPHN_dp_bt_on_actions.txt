@@ -1,9 +1,9 @@
 # [안내] 이재명 대표 검사 탄핵 줄기 시작. tools/dp_bt/build.py 가 만든다.
-# 홍준표 정부가 대만전쟁에서 이긴 판, 2024년 10월부터 2026년 말 사이, 이재명이 아직 민주당 대표이고 후계 정부가 서기 전에 한 번.
+# 2026-12-20 사용자: 승전 판에서는 방탄 대신 보수 피로 줄기(tools/hong_fat). always = no 로 꺼 둠. 홍준표 정부가 대만전쟁에서 이긴 판, 2024년 10월부터 2026년 말 사이, 이재명이 아직 민주당 대표이고 후계 정부가 서기 전에 한 번.
 on_actions = {
 	on_weekly_KOR = {
 		effect = {
-			if = { limit = { original_tag = KOR OR = { has_country_flag = KOR_lee_taiwan_war_victory has_country_flag = KOR_lee_taiwan_war_victory_supported } date > 2024.9.30 date < 2027.1.1 NOT = { has_country_flag = TFRKPHN_dp_bt0 } NOT = { has_country_flag = TFRKPHN_dp_ljm_out } NOT = { has_country_flag = TFRKPHN_successor_lee_in_je } NOT = { has_country_flag = TFRKPHN_successor_oh_se_hoon } }
+			if = { limit = { always = no original_tag = KOR OR = { has_country_flag = KOR_lee_taiwan_war_victory has_country_flag = KOR_lee_taiwan_war_victory_supported } date > 2024.9.30 date < 2027.1.1 NOT = { has_country_flag = TFRKPHN_dp_bt0 } NOT = { has_country_flag = TFRKPHN_dp_ljm_out } NOT = { has_country_flag = TFRKPHN_successor_lee_in_je } NOT = { has_country_flag = TFRKPHN_successor_oh_se_hoon } }
 				set_country_flag = TFRKPHN_dp_bt0
 				set_variable = { TFRKPHN_dpb = 40 }
 				country_event = { id = tfrkphn.7913 days = 7 }

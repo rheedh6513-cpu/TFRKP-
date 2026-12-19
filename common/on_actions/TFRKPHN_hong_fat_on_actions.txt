@@ -1,0 +1,18 @@
+# [안내] 보수 피로 계산. tools/hong_fat/build.py 가 만든다.
+on_actions = {
+	on_weekly_KOR = {
+		effect = {
+			if = { limit = { original_tag = KOR OR = { has_country_flag = KOR_lee_taiwan_war_victory has_country_flag = KOR_lee_taiwan_war_victory_supported } has_country_leader = { character = KOR_hong_joon_pyo_char ruling_only = yes } }
+				add_to_variable = { TFRKPHN_hfat_w = 1 }
+				set_temp_variable = { hf_t = TFRKPHN_hfat_w } multiply_temp_variable = { hf_t = 0.08 }
+				if = { limit = { has_completed_focus = TFRKPHN_hong_b01_03 } add_to_temp_variable = { hf_t = 6 } } if = { limit = { has_completed_focus = TFRKPHN_hong_b01_04 } add_to_temp_variable = { hf_t = 6 } } if = { limit = { has_completed_focus = TFRKPHN_hong_b01_07 } add_to_temp_variable = { hf_t = 6 } } if = { limit = { has_completed_focus = TFRKPHN_hong_b01_08 } add_to_temp_variable = { hf_t = 6 } } if = { limit = { has_completed_focus = TFRKPHN_hong_b03_04 } add_to_temp_variable = { hf_t = 6 } } if = { limit = { has_completed_focus = TFRKPHN_hong_b03_05 } add_to_temp_variable = { hf_t = 6 } } if = { limit = { has_completed_focus = TFRKPHN_hong_b03_06 } add_to_temp_variable = { hf_t = 6 } } if = { limit = { has_completed_focus = TFRKPHN_hong_b03_20 } add_to_temp_variable = { hf_t = 6 } } if = { limit = { has_completed_focus = TFRKPHN_hong_b03_29 } add_to_temp_variable = { hf_t = 6 } } if = { limit = { has_completed_focus = TFRKPHN_hong_b03_37 } add_to_temp_variable = { hf_t = 6 } }
+				add_to_temp_variable = { hf_t = TFRKPHN_hfat_adj }
+				set_variable = { TFRKPHN_hfat = hf_t }
+				clamp_variable = { var = TFRKPHN_hfat min = 0 max = 100 }
+				if = { limit = { check_variable = { TFRKPHN_hfat > 29.5 } NOT = { has_country_flag = TFRKPHN_hfat1 } } set_country_flag = TFRKPHN_hfat1 country_event = { id = tfrkphn.7928 days = 3 } }
+				if = { limit = { check_variable = { TFRKPHN_hfat > 49.5 } has_country_flag = TFRKPHN_hfat1 NOT = { has_country_flag = TFRKPHN_hfat2 } } set_country_flag = TFRKPHN_hfat2 country_event = { id = tfrkphn.7929 days = 5 } }
+				if = { limit = { check_variable = { TFRKPHN_hfat > 69.5 } has_country_flag = TFRKPHN_hfat2 NOT = { has_country_flag = TFRKPHN_hfat3 } } set_country_flag = TFRKPHN_hfat3 country_event = { id = tfrkphn.7930 days = 5 } }
+			}
+		}
+	}
+}
