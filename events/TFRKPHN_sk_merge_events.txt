@@ -1,0 +1,44 @@
+# [안내] 3김 「합당」. tools/sk_merge/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7922
+	title = tfrkphn.7922.t
+	desc = tfrkphn.7922.d
+	picture = GFX_TFRKPHN_ph_7922
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		OR = { has_focus_tree = TFRKPHN_kbg_tree has_focus_tree = TFRKPHN_kdy_tree has_focus_tree = TFRKPHN_kms_tree }
+		OR = {
+			AND = { has_focus_tree = TFRKPHN_kms_tree check_variable = { KOR_NatAsm_PPP_seats < 150.5 } }
+			AND = { NOT = { has_focus_tree = TFRKPHN_kms_tree } check_variable = { KOR_NatAsm_DP_seats < 150.5 } }
+		}
+	}
+	option = {
+		name = tfrkphn.7922.a
+		custom_effect_tooltip = tfrkphn.7922.a_tt
+		add_stability = -0.05
+		add_political_power = 100
+		set_country_flag = TFRKPHN_sk_merged
+		hidden_effect = {
+			if = { limit = { has_focus_tree = TFRKPHN_kms_tree }
+				add_to_variable = { KOR_NatAsm_PPP_seats = KOR_NatAsm_PP_seats } add_to_variable = { KOR_NatAsm_PPP_seats = KOR_NatAsm_ORP_seats }
+				set_variable = { KOR_NatAsm_PP_seats = 0 } set_variable = { KOR_NatAsm_ORP_seats = 0 }
+				subtract_from_variable = { KOR_NatAsm_PPP_seats = 8 }
+			}
+			else = {
+				set_temp_variable = { mg_h = KOR_NatAsm_PPP_seats } divide_temp_variable = { mg_h = 2 } round_temp_variable = mg_h
+				add_to_variable = { KOR_NatAsm_DP_seats = KOR_NatAsm_PP_seats } add_to_variable = { KOR_NatAsm_DP_seats = mg_h }
+				subtract_from_variable = { KOR_NatAsm_PPP_seats = mg_h } set_variable = { KOR_NatAsm_PP_seats = 0 }
+				subtract_from_variable = { KOR_NatAsm_DP_seats = 8 }
+			}
+			add_to_variable = { KOR_NatAsm_Ind_seats = 8 }
+		}
+	}
+	option = {
+		name = tfrkphn.7922.b
+		custom_effect_tooltip = tfrkphn.7922.b_tt
+		add_stability = 0.02
+		add_political_power = -50
+	}
+}

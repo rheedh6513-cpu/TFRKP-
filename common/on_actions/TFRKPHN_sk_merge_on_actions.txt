@@ -1,0 +1,11 @@
+# [안내] 3김 「합당」 시계. tools/sk_merge/build.py 가 만든다. 3김 트리를 받은 첫 주에 540일 뒤로 예약 (그때 여당이 과반이면 뜨지 않음).
+on_actions = {
+	on_weekly_KOR = {
+		effect = {
+			if = { limit = { OR = { has_focus_tree = TFRKPHN_kbg_tree has_focus_tree = TFRKPHN_kdy_tree has_focus_tree = TFRKPHN_kms_tree } NOT = { has_country_flag = TFRKPHN_sk_merge_clock } }
+				set_country_flag = TFRKPHN_sk_merge_clock
+				country_event = { id = tfrkphn.7922 days = 540 }
+			}
+		}
+	}
+}
