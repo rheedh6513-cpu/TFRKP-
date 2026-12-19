@@ -10,12 +10,12 @@ country_event = {
 	option = {
 		name = tfrkphn.7928.a
 		custom_effect_tooltip = tfrkphn.7928.a_tt
-		hidden_effect = { add_political_power = -50 add_to_variable = { TFRKPHN_hfat_adj = -10 } }
+		hidden_effect = { add_political_power = -50 add_stability = 0.02 }
 	}
 	option = {
 		name = tfrkphn.7928.b
 		custom_effect_tooltip = tfrkphn.7928.b_tt
-		hidden_effect = { add_political_power = 50 add_war_support = 0.02 add_to_variable = { TFRKPHN_hfat_adj = 5 } }
+		hidden_effect = { add_political_power = 50 add_stability = -0.02 }
 	}
 }
 country_event = {
@@ -28,12 +28,12 @@ country_event = {
 	option = {
 		name = tfrkphn.7929.a
 		custom_effect_tooltip = tfrkphn.7929.a_tt
-		hidden_effect = { add_political_power = 25 add_to_variable = { TFRKPHN_hfat_adj = 5 } }
+		hidden_effect = { add_political_power = 25 add_stability = -0.01 }
 	}
 	option = {
 		name = tfrkphn.7929.b
 		custom_effect_tooltip = tfrkphn.7929.b_tt
-		hidden_effect = { add_stability = 0.01 add_to_variable = { TFRKPHN_hfat_adj = -3 } }
+		hidden_effect = { add_stability = 0.01 }
 	}
 }
 country_event = {
@@ -46,11 +46,11 @@ country_event = {
 	option = {
 		name = tfrkphn.7930.a
 		custom_effect_tooltip = tfrkphn.7930.a_tt
-		hidden_effect = { add_stability = 0.02 add_political_power = -50 add_to_variable = { TFRKPHN_hfat_adj = -15 } }
+		hidden_effect = { add_stability = 0.02 add_political_power = -50 }
 	}
 	option = {
 		name = tfrkphn.7930.b
 		custom_effect_tooltip = tfrkphn.7930.b_tt
-		hidden_effect = { add_stability = -0.02 add_political_power = 50 add_to_variable = { TFRKPHN_hfat_adj = 10 } if = { limit = { has_variable = TFRKPHN_hg_rift } add_to_variable = { TFRKPHN_hg_rift = 10 } } }
+		hidden_effect = { add_stability = -0.02 add_political_power = 50 }
 	}
 }

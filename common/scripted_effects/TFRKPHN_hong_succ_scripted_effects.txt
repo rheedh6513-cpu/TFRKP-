@@ -19,7 +19,6 @@ TFRKPHN_conv_calc = {
 	if = { limit = { has_country_flag = TFRKPHN_hg_split } add_to_variable = { TFRKPHN_conv_m = -3 } }
 	if = { limit = { has_country_flag = TFRKPHN_nx_fam_hong has_variable = TFRKPHN_nx_k } set_temp_variable = { TFRKPHN_conv_t = TFRKPHN_nx_k } multiply_temp_variable = { TFRKPHN_conv_t = 2 } subtract_from_variable = { TFRKPHN_conv_m = TFRKPHN_conv_t } }
 	if = { limit = { has_variable = TFRKPHN_conv_adj } add_to_variable = { TFRKPHN_conv_m = TFRKPHN_conv_adj } }
-	if = { limit = { has_variable = TFRKPHN_hfat } set_temp_variable = { TFRKPHN_conv_t = TFRKPHN_hfat } divide_temp_variable = { TFRKPHN_conv_t = 10 } subtract_from_variable = { TFRKPHN_conv_m = TFRKPHN_conv_t } }	# hong_fat 보수 피로만큼 소장파(오세훈)
 	set_variable = { TFRKPHN_conv_lee = TFRKPHN_conv_m }
 	add_to_variable = { TFRKPHN_conv_lee = 50 }
 	clamp_variable = { var = TFRKPHN_conv_lee min = 10 max = 90 }
