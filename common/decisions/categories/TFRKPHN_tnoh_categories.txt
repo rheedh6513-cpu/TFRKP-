@@ -1,21 +1,21 @@
 # [안내] 홍준표 승전 루트 TNO식 장치 (사용자 2026-12-03 0시: TNO 브라질처럼). tnoh/build.py 가 만든다.
 TFRKPHN_vb_category = {
 	icon = generic_economy
-	priority = 240
+	priority = 93
 	allowed = { original_tag = KOR }
 	visible = { has_country_flag = TFRKPHN_vb_on NOT = { TFRKPHN_vb_over = yes } }
 	visible_when_empty = yes
 }
 TFRKPHN_pq_category = {
 	icon = generic_political_actions
-	priority = 239
+	priority = 92
 	allowed = { original_tag = KOR }
 	visible = { has_country_flag = TFRKPHN_pq_on NOT = { has_country_flag = TFRKPHN_pq_lee_out } }	# hmp_pm
 	visible_when_empty = yes
 }
 TFRKPHN_bl_category = {
 	icon = generic_political_actions
-	priority = 238
+	priority = 89
 	allowed = { original_tag = KOR }
 	visible = { has_country_flag = TFRKPHN_bl_open has_country_flag = TFRKP_HN_hong_president }
 	visible_when_empty = yes
@@ -23,7 +23,7 @@ TFRKPHN_bl_category = {
 TFRKPHN_gs_category = {
 	icon = generic_civil_support
 	picture = GFX_TFRKPHN_gs_picture	# 사용자가 준 총파업 깃발 사진 (2026-12-08, 언론사 표시는 잘라 냄)
-	priority = 237
+	priority = 88
 	allowed = { original_tag = KOR }
 	visible = { has_country_flag = TFRKPHN_gs_on }
 	visible_when_empty = yes

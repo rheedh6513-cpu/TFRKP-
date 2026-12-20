@@ -2,14 +2,14 @@
 TFRKPHN_impeach_category = {
 	icon = generic_political_actions
 	picture = GFX_TFRKPHN_imp_cat_picture
-	priority = 210
+	priority = 64
 	visible_when_empty = yes
 	allowed = { original_tag = KOR }
 	visible = { OR = { has_country_flag = TFRKPHN_imp_on has_country_flag = TFRKPHN_imp_ready } NOT = { has_country_flag = TFRKPHN_imp_done } }
 }
 TFRKPHN_e21_category = {
 	icon = generic_political_actions
-	priority = 211
+	priority = 65
 	visible_when_empty = yes
 	allowed = { original_tag = KOR }
 	visible = { has_country_flag = TFRKPHN_e21_talks }

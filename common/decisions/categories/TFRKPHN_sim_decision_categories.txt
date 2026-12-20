@@ -1,7 +1,7 @@
 # [안내] 심상정 정부 결정 탭 셋. 중점 「갈아엎자 불평등 세상!」을 끝내면 열린다. sim_build.py가 만든다.
 TFRKPHN_sim_rock_category = {
 	icon = generic_political_actions
-	priority = 230
+	priority = 84
 	scripted_gui = TFRKPHN_sim_rock_gui
 	visible_when_empty = yes
 	allowed = { original_tag = KOR }
@@ -9,20 +9,20 @@ TFRKPHN_sim_rock_category = {
 }
 TFRKPHN_sim_reform_category = {
 	icon = generic_political_actions
-	priority = 229
+	priority = 83
 	allowed = { original_tag = KOR }
 	visible = { has_country_flag = TFRKPHN_sim_reform_open }
 }
 TFRKPHN_sim_people_category = {
 	icon = generic_political_actions
-	priority = 228
+	priority = 82
 	scripted_gui = TFRKPHN_sim_people_gui
 	allowed = { original_tag = KOR }
 	visible = { has_country_flag = TFRKPHN_sim_reform_open }
 }
 TFRKPHN_sim_dem_category = {
 	icon = generic_political_actions
-	priority = 227
+	priority = 81
 	scripted_gui = TFRKPHN_sim_dem_gui
 	allowed = { original_tag = KOR }
 	visible = { has_country_flag = TFRKPHN_sim_reform_open }
