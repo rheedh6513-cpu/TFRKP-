@@ -1,5 +1,5 @@
 # [안내] 시험용: 바벨탑 결정 탭 바로 열기 (사용자 2026-12-20 "디시전 자체를 보여주는코드"). 콘솔 전용, 게임 안에서는 뜨지 않음.
-# event tfrkphn.7990 : 안철수 트리를 불러오고 처음 중점(제3지대 대통령 ~ OPEN AI의 자산)을 끝내 바벨탑 탭을 보이게 한다.
+# event tfrkphn.7990 : 안철수 트리가 아니면 기존 당선 효과로 불러오고, 처음 중점(제3지대 대통령 ~ OPEN AI의 자산)을 끝내 바벨탑 탭을 보이게 한다.
 # event tfrkphn.7991 : 바벨탑 1~5단계를 끝낸 상태로 만든다 (숨은 6단계 「깨어남」과 「자아주입」 중점 시험용).
 add_namespace = tfrkphn
 country_event = {
@@ -7,7 +7,7 @@ country_event = {
 	hidden = yes
 	is_triggered_only = yes
 	immediate = {
-		if = { limit = { NOT = { has_focus_tree = TFRKPHN_ahn_cheol_soo_tree } } load_focus_tree = { tree = TFRKPHN_ahn_cheol_soo_tree keep_completed = no } }
+		if = { limit = { NOT = { has_focus_tree = TFRKPHN_ahn_cheol_soo_tree } } TFRKPHN_ge2027_ahn_cheol_soo_effect = yes }	# 이미 있는 안철수 당선 효과를 그대로 씀 (트리가 이미 있으면 건너뜀)
 		complete_national_focus = TFRKPHN_ahn_cheol_soo_b01_01
 		complete_national_focus = TFRKPHN_ahn_cheol_soo_t02
 		complete_national_focus = TFRKPHN_ahn_cheol_soo_t03
