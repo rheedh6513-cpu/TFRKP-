@@ -76,7 +76,7 @@ for eid, (title, body, opts) in T.items():
         ev.append('\t}')
     ev.append('}')
     L += [f' tfrkphn.{eid}.t:0 "{esc(title)}"', f' tfrkphn.{eid}.d:0 "{esc(body)}"'] + [f' tfrkphn.{eid}.{k}:0 "{esc(n)}"' for k, n, *_ in opts]
-# 7061 새 기수: ppp(24z) 판을 바탕으로 실존 인물 직접 인용만 간접화법으로 (25z 로 덮음)
+# 7061 새 기수: ppp(24z) 판을 바탕으로 실존 인물 직접 인용만 간접화법으로 (같은 24z에서 ppp 뒤에 읽힘)
 src = open(R + 'localisation/korean/replace/zzzzzzzzzzzzzzzzzzzzzzzz_TFRKPHN_ppp_l_korean.yml', encoding='utf-8-sig').read()
 d = re.search(r'^ tfrkphn\.7061\.d:\d? "(.*)"', src, re.M).group(1)
 a1 = '김부겸은 정말로 대구 수성못 앞에서 출마를 선언했다.\\n\\n\\"낡은 판은 이미 깨졌습니다. 깨진 자리에 다시 옛 판을 깔지 않겠습니다.\\"'
@@ -89,7 +89,7 @@ L.append(f' tfrkphn.7061.d:0 "{d}"')
 L.append(' TFRKPHN_sk_seed_tt:0 "김부겸, 김동연, 김무성의 기반이 의석에 더해집니다. (신민당 쪽 §Y[?TFRKPHN_sk_bkbg|0]§!, 김동연계 §Y[?TFRKPHN_sk_bkdy|0]§!, 헌정회복연대 §Y[?TFRKPHN_sk_bkms|0]§!의 절반씩)"')
 open(R + 'events/TFRKPHN_sk_seed_events.txt', 'w', encoding='utf-8', newline='\n').write('\n'.join(ev) + '\n')
 open(R + 'localisation/korean/TFRKPHN_sk_seed_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write('\n'.join(l for l in L if not l.startswith(' tfrkphn.7061')) + '\n')
-open(R + 'localisation/korean/replace/zzzzzzzzzzzzzzzzzzzzzzzzz_TFRKPHN_sk_seed_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write('l_korean:\n # [안내] tools/sk_seed/build.py. 7061 실존 인물 직접 인용을 간접화법으로 (25z)\n' + [l for l in L if l.startswith(' tfrkphn.7061')][0] + '\n')
+open(R + 'localisation/korean/replace/zzzzzzzzzzzzzzzzzzzzzzzz_TFRKPHN_sk_seed_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n').write('l_korean:\n # [안내] tools/sk_seed/build.py. 7061 실존 인물 직접 인용을 간접화법으로 (24z)\n' + [l for l in L if l.startswith(' tfrkphn.7061')][0] + '\n')
 # 발동
 W = 'has_focus_tree = TFRKPHN_woo_tree NOT = { has_country_flag = TFRKPHN_woo_ended }'
 on = ['# [안내] 3김 복선 발동. tools/sk_seed/build.py 가 만든다.', 'on_actions = {', '\ton_weekly_KOR = {', '\t\teffect = {']

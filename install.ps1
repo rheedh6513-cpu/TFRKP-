@@ -44,6 +44,9 @@ if ((Resolve-Path -LiteralPath $here).Path.TrimEnd('\','/') -ne (Resolve-Path -L
 
 # 1-1) 옛 판에서 남은 파일 지우기 (남아 있으면 새 파일과 부딪힙니다)
 $old = @('interface\TFRKPHN_nk.gui','common\scripted_guis\TFRKPHN_nk_scripted_guis.txt','interface\TFRKPHN_bj.gui','common\scripted_guis\TFRKPHN_bj_scripted_guis.txt','common\decisions\categories\TFRKPHN_bj_decision_categories.txt')
+if (Test-Path -LiteralPath (Join-Path $dst 'localisation\korean\replace\zzzzzzzzzzzzzzzzzzzzzzzz_TFRKPHN_sk_seed_l_korean.yml')) {
+    $old += 'localisation\korean\replace\zzzzzzzzzzzzzzzzzzzzzzzzz_TFRKPHN_sk_seed_l_korean.yml'
+}
 foreach ($o in $old) { if ($o -like '*_my_poem_*' -or $o -like '*_my_fix_*') { continue }; $p = Join-Path $dst $o; if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Force; Write-Host "옛 파일 삭제: $o" } }
 
 # 1-1b) final152에서 잘못 넣은 기차 폴더 지우기 (지도 위 기차는 gfx\models\units\trains 를 쓴다)

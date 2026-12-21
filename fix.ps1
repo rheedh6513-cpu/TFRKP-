@@ -87,6 +87,9 @@ if ($hasMod) {
     }
     # 옛 판에서 남은 파일
     $old = @('interface\TFRKPHN_nk.gui','common\scripted_guis\TFRKPHN_nk_scripted_guis.txt','interface\TFRKPHN_bj.gui','common\scripted_guis\TFRKPHN_bj_scripted_guis.txt','common\decisions\categories\TFRKPHN_bj_decision_categories.txt')
+    if (Test-Path -LiteralPath (Join-Path $dst 'localisation\korean\replace\zzzzzzzzzzzzzzzzzzzzzzzz_TFRKPHN_sk_seed_l_korean.yml')) {
+        $old += 'localisation\korean\replace\zzzzzzzzzzzzzzzzzzzzzzzzz_TFRKPHN_sk_seed_l_korean.yml'
+    }
     foreach ($o in $old) { $p = Join-Path $dst $o; if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Force; Fix "옛 판에서 남은 파일을 지웠습니다: $o" } }
     # 글 파일(.yml)은 UTF-8 BOM이 있어야 게임이 읽습니다
     $fixed = 0
