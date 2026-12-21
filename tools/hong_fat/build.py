@@ -80,13 +80,29 @@ open(q, 'w', encoding='utf-8').write(t)
 for e, (a1, b1, c1) in T.items(): print(e, len(b1.replace('\n', '')))
 
 # 2027 전당대회(tfrkphn.89): 소장파의 밤(7930)까지 갔으면 '역대 가장 치열한 전당대회' 문단을 앞에 붙인 판 (사용자 2026-12-20)
-exec(open(R + 'tools/bluehouse/build.py').read().split("L=load(); out=[]")[0].replace("or f==OUT", ""))
-_L = load(); story = _L['tfrkphn.89.story']
+# 두 판이 같은 경선 본문을 읽고 7930을 거친 판에만 도입 문단을 붙인다.
+story = '''국민의힘 제21대 대통령 후보 선출 전당대회가 열린 고양 킨텍스. 당원 1만 명이 객석을 가득 메웠다.
+
+한 달 전 서울시장직을 내놓으면서 서울에서 배운 걸 나라로 가져가겠다던 오세훈은 연단 아래서 이인제의 연설을 기다렸다.
+
+이인제가 대만 해협에서 우리가 이겼다고 하자 객석의 절반이 일어섰다. 이인제는 박수가 잦아들기를 기다렸다가 물러간 적룡이 돌아오면 그때도 이길 수 있겠느냐고 물었다.
+
+전쟁을 치르느라 국민에게 손을 벌린 사람이 빚 갚을 때가 됐다고 남한테 그 일을 떠넘겨서야 되겠느냐는 말에 또 박수가 터졌다. 이인제는 전쟁 국채 상환 계획을 펴 들고 홍준표 정부가 벌인 일을 자기가 마무리하겠다고 했다.
+
+오세훈도 우리가 전쟁에서 이겼다는 말로 연설을 시작했다. 이인제 쪽에서도 박수가 나오자 오세훈은 그러면 이긴 나라 국민이 어째서 좀처럼 웃지를 못하느냐고 물었다.
+
+아들이 아직 군에서 돌아오지 못한 집에 가서 언제까지 이긴 얘기만 할 셈이냐고 했다. 서울시장으로 일하면서 집값 좀 잡아 달라는 소리는 숱하게 들었는데 요새는 장 보러 가기가 겁난다는 소리를 그보다 더 자주 듣는다며, 그 살림부터 펴 주겠다고 했다.
+
+당원 투표와 국민 여론조사 결과를 합산하는 동안 두 후보의 순위가 몇 번이나 바뀌었다. 사회자가 봉투를 건네받자 오세훈이 자리에서 일어섰고, 이인제도 일어나 오세훈의 손을 잡았다.'''
+assert len(story.replace('\n', '')) >= 630
+with open(R + 'localisation/korean/replace/' + 'z' * 24 + '_TFRKPHN_hong_fat_l_korean.yml', 'w', encoding='utf-8-sig', newline='\n') as f:
+    f.write('l_korean:\n # [안내] tools/hong_fat/build.py. 국민의힘 전당대회 공통 본문.\n')
+    f.write(' tfrkphn.89.story:0 "' + esc(story) + '"\n')
 HF = ('이번 전당대회는 국민의힘 역사에서 가장 치열한 전당대회로 기록되었다. 방송사 앞 집회와 소장파의 성명을 지나며 당은 반으로 갈라져 있었다. '
       '친홍계는 이긴 정부를 그대로 잇자고 했고, 소장파는 이긴 뒤의 속도를 바꾸자고 했다. 선거인단 등록은 역대 가장 많았다. '
       '투표 전날 밤까지 두 캠프는 상대의 연설문 초안을 구해 읽었고, 지역 당원협의회마다 버스가 새로 대절되었다.\\n\\n')
 with open(R + 'localisation/korean/TFRKPHN_hong_fat_l_korean.yml', 'a', encoding='utf-8') as f:
-    f.write(' tfrkphn.89.story_hf:0 "' + HF + story + '"\n')
+    f.write(' tfrkphn.89.story_hf:0 "' + HF + '$tfrkphn.89.story$"\n')
 e = R + 'events/TFRKP_HN_events.txt'; raw = open(e, 'rb').read(); bom = raw.startswith(b'\xef\xbb\xbf'); u = raw.decode('utf-8-sig')
 a = '\tid = tfrkphn.89\r\n\ttitle = tfrkphn.89.t\r\n\tdesc = tfrkphn.89.story\r\n' if '\r\n' in u else '\tid = tfrkphn.89\n\ttitle = tfrkphn.89.t\n\tdesc = tfrkphn.89.story\n'
 nl = '\r\n' if '\r\n' in u else '\n'
