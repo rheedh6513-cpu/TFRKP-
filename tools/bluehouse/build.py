@@ -23,12 +23,33 @@ def conv(v):
         g=m.group(1) or ''
         return '청와대'+p.get(g,g)
     return re.sub(r'대통령실([은이을과]?)(?![가-힣])|대통령실()',r,v)
+def approved_entries(path):
+    # 7380처럼 이 파일에 직접 넣은 교정본은 이전 판에서 다시 만들 수 없다.
+    if not os.path.isfile(path):
+        return {}
+    with open(path, encoding='utf-8-sig') as f:
+        lines = f.read().splitlines()
+    saved = {}
+    for i, line in enumerate(lines):
+        if not line.startswith('#') or '작가 직접 집필' not in line:
+            continue
+        body = lines[i + 1] if i + 1 < len(lines) else ''
+        match = re.fullmatch(r' ([\w.]+):\d* ".*"', body)
+        if not match or match[1] in saved:
+            raise ValueError(f'작가 원고를 확인하세요: {path} {i+1}행')
+        saved[match[1]] = line + '\n' + body
+    return saved
 L=load(); out=[]; skip=[]
-for k,v in sorted(L.items()):
+saved = approved_entries(OUT)
+for k in sorted(L.keys() | saved.keys()):
+    if k in saved:
+        out.append(saved[k])
+        continue
+    v = L[k]
     if not k.startswith(('tfrkphn','TFRKPHN')) or '대통령실' not in v: continue
     m=re.search(r'(?:tfrkphn\.|_lg_)(\d+)',k); n=int(m.group(1)) if m else None
     if n in HUMAN or n in SHELL: skip.append(k); continue
     nv=conv(v)
     if nv!=v: out.append(' %s:0 "%s"'%(k,nv))
 open(OUT,'w',encoding='utf-8',newline='\n').write('﻿l_korean:\n'+'\n'.join(out)+'\n')
-print('바꿈',len(out),'건너뜀',len(skip)); print(skip)
+print('바꿈',len(out)-len(saved),'작가 원고 보존',len(saved),'건너뜀',len(skip)); print(skip)
