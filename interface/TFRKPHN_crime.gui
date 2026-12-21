@@ -1,7 +1,7 @@
 guiTypes = {
 	containerWindowType = {
 		name = "TFRKPHN_crime_container"
-		size = { width = 100%% height = 366 }
+		size = { width = 500 height = 366 }
 
 		containerWindowType = {
 			name = "TFRKPHN_crime_panel"
@@ -25,14 +25,15 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "TFRKPHN_crime_title_text"
-					position = { x = 0 y = 4 }
+					position = { x = 11 y = 3 }
 					text = "TFRKPHN_crime_title"
 					font = "hoi_18mbs"
-					format = center
-					maxWidth = 498
+					format = left
+					maxWidth = 270
 					maxHeight = 24
 					alwaystransparent = yes
 				}
+				instantTextBoxType = { name = "TFRKPHN_ui_crime_hint" position = { x = 291 y = 5 } text = "TFRKPHN_ui_crime_hint" font = "hoi_16mbs" format = right maxWidth = 196 maxHeight = 22 alwaystransparent = yes }
 			}
 
 			iconType = {
@@ -159,24 +160,30 @@ guiTypes = {
 				alwaystransparent = yes
 			}
 
+			containerWindowType = {
+				name = "TFRKPHN_ui_crime_readout"
+				position = { x = 341 y = 272 }
+				size = { width = 124 height = 58 }
+				background = { name = "background" spriteType = "GFX_tiled_decisions_bg_small" alwaystransparent = yes }
+			}
 			instantTextBoxType = {
 				name = "TFRKPHN_crime_sel_text"
-				position = { x = 336 y = 270 }
+				position = { x = 343 y = 277 }
 				text = "TFRKPHN_crime_sel_line"
 				font = "hoi_16mbs"
 				format = center
-				maxWidth = 132
+				maxWidth = 120
 				maxHeight = 22
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_crime_rate_text"
-				position = { x = 336 y = 292 }
+				position = { x = 343 y = 299 }
 				text = "TFRKPHN_crime_rate_line"
 				font = "hoi_18mbs"
 				format = center
-				maxWidth = 132
+				maxWidth = 120
 				maxHeight = 26
 				alwaystransparent = yes
 			}

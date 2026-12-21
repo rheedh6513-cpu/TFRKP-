@@ -1,7 +1,7 @@
 guiTypes = {
 	containerWindowType = {
 		name = "TFRKPHN_hong_amend_container"
-		size = { width = 100%% height = 500 }
+		size = { width = 500 height = 500 }
 
 		containerWindowType = {
 			name = "TFRKPHN_hong_amend_panel"
@@ -25,11 +25,11 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "TFRKPHN_hong_amend_title_text"
-					position = { x = 0 y = 4 }
+					position = { x = 11 y = 3 }
 					text = "TFRKPHN_hong_amend_title"
 					font = "hoi_18mbs"
-					format = center
-					maxWidth = 498
+					format = left
+					maxWidth = 476
 					alwaystransparent = yes
 				}
 			}
@@ -122,7 +122,7 @@ guiTypes = {
 					name = "TFRKPHN_hong_amend_count"
 					position = { x = 175 y = 188 }
 					text = "TFRKPHN_hong_amend_count"
-					font = "hoi_18mbs"
+					font = "hoi_24header"
 					format = center
 					maxWidth = 150
 					alwaystransparent = yes

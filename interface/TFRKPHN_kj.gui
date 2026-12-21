@@ -3,7 +3,7 @@
 guiTypes = {
 	containerWindowType = {
 		name = "TFRKPHN_kj_container"
-		size = { width = 100%% height = 470 }
+		size = { width = 500 height = 470 }
 
 		containerWindowType = {
 			name = "TFRKPHN_kj_panel"
@@ -26,13 +26,14 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "TFRKPHN_kj_title_text"
-					position = { x = 0 y = 4 }
+					position = { x = 11 y = 3 }
 					text = "TFRKPHN_kj_title"
 					font = "hoi_18mbs"
-					format = center
-					maxWidth = 498
+					format = left
+					maxWidth = 270
 					alwaystransparent = yes
 				}
+				instantTextBoxType = { name = "TFRKPHN_ui_kj_hint" position = { x = 291 y = 5 } text = "TFRKPHN_ui_kj_hint" font = "hoi_16mbs" format = right maxWidth = 196 maxHeight = 22 alwaystransparent = yes }
 			}
 			buttonType = {
 				name = "TFRKPHN_kj_sign_btn"

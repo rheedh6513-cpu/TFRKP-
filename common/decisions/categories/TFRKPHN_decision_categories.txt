@@ -2,7 +2,7 @@
 # [안내] 수정 방법: 모드 폴더의 TUTORIAL_KO.md 7~9장 참고. 새 이름에는 TFRKPHN_ 접두어를 붙이세요.
 TFRKPHN_hong_minsim_category = {
 	icon = generic_political_actions
-	priority = 200
+	priority = 54
 	allowed = { original_tag = KOR }
 	visible_when_empty = yes
 	visible = {
@@ -15,7 +15,7 @@ TFRKPHN_hong_minsim_category = {
 
 TFRKPHN_hong_invest_category = {
 	icon = generic_economy
-	priority = 190
+	priority = 51
 	allowed = { original_tag = KOR }
 	visible = {
 		has_country_flag = TFRKP_HN_hong_president
@@ -26,7 +26,7 @@ TFRKPHN_hong_invest_category = {
 
 TFRKPHN_hong_rear_category = {
 	icon = GFX_decision_icon_KOR_taiwan
-	priority = 180
+	priority = 50
 	allowed = { original_tag = KOR }
 	visible = {
 		has_country_flag = TFRKP_HN_hong_president
@@ -37,7 +37,7 @@ TFRKPHN_hong_rear_category = {
 
 TFRKPHN_hong_hourglass_category = {
 	icon = generic_political_actions
-	priority = 210
+	priority = 64
 	allowed = { original_tag = KOR }
 	visible_when_empty = yes
 	visible = {
@@ -52,7 +52,7 @@ TFRKPHN_hong_hourglass_category = {
 
 TFRKPHN_hong_amend_category = {
 	icon = generic_political_actions
-	priority = 220
+	priority = 74
 	allowed = { original_tag = KOR }
 	visible_when_empty = yes
 	visible = {
@@ -82,7 +82,7 @@ TFRKPHN_senate_category = {
 
 TFRKPHN_crime_category = {
 	icon = generic_political_actions
-	priority = 205
+	priority = 59
 	allowed = { original_tag = KOR }
 	visible_when_empty = yes
 	visible = {
@@ -97,7 +97,7 @@ TFRKPHN_crime_category = {
 # 한일 공동 핵무장: 홍준표 'PDTO 핵억지 협의' 중점 뒤 한국과 일본 양쪽에 열림
 TFRKPHN_kj_nuke_category = {
 	icon = generic_political_actions
-	priority = 150
+	priority = 48
 	allowed = { OR = { original_tag = KOR original_tag = JAP } }
 	visible_when_empty = yes
 	visible = {
@@ -110,7 +110,7 @@ TFRKPHN_kj_nuke_category = {
 # 국방부 군사 결정: 홍준표 정부에서 열림. 화면은 interface/TFRKPHN_mnd.gui
 TFRKPHN_mnd_category = {
 	icon = GFX_decision_icon_KOR_defreform_category
-	priority = 140
+	priority = 47
 	allowed = { original_tag = KOR }
 	visible_when_empty = yes
 	# 홍준표 대통령 + 「충 - 충성 충」(TFRKPHN_hong_b03_10) 완료 뒤에만 보인다
@@ -130,7 +130,7 @@ TFRKPHN_mnd_category = {
 # 「국 - 나라 국」 6각형 패널 (6도 지역 기업)
 TFRKPHN_hong_kuk_category = {
 	icon = generic_economy
-	priority = 175
+	priority = 49
 	allowed = { original_tag = KOR }
 	visible_when_empty = yes
 	visible = {
@@ -146,7 +146,7 @@ TFRKPHN_hong_kuk_category = {
 # 이인제 트리 「피닉제」 완료 뒤: 김정은 참수 작전
 TFRKPHN_lee_north_category = {
 	icon = GFX_decision_TFRKPHN_kju_target
-	priority = 210
+	priority = 64
 	scripted_gui = TFRKPHN_kju_prep_gui	# 표적지 그림 + 총알구멍 (picture 대신)
 	allowed = { original_tag = KOR }
 	visible = {
@@ -161,7 +161,7 @@ TFRKPHN_lee_north_category = {
 # 이인제 정부: 장관 칸이 없는 부처의 장관을 고른다
 TFRKPHN_lee_cabinet_category = {
 	icon = generic_political_actions
-	priority = 205
+	priority = 59
 	scripted_gui = TFRKPHN_cab_gui
 	visible_when_empty = yes
 	allowed = { original_tag = KOR }

@@ -2,27 +2,41 @@
 guiTypes = {
 	containerWindowType = {
 		name = "TFRKPHN_cho_q_container"
-		size = { width = 100%% height = 1374 }
+		size = { width = 500 height = 474 }
 		containerWindowType = {
 			name = "TFRKPHN_cho_q_panel"
 			position = { x = 0 y = 0 }
-			size = { width = 500 height = 1372 }
+			size = { width = 500 height = 470 }
 			background = { name = "background" spriteType = "GFX_tiled_decisions_bg_small" alwaystransparent = yes }
-			buttonType = { name = "TFRKPHN_cho_qb1" position = { x = 8 y = 8 } spriteType = "GFX_TFRKPHN_cho_qb1" pdx_tooltip = "TFRKPHN_cho_qb1_tt" clicksound = click_default }
-			buttonType = { name = "TFRKPHN_cho_qb2" position = { x = 8 y = 90 } spriteType = "GFX_TFRKPHN_cho_qb2" pdx_tooltip = "TFRKPHN_cho_qb2_tt" clicksound = click_default }
-			buttonType = { name = "TFRKPHN_cho_qg2" position = { x = 8 y = 90 } spriteType = "GFX_TFRKPHN_cho_qg2" pdx_tooltip = "TFRKPHN_cho_qg2_tt" }
-			buttonType = { name = "TFRKPHN_cho_qb3" position = { x = 8 y = 194 } spriteType = "GFX_TFRKPHN_cho_qb3" pdx_tooltip = "TFRKPHN_cho_qb3_tt" clicksound = click_default }
-			buttonType = { name = "TFRKPHN_cho_qb4" position = { x = 8 y = 272 } spriteType = "GFX_TFRKPHN_cho_qb4" pdx_tooltip = "TFRKPHN_cho_qb4_tt" clicksound = click_default }
-			buttonType = { name = "TFRKPHN_cho_qb5" position = { x = 8 y = 350 } spriteType = "GFX_TFRKPHN_cho_qb5" pdx_tooltip = "TFRKPHN_cho_qb5_tt" clicksound = click_default }
-			buttonType = { name = "TFRKPHN_cho_qb9" position = { x = 8 y = 428 } spriteType = "GFX_TFRKPHN_cho_qb9" pdx_tooltip = "TFRKPHN_cho_qb9_tt" clicksound = click_default }
-			buttonType = { name = "TFRKPHN_cho_qg9" position = { x = 8 y = 428 } spriteType = "GFX_TFRKPHN_cho_qg9" pdx_tooltip = "TFRKPHN_cho_qg9_tt" }
-			buttonType = { name = "TFRKPHN_cho_qb10" position = { x = 8 y = 612 } spriteType = "GFX_TFRKPHN_cho_qb10" pdx_tooltip = "TFRKPHN_cho_qb10_tt" clicksound = click_default }
-			buttonType = { name = "TFRKPHN_cho_qg10" position = { x = 8 y = 612 } spriteType = "GFX_TFRKPHN_cho_qg10" pdx_tooltip = "TFRKPHN_cho_qg10_tt" }
-			buttonType = { name = "TFRKPHN_cho_qb11" position = { x = 8 y = 716 } spriteType = "GFX_TFRKPHN_cho_qb11" pdx_tooltip = "TFRKPHN_cho_qb11_tt" clicksound = click_default }
-			buttonType = { name = "TFRKPHN_cho_qb12" position = { x = 8 y = 820 } spriteType = "GFX_TFRKPHN_cho_qb12" pdx_tooltip = "TFRKPHN_cho_qb12_tt" clicksound = click_default }
-			buttonType = { name = "TFRKPHN_cho_qb6" position = { x = 8 y = 978 } spriteType = "GFX_TFRKPHN_cho_qb6" pdx_tooltip = "TFRKPHN_cho_qb6_tt" clicksound = click_default }
-			buttonType = { name = "TFRKPHN_cho_qb7" position = { x = 8 y = 1082 } spriteType = "GFX_TFRKPHN_cho_qb7" pdx_tooltip = "TFRKPHN_cho_qb7_tt" clicksound = click_default }
-			buttonType = { name = "TFRKPHN_cho_qb8" position = { x = 8 y = 1212 } spriteType = "GFX_TFRKPHN_cho_qb8" pdx_tooltip = "TFRKPHN_cho_qb8_tt" clicksound = click_default }
+			containerWindowType = {
+				name = "TFRKPHN_ui_cho_q_header"
+				position = { x = 1 y = 0 }
+				size = { width = 498 height = 30 }
+				background = { name = "background" spriteType = "GFX_tiled_header_1" alwaystransparent = yes }
+				instantTextBoxType = { name = "TFRKPHN_ui_cho_q_title" position = { x = 11 y = 3 } text = "TFRKPHN_ui_cho_q_title" font = "hoi_18mbs" format = left maxWidth = 220 maxHeight = 24 alwaystransparent = yes }
+				instantTextBoxType = { name = "TFRKPHN_ui_cho_q_hint" position = { x = 237 y = 5 } text = "TFRKPHN_ui_cho_q_hint" font = "hoi_16mbs" format = right maxWidth = 250 maxHeight = 22 alwaystransparent = yes }
+			}
+			buttonType = { name = "TFRKPHN_ui_quote_prev" position = { x = 8 y = 38 } quadTextureSprite = "GFX_button_148x34" buttonText = "TFRKPHN_ui_quote_prev" buttonFont = "hoi_16mbs" clicksound = click_default }
+			buttonType = { name = "TFRKPHN_ui_quote_next" position = { x = 344 y = 38 } quadTextureSprite = "GFX_button_148x34" buttonText = "TFRKPHN_ui_quote_next" buttonFont = "hoi_16mbs" clicksound = click_default }
+			instantTextBoxType = { name = "TFRKPHN_ui_quote_page_0" position = { x = 158 y = 43 } text = "TFRKPHN_ui_quote_page_0" font = "hoi_18mbs" format = center maxWidth = 184 maxHeight = 24 alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ui_quote_page_1" position = { x = 158 y = 43 } text = "TFRKPHN_ui_quote_page_1" font = "hoi_18mbs" format = center maxWidth = 184 maxHeight = 24 alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ui_quote_page_2" position = { x = 158 y = 43 } text = "TFRKPHN_ui_quote_page_2" font = "hoi_18mbs" format = center maxWidth = 184 maxHeight = 24 alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ui_quote_page_3" position = { x = 158 y = 43 } text = "TFRKPHN_ui_quote_page_3" font = "hoi_18mbs" format = center maxWidth = 184 maxHeight = 24 alwaystransparent = yes }
+			buttonType = { name = "TFRKPHN_cho_qb1" position = { x = 8 y = 80 } spriteType = "GFX_TFRKPHN_cho_qb1" pdx_tooltip = "TFRKPHN_cho_qb1_tt" clicksound = click_default }
+			buttonType = { name = "TFRKPHN_cho_qb2" position = { x = 8 y = 162 } spriteType = "GFX_TFRKPHN_cho_qb2" pdx_tooltip = "TFRKPHN_cho_qb2_tt" clicksound = click_default }
+			buttonType = { name = "TFRKPHN_cho_qg2" position = { x = 8 y = 162 } spriteType = "GFX_TFRKPHN_cho_qg2" pdx_tooltip = "TFRKPHN_cho_qg2_tt" }
+			buttonType = { name = "TFRKPHN_cho_qb3" position = { x = 8 y = 266 } spriteType = "GFX_TFRKPHN_cho_qb3" pdx_tooltip = "TFRKPHN_cho_qb3_tt" clicksound = click_default }
+			buttonType = { name = "TFRKPHN_cho_qb4" position = { x = 8 y = 80 } spriteType = "GFX_TFRKPHN_cho_qb4" pdx_tooltip = "TFRKPHN_cho_qb4_tt" clicksound = click_default }
+			buttonType = { name = "TFRKPHN_cho_qb5" position = { x = 8 y = 158 } spriteType = "GFX_TFRKPHN_cho_qb5" pdx_tooltip = "TFRKPHN_cho_qb5_tt" clicksound = click_default }
+			buttonType = { name = "TFRKPHN_cho_qb9" position = { x = 8 y = 236 } spriteType = "GFX_TFRKPHN_cho_qb9" pdx_tooltip = "TFRKPHN_cho_qb9_tt" clicksound = click_default }
+			buttonType = { name = "TFRKPHN_cho_qg9" position = { x = 8 y = 236 } spriteType = "GFX_TFRKPHN_cho_qg9" pdx_tooltip = "TFRKPHN_cho_qg9_tt" }
+			buttonType = { name = "TFRKPHN_cho_qb10" position = { x = 8 y = 80 } spriteType = "GFX_TFRKPHN_cho_qb10" pdx_tooltip = "TFRKPHN_cho_qb10_tt" clicksound = click_default }
+			buttonType = { name = "TFRKPHN_cho_qg10" position = { x = 8 y = 80 } spriteType = "GFX_TFRKPHN_cho_qg10" pdx_tooltip = "TFRKPHN_cho_qg10_tt" }
+			buttonType = { name = "TFRKPHN_cho_qb11" position = { x = 8 y = 184 } spriteType = "GFX_TFRKPHN_cho_qb11" pdx_tooltip = "TFRKPHN_cho_qb11_tt" clicksound = click_default }
+			buttonType = { name = "TFRKPHN_cho_qb12" position = { x = 8 y = 288 } spriteType = "GFX_TFRKPHN_cho_qb12" pdx_tooltip = "TFRKPHN_cho_qb12_tt" clicksound = click_default }
+			buttonType = { name = "TFRKPHN_cho_qb6" position = { x = 8 y = 80 } spriteType = "GFX_TFRKPHN_cho_qb6" pdx_tooltip = "TFRKPHN_cho_qb6_tt" clicksound = click_default }
+			buttonType = { name = "TFRKPHN_cho_qb7" position = { x = 8 y = 184 } spriteType = "GFX_TFRKPHN_cho_qb7" pdx_tooltip = "TFRKPHN_cho_qb7_tt" clicksound = click_default }
+			buttonType = { name = "TFRKPHN_cho_qb8" position = { x = 8 y = 314 } spriteType = "GFX_TFRKPHN_cho_qb8" pdx_tooltip = "TFRKPHN_cho_qb8_tt" clicksound = click_default }
 		}
 	}
 }

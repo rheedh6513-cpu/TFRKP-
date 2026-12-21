@@ -1,7 +1,7 @@
 guiTypes = {
 	containerWindowType = {
 		name = "TFRKPHN_hong_minsim_container"
-		size = { width = 100%% height = 392 }
+		size = { width = 500 height = 392 }
 
 		containerWindowType = {
 			name = "TFRKPHN_hong_map_container"
@@ -25,12 +25,11 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "TFRKPHN_hong_map_title_textbox"
-					position = { x = -130 y = 2 }
-					orientation = CENTER_UP
+					position = { x = 11 y = 3 }
 					text = "TFRKPHN_hong_map_title"
 					font = "hoi_18mbs"
 					format = left
-					maxWidth = 300
+					maxWidth = 256
 					alwaystransparent = yes
 				}
 			}
@@ -244,7 +243,7 @@ guiTypes = {
 		containerWindowType = {
 			name = "TFRKPHN_hong_avg_container"
 			position = { x = 283 y = 0 }
-			size = { width = 125 height = 388 }
+			size = { width = 217 height = 388 }
 
 			background = {
 				name = "background"
@@ -255,7 +254,7 @@ guiTypes = {
 			containerWindowType = {
 				name = "TFRKPHN_hong_avg_title_container"
 				position = { x = 1 y = 0 }
-				size = { width = 123 height = 30 }
+				size = { width = 215 height = 30 }
 				background = {
 					name = "background"
 					spriteType = "GFX_tiled_header_1"
@@ -263,341 +262,341 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "TFRKPHN_hong_avg_title_textbox"
-					position = { x = 8 y = 2 }
+					position = { x = 11 y = 3 }
 					text = "TFRKPHN_hong_avg_title"
 					font = "hoi_18mbs"
 					format = left
-					maxWidth = 110
+					maxWidth = 190
 					alwaystransparent = yes
 				}
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_col_region"
-				position = { x = 8 y = 36 }
+				position = { x = 12 y = 36 }
 				text = "TFRKPHN_hong_avg_col_region"
 				font = "hoi_16mbs"
 				format = left
-				maxWidth = 48
+				maxWidth = 62
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_col_ppp"
-				position = { x = 56 y = 36 }
+				position = { x = 80 y = 36 }
 				text = "TFRKPHN_hong_avg_col_ppp"
 				font = "hoi_16mbs"
 				format = right
-				maxWidth = 32
+				maxWidth = 52
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_col_dpk"
-				position = { x = 90 y = 36 }
+				position = { x = 149 y = 36 }
 				text = "TFRKPHN_hong_avg_col_dpk"
 				font = "hoi_16mbs"
 				format = right
-				maxWidth = 32
+				maxWidth = 56
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_name_seoul"
-				position = { x = 8 y = 58 }
+				position = { x = 12 y = 58 }
 				text = "TFRKPHN_hong_avg_name_seoul"
 				font = "hoi_16mbs"
 				format = left
-				maxWidth = 48
+				maxWidth = 62
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_ppp_seoul"
-				position = { x = 56 y = 58 }
+				position = { x = 80 y = 58 }
 				text = "TFRKPHN_hong_avg_ppp_seoul"
 				font = "hoi_16mbs"
 				format = right
-				maxWidth = 32
+				maxWidth = 52
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_dpk_seoul"
-				position = { x = 90 y = 58 }
+				position = { x = 149 y = 58 }
 				text = "TFRKPHN_hong_avg_dpk_seoul"
 				font = "hoi_16mbs"
 				format = right
-				maxWidth = 32
+				maxWidth = 56
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_name_gyeonggi"
-				position = { x = 8 y = 82 }
+				position = { x = 12 y = 82 }
 				text = "TFRKPHN_hong_avg_name_gyeonggi"
 				font = "hoi_16mbs"
 				format = left
-				maxWidth = 48
+				maxWidth = 62
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_ppp_gyeonggi"
-				position = { x = 56 y = 82 }
+				position = { x = 80 y = 82 }
 				text = "TFRKPHN_hong_avg_ppp_gyeonggi"
 				font = "hoi_16mbs"
 				format = right
-				maxWidth = 32
+				maxWidth = 52
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_dpk_gyeonggi"
-				position = { x = 90 y = 82 }
+				position = { x = 149 y = 82 }
 				text = "TFRKPHN_hong_avg_dpk_gyeonggi"
 				font = "hoi_16mbs"
 				format = right
-				maxWidth = 32
+				maxWidth = 56
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_name_gangwon"
-				position = { x = 8 y = 106 }
+				position = { x = 12 y = 106 }
 				text = "TFRKPHN_hong_avg_name_gangwon"
 				font = "hoi_16mbs"
 				format = left
-				maxWidth = 48
+				maxWidth = 62
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_ppp_gangwon"
-				position = { x = 56 y = 106 }
+				position = { x = 80 y = 106 }
 				text = "TFRKPHN_hong_avg_ppp_gangwon"
 				font = "hoi_16mbs"
 				format = right
-				maxWidth = 32
+				maxWidth = 52
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_dpk_gangwon"
-				position = { x = 90 y = 106 }
+				position = { x = 149 y = 106 }
 				text = "TFRKPHN_hong_avg_dpk_gangwon"
 				font = "hoi_16mbs"
 				format = right
-				maxWidth = 32
+				maxWidth = 56
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_name_chungcheong"
-				position = { x = 8 y = 130 }
+				position = { x = 12 y = 130 }
 				text = "TFRKPHN_hong_avg_name_chungcheong"
 				font = "hoi_16mbs"
 				format = left
-				maxWidth = 48
+				maxWidth = 62
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_ppp_chungcheong"
-				position = { x = 56 y = 130 }
+				position = { x = 80 y = 130 }
 				text = "TFRKPHN_hong_avg_ppp_chungcheong"
 				font = "hoi_16mbs"
 				format = right
-				maxWidth = 32
+				maxWidth = 52
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_dpk_chungcheong"
-				position = { x = 90 y = 130 }
+				position = { x = 149 y = 130 }
 				text = "TFRKPHN_hong_avg_dpk_chungcheong"
 				font = "hoi_16mbs"
 				format = right
-				maxWidth = 32
+				maxWidth = 56
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_name_jeonbuk"
-				position = { x = 8 y = 154 }
+				position = { x = 12 y = 154 }
 				text = "TFRKPHN_hong_avg_name_jeonbuk"
 				font = "hoi_16mbs"
 				format = left
-				maxWidth = 48
+				maxWidth = 62
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_ppp_jeonbuk"
-				position = { x = 56 y = 154 }
+				position = { x = 80 y = 154 }
 				text = "TFRKPHN_hong_avg_ppp_jeonbuk"
 				font = "hoi_16mbs"
 				format = right
-				maxWidth = 32
+				maxWidth = 52
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_dpk_jeonbuk"
-				position = { x = 90 y = 154 }
+				position = { x = 149 y = 154 }
 				text = "TFRKPHN_hong_avg_dpk_jeonbuk"
 				font = "hoi_16mbs"
 				format = right
-				maxWidth = 32
+				maxWidth = 56
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_name_jeonnam"
-				position = { x = 8 y = 178 }
+				position = { x = 12 y = 178 }
 				text = "TFRKPHN_hong_avg_name_jeonnam"
 				font = "hoi_16mbs"
 				format = left
-				maxWidth = 48
+				maxWidth = 62
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_ppp_jeonnam"
-				position = { x = 56 y = 178 }
+				position = { x = 80 y = 178 }
 				text = "TFRKPHN_hong_avg_ppp_jeonnam"
 				font = "hoi_16mbs"
 				format = right
-				maxWidth = 32
+				maxWidth = 52
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_dpk_jeonnam"
-				position = { x = 90 y = 178 }
+				position = { x = 149 y = 178 }
 				text = "TFRKPHN_hong_avg_dpk_jeonnam"
 				font = "hoi_16mbs"
 				format = right
-				maxWidth = 32
+				maxWidth = 56
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_name_gyeongbuk"
-				position = { x = 8 y = 202 }
+				position = { x = 12 y = 202 }
 				text = "TFRKPHN_hong_avg_name_gyeongbuk"
 				font = "hoi_16mbs"
 				format = left
-				maxWidth = 48
+				maxWidth = 62
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_ppp_gyeongbuk"
-				position = { x = 56 y = 202 }
+				position = { x = 80 y = 202 }
 				text = "TFRKPHN_hong_avg_ppp_gyeongbuk"
 				font = "hoi_16mbs"
 				format = right
-				maxWidth = 32
+				maxWidth = 52
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_dpk_gyeongbuk"
-				position = { x = 90 y = 202 }
+				position = { x = 149 y = 202 }
 				text = "TFRKPHN_hong_avg_dpk_gyeongbuk"
 				font = "hoi_16mbs"
 				format = right
-				maxWidth = 32
+				maxWidth = 56
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_name_gyeongnam"
-				position = { x = 8 y = 226 }
+				position = { x = 12 y = 226 }
 				text = "TFRKPHN_hong_avg_name_gyeongnam"
 				font = "hoi_16mbs"
 				format = left
-				maxWidth = 48
+				maxWidth = 62
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_ppp_gyeongnam"
-				position = { x = 56 y = 226 }
+				position = { x = 80 y = 226 }
 				text = "TFRKPHN_hong_avg_ppp_gyeongnam"
 				font = "hoi_16mbs"
 				format = right
-				maxWidth = 32
+				maxWidth = 52
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_dpk_gyeongnam"
-				position = { x = 90 y = 226 }
+				position = { x = 149 y = 226 }
 				text = "TFRKPHN_hong_avg_dpk_gyeongnam"
 				font = "hoi_16mbs"
 				format = right
-				maxWidth = 32
+				maxWidth = 56
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_name_jeju"
-				position = { x = 8 y = 250 }
+				position = { x = 12 y = 250 }
 				text = "TFRKPHN_hong_avg_name_jeju"
 				font = "hoi_16mbs"
 				format = left
-				maxWidth = 48
+				maxWidth = 62
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_ppp_jeju"
-				position = { x = 56 y = 250 }
+				position = { x = 80 y = 250 }
 				text = "TFRKPHN_hong_avg_ppp_jeju"
 				font = "hoi_16mbs"
 				format = right
-				maxWidth = 32
+				maxWidth = 52
 				maxHeight = 20
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_dpk_jeju"
-				position = { x = 90 y = 250 }
+				position = { x = 149 y = 250 }
 				text = "TFRKPHN_hong_avg_dpk_jeju"
 				font = "hoi_16mbs"
 				format = right
-				maxWidth = 32
+				maxWidth = 56
 				maxHeight = 20
 				alwaystransparent = yes
 			}
@@ -605,7 +604,7 @@ guiTypes = {
 			containerWindowType = {
 				name = "TFRKPHN_hong_avg_total_container"
 				position = { x = 1 y = 278 }
-				size = { width = 123 height = 28 }
+				size = { width = 215 height = 28 }
 				background = {
 					name = "background"
 					spriteType = "GFX_tiled_header_1"
@@ -613,44 +612,44 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "TFRKPHN_hong_avg_total_textbox"
-					position = { x = 8 y = 2 }
+					position = { x = 11 y = 2 }
 					text = "TFRKPHN_hong_avg_total_title"
 					font = "hoi_18mbs"
 					format = left
-					maxWidth = 110
+					maxWidth = 192
 					alwaystransparent = yes
 				}
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_total_ppp"
-				position = { x = 8 y = 314 }
+				position = { x = 12 y = 314 }
 				text = "TFRKPHN_hong_avg_total_ppp"
 				font = "hoi_18mbs"
 				format = left
-				maxWidth = 112
+				maxWidth = 192
 				maxHeight = 24
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_total_dpk"
-				position = { x = 8 y = 340 }
+				position = { x = 12 y = 340 }
 				text = "TFRKPHN_hong_avg_total_dpk"
 				font = "hoi_18mbs"
 				format = left
-				maxWidth = 112
+				maxWidth = 192
 				maxHeight = 24
 				alwaystransparent = yes
 			}
 
 			instantTextBoxType = {
 				name = "TFRKPHN_hong_avg_note"
-				position = { x = 8 y = 366 }
+				position = { x = 12 y = 366 }
 				text = "TFRKPHN_hong_avg_note"
 				font = "hoi_16mbs"
 				format = left
-				maxWidth = 112
+				maxWidth = 192
 				maxHeight = 20
 				alwaystransparent = yes
 			}

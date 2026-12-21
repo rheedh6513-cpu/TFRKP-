@@ -2,10 +2,18 @@
 guiTypes = {
 	containerWindowType = {
 		name = "TFRKPHN_woo_eul_container"
-		size = { width = 100%% height = 372 }
+		size = { width = 500 height = 402 }
+		containerWindowType = {
+			name = "TFRKPHN_ui_woo_eul_header"
+			position = { x = 1 y = 0 }
+			size = { width = 498 height = 30 }
+			background = { name = "background" spriteType = "GFX_tiled_header_1" alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ui_woo_eul_title" position = { x = 11 y = 3 } text = "TFRKPHN_ui_woo_eul_title" font = "hoi_18mbs" format = left maxWidth = 220 maxHeight = 24 alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_ui_woo_eul_hint" position = { x = 237 y = 5 } text = "TFRKPHN_ui_woo_eul_hint" font = "hoi_16mbs" format = right maxWidth = 250 maxHeight = 22 alwaystransparent = yes }
+		}
 		containerWindowType = {
 			name = "TFRKPHN_woo_eul_panel"
-			position = { x = 0 y = 0 }
+			position = { x = 0 y = 30 }
 			size = { width = 500 height = 370 }
 			background = { name = "background" spriteType = "GFX_tiled_decisions_bg_small" alwaystransparent = yes }
 			buttonType = { name = "TFRKPHN_woo_eul_b1" position = { x = 6 y = 8 } spriteType = "GFX_TFRKPHN_woo_eul_1" pdx_tooltip = "TFRKPHN_woo_eul_b1_tt" clicksound = click_default }

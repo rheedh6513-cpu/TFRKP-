@@ -3,7 +3,7 @@
 guiTypes = {
 	containerWindowType = {
 		name = "TFRKPHN_mnd_container"
-		size = { width = 100%% height = 492 }
+		size = { width = 500 height = 492 }
 
 		containerWindowType = {
 			name = "TFRKPHN_mnd_panel"
@@ -27,11 +27,11 @@ guiTypes = {
 				}
 				instantTextBoxType = {
 					name = "TFRKPHN_mnd_title_text"
-					position = { x = 4 y = 4 }
+					position = { x = 11 y = 3 }
 					text = "TFRKPHN_mnd_title"
-					font = "hoi_16mbs"
-					format = center
-					maxWidth = 404
+					font = "hoi_18mbs"
+					format = left
+					maxWidth = 394
 					alwaystransparent = yes
 				}
 				buttonType = {
@@ -367,87 +367,87 @@ guiTypes = {
 			}
 			buttonType = {
 				name = "TFRKPHN_mnd_btn_army"
-				position = { x = 24 y = 47 }
+				position = { x = 33 y = 37 }
 				spriteType = "GFX_TFRKPHN_mnd_btn_army"
 				pdx_tooltip = "TFRKPHN_mnd_army_tt"
 				clicksound = click_default
 			}
 			buttonType = {
 				name = "TFRKPHN_mnd_btn_navy"
-				position = { x = 27 y = 167 }
+				position = { x = 36 y = 180 }
 				spriteType = "GFX_TFRKPHN_mnd_btn_navy"
 				pdx_tooltip = "TFRKPHN_mnd_navy_tt"
 				clicksound = click_default
 			}
 			buttonType = {
 				name = "TFRKPHN_mnd_btn_air"
-				position = { x = 380 y = 60 }
+				position = { x = 370 y = 52 }
 				spriteType = "GFX_TFRKPHN_mnd_btn_air"
 				pdx_tooltip = "TFRKPHN_mnd_air_tt"
 				clicksound = click_default
 			}
 			buttonType = {
 				name = "TFRKPHN_mnd_btn_marine"
-				position = { x = 380 y = 167 }
+				position = { x = 370 y = 180 }
 				spriteType = "GFX_TFRKPHN_mnd_btn_marine"
 				pdx_tooltip = "TFRKPHN_mnd_marine_tt"
 				clicksound = click_default
 			}
 			buttonType = {
 				name = "TFRKPHN_mnd_btn_mnd"
-				position = { x = 167 y = 98 }
+				position = { x = 167 y = 93 }
 				spriteType = "GFX_TFRKPHN_mnd_btn_mnd"
 				pdx_tooltip = "TFRKPHN_mnd_mnd_tt"
 				clicksound = click_default
 			}
 			instantTextBoxType = {
 				name = "TFRKPHN_mnd_st_army"
-				position = { x = 8 y = 292 }
+				position = { x = 30 y = 146 }
 				text = "TFRKPHN_mnd_st_army"
 				font = "hoi_16mbs"
 				format = center
 				maxWidth = 96
-				maxHeight = 34
+				maxHeight = 22
 				alwaystransparent = yes
 			}
 			instantTextBoxType = {
 				name = "TFRKPHN_mnd_st_navy"
-				position = { x = 106 y = 292 }
+				position = { x = 30 y = 289 }
 				text = "TFRKPHN_mnd_st_navy"
 				font = "hoi_16mbs"
 				format = center
 				maxWidth = 96
-				maxHeight = 34
+				maxHeight = 22
 				alwaystransparent = yes
 			}
 			instantTextBoxType = {
 				name = "TFRKPHN_mnd_st_air"
-				position = { x = 204 y = 292 }
+				position = { x = 374 y = 146 }
 				text = "TFRKPHN_mnd_st_air"
 				font = "hoi_16mbs"
 				format = center
 				maxWidth = 96
-				maxHeight = 34
+				maxHeight = 22
 				alwaystransparent = yes
 			}
 			instantTextBoxType = {
 				name = "TFRKPHN_mnd_st_marine"
-				position = { x = 302 y = 292 }
+				position = { x = 374 y = 289 }
 				text = "TFRKPHN_mnd_st_marine"
 				font = "hoi_16mbs"
 				format = center
 				maxWidth = 96
-				maxHeight = 34
+				maxHeight = 22
 				alwaystransparent = yes
 			}
 			instantTextBoxType = {
 				name = "TFRKPHN_mnd_st_mnd"
-				position = { x = 400 y = 292 }
+				position = { x = 202 y = 221 }
 				text = "TFRKPHN_mnd_st_mnd"
 				font = "hoi_16mbs"
 				format = center
 				maxWidth = 96
-				maxHeight = 34
+				maxHeight = 22
 				alwaystransparent = yes
 			}
 			# 개혁 완료 목록: 끝낸 개혁이 끝낸 순서대로 4칸씩 줄지어 쌓인다 (배열 TFRKPHN_mnd_done)
