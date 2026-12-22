@@ -1,12 +1,37 @@
 # [안내] 오세훈 정부: 시장과 도지사 칸의 효과. gov_build.py가 만든다.
-# 도 변동치를 한 번 붙인다
+# 경기도와 충청북도는 도 명칭과 효과를 그대로 두고 도기 변경일에 그림만 바꾼다.
+TFRKPHN_gov_sync_provincial_ci = {
+	1041 = {
+		if = {
+			limit = { is_owned_by = KOR date < 2021.3.16 }
+			if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_gyeonggi_do } } remove_dynamic_modifier = { modifier = TFRKPHN_gyeonggi_do } }
+			if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_gyeonggi_do_old } } } add_dynamic_modifier = { modifier = TFRKPHN_gyeonggi_do_old } }
+		}
+		else_if = {
+			limit = { is_owned_by = KOR }
+			if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_gyeonggi_do_old } } remove_dynamic_modifier = { modifier = TFRKPHN_gyeonggi_do_old } }
+			if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_gyeonggi_do } } } add_dynamic_modifier = { modifier = TFRKPHN_gyeonggi_do } }
+		}
+	}
+	525 = {
+		if = {
+			limit = { is_owned_by = KOR date < 2023.10.6 }
+			if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_chungbuk_do } } remove_dynamic_modifier = { modifier = TFRKPHN_chungbuk_do } }
+			if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_chungbuk_do_old } } } add_dynamic_modifier = { modifier = TFRKPHN_chungbuk_do_old } }
+		}
+		else_if = {
+			limit = { is_owned_by = KOR }
+			if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_chungbuk_do_old } } remove_dynamic_modifier = { modifier = TFRKPHN_chungbuk_do_old } }
+			if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_chungbuk_do } } } add_dynamic_modifier = { modifier = TFRKPHN_chungbuk_do } }
+		}
+	}
+}
+# 나머지 도 변동치를 한 번 붙인다
 TFRKPHN_gov_setup = {
 	set_country_flag = TFRKPHN_gov_inited
-	1041 = { if = { limit = { is_owned_by = KOR NOT = { has_dynamic_modifier = { modifier = TFRKPHN_gyeonggi_do } } } add_dynamic_modifier = { modifier = TFRKPHN_gyeonggi_do } } }
 	if = { limit = { NOT = { has_country_flag = TFRKPHN_gangwon_special } }
 		871 = { if = { limit = { is_owned_by = KOR NOT = { has_dynamic_modifier = { modifier = TFRKPHN_gangwon_do } } } add_dynamic_modifier = { modifier = TFRKPHN_gangwon_do } } }
 	}
-	525 = { if = { limit = { is_owned_by = KOR NOT = { has_dynamic_modifier = { modifier = TFRKPHN_chungbuk_do } } } add_dynamic_modifier = { modifier = TFRKPHN_chungbuk_do } } }
 	525 = { if = { limit = { is_owned_by = KOR NOT = { has_dynamic_modifier = { modifier = TFRKPHN_chungnam_do } } } add_dynamic_modifier = { modifier = TFRKPHN_chungnam_do } } }
 	if = { limit = { NOT = { has_country_flag = TFRKPHN_jeonbuk_special } }
 		869 = { if = { limit = { is_owned_by = KOR NOT = { has_dynamic_modifier = { modifier = TFRKPHN_jeonbuk_do } } } add_dynamic_modifier = { modifier = TFRKPHN_jeonbuk_do } } }
