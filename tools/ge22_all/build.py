@@ -58,6 +58,7 @@ country_event = {
 		}
 		if = { limit = { has_variable = KOR_NatAsm_ORP_seats } set_variable = { KOR_NatAsm_ORP_seats = 0 } }
 		KOR_rerender_NatAsm = yes
+		hidden_effect = { TFRKPHN_ge22_tv_start = yes }
 		custom_effect_tooltip = KOR_NatAsm_changed_tt
 	}
 }

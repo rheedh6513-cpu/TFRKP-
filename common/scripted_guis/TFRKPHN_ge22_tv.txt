@@ -1,0 +1,68 @@
+scripted_gui = {
+    TFRKPHN_ge22_tv_2_play = {
+        context_type = player_context
+        parent_window_token = top_bar
+        window_name = "TFRKPHN_ge22_tv_2_play_window"
+        visible = { original_tag = KOR has_country_flag = TFRKPHN_ge22_tv_open check_variable = { TFRKPHN_ge22_tv_route = 2 } NOT = { has_country_flag = TFRKPHN_ge22_tv_final } }
+        ai_enabled = { always = no }
+        effects = {
+            TFRKPHN_ge22_tv_2_play_skip_click = { set_country_flag = TFRKPHN_ge22_tv_final }
+            TFRKPHN_ge22_tv_2_play_exit_click = { clr_country_flag = TFRKPHN_ge22_tv_open clr_country_flag = TFRKPHN_ge22_tv_final }
+        }
+    }
+    TFRKPHN_ge22_tv_2_final = {
+        context_type = player_context
+        parent_window_token = top_bar
+        window_name = "TFRKPHN_ge22_tv_2_final_window"
+        visible = { original_tag = KOR has_country_flag = TFRKPHN_ge22_tv_open check_variable = { TFRKPHN_ge22_tv_route = 2 } has_country_flag = TFRKPHN_ge22_tv_final }
+        ai_enabled = { always = no }
+        effects = {
+            TFRKPHN_ge22_tv_2_final_replay_click = { clr_country_flag = TFRKPHN_ge22_tv_final }
+            TFRKPHN_ge22_tv_2_final_exit_click = { clr_country_flag = TFRKPHN_ge22_tv_open clr_country_flag = TFRKPHN_ge22_tv_final }
+        }
+    }
+    TFRKPHN_ge22_tv_3_play = {
+        context_type = player_context
+        parent_window_token = top_bar
+        window_name = "TFRKPHN_ge22_tv_3_play_window"
+        visible = { original_tag = KOR has_country_flag = TFRKPHN_ge22_tv_open check_variable = { TFRKPHN_ge22_tv_route = 3 } NOT = { has_country_flag = TFRKPHN_ge22_tv_final } }
+        ai_enabled = { always = no }
+        effects = {
+            TFRKPHN_ge22_tv_3_play_skip_click = { set_country_flag = TFRKPHN_ge22_tv_final }
+            TFRKPHN_ge22_tv_3_play_exit_click = { clr_country_flag = TFRKPHN_ge22_tv_open clr_country_flag = TFRKPHN_ge22_tv_final }
+        }
+    }
+    TFRKPHN_ge22_tv_3_final = {
+        context_type = player_context
+        parent_window_token = top_bar
+        window_name = "TFRKPHN_ge22_tv_3_final_window"
+        visible = { original_tag = KOR has_country_flag = TFRKPHN_ge22_tv_open check_variable = { TFRKPHN_ge22_tv_route = 3 } has_country_flag = TFRKPHN_ge22_tv_final }
+        ai_enabled = { always = no }
+        effects = {
+            TFRKPHN_ge22_tv_3_final_replay_click = { clr_country_flag = TFRKPHN_ge22_tv_final }
+            TFRKPHN_ge22_tv_3_final_exit_click = { clr_country_flag = TFRKPHN_ge22_tv_open clr_country_flag = TFRKPHN_ge22_tv_final }
+        }
+    }
+    TFRKPHN_ge22_tv_4_play = {
+        context_type = player_context
+        parent_window_token = top_bar
+        window_name = "TFRKPHN_ge22_tv_4_play_window"
+        visible = { original_tag = KOR has_country_flag = TFRKPHN_ge22_tv_open check_variable = { TFRKPHN_ge22_tv_route = 4 } NOT = { has_country_flag = TFRKPHN_ge22_tv_final } }
+        ai_enabled = { always = no }
+        effects = {
+            TFRKPHN_ge22_tv_4_play_skip_click = { set_country_flag = TFRKPHN_ge22_tv_final }
+            TFRKPHN_ge22_tv_4_play_exit_click = { clr_country_flag = TFRKPHN_ge22_tv_open clr_country_flag = TFRKPHN_ge22_tv_final }
+        }
+    }
+    TFRKPHN_ge22_tv_4_final = {
+        context_type = player_context
+        parent_window_token = top_bar
+        window_name = "TFRKPHN_ge22_tv_4_final_window"
+        visible = { original_tag = KOR has_country_flag = TFRKPHN_ge22_tv_open check_variable = { TFRKPHN_ge22_tv_route = 4 } has_country_flag = TFRKPHN_ge22_tv_final }
+        ai_enabled = { always = no }
+        effects = {
+            TFRKPHN_ge22_tv_4_final_replay_click = { clr_country_flag = TFRKPHN_ge22_tv_final }
+            TFRKPHN_ge22_tv_4_final_exit_click = { clr_country_flag = TFRKPHN_ge22_tv_open clr_country_flag = TFRKPHN_ge22_tv_final }
+        }
+    }
+}
