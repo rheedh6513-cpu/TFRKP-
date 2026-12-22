@@ -248,7 +248,7 @@ eff += '\tset_variable = { TFRKPHN_bl_all = 0 }\n'
 for p in PARTIES:
     eff += f'\tadd_to_variable = {{ TFRKPHN_bl_all = KOR_NatAsm_{p}_seats }}\n'
 eff += '\tif = { limit = { check_variable = { TFRKPHN_bl_all < 1 } } set_variable = { TFRKPHN_bl_all = 300 } }\n'
-eff += '\tset_variable = { TFRKPHN_bl_need = TFRKPHN_bl_all }\n\tdivide_variable = { TFRKPHN_bl_need = 2 }\n\tround_variable = TFRKPHN_bl_need\n\tadd_to_variable = { TFRKPHN_bl_need = 1 }\n}\n'
+eff += '\tset_variable = { TFRKPHN_bl_need = TFRKPHN_bl_all }\n\tdivide_variable = { TFRKPHN_bl_need = 2 }\n\tround_variable = TFRKPHN_bl_need\n\tadd_to_variable = { TFRKPHN_bl_need = 1 }\n\tTFRKPHN_rc_sync = yes\n}\n'
 eff += '''# 모든 정당의 찬성 비율을 TFRKPHN_bl_d 만큼 더한다 (군소 정당만이면 TFRKPHN_bl_small = 1)
 TFRKPHN_bl_add = {
 	if = { limit = { NOT = { check_variable = { TFRKPHN_bl_small = 1 } } } add_to_variable = { TFRKPHN_bl_fPPP = TFRKPHN_bl_d } add_to_variable = { TFRKPHN_bl_fDP = TFRKPHN_bl_d } }
@@ -264,6 +264,7 @@ TFRKPHN_bl_daily = {
 	TFRKPHN_bl_count = yes
 	if = { limit = { check_variable = { TFRKPHN_bl_yes > 179.5 } }
 		set_variable = { TFRKPHN_bl_days = 0 }
+		TFRKPHN_rc_finish = yes
 		clr_country_flag = TFRKPHN_bl_on
 		country_event = { id = tfrkphn.7385 }
 	}
@@ -271,6 +272,7 @@ TFRKPHN_bl_daily = {
 	subtract_from_variable = { TFRKPHN_bl_days = 1 }
 	if = { limit = { check_variable = { TFRKPHN_bl_days < 0.5 } }
 		TFRKPHN_bl_count = yes
+		TFRKPHN_rc_finish = yes
 		clr_country_flag = TFRKPHN_bl_on
 		if = { limit = { check_variable = { TFRKPHN_bl_yes > TFRKPHN_bl_need } } country_event = { id = tfrkphn.7385 } }
 		else_if = { limit = { check_variable = { TFRKPHN_bl_yes = TFRKPHN_bl_need } } country_event = { id = tfrkphn.7385 } }
@@ -385,6 +387,7 @@ TFRKPHN_pq_category = {
 	visible_when_empty = yes
 }
 TFRKPHN_bl_category = {
+	scripted_gui = TFRKPHN_rc_panel
 	icon = generic_political_actions
 	priority = 238
 	allowed = { original_tag = KOR }

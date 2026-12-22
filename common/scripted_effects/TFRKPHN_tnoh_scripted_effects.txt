@@ -300,6 +300,7 @@ TFRKPHN_bl_count = {
 	divide_variable = { TFRKPHN_bl_need = 2 }
 	round_variable = TFRKPHN_bl_need
 	add_to_variable = { TFRKPHN_bl_need = 1 }
+	TFRKPHN_rc_sync = yes
 }
 # 모든 정당의 찬성 비율을 TFRKPHN_bl_d 만큼 더한다 (군소 정당만이면 TFRKPHN_bl_small = 1)
 TFRKPHN_bl_add = {
@@ -316,6 +317,7 @@ TFRKPHN_bl_daily = {
 	TFRKPHN_bl_count = yes
 	if = { limit = { check_variable = { TFRKPHN_bl_yes > 179.5 } }
 		set_variable = { TFRKPHN_bl_days = 0 }
+		TFRKPHN_rc_finish = yes
 		clr_country_flag = TFRKPHN_bl_on
 		country_event = { id = tfrkphn.7385 }
 	}
@@ -323,6 +325,7 @@ TFRKPHN_bl_daily = {
 	subtract_from_variable = { TFRKPHN_bl_days = 1 }
 	if = { limit = { check_variable = { TFRKPHN_bl_days < 0.5 } }
 		TFRKPHN_bl_count = yes
+		TFRKPHN_rc_finish = yes
 		clr_country_flag = TFRKPHN_bl_on
 		if = { limit = { check_variable = { TFRKPHN_bl_yes > TFRKPHN_bl_need } } country_event = { id = tfrkphn.7385 } }
 		else_if = { limit = { check_variable = { TFRKPHN_bl_yes = TFRKPHN_bl_need } } country_event = { id = tfrkphn.7385 } }
