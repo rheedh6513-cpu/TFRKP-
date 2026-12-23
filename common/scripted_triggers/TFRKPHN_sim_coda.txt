@@ -1,0 +1,19 @@
+TFRKPHN_sx_in_office = {
+	original_tag = KOR
+	has_country_flag = TFRKPHN_e21_sim_pres
+	has_focus_tree = TFRKPHN_sim_tree
+	has_country_flag = TFRKPHN_sim_reform_open
+	has_country_leader = { character = KOR_sim_sang_jung_char ruling_only = yes }
+	NOT = { has_country_flag = TFRKPHN_sim_ge28_done }
+	NOT = { has_global_flag = TFRKPHN_sim_ended }
+}
+TFRKPHN_sx_reformed = {
+	check_variable = { TFRKPHN_sim_rock > 5.99 }
+	check_variable = { TFRKPHN_sim_people > 49.99 }
+}
+TFRKPHN_sx_strike_risk = {
+	OR = {
+		check_variable = { TFRKPHN_sim_people < 45 }
+		AND = { has_country_flag = TFRKPHN_sim_too_slow check_variable = { TFRKPHN_sim_rock < 4 } }
+	}
+}

@@ -1,0 +1,283 @@
+add_namespace = tfrkphn
+
+country_event = {
+	id = tfrkphn.7932
+	title = tfrkphn.7932.t
+	desc = tfrkphn.7932.d
+	picture = GFX_TFRKPHN_sim_7932
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { TFRKPHN_sx_in_office = yes }
+	option = {
+		name = tfrkphn.7932.a
+		trigger = { TFRKPHN_sx_in_office = yes }
+		ai_chance = { factor = 70 }
+		add_stability = -0.03
+		custom_effect_tooltip = TFRKPHN_sx_refused_tt
+		hidden_effect = {
+			set_country_flag = TFRKPHN_sx_read_7932
+			set_country_flag = TFRKPHN_sx_refused
+			set_country_flag = TFRKPHN_sim_desc_set
+			KOR_sim_sang_jung_char = { set_portraits = { civilian = { large = GFX_portrait_TFRKPHN_sim_7932_refused } } }
+			set_country_leader_description = { ideology = social_democrat desc = TFRKPHN_sx_refused_desc }
+			TFRKPHN_sx_clear_spirit = yes
+			add_ideas = TFRKPHN_sx_spirit_faith
+			add_to_variable = { TFRKPHN_sim_people = 5 }
+			clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 }
+			TFRKPHN_sim_seats_calc = yes
+		}
+	}
+	option = {
+		name = tfrkphn.7932.b
+		trigger = { TFRKPHN_sx_in_office = yes }
+		ai_chance = { factor = 30 }
+		add_stability = 0.03
+		custom_effect_tooltip = TFRKPHN_sx_allowed_tt
+		hidden_effect = {
+			set_country_flag = TFRKPHN_sx_read_7932
+			set_country_flag = TFRKPHN_sx_allowed
+			set_country_flag = TFRKPHN_sim_desc_set
+			KOR_sim_sang_jung_char = { set_portraits = { civilian = { large = GFX_portrait_TFRKPHN_sim_7932_allowed } } }
+			set_country_leader_description = { ideology = social_democrat desc = TFRKPHN_sx_allowed_desc }
+			TFRKPHN_sx_clear_spirit = yes
+			add_ideas = TFRKPHN_sx_spirit_order
+			add_to_variable = { TFRKPHN_sim_people = -10 }
+			clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 }
+			TFRKPHN_sim_seats_calc = yes
+		}
+	}
+	option = {
+		name = tfrkphn.7932.c
+		trigger = { TFRKPHN_sx_in_office = no }
+	}
+}
+
+country_event = {
+	id = tfrkphn.7933
+	title = tfrkphn.7933.t
+	desc = tfrkphn.7933.d
+	picture = GFX_TFRKPHN_sim_7933
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { TFRKPHN_sx_in_office = yes }
+	option = {
+		name = tfrkphn.7933.a
+		hidden_effect = { set_country_flag = TFRKPHN_sx_read_7933 }
+	}
+}
+
+country_event = {
+	id = tfrkphn.7934
+	title = tfrkphn.7934.t
+	desc = tfrkphn.7934.d
+	picture = GFX_TFRKPHN_sim_7934
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { TFRKPHN_sx_in_office = yes }
+	option = {
+		name = tfrkphn.7934.a
+		hidden_effect = { set_country_flag = TFRKPHN_sx_read_7934 }
+	}
+}
+
+country_event = {
+	id = tfrkphn.7935
+	title = tfrkphn.7935.t
+	desc = tfrkphn.7935.d
+	picture = GFX_TFRKPHN_sim_7935
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { TFRKPHN_sx_in_office = yes }
+	option = {
+		name = tfrkphn.7935.a
+		hidden_effect = { set_country_flag = TFRKPHN_sx_read_7935 }
+	}
+}
+
+country_event = {
+	id = tfrkphn.7936
+	title = tfrkphn.7936.t
+	desc = tfrkphn.7936.d
+	picture = GFX_TFRKPHN_sim_7936
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { TFRKPHN_sx_in_office = yes }
+	option = {
+		name = tfrkphn.7936.a
+		hidden_effect = { set_country_flag = TFRKPHN_sx_read_7936 }
+	}
+}
+
+country_event = {
+	id = tfrkphn.7937
+	title = tfrkphn.7937.t
+	desc = tfrkphn.7937.d
+	picture = GFX_TFRKPHN_rice_price
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { TFRKPHN_sx_in_office = yes }
+	option = {
+		name = tfrkphn.7937.a
+		hidden_effect = { set_country_flag = TFRKPHN_sx_read_7937 }
+	}
+}
+
+country_event = {
+	id = tfrkphn.7938
+	title = tfrkphn.7938.t
+	desc = tfrkphn.7938.d
+	picture = GFX_TFRKPHN_sim_7938
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7938.a
+		hidden_effect = {
+			set_country_flag = TFRKPHN_sx_stone
+			TFRKPHN_sx_clear_spirit = yes
+			add_ideas = TFRKPHN_sx_spirit_stone
+			if = {
+				limit = { is_ai = no NOT = { has_global_flag = super_events_off_flag } }
+				set_variable = { TFRKP_super_event = token:TFRKPHN_SE_SIM_STONE }
+				scoped_play_song = "TFRKPHN_RADIO_TFRKPHN_RADIO_05"
+			}
+		}
+	}
+}
+
+country_event = {
+	id = tfrkphn.7939
+	title = tfrkphn.7939.t
+	desc = tfrkphn.7939.d
+	picture = GFX_TFRKPHN_sim_same_cvs
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { TFRKPHN_sx_in_office = yes }
+	option = {
+		name = tfrkphn.7939.a
+		hidden_effect = { set_country_flag = TFRKPHN_sx_read_7939 }
+	}
+}
+
+country_event = {
+	id = tfrkphn.7940
+	title = tfrkphn.7940.t
+	desc = tfrkphn.7940.d
+	picture = GFX_TFRKPHN_general_strike
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { TFRKPHN_sx_in_office = yes }
+	option = {
+		name = tfrkphn.7940.a
+		hidden_effect = { set_country_flag = TFRKPHN_sx_read_7940 }
+	}
+}
+
+country_event = {
+	id = tfrkphn.7941
+	title = tfrkphn.7941.t
+	desc = tfrkphn.7941.d
+	picture = GFX_TFRKPHN_empty_desk
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { TFRKPHN_sx_in_office = yes }
+	option = {
+		name = tfrkphn.7941.a
+		hidden_effect = { set_country_flag = TFRKPHN_sx_read_7941 }
+	}
+}
+
+country_event = {
+	id = tfrkphn.7944
+	title = tfrkphn.7944.t
+	desc = { trigger = { has_completed_focus = TFRKPHN_sim_p1 } text = tfrkphn.7944.d }
+	desc = { trigger = { NOT = { has_completed_focus = TFRKPHN_sim_p1 } } text = tfrkphn.7944.d_first }
+	picture = GFX_TFRKPHN_sim_7944
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7944.a
+		hidden_effect = {
+			set_country_flag = TFRKPHN_sx_bus_home
+			TFRKPHN_sx_clear_spirit = yes
+			add_ideas = TFRKPHN_sx_spirit_people
+			if = {
+				limit = { is_ai = no NOT = { has_global_flag = super_events_off_flag } }
+				set_variable = { TFRKP_super_event = token:TFRKPHN_SE_SIM_BUS }
+				scoped_play_song = "TFRKPHN_RADIO_TFRKPHN_RADIO_11"
+			}
+		}
+	}
+}
+
+country_event = {
+	id = tfrkphn.7945
+	title = tfrkphn.7945.t
+	desc = tfrkphn.7945.d
+	picture = GFX_TFRKPHN_sim_7945
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7945.a
+		hidden_effect = {
+			set_country_flag = TFRKPHN_sx_lights
+			TFRKPHN_sx_clear_spirit = yes
+			add_ideas = TFRKPHN_sx_spirit_order
+			if = {
+				limit = { is_ai = no NOT = { has_global_flag = super_events_off_flag } }
+				set_variable = { TFRKP_super_event = token:TFRKPHN_SE_SIM_LIGHTS }
+				scoped_play_song = "TFRKPHN_RADIO_TFRKPHN_RADIO_08"
+			}
+		}
+	}
+}
+
+country_event = {
+	id = tfrkphn.7946
+	title = tfrkphn.7946.t
+	desc = tfrkphn.7946.d
+	picture = GFX_TFRKPHN_sim_7946
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7946.a
+		hidden_effect = {
+			set_country_flag = TFRKPHN_sx_this_time
+			TFRKPHN_sx_clear_spirit = yes
+			add_ideas = TFRKPHN_sx_spirit_people
+			if = {
+				limit = { is_ai = no NOT = { has_global_flag = super_events_off_flag } }
+				set_variable = { TFRKP_super_event = token:TFRKPHN_SE_SIM_TIME }
+				scoped_play_song = "TFRKPHN_RADIO_TFRKPHN_RADIO_07"
+			}
+		}
+	}
+}
+
+country_event = {
+	id = tfrkphn.7947
+	title = tfrkphn.7947.t
+	desc = tfrkphn.7947.d
+	picture = GFX_TFRKPHN_sim_7947
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { TFRKPHN_sx_in_office = yes }
+	option = {
+		name = tfrkphn.7947.a
+		hidden_effect = { set_country_flag = TFRKPHN_sx_read_7947 }
+	}
+}
+
+country_event = {
+	id = tfrkphn.7948
+	title = tfrkphn.7948.t
+	desc = tfrkphn.7948.d
+	picture = GFX_TFRKPHN_sim_7948
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { TFRKPHN_sx_in_office = yes }
+	option = {
+		name = tfrkphn.7948.a
+		custom_effect_tooltip = TFRKPHN_sx_risk_tt
+		hidden_effect = { set_country_flag = TFRKPHN_sx_read_7948 }
+	}
+}
