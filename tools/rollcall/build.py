@@ -6,6 +6,7 @@ import csv, subprocess, sys
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 P = ('PPP', 'DP', 'JP', 'PP', 'ORP', 'Ind')
+DEFECTORS = frozenset(('천하람', '허은아', '김웅'))  # 7657 세 장의 탈당계
 SEATS = [(103,183,6,3,0,5), (104,182,6,3,0,5), (199,94,3,4,0,0),
          (164,122,4,8,0,2), (138,146,6,8,0,2)]
 rows = list(csv.DictReader((HERE/'rosters.tsv').read_text(encoding='utf-8').splitlines(), delimiter='\t'))
@@ -28,6 +29,40 @@ def check(a,op,b):
 def any_change(field,source):
     return ' '.join('NOT = { '+check('RC_'+field+p,'=',source.format(p))+' }' for p in P)
 
+def ranks(lineup, split=False):
+    # Keep the alphabetical sprite slot fixed. Only the vote order changes.
+    def key(i):
+        r=lineup[i]
+        party='Ind' if split and r['name'] in DEFECTORS else r['party']
+        return P.index(party),r['priority'],r['other'],r['seat'],i
+    return {slot:rank for rank,slot in enumerate(sorted(range(len(lineup)),key=key))}
+
+def paint_lineup(n,lineup):
+    normal=ranks(lineup)
+    def cells(indices,slots,indent):
+        lines=[]
+        for i in slots:
+            lines.append(
+                f'{indent}set_temp_variable = {{ rc_index = {indices[i]} }} '
+                f'set_temp_variable = {{ rc_other = {lineup[i]["other"]} }} '
+                f'RC_cell = yes set_variable = {{ RC_frame{i+1} = {1+n*20+i%5*4} }} '
+                f'add_to_variable = {{ RC_frame{i+1} = rc_add }}\n')
+        return ''.join(lines)
+    if n<2:
+        return cells(normal,range(len(lineup)),'        ')
+    assert {r['name'] for r in lineup if r['party']=='PPP' and r['name'] in DEFECTORS}==DEFECTORS
+    split=ranks(lineup,True)
+    moved=[i for i in range(len(lineup)) if normal[i]!=split[i]]
+    # The flag is set five days before 7657. Only the option changes the
+    # independent seat count, which 7655 leaves intact in all four outcomes.
+    applied=check('KOR_NatAsm_Ind_seats','=',SEATS[n][-1]+len(DEFECTORS))
+    s=cells(normal,[i for i in range(len(lineup)) if normal[i]==split[i]],'        ')
+    s+='        if = { limit = { has_country_flag = TFRKPHN_hg_split '+applied+' }\n'
+    s+=cells(split,moved,'            ')
+    s+='        }\n        else = {\n'
+    s+=cells(normal,moved,'            ')
+    return s+'        }\n'
+
 def logic():
     # Keep the single rounded chamber total. Don't round every caucus separately.
     # On a rate increase freeze prior supporters and every unaffected caucus.
@@ -37,20 +72,30 @@ RC_sync = {
         limit = { has_country_flag = BL_on BL_VALID }
         set_temp_variable = { rc_layout = 1 }
         if = { limit = { OR = { has_country_flag = TFRKPHN_ge2024_done has_country_flag = KOR_election_of_NA_2024 } }
-            if = { limit = { OR = { has_country_flag = KOR_election_of_NA_2024_tw_win check_variable = { KOR_NatAsm_PPP_seats = 199 } } } set_temp_variable = { rc_layout = 3 } }
-            else_if = { limit = { OR = { has_country_flag = TFRKPHN_ge22_war check_variable = { KOR_NatAsm_PPP_seats = 164 } } } set_temp_variable = { rc_layout = 4 } }
-            else = { set_temp_variable = { rc_layout = 5 } }
+            if = { limit = { has_country_flag = KOR_election_of_NA_2024_tw_win } set_temp_variable = { rc_layout = 3 } }
+            else_if = { limit = { has_country_flag = TFRKPHN_ge22_war } set_temp_variable = { rc_layout = 4 } }
+            else = {
+                # Legacy saves without route flags. Events 7655 and 7657 only move seats within this sum.
+                set_temp_variable = { rc_core = KOR_NatAsm_PPP_seats }
+                add_to_temp_variable = { rc_core = KOR_NatAsm_DP_seats }
+                add_to_temp_variable = { rc_core = KOR_NatAsm_Ind_seats }
+                if = { limit = { OR = { check_variable = { KOR_NatAsm_PPP_seats = 199 } check_variable = { rc_core = 293 } } } set_temp_variable = { rc_layout = 3 } }
+                else_if = { limit = { OR = { check_variable = { KOR_NatAsm_PPP_seats = 164 } check_variable = { rc_core = 288 } } } set_temp_variable = { rc_layout = 4 } }
+                else = { set_temp_variable = { rc_layout = 5 } }
+            }
         }
         else_if = { limit = { OR = { has_global_flag = TFRKPHN_le22_seats check_variable = { KOR_NatAsm_PPP_seats = 104 } } } set_temp_variable = { rc_layout = 2 } }
         set_temp_variable = { rc_reset = 0 }
         if = { limit = { OR = {
             NOT = { has_country_flag = RC_ready }
+            NOT = { check_variable = { RC_revision = 2 } }
             NOT = { check_variable = { RC_bill = BL_cur } }
             NOT = { check_variable = { RC_layout = rc_layout } }
             NOT = { check_variable = { RC_status = 0 } }
             SEAT_CHANGE
         } } set_temp_variable = { rc_reset = 1 } }
         if = { limit = { OR = { check_variable = { rc_reset = 1 } RATE_CHANGE } }
+            set_variable = { RC_revision = 2 }
             set_variable = { RC_layout = rc_layout }
             set_variable = { RC_bill = BL_cur }
             set_variable = { RC_status = 0 }
@@ -149,9 +194,7 @@ RC_paint = {
 '''
     for n,lineup in enumerate(rosters):
         s+='    '+('else_if' if n else 'if')+' = { limit = { check_variable = { RC_layout = '+str(n+1)+' } }\n'
-        order=sorted(range(300),key=lambda i:(P.index(lineup[i]['party']),lineup[i]['priority'],lineup[i]['other'],lineup[i]['seat'],i))
-        for i,r in enumerate(lineup):
-            s+=f'        set_temp_variable = {{ rc_index = {order.index(i)} }} set_temp_variable = {{ rc_other = {r["other"]} }} RC_cell = yes set_variable = {{ RC_frame{i+1} = {1+n*20+i%5*4} }} add_to_variable = {{ RC_frame{i+1} = rc_add }}\n'
+        s+=paint_lineup(n,lineup)
         s+='    }\n'
     s+='''    set_variable = { RC_here = 300 }
     subtract_from_variable = { RC_here = RC_abs }

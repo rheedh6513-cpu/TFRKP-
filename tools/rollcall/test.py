@@ -58,7 +58,7 @@ def effect(n):
     if k in nodes:
         assert not n.is_block() and n.val=='yes',(k,'scripted effects take no arguments in HOI4')
         return lambda v,a:run[k](v,{})
-    assert k in ('custom_effect_tooltip','add_stability','TFRKPHN_lij_tire_dec'),k
+    assert k in ('custom_effect_tooltip','add_stability','TFRKPHN_lij_tire_dec','KOR_rerender_NatAsm'),k
     return lambda v,a:None
 def block(n):
     seq=[]
@@ -109,7 +109,73 @@ def changed(v,t,before,k):
         if x==y:continue
         assert y==0 and r['party'] in {'whip':('PPP',),'dp':('DP',),'small':P[2:],'pm':P,'tv':P}[k],(t,k,r,x,y)
     return after
+def caucuses(v,t):
+    # With exactly one party voting yes, read its membership back from sprites.
+    groups={}
+    for party in P:
+        w=v.copy()
+        for p in P:w[bl+'f'+p]=int(p==party)
+        run[bl+'count'](w)
+        groups[party]={r['name'] for r,x in zip(rosters[t],check(w,t)) if x==0}
+        assert len(groups[party])==w['KOR_NatAsm_'+party+'_seats']
+    assert len(set.union(*groups.values()))==300
+    return groups
+
+def story():
+    by_elections={'이재명':('DP','계양구 을'),'김한규':('DP','제주시 을'),
+                  '안철수':('PPP','성남시 분당구 갑'),'박정하':('PPP','원주시 갑'),
+                  '장동혁':('PPP','보령시·서천군'),'이인선':('PPP','수성구 을'),
+                  '김영선':('PPP','창원시 의창구')}
+    winners={r['name']:(r['party'],r['seat']) for r in rosters[1]}
+    assert by_elections.items()<=winners.items()
+    # Run the real 7655 and 7657 effects, excluding the base mod's seat diagram.
+    effects=parse('common/scripted_effects/TFRKPHN_hong_le26_scripted_effects.txt')
+    events=parse('events/TFRKPHN_hong_le26_events.txt')
+    event=next(e for e in events.all('country_event') if e.get('id').val=='tfrkphn.7657')
+    apply=block(effects.get('TFRKPHN_hg_le26_apply'))
+    leave=block(event.get('option').get('hidden_effect'))
+    names={'천하람','허은아','김웅'}
+    for t in range(2,5):
+        lineup=rosters[t]
+        assert len({r['seat'] for r in lineup})==300
+        assert sum('비례' in r['seat'] for r in lineup)==46
+        districts={r['seat']:(r['name'],r['party']) for r in lineup}
+        assert districts['경기도 화성시 을']==('이준석','PPP')
+        assert districts['인천광역시 계양구 을']==('이재명','DP')
+        assert districts['경기도 성남시 분당구 갑']==('안철수','PP')
+        assert districts['경기도 고양시 갑']==('심상정','JP')
+        assert all('비례' not in r['seat'] for r in lineup if r['name'] in names)
+        actual={p:{r['name'] for r in lineup if r['party']==p} for p in P}
+        for grade,delta in enumerate([-3,-2,0,1],1):
+            v=fresh(t,6)
+            if t==2:v['KOR_election_of_NA_2024_tw_win']=1
+            if t==3:v['TFRKPHN_ge22_war']=1
+            v['TFRKPHN_hg_g']=grade
+            apply(v)
+            assert v['KOR_NatAsm_PPP_seats']==SEATS[t][0]+delta
+            before=caucuses(v,t)
+            if delta==0:assert before==actual
+            assert names|{'이준석','윤재옥','윤상현','김재섭'}<=before['PPP']
+            assert '이재명' in before['DP']
+            v['TFRKPHN_hg_split']=1
+            assert caucuses(v,t)==before
+            run[bl+'count'](v)
+            leave(v)
+            run[bl+'count'](v)
+            check(v,t)
+            expected=dict(before,PPP=before['PPP']-names,Ind=before['Ind']|names)
+            assert caucuses(v,t)==expected
+            # A legacy save with vote frames from the older roster must repaint.
+            v.pop('KOR_election_of_NA_2024_tw_win',None)
+            v.pop('TFRKPHN_ge22_war',None)
+            v.pop(rc+'revision',None)
+            v[rc+'frame1']=0
+            run[bl+'count'](v)
+            check(v,t)
+    print('7 by-elections, 3 rosters and 12 post-election party splits OK')
+
 def main():
+    story()
     for filename in ['interface/TFRKPHN_rollcall.gui','interface/TFRKPHN_rollcall.gfx','common/scripted_guis/TFRKPHN_rollcall.txt','common/scripted_localisation/TFRKPHN_rollcall.txt']:parse(filename)
     for t,b in itertools.product(range(5),range(1,12)):
         v=fresh(t,b)
