@@ -36,6 +36,10 @@ async function check(){
  const ticker=await decode('crawl',64,17,28,320)
  for(let id of [2,3,4]){
    const scen=scenario(id)
+   const gyeyang=scen.races.find(r=>r.seat==='인천광역시 계양구 을')
+   assert.equal(gyeyang.cand[gyeyang.who],'이재명')
+   assert.equal(gyeyang.history.at(-1).first,gyeyang.who)
+   assert.equal(gyeyang.history.at(-1).status,'당선')
    for(let mode of ['play','final']){
      let name=base+'_'+id+'_'+mode
      assert(gui.includes('name = "'+name+'_window"'))
