@@ -1,0 +1,29 @@
+# 서울시 일반/군정 설명에서 당선자를 직접 고른다. 기존 세이브와 여당 보너스가 쓰는 공용 깃발은 유지한다.
+defined_text = {
+	name = GetTFRKPHNSeoulCityMayor
+	text = { trigger = { KOR = { has_country_flag = KOR_seoul_mayor_martial_law } } localization_key = KOR_seoul_city_mayor_void }
+	text = { trigger = { KOR = { has_country_flag = KOR_seoul_mayor_jeong_taeheung } } localization_key = KOR_seoul_city_mayor_jeong_taeheung }
+
+	# 김재섭 칸에 연결된 홍낙 선거 당선자는 본편의 김재섭 이름과 사진을 거치지 않는다.
+	text = { trigger = { KOR = { has_country_flag = KOR_seoul_mayor_kim_jaesub has_country_flag = TFRKPHN_mayor_chung } } localization_key = TFRKPHN_mayor_chung_txt }
+	text = { trigger = { KOR = { has_country_flag = KOR_seoul_mayor_kim_jaesub has_country_flag = TFRKPHN_mayor_yoon } } localization_key = TFRKPHN_mayor_yoon_txt }
+	text = { trigger = { KOR = { has_country_flag = KOR_seoul_mayor_kim_jaesub has_country_flag = TFRKPHN_mayor_kimbm } } localization_key = TFRKPHN_mayor_kimbm_txt }
+	text = { trigger = { KOR = { has_country_flag = KOR_seoul_mayor_kim_jaesub has_country_flag = TFRKPHN_mayor_na } } localization_key = TFRKPHN_mayor_na_txt }
+
+	# 김재섭 단독, 제3지대와 우리공화당은 기존 표시를 유지한다.
+	text = { trigger = { KOR = { has_country_flag = KOR_seoul_mayor_kim_jaesub } } localization_key = KOR_seoul_city_mayor_kim_jaesub }
+	text = { trigger = { KOR = { has_country_flag = KOR_seoul_mayor_park_joomin } } localization_key = KOR_seoul_city_mayor_park_joomin }
+	text = { trigger = { KOR = { has_country_flag = KOR_seoul_mayor_jeong_cheongrae } } localization_key = KOR_seoul_city_mayor_jeong_cheongrae }
+	text = { trigger = { KOR = { has_country_flag = KOR_seoul_mayor_cho_eunhee } } localization_key = KOR_seoul_city_mayor_cho_eunhee }
+	text = { trigger = { KOR = { has_country_flag = KOR_seoul_mayor_lee_nakyeon } } localization_key = KOR_seoul_city_mayor_lee_nakyeon }
+	text = { trigger = { KOR = { has_country_flag = KOR_seoul_mayor_jeong_wonoh } } localization_key = KOR_seoul_city_mayor_jeong_wonoh }
+	text = { trigger = { KOR = { has_country_flag = KOR_seoul_mayor_oh_sehoon } } localization_key = KOR_seoul_city_mayor_oh_sehoon }
+	text = { trigger = { KOR = { has_country_flag = KOR_seoul_mayor_park_wonsoon } } localization_key = KOR_seoul_city_mayor_park_wonsoon }
+
+	# 2030년 본편 초기화 뒤 현직 시장이 없고 홍낙 여당 당선 기록이 남은 경우에만 복구한다.
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_sd_elec_done has_country_flag = TFRKPHN_sd_mayor_gov has_country_flag = TFRKPHN_mayor_chung } } localization_key = TFRKPHN_mayor_chung_txt }
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_sd_elec_done has_country_flag = TFRKPHN_sd_mayor_gov has_country_flag = TFRKPHN_mayor_yoon } } localization_key = TFRKPHN_mayor_yoon_txt }
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_sd_elec_done has_country_flag = TFRKPHN_sd_mayor_gov has_country_flag = TFRKPHN_mayor_kimbm } } localization_key = TFRKPHN_mayor_kimbm_txt }
+	text = { trigger = { KOR = { has_country_flag = TFRKPHN_sd_elec_done has_country_flag = TFRKPHN_sd_mayor_gov has_country_flag = TFRKPHN_mayor_na } } localization_key = TFRKPHN_mayor_na_txt }
+	text = { localization_key = KOR_seoul_city_mayor_vacant }
+}
