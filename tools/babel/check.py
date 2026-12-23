@@ -62,7 +62,7 @@ for i,stage in enumerate(STAGES,1):
     heights.append(p[:,1].max())
     print(stage,len(p)//3,'triangles, height',round(float(heights[-1]),2))
 assert all(np.diff(heights)>0)
-tests=re.findall(r'limit = \{ has_country_flag = TFRKPHN_ahn_babel_s(\d) \}.*?STEP = (\d)',logic,re.S)
+tests=re.findall(r'limit = \{ has_country_flag = TFRKPHN_ahn_babel_s(\d) \}.*?TFRKPHN_babel_replace_(\d) = yes',logic,re.S)
 assert tests==[(str(i),str(i)) for i in range(6,0,-1)]
 for done in range(7):
     expected=next((int(j) for i,j in tests if int(i)<=done),0)

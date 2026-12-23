@@ -126,16 +126,17 @@ RC_allocate = {
     }}
 '''
         s+='}\n'
+    # HOI4 scripted effects take no arguments ($NAME$ is rejected at load), so RC_paint puts the
+    # member's place and fallback vote in rc_index and rc_other, and RC_cell answers in rc_add.
     s+='''RC_cell = {
-    set_variable = { RC_frame$SLOT$ = $BASE$ }
+    set_temp_variable = { rc_add = 0 }
     if = { limit = { NOT = { OR = {
 '''
     for i,p in enumerate(P):
-        lo='NOT = { '+check('rc_end'+P[i-1],'>','$INDEX$')+' } ' if i else ''
-        s+='        AND = { '+lo+check('rc_endyes'+p,'>','$INDEX$')+' }\n'
+        lo='NOT = { '+check('rc_end'+P[i-1],'>','rc_index')+' } ' if i else ''
+        s+='        AND = { '+lo+check('rc_endyes'+p,'>','rc_index')+' }\n'
     s+='''    } } }
-        add_to_variable = { RC_frame$SLOT$ = $OTHER$ }
-        set_temp_variable = { rc_other = $OTHER$ }
+        set_temp_variable = { rc_add = rc_other }
         if = { limit = { check_variable = { rc_other = 3 } } add_to_variable = { RC_abs = 1 } }
         else_if = { limit = { check_variable = { rc_other = 2 } } add_to_variable = { RC_abst = 1 } }
         else = { add_to_variable = { RC_no = 1 } }
@@ -150,7 +151,7 @@ RC_paint = {
         s+='    '+('else_if' if n else 'if')+' = { limit = { check_variable = { RC_layout = '+str(n+1)+' } }\n'
         order=sorted(range(300),key=lambda i:(P.index(lineup[i]['party']),lineup[i]['priority'],lineup[i]['other'],lineup[i]['seat'],i))
         for i,r in enumerate(lineup):
-            s+=f'        RC_cell = {{ SLOT = {i+1} INDEX = {order.index(i)} BASE = {1+n*20+i%5*4} OTHER = {r["other"]} }}\n'
+            s+=f'        set_temp_variable = {{ rc_index = {order.index(i)} }} set_temp_variable = {{ rc_other = {r["other"]} }} RC_cell = yes set_variable = {{ RC_frame{i+1} = {1+n*20+i%5*4} }} add_to_variable = {{ RC_frame{i+1} = rc_add }}\n'
         s+='    }\n'
     s+='''    set_variable = { RC_here = 300 }
     subtract_from_variable = { RC_here = RC_abs }

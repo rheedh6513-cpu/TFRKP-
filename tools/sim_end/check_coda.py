@@ -144,6 +144,7 @@ for suffix,song in (('STONE','05'),('BUS','11'),('LIGHTS','08'),('TIME','07')):
     token='TFRKPHN_SE_SIM_'+suffix
     assert all(token+ext in loc for ext in ('','_D','_A')) and names['GFX_'+token]==1
     songkey='TFRKPHN_RADIO_TFRKPHN_RADIO_'+song
+    assert token in load('common/synchronized_dynamic_tokens/TFRKPHN_tokens.txt').split() and token+' = {}' in load('common/ideas/TFRKPHN_super_events.txt')
     assert re.search('token:'+token+r'\s*}\s+scoped_play_song = "'+songkey+'"',file)
     assert re.search('name = "'+songkey+r'"\s+file = "tfrkphn_radio_'+song+r'\.ogg"',load('music/TFRKPHN_radio/TFRKPHN_radio.asset'))
 for g in range(7650,7654):

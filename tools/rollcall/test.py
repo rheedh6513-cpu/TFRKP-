@@ -13,14 +13,10 @@ nodes={node.key:node for filename in ['TFRKPHN_rollcall','TFRKPHN_tnoh_scripted_
        for node in parse('common/scripted_effects/'+filename+'.txt').val}
 dec=parse('common/decisions/TFRKPHN_tnoh_decisions.txt').get(bl+'category')
 def compile_expr(expr):
-    if '$' in expr:
-        a,b,_=expr.split('$')
-        return lambda v,args: a+args[b]
+    assert '$' not in expr,expr
     return lambda v,args: expr
 def val(expr):
-    if '$' in expr:
-        key=expr.strip('$')
-        return lambda v,args: int(args[key])
+    assert '$' not in expr,expr
     try:
         n=float(expr)
         return lambda v,args:n
@@ -60,8 +56,8 @@ def effect(n):
         return change
     if k=='country_event':return lambda v,a:v.update(event=n.get('id').val)
     if k in nodes:
-        params={x.key:x.val for x in n.val} if n.is_block() else {}
-        return lambda v,a:run[k](v,params)
+        assert not n.is_block() and n.val=='yes',(k,'scripted effects take no arguments in HOI4')
+        return lambda v,a:run[k](v,{})
     assert k in ('custom_effect_tooltip','add_stability','TFRKPHN_lij_tire_dec'),k
     return lambda v,a:None
 def block(n):

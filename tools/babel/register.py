@@ -100,20 +100,27 @@ def sync():
 					525 = {{
 						if = {{
 							limit = {{ NOT = {{ {test(i)} }} }}
-							TFRKPHN_babel_replace = {{ STEP = {i} }}
+							TFRKPHN_babel_replace_{i} = yes
 						}}
 					}}
 				}}
 '''
     save('common/on_actions/TFRKPHN_babel_map_on_actions.txt',action+'			}\n		}\n	}\n}\n')
-    effect='# State 525. Remove the former stage only from Daejeon.\nTFRKPHN_babel_replace = {\n'
+    effect='# State 525. Remove the former stage only from Daejeon.\nTFRKPHN_babel_clear = {\n'
     for i in range(1,7):
         effect+=f'''	if = {{
 		limit = {{ {test(i)} }}
 		remove_building = {{ type = landmark_tfrkphn_babel_{i} level = 1 province = 11977 }}
 	}}
 '''
-    effect+='	add_building_construction = { type = landmark_tfrkphn_babel_$STEP$ level = 1 province = 11977 instant_build = yes }\n}\n'
+    effect+='}\n'
+    # One effect per stage: HOI4 scripted effects take no arguments.
+    for i in range(1,7):
+        effect+=f'''TFRKPHN_babel_replace_{i} = {{
+	TFRKPHN_babel_clear = yes
+	add_building_construction = {{ type = landmark_tfrkphn_babel_{i} level = 1 province = 11977 instant_build = yes }}
+}}
+'''
     save('common/scripted_effects/TFRKPHN_babel_map_effects.txt',effect)
 
 if __name__=='__main__':

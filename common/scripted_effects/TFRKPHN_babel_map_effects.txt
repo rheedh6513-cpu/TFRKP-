@@ -1,5 +1,5 @@
 # State 525. Remove the former stage only from Daejeon.
-TFRKPHN_babel_replace = {
+TFRKPHN_babel_clear = {
 	if = {
 		limit = { any_province_building_level = { province = { id = 11977 } building = landmark_tfrkphn_babel_1 level > 0 } }
 		remove_building = { type = landmark_tfrkphn_babel_1 level = 1 province = 11977 }
@@ -24,5 +24,28 @@ TFRKPHN_babel_replace = {
 		limit = { any_province_building_level = { province = { id = 11977 } building = landmark_tfrkphn_babel_6 level > 0 } }
 		remove_building = { type = landmark_tfrkphn_babel_6 level = 1 province = 11977 }
 	}
-	add_building_construction = { type = landmark_tfrkphn_babel_$STEP$ level = 1 province = 11977 instant_build = yes }
+}
+TFRKPHN_babel_replace_1 = {
+	TFRKPHN_babel_clear = yes
+	add_building_construction = { type = landmark_tfrkphn_babel_1 level = 1 province = 11977 instant_build = yes }
+}
+TFRKPHN_babel_replace_2 = {
+	TFRKPHN_babel_clear = yes
+	add_building_construction = { type = landmark_tfrkphn_babel_2 level = 1 province = 11977 instant_build = yes }
+}
+TFRKPHN_babel_replace_3 = {
+	TFRKPHN_babel_clear = yes
+	add_building_construction = { type = landmark_tfrkphn_babel_3 level = 1 province = 11977 instant_build = yes }
+}
+TFRKPHN_babel_replace_4 = {
+	TFRKPHN_babel_clear = yes
+	add_building_construction = { type = landmark_tfrkphn_babel_4 level = 1 province = 11977 instant_build = yes }
+}
+TFRKPHN_babel_replace_5 = {
+	TFRKPHN_babel_clear = yes
+	add_building_construction = { type = landmark_tfrkphn_babel_5 level = 1 province = 11977 instant_build = yes }
+}
+TFRKPHN_babel_replace_6 = {
+	TFRKPHN_babel_clear = yes
+	add_building_construction = { type = landmark_tfrkphn_babel_6 level = 1 province = 11977 instant_build = yes }
 }
