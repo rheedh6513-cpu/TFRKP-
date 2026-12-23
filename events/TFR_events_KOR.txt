@@ -34420,7 +34420,12 @@ country_event = {
 		name = korea_hidden.207.a
 		KOR_NatAsm_remove_speaker_effect = yes
 		set_country_flag = KOR_election_of_NA_2028
-		if = {
+		if = {	# TFRKP Hong Nak: 홍준표 당선 판의 의석은 모드 총선(TFRKPHN_*ge28*)이 정한다. 여기서는 의장만 바꾼다 (오세훈 200석이 169석으로 덮이던 문제, 2026-12-24)
+			limit = { has_global_flag = TFRKP_HN_G_hong }
+			if = { limit = { has_country_flag = KOR_yoon_second_election_victory } set_country_flag = speaker_kwon_yeong_se }
+			else_if = { limit = { has_country_flag = KOR_yoon_taiwan_war_defeat } set_country_flag = speaker_song_yeong_gil }
+		}
+		else_if = {
 			limit = { #빛버지
 				has_country_flag = KOR_yoon_second_election_victory
 			}
@@ -34707,7 +34712,12 @@ country_event = {
 		name = korea_hidden.209.a
 		KOR_NatAsm_remove_speaker_effect = yes
 		set_country_flag = KOR_election_of_NA_2032
-		if = {
+		if = {	# TFRKP Hong Nak: 홍준표 당선 판의 의석은 모드 총선(TFRKPHN_*ge28*)이 정한다. 여기서는 의장만 바꾼다 (오세훈 200석이 169석으로 덮이던 문제, 2026-12-24)
+			limit = { has_global_flag = TFRKP_HN_G_hong }
+			if = { limit = { has_country_flag = KOR_yoon_second_election_victory } set_country_flag = speaker_kim_ki_hyeon }
+			else_if = { limit = { has_country_flag = KOR_yoon_taiwan_war_defeat } set_country_flag = speaker_jeong_seong_ho }
+		}
+		else_if = {
 			limit = { #빛버지
 				has_country_flag = KOR_yoon_second_election_victory
 			}

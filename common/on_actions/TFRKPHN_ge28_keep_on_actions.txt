@@ -1,0 +1,28 @@
+# [안내] 예전 세이브 되돌리기: 본편 korea_hidden.207이 23대 총선 결과(오세훈, 이인제)를 169/128/2/0/1로 덮어쓴 판을 계산된 의석으로 돌린다 (2026-12-24).
+# 새 판에서는 207이 의석을 건드리지 않으므로 걸리지 않는다.
+on_actions = {
+	on_daily_KOR = {
+		effect = {
+			if = { limit = { has_country_flag = TFRKPHN_ge28_done has_variable = TFRKPHN_ge28 check_variable = { KOR_NatAsm_PPP_seats = 169 } check_variable = { KOR_NatAsm_DP_seats = 128 } check_variable = { KOR_NatAsm_JP_seats = 2 } check_variable = { KOR_NatAsm_PP_seats = 0 } check_variable = { KOR_NatAsm_Ind_seats = 1 } }
+				set_variable = { KOR_NatAsm_PPP_seats = TFRKPHN_ge28 }
+				set_variable = { KOR_NatAsm_DP_seats = 288 }
+				subtract_from_variable = { KOR_NatAsm_DP_seats = TFRKPHN_ge28 }
+				set_variable = { KOR_NatAsm_JP_seats = 4 }
+				set_variable = { KOR_NatAsm_PP_seats = 6 }
+				set_variable = { KOR_NatAsm_Ind_seats = 2 }
+				if = { limit = { has_country_flag = TFRKPHN_orp_formed } set_variable = { KOR_NatAsm_ORP_seats = 9 } subtract_from_variable = { KOR_NatAsm_PPP_seats = 9 } }
+				KOR_rerender_NatAsm = yes
+				if = { limit = { has_country_flag = TFRKPHN_bicameral } TFRKPHN_senate_setup = yes }
+			}
+			if = { limit = { has_country_flag = TFRKPHN_lge28_done has_variable = TFRKPHN_lge28 check_variable = { KOR_NatAsm_PPP_seats = 169 } check_variable = { KOR_NatAsm_DP_seats = 128 } check_variable = { KOR_NatAsm_JP_seats = 2 } check_variable = { KOR_NatAsm_PP_seats = 0 } check_variable = { KOR_NatAsm_Ind_seats = 1 } }
+				set_variable = { KOR_NatAsm_PPP_seats = TFRKPHN_lge28 }
+				set_variable = { KOR_NatAsm_DP_seats = 288 }
+				subtract_from_variable = { KOR_NatAsm_DP_seats = TFRKPHN_lge28 }
+				set_variable = { KOR_NatAsm_JP_seats = 4 }
+				set_variable = { KOR_NatAsm_PP_seats = 6 }
+				set_variable = { KOR_NatAsm_Ind_seats = 2 }
+				KOR_rerender_NatAsm = yes
+			}
+		}
+	}
+}
