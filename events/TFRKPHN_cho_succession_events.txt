@@ -1,0 +1,38 @@
+# 조원진 정부의 후계 경선 전야. 경선과 저울 계산은 7734부터 기존 흐름을 따른다.
+add_namespace = tfrkphn
+
+country_event = {
+	id = tfrkphn.7950
+	title = tfrkphn.7950.t
+	desc = tfrkphn.7950.d
+	picture = GFX_TFRKPHN_gwanghwamun_night
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7950.a
+		hidden_effect = { country_event = { id = tfrkphn.7951 hours = 1 } }
+	}
+}
+
+country_event = {
+	id = tfrkphn.7951
+	title = tfrkphn.7951.t
+	desc = tfrkphn.7951.d
+	picture = GFX_TFRKPHN_gwanghwamun_rally
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7951.a
+		hidden_effect = { country_event = { id = tfrkphn.7952 days = 1 } }
+	}
+}
+
+country_event = {
+	id = tfrkphn.7952
+	title = tfrkphn.7952.t
+	desc = tfrkphn.7952.d
+	picture = GFX_TFRKPHN_crisis_room
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7952.a
+		hidden_effect = { country_event = { id = tfrkphn.7734 days = 1 } }
+	}
+}
