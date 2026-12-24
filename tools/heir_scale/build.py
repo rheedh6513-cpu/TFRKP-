@@ -6,7 +6,7 @@
 #   유승민, 이준석 사건: 막으면 +2, 내버려 두면 -2 (TFRKPHN_heir_adj, tools/cho_opp 에서)
 #   새 헌법 뒤 가지: 응징(s1), 간첩망(s2) 각 +1 / 공단에 불(s3), 돌아온 공장(j4), 태극기 마을(j5) 각 -1
 #   대통령의 한마디: +4 / -4 / 0 (TFRKPHN_heir_say)
-#  흐름: 「총리를 바꾼다」(cho_19) -> 7734 여당 후계 경선 -> 7일 뒤 7735 대통령의 한마디 -> 5일 뒤 7172 새해 첫 떡국(결과대로 한 선택지만 열림)
+#  흐름: 「총리를 바꾼다」(cho_19) -> 7950~7952 -> 7734 여당 후계 경선 -> 7일 뒤 7735 대통령의 한마디 -> 5일 뒤 7172 새해 첫 떡국(결과대로 한 선택지만 열림)
 #  직접 지명은 남기지 않는다.
 #  토요일 광장 탭 오른쪽 아래에 저울 아이콘(사용자가 준 그림)과 현재 저울을 보인다. 저울은 매주 다시 잰다.
 import os, re
@@ -115,13 +115,16 @@ def build():
     wr('common/on_actions/TFRKPHN_heir_scale_on_actions.txt', ON)
 
 def patch():
-    # 1) 「총리를 바꾼다」가 바로 떡국으로 가지 않고 경선부터
+    # 1) 경선 앞의 세 사건은 events/TFRKPHN_cho_succession_events.txt에서 관리한다.
     p = 'common/national_focus/TFRKPHN_cho_focus.txt'; s = rd(p)
-    a = 'hidden_effect = { country_event = { id = tfrkphn.7172 days = 1 } }'
-    if 'tfrkphn.7734' not in s:
-        i = s.index('\t\tid = TFRKPHN_cho_19\n'); j = s.index(a, i); assert j - i < 2000
-        s = s[:j] + 'hidden_effect = { country_event = { id = tfrkphn.7734 days = 1 } }\t# heir_scale 경선부터' + s[j + len(a):]
-        wr(p, s)
+    i = s.index('\t\tid = TFRKPHN_cho_19\n')
+    j = s.index('\n\t}', i)
+    focus = s[i:j]
+    target = 'hidden_effect = { country_event = { id = tfrkphn.7950 days = 1 } }\t# heir_scale 동상이몽부터'
+    if target not in focus:
+        focus, n = re.subn(r'hidden_effect = \{ country_event = \{ id = tfrkphn\.(?:7172|7734) days = 1 \} \}(?:\t# heir_scale 경선부터)?', target, focus)
+        assert n == 1, 'cho_19 후계 사건 호출 확인 필요'
+        wr(p, s[:i] + focus + s[j:])
     # 2) 떡국: 저울대로 한 선택지만
     p = 'events/TFRKPHN_cho2_events.txt'; s = rd(p)
     if 'TFRKPHN_hs_res_kjt_tt' not in s:

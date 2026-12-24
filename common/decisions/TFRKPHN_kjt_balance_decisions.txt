@@ -1,0 +1,52 @@
+TFRKPHN_kjb_category = {
+	TFRKPHN_kjb_audit = {
+		icon = GFX_decision_generic_political_actions
+		allowed = { original_tag = KOR }
+		visible = { TFRKPHN_kjb_active = yes }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = TFRKPHN_kjb_sec_room
+				check_variable = { TFRKPHN_kjb_sec < 91 }
+			}
+		}
+		cost = 25
+		ai_hint_pp_cost = 25
+		days_re_enable = 60
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 check_variable = { TFRKPHN_kjb_biz < 60 } }
+		}
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_kjb_sec10_tt
+			hidden_effect = {
+				set_temp_variable = { TFRKPHN_kjb_step = 10 }
+				TFRKPHN_kjb_shift = yes
+			}
+		}
+	}
+	TFRKPHN_kjb_bid = {
+		icon = GFX_decision_generic_attract_foreign_investors
+		allowed = { original_tag = KOR }
+		visible = { TFRKPHN_kjb_active = yes }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = TFRKPHN_kjb_biz_room
+				check_variable = { TFRKPHN_kjb_biz < 91 }
+			}
+		}
+		cost = 25
+		ai_hint_pp_cost = 25
+		days_re_enable = 60
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 check_variable = { TFRKPHN_kjb_sec < 60 } }
+		}
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_kjb_biz10_tt
+			hidden_effect = {
+				set_temp_variable = { TFRKPHN_kjb_step = -10 }
+				TFRKPHN_kjb_shift = yes
+			}
+		}
+	}
+}

@@ -1,0 +1,12 @@
+defined_text = {
+	name = TFRKPHN_kjb_status_loc
+	text = { trigger = { check_variable = { TFRKPHN_kjb_sec > 50 } } localization_key = TFRKPHN_kjb_sec_ahead }
+	text = { trigger = { check_variable = { TFRKPHN_kjb_biz > 50 } } localization_key = TFRKPHN_kjb_biz_ahead }
+	text = { localization_key = TFRKPHN_kjb_even }
+}
+defined_text = {
+	name = TFRKPHN_kjb_bonus_loc
+	text = { trigger = { check_variable = { TFRKPHN_kjb_sec > 50 } } localization_key = TFRKPHN_kjb_sec_gain }
+	text = { trigger = { check_variable = { TFRKPHN_kjb_biz > 50 } } localization_key = TFRKPHN_kjb_biz_gain }
+	text = { localization_key = TFRKPHN_kjb_even_gain }
+}
