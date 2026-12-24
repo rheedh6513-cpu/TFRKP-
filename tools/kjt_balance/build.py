@@ -1,12 +1,27 @@
 """김진태 「청와대의 힘겨루기」 그림. 본편 러시아 「크렘린의 탑들」 느낌 (2026-12-25 사용자 "본편 러시아 느낌나게").
 왼쪽은 크렘린식 첨탑(실로비키), 오른쪽은 유리 고층 건물(올리가르히). 불 켜진 높이가 영향력이고 1~21번 프레임이 0~100%다.
-python3 -B tools/kjt_balance/build.py  (pip: cairocffi, numpy, pillow). gui 좌표는 interface/TFRKPHN_kjt_balance.gui."""
+python3 -B tools/kjt_balance/build.py  (pip: cairocffi, numpy, pillow). gui 좌표는 interface/TFRKPHN_kjt_balance.gui.
+실사 사진: tools/kjt_balance/real/ 에 아래 이름으로 넣고 다시 돌리면 그림 대신 쓴다. 없는 것은 그린 그림을 쓴다.
+  tower_sec.png, tower_biz.png (초록 #00B140 배경의 탑), photo_sec.png, photo_biz.png (칸 사진), bg.png (바탕)"""
 import math, os, random
 import cairocffi as C, numpy as np
 from PIL import Image
 H=os.path.dirname(os.path.abspath(__file__)); R=os.path.join(H,'..','..')
 O=os.path.join(R,'gfx/interface/TFRKPHN_kjt_balance/TFRKPHN_kjb_')
 GOLD=(.80,.63,.32); GOLD2=(.97,.84,.52); W,HH=500,210; TW,TH=42,172
+def real(n):
+    p=os.path.join(H,'real',n+'.png'); return Image.open(p).convert('RGB') if os.path.exists(p) else None
+def cover(im,w,h):
+    k=max(w/im.width,h/im.height); im=im.resize((round(im.width*k),round(im.height*k)),Image.LANCZOS)
+    x,y=(im.width-w)//2,(im.height-h)//2; return im.crop((x,y,x+w,y+h))
+def keyed(im):                                                         # 초록 배경을 지우고 탑만 칸에 맞춘다
+    a=np.asarray(im,np.float32); r,g,b=a[...,0],a[...,1],a[...,2]; m=np.maximum(r,b)
+    al=1-np.clip((g-m-12)/50,0,1); a[...,1]=np.minimum(g,m+6)
+    o=Image.fromarray(np.dstack([a,al*255]).astype(np.uint8),'RGBA'); ys,xs=np.where(al>.5); o=o.crop((int(xs.min()),int(ys.min()),int(xs.max())+1,int(ys.max())+1))
+    k=min(TW/o.width,TH/o.height); o=o.resize((max(1,round(o.width*k)),max(1,round(o.height*k))),Image.LANCZOS)
+    f=Image.new('RGBA',(TW,TH)); f.paste(o,((TW-o.width)//2,TH-o.height)); return f
+def dim(im):                                                           # 불 꺼진 탑
+    a=np.asarray(im,np.float32).copy(); g=a[...,:3].mean(-1,keepdims=True); a[...,:3]=(g*.8+a[...,:3]*.2)*.34+np.array([14,10,12]); return Image.fromarray(a.clip(0,255).astype(np.uint8),'RGBA')
 def surf(w,h):
     s=C.ImageSurface(C.FORMAT_ARGB32,w,h); return s,C.Context(s)
 def pil(s):
@@ -71,7 +86,8 @@ def tower(shape,lit,base,top,win):
         c.arc(m+5.8,8,2.4,0,7); c.set_source_rgb(*((1,.9,.55) if lit else (.3,.25,.2))); c.fill()
     return pil(s)
 def strip(name,shape,base,top,win):
-    off,on=tower(shape,0,base,top,win),tower(shape,1,base,top,win); st=Image.new('RGBA',(TW*21,TH))
+    t=real('tower_'+name)
+    on=keyed(t) if t else tower(shape,1,base,top,win); off=dim(on) if t else tower(shape,0,base,top,win); st=Image.new('RGBA',(TW*21,TH))
     for i in range(21):
         f=off.copy(); y=round(TH*(1-i/20))
         if i:
@@ -84,7 +100,7 @@ def strip(name,shape,base,top,win):
 
 # ---- 바탕 ----
 def board():
-    s,c=surf(W,HH); c.rectangle(0,0,W,HH); g=C.LinearGradient(0,0,0,HH)
+    s,c=surf(W,HH); BG=real('bg'); c.rectangle(0,0,W,HH); g=C.LinearGradient(0,0,0,HH)
     for t,v in ((0,(.10,.015,.03)),(.55,(.33,.045,.055)),(1,(.09,.015,.02))): g.add_color_stop_rgb(t,*v)
     c.set_source(g); c.fill()
     for i in range(28):                                                # 뒤에서 뻗는 빛살
@@ -97,6 +113,9 @@ def board():
         c.move_to(0,y); c.line_to(W,y)
         for x in range((j%2)*6,W,12): c.move_to(x,y); c.line_to(x,y+5)
     c.stroke()
+    if BG:                                                             # 실사 바탕 위에 붉은 막을 얹는다
+        a=np.asarray(cover(BG,W,HH),np.float32); a=a*.72+np.array([38,2,4]); q=np.dstack([a[...,::-1],np.full((HH,W),255)]).clip(0,255).astype(np.uint8)
+        q=bytearray(q.tobytes()); c.set_source_surface(C.ImageSurface.create_for_data(q,C.FORMAT_ARGB32,W,HH,W*4)); c.paint()
     rnd=random.Random(3)
     for _ in range(150): c.arc(rnd.uniform(0,W),rnd.uniform(38,178),rnd.choice((.5,.7,1.0)),0,7); c.set_source_rgba(1,.95,.92,rnd.uniform(.15,.6)); c.fill()
     for y,h in ((3,35),(179,28)):                                      # 위아래 띠
@@ -125,12 +144,15 @@ def board():
     c.arc(-4.5,0,4.5,0,7); c.set_source_rgb(.80,.17,.23); c.fill(); c.arc(4.5,0,4.5,0,7); c.set_source_rgb(.0,.28,.63); c.fill()
     b.alpha_composite(pil(s3)); b.save(O+'board.png')
 def photo(n,on):
-    im=Image.open(os.path.join(H,'src',n+'_photo.png')).convert('RGB').crop((5,5,148,97)).resize((149,108),Image.LANCZOS)
+    R_=real('photo_'+n)
+    im=cover(R_,149,108) if R_ else Image.open(os.path.join(H,'src',n+'_photo.png')).convert('RGB').crop((5,5,148,97)).resize((149,108),Image.LANCZOS)
     pal={('sec',1):((24,3,5),(170,24,26),(255,170,120)),('biz',1):((26,14,3),(170,112,28),(255,228,150))}.get((n,on),((16,7,9),(74,44,46),(150,112,104)))
-    a=np.asarray(duo(im,*pal),np.float32); f=np.ones((128,149,1),np.float32); z=np.zeros((128,149,3),np.float32)+np.array(pal[0])
+    a=np.asarray(duo(im,*pal),np.float32)
+    if R_: s_=np.asarray(im,np.float32); a=s_*.8+a*.2 if on else s_.mean(-1,keepdims=True)*.5+np.array([8,2,3])   # 실사는 원래 색을 살린다
+    z=np.zeros((128,149,3),np.float32)+np.array(pal[0])
     m=np.clip((108-np.arange(108))/38,0,1)[:,None,None]; z[:108]=a*m+z[:108]*(1-m)
     top=np.clip(np.arange(128)/34,0.25,1)[:,None,None]; z*=top                       # 이름과 숫자가 읽히게 위를 어둡게
-    z[52:100]*=.62
+    z*=(1-.42*np.exp(-((np.arange(128)-76)/20.)**2))[:,None,None]            # 숫자 뒤
     o=Image.new('RGBA',(153,132)); o.paste(Image.fromarray(z.clip(0,255).astype(np.uint8)),(2,2)); s,c=surf(153,132)
     col=GOLD if on else (.40,.30,.24); frame(c,0,0,153,132,GOLD2 if on else col,GOLD2 if on else (.5,.4,.32))
     c.move_to(14,101.5); c.line_to(139,101.5); c.set_line_width(1); c.set_source_rgb(*col); c.stroke(); o.alpha_composite(pil(s)); return o
