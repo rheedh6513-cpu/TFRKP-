@@ -1,0 +1,62 @@
+# 실로비키만 직접 가감한다. 올리가르히와 그림판 두 칸은 항상 같은 값에서 계산한다.
+TFRKPHN_kjb_refresh = {
+	clamp_variable = { var = TFRKPHN_kjb_sec min = 0 max = 100 }
+	set_variable = { TFRKPHN_kjb_biz = 100 }
+	subtract_from_variable = { TFRKPHN_kjb_biz = TFRKPHN_kjb_sec }
+
+	# 재벌 개혁 탭의 21칸 막대. 0%는 1번, 100%는 21번 그림이다.
+	set_variable = { TFRKPHN_kjb_sec_frame = TFRKPHN_kjb_sec }
+	divide_variable = { TFRKPHN_kjb_sec_frame = 5 }
+	add_to_variable = { TFRKPHN_kjb_sec_frame = 1 }
+	set_variable = { TFRKPHN_kjb_biz_frame = 22 }
+	subtract_from_variable = { TFRKPHN_kjb_biz_frame = TFRKPHN_kjb_sec_frame }
+
+	# 50:50에서 중립. 지분 5%p마다 정치력과 건설 속도에 서로 반대되는 1%를 적용한다.
+	set_variable = { TFRKPHN_kjb_points = TFRKPHN_kjb_sec }
+	subtract_from_variable = { TFRKPHN_kjb_points = 50 }
+	divide_variable = { TFRKPHN_kjb_points = 5 }
+	set_variable = { TFRKPHN_kjb_pp = TFRKPHN_kjb_points }
+	multiply_variable = { TFRKPHN_kjb_pp = 0.01 }
+	set_variable = { TFRKPHN_kjb_build = TFRKPHN_kjb_pp }
+	multiply_variable = { TFRKPHN_kjb_build = -1 }
+	# 표시할 절댓값만 양수로 돌린다.
+	if = {
+		limit = { check_variable = { TFRKPHN_kjb_points < 0 } }
+		multiply_variable = { TFRKPHN_kjb_points = -1 }
+	}
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_kjb_balance } } }
+		add_dynamic_modifier = { modifier = TFRKPHN_kjb_balance }
+	}
+	force_update_dynamic_modifier = yes
+}
+
+TFRKPHN_kjb_init = {
+	set_country_flag = TFRKPHN_kjb_ready
+	set_variable = { TFRKPHN_kjb_sec = 50 }
+}
+
+# 수사 결정과 새 결정이 공통으로 쓴다. 첫 일일 갱신 전에 수사를 해도 반영한다.
+TFRKPHN_kjb_shift = {
+	if = {
+		limit = { NOT = { has_country_flag = TFRKPHN_kjb_ready } }
+		TFRKPHN_kjb_init = yes
+	}
+	add_to_variable = { TFRKPHN_kjb_sec = TFRKPHN_kjb_step }
+	TFRKPHN_kjb_refresh = yes
+}
+
+TFRKPHN_kjb_close = {
+	clr_country_flag = TFRKPHN_kjb_ready
+	if = {
+		limit = { has_dynamic_modifier = { modifier = TFRKPHN_kjb_balance } }
+		remove_dynamic_modifier = { modifier = TFRKPHN_kjb_balance }
+	}
+	clear_variable = TFRKPHN_kjb_sec
+	clear_variable = TFRKPHN_kjb_biz
+	clear_variable = TFRKPHN_kjb_sec_frame
+	clear_variable = TFRKPHN_kjb_biz_frame
+	clear_variable = TFRKPHN_kjb_points
+	clear_variable = TFRKPHN_kjb_pp
+	clear_variable = TFRKPHN_kjb_build
+}

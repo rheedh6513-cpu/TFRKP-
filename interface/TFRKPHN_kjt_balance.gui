@@ -1,0 +1,30 @@
+# 지지율 탭과 같은 500px 폭. 재벌 개혁의 막대(180x12)와 후계 경선의 저울(40x40)을 사용한다.
+guiTypes = {
+	containerWindowType = {
+		name = "TFRKPHN_kjb_container"
+		size = { width = 500 height = 140 }
+		containerWindowType = {
+			name = "TFRKPHN_kjb_header"
+			position = { x = 1 y = 0 }
+			size = { width = 498 height = 30 }
+			background = { name = "background" spriteType = "GFX_tiled_header_1" alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_kjb_status" position = { x = 11 y = 3 } text = "TFRKPHN_kjb_status" font = "hoi_18mbs" format = left maxWidth = 265 maxHeight = 24 alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_kjb_hint" position = { x = 278 y = 5 } text = "TFRKPHN_kjb_hint" font = "hoi_16mbs" format = right maxWidth = 209 maxHeight = 22 alwaystransparent = yes }
+		}
+		containerWindowType = {
+			name = "TFRKPHN_kjb_panel"
+			position = { x = 0 y = 30 }
+			size = { width = 500 height = 108 }
+			clipping = yes
+			background = { name = "background" spriteType = "GFX_tiled_decisions_bg_small" alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_kjb_left" position = { x = 13 y = 6 } text = "TFRKPHN_kjb_left" font = "hoi_18mbs" format = center maxWidth = 210 maxHeight = 24 alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_kjb_right" position = { x = 277 y = 6 } text = "TFRKPHN_kjb_right" font = "hoi_18mbs" format = center maxWidth = 210 maxHeight = 24 alwaystransparent = yes }
+			iconType = { name = "TFRKPHN_kjb_bar_sec" position = { x = 28 y = 34 } spriteType = "GFX_TFRKPHN_chb_bar" alwaystransparent = yes }
+			iconType = { name = "TFRKPHN_kjb_scale" position = { x = 230 y = 15 } spriteType = "GFX_TFRKPHN_heir_scale" pdx_tooltip = "TFRKPHN_kjb_scale_tt" }
+			iconType = { name = "TFRKPHN_kjb_bar_biz" position = { x = 292 y = 34 } spriteType = "GFX_TFRKPHN_chb_bar" alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_kjb_groups_left" position = { x = 13 y = 49 } text = "TFRKPHN_kjb_groups_left" font = "hoi_16mbs" format = center maxWidth = 210 maxHeight = 21 alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_kjb_groups_right" position = { x = 277 y = 49 } text = "TFRKPHN_kjb_groups_right" font = "hoi_16mbs" format = center maxWidth = 210 maxHeight = 21 alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_kjb_bonus" position = { x = 10 y = 74 } text = "TFRKPHN_kjb_bonus" font = "hoi_16mbs" format = center maxWidth = 480 maxHeight = 23 alwaystransparent = yes }
+		}
+	}
+}

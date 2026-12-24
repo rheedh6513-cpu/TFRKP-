@@ -1,0 +1,17 @@
+# 지지율 집계가 시작된 김진태 정부. 기존 세이브와 대체 지도자 생성 경로도 포함한다.
+TFRKPHN_kjb_in_office = {
+	original_tag = KOR
+	has_country_flag = TFRKPHN_kjt_pres
+	has_country_flag = TFRKPHN_kp_init
+	NOT = { has_country_flag = TFRKPHN_kp_closed }
+	NOT = { has_country_flag = TFRKPHN_kmu_pres }
+	NOT = { has_country_flag = TFRKPHN_cho2_end }
+	NOT = { has_country_flag = TFRKPHN_kjt_fallen }
+	NOT = { has_country_flag = TFRKPHN_hjr_formed }
+	NOT = { has_country_flag = TFRKPHN_imp_done }
+}
+
+TFRKPHN_kjb_active = {
+	has_country_flag = TFRKPHN_kjb_ready
+	TFRKPHN_kjb_in_office = yes
+}

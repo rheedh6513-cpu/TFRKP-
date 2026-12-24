@@ -1,0 +1,19 @@
+# 재임 중에는 결정만이 영향력을 바꾼다. 일일 훅은 집권과 퇴임만 처리한다.
+on_actions = {
+	on_daily_KOR = {
+		effect = {
+			if = {
+				limit = { has_country_flag = TFRKPHN_kjb_ready }
+				if = {
+					limit = { TFRKPHN_kjb_in_office = no }
+					TFRKPHN_kjb_close = yes
+				}
+			}
+			else_if = {
+				limit = { TFRKPHN_kjb_in_office = yes }
+				TFRKPHN_kjb_init = yes
+				TFRKPHN_kjb_refresh = yes
+			}
+		}
+	}
+}

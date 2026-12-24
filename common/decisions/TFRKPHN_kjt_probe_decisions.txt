@@ -12,6 +12,14 @@ TFRKPHN_kp_category = {
 		ai_will_do = { factor = 1 }
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_kpr_opp_tt
+			if = {
+				limit = { TFRKPHN_kjb_in_office = yes }
+				custom_effect_tooltip = TFRKPHN_kjb_sec5_tt
+				hidden_effect = {
+					set_temp_variable = { TFRKPHN_kjb_step = 5 }
+					TFRKPHN_kjb_shift = yes
+				}
+			}
 			custom_effect_tooltip = TFRKPHN_kpr_cost_tt
 			add_stability = 0.02
 			add_to_variable = { TFRKPHN_kp_show = 6 }
@@ -30,6 +38,14 @@ TFRKPHN_kp_category = {
 		ai_will_do = { factor = 1 }
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_kpr_chaebol_tt
+			if = {
+				limit = { TFRKPHN_kjb_in_office = yes }
+				custom_effect_tooltip = TFRKPHN_kjb_sec10_tt
+				hidden_effect = {
+					set_temp_variable = { TFRKPHN_kjb_step = 10 }
+					TFRKPHN_kjb_shift = yes
+				}
+			}
 			custom_effect_tooltip = TFRKPHN_kpr_cost_tt
 			random_owned_controlled_state = {
 				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
@@ -51,6 +67,14 @@ TFRKPHN_kp_category = {
 		ai_will_do = { factor = 1 }
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_kpr_media_tt
+			if = {
+				limit = { TFRKPHN_kjb_in_office = yes }
+				custom_effect_tooltip = TFRKPHN_kjb_sec5_tt
+				hidden_effect = {
+					set_temp_variable = { TFRKPHN_kjb_step = 5 }
+					TFRKPHN_kjb_shift = yes
+				}
+			}
 			custom_effect_tooltip = TFRKPHN_kpr_cost_tt
 			add_war_support = 0.02
 			add_to_variable = { TFRKPHN_kp_show = 8 }
@@ -69,6 +93,14 @@ TFRKPHN_kp_category = {
 		ai_will_do = { factor = 0 }
 		complete_effect = {
 			custom_effect_tooltip = TFRKPHN_kpr_drop_tt
+			if = {
+				limit = { TFRKPHN_kjb_in_office = yes }
+				custom_effect_tooltip = TFRKPHN_kjb_biz10_tt
+				hidden_effect = {
+					set_temp_variable = { TFRKPHN_kjb_step = -10 }
+					TFRKPHN_kjb_shift = yes
+				}
+			}
 			add_stability = -0.03
 			subtract_from_variable = { TFRKPHN_kp_show = 10 }
 			add_to_variable = { TFRKPHN_kp_real = 5 }
