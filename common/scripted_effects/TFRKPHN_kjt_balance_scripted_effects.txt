@@ -4,7 +4,7 @@ TFRKPHN_kjb_refresh = {
 	set_variable = { TFRKPHN_kjb_biz = 100 }
 	subtract_from_variable = { TFRKPHN_kjb_biz = TFRKPHN_kjb_sec }
 
-	# 재벌 개혁 탭의 21칸 막대. 0%는 1번, 100%는 21번 그림이다.
+	# 양쪽 세로 막대는 같은 순서로 채운다. 0%는 1번, 100%는 21번 그림이다.
 	set_variable = { TFRKPHN_kjb_sec_frame = TFRKPHN_kjb_sec }
 	divide_variable = { TFRKPHN_kjb_sec_frame = 5 }
 	add_to_variable = { TFRKPHN_kjb_sec_frame = 1 }

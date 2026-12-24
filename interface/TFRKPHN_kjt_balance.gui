@@ -1,8 +1,8 @@
-# 지지율 탭과 같은 500px 폭. 재벌 개혁의 막대(180x12)와 후계 경선의 저울(40x40)을 사용한다.
+# 양쪽 세로 막대는 64x140, 1~21번 프레임이 아래에서 위로 5%씩 찬다.
 guiTypes = {
 	containerWindowType = {
 		name = "TFRKPHN_kjb_container"
-		size = { width = 500 height = 140 }
+		size = { width = 500 height = 188 }
 		containerWindowType = {
 			name = "TFRKPHN_kjb_header"
 			position = { x = 1 y = 0 }
@@ -14,17 +14,25 @@ guiTypes = {
 		containerWindowType = {
 			name = "TFRKPHN_kjb_panel"
 			position = { x = 0 y = 30 }
-			size = { width = 500 height = 108 }
+			size = { width = 500 height = 156 }
 			clipping = yes
 			background = { name = "background" spriteType = "GFX_tiled_decisions_bg_small" alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_kjb_left" position = { x = 13 y = 6 } text = "TFRKPHN_kjb_left" font = "hoi_18mbs" format = center maxWidth = 210 maxHeight = 24 alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_kjb_right" position = { x = 277 y = 6 } text = "TFRKPHN_kjb_right" font = "hoi_18mbs" format = center maxWidth = 210 maxHeight = 24 alwaystransparent = yes }
-			iconType = { name = "TFRKPHN_kjb_bar_sec" position = { x = 28 y = 34 } spriteType = "GFX_TFRKPHN_chb_bar" alwaystransparent = yes }
-			iconType = { name = "TFRKPHN_kjb_scale" position = { x = 230 y = 15 } spriteType = "GFX_TFRKPHN_heir_scale" pdx_tooltip = "TFRKPHN_kjb_scale_tt" }
-			iconType = { name = "TFRKPHN_kjb_bar_biz" position = { x = 292 y = 34 } spriteType = "GFX_TFRKPHN_chb_bar" alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_kjb_groups_left" position = { x = 13 y = 49 } text = "TFRKPHN_kjb_groups_left" font = "hoi_16mbs" format = center maxWidth = 210 maxHeight = 21 alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_kjb_groups_right" position = { x = 277 y = 49 } text = "TFRKPHN_kjb_groups_right" font = "hoi_16mbs" format = center maxWidth = 210 maxHeight = 21 alwaystransparent = yes }
-			instantTextBoxType = { name = "TFRKPHN_kjb_bonus" position = { x = 10 y = 74 } text = "TFRKPHN_kjb_bonus" font = "hoi_16mbs" format = center maxWidth = 480 maxHeight = 23 alwaystransparent = yes }
+			iconType = { name = "TFRKPHN_kjb_bar_sec" position = { x = 8 y = 8 } spriteType = "GFX_TFRKPHN_kjb_sec" alwaystransparent = yes }
+			iconType = { name = "TFRKPHN_kjb_bar_biz" position = { x = 428 y = 8 } spriteType = "GFX_TFRKPHN_kjb_biz" alwaystransparent = yes }
+			iconType = { name = "TFRKPHN_kjb_scale" position = { x = 230 y = 38 } spriteType = "GFX_TFRKPHN_heir_scale" pdx_tooltip = "TFRKPHN_kjb_scale_tt" }
+			instantTextBoxType = { name = "TFRKPHN_kjb_left" position = { x = 76 y = 11 } text = "TFRKPHN_kjb_left" font = "hoi_18mbs" format = center maxWidth = 148 maxHeight = 24 alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_kjb_right" position = { x = 276 y = 11 } text = "TFRKPHN_kjb_right" font = "hoi_18mbs" format = center maxWidth = 148 maxHeight = 24 alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_kjb_sec_value" position = { x = 76 y = 36 } text = "TFRKPHN_kjb_sec_value" font = "hoi_36header" format = center maxWidth = 148 maxHeight = 43 alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_kjb_biz_value" position = { x = 276 y = 36 } text = "TFRKPHN_kjb_biz_value" font = "hoi_36header" format = center maxWidth = 148 maxHeight = 43 alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_kjb_groups_left" position = { x = 76 y = 82 } text = "TFRKPHN_kjb_groups_left" font = "hoi_16mbs" format = center maxWidth = 148 maxHeight = 21 alwaystransparent = yes }
+			instantTextBoxType = { name = "TFRKPHN_kjb_groups_right" position = { x = 276 y = 82 } text = "TFRKPHN_kjb_groups_right" font = "hoi_16mbs" format = center maxWidth = 148 maxHeight = 21 alwaystransparent = yes }
+			containerWindowType = {
+				name = "TFRKPHN_kjb_footer"
+				position = { x = 77 y = 112 }
+				size = { width = 346 height = 32 }
+				background = { name = "background" spriteType = "GFX_tiled_header_1" alwaystransparent = yes }
+				instantTextBoxType = { name = "TFRKPHN_kjb_bonus" position = { x = 5 y = 5 } text = "TFRKPHN_kjb_bonus" font = "hoi_16mbs" format = center maxWidth = 336 maxHeight = 23 alwaystransparent = yes }
+			}
 		}
 	}
 }
