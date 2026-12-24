@@ -1,4 +1,4 @@
-# 지지율 집계가 시작된 김진태 정부. 기존 세이브와 대체 지도자 생성 경로도 포함한다.
+# 지지율 집계가 시작된 김진태 정부. 기존 세이브와 대체 지도자 생성 경로도 포함한다. TFRKPHN_imp_done(홍준표 탄핵)은 이 루트에서 늘 켜져 있으니 조건에 넣지 않는다.
 TFRKPHN_kjb_in_office = {
 	original_tag = KOR
 	has_country_flag = TFRKPHN_kjt_pres
@@ -8,7 +8,6 @@ TFRKPHN_kjb_in_office = {
 	NOT = { has_country_flag = TFRKPHN_cho2_end }
 	NOT = { has_country_flag = TFRKPHN_kjt_fallen }
 	NOT = { has_country_flag = TFRKPHN_hjr_formed }
-	NOT = { has_country_flag = TFRKPHN_imp_done }
 }
 
 TFRKPHN_kjb_active = {
