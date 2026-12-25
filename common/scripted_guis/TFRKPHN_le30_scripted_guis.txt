@@ -233,17 +233,17 @@ scripted_gui = {
 			TFRKPHN_le_sv_visible = { NOT = { check_variable = { TFRKPHN_le_sel = 1 } } }
 			TFRKPHN_le_so_visible = { NOT = { check_variable = { TFRKPHN_le_sel = 1 } } }
 			TFRKPHN_le_bar_visible = { NOT = { check_variable = { TFRKPHN_le_sel = 1 } } }
-			TFRKPHN_le_act1_click_enabled = { NOT = { has_country_flag = TFRKPHN_le_done } NOT = { check_variable = { TFRKPHN_le_sel = 1 } } has_political_power > 14.9 NOT = { has_country_flag = TFRKPHN_le_nomore } check_variable = { TFRKPHN_le_gsel < 6.5 } }
+			TFRKPHN_le_act1_click_enabled = { NOT = { has_country_flag = TFRKPHN_le_done } NOT = { check_variable = { TFRKPHN_le_sel = 1 } } has_political_power > 14.9 NOT = { has_country_flag = TFRKPHN_le_nomore } check_variable = { TFRKPHN_le_gsel < 7.5 } }
 			TFRKPHN_le_act1_visible = { NOT = { check_variable = { TFRKPHN_le_sel = 1 } } }
-			TFRKPHN_le_act2_click_enabled = { NOT = { has_country_flag = TFRKPHN_le_done } NOT = { check_variable = { TFRKPHN_le_sel = 1 } } has_political_power > 29.9 check_variable = { TFRKPHN_le_psel = 0 } check_variable = { TFRKPHN_le_gsel < 5.5 } }
+			TFRKPHN_le_act2_click_enabled = { NOT = { has_country_flag = TFRKPHN_le_done } NOT = { check_variable = { TFRKPHN_le_sel = 1 } } has_political_power > 29.9 check_variable = { TFRKPHN_le_psel = 0 } check_variable = { TFRKPHN_le_gsel < 7.5 } }
 			TFRKPHN_le_act2_visible = { NOT = { check_variable = { TFRKPHN_le_sel = 1 } } }
 			TFRKPHN_le_act3_click_enabled = { NOT = { has_country_flag = TFRKPHN_le_done } NOT = { check_variable = { TFRKPHN_le_sel = 1 } } has_political_power > 19.9 check_variable = { TFRKPHN_le_gsel < 7.5 } }
 			TFRKPHN_le_act3_visible = { NOT = { check_variable = { TFRKPHN_le_sel = 1 } } }
 			TFRKPHN_le_act4_click_enabled = { NOT = { has_country_flag = TFRKPHN_le_done } NOT = { check_variable = { TFRKPHN_le_sel = 1 } } has_political_power > 9.9 check_variable = { TFRKPHN_le_gsel < 7.5 } }
 			TFRKPHN_le_act4_visible = { NOT = { check_variable = { TFRKPHN_le_sel = 1 } } }
-			TFRKPHN_le_act5_click_enabled = { NOT = { has_country_flag = TFRKPHN_le_done } NOT = { check_variable = { TFRKPHN_le_sel = 1 } } has_political_power > 19.9 check_variable = { TFRKPHN_le_gsel < 6.5 } check_variable = { TFRKPHN_le_sv > 47.4 } check_variable = { TFRKPHN_le_sv < 52.6 } }
+			TFRKPHN_le_act5_click_enabled = { NOT = { has_country_flag = TFRKPHN_le_done } NOT = { check_variable = { TFRKPHN_le_sel = 1 } } has_political_power > 19.9 check_variable = { TFRKPHN_le_gsel < 7.5 } check_variable = { TFRKPHN_le_sv > 47.4 } check_variable = { TFRKPHN_le_sv < 52.6 } }
 			TFRKPHN_le_act5_visible = { NOT = { check_variable = { TFRKPHN_le_sel = 1 } } }
-			TFRKPHN_le_act6_click_enabled = { NOT = { has_country_flag = TFRKPHN_le_done } NOT = { check_variable = { TFRKPHN_le_sel = 1 } } has_political_power > 24.9 check_variable = { TFRKPHN_le_gsel < 5.5 } }
+			TFRKPHN_le_act6_click_enabled = { NOT = { has_country_flag = TFRKPHN_le_done } NOT = { check_variable = { TFRKPHN_le_sel = 1 } } has_political_power > 24.9 check_variable = { TFRKPHN_le_gsel < 7.5 } }
 			TFRKPHN_le_act6_visible = { NOT = { check_variable = { TFRKPHN_le_sel = 1 } } }
 			TFRKPHN_le_seoul_visible = { check_variable = { TFRKPHN_le_sel = 1 } }
 		}
