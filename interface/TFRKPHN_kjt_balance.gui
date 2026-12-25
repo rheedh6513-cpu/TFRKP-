@@ -1,42 +1,141 @@
-# 본편 러시아 「크렘린의 탑들」처럼 탑의 불 켜진 높이가 영향력이다. 프레임 1~21은 아래부터 0~100%. 그림은 tools/kjt_balance/build.py.
 guiTypes = {
 	containerWindowType = {
 		name = "TFRKPHN_kjb_container"
-		size = { width = 500 height = 212 }
-
-		# 기본 사진은 두 세력이 동률일 때의 색이다. 우세한 쪽만 컬러 사진으로 바뀐다.
-		iconType = { name = "TFRKPHN_kjb_board" position = { x = 0 y = 0 } spriteType = "GFX_TFRKPHN_kjb_board" alwaystransparent = yes }
-		iconType = { name = "TFRKPHN_kjb_sec_photo" position = { x = 48 y = 42 } spriteType = "GFX_TFRKPHN_kjb_sec_photo" alwaystransparent = yes }
-		iconType = { name = "TFRKPHN_kjb_biz_photo" position = { x = 299 y = 42 } spriteType = "GFX_TFRKPHN_kjb_biz_photo" alwaystransparent = yes }
-
-		instantTextBoxType = { name = "TFRKPHN_kjb_hint" position = { x = 83 y = 12 } text = "TFRKPHN_kjb_hint" font = "hoi_16mbs" format = left maxWidth = 151 maxHeight = 22 alwaystransparent = yes }
-		instantTextBoxType = { name = "TFRKPHN_kjb_status" position = { x = 268 y = 11 } text = "TFRKPHN_kjb_status" font = "hoi_18mbs" format = right maxWidth = 174 maxHeight = 24 alwaystransparent = yes }
+		size = { width = 500 height = 568 }
 
 		iconType = {
+			name = "TFRKPHN_kjb_board"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_TFRKPHN_kjb_board"
+			alwaystransparent = yes
+		}
+
+		# 바탕에서 잘라 낸 영역 위에 탑과 수치가 그려진다. 인물 설명에는 우세 조건이 없다.
+		iconType = {
+			name = "TFRKPHN_kjb_region_kim"
+			position = { x = 201 y = 40 }
+			spriteType = "GFX_TFRKPHN_kjb_region_kim"
+			pdx_tooltip = "TFRKPHN_kjb_who_kim_tt"
+		}
+		iconType = {
+			name = "TFRKPHN_kjb_region_jeong"
+			position = { x = 10 y = 160 }
+			spriteType = "GFX_TFRKPHN_kjb_region_jeong"
+			pdx_tooltip = "TFRKPHN_kjb_who_jeong_tt"
+		}
+		iconType = {
+			name = "TFRKPHN_kjb_region_lee"
+			position = { x = 391 y = 160 }
+			spriteType = "GFX_TFRKPHN_kjb_region_lee"
+			pdx_tooltip = "TFRKPHN_kjb_who_lee_tt"
+		}
+		iconType = {
+			name = "TFRKPHN_kjb_region_min"
+			position = { x = 102 y = 388 }
+			spriteType = "GFX_TFRKPHN_kjb_region_min"
+			pdx_tooltip = "TFRKPHN_kjb_who_min_tt"
+		}
+		iconType = {
+			name = "TFRKPHN_kjb_region_hong"
+			position = { x = 299 y = 388 }
+			spriteType = "GFX_TFRKPHN_kjb_region_hong"
+			pdx_tooltip = "TFRKPHN_kjb_who_hong_tt"
+		}
+		iconType = {
+			name = "TFRKPHN_kjb_region_noh"
+			position = { x = 8 y = 308 }
+			spriteType = "GFX_TFRKPHN_kjb_region_noh"
+			pdx_tooltip = "TFRKPHN_kjb_who_noh_tt"
+		}
+		iconType = {
+			name = "TFRKPHN_kjb_region_choi"
+			position = { x = 423 y = 308 }
+			spriteType = "GFX_TFRKPHN_kjb_region_choi"
+			pdx_tooltip = "TFRKPHN_kjb_who_choi_tt"
+		}
+		iconType = {
+			name = "TFRKPHN_kjb_region_jeong_header"
+			position = { x = 24 y = 41 }
+			spriteType = "GFX_TFRKPHN_kjb_region_jeong_header"
+			pdx_tooltip = "TFRKPHN_kjb_who_jeong_tt"
+		}
+		iconType = {
+			name = "TFRKPHN_kjb_region_lee_header"
+			position = { x = 340 y = 41 }
+			spriteType = "GFX_TFRKPHN_kjb_region_lee_header"
+			pdx_tooltip = "TFRKPHN_kjb_who_lee_tt"
+		}
+		iconType = {
+			name = "TFRKPHN_kjb_region_scale"
+			position = { x = 205 y = 243 }
+			spriteType = "GFX_TFRKPHN_kjb_region_scale"
+			pdx_tooltip = "TFRKPHN_kjb_scale_tt"
+		}
+
+		# 수치가 변할 때마다 해당 세력의 탑과 눈금이 같은 프레임을 쓴다.
+		iconType = {
 			name = "TFRKPHN_kjb_bar_sec"
-			position = { x = 5 y = 6 }
-			spriteType = "GFX_TFRKPHN_kjb_sec"
-			pdx_tooltip = "TFRKPHN_kjb_left"
-			pdx_tooltip_delayed = "TFRKPHN_kjb_balance_desc"
+			position = { x = 18 y = 314 }
+			spriteType = "GFX_TFRKPHN_kjb_bar_sec"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "TFRKPHN_kjb_ticks_sec"
+			position = { x = 66 y = 312 }
+			spriteType = "GFX_TFRKPHN_kjb_ticks_sec"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "TFRKPHN_kjb_sec_value"
+			position = { x = 23 y = 106 }
+			text = "TFRKPHN_kjb_sec_value"
+			font = "hoi_24header"
+			format = center
+			maxWidth = 136
+			maxHeight = 33
+			alwaystransparent = yes
 		}
 		iconType = {
 			name = "TFRKPHN_kjb_bar_biz"
-			position = { x = 453 y = 6 }
-			spriteType = "GFX_TFRKPHN_kjb_biz"
-			pdx_tooltip = "TFRKPHN_kjb_right"
-			pdx_tooltip_delayed = "TFRKPHN_kjb_balance_desc"
+			position = { x = 440 y = 314 }
+			spriteType = "GFX_TFRKPHN_kjb_bar_biz"
+			alwaystransparent = yes
 		}
-
-		# 두 아이콘은 홍낙 전용 사본을 쓴다.
-		iconType = { name = "TFRKPHN_kjb_sec_badge" position = { x = 69 y = 46 } spriteType = "GFX_TFRKPHN_kjb_sec_badge" pdx_tooltip = "TFRKPHN_kjb_scale_tt" }
-		iconType = { name = "TFRKPHN_kjb_biz_badge" position = { x = 311 y = 46 } spriteType = "GFX_TFRKPHN_kjb_biz_badge" pdx_tooltip = "TFRKPHN_kjb_scale_tt" }
-		instantTextBoxType = { name = "TFRKPHN_kjb_left" position = { x = 105 y = 51 } text = "TFRKPHN_kjb_left" font = "hoi_18mbs" format = left maxWidth = 92 maxHeight = 24 alwaystransparent = yes }
-		instantTextBoxType = { name = "TFRKPHN_kjb_right" position = { x = 347 y = 51 } text = "TFRKPHN_kjb_right" font = "hoi_18mbs" format = left maxWidth = 103 maxHeight = 24 alwaystransparent = yes }
-
-		instantTextBoxType = { name = "TFRKPHN_kjb_sec_value" position = { x = 55 y = 100 } text = "TFRKPHN_kjb_sec_value" font = "hoi_36header" format = center maxWidth = 139 maxHeight = 43 alwaystransparent = yes }
-		instantTextBoxType = { name = "TFRKPHN_kjb_biz_value" position = { x = 306 y = 100 } text = "TFRKPHN_kjb_biz_value" font = "hoi_36header" format = center maxWidth = 139 maxHeight = 43 alwaystransparent = yes }
-		instantTextBoxType = { name = "TFRKPHN_kjb_groups_left" position = { x = 53 y = 148 } text = "TFRKPHN_kjb_groups_left" font = "hoi_16mbs" format = center maxWidth = 143 maxHeight = 21 alwaystransparent = yes }
-		instantTextBoxType = { name = "TFRKPHN_kjb_groups_right" position = { x = 304 y = 148 } text = "TFRKPHN_kjb_groups_right" font = "hoi_16mbs" format = center maxWidth = 143 maxHeight = 21 alwaystransparent = yes }
-		instantTextBoxType = { name = "TFRKPHN_kjb_bonus" position = { x = 64 y = 182 } text = "TFRKPHN_kjb_bonus" font = "hoi_16mbs" format = center maxWidth = 372 maxHeight = 23 alwaystransparent = yes }
+		iconType = {
+			name = "TFRKPHN_kjb_ticks_biz"
+			position = { x = 424 y = 312 }
+			spriteType = "GFX_TFRKPHN_kjb_ticks_biz"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "TFRKPHN_kjb_biz_value"
+			position = { x = 341 y = 106 }
+			text = "TFRKPHN_kjb_biz_value"
+			font = "hoi_24header"
+			format = center
+			maxWidth = 136
+			maxHeight = 33
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "TFRKPHN_kjb_status"
+			position = { x = 15 y = 538 }
+			text = "TFRKPHN_kjb_status"
+			font = "hoi_16mbs"
+			format = center
+			maxWidth = 135
+			maxHeight = 25
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "TFRKPHN_kjb_bonus"
+			position = { x = 158 y = 538 }
+			text = "TFRKPHN_kjb_bonus"
+			font = "hoi_16mbs"
+			format = center
+			maxWidth = 325
+			maxHeight = 25
+			alwaystransparent = yes
+		}
 	}
 }

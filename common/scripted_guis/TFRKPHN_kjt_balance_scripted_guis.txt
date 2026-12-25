@@ -4,15 +4,9 @@ scripted_gui = {
 		window_name = "TFRKPHN_kjb_container"
 		properties = {
 			TFRKPHN_kjb_bar_sec = { frame = TFRKPHN_kjb_sec_frame }
+			TFRKPHN_kjb_ticks_sec = { frame = TFRKPHN_kjb_sec_frame }
 			TFRKPHN_kjb_bar_biz = { frame = TFRKPHN_kjb_biz_frame }
-		}
-		triggers = {
-			TFRKPHN_kjb_sec_photo_visible = {
-				check_variable = { TFRKPHN_kjb_sec > 50 }
-			}
-			TFRKPHN_kjb_biz_photo_visible = {
-				check_variable = { TFRKPHN_kjb_biz > 50 }
-			}
+			TFRKPHN_kjb_ticks_biz = { frame = TFRKPHN_kjb_biz_frame }
 		}
 	}
 }
