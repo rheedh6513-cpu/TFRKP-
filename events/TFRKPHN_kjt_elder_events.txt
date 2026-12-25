@@ -1,5 +1,5 @@
 # [안내] 김진태 엔딩 갈래 「원로의 자리」 (tools/kjt_elder)
 add_namespace = tfrkphn
-country_event = { id = tfrkphn.7871 title = tfrkphn.7871.t desc = tfrkphn.7871.d picture = GFX_TFRKPHN_chop_7178 is_triggered_only = yes option = { name = tfrkphn.7871.a } }
-country_event = { id = tfrkphn.7872 title = tfrkphn.7872.t desc = tfrkphn.7872.d picture = GFX_TFRKPHN_chop_7179 is_triggered_only = yes option = { name = tfrkphn.7872.a custom_effect_tooltip = TFRKPHN_kjt_elder_ysh_tt set_country_flag = TFRKPHN_kjt_elder_ysh hidden_effect = { if = { limit = { has_idea = TFRKPHN_kjtc_kim_tae_heum_HM } remove_ideas = TFRKPHN_kjtc_kim_tae_heum_HM } } add_ideas = TFRKPHN_kjt_elder_ysh_HM add_country_leader_trait = TFRKPHN_trait_hos_elder } }
-country_event = { id = tfrkphn.7873 title = tfrkphn.7873.t desc = tfrkphn.7873.d picture = GFX_TFRKPHN_chop_7172 is_triggered_only = yes option = { name = tfrkphn.7873.a } }
+country_event = { id = tfrkphn.7871 title = tfrkphn.7871.t desc = tfrkphn.7871.d picture = GFX_TFRKPHN_scene_7871 is_triggered_only = yes option = { name = tfrkphn.7871.a } }
+country_event = { id = tfrkphn.7872 title = tfrkphn.7872.t desc = tfrkphn.7872.d picture = GFX_TFRKPHN_scene_7872 is_triggered_only = yes option = { name = tfrkphn.7872.a custom_effect_tooltip = TFRKPHN_kjt_elder_ysh_tt set_country_flag = TFRKPHN_kjt_elder_ysh hidden_effect = { if = { limit = { has_idea = TFRKPHN_kjtc_kim_tae_heum_HM } remove_ideas = TFRKPHN_kjtc_kim_tae_heum_HM } } add_ideas = TFRKPHN_kjt_elder_ysh_HM add_country_leader_trait = TFRKPHN_trait_hos_elder } }
+country_event = { id = tfrkphn.7873 title = tfrkphn.7873.t desc = tfrkphn.7873.d picture = GFX_TFRKPHN_scene_7873 is_triggered_only = yes option = { name = tfrkphn.7873.a } }

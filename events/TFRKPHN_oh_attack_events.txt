@@ -4,7 +4,7 @@ country_event = {
 	id = tfrkphn.7797
 	title = tfrkphn.7797.t
 	desc = tfrkphn.7797.d
-	picture = GFX_TFRKPHN_hp_7673
+	picture = GFX_TFRKPHN_scene_7797
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
@@ -19,7 +19,7 @@ country_event = {
 	title = tfrkphn.7798.t
 	desc = { text = tfrkphn.7798.d_ex trigger = { has_country_flag = TFRKPHN_dp_ljm_out } }	# dp_ldr
 	desc = { text = tfrkphn.7798.d trigger = { NOT = { has_country_flag = TFRKPHN_dp_ljm_out } } }
-	picture = GFX_TFRKPHN_hp_7671
+	picture = GFX_TFRKPHN_scene_7798
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
@@ -40,7 +40,7 @@ country_event = {
 	title = tfrkphn.7799.t
 	desc = { text = tfrkphn.7799.d_ex trigger = { has_country_flag = TFRKPHN_dp_ljm_out } }	# dp_ldr
 	desc = { text = tfrkphn.7799.d trigger = { NOT = { has_country_flag = TFRKPHN_dp_ljm_out } } }
-	picture = GFX_TFRKPHN_hp_7673
+	picture = GFX_TFRKPHN_scene_7799
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {
@@ -61,7 +61,7 @@ country_event = {
 	title = tfrkphn.7800.t
 	desc = { text = tfrkphn.7800.d_ex trigger = { has_country_flag = TFRKPHN_dp_ljm_out } }	# dp_ldr
 	desc = { text = tfrkphn.7800.d trigger = { NOT = { has_country_flag = TFRKPHN_dp_ljm_out } } }
-	picture = GFX_TFRKPHN_hp_7672
+	picture = GFX_TFRKPHN_scene_7800
 	is_triggered_only = yes
 	immediate = { hidden_effect = { if = { limit = { has_character = TFRKPHN_oh_pres_char } TFRKPHN_oh_pres_char = { set_portraits = { civilian = { large = GFX_portrait_TFRKPHN_oh_imp } } } } } }	# oh_face
 	fire_only_once = yes
@@ -81,7 +81,7 @@ country_event = {
 	id = tfrkphn.7801
 	title = tfrkphn.7801.t
 	desc = tfrkphn.7801.d
-	picture = GFX_TFRKPHN_hp_7674
+	picture = GFX_TFRKPHN_scene_7801
 	is_triggered_only = yes
 	immediate = { hidden_effect = { if = { limit = { has_character = TFRKPHN_oh_pres_char } TFRKPHN_oh_pres_char = { set_portraits = { civilian = { large = GFX_portrait_TFRKPHN_oh_pres } } } } } }	# oh_face
 	fire_only_once = yes
@@ -96,7 +96,7 @@ country_event = {
 	id = tfrkphn.7802
 	title = tfrkphn.7802.t
 	desc = tfrkphn.7802.d
-	picture = GFX_TFRKPHN_hp_7672
+	picture = GFX_TFRKPHN_scene_7802
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = {

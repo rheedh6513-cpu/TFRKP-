@@ -4,7 +4,7 @@ country_event = {
 	id = tfrkphn.7331
 	title = tfrkphn.7331.t
 	desc = tfrkphn.7331.d
-	picture = GFX_report_event_generic_read_write
+	picture = GFX_TFRKPHN_scene_7331
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.7331.a
@@ -17,7 +17,7 @@ country_event = {
 	id = tfrkphn.7332
 	title = tfrkphn.7332.t
 	desc = tfrkphn.7332.d
-	picture = GFX_report_event_generic_read_write
+	picture = GFX_TFRKPHN_scene_7332
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.7332.a
@@ -30,7 +30,7 @@ country_event = {
 	title = tfrkphn.7333.t
 	desc = { text = tfrkphn.7333.d_pp trigger = { has_country_flag = TFRKPHN_cha_pp_hit } }
 	desc = { text = tfrkphn.7333.d_dp trigger = { NOT = { has_country_flag = TFRKPHN_cha_pp_hit } } }
-	picture = GFX_report_event_generic_read_write
+	picture = GFX_TFRKPHN_scene_7333
 	is_triggered_only = yes
 	option = { name = tfrkphn.7333.a hidden_effect = { clr_country_flag = TFRKPHN_cha_pp_hit } }
 }

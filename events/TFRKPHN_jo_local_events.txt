@@ -6,7 +6,7 @@ country_event = {
 	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_cho27 } has_country_flag = TFRKPHN_cho_shell_fired } text = tfrkphn.7404.d }
 	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_cho27 } NOT = { has_country_flag = TFRKPHN_cho_shell_fired } } text = tfrkphn.7404.dpre }
 	desc = { trigger = { has_country_flag = TFRKPHN_cho27 } text = tfrkphn.7404.d27 }
-	picture = GFX_TFRKPHN_le26_6751
+	picture = GFX_TFRKPHN_scene_7404
 	is_triggered_only = yes
 	trigger = { NOT = { has_country_flag = TFRKPHN_l6_started } NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 	option = {
@@ -19,7 +19,7 @@ country_event = {	# 단일화 성사 (단일화 협상 단추)
 	id = tfrkphn.7407
 	title = tfrkphn.7407.t
 	desc = tfrkphn.7407.d
-	picture = GFX_TFRKPHN_le26_6751
+	picture = GFX_TFRKPHN_scene_7407
 	is_triggered_only = yes
 	option = { name = tfrkphn.7407.a }
 }
@@ -27,7 +27,7 @@ country_event = {	# 단일화 결렬
 	id = tfrkphn.7408
 	title = tfrkphn.7408.t
 	desc = tfrkphn.7408.d
-	picture = GFX_TFRKPHN_le26_6751
+	picture = GFX_TFRKPHN_scene_7408
 	is_triggered_only = yes
 	option = { name = tfrkphn.7408.a }
 }
@@ -35,7 +35,7 @@ country_event = {	# 무소속과 민주당의 단일화 (선거 20일 전)
 	id = tfrkphn.7419
 	title = tfrkphn.7419.t
 	desc = tfrkphn.7419.d
-	picture = GFX_TFRKPHN_le26_6751
+	picture = GFX_TFRKPHN_scene_7419
 	is_triggered_only = yes
 	option = { name = tfrkphn.7419.a custom_effect_tooltip = TFRKPHN_jl_dun_tt }
 }

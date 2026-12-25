@@ -4,7 +4,7 @@ country_event = {
 	id = tfrkphn.7526
 	title = tfrkphn.7526.t
 	desc = tfrkphn.7526.d
-	picture = GFX_TFRKPHN_hmm_ship
+	picture = GFX_TFRKPHN_scene_7526
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = { name = tfrkphn.7526.a }
@@ -13,7 +13,7 @@ country_event = {
 	id = tfrkphn.7527
 	title = tfrkphn.7527.t
 	desc = tfrkphn.7527.d
-	picture = GFX_TFRKPHN_imp_gavel
+	picture = GFX_TFRKPHN_scene_7527
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = { name = tfrkphn.7527.a }
@@ -31,7 +31,7 @@ country_event = {
 	id = tfrkphn.7529
 	title = tfrkphn.7529.t
 	desc = tfrkphn.7529.d
-	picture = GFX_TFRKPHN_angry_rally
+	picture = GFX_TFRKPHN_scene_7529
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = { name = tfrkphn.7529.a }
@@ -40,7 +40,7 @@ country_event = {
 	id = tfrkphn.7530
 	title = tfrkphn.7530.t
 	desc = tfrkphn.7530.d
-	picture = GFX_TFRKPHN_imp_gavel
+	picture = GFX_TFRKPHN_scene_7530
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = { name = tfrkphn.7530.a }
@@ -49,7 +49,7 @@ country_event = {
 	id = tfrkphn.7531
 	title = tfrkphn.7531.t
 	desc = tfrkphn.7531.d
-	picture = GFX_TFRKPHN_salute_soldier
+	picture = GFX_TFRKPHN_scene_7531
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = { name = tfrkphn.7531.a }
@@ -58,7 +58,7 @@ country_event = {
 	id = tfrkphn.7532
 	title = tfrkphn.7532.t
 	desc = tfrkphn.7532.d
-	picture = GFX_TFRKPHN_rok_armed_forces
+	picture = GFX_TFRKPHN_scene_7532
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = { name = tfrkphn.7532.a }
@@ -76,7 +76,7 @@ country_event = {
 	id = tfrkphn.7534
 	title = tfrkphn.7534.t
 	desc = tfrkphn.7534.d
-	picture = GFX_TFRKPHN_army_poster
+	picture = GFX_TFRKPHN_scene_7534
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = { name = tfrkphn.7534.a }
@@ -94,7 +94,7 @@ country_event = {
 	id = tfrkphn.7536
 	title = tfrkphn.7536.t
 	desc = tfrkphn.7536.d
-	picture = GFX_TFRKPHN_nk_soldier
+	picture = GFX_TFRKPHN_scene_7536
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = { name = tfrkphn.7536.a }
@@ -105,7 +105,7 @@ country_event = {
 	desc = { trigger = { has_country_flag = TFRKPHN_nec_end_is_mil } text = tfrkphn.7539.d_mil }
 	desc = { trigger = { has_country_flag = TFRKPHN_nec_end_is_bj } text = tfrkphn.7539.d_bj }
 	desc = { trigger = { has_country_flag = TFRKPHN_nec_end_is_py } text = tfrkphn.7539.d_py }
-	picture = GFX_TFRKPHN_nec_fate
+	picture = GFX_TFRKPHN_scene_7539
 	is_triggered_only = yes
 	fire_only_once = yes
 	option = { name = tfrkphn.7539.a if = { limit = { has_country_flag = TFRKPHN_nec_end_is_mil } TFRKPHN_ms_nec_end_mil_idea = yes } if = { limit = { has_country_flag = TFRKPHN_nec_end_is_bj } TFRKPHN_ms_nec_end_bj_idea = yes } if = { limit = { has_country_flag = TFRKPHN_nec_end_is_py } TFRKPHN_ms_nec_end_py_idea = yes } set_global_flag = TFRKPHN_nec_ending_done }
