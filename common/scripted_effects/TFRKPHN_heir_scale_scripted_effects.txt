@@ -3,9 +3,17 @@ TFRKPHN_heir_calc = {
 	set_variable = { TFRKPHN_heir = 0 }
 	if = { limit = { has_variable = TFRKPHN_cr } set_temp_variable = { h_t = TFRKPHN_cr } subtract_from_temp_variable = { h_t = 50 } divide_temp_variable = { h_t = 5 } add_to_variable = { TFRKPHN_heir = h_t } }
 	if = { limit = { has_variable = TFRKPHN_jl_wg } set_temp_variable = { h_t = 8 } subtract_from_temp_variable = { h_t = TFRKPHN_jl_wg } multiply_temp_variable = { h_t = 0.75 } add_to_variable = { TFRKPHN_heir = h_t } }
-	if = { limit = { has_completed_focus = TFRKPHN_cho_s1 } add_to_variable = { TFRKPHN_heir = 1 } }
-	if = { limit = { has_completed_focus = TFRKPHN_cho_s2 } add_to_variable = { TFRKPHN_heir = 1 } }
-	if = { limit = { has_completed_focus = TFRKPHN_cho_s3 } add_to_variable = { TFRKPHN_heir = -1 } }
+	if = {
+		limit = { TFRKPHN_cho_curtain = yes }
+		TFRKPHN_ct_tally = yes
+		add_to_variable = { TFRKPHN_heir = TFRKPHN_ct_kjt }
+		subtract_from_variable = { TFRKPHN_heir = TFRKPHN_ct_kmu }
+	}
+	else = {
+		if = { limit = { has_completed_focus = TFRKPHN_cho_s1 } add_to_variable = { TFRKPHN_heir = 1 } }
+		if = { limit = { has_completed_focus = TFRKPHN_cho_s2 } add_to_variable = { TFRKPHN_heir = 1 } }
+		if = { limit = { has_completed_focus = TFRKPHN_cho_s3 } add_to_variable = { TFRKPHN_heir = -1 } }
+	}
 	if = { limit = { has_completed_focus = TFRKPHN_cho_j4 } add_to_variable = { TFRKPHN_heir = -1 } }
 	if = { limit = { has_completed_focus = TFRKPHN_cho_j5 } add_to_variable = { TFRKPHN_heir = -1 } }
 	if = { limit = { has_variable = TFRKPHN_heir_adj } add_to_variable = { TFRKPHN_heir = TFRKPHN_heir_adj } }

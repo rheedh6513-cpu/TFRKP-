@@ -22,7 +22,7 @@ G = {
  'nec': dict(dm='TFRKPHN_ms_nec', mode='new', icon='GFX_idea_generic_communism_drift_bonus',
              ideas='nec_decree nec_plan nec_free_care nec_redguard nec_end_mil_idea nec_end_bj_idea nec_end_py_idea'),
  'ggg': dict(dm='TFRKPHN_ms_ggg', mode='new', icon='GFX_idea_generic_manpower_bonus', ideas='ggg_local ggg_militia ggg_martial'),
- 'sim': dict(dm='TFRKPHN_ms_sim', mode='new', icon='GFX_idea_TFRKPHN_spirit_divedu',
+ 'sim': dict(dm='TFRKPHN_ms_sim', mode='new', icon='GFX_idea_TFRKPHN_ms_sim',
              ideas='sim_divedu sim_disarm sim_idea_4day sim_idea_labor sim_idea_jt sim_def_lax sim_def_pro'),
  'usaf': dict(dm='TFRKPHN_ms_usaf', mode='new', icon='GFX_idea_generic_production_bonus', ideas='opcon_own usk_stay usk_natural'),
 }

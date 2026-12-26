@@ -2,7 +2,7 @@
 ideas = {
 	country = {
 		TFRKPHN_sim_def_clean = {	# 병역비리 퇴출: 모든 군수장비 생산비용 -5%
-			picture = TFRKP_placehold_idea
+			picture = TFRKPHN_sim_def_clean
 			allowed = { original_tag = KOR }
 			removal_cost = -1
 			modifier = { }
@@ -30,13 +30,13 @@ ideas = {
 			}
 		}
 		TFRKPHN_sim_def_lax = {	# 해이해진 군 내 기강 (군인권감독관 도입)
-			picture = KOR_army_noman_idea
+			picture = TFRKPHN_sim_def_lax
 			allowed = { original_tag = KOR }
 			removal_cost = -1
 			modifier = { army_org_factor = -0.025 }
 		}
 		TFRKPHN_sim_def_pro = {	# 전문화된 군대 (모병제 전환). 인력은 줄고 군 질은 오른다. 값은 임시
-			picture = TFRKP_placehold_idea
+			picture = TFRKPHN_sim_def_pro
 			allowed = { original_tag = KOR }
 			removal_cost = -1
 			modifier = {

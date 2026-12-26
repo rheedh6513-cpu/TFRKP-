@@ -18,7 +18,7 @@ for f in RC: SE += f'\tif = {{ limit = {{ has_completed_focus = {f} }} add_to_te
 SE += '\tset_variable = { TFRKPHN_rc_carried = TFRKPHN_rc_n }\n}\n'
 LOC = '''l_korean:
  # [안내] 성적표를 대통령 선거로 잇는다 (2026-12-04). tools/rc_link.py 가 만든다.
- TFRKPHN_rc_carry_tt:0 "§Y조원진 정부의 성적표§!를 물려받습니다. 포격 이후 가지와 조원진 정부 가지에서 끝낸 중점 하나마다 정치력 §G+15§!, 안정도 §G+1%§!."
+ TFRKPHN_rc_carry_tt:0 "§Y[TFRKPHN_ct_total]§!를 물려받습니다. 포격 이후 가지와 조원진 정부 가지에서 끝낸 중점 하나마다 정치력 §G+15§!, 안정도 §G+1%§!."
 '''
 if __name__ == '__main__':
     wr('common/scripted_effects/TFRKPHN_rc_link_scripted_effects.txt', SE)

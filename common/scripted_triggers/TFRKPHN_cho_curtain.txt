@@ -1,0 +1,7 @@
+# 국회 포격 뒤에만 적용한다. 2027년 국민투표로 들어온 경우는 기존 경로다.
+TFRKPHN_cho_curtain = {
+	has_country_flag = TFRKPHN_cho_shell_fired
+	NOT = { has_country_flag = TFRKPHN_cho27 }
+	NOT = { has_country_flag = TFRKPHN_cho_back_fired }
+	NOT = { has_country_flag = TFRKPHN_cho_backed_down }
+}

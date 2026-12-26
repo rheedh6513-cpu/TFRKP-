@@ -218,6 +218,7 @@ focus_tree = {
 			add_political_power = 50
 			add_stability = -0.03
 			hidden_effect = { country_event = { id = tfrkphn.7166 days = 1 } }
+			hidden_effect = { if = { limit = { TFRKPHN_cho_curtain = yes } country_event = { id = tfrkphn.7953 days = 4 } } }
 		}
 	}
 	focus = {
@@ -295,6 +296,7 @@ focus_tree = {
 			add_political_power = 50
 			add_stability = -0.04
 			hidden_effect = { country_event = { id = tfrkphn.7179 days = 1 } }
+			hidden_effect = { if = { limit = { TFRKPHN_cho_curtain = yes } country_event = { id = tfrkphn.7954 days = 4 } } }
 		}
 	}
 	focus = {
@@ -348,7 +350,13 @@ focus_tree = {
 			custom_effect_tooltip = TFRKPHN_cb_19_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_pp = 0.02 } force_update_dynamic_modifier = yes } }
 			add_political_power = 40
-			hidden_effect = { country_event = { id = tfrkphn.7950 days = 1 } }	# heir_scale 동상이몽부터
+			if = {
+				limit = { TFRKPHN_cho_curtain = yes }
+				hidden_effect = { country_event = { id = tfrkphn.7955 days = 1 } }
+			}
+			else = {
+				hidden_effect = { country_event = { id = tfrkphn.7950 days = 1 } }	# heir_scale 동상이몽부터
+			}
 			mark_focus_tree_layout_dirty = yes	# cho_succ 국방개혁 가지를 연다
 		}
 	}
@@ -1024,7 +1032,8 @@ focus_tree = {
 			custom_effect_tooltip = TFRKPHN_cb_s1_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_ws = 0.02 } add_to_variable = { TFRKPHN_cb_org = 0.02 } add_to_variable = { TFRKPHN_cb_atk = 0.03 } force_update_dynamic_modifier = yes } }
 			add_war_support = 0.03
-			custom_effect_tooltip = TFRKPHN_cho_s1_tt
+			if = { limit = { TFRKPHN_cho_curtain = yes } custom_effect_tooltip = TFRKPHN_ct_s1_tt }
+			else = { custom_effect_tooltip = TFRKPHN_cho_s1_tt }
 			hidden_effect = { country_event = { id = tfrkphn.7395 days = 5 } }
 		}
 	}
@@ -1042,7 +1051,8 @@ focus_tree = {
 			custom_effect_tooltip = TFRKPHN_cb_s2_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_stab = 0.01 } force_update_dynamic_modifier = yes } }
 			add_political_power = 50
-			custom_effect_tooltip = TFRKPHN_cho_s2_tt
+			if = { limit = { TFRKPHN_cho_curtain = yes } custom_effect_tooltip = TFRKPHN_ct_s2_tt }
+			else = { custom_effect_tooltip = TFRKPHN_cho_s2_tt }
 			hidden_effect = { country_event = { id = tfrkphn.7396 days = 5 } }
 		}
 	}
@@ -1059,7 +1069,8 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_s3_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_ic = 0.03 } force_update_dynamic_modifier = yes } }
-			custom_effect_tooltip = TFRKPHN_cho_s3_tt
+			if = { limit = { TFRKPHN_cho_curtain = yes } custom_effect_tooltip = TFRKPHN_ct_s3_tt }
+			else = { custom_effect_tooltip = TFRKPHN_cho_s3_tt }
 			hidden_effect = { country_event = { id = tfrkphn.7397 days = 5 } }
 		}
 	}
@@ -1077,7 +1088,8 @@ focus_tree = {
 			custom_effect_tooltip = TFRKPHN_cb_s4_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_ws = 0.02 } add_to_variable = { TFRKPHN_cb_def = 0.03 } force_update_dynamic_modifier = yes } }
 			add_political_power = 25
-			custom_effect_tooltip = TFRKPHN_cho_s4_tt
+			if = { limit = { TFRKPHN_cho_curtain = yes } custom_effect_tooltip = TFRKPHN_ct_s4_tt }
+			else = { custom_effect_tooltip = TFRKPHN_cho_s4_tt }
 			hidden_effect = { country_event = { id = tfrkphn.7399 days = 5 } }
 		}
 	}
@@ -1094,7 +1106,8 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_s5_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_ic = 0.03 } add_to_variable = { TFRKPHN_cb_cg = -0.02 } force_update_dynamic_modifier = yes } }
-			custom_effect_tooltip = TFRKPHN_cho_s5_tt
+			if = { limit = { TFRKPHN_cho_curtain = yes } custom_effect_tooltip = TFRKPHN_ct_s5_tt }
+			else = { custom_effect_tooltip = TFRKPHN_cho_s5_tt }
 			hidden_effect = { country_event = { id = tfrkphn.7400 days = 5 } }
 		}
 	}
@@ -1111,7 +1124,8 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_s6_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_res = 0.03 } add_to_variable = { TFRKPHN_cb_ic = 0.03 } force_update_dynamic_modifier = yes } }
-			custom_effect_tooltip = TFRKPHN_cho_s6_tt
+			if = { limit = { TFRKPHN_cho_curtain = yes } custom_effect_tooltip = TFRKPHN_ct_s6_tt }
+			else = { custom_effect_tooltip = TFRKPHN_cho_s6_tt }
 			hidden_effect = { country_event = { id = tfrkphn.7401 days = 5 } }
 		}
 	}

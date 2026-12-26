@@ -88,7 +88,7 @@ wr('common/on_actions/TFRKPHN_sim_jt_on_actions.txt', HDR +
    '\t\t\t\t\tNOT = { has_global_flag = TFRKPHN_sim_jjy_0223 }\n\t\t\t\t}\n'
    '\t\t\t\tset_global_flag = TFRKPHN_sim_jjy_0223\n\t\t\t\tcountry_event = { id = tfrkphn.7525 }\n\t\t\t}\n'
    '\t\t}\n\t}\n}\n')
-wr('common/ideas/TFRKPHN_sim_jt_ideas.txt', HDR + 'ideas = {\n\tcountry = {\n\t\tTFRKPHN_sim_idea_jt = {\n\t\t\tpicture = generic_production_bonus\n'
+wr('common/ideas/TFRKPHN_sim_jt_ideas.txt', HDR + 'ideas = {\n\tcountry = {\n\t\tTFRKPHN_sim_idea_jt = {\n\t\t\tpicture = TFRKPHN_sim_idea_jt\n'
    '\t\t\tallowed = { always = no }\n\t\t\tremoval_cost = -1\n\t\t\tmodifier = {\n\t\t\t\tproduction_speed_industrial_complex_factor = 0.1\n\t\t\t}\n\t\t}\n\t}\n}\n')
 
 # ---------- 사건 7525 ----------

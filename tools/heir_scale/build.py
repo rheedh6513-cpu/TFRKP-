@@ -4,9 +4,10 @@
 #   광장 열기: (광장 - 50) / 5
 #   2026 지선 3파전: (8 - 우공이 이긴 광역 수) x 0.75   (많이 이기면 김문수 쪽)
 #   유승민, 이준석 사건: 막으면 +2, 내버려 두면 -2 (TFRKPHN_heir_adj, tools/cho_opp 에서)
-#   새 헌법 뒤 가지: 응징(s1), 간첩망(s2) 각 +1 / 공단에 불(s3), 돌아온 공장(j4), 태극기 마을(j5) 각 -1
+#   국회 포격 뒤에는 실적 사건 s1, s2, s4 각 +1, s3, s5, s6 각 -1. j4, j5는 양쪽 경로에서 각 -1.
+#   국민투표 경로: 응징(s1), 간첩망(s2) 각 +1 / 공단에 불(s3), 돌아온 공장(j4), 태극기 마을(j5) 각 -1
 #   대통령의 한마디: +4 / -4 / 0 (TFRKPHN_heir_say)
-#  흐름: 「총리를 바꾼다」(cho_19) -> 7950~7952 -> 7734 여당 후계 경선 -> 7일 뒤 7735 대통령의 한마디 -> 5일 뒤 7172 새해 첫 떡국(결과대로 한 선택지만 열림)
+#  흐름: 「총리를 바꾼다」(cho_19) -> (포격 경로 7955) -> 7950~7952 -> 7734 여당 후계 경선 -> 7일 뒤 7735 대통령의 한마디 -> 5일 뒤 7172 새해 첫 떡국(결과대로 한 선택지만 열림)
 #  직접 지명은 남기지 않는다.
 #  토요일 광장 탭 오른쪽 아래에 저울 아이콘(사용자가 준 그림)과 현재 저울을 보인다. 저울은 매주 다시 잰다.
 import os, re
@@ -39,9 +40,17 @@ CALC = HDR + '''TFRKPHN_heir_calc = {
 	set_variable = { TFRKPHN_heir = 0 }
 	if = { limit = { has_variable = TFRKPHN_cr } set_temp_variable = { h_t = TFRKPHN_cr } subtract_from_temp_variable = { h_t = 50 } divide_temp_variable = { h_t = 5 } add_to_variable = { TFRKPHN_heir = h_t } }
 	if = { limit = { has_variable = TFRKPHN_jl_wg } set_temp_variable = { h_t = 8 } subtract_from_temp_variable = { h_t = TFRKPHN_jl_wg } multiply_temp_variable = { h_t = 0.75 } add_to_variable = { TFRKPHN_heir = h_t } }
-	if = { limit = { has_completed_focus = TFRKPHN_cho_s1 } add_to_variable = { TFRKPHN_heir = 1 } }
-	if = { limit = { has_completed_focus = TFRKPHN_cho_s2 } add_to_variable = { TFRKPHN_heir = 1 } }
-	if = { limit = { has_completed_focus = TFRKPHN_cho_s3 } add_to_variable = { TFRKPHN_heir = -1 } }
+	if = {
+		limit = { TFRKPHN_cho_curtain = yes }
+		TFRKPHN_ct_tally = yes
+		add_to_variable = { TFRKPHN_heir = TFRKPHN_ct_kjt }
+		subtract_from_variable = { TFRKPHN_heir = TFRKPHN_ct_kmu }
+	}
+	else = {
+		if = { limit = { has_completed_focus = TFRKPHN_cho_s1 } add_to_variable = { TFRKPHN_heir = 1 } }
+		if = { limit = { has_completed_focus = TFRKPHN_cho_s2 } add_to_variable = { TFRKPHN_heir = 1 } }
+		if = { limit = { has_completed_focus = TFRKPHN_cho_s3 } add_to_variable = { TFRKPHN_heir = -1 } }
+	}
 	if = { limit = { has_completed_focus = TFRKPHN_cho_j4 } add_to_variable = { TFRKPHN_heir = -1 } }
 	if = { limit = { has_completed_focus = TFRKPHN_cho_j5 } add_to_variable = { TFRKPHN_heir = -1 } }
 	if = { limit = { has_variable = TFRKPHN_heir_adj } add_to_variable = { TFRKPHN_heir = TFRKPHN_heir_adj } }
@@ -88,13 +97,13 @@ def build():
     L = ['l_korean:', ' # [안내] tools/heir_scale/build.py 가 만든다. Claude가 쓴 글.',
          ' TFRKPHN_heir_kjt:0 "김진태 쪽"', ' TFRKPHN_heir_kmu:0 "김문수 쪽"',
          ' TFRKPHN_hs_txt:0 "후계 저울 §Y[TFRKPHN_heir_side] [?TFRKPHN_heir_abs|0]§!"',
-         ' TFRKPHN_hs_icon_tt:0 "§Y후계 저울§!\\n지금: §Y[TFRKPHN_heir_side] [?TFRKPHN_heir_abs|0]§! (0이면 김진태)\\n\\n광장 열기가 50보다 높을수록 §Y김진태§! 쪽\\n2026 지방선거에서 8곳보다 많이 이길수록 §Y김문수§! 쪽\\n유승민, 이준석의 방송과 행사를 막으면 §Y김진태§! 쪽, 내버려 두면 §Y김문수§! 쪽\\n응징, 간첩망 가지는 §Y김진태§! 쪽, 공단, 공장, 태극기 마을 가지는 §Y김문수§! 쪽\\n\\n여당 경선은 이 저울대로 갈립니다."',
+         ' TFRKPHN_hs_icon_tt:0 "§Y후계 저울§!\\n지금: §Y[TFRKPHN_heir_side] [?TFRKPHN_heir_abs|0]§! (0이면 김진태)\\n\\n광장 열기가 50보다 높을수록 §Y김진태§! 쪽\\n2026 지방선거에서 8곳보다 많이 이길수록 §Y김문수§! 쪽\\n유승민, 이준석의 방송과 행사를 막으면 §Y김진태§! 쪽, 내버려 두면 §Y김문수§! 쪽\\n[TFRKPHN_ct_explain]\\n\\n여당 경선은 이 저울대로 갈립니다."',
          ' TFRKPHN_hs_now_tt:0 "후계 저울: §Y[TFRKPHN_heir_side] [?TFRKPHN_heir_abs|0]§! (0이면 김진태)"',
          ' TFRKPHN_hs_res_kjt_tt:0 "§Y여당 경선에서 김진태가 이겼습니다.§!"',
          ' TFRKPHN_hs_res_kmu_tt:0 "§Y여당 경선에서 김문수가 이겼습니다.§!"']
     for eid, (t, pic, opt, d) in EV.items():
         assert len(d) >= 450, (eid, len(d))
-        ev += f'country_event = {{\n\tid = tfrkphn.{eid}\n\ttitle = tfrkphn.{eid}.t\n\tdesc = tfrkphn.{eid}.d\n\tpicture = {pic}\n\tis_triggered_only = yes\n'
+        ev += f'country_event = {{\n\tid = tfrkphn.{eid}\n\ttitle = tfrkphn.{eid}.t\n\tdesc = {{ trigger = {{ TFRKPHN_cho_curtain = yes }} text = tfrkphn.{eid}.curtain }}\n\tdesc = {{ trigger = {{ TFRKPHN_cho_curtain = no }} text = tfrkphn.{eid}.d }}\n\tpicture = {pic}\n\tis_triggered_only = yes\n'
         if eid == 7734:
             ev += '\timmediate = { hidden_effect = { TFRKPHN_heir_calc = yes } }\n'
             ev += ('\toption = {\n\t\tname = tfrkphn.7734.a\n\t\tcustom_effect_tooltip = TFRKPHN_hs_now_tt\n\t\tcustom_effect_tooltip = TFRKPHN_hs_icon_tt\n'

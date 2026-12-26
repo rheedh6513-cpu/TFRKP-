@@ -1,0 +1,50 @@
+# 여당 합산치는 기존 TFRKPHN_cho_rec을 유지한다. 개인 실적은 기존 저장의 사건 플래그로도 복원한다.
+TFRKPHN_ct_tally = {
+	set_variable = { TFRKPHN_ct_kjt = 0 }
+	set_variable = { TFRKPHN_ct_kmu = 0 }
+	if = { limit = { has_country_flag = TFRKPHN_cho_rec1 } add_to_variable = { TFRKPHN_ct_kjt = 1 } }
+	if = { limit = { has_country_flag = TFRKPHN_cho_rec2 } add_to_variable = { TFRKPHN_ct_kjt = 1 } }
+	if = { limit = { has_country_flag = TFRKPHN_cho_rec4 } add_to_variable = { TFRKPHN_ct_kjt = 1 } }
+	if = { limit = { has_country_flag = TFRKPHN_cho_rec3 } add_to_variable = { TFRKPHN_ct_kmu = 1 } }
+	if = { limit = { has_country_flag = TFRKPHN_cho_rec5 } add_to_variable = { TFRKPHN_ct_kmu = 1 } }
+	if = { limit = { has_country_flag = TFRKPHN_cho_rec6 } add_to_variable = { TFRKPHN_ct_kmu = 1 } }
+}
+
+# 경선이 끝난 뒤 쌓은 실적은 취임 보상에만 반영한다.
+TFRKPHN_ct_update = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = TFRKPHN_kjt_route }
+			NOT = { has_country_flag = TFRKPHN_kmu_route }
+			NOT = { has_country_flag = TFRKPHN_kjt_pres }
+			NOT = { has_country_flag = TFRKPHN_kmu_pres }
+		}
+		TFRKPHN_heir_calc = yes
+	}
+	else = { TFRKPHN_ct_tally = yes }
+}
+
+# 7398. 취임한 쪽이 직접 맡았던 일만 개인 보상으로 환산한다.
+TFRKPHN_ct_inherit = {
+	if = {
+		limit = { has_country_flag = TFRKPHN_kjt_pres has_country_flag = TFRKPHN_kp_init }
+		custom_effect_tooltip = TFRKPHN_ct_inherit_kjt_tt
+		hidden_effect = {
+			set_temp_variable = { cho_rec_t = TFRKPHN_ct_kjt }
+			multiply_temp_variable = { cho_rec_t = 4 }
+			add_to_variable = { TFRKPHN_kp_real = cho_rec_t }
+			divide_temp_variable = { cho_rec_t = 2 }
+			add_to_variable = { TFRKPHN_kp_show = cho_rec_t }
+			TFRKPHN_kp_refresh = yes
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = TFRKPHN_kmu_pres }
+		custom_effect_tooltip = TFRKPHN_ct_inherit_kmu_tt
+		hidden_effect = {
+			if = { limit = { check_variable = { TFRKPHN_ct_kmu > 2.5 } } add_stability = 0.06 }
+			else_if = { limit = { check_variable = { TFRKPHN_ct_kmu > 1.5 } } add_stability = 0.04 }
+			else_if = { limit = { check_variable = { TFRKPHN_ct_kmu > 0.5 } } add_stability = 0.02 }
+		}
+	}
+}

@@ -133,7 +133,7 @@ if __name__ == '__main__':
     wr('common/scripted_effects/TFRKPHN_sim_labor_scripted_effects.txt', HDR + step('fd', 3, IDEAS['fd'][0]) + step('lb', 9, IDEAS['lb'][0]))
     idt = HDR + 'ideas = {\n\tcountry = {\n'
     for k, (iid, nm, mods, d) in IDEAS.items():
-        idt += f'\t\t{iid} = {{\n\t\t\tpicture = generic_production_bonus\n\t\t\tallowed = {{ always = no }}\n\t\t\tremoval_cost = -1\n\t\t\tmodifier = {{\n' + ''.join(f'\t\t\t\t{a} = {b}\n' for a, b in mods.items()) + '\t\t\t}\n\t\t}\n'
+        idt += f'\t\t{iid} = {{\n\t\t\tpicture = {iid}\n\t\t\tallowed = {{ always = no }}\n\t\t\tremoval_cost = -1\n\t\t\tmodifier = {{\n' + ''.join(f'\t\t\t\t{a} = {b}\n' for a, b in mods.items()) + '\t\t\t}\n\t\t}\n'
     wr('common/ideas/TFRKPHN_sim_labor_ideas.txt', idt + '\t}\n}\n')
     esc = lambda t: t.replace('\n', '\\n').replace('"', '\\"')
     L = ['l_korean:', ' # [안내] 심상정 정부 주4일제 로드맵과 신노동법. tools/sim_labor/build.py 가 만든다.',

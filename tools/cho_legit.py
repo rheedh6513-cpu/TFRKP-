@@ -20,7 +20,8 @@ FOC = '''	focus = {	''' + MARK + ''' 도발에는 응징을
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			add_war_support = 0.03
-			custom_effect_tooltip = TFRKPHN_cho_s1_tt
+			if = { limit = { TFRKPHN_cho_curtain = yes } custom_effect_tooltip = TFRKPHN_ct_s1_tt }
+			else = { custom_effect_tooltip = TFRKPHN_cho_s1_tt }
 			hidden_effect = { country_event = { id = tfrkphn.7395 days = 5 } }
 		}
 	}
@@ -36,7 +37,8 @@ FOC = '''	focus = {	''' + MARK + ''' 도발에는 응징을
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			add_political_power = 50
-			custom_effect_tooltip = TFRKPHN_cho_s2_tt
+			if = { limit = { TFRKPHN_cho_curtain = yes } custom_effect_tooltip = TFRKPHN_ct_s2_tt }
+			else = { custom_effect_tooltip = TFRKPHN_cho_s2_tt }
 			hidden_effect = { country_event = { id = tfrkphn.7396 days = 5 } }
 		}
 	}
@@ -51,18 +53,23 @@ FOC = '''	focus = {	''' + MARK + ''' 도발에는 응징을
 		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			custom_effect_tooltip = TFRKPHN_cho_s3_tt
+			if = { limit = { TFRKPHN_cho_curtain = yes } custom_effect_tooltip = TFRKPHN_ct_s3_tt }
+			else = { custom_effect_tooltip = TFRKPHN_cho_s3_tt }
 			hidden_effect = { country_event = { id = tfrkphn.7397 days = 5 } }
 		}
 	}
 '''
 
 # 성적표 한 칸을 채운다
-REC = lambda n: f'''		hidden_effect = {{
+def REC(n):
+    who = 'kjt' if n in (1, 2, 4) else 'kmu'
+    return f'''		hidden_effect = {{
 			set_country_flag = TFRKPHN_cho_rec{n}
 			add_to_variable = {{ TFRKPHN_cho_rec = 1 }}
+			if = {{ limit = {{ TFRKPHN_cho_curtain = yes }} TFRKPHN_ct_update = yes }}
 		}}
-		custom_effect_tooltip = TFRKPHN_cho_rec_tt
+		if = {{ limit = {{ TFRKPHN_cho_curtain = yes }} custom_effect_tooltip = TFRKPHN_ct_{who}_tt }}
+		else = {{ custom_effect_tooltip = TFRKPHN_cho_rec_tt }}
 '''
 CR = lambda v: f'''		if = {{ limit = {{ has_variable = TFRKPHN_cr }} custom_effect_tooltip = TFRKPHN_cho_cr{v}_tt hidden_effect = {{ add_to_variable = {{ TFRKPHN_cr = {v} }} clamp_variable = {{ var = TFRKPHN_cr min = 0 max = 100 }} TFRKPHN_cr_refresh = yes }} }}
 '''
@@ -72,7 +79,9 @@ add_namespace = tfrkphn
 country_event = {
 	id = tfrkphn.7395
 	title = tfrkphn.7395.t
-	desc = tfrkphn.7395.d
+	desc = { trigger = { TFRKPHN_cho_curtain = yes } text = tfrkphn.7395.curtain }
+	desc = { trigger = { TFRKPHN_cho_curtain = no NOT = { has_country_flag = TFRKPHN_cho27 } } text = tfrkphn.7395.d }
+	desc = { trigger = { has_country_flag = TFRKPHN_cho27 } text = tfrkphn.7395.d27 }
 	picture = GFX_TFRKPHN_ph_7269
 	is_triggered_only = yes
 	option = {
@@ -84,7 +93,8 @@ country_event = {
 country_event = {
 	id = tfrkphn.7396
 	title = tfrkphn.7396.t
-	desc = tfrkphn.7396.d
+	desc = { trigger = { TFRKPHN_cho_curtain = yes } text = tfrkphn.7396.curtain }
+	desc = { trigger = { TFRKPHN_cho_curtain = no } text = tfrkphn.7396.d }
 	picture = GFX_TFRKPHN_ph_7273
 	is_triggered_only = yes
 	option = {
@@ -97,7 +107,8 @@ country_event = {
 country_event = {
 	id = tfrkphn.7397
 	title = tfrkphn.7397.t
-	desc = tfrkphn.7397.d
+	desc = { trigger = { TFRKPHN_cho_curtain = yes } text = tfrkphn.7397.curtain }
+	desc = { trigger = { TFRKPHN_cho_curtain = no } text = tfrkphn.7397.d }
 	picture = GFX_TFRKPHN_ph_7274
 	is_triggered_only = yes
 	option = {
@@ -115,13 +126,19 @@ country_event = {
 country_event = {	# 물려받은 성적표: 권한대행이 들어서고 보름 뒤
 	id = tfrkphn.7398
 	title = tfrkphn.7398.t
-	desc = tfrkphn.7398.d
+	desc = { trigger = { TFRKPHN_cho_curtain = yes } text = tfrkphn.7398.curtain }
+	desc = { trigger = { TFRKPHN_cho_curtain = no } text = tfrkphn.7398.d }
 	picture = GFX_TFRKPHN_ph_7283
 	is_triggered_only = yes
 	trigger = { check_variable = { TFRKPHN_cho_rec > 0 } }
+	immediate = { hidden_effect = { if = { limit = { TFRKPHN_cho_curtain = yes } TFRKPHN_ct_tally = yes } } }
 	option = {
 		name = tfrkphn.7398.a
 		if = {
+			limit = { TFRKPHN_cho_curtain = yes }
+			TFRKPHN_ct_inherit = yes
+		}
+		else_if = {
 			limit = { has_country_flag = TFRKPHN_kp_init }
 			custom_effect_tooltip = TFRKPHN_cho_rec_kjt_tt
 			hidden_effect = {
@@ -162,7 +179,8 @@ FOC2 = '''	focus = {	''' + MARK2 + ''' 해협을 잊지 않는다
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			add_political_power = 25
-			custom_effect_tooltip = TFRKPHN_cho_s4_tt
+			if = { limit = { TFRKPHN_cho_curtain = yes } custom_effect_tooltip = TFRKPHN_ct_s4_tt }
+			else = { custom_effect_tooltip = TFRKPHN_cho_s4_tt }
 			hidden_effect = { country_event = { id = tfrkphn.7399 days = 5 } }
 		}
 	}
@@ -177,7 +195,8 @@ FOC2 = '''	focus = {	''' + MARK2 + ''' 해협을 잊지 않는다
 		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			custom_effect_tooltip = TFRKPHN_cho_s5_tt
+			if = { limit = { TFRKPHN_cho_curtain = yes } custom_effect_tooltip = TFRKPHN_ct_s5_tt }
+			else = { custom_effect_tooltip = TFRKPHN_cho_s5_tt }
 			hidden_effect = { country_event = { id = tfrkphn.7400 days = 5 } }
 		}
 	}
@@ -201,7 +220,9 @@ ideas = {
 EV2 = '''country_event = {
 	id = tfrkphn.7399
 	title = tfrkphn.7399.t
-	desc = tfrkphn.7399.d
+	desc = { trigger = { TFRKPHN_cho_curtain = yes } text = tfrkphn.7399.curtain }
+	desc = { trigger = { TFRKPHN_cho_curtain = no NOT = { has_country_flag = TFRKPHN_cho27 } } text = tfrkphn.7399.d }
+	desc = { trigger = { has_country_flag = TFRKPHN_cho27 } text = tfrkphn.7399.d27 }
 	picture = GFX_TFRKPHN_ph_7283
 	is_triggered_only = yes
 	option = {
@@ -212,7 +233,8 @@ EV2 = '''country_event = {
 country_event = {
 	id = tfrkphn.7400
 	title = tfrkphn.7400.t
-	desc = tfrkphn.7400.d
+	desc = { trigger = { TFRKPHN_cho_curtain = yes } text = tfrkphn.7400.curtain }
+	desc = { trigger = { TFRKPHN_cho_curtain = no } text = tfrkphn.7400.d }
 	picture = GFX_TFRKPHN_ph_7274
 	is_triggered_only = yes
 	option = {
@@ -243,7 +265,8 @@ FOC3 = '''	focus = {	''' + MARK3 + ''' 국산화 총력
 		available = { NOT = { has_country_flag = TFRKPHN_kjt_pres } NOT = { has_country_flag = TFRKPHN_kmu_pres } }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			custom_effect_tooltip = TFRKPHN_cho_s6_tt
+			if = { limit = { TFRKPHN_cho_curtain = yes } custom_effect_tooltip = TFRKPHN_ct_s6_tt }
+			else = { custom_effect_tooltip = TFRKPHN_cho_s6_tt }
 			hidden_effect = { country_event = { id = tfrkphn.7401 days = 5 } }
 		}
 	}
@@ -266,7 +289,8 @@ IDEA = IDEA.replace('''	}
 EV = EV + '''country_event = {
 	id = tfrkphn.7401
 	title = tfrkphn.7401.t
-	desc = tfrkphn.7401.d
+	desc = { trigger = { TFRKPHN_cho_curtain = yes } text = tfrkphn.7401.curtain }
+	desc = { trigger = { TFRKPHN_cho_curtain = no } text = tfrkphn.7401.d }
 	picture = GFX_TFRKPHN_ph_7274
 	is_triggered_only = yes
 	option = {
@@ -282,7 +306,9 @@ EV = EV + '''country_event = {
 EV = EV + '''country_event = {
 	id = tfrkphn.7403
 	title = tfrkphn.7403.t
-	desc = tfrkphn.7403.d
+	desc = { trigger = { TFRKPHN_cho_curtain = yes } text = tfrkphn.7403.curtain }
+	desc = { trigger = { TFRKPHN_cho_curtain = no NOT = { has_country_flag = TFRKPHN_cho27 } } text = tfrkphn.7403.d }
+	desc = { trigger = { has_country_flag = TFRKPHN_cho27 } text = tfrkphn.7403.d27 }
 	picture = GFX_TFRKPHN_ph_7283
 	is_triggered_only = yes
 	option = {

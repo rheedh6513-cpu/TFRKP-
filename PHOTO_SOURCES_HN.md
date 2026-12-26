@@ -330,7 +330,7 @@
 | gfx/event_pictures/TFRKPHN_scene_7423.png | 7423 | <https://www.koreatimes.co.kr/southkorea/politics/20250404/impeachment-fallout-in-korea-dpk-rises-ppp-scrambles-after-yoon-suk-yeols-removal> |
 | gfx/event_pictures/TFRKPHN_scene_7424.png | 7424 | <https://www.fntimes.com/html/view.php?ud=202308231411193776ee0209bd21_18> |
 | gfx/event_pictures/TFRKPHN_scene_7425.png | 7425 | <https://en.sedaily.com/society/2026/06/03/disruptions-at-polling-stations-nationwide-trigger-213> |
-| gfx/event_pictures/TFRKPHN_scene_7426.png | 7426 | <https://www.konest.com/contents/area_detail.html?id=69> |
+| gfx/event_pictures/TFRKPHN_scene_7426.png | 7426 | 강원특별자치도청·한국문화정보원, [등록문화재 제21호 태백 철암역두 선탄시설](https://www.kogl.or.kr/recommend/recommendDivView.do?recommendIdx=8217&division=img) (2018-09-30). [사진 05](https://commons.wikimedia.org/wiki/File:Coal_Preparation_Plant_at_Cheoram_Station%2C_Taebaek%2C_South_Korea_%28%ED%83%9C%EB%B0%B1%29_05.jpg), [공공누리 제1유형](https://www.kogl.or.kr/info/licenseType1.do). 게임용 500×250 재단 및 필터 적용 |
 | gfx/event_pictures/TFRKPHN_scene_7430.png | 7430 | <https://mediahub.seoul.go.kr/archives/2009770> |
 | gfx/event_pictures/TFRKPHN_scene_7431.png | 7431 | <https://biz.chosun.com/en/en-policy/2025/09/30/ZUASWSQSDFHMJDPEKUT2HFVBVQ/> |
 | gfx/event_pictures/TFRKPHN_scene_7432.png | 7432 | <https://www.mk.co.kr/news/economy/10868912> |

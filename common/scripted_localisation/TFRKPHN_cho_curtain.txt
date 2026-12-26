@@ -1,0 +1,42 @@
+defined_text = {
+	name = TFRKPHN_ct_explain
+	text = { trigger = { TFRKPHN_cho_curtain = yes } localization_key = TFRKPHN_ct_explain_shell }
+	text = { localization_key = TFRKPHN_ct_explain_other }
+}
+defined_text = {
+	name = TFRKPHN_ct_total
+	text = { trigger = { TFRKPHN_cho_curtain = yes } localization_key = TFRKPHN_ct_total_shell }
+	text = { localization_key = TFRKPHN_ct_total_other }
+}
+
+# 7398. 실제로 처리한 일만 각 사무실의 취재 기록에 붙인다.
+defined_text = {
+	name = TFRKPHN_ct_l1
+	text = { trigger = { has_country_flag = TFRKPHN_cho_rec1 } localization_key = TFRKPHN_ct_item1 }
+	text = { localization_key = TFRKPHN_empty_rec }
+}
+defined_text = {
+	name = TFRKPHN_ct_l2
+	text = { trigger = { has_country_flag = TFRKPHN_cho_rec2 } localization_key = TFRKPHN_ct_item2 }
+	text = { localization_key = TFRKPHN_empty_rec }
+}
+defined_text = {
+	name = TFRKPHN_ct_l3
+	text = { trigger = { has_country_flag = TFRKPHN_cho_rec3 } localization_key = TFRKPHN_ct_item3 }
+	text = { localization_key = TFRKPHN_empty_rec }
+}
+defined_text = {
+	name = TFRKPHN_ct_l4
+	text = { trigger = { has_country_flag = TFRKPHN_cho_rec4 } localization_key = TFRKPHN_ct_item4 }
+	text = { localization_key = TFRKPHN_empty_rec }
+}
+defined_text = {
+	name = TFRKPHN_ct_l5
+	text = { trigger = { has_country_flag = TFRKPHN_cho_rec5 } localization_key = TFRKPHN_ct_item5 }
+	text = { localization_key = TFRKPHN_empty_rec }
+}
+defined_text = {
+	name = TFRKPHN_ct_l6
+	text = { trigger = { has_country_flag = TFRKPHN_cho_rec6 } localization_key = TFRKPHN_ct_item6 }
+	text = { localization_key = TFRKPHN_empty_rec }
+}
