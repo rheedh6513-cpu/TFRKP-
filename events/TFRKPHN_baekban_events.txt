@@ -17,7 +17,10 @@ country_event = {
 	}
 	option = {
 		name = tfrkphn.7981.a
-		hidden_effect = { set_country_flag = TFRKPHN_baekban_seen }
+		hidden_effect = {
+			set_country_flag = TFRKPHN_baekban_seen
+			country_event = { id = tfrkphn.7987 days = 7 }
+		}
 	}
 }
 
