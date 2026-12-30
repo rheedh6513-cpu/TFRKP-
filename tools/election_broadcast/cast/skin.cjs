@@ -1,9 +1,9 @@
 // Broadcast skin, 1:1 pixels. All counts and vote shares are live GUI text.
 const {createCanvas,loadImage}=require('@napi-rs/canvas'),fs=require('fs')
-const dir='../../../gfx/interface/TFRKPHN_jtv/'
+const {order,bit,dir}=require('./lanes.cjs')
 fs.mkdirSync(dir,{recursive:true})
 const names=['정원오','김문수','전재수','박형준','유영하','김부겸','오세훈','서병수','이진숙']
-const seats=['서울시장','부산시장','대구시장'],order=[[0,1,6],[2,7,3],[5,4,8]]
+const seats=['서울시장','부산시장','대구시장']
 const parties=['더불어민주당','우리공화당','무소속'],colors=['#064ab5','#007358','#45516a']
 const gold='#ffdc62',white='#ffffff',navy='#091c3d'
 function draw(w,h){
@@ -26,7 +26,8 @@ function desk(){
   let y=58+132*i
   rect(600,y,342,132,'#f2f5fb');rect(600,y,342,33,'#203b62')
   tx(seats[i],620,y+23,18);tx('최종',918,y+22,14,'#c1d6f1','right')
-  order[i].forEach((n,k)=>{
+  order.forEach((lane,k)=>{
+   const n=lane[i]
    let h=y+33+k*33
    if(k===1)rect(600,h,342,33,'#e7ecf5')
    rect(852,h,90,33,k===1?'#192f51':'#0c2347');rect(618,h+8,4,17,colors[k]);tx(names[n],633,h+23,18,navy)
@@ -73,15 +74,19 @@ async function landscape(){
   c.restore()
  }
  save('sky')
- // Label the skyline in the empty centre lane only during the relevant race.
- for(let i=0;i<3;i++){
-  const strip=draw(144*9,60)
-  for(let f=3*i;f<3*i+3;f++){
-   const x=144*f
-   strip.rect(x,0,144,23,'#324763');strip.tx('후보 단일화',x+72,17,14,white,'center')
-   strip.rect(x,23,144,37,navy);strip.tx('양자 대결',x+72,49,21,gold,'center')
+ // The centre mask includes the top edge of the live landscape. A withdrawn
+ // candidate is covered with that city's original skyline and a status caption.
+ for(let mask=1;mask<8;mask++){
+  const cover=draw(144*9,356)
+  for(let f=0;f<9;f++){
+   const x=144*f,hidden=bit(mask,Math.floor(f/3))===1
+   cover.c.drawImage(a,600*f+228,40,144,hidden?296:8,x,0,144,hidden?296:8)
+   if(hidden){
+    cover.rect(x,296,144,23,'#324763');cover.tx('후보 단일화',x+72,313,14,white,'center')
+    cover.rect(x,319,144,37,navy);cover.tx('양자 대결',x+72,345,21,gold,'center')
+   }
   }
-  strip.save('duel'+(i+1))
+  cover.save('cover'+mask)
  }
  const still=draw(600,396);still.rect(0,0,600,396,'#122c54')
  still.tx('지역별 당선인',300,50,25,white,'center')
@@ -92,31 +97,29 @@ async function landscape(){
  }
  still.save('summary')
 }
-function riders(){
+function captions(){
  const data=fs.readFileSync('work/sports.rgba'),bytes=144*288*4
  if(data.length!==bytes*18*36)throw Error('Incomplete rider set')
- order.forEach((group,i)=>group.forEach((n,k)=>{
-  for(let win=0;win<=1;win++){
-   const sheets=[draw(72*108,348),draw(72*108,348)]
-   const {a,c,rect,tx}=draw(144,348),image=c.createImageData(144,288)
-   for(let j=0;j<36;j++){
-    const off=((n*2+win)*36+j)*bytes
-    image.data.set(data.subarray(off,off+bytes));c.putImageData(image,0,0)
-    const won=win&&j>=17
-    rect(0,288,144,23,colors[k]);tx(parties[k],72,305,14,white,'center')
-    rect(0,311,144,37,navy);tx(names[n],won?46:72,337,22,white,'center')
-    if(won){rect(91,317,46,25,gold);tx('당선',114,335,16,navy,'center')}
-    const f=i*36+j
-    for(let z=0;z<2;z++)sheets[z].c.drawImage(a,z*72,0,72,348,f*72,0,72,348)
-    if(win&&j===30){
-     const p=draw(188,282)
-     p.c.drawImage(a,0,0,144,168,0,0,188,220)
-     p.tx(names[n],94,278,25,gold,'center')
-     p.save('final'+n)
-    }
+ for(const [lane,people] of order.entries()){
+  for(let mask=0;mask<8;mask++){
+   const {rect,tx,save}=draw(144*18,60)
+   for(let f=0;f<18;f++){
+    const i=Math.floor(f/6),won=bit(mask,i)&&f%6>=3,x=144*f
+    rect(x,0,144,23,colors[lane]);tx(parties[lane],x+72,17,14,white,'center')
+    rect(x,23,144,37,navy);tx(names[people[i]],x+(won?46:72),49,22,white,'center')
+    if(won){rect(x+91,29,46,25,gold);tx('당선',x+114,47,16,navy,'center')}
    }
-   sheets.forEach((s,z)=>s.save('ride'+n+'_'+win+'_'+z))
+   save('name'+lane+'_'+mask)
   }
- }))
+  for(const n of people){
+   const off=((n*2+1)*36+30)*bytes
+   const {a,c}=draw(144,348),image=c.createImageData(144,288)
+   image.data.set(data.subarray(off,off+bytes));c.putImageData(image,0,0)
+   const p=draw(188,282)
+   p.c.drawImage(a,0,0,144,168,0,0,188,220)
+   p.tx(names[n],94,278,25,gold,'center')
+   p.save('final'+n)
+  }
+ }
 }
-desk();landscape().then(()=>{if(!process.argv.includes('--layout'))riders()})
+desk();landscape().then(captions)
