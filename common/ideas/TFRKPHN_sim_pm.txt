@@ -1,0 +1,20 @@
+ideas = {
+	head_minister = {
+		TFRKPHN_sim_pm_jeong_HM = {
+			picture = TFRKPHN_sim_pm_jeong_HM
+			allowed = { original_tag = KOR }
+			allowed_to_remove = { head_minister_trigger = yes }
+			available = { has_country_flag = TFRKPHN_sim_pm_jeong }
+			visible = { has_country_flag = TFRKPHN_sim_pm_jeong }
+			traits = { KOR_faction_none TFRKPHN_trait_sim_pm_jeong }
+		}
+		TFRKPHN_sim_pm_kim_HM = {
+			picture = TFRKPHN_sim_pm_kim_HM
+			allowed = { original_tag = KOR }
+			allowed_to_remove = { head_minister_trigger = yes }
+			available = { has_country_flag = TFRKPHN_sim_pm_kim }
+			visible = { has_country_flag = TFRKPHN_sim_pm_kim }
+			traits = { KOR_faction_none TFRKPHN_trait_sim_pm_kim }
+		}
+	}
+}

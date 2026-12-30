@@ -1,0 +1,47 @@
+add_namespace = tfrkphn_sim_pm
+
+country_event = {
+	id = tfrkphn_sim_pm.1
+	title = tfrkphn_sim_pm.1.t
+	desc = tfrkphn_sim_pm.1.d
+	picture = GFX_TFRKPHN_cabinet
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		TFRKPHN_sx_in_office = yes
+		has_country_flag = TFRKPHN_sx_read_7936
+		has_idea = TFRKPHN_sim_jang_hye_young_HM
+	}
+	option = {
+		name = tfrkphn_sim_pm.1.a
+		ai_chance = { factor = 50 }
+		if = {
+			limit = {
+				TFRKPHN_sx_in_office = yes
+				has_idea = TFRKPHN_sim_jang_hye_young_HM
+			}
+			custom_effect_tooltip = tfrkphn_sim_pm.1.a.tt
+			hidden_effect = {
+				remove_ideas = TFRKPHN_sim_jang_hye_young_HM
+				set_country_flag = TFRKPHN_sim_pm_jeong
+				add_ideas = TFRKPHN_sim_pm_jeong_HM
+			}
+		}
+	}
+	option = {
+		name = tfrkphn_sim_pm.1.b
+		ai_chance = { factor = 50 }
+		if = {
+			limit = {
+				TFRKPHN_sx_in_office = yes
+				has_idea = TFRKPHN_sim_jang_hye_young_HM
+			}
+			custom_effect_tooltip = tfrkphn_sim_pm.1.b.tt
+			hidden_effect = {
+				remove_ideas = TFRKPHN_sim_jang_hye_young_HM
+				set_country_flag = TFRKPHN_sim_pm_kim
+				add_ideas = TFRKPHN_sim_pm_kim_HM
+			}
+		}
+	}
+}
