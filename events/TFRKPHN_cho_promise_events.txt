@@ -116,5 +116,25 @@ country_event = {
 	}
 	option = {
 		name = tfrkphn.7989.a
+		hidden_effect = { country_event = { id = tfrkphn.7992 days = 7 } }
+	}
+}
+
+country_event = {
+	id = tfrkphn.7992
+	title = tfrkphn.7992.t
+	desc = tfrkphn.7992.d
+	picture = GFX_TFRKPHN_empty_desk
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		TFRKPHN_cho_curtain = yes
+		NOT = { has_country_flag = TFRKPHN_cho_removed }
+		NOT = { has_country_flag = TFRKPHN_cho2_end }
+		NOT = { has_country_flag = TFRKPHN_kjt_pres }
+		NOT = { has_country_flag = TFRKPHN_kmu_pres }
+	}
+	option = {
+		name = tfrkphn.7992.a
 	}
 }
