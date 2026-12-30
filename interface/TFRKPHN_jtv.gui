@@ -1,0 +1,126 @@
+guiTypes = {
+    containerWindowType = {
+        name = "TFRKPHN_jtv_race_window"
+        orientation = center_up
+        position = { x = -471 y = 88 }
+        size = { width = 942 height = 518 }
+        moveable = yes
+        background = { name = "background" spriteType = "GFX_TFRKPHN_jtv_desk" }
+        iconType = { name = "TFRKPHN_jtv_race_sky" position = { x = 0 y = 58 } spriteType = "GFX_TFRKPHN_jtv_sky" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_duel1" position = { x = 228 y = 394 } spriteType = "GFX_TFRKPHN_jtv_duel1" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_win0" position = { x = 792 y = 95 } spriteType = "GFX_TFRKPHN_jtv_win" alwaystransparent = yes }
+        instantTextBoxType = { name = "TFRKPHN_jtv_race_share0" position = { x = 845 y = 97 } text = "TFRKPHN_jtv_share0" font = "hoi_18mbs" format = right maxWidth = 75 maxHeight = 25 alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride0_0_0" position = { x = 34 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride0_0_0" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride0_0_1" position = { x = 106 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride0_0_1" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride0_1_0" position = { x = 34 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride0_1_0" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride0_1_1" position = { x = 106 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride0_1_1" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_win1" position = { x = 792 y = 128 } spriteType = "GFX_TFRKPHN_jtv_win" alwaystransparent = yes }
+        instantTextBoxType = { name = "TFRKPHN_jtv_race_share1" position = { x = 845 y = 130 } text = "TFRKPHN_jtv_share1" font = "hoi_18mbs" format = right maxWidth = 75 maxHeight = 25 alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride1_0_0" position = { x = 422 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride1_0_0" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride1_0_1" position = { x = 494 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride1_0_1" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride1_1_0" position = { x = 422 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride1_1_0" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride1_1_1" position = { x = 494 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride1_1_1" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_win6" position = { x = 792 y = 161 } spriteType = "GFX_TFRKPHN_jtv_win" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_out6" position = { x = 861 y = 161 } spriteType = "GFX_TFRKPHN_jtv_out" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_union6" position = { x = 792 y = 161 } spriteType = "GFX_TFRKPHN_jtv_union" alwaystransparent = yes }
+        instantTextBoxType = { name = "TFRKPHN_jtv_race_share6" position = { x = 845 y = 163 } text = "TFRKPHN_jtv_share6" font = "hoi_18mbs" format = right maxWidth = 75 maxHeight = 25 alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride6_0_0" position = { x = 228 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride6_0_0" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride6_0_1" position = { x = 300 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride6_0_1" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride6_1_0" position = { x = 228 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride6_1_0" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride6_1_1" position = { x = 300 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride6_1_1" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_duel2" position = { x = 228 y = 394 } spriteType = "GFX_TFRKPHN_jtv_duel2" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_win2" position = { x = 792 y = 227 } spriteType = "GFX_TFRKPHN_jtv_win" alwaystransparent = yes }
+        instantTextBoxType = { name = "TFRKPHN_jtv_race_share2" position = { x = 845 y = 229 } text = "TFRKPHN_jtv_share2" font = "hoi_18mbs" format = right maxWidth = 75 maxHeight = 25 alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride2_0_0" position = { x = 34 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride2_0_0" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride2_0_1" position = { x = 106 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride2_0_1" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride2_1_0" position = { x = 34 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride2_1_0" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride2_1_1" position = { x = 106 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride2_1_1" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_win7" position = { x = 792 y = 260 } spriteType = "GFX_TFRKPHN_jtv_win" alwaystransparent = yes }
+        instantTextBoxType = { name = "TFRKPHN_jtv_race_share7" position = { x = 845 y = 262 } text = "TFRKPHN_jtv_share7" font = "hoi_18mbs" format = right maxWidth = 75 maxHeight = 25 alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride7_0_0" position = { x = 422 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride7_0_0" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride7_0_1" position = { x = 494 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride7_0_1" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride7_1_0" position = { x = 422 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride7_1_0" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride7_1_1" position = { x = 494 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride7_1_1" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_win3" position = { x = 792 y = 293 } spriteType = "GFX_TFRKPHN_jtv_win" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_out3" position = { x = 861 y = 293 } spriteType = "GFX_TFRKPHN_jtv_out" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_union3" position = { x = 792 y = 293 } spriteType = "GFX_TFRKPHN_jtv_union" alwaystransparent = yes }
+        instantTextBoxType = { name = "TFRKPHN_jtv_race_share3" position = { x = 845 y = 295 } text = "TFRKPHN_jtv_share3" font = "hoi_18mbs" format = right maxWidth = 75 maxHeight = 25 alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride3_0_0" position = { x = 228 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride3_0_0" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride3_0_1" position = { x = 300 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride3_0_1" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride3_1_0" position = { x = 228 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride3_1_0" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride3_1_1" position = { x = 300 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride3_1_1" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_duel3" position = { x = 228 y = 394 } spriteType = "GFX_TFRKPHN_jtv_duel3" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_win5" position = { x = 792 y = 359 } spriteType = "GFX_TFRKPHN_jtv_win" alwaystransparent = yes }
+        instantTextBoxType = { name = "TFRKPHN_jtv_race_share5" position = { x = 845 y = 361 } text = "TFRKPHN_jtv_share5" font = "hoi_18mbs" format = right maxWidth = 75 maxHeight = 25 alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride5_0_0" position = { x = 34 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride5_0_0" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride5_0_1" position = { x = 106 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride5_0_1" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride5_1_0" position = { x = 34 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride5_1_0" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride5_1_1" position = { x = 106 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride5_1_1" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_win4" position = { x = 792 y = 392 } spriteType = "GFX_TFRKPHN_jtv_win" alwaystransparent = yes }
+        instantTextBoxType = { name = "TFRKPHN_jtv_race_share4" position = { x = 845 y = 394 } text = "TFRKPHN_jtv_share4" font = "hoi_18mbs" format = right maxWidth = 75 maxHeight = 25 alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride4_0_0" position = { x = 422 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride4_0_0" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride4_0_1" position = { x = 494 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride4_0_1" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride4_1_0" position = { x = 422 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride4_1_0" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride4_1_1" position = { x = 494 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride4_1_1" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_win8" position = { x = 792 y = 425 } spriteType = "GFX_TFRKPHN_jtv_win" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_out8" position = { x = 861 y = 425 } spriteType = "GFX_TFRKPHN_jtv_out" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_union8" position = { x = 792 y = 425 } spriteType = "GFX_TFRKPHN_jtv_union" alwaystransparent = yes }
+        instantTextBoxType = { name = "TFRKPHN_jtv_race_share8" position = { x = 845 y = 427 } text = "TFRKPHN_jtv_share8" font = "hoi_18mbs" format = right maxWidth = 75 maxHeight = 25 alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride8_0_0" position = { x = 228 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride8_0_0" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride8_0_1" position = { x = 300 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride8_0_1" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride8_1_0" position = { x = 228 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride8_1_0" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_race_ride8_1_1" position = { x = 300 y = 106 } spriteType = "GFX_TFRKPHN_jtv_ride8_1_1" alwaystransparent = yes }
+        instantTextBoxType = { name = "TFRKPHN_jtv_race_totalo" position = { x = 233 y = 475 } text = "TFRKPHN_jtv_totalo" font = "hoi_18mbs" format = right maxWidth = 47 maxHeight = 25 alwaystransparent = yes }
+        instantTextBoxType = { name = "TFRKPHN_jtv_race_totalg" position = { x = 409 y = 475 } text = "TFRKPHN_jtv_totalg" font = "hoi_18mbs" format = right maxWidth = 47 maxHeight = 25 alwaystransparent = yes }
+        instantTextBoxType = { name = "TFRKPHN_jtv_race_totalt" position = { x = 585 y = 475 } text = "TFRKPHN_jtv_totalt" font = "hoi_18mbs" format = right maxWidth = 47 maxHeight = 25 alwaystransparent = yes }
+        buttonType = { name = "TFRKPHN_jtv_race_skip" position = { x = 686 y = 468 } spriteType = "GFX_TFRKPHN_jtv_skip" clicksound = click_default }
+        buttonType = { name = "TFRKPHN_jtv_race_exit" position = { x = 836 y = 468 } spriteType = "GFX_TFRKPHN_jtv_exit" clicksound = click_default }
+    }
+    containerWindowType = {
+        name = "TFRKPHN_jtv_result_window"
+        orientation = center_up
+        position = { x = -471 y = 88 }
+        size = { width = 942 height = 518 }
+        moveable = yes
+        background = { name = "background" spriteType = "GFX_TFRKPHN_jtv_desk" }
+        iconType = { name = "TFRKPHN_jtv_result_summary" position = { x = 0 y = 58 } spriteType = "GFX_TFRKPHN_jtv_summary" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_result_win0" position = { x = 792 y = 95 } spriteType = "GFX_TFRKPHN_jtv_win" alwaystransparent = yes }
+        instantTextBoxType = { name = "TFRKPHN_jtv_result_share0" position = { x = 845 y = 97 } text = "TFRKPHN_jtv_share0" font = "hoi_18mbs" format = right maxWidth = 75 maxHeight = 25 alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_result_final0" position = { x = 12 y = 135 } spriteType = "GFX_TFRKPHN_jtv_final0" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_result_win1" position = { x = 792 y = 128 } spriteType = "GFX_TFRKPHN_jtv_win" alwaystransparent = yes }
+        instantTextBoxType = { name = "TFRKPHN_jtv_result_share1" position = { x = 845 y = 130 } text = "TFRKPHN_jtv_share1" font = "hoi_18mbs" format = right maxWidth = 75 maxHeight = 25 alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_result_final1" position = { x = 12 y = 135 } spriteType = "GFX_TFRKPHN_jtv_final1" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_result_win6" position = { x = 792 y = 161 } spriteType = "GFX_TFRKPHN_jtv_win" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_result_out6" position = { x = 861 y = 161 } spriteType = "GFX_TFRKPHN_jtv_out" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_result_union6" position = { x = 792 y = 161 } spriteType = "GFX_TFRKPHN_jtv_union" alwaystransparent = yes }
+        instantTextBoxType = { name = "TFRKPHN_jtv_result_share6" position = { x = 845 y = 163 } text = "TFRKPHN_jtv_share6" font = "hoi_18mbs" format = right maxWidth = 75 maxHeight = 25 alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_result_final6" position = { x = 12 y = 135 } spriteType = "GFX_TFRKPHN_jtv_final6" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_result_win2" position = { x = 792 y = 227 } spriteType = "GFX_TFRKPHN_jtv_win" alwaystransparent = yes }
+        instantTextBoxType = { name = "TFRKPHN_jtv_result_share2" position = { x = 845 y = 229 } text = "TFRKPHN_jtv_share2" font = "hoi_18mbs" format = right maxWidth = 75 maxHeight = 25 alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_result_final2" position = { x = 206 y = 135 } spriteType = "GFX_TFRKPHN_jtv_final2" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_result_win7" position = { x = 792 y = 260 } spriteType = "GFX_TFRKPHN_jtv_win" alwaystransparent = yes }
+        instantTextBoxType = { name = "TFRKPHN_jtv_result_share7" position = { x = 845 y = 262 } text = "TFRKPHN_jtv_share7" font = "hoi_18mbs" format = right maxWidth = 75 maxHeight = 25 alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_result_final7" position = { x = 206 y = 135 } spriteType = "GFX_TFRKPHN_jtv_final7" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_result_win3" position = { x = 792 y = 293 } spriteType = "GFX_TFRKPHN_jtv_win" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_result_out3" position = { x = 861 y = 293 } spriteType = "GFX_TFRKPHN_jtv_out" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_result_union3" position = { x = 792 y = 293 } spriteType = "GFX_TFRKPHN_jtv_union" alwaystransparent = yes }
+        instantTextBoxType = { name = "TFRKPHN_jtv_result_share3" position = { x = 845 y = 295 } text = "TFRKPHN_jtv_share3" font = "hoi_18mbs" format = right maxWidth = 75 maxHeight = 25 alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_result_final3" position = { x = 206 y = 135 } spriteType = "GFX_TFRKPHN_jtv_final3" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_result_win5" position = { x = 792 y = 359 } spriteType = "GFX_TFRKPHN_jtv_win" alwaystransparent = yes }
+        instantTextBoxType = { name = "TFRKPHN_jtv_result_share5" position = { x = 845 y = 361 } text = "TFRKPHN_jtv_share5" font = "hoi_18mbs" format = right maxWidth = 75 maxHeight = 25 alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_result_final5" position = { x = 400 y = 135 } spriteType = "GFX_TFRKPHN_jtv_final5" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_result_win4" position = { x = 792 y = 392 } spriteType = "GFX_TFRKPHN_jtv_win" alwaystransparent = yes }
+        instantTextBoxType = { name = "TFRKPHN_jtv_result_share4" position = { x = 845 y = 394 } text = "TFRKPHN_jtv_share4" font = "hoi_18mbs" format = right maxWidth = 75 maxHeight = 25 alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_result_final4" position = { x = 400 y = 135 } spriteType = "GFX_TFRKPHN_jtv_final4" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_result_win8" position = { x = 792 y = 425 } spriteType = "GFX_TFRKPHN_jtv_win" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_result_out8" position = { x = 861 y = 425 } spriteType = "GFX_TFRKPHN_jtv_out" alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_result_union8" position = { x = 792 y = 425 } spriteType = "GFX_TFRKPHN_jtv_union" alwaystransparent = yes }
+        instantTextBoxType = { name = "TFRKPHN_jtv_result_share8" position = { x = 845 y = 427 } text = "TFRKPHN_jtv_share8" font = "hoi_18mbs" format = right maxWidth = 75 maxHeight = 25 alwaystransparent = yes }
+        iconType = { name = "TFRKPHN_jtv_result_final8" position = { x = 400 y = 135 } spriteType = "GFX_TFRKPHN_jtv_final8" alwaystransparent = yes }
+        instantTextBoxType = { name = "TFRKPHN_jtv_result_totalo" position = { x = 233 y = 475 } text = "TFRKPHN_jtv_totalo" font = "hoi_18mbs" format = right maxWidth = 47 maxHeight = 25 alwaystransparent = yes }
+        instantTextBoxType = { name = "TFRKPHN_jtv_result_totalg" position = { x = 409 y = 475 } text = "TFRKPHN_jtv_totalg" font = "hoi_18mbs" format = right maxWidth = 47 maxHeight = 25 alwaystransparent = yes }
+        instantTextBoxType = { name = "TFRKPHN_jtv_result_totalt" position = { x = 585 y = 475 } text = "TFRKPHN_jtv_totalt" font = "hoi_18mbs" format = right maxWidth = 47 maxHeight = 25 alwaystransparent = yes }
+        buttonType = { name = "TFRKPHN_jtv_result_replay" position = { x = 686 y = 468 } spriteType = "GFX_TFRKPHN_jtv_replay" clicksound = click_default }
+        buttonType = { name = "TFRKPHN_jtv_result_exit" position = { x = 836 y = 468 } spriteType = "GFX_TFRKPHN_jtv_exit" clicksound = click_default }
+    }
+}

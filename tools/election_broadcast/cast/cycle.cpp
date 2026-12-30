@@ -155,8 +155,7 @@ void skin(Point A,Point B,Point C,int id){
  frame[y][x]=px((rgb*uv.z+frame[y][x].val()*(255-d0-d1-d2-d3))*(1/255.f));
  }
 }
-void ride(int id,float p,float time){
- emote(id,time);float answer=reaction(id,time);bool winner=faces[id].won;
+void ride(int id,float p,float time,float answer,bool winner){
  float tilt=winner? -answer*8+9*sinf((time-faces[id].cue)*10)*answer : answer*(22+4*sinf(time*6+id));
  Rig f=rig[id];int s=id%2;
  float beat=sinf(p-.42f),lift=-cosf(2*p-.85),sway=19*beat+6*sinf(3.5*time+id);
@@ -213,10 +212,11 @@ void run(int v,float j){
  for(int k=0;k<2;k++){
  int id=v*2+k;cx=(k?1:-1)*mix(336.f,391.f,z)/scaleF;
  float p=ph[id]+pi*2*(rate[id]*t+.032f*sinf(4*t+id)+.012f*sinf(8*t));
- bike(id,p);ride(id,p,t);
+ bike(id,p);emote(id,t);ride(id,p,t,reaction(id,t),faces[id].won);
  }
 
 }
+#ifndef GAME_STRIP
 int main(int argc,char**argv){
  readfile("bg",sky,sizeof(sky));
  readfile("faces",atlas,sizeof(atlas));
@@ -227,3 +227,4 @@ int main(int argc,char**argv){
  else for(int j=-6;j<145;j++){run(v,j-.123f);static P first[H][W];copy(&frame[0][0],&frame[0][0]+H*W,&first[0][0]);run(v,j+.123f);for(int r=0;r<H;r++)for(int x=0;x<W;x++){V a=frame[r][x].val(),b=first[r][x].val();frame[r][x]=px((a+b)*.5f);}fwrite(frame,1,sizeof(frame),stdout);}
  }
 }
+#endif

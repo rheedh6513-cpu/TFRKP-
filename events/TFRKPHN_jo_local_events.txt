@@ -47,6 +47,7 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.7405.a
+		hidden_effect = { TFRKPHN_jtv_start = yes }
 		if = {
 			limit = { check_variable = { TFRKPHN_jl_wg > 10.5 } }
 			add_stability = 0.05
