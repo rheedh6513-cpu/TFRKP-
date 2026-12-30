@@ -604,3 +604,4 @@
 | gfx/event_pictures/TFRKPHN_three_am.png | 567, 8216 | <https://mediahub.seoul.go.kr/archives/2009770> |
 | gfx/loadingscreens/TFRKPHN_load_nak1.dds | 로딩 화면 | <https://www.prokerala.com/news/photos/south-korea-seoul-prime-minister-251683.html> |
 | gfx/loadingscreens/TFRKPHN_load_sim.dds | 로딩 화면 | <https://www.chosun.com/politics/election2022/2022/01/20/Y4GVJAUTZ5DLTIM2WAQKNI3VII/> |
+| gfx/interface/TFRKPHN_gov_frames/TFRKPHN_gvf_kim_yong_pan.png | 7927 이후 대구시장 액자 | <https://peoplemoa.co.kr/entry/김용판-의원-나이-고향-학력-이력-재산-프로필-경찰-출신> |

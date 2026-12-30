@@ -25,6 +25,7 @@ country_event = {
 		if = {
 			limit = { NOT = { has_country_flag = TFRKPHN_cho_shell_fired } NOT = { has_country_flag = TFRKPHN_cho_back_fired } NOT = { has_country_flag = TFRKPHN_cho_backed_down } NOT = { focus_progress = { focus = TFRKPHN_cho_11 progress > 0 } } }
 			set_country_flag = TFRKPHN_cho_shell_fired
+			set_country_flag = TFRKPHN_cho_pact_pending
 			country_event = tfrkphn.7041
 		}
 	}
@@ -142,8 +143,11 @@ country_event = {
 		add_stability = -0.03
 		add_political_power = 30
 		set_country_flag = TFRKPHN_dpk_dissolved
-		hidden_effect = { set_variable = { TFRKPHN_dpk_vac = KOR_NatAsm_DP_seats } set_variable = { KOR_NatAsm_DP_seats = 0 } KOR_rerender_NatAsm = yes }	# 의원직을 잃은 자리는 궐석(검은 칸)
-		set_party_name = { ideology = social_liberal long_name = TFRKPHN_dpk_dissolved_party_long name = TFRKPHN_dpk_dissolved_party }	# 해산됨 (route_fix_dpk, taiwan_fix.py)
+		# 기존 당 해산 후속 사건은 유지한다. 현역 의석은 총선 전까지 그대로 둔다.
+		set_country_flag = TFRKPHN_dpk_split
+		set_country_flag = TFRKPHN_dpk_indbloc
+		set_party_name = { ideology = social_liberal long_name = TFRKPHN_dpk_indbloc_party_long name = TFRKPHN_dpk_indbloc_party }
+		hidden_effect = { KOR_rerender_NatAsm = yes }
 		custom_effect_tooltip = TFRKPHN_dpk_dissolved_tt
 		country_event = { id = tfrkphn.7132 }
 	}

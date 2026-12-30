@@ -125,9 +125,11 @@ def story():
     by_elections={'이재명':('DP','계양구 을'),'김한규':('DP','제주시 을'),
                   '안철수':('PPP','성남시 분당구 갑'),'박정하':('PPP','원주시 갑'),
                   '장동혁':('PPP','보령시·서천군'),'이인선':('PPP','수성구 을'),
-                  '김영선':('PPP','창원시 의창구')}
+                  '김영선':('PPP','창원시 의창구'),'조원진':('PPP','달서구 병')}
     winners={r['name']:(r['party'],r['seat']) for r in rosters[1]}
     assert by_elections.items()<=winners.items()
+    assert '김용판' not in winners and all(r['name'] != '조원진' for r in rosters[0])
+    assert [next(r['name'] for r in rosters[t] if r['seat']=='달서구 병') for t in (0,1)]==['김용판','조원진']
     # Run the real 7655 and 7657 effects, excluding the base mod's seat diagram.
     effects=parse('common/scripted_effects/TFRKPHN_hong_le26_scripted_effects.txt')
     events=parse('events/TFRKPHN_hong_le26_events.txt')
@@ -173,7 +175,7 @@ def story():
             v[rc+'frame1']=0
             run[bl+'count'](v)
             check(v,t)
-    print('7 by-elections, 3 rosters and 12 post-election party splits OK')
+    print('8 by-elections, 3 rosters and 12 post-election party splits OK')
 
 def main():
     story()

@@ -347,14 +347,40 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.7041.a
+		hidden_effect = { country_event = { id = tfrkphn.7970 } }	# 극과 극은 통한다
 		hidden_effect = { country_event = { id = tfrkphn.7269 days = 30 } }	# 포격 뒤 (motive_build.py)
+		hidden_effect = { country_event = { id = tfrkphn.7971 days = 31 } }	# 포수 다음 날, 김문수의 병문안
 		custom_effect_tooltip = TFRKPHN_cho_newconst_tt
 		add_stability = -0.15
 		add_war_support = 0.05
-		set_country_flag = TFRKPHN_cho_new_const
 		news_event = { id = tfrkphn.7260 days = 1 }	# 전 세계 뉴스, major라 한 번만 보내도 모든 나라에 뜬다 (world_news.py)
 		hidden_effect = { country_event = { id = tfrkphn.7262 days = 10 } }	# 월급 명세서 (world_news.py)
 		hidden_effect = { mark_focus_tree_layout_dirty = yes }	# 포격 뒤 중점을 보이게 다시 그린다 (route_fix_shell)
+	}
+}
+# 7041 직후, 다음 날의 세계 뉴스 7260에 앞서 이 소위의 심문을 다룬다.
+country_event = {
+	id = tfrkphn.7970
+	title = tfrkphn.7970.t
+	desc = tfrkphn.7970.d
+	picture = GFX_TFRKPHN_empty_desk
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7970.a
+	}
+}
+# 7971 가장 앞에 서셨잖습니까. 포격 경로에서만 병문안이 이어진다.
+country_event = {
+	id = tfrkphn.7971
+	title = tfrkphn.7971.t
+	desc = tfrkphn.7971.d
+	picture = GFX_TFRKPHN_unsigned_order
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7971.a
+		clr_country_flag = TFRKPHN_cho_pact_pending
 	}
 }
 country_event = {
@@ -428,7 +454,7 @@ country_event = {
 		show_ideas_tooltip = TFRKPHN_yeouido_idea
 		custom_effect_tooltip = TFRKPHN_woo_init_tree_tt
 		add_stability = 0.10
-		hidden_effect = { country_event = { id = tfrkphn.7884 days = 45 } country_event = { id = tfrkphn.7055 days = 10 } country_event = { id = tfrkphn.7056 days = 30 } country_event = { id = tfrkphn.7057 days = 60 } country_event = { id = tfrkphn.7058 days = 90 } country_event = { id = tfrkphn.7081 days = 120 } }
+		hidden_effect = { if = { limit = { NOT = { has_country_flag = TFRKPHN_dpk_split } } country_event = { id = tfrkphn.7884 days = 45 } } country_event = { id = tfrkphn.7055 days = 10 } country_event = { id = tfrkphn.7056 days = 30 } country_event = { id = tfrkphn.7057 days = 60 } country_event = { id = tfrkphn.7058 days = 90 } country_event = { id = tfrkphn.7081 days = 120 } }
 	}
 }
 country_event = {

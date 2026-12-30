@@ -35,9 +35,17 @@ country_event = {
 		name = tfrkphn.7166.a
 		hidden_effect = { country_event = { id = tfrkphn.7271 days = 40 } }	# 포격 뒤 (motive_build.py)
 		# 같은 날 총선 (2026-12-03 사용자 "의회선거 고쳐 우공이 최소 3분의 1은 먹게", "의회선거 결과도 반영안됨", "민주당은 계속 해산됨으로 뜨고")
-		# 우리공화당은 적어도 100석(3분의 1). 해산된 민주당의 남은 궐석은 민주계 무소속 연대로 채워져 국회 탭의 민주당 칸에 의석으로 나온다
+		set_country_flag = TFRKPHN_cho_new_const
 		custom_effect_tooltip = TFRKPHN_7166_seat_tt
-		hidden_effect = { TFRKPHN_ge7166 = yes }
+		hidden_effect = {
+			# 개표할 때만 종전 민주계 의석을 배분 대상으로 옮긴다. 구 세이브의 궐석은 그대로 쓴다.
+			if = {
+				limit = { has_country_flag = TFRKPHN_dpk_split has_variable = KOR_NatAsm_DP_seats }
+				set_variable = { TFRKPHN_dpk_vac = KOR_NatAsm_DP_seats }
+				set_variable = { KOR_NatAsm_DP_seats = 0 }
+			}
+			TFRKPHN_ge7166 = yes
+		}
 		add_stability = 0.05
 	}
 }
@@ -77,43 +85,6 @@ country_event = {
 		hidden_effect = { country_event = { id = tfrkphn.7270 days = 30 } }	# 포격 뒤 (motive_build.py)
 		add_stability = 0.03
 		add_political_power = -25
-	}
-}
-country_event = {
-	id = tfrkphn.7179
-	title = tfrkphn.7179.t
-	desc = tfrkphn.7179.d
-	picture = GFX_TFRKPHN_chop_7179
-	is_triggered_only = yes
-	option = {
-		name = tfrkphn.7179.a
-		add_stability = -0.05
-		add_political_power = 50
-	}
-}
-country_event = {
-	id = tfrkphn.7170
-	title = tfrkphn.7170.t
-	desc = tfrkphn.7170.d
-	picture = GFX_TFRKPHN_chop_7170
-	is_triggered_only = yes
-	option = {
-		name = tfrkphn.7170.a
-		hidden_effect = { country_event = { id = tfrkphn.7183 days = 40 } }	# 삼김 사건
-		add_stability = 0.03
-		add_political_power = 50
-	}
-}
-country_event = {
-	id = tfrkphn.7171
-	title = tfrkphn.7171.t
-	desc = tfrkphn.7171.d
-	picture = GFX_TFRKPHN_chop_7171
-	is_triggered_only = yes
-	option = {
-		name = tfrkphn.7171.a
-		add_stability = -0.05
-		add_war_support = 0.02
 	}
 }
 country_event = {
@@ -170,5 +141,94 @@ country_event = {
 		name = tfrkphn.7169.a
 		add_stability = 0.02
 		add_political_power = 50
+	}
+}
+
+# 후계 경선은 여당 후보만 정한다. 대선 개표 뒤 승리한 경로만 이어진다.
+country_event = {
+	id = tfrkphn.7972
+	title = tfrkphn.7972.t
+	desc = tfrkphn.7972.d
+	picture = GFX_TFRKPHN_assembly_vote
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7972.a
+		trigger = { NOT = { has_country_flag = TFRKPHN_kmu_route } }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 has_variable = TFRKPHN_cho_rec check_variable = { TFRKPHN_cho_rec > 2.5 } }
+			modifier = { factor = 2 has_variable = TFRKPHN_jl_wg check_variable = { TFRKPHN_jl_wg > 8.5 } }
+		}
+		hidden_effect = {
+			country_event = { id = tfrkphn.7983 }
+		}
+	}
+	option = {
+		name = tfrkphn.7972.b
+		trigger = { has_country_flag = TFRKPHN_kmu_route }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 2 has_variable = TFRKPHN_cho_rec check_variable = { TFRKPHN_cho_rec > 2.5 } }
+			modifier = { factor = 2 has_variable = TFRKPHN_jl_wg check_variable = { TFRKPHN_jl_wg > 8.5 } }
+		}
+		hidden_effect = {
+			country_event = { id = tfrkphn.7983 }
+		}
+	}
+	option = {
+		name = tfrkphn.7972.c
+		ai_chance = { factor = 1 }
+		custom_effect_tooltip = TFRKPHN_cho_handover_tt
+		hidden_effect = {
+			set_country_flag = TFRKPHN_cho_kbg_elected
+			country_event = { id = tfrkphn.7983 }
+		}
+	}
+}
+
+# 세 개표 결과 모두 조원진의 마지막 통화를 마친 뒤 정권을 넘긴다.
+country_event = {
+	id = tfrkphn.7983
+	title = tfrkphn.7983.t
+	desc = tfrkphn.7983.d
+	picture = GFX_TFRKPHN_empty_desk
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7983.a
+		hidden_effect = {
+			if = {
+				limit = { has_country_flag = TFRKPHN_cho_kbg_elected }
+				clr_country_flag = TFRKPHN_cho_kbg_elected
+				set_country_flag = TFRKPHN_cho_handover_end
+				set_country_flag = TFRKPHN_cho2_end
+				set_country_flag = TFRKPHN_cho_removed
+				set_country_flag = TFRKPHN_pe_done
+				clr_country_flag = TFRKPHN_e21_cho
+				clr_country_flag = TFRKPHN_cho_heir_named
+				clr_country_flag = TFRKPHN_kmu_route
+				clr_country_flag = TFRKPHN_kjt_route
+				clr_country_flag = TFRKPHN_cb_on
+				set_country_flag = TFRKPHN_cr_closed
+				remove_dynamic_modifier = { modifier = TFRKPHN_cb_mod }
+				remove_dynamic_modifier = { modifier = TFRKPHN_cr_modifier }
+				set_politics = { ruling_party = social_liberal elections_allowed = yes }
+				TFRKPHN_lead_kbg_char = yes
+				set_country_leader_description = { ideology = social_liberal desc = TFRKPHN_cho_handover_leader_desc }
+				TFRKPHN_samkim_cab_kbg = yes
+				load_focus_tree = { tree = TFRKPHN_cho_handover_tree keep_completed = no }
+				complete_national_focus = TFRKPHN_cho_handover
+				mark_focus_tree_layout_dirty = yes
+			}
+			else = {
+				if = {
+					limit = { has_country_flag = TFRKPHN_kmu_route }
+					country_event = { id = tfrkphn.7285 hours = 6 }
+				}
+				else = { country_event = { id = tfrkphn.7174 days = 1 } }
+				country_event = { id = tfrkphn.7524 days = 3 }
+			}
+		}
 	}
 }

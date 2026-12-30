@@ -56,7 +56,7 @@ for k,f in SM.items(): Image.open(f).convert('RGB').resize((78,105),Image.LANCZO
 SP3='\\n'*4; SP4='\\n'*5
 def row(ks): return SP3+'  '+' '.join('£GFX_TFRKPHN_ps_%s'%k for k in ks)+SP4
 LOC['TFRKPHN_pick_7031']=('§Y제21대 대통령 선거 후보들§!'+row(['cho','ahn','sim','ljm','jdh'])+
- '§Y조원진§! 우리공화당, 30.9퍼센트. 대구 달서병 3선, 대한애국당을 만든 사람\\n'
+ '§Y조원진§! 우리공화당, 30.9퍼센트. 대구 달서병 4선, 대한애국당을 만든 사람\\n'
  '§Y안철수§! 국민의당, 30.3퍼센트. 의사이자 백신 개발자, 국민의당 창당\\n'
  '§Y심상정§! 정의당, 18.6퍼센트. 구로공단 노동운동가, 정의당 대표\\n'
  '§Y이재명§! 더불어민주당, 11.2퍼센트. 성남시장과 경기도지사를 지낸 당 대표\\n'
