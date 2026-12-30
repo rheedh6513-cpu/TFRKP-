@@ -18,3 +18,9 @@ for(let i=0;i<3;i++){
 let im=await loadImage('../stills/cities.png'),a=createCanvas(1024,1536),ctx=a.getContext('2d')
 ctx.drawImage(im,0,0);fs.writeFileSync('work/bg.rgba',ctx.getImageData(0,0,1024,1536).data)
 })()
+;(async()=>{
+ const im=await loadImage('../stills/faces.png')
+ const a=createCanvas(1024,1536),ctx=a.getContext('2d')
+ ctx.drawImage(im,0,0,1024,1536)
+ fs.writeFileSync('work/faces.rgba',ctx.getImageData(0,0,1024,1536).data)
+})()

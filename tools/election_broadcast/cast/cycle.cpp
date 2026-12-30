@@ -134,6 +134,7 @@ void bike(int i,float phase){
  ball(toe+V{0,-7,84},27,5,5,black);
  }
 }
+#include "reaction.h"
 struct Rig{float pole,headX,headY,grip,leftR,elbowX,elbowY;};
 Rig rig[]={{497,451,241,703,1,780,516},{1345,1334,253,702,0,0,0},{454,484,266,695,0,0,0},{1410,1388,272,701,-1,1042,480},{460,475,252,737,1,741,646},{1361,1325,257,741,0,0,0}};
 void skin(Point A,Point B,Point C,int id){
@@ -155,6 +156,8 @@ void skin(Point A,Point B,Point C,int id){
  }
 }
 void ride(int id,float p,float time){
+ emote(id,time);float answer=reaction(id,time);bool winner=faces[id].won;
+ float tilt=winner? -answer*8+9*sinf((time-faces[id].cue)*10)*answer : answer*(22+4*sinf(time*6+id));
  Rig f=rig[id];int s=id%2;
  float beat=sinf(p-.42f),lift=-cosf(2*p-.85),sway=19*beat+6*sinf(3.5*time+id);
  float arm=f.leftR,punch=arm?(.5f+.5f*cosf(2*pi*(time*.81f+id*.14f))):0;
@@ -173,9 +176,10 @@ void ride(int id,float p,float time){
  float dz=shoulders*(12*lift-17*beat-a*twist);
  if(head>0){
  float th=.027f*sinf(p-.8f)+.022f*cosf(time*3.65+id);
+ th+=answer*(winner?.021f:((id==2)?.115f:-.063f));
  float ax=x-f.headX,ay=y-f.headY;
  dx=mix(dx,19*beat+7*sinf(3.5*time+id)-th*ay+5*cosf(p-.55f),head);
- dy=mix(dy,bodyY*.76f+4*sinf(2*p-1.3f)+th*ax+4*sinf(3.3f*time+id),head);
+ dy=mix(dy,tilt+bodyY*.76f+4*sinf(2*p-1.3f)+th*ax+4*sinf(3.3f*time+id),head);
  dz=mix(dz,16*lift-18*beat+17*sinf(time*3.7f+id)-ax*.064f*cosf(p),head);
  }
  if(swing>0){
@@ -185,6 +189,8 @@ void ride(int id,float p,float time){
  dy=mix(dy,bodyY*.76f+roll*arm*158+23*(1-punch)+sinf(ang)*u+(cosf(ang)-1)*v,swing);
  dz=mix(dz,15*beat+28*punch,swing);
  }
+ if(!winner)dy+=answer*shoulders*8;
+ if(arm)dy+=swing*(1-answer)*36;
  float sc=(3650-depth)/(3650-depth-dz);
  float lum=1-.031f*twist*4+.015f*lift;
  float X=800+scaleF*(cx+(a+dx)*sc),Y=scaleF*(640+(y-640+dy)*sc-top);
@@ -213,8 +219,10 @@ void run(int v,float j){
 }
 int main(int argc,char**argv){
  readfile("bg",sky,sizeof(sky));
+ readfile("faces",atlas,sizeof(atlas));
  for(int v=0;v<3;v++){
  for(int k=0;k<2;k++)readfile(to_string(2*v+k),actor[k],sizeof(actor[k]));
+ for(int k=0;k<2;k++)for(int row=0;row<U;row++)copy(actor[k][row],actor[k][row]+T,base[k][row]);
  if(argc>1){for(int j=1;j<argc;j++){run(v,atoi(argv[j]));fwrite(frame,1,sizeof(frame),stdout);}}
  else for(int j=-6;j<145;j++){run(v,j-.123f);static P first[H][W];copy(&frame[0][0],&frame[0][0]+H*W,&first[0][0]);run(v,j+.123f);for(int r=0;r<H;r++)for(int x=0;x<W;x++){V a=frame[r][x].val(),b=first[r][x].val();frame[r][x]=px((a+b)*.5f);}fwrite(frame,1,sizeof(frame),stdout);}
  }

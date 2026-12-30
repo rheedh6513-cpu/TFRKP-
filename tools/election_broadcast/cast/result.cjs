@@ -18,12 +18,13 @@ function tint(y1,y2,colors){
 function label(x,y,w,h,k){
  c.save();c.translate(x,y);c.transform(1,0,-.17,1,0,0);rect(-w/2+2,0,w,h,k);c.restore()
 }
-function panel(v){
+function panel(v,j=-1){
  let [region,roster]=races[v]
  c.save();c.translate(16,20);c.scale(.955,.955)
  rect(0,0,139,36,ink);rect(0,0,4,36,gold)
  text(region,40,25,19,paper,'center',.91)
- text('개표 완료',106,23,13,gold,'center',.97)
+ text(j<65?'지방선거':'개표 완료',106,23,13,gold,'center',.97)
+ c.globalAlpha=out((j-65)/13)
  const sorted=roster.slice().sort((a,b)=>b[2]-a[2])
  sorted.forEach(([p,n,s],i)=>{
   let y=36+i*26
@@ -71,7 +72,7 @@ function render(v,j){
  if(j>=159){readScene(next,j-165);panel(next)}
  else if(j>144){c.setTransform(1.6,0,0,1.6,0,0);rect(0,0,1000,500,ink)}
  else {
-  readScene(v,j);panel(v)
+  readScene(v,j);panel(v,j)
   const t=j-65, alpha=out(t/15)
   c.save();c.globalAlpha=alpha;c.translate(0,26*(1-alpha))
   tint(282,460,['#03122a00','#0610252e','#05112898','#020c20de','#020b1af8'])
