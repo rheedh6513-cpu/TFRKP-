@@ -1,0 +1,64 @@
+on_actions = {
+ on_daily_KOR = {
+  effect = {
+   if = {
+    limit = { HN64_cho_gaw_wait = yes country_exists = PRC }
+    PRC = {
+     if = {
+      limit = { has_active_mission = PRC_wu_qi_operation_mission }
+      add_days_mission_timeout = { mission = PRC_wu_qi_operation_mission days = 1 }
+     }
+     if = {
+      limit = { has_active_mission = PRC_korean_war_joining }
+      add_days_mission_timeout = { mission = PRC_korean_war_joining days = 1 }
+     }
+    }
+   }
+   if = {
+    limit = { has_country_flag = HN64_cho_pyongyang_pending }
+    # Discard stale requests, never transfer a declaration to a successor route.
+    if = {
+     limit = {
+      OR = {
+       HN64_cho_gaw_pending = no
+       NOT = { country_exists = PRC }
+       NOT = { country_exists = JAP }
+       NOT = { country_exists = PRK }
+       NOT = { has_war_with = PRK }
+       has_global_flag = TFRKP_GAW_PYONGYANG_TIMER_FLAG
+       PRK = { is_in_faction_with = PRC }
+       1043 = { is_controlled_by = PRK }
+      }
+     }
+     clr_country_flag = HN64_cho_pyongyang_pending
+    }
+    else_if = {
+     limit = {
+      HN64_cho_gaw_wait = no
+      NOT = {
+       AND = {
+        has_global_flag = PRC_ongoing_taiwan_war
+        NOT = { has_global_flag = PRC_taiwan_war_won }
+        NOT = { has_global_flag = PRC_taiwan_war_lost }
+       }
+      }
+     }
+     clr_country_flag = HN64_cho_pyongyang_pending
+     if = {
+      limit = {
+       1043 = { controller = { OR = { tag = KOR is_ally_with = JAP tag = JAP } } }
+       PRC = {
+        NOT = { has_war_with = KOR }
+        NOT = { has_war_with = JAP }
+       }
+      }
+      PRC = {
+       set_global_flag = TFRKP_GAW_PYONGYANG_TIMER_FLAG
+       TFRKP_GAW_timer_clear_effect = yes
+      }
+     }
+    }
+   }
+  }
+ }
+}

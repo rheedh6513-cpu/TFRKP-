@@ -1,0 +1,126 @@
+HN64_cabinet_tick = {
+ if = {
+  limit = { NOT = { has_variable = HN64_cabinet_days } }
+  set_variable = { HN64_cabinet_days = 0 }
+ }
+ add_to_variable = { HN64_cabinet_days = 1 }
+ if = {
+  limit = {
+   OR = {
+    check_variable = { HN64_cabinet_days > 20 }
+    AND = {
+     check_variable = { HN64_cabinet_days > 6 }
+     OR = {
+      has_global_flag = GAW_soon
+      has_global_flag = TFRKP_GAW_is_started_flag
+      has_global_flag = pan_asian_war_ongoing
+     }
+    }
+   }
+  }
+  set_country_flag = HN64_auto_resolving
+  if = {
+   limit = {
+    NOT = { has_completed_focus = HN64_G19 }
+    has_completed_focus = HN64_G14
+    has_completed_focus = HN64_G18
+   }
+   complete_national_focus = HN64_G19
+   if = {
+    limit = { has_completed_focus = HN64_G19 }
+    set_variable = { HN64_cabinet_days = 0 }
+   }
+  }
+  else_if = {
+   limit = {
+    NOT = { has_completed_focus = HN64_G20 }
+    has_completed_focus = HN64_G19
+   }
+   complete_national_focus = HN64_G20
+   if = {
+    limit = { has_completed_focus = HN64_G20 }
+    set_variable = { HN64_cabinet_days = 0 }
+   }
+  }
+  else_if = {
+   limit = {
+    NOT = { has_completed_focus = HN64_G21 }
+    has_completed_focus = HN64_G19
+   }
+   complete_national_focus = HN64_G21
+   if = {
+    limit = { has_completed_focus = HN64_G21 }
+    set_variable = { HN64_cabinet_days = 0 }
+   }
+  }
+  else_if = {
+   limit = {
+    NOT = { has_completed_focus = HN64_G22 }
+    has_completed_focus = HN64_G19
+   }
+   complete_national_focus = HN64_G22
+   if = {
+    limit = { has_completed_focus = HN64_G22 }
+    set_variable = { HN64_cabinet_days = 0 }
+   }
+  }
+  else_if = {
+   limit = {
+    NOT = { has_completed_focus = HN64_G38 }
+    has_completed_focus = HN64_G20
+   }
+   complete_national_focus = HN64_G38
+   if = {
+    limit = { has_completed_focus = HN64_G38 }
+    set_variable = { HN64_cabinet_days = 0 }
+   }
+  }
+  else_if = {
+   limit = {
+    NOT = { has_completed_focus = HN64_G39 }
+    has_completed_focus = HN64_G22
+   }
+   complete_national_focus = HN64_G39
+   if = {
+    limit = { has_completed_focus = HN64_G39 }
+    set_variable = { HN64_cabinet_days = 0 }
+   }
+  }
+  else_if = {
+   limit = {
+    NOT = { has_completed_focus = HN64_G23 }
+    has_completed_focus = HN64_G20
+    has_completed_focus = HN64_G21
+    has_completed_focus = HN64_G22
+   }
+   complete_national_focus = HN64_G23
+   if = {
+    limit = { has_completed_focus = HN64_G23 }
+    set_variable = { HN64_cabinet_days = 0 }
+   }
+  }
+  else_if = {
+   limit = {
+    NOT = { has_completed_focus = HN64_G40 }
+    has_completed_focus = HN64_G23
+   }
+   complete_national_focus = HN64_G40
+   if = {
+    limit = { has_completed_focus = HN64_G40 }
+    set_variable = { HN64_cabinet_days = 0 }
+   }
+  }
+  else_if = {
+   limit = {
+    NOT = { has_completed_focus = HN64_G24 }
+    has_completed_focus = HN64_G23
+   }
+   complete_national_focus = HN64_G24
+   if = {
+    limit = { has_completed_focus = HN64_G24 }
+    set_variable = { HN64_cabinet_days = 0 }
+   }
+  }
+  clr_country_flag = HN64_auto_resolving
+ }
+}
