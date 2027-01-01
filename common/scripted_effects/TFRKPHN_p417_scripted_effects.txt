@@ -7,7 +7,7 @@ TFRKPHN_p417_pick = {
 	if = { limit = { OR = { has_focus_tree = TFRKPHN_kbg_tree } } set_variable = { TFRKPHN_p417 = 4 } }	# 김부겸
 	if = { limit = { OR = { has_focus_tree = TFRKPHN_kdy_tree } } set_variable = { TFRKPHN_p417 = 5 } }	# 김동연
 	if = { limit = { OR = { has_focus_tree = TFRKPHN_kms_tree } } set_variable = { TFRKPHN_p417 = 6 } }	# 김무성
-	if = { limit = { OR = { has_focus_tree = TFRKPHN_cho_tree has_focus_tree = TFRKPHN_cho_won_jin_tree } } set_variable = { TFRKPHN_p417 = 7 } }	# 조원진
+	if = { limit = { OR = { has_focus_tree = TFRKPHN_cho_tree has_focus_tree = HN64_cho_tree has_focus_tree = TFRKPHN_cho_won_jin_tree } } set_variable = { TFRKPHN_p417 = 7 } }	# 조원진
 	if = { limit = { OR = { has_focus_tree = TFRKPHN_sim_tree } } set_variable = { TFRKPHN_p417 = 8 } }	# 심상정
 	if = { limit = { OR = { has_focus_tree = TFRKPHN_ahn_cheol_soo_tree } } set_variable = { TFRKPHN_p417 = 9 } }	# 안철수
 	if = { limit = { OR = { has_focus_tree = TFRKPHN_oh_se_hoon_tree } } set_variable = { TFRKPHN_p417 = 10 } }	# 오세훈

@@ -179,7 +179,7 @@ focus_tree = {
 			custom_effect_tooltip = TFRKPHN_cb_10_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_ws = 0.02 } force_update_dynamic_modifier = yes } }
 			custom_effect_tooltip = TFRKPHN_cho_shell_tt
-			hidden_effect = { if = { limit = { NOT = { has_country_flag = TFRKPHN_cho_shell_fired } } set_country_flag = TFRKPHN_cho_shell_fired set_country_flag = TFRKPHN_cho_pact_pending country_event = tfrkphn.7041 } }
+			hidden_effect = { if = { limit = { NOT = { has_country_flag = TFRKPHN_cho_shell_fired } } set_country_flag = TFRKPHN_cho_shell_fired country_event = tfrkphn.7041 } }
 		}
 	}
 	focus = {
@@ -205,7 +205,6 @@ focus_tree = {
 	}
 	focus = {
 		id = TFRKPHN_cho_12
-		available = { NOT = { has_country_flag = TFRKPHN_cho_pact_pending } }
 		allow_branch = { has_country_flag = TFRKPHN_cho_shell_fired NOT = { has_country_flag = TFRKPHN_cho27 } }	# 포격 전에는 숨긴다 (route_fix_shell, taiwan_fix.py)
 		icon = GFX_goal_generic_scales
 		x = 10	# shift6
@@ -219,7 +218,6 @@ focus_tree = {
 			add_political_power = 50
 			add_stability = -0.03
 			hidden_effect = { country_event = { id = tfrkphn.7166 days = 1 } }
-			hidden_effect = { if = { limit = { TFRKPHN_cho_curtain = yes } country_event = { id = tfrkphn.7953 days = 4 } } }
 		}
 	}
 	focus = {
@@ -296,7 +294,7 @@ focus_tree = {
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_pp = 0.02 } force_update_dynamic_modifier = yes } }
 			add_political_power = 50
 			add_stability = -0.04
-			hidden_effect = { if = { limit = { TFRKPHN_cho_curtain = yes } country_event = { id = tfrkphn.7954 days = 4 } } }
+			hidden_effect = { country_event = { id = tfrkphn.7179 days = 1 } }
 		}
 	}
 	focus = {
@@ -314,6 +312,7 @@ focus_tree = {
 			add_war_support = 0.03
 			custom_effect_tooltip = TFRKPHN_tune_cr_p15
 			hidden_effect = { set_temp_variable = { cr_add = 15 } TFRKPHN_cr_add = yes }
+			hidden_effect = { country_event = { id = tfrkphn.7170 days = 1 } }
 			hidden_effect = { country_event = { id = tfrkphn.7404 days = 20 } }	# jo_local 지방선거 3파전
 		}
 	}
@@ -332,6 +331,7 @@ focus_tree = {
 			add_war_support = -0.03
 			custom_effect_tooltip = TFRKPHN_tune_cr_p5
 			hidden_effect = { set_temp_variable = { cr_add = 5 } TFRKPHN_cr_add = yes }
+			hidden_effect = { country_event = { id = tfrkphn.7171 days = 1 } }
 		}
 	}
 	focus = {
@@ -348,13 +348,7 @@ focus_tree = {
 			custom_effect_tooltip = TFRKPHN_cb_19_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_pp = 0.02 } force_update_dynamic_modifier = yes } }
 			add_political_power = 40
-			if = {
-				limit = { TFRKPHN_cho_curtain = yes }
-				hidden_effect = { country_event = { id = tfrkphn.7955 days = 1 } }
-			}
-			else = {
-				hidden_effect = { country_event = { id = tfrkphn.7950 days = 1 } }	# heir_scale 동상이몽부터
-			}
+			hidden_effect = { country_event = { id = tfrkphn.7734 days = 1 } }	# heir_scale 경선부터
 			mark_focus_tree_layout_dirty = yes	# cho_succ 국방개혁 가지를 연다
 		}
 	}
@@ -386,6 +380,7 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_cho_20 focus = TFRKPHN_cho_s3 focus = TFRKPHN_cho_s6 focus = TFRKPHN_cho_j3 focus = TFRKPHN_cho_j6 }	# rc_link 성적표 가지에서 선이 내려온다 (20이 들어 있어 막지 않음)
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7524 days = 3 } }	# 아래에서 위로 (cho_war.py)
 			custom_effect_tooltip = TFRKPHN_cb_21_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_stab = 0.02 } force_update_dynamic_modifier = yes } }
 			custom_effect_tooltip = TFRKPHN_rc_carry_tt	# rc_link
@@ -394,7 +389,7 @@ focus_tree = {
 			add_stability = 0.03
 			set_temp_variable = { income_var_temp = -30 }
 			add_income_with_inflation = yes
-			hidden_effect = { country_event = { id = tfrkphn.7972 } }
+			hidden_effect = { country_event = { id = tfrkphn.7174 days = 1 } }
 		}
 	}
 	focus = {
@@ -404,7 +399,6 @@ focus_tree = {
 		y = 13
 		cost = 3.75	# x0.75 (원래 5)
 		prerequisite = { focus = TFRKPHN_cho_21 }
-		available = { has_country_flag = TFRKPHN_kjt_pres }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_22_tt	# cho_buff
@@ -445,7 +439,6 @@ focus_tree = {
 		y = 13
 		cost = 3.75	# x0.75 (원래 5)
 		prerequisite = { focus = TFRKPHN_cho_21 }
-		available = { has_country_flag = TFRKPHN_kjt_pres }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_24_tt	# cho_buff
@@ -529,11 +522,12 @@ focus_tree = {
 		prerequisite = { focus = TFRKPHN_cho_20 focus = TFRKPHN_cho_s3 focus = TFRKPHN_cho_s6 focus = TFRKPHN_cho_j3 focus = TFRKPHN_cho_j6 }	# rc_link 성적표 가지에서 선이 내려온다 (20이 들어 있어 막지 않음)
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7524 days = 3 } }	# 아래에서 위로 (cho_war.py)
 			custom_effect_tooltip = TFRKPHN_cb_k21_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_stab = 0.02 } add_to_variable = { TFRKPHN_cb_pp = 0.02 } force_update_dynamic_modifier = yes } }
 			custom_effect_tooltip = TFRKPHN_rc_carry_tt	# rc_link
 			hidden_effect = { TFRKPHN_rc_carry = yes }
-			hidden_effect = { country_event = { id = tfrkphn.7972 } }
+			hidden_effect = { country_event = { id = tfrkphn.7285 hours = 6 } }
 		}
 	}
 	focus = {
@@ -543,7 +537,6 @@ focus_tree = {
 		y = 13
 		cost = 3.75	# x0.75 (원래 5)
 		prerequisite = { focus = TFRKPHN_cho_k21 }
-		available = { has_country_flag = TFRKPHN_kmu_pres }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_k22_tt	# cho_buff
@@ -558,7 +551,6 @@ focus_tree = {
 		y = 13
 		cost = 3.75	# x0.75 (원래 5)
 		prerequisite = { focus = TFRKPHN_cho_k21 }
-		available = { has_country_flag = TFRKPHN_kmu_pres }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_k23_tt	# cho_buff
@@ -830,7 +822,6 @@ focus_tree = {
 		icon = GFX_focus_TFRKPHN_cho_feh0
 		x = 8	# shift6
 		y = 22
-		select_effect = { scoped_play_song = "one_minute_of_silence" scoped_play_song = "TFRKP_TFRKPHN_KJT_END" }	# 엔딩 첫 중점을 고르는 순간 엔딩곡 (사용자 2026-12-03)
 		cost = 1.5	# x0.75 (원래 2)
 		allow_branch = { NOT = { has_country_flag = TFRKPHN_kjt_puppet_path } NOT = { has_country_flag = TFRKPHN_kjt_elder_path } has_country_flag = TFRKPHN_kjt_hold_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
 		available = { NOT = { has_country_flag = TFRKPHN_kjt_puppet_path } NOT = { has_country_flag = TFRKPHN_kjt_elder_path } has_country_flag = TFRKPHN_kjt_hold_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
@@ -934,7 +925,6 @@ focus_tree = {
 		icon = GFX_focus_TFRKPHN_cho_fef0
 		x = 14	# shift6
 		y = 22
-		select_effect = { scoped_play_song = "one_minute_of_silence" scoped_play_song = "TFRKP_TFRKPHN_KJT_FALL" }	# 김진태 정권 몰락 엔딩 첫 중점을 고르는 순간 (사용자 2026-12-04)
 		cost = 1.5	# x0.75 (원래 2)
 		allow_branch = { has_country_flag = TFRKPHN_kjt_fall_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
 		available = { has_country_flag = TFRKPHN_kjt_fall_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }	# 대아대전 승리 뒤에만 (gaw_gate.py)
@@ -1032,8 +1022,7 @@ focus_tree = {
 			custom_effect_tooltip = TFRKPHN_cb_s1_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_ws = 0.02 } add_to_variable = { TFRKPHN_cb_org = 0.02 } add_to_variable = { TFRKPHN_cb_atk = 0.03 } force_update_dynamic_modifier = yes } }
 			add_war_support = 0.03
-			if = { limit = { TFRKPHN_cho_curtain = yes } custom_effect_tooltip = TFRKPHN_ct_s1_tt }
-			else = { custom_effect_tooltip = TFRKPHN_cho_s1_tt }
+			custom_effect_tooltip = TFRKPHN_cho_s1_tt
 			hidden_effect = { country_event = { id = tfrkphn.7395 days = 5 } }
 		}
 	}
@@ -1051,8 +1040,7 @@ focus_tree = {
 			custom_effect_tooltip = TFRKPHN_cb_s2_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_stab = 0.01 } force_update_dynamic_modifier = yes } }
 			add_political_power = 50
-			if = { limit = { TFRKPHN_cho_curtain = yes } custom_effect_tooltip = TFRKPHN_ct_s2_tt }
-			else = { custom_effect_tooltip = TFRKPHN_cho_s2_tt }
+			custom_effect_tooltip = TFRKPHN_cho_s2_tt
 			hidden_effect = { country_event = { id = tfrkphn.7396 days = 5 } }
 		}
 	}
@@ -1069,8 +1057,7 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_s3_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_ic = 0.03 } force_update_dynamic_modifier = yes } }
-			if = { limit = { TFRKPHN_cho_curtain = yes } custom_effect_tooltip = TFRKPHN_ct_s3_tt }
-			else = { custom_effect_tooltip = TFRKPHN_cho_s3_tt }
+			custom_effect_tooltip = TFRKPHN_cho_s3_tt
 			hidden_effect = { country_event = { id = tfrkphn.7397 days = 5 } }
 		}
 	}
@@ -1088,8 +1075,7 @@ focus_tree = {
 			custom_effect_tooltip = TFRKPHN_cb_s4_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_ws = 0.02 } add_to_variable = { TFRKPHN_cb_def = 0.03 } force_update_dynamic_modifier = yes } }
 			add_political_power = 25
-			if = { limit = { TFRKPHN_cho_curtain = yes } custom_effect_tooltip = TFRKPHN_ct_s4_tt }
-			else = { custom_effect_tooltip = TFRKPHN_cho_s4_tt }
+			custom_effect_tooltip = TFRKPHN_cho_s4_tt
 			hidden_effect = { country_event = { id = tfrkphn.7399 days = 5 } }
 		}
 	}
@@ -1106,8 +1092,7 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_s5_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_ic = 0.03 } add_to_variable = { TFRKPHN_cb_cg = -0.02 } force_update_dynamic_modifier = yes } }
-			if = { limit = { TFRKPHN_cho_curtain = yes } custom_effect_tooltip = TFRKPHN_ct_s5_tt }
-			else = { custom_effect_tooltip = TFRKPHN_cho_s5_tt }
+			custom_effect_tooltip = TFRKPHN_cho_s5_tt
 			hidden_effect = { country_event = { id = tfrkphn.7400 days = 5 } }
 		}
 	}
@@ -1124,8 +1109,7 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_s6_tt	# cho_buff
 			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_cb_on } add_to_variable = { TFRKPHN_cb_res = 0.03 } add_to_variable = { TFRKPHN_cb_ic = 0.03 } force_update_dynamic_modifier = yes } }
-			if = { limit = { TFRKPHN_cho_curtain = yes } custom_effect_tooltip = TFRKPHN_ct_s6_tt }
-			else = { custom_effect_tooltip = TFRKPHN_cho_s6_tt }
+			custom_effect_tooltip = TFRKPHN_cho_s6_tt
 			hidden_effect = { country_event = { id = tfrkphn.7401 days = 5 } }
 		}
 	}
@@ -1243,7 +1227,6 @@ focus_tree = {
 		y = 13
 		cost = 3.75	# x0.75 (원래 5)
 		prerequisite = { focus = TFRKPHN_cho_21 }
-		available = { has_country_flag = TFRKPHN_kjt_pres }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_t1_tt	# cho_buff
@@ -1293,7 +1276,6 @@ focus_tree = {
 		y = 13
 		cost = 3.75	# x0.75 (원래 5)
 		prerequisite = { focus = TFRKPHN_cho_21 }
-		available = { has_country_flag = TFRKPHN_kjt_pres }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			country_event = { id = tfrkphn.7868 days = 3 }	# 되살린 칸의 사건 (tools/restore_ev)
@@ -1342,7 +1324,6 @@ focus_tree = {
 		y = 13
 		cost = 3.75	# x0.75 (원래 5)
 		prerequisite = { focus = TFRKPHN_cho_k21 }
-		available = { has_country_flag = TFRKPHN_kmu_pres }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			custom_effect_tooltip = TFRKPHN_cb_m1_tt	# cho_buff
@@ -1393,7 +1374,6 @@ focus_tree = {
 		y = 13
 		cost = 3.75	# x0.75 (원래 5)
 		prerequisite = { focus = TFRKPHN_cho_k21 }
-		available = { has_country_flag = TFRKPHN_kmu_pres }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			country_event = { id = tfrkphn.7853 days = 3 }	# 되살린 칸의 사건 (tools/restore_ev)
@@ -1858,7 +1838,6 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 8
 		y = 22
-		select_effect = { scoped_play_song = "one_minute_of_silence" scoped_play_song = "TFRKP_TFRKPHN_KJT_END" }
 		allow_branch = { has_country_flag = TFRKPHN_kjt_elder_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }
 		available = { has_country_flag = TFRKPHN_kjt_elder_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }
 		cost = 1.5	# x0.75 (원래 2)
@@ -1902,7 +1881,6 @@ focus_tree = {
 		icon = GFX_focus_TFRKPHN_cho_fpp0
 		x = 8
 		y = 22
-		select_effect = { scoped_play_song = "one_minute_of_silence" scoped_play_song = "TFRKP_TFRKPHN_KJT_END" }
 		allow_branch = { has_country_flag = TFRKPHN_kjt_puppet_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }
 		available = { has_country_flag = TFRKPHN_kjt_puppet_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }
 		cost = 1.5	# x0.75 (원래 2)
@@ -2093,7 +2071,6 @@ focus_tree = {
 		icon = GFX_focus_TFRKPHN_cho_fkl0
 		x = 8
 		y = 22
-		select_effect = { scoped_play_song = "one_minute_of_silence" scoped_play_song = "TFRKP_TFRKPHN_KJT_END" }
 		allow_branch = { has_country_flag = TFRKPHN_kjt_law_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }
 		available = { has_country_flag = TFRKPHN_kjt_law_path OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }
 		cost = 1.5	# x0.75 (원래 2)
@@ -2126,21 +2103,5 @@ focus_tree = {
 		completion_reward = {
 			hidden_effect = { country_event = { id = tfrkphn.7709 hours = 6 } }
 		}
-	}
-}
-
-# 야당 승리 뒤에는 전임 정부 정책과 후계 중점을 진행하지 않는다.
-focus_tree = {
-	id = TFRKPHN_cho_handover_tree
-	country = { factor = 0 }
-	default = no
-	focus = {
-		id = TFRKPHN_cho_handover
-		icon = GFX_goal_generic_scales
-		x = 10
-		y = 0
-		cost = 1
-		available = { has_country_flag = TFRKPHN_cho_handover_end }
-		completion_reward = { custom_effect_tooltip = TFRKPHN_cho_handover_tt }
 	}
 }

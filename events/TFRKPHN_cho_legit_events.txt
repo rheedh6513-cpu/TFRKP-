@@ -3,8 +3,7 @@ add_namespace = tfrkphn
 country_event = {
 	id = tfrkphn.7395
 	title = tfrkphn.7395.t
-	desc = { trigger = { TFRKPHN_cho_curtain = yes } text = tfrkphn.7395.curtain }
-	desc = { trigger = { TFRKPHN_cho_curtain = no NOT = { has_country_flag = TFRKPHN_cho27 } } text = tfrkphn.7395.d }
+	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_cho27 } } text = tfrkphn.7395.d }
 	desc = { trigger = { has_country_flag = TFRKPHN_cho27 } text = tfrkphn.7395.d27 }
 	picture = GFX_TFRKPHN_ph_7269
 	is_triggered_only = yes
@@ -16,18 +15,15 @@ country_event = {
 		hidden_effect = {
 			set_country_flag = TFRKPHN_cho_rec1
 			add_to_variable = { TFRKPHN_cho_rec = 1 }
-			if = { limit = { TFRKPHN_cho_curtain = yes } TFRKPHN_ct_update = yes }
 		}
-		if = { limit = { TFRKPHN_cho_curtain = yes } custom_effect_tooltip = TFRKPHN_ct_kjt_tt }
-		else = { custom_effect_tooltip = TFRKPHN_cho_rec_tt }
+		custom_effect_tooltip = TFRKPHN_cho_rec_tt
 	}
 }
 country_event = {
 	id = tfrkphn.7396
 	title = tfrkphn.7396.t
-	desc = { trigger = { TFRKPHN_cho_curtain = yes } text = tfrkphn.7396.curtain }
-	desc = { trigger = { TFRKPHN_cho_curtain = no } text = tfrkphn.7396.d }
-	picture = GFX_TFRKPHN_scene_7396
+	desc = tfrkphn.7396.d
+	picture = GFX_TFRKPHN_ph_7273
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.7396.a
@@ -38,18 +34,15 @@ country_event = {
 		hidden_effect = {
 			set_country_flag = TFRKPHN_cho_rec2
 			add_to_variable = { TFRKPHN_cho_rec = 1 }
-			if = { limit = { TFRKPHN_cho_curtain = yes } TFRKPHN_ct_update = yes }
 		}
-		if = { limit = { TFRKPHN_cho_curtain = yes } custom_effect_tooltip = TFRKPHN_ct_kjt_tt }
-		else = { custom_effect_tooltip = TFRKPHN_cho_rec_tt }
+		custom_effect_tooltip = TFRKPHN_cho_rec_tt
 	}
 }
 country_event = {
 	id = tfrkphn.7397
 	title = tfrkphn.7397.t
-	desc = { trigger = { TFRKPHN_cho_curtain = yes } text = tfrkphn.7397.curtain }
-	desc = { trigger = { TFRKPHN_cho_curtain = no } text = tfrkphn.7397.d }
-	picture = GFX_TFRKPHN_scene_7397
+	desc = tfrkphn.7397.d
+	picture = GFX_TFRKPHN_ph_7274
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.7397.a
@@ -65,28 +58,20 @@ country_event = {
 		hidden_effect = {
 			set_country_flag = TFRKPHN_cho_rec3
 			add_to_variable = { TFRKPHN_cho_rec = 1 }
-			if = { limit = { TFRKPHN_cho_curtain = yes } TFRKPHN_ct_update = yes }
 		}
-		if = { limit = { TFRKPHN_cho_curtain = yes } custom_effect_tooltip = TFRKPHN_ct_kmu_tt }
-		else = { custom_effect_tooltip = TFRKPHN_cho_rec_tt }
+		custom_effect_tooltip = TFRKPHN_cho_rec_tt
 	}
 }
 country_event = {	# 물려받은 성적표: 권한대행이 들어서고 보름 뒤
 	id = tfrkphn.7398
 	title = tfrkphn.7398.t
-	desc = { trigger = { TFRKPHN_cho_curtain = yes } text = tfrkphn.7398.curtain }
-	desc = { trigger = { TFRKPHN_cho_curtain = no } text = tfrkphn.7398.d }
-	picture = GFX_TFRKPHN_scene_7398
+	desc = tfrkphn.7398.d
+	picture = GFX_TFRKPHN_ph_7283
 	is_triggered_only = yes
 	trigger = { check_variable = { TFRKPHN_cho_rec > 0 } }
-	immediate = { hidden_effect = { if = { limit = { TFRKPHN_cho_curtain = yes } TFRKPHN_ct_tally = yes } } }
 	option = {
 		name = tfrkphn.7398.a
 		if = {
-			limit = { TFRKPHN_cho_curtain = yes }
-			TFRKPHN_ct_inherit = yes
-		}
-		else_if = {
 			limit = { has_country_flag = TFRKPHN_kp_init }
 			custom_effect_tooltip = TFRKPHN_cho_rec_kjt_tt
 			hidden_effect = {
@@ -114,10 +99,9 @@ country_event = {	# 물려받은 성적표: 권한대행이 들어서고 보름 
 country_event = {
 	id = tfrkphn.7399
 	title = tfrkphn.7399.t
-	desc = { trigger = { TFRKPHN_cho_curtain = yes } text = tfrkphn.7399.curtain }
-	desc = { trigger = { TFRKPHN_cho_curtain = no NOT = { has_country_flag = TFRKPHN_cho27 } } text = tfrkphn.7399.d }
+	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_cho27 } } text = tfrkphn.7399.d }
 	desc = { trigger = { has_country_flag = TFRKPHN_cho27 } text = tfrkphn.7399.d27 }
-	picture = GFX_TFRKPHN_scene_7399
+	picture = GFX_TFRKPHN_ph_7283
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.7399.a
@@ -126,18 +110,15 @@ country_event = {
 		hidden_effect = {
 			set_country_flag = TFRKPHN_cho_rec4
 			add_to_variable = { TFRKPHN_cho_rec = 1 }
-			if = { limit = { TFRKPHN_cho_curtain = yes } TFRKPHN_ct_update = yes }
 		}
-		if = { limit = { TFRKPHN_cho_curtain = yes } custom_effect_tooltip = TFRKPHN_ct_kjt_tt }
-		else = { custom_effect_tooltip = TFRKPHN_cho_rec_tt }
+		custom_effect_tooltip = TFRKPHN_cho_rec_tt
 	}
 }
 country_event = {
 	id = tfrkphn.7400
 	title = tfrkphn.7400.t
-	desc = { trigger = { TFRKPHN_cho_curtain = yes } text = tfrkphn.7400.curtain }
-	desc = { trigger = { TFRKPHN_cho_curtain = no } text = tfrkphn.7400.d }
-	picture = GFX_TFRKPHN_scene_7400
+	desc = tfrkphn.7400.d
+	picture = GFX_TFRKPHN_ph_7274
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.7400.a
@@ -152,18 +133,15 @@ country_event = {
 		hidden_effect = {
 			set_country_flag = TFRKPHN_cho_rec5
 			add_to_variable = { TFRKPHN_cho_rec = 1 }
-			if = { limit = { TFRKPHN_cho_curtain = yes } TFRKPHN_ct_update = yes }
 		}
-		if = { limit = { TFRKPHN_cho_curtain = yes } custom_effect_tooltip = TFRKPHN_ct_kmu_tt }
-		else = { custom_effect_tooltip = TFRKPHN_cho_rec_tt }
+		custom_effect_tooltip = TFRKPHN_cho_rec_tt
 	}
 }
 country_event = {
 	id = tfrkphn.7401
 	title = tfrkphn.7401.t
-	desc = { trigger = { TFRKPHN_cho_curtain = yes } text = tfrkphn.7401.curtain }
-	desc = { trigger = { TFRKPHN_cho_curtain = no } text = tfrkphn.7401.d }
-	picture = GFX_TFRKPHN_scene_7401
+	desc = tfrkphn.7401.d
+	picture = GFX_TFRKPHN_ph_7274
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.7401.a
@@ -174,19 +152,16 @@ country_event = {
 		hidden_effect = {
 			set_country_flag = TFRKPHN_cho_rec6
 			add_to_variable = { TFRKPHN_cho_rec = 1 }
-			if = { limit = { TFRKPHN_cho_curtain = yes } TFRKPHN_ct_update = yes }
 		}
-		if = { limit = { TFRKPHN_cho_curtain = yes } custom_effect_tooltip = TFRKPHN_ct_kmu_tt }
-		else = { custom_effect_tooltip = TFRKPHN_cho_rec_tt }
+		custom_effect_tooltip = TFRKPHN_cho_rec_tt
 	}
 }
 country_event = {
 	id = tfrkphn.7403
 	title = tfrkphn.7403.t
-	desc = { trigger = { TFRKPHN_cho_curtain = yes } text = tfrkphn.7403.curtain }
-	desc = { trigger = { TFRKPHN_cho_curtain = no NOT = { has_country_flag = TFRKPHN_cho27 } } text = tfrkphn.7403.d }
+	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_cho27 } } text = tfrkphn.7403.d }
 	desc = { trigger = { has_country_flag = TFRKPHN_cho27 } text = tfrkphn.7403.d27 }
-	picture = GFX_TFRKPHN_scene_7403
+	picture = GFX_TFRKPHN_ph_7283
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.7403.a

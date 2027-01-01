@@ -1,6 +1,9 @@
-# 개헌 직후 조기 총선에서만 우리공화당 의석을 배분한다.
+# [안내] 우공 루트 총선(7166)과 우리공화당 3분의 1 하한. 손으로 썼다 (2026-12-03).
+# 7166: 해산된 민주당 궐석(TFRKPHN_dpk_vac)에서 먼저 우리공화당을 100석까지 채우고, 모자라면 국민의힘에서 가져온다.
+#       남은 궐석은 민주계 무소속 연대(민주당 칸)로 간다.
 TFRKPHN_ge7166 = {
 	set_country_flag = TFRKPHN_orp_fix24	# 24석으로 깎는 장치가 뒤늦게 돌지 않게
+	set_country_flag = TFRKPHN_orp_floor_on
 	if = { limit = { NOT = { has_variable = KOR_NatAsm_ORP_seats } } set_variable = { KOR_NatAsm_ORP_seats = 0 } }
 	if = { limit = { NOT = { has_variable = TFRKPHN_dpk_vac } } set_variable = { TFRKPHN_dpk_vac = 0 } }
 	if = { limit = { check_variable = { KOR_NatAsm_ORP_seats < 100 } }
@@ -12,7 +15,7 @@ TFRKPHN_ge7166 = {
 		subtract_from_variable = { TFRKPHN_dpk_vac = orp_take }
 		subtract_from_temp_variable = { orp_need = orp_take }
 	}
-	TFRKPHN_ge7166_allocate = yes
+	TFRKPHN_orp_floor = yes
 	if = { limit = { check_variable = { TFRKPHN_dpk_vac > 0 } }
 		set_variable = { TFRKPHN_ge7166_ind = TFRKPHN_dpk_vac }
 		add_to_variable = { KOR_NatAsm_DP_seats = TFRKPHN_dpk_vac }
@@ -23,7 +26,7 @@ TFRKPHN_ge7166 = {
 	KOR_rerender_NatAsm = yes
 }
 # 우리공화당이 100석보다 적으면 국민의힘, 무소속, 민주계 차례로 가져와 채운다
-TFRKPHN_ge7166_allocate = {
+TFRKPHN_orp_floor = {
 	if = { limit = { check_variable = { KOR_NatAsm_ORP_seats < 100 } }
 		set_temp_variable = { orp_need = 100 }
 		subtract_from_temp_variable = { orp_need = KOR_NatAsm_ORP_seats }

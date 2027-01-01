@@ -4,6 +4,8 @@ KOR_init_NatAsm = {
 	set_temp_variable = { JP = 3 }
 	set_temp_variable = { PP = 4 }
 	set_temp_variable = { Ind = 5 }
+	set_temp_variable = { ORP = 6 }
+	set_variable = { KOR_NatAsm_ORP_seats = 0 }
 	set_variable = { KOR_NatAsm_DP_seats = 133 }
 	set_variable = { KOR_NatAsm_PPP_seats = 110 }
 	set_variable = { KOR_NatAsm_JP_seats = 7 }
@@ -49,55 +51,97 @@ KOR_change_NatAsm_seats_specific_1 = {
 	}
 }
 
+# Apply a single bounded transfer. Both amounts and party slots can come from older callers.
+HN86_transfer_seats = {
+ if = {
+  limit = { check_variable = { HN86_qty < 0 } }
+  set_temp_variable = { HN86_swap = HN86_to }
+  set_temp_variable = { HN86_to = HN86_from }
+  set_temp_variable = { HN86_from = HN86_swap }
+  multiply_temp_variable = { HN86_qty = -1 }
+ }
+ if = {
+  limit = { has_country_flag = HN86_snd_merged }
+  if = { limit = { check_variable = { HN86_from = 2 } } set_temp_variable = { HN86_from = 1 } }
+  if = { limit = { check_variable = { HN86_to = 2 } } set_temp_variable = { HN86_to = 1 } }
+ }
+ if = {
+  limit = {
+   NOT = { check_variable = { HN86_from = HN86_to } }
+   check_variable = { HN86_qty > 0 }
+   OR = { check_variable = { HN86_from = 1 } check_variable = { HN86_from = 2 } check_variable = { HN86_from = 3 } check_variable = { HN86_from = 4 } check_variable = { HN86_from = 5 } check_variable = { HN86_from = 6 } }
+   OR = { check_variable = { HN86_to = 1 } check_variable = { HN86_to = 2 } check_variable = { HN86_to = 3 } check_variable = { HN86_to = 4 } check_variable = { HN86_to = 5 } check_variable = { HN86_to = 6 } }
+  }
+  if = {
+   limit = { check_variable = { HN86_from = 1 } }
+   if = {
+    limit = { check_variable = { HN86_qty > KOR_NatAsm_DP_seats } }
+    set_temp_variable = { HN86_qty = KOR_NatAsm_DP_seats }
+   }
+   subtract_from_variable = { KOR_NatAsm_DP_seats = HN86_qty }
+  }
+  if = {
+   limit = { check_variable = { HN86_from = 2 } }
+   if = {
+    limit = { check_variable = { HN86_qty > KOR_NatAsm_PPP_seats } }
+    set_temp_variable = { HN86_qty = KOR_NatAsm_PPP_seats }
+   }
+   subtract_from_variable = { KOR_NatAsm_PPP_seats = HN86_qty }
+  }
+  if = {
+   limit = { check_variable = { HN86_from = 3 } }
+   if = {
+    limit = { check_variable = { HN86_qty > KOR_NatAsm_JP_seats } }
+    set_temp_variable = { HN86_qty = KOR_NatAsm_JP_seats }
+   }
+   subtract_from_variable = { KOR_NatAsm_JP_seats = HN86_qty }
+  }
+  if = {
+   limit = { check_variable = { HN86_from = 4 } }
+   if = {
+    limit = { check_variable = { HN86_qty > KOR_NatAsm_PP_seats } }
+    set_temp_variable = { HN86_qty = KOR_NatAsm_PP_seats }
+   }
+   subtract_from_variable = { KOR_NatAsm_PP_seats = HN86_qty }
+  }
+  if = {
+   limit = { check_variable = { HN86_from = 5 } }
+   if = {
+    limit = { check_variable = { HN86_qty > KOR_NatAsm_Ind_seats } }
+    set_temp_variable = { HN86_qty = KOR_NatAsm_Ind_seats }
+   }
+   subtract_from_variable = { KOR_NatAsm_Ind_seats = HN86_qty }
+  }
+  if = {
+   limit = { check_variable = { HN86_from = 6 } }
+   if = {
+    limit = { check_variable = { HN86_qty > KOR_NatAsm_ORP_seats } }
+    set_temp_variable = { HN86_qty = KOR_NatAsm_ORP_seats }
+   }
+   subtract_from_variable = { KOR_NatAsm_ORP_seats = HN86_qty }
+  }
+  if = { limit = { check_variable = { HN86_to = 1 } } add_to_variable = { KOR_NatAsm_DP_seats = HN86_qty } }
+  if = { limit = { check_variable = { HN86_to = 2 } } add_to_variable = { KOR_NatAsm_PPP_seats = HN86_qty } }
+  if = { limit = { check_variable = { HN86_to = 3 } } add_to_variable = { KOR_NatAsm_JP_seats = HN86_qty } }
+  if = { limit = { check_variable = { HN86_to = 4 } } add_to_variable = { KOR_NatAsm_PP_seats = HN86_qty } }
+  if = { limit = { check_variable = { HN86_to = 5 } } add_to_variable = { KOR_NatAsm_Ind_seats = HN86_qty } }
+  if = { limit = { check_variable = { HN86_to = 6 } } add_to_variable = { KOR_NatAsm_ORP_seats = HN86_qty } }
+ }
+}
+
 KOR_modify_NatAsm_seats_specific_1 = {
-	if = {
-		limit = { check_variable = { KOR_NatAsm_faction = 1 } }
-		add_to_variable = { KOR_NatAsm_DP_seats = amount }
-	}
-	else_if = {
-		limit = { check_variable = { KOR_NatAsm_faction = 2 } }
-		add_to_variable = { KOR_NatAsm_PPP_seats = amount }
-	}
-	else_if = {
-		limit = { check_variable = { KOR_NatAsm_faction = 3 } }
-		add_to_variable = { KOR_NatAsm_JP_seats = amount }
-	}
-	else_if = {
-		limit = { check_variable = { KOR_NatAsm_faction = 4 } }
-		add_to_variable = { KOR_NatAsm_PP_seats = amount }
-	}
-	else_if = {
-		limit = { check_variable = { KOR_NatAsm_faction = 5 } }
-		add_to_variable = { KOR_NatAsm_Ind_seats = amount }
-	}
-
-	if = {
-		limit = { check_variable = { KOR_NatAsm_faction_target = 1 } }
-		subtract_from_variable = { KOR_NatAsm_DP_seats = amount }
-	}
-	else_if = {
-		limit = { check_variable = { KOR_NatAsm_faction_target = 2 } }
-		subtract_from_variable = { KOR_NatAsm_PPP_seats = amount }
-	}
-	else_if = {
-		limit = { check_variable = { KOR_NatAsm_faction_target = 3 } }
-		subtract_from_variable = { KOR_NatAsm_JP_seats = amount }
-	}
-	else_if = {
-		limit = { check_variable = { KOR_NatAsm_faction_target = 4 } }
-		subtract_from_variable = { KOR_NatAsm_PP_seats = amount }
-	}
-	else_if = {
-		limit = { check_variable = { KOR_NatAsm_faction_target = 5 } }
-		subtract_from_variable = { KOR_NatAsm_Ind_seats = amount }
-	}
-
-	KOR_check_NatAsm_negative_seats = yes
-	KOR_check_votes_NatAsm = yes
-	KOR_rerender_NatAsm = yes
+ KOR_check_NatAsm_negative_seats = yes
+ set_temp_variable = { HN86_qty = amount }
+ round_temp_variable = HN86_qty
+ set_temp_variable = { HN86_from = KOR_NatAsm_faction_target }
+ set_temp_variable = { HN86_to = KOR_NatAsm_faction }
+ HN86_transfer_seats = yes
+ if = { limit = { check_variable = { KOR_NatAsm_faction_support^num > 5 } } KOR_check_votes_NatAsm = yes }
+ KOR_rerender_NatAsm = yes
 }
 
 KOR_check_votes_NatAsm = {
+	if = { limit = { has_country_flag = HN86_snd_merged } HN86_pool_snd_seats = yes }
 	clamp_variable = {
 		var = KOR_NatAsm_faction_support^1
 		min = 0
@@ -123,13 +167,17 @@ KOR_check_votes_NatAsm = {
 		min = 0
 		max = KOR_NatAsm_Ind_seats
 	}
-	for_each_loop = {
+ if = {
+  limit = { check_variable = { KOR_NatAsm_faction_support^num > 6 } }
+  clamp_variable = { var = KOR_NatAsm_faction_support^6 min = 0 max = KOR_NatAsm_ORP_seats }
+ }
+ for_each_loop = {
 		array = KOR_NatAsm_faction_support
 		index = i
 		value = val
 
 		if = {
-			limit = { check_variable = { i < 6 } }
+			limit = { check_variable = { i < 7 } }
 			round_variable = KOR_NatAsm_faction_support^i
 		}
 	}
@@ -150,243 +198,161 @@ KOR_add_slight_probs = {
 }
 
 KOR_check_NatAsm_negative_seats = {
-	## Makes sure there are no factions that has negative seats, monke code, but it works
-	# - Scars
-	set_temp_variable = { negative = 0 }
-	if = {
-		limit = {
-			check_variable = { KOR_NatAsm_DP_seats < 0 }
-		}
-		add_to_temp_variable = { negative = KOR_NatAsm_DP_seats }
-		set_variable = { KOR_NatAsm_DP_seats = 0 }
-	}
-	if = {
-		limit = {
-			check_variable = { KOR_NatAsm_PPP_seats < 0 }
-		}
-		add_to_temp_variable = { negative = KOR_NatAsm_PPP_seats }
-		set_variable = { KOR_NatAsm_PPP_seats = 0 }
-	}
-	if = {
-		limit = {
-			check_variable = { KOR_NatAsm_JP_seats < 0 }
-		}
-		add_to_temp_variable = { negative = KOR_NatAsm_JP_seats }
-		set_variable = { KOR_NatAsm_JP_seats = 0 }
-	}
-	if = {
-		limit = {
-			check_variable = { KOR_NatAsm_PP_seats < 0 }
-		}
-		add_to_temp_variable = { negative = KOR_NatAsm_PP_seats }
-		set_variable = { KOR_NatAsm_PP_seats = 0 }
-	}
-	if = {
-		limit = {
-			check_variable = { KOR_NatAsm_Ind_seats < 0 }
-		}
-		add_to_temp_variable = { negative = KOR_NatAsm_Ind_seats }
-		set_variable = { KOR_NatAsm_Ind_seats = 0 }
-	}
-	multiply_temp_variable = { negative = -1 }
-	add_to_temp_array = { most_seats = KOR_NatAsm_DP_seats }
-	add_to_temp_array = { most_seats = KOR_NatAsm_PPP_seats }
-	add_to_temp_array = { most_seats = KOR_NatAsm_JP_seats }
-	add_to_temp_array = { most_seats = KOR_NatAsm_PP_seats }
-	add_to_temp_array = { most_seats = KOR_NatAsm_Ind_seats }
-	find_highest_in_array = {
-		array = most_seats
-		index = most
-	}
-	add_to_temp_variable = { most = 1 }
-	if = {
-		limit = { check_variable = { most = 1 } }
-		add_to_variable = { KOR_NatAsm_DP_seats = negative }
-	}
-	else_if = {
-		limit = { check_variable = { most = 2 } }
-		add_to_variable = { KOR_NatAsm_PPP_seats = negative }
-	}
-	else_if = {
-		limit = { check_variable = { most = 3 } }
-		add_to_variable = { KOR_NatAsm_JP_seats = negative }
-	}
-	else_if = {
-		limit = { check_variable = { most = 4 } }
-		add_to_variable = { KOR_NatAsm_PP_seats = negative }
-	}
-	else_if = {
-		limit = { check_variable = { most = 5 } }
-		add_to_variable = { KOR_NatAsm_Ind_seats = negative }
-	}
+ if = { limit = { has_country_flag = HN86_snd_merged } HN86_pool_snd_seats = yes }
+ set_temp_variable = { HN86_debt = 0 }
+ if = {
+  limit = { check_variable = { KOR_NatAsm_DP_seats < 0 } }
+  add_to_temp_variable = { HN86_debt = KOR_NatAsm_DP_seats }
+  set_variable = { KOR_NatAsm_DP_seats = 0 }
+ }
+ if = {
+  limit = { check_variable = { KOR_NatAsm_PPP_seats < 0 } }
+  add_to_temp_variable = { HN86_debt = KOR_NatAsm_PPP_seats }
+  set_variable = { KOR_NatAsm_PPP_seats = 0 }
+ }
+ if = {
+  limit = { check_variable = { KOR_NatAsm_JP_seats < 0 } }
+  add_to_temp_variable = { HN86_debt = KOR_NatAsm_JP_seats }
+  set_variable = { KOR_NatAsm_JP_seats = 0 }
+ }
+ if = {
+  limit = { check_variable = { KOR_NatAsm_PP_seats < 0 } }
+  add_to_temp_variable = { HN86_debt = KOR_NatAsm_PP_seats }
+  set_variable = { KOR_NatAsm_PP_seats = 0 }
+ }
+ if = {
+  limit = { check_variable = { KOR_NatAsm_Ind_seats < 0 } }
+  add_to_temp_variable = { HN86_debt = KOR_NatAsm_Ind_seats }
+  set_variable = { KOR_NatAsm_Ind_seats = 0 }
+ }
+ if = {
+  limit = { check_variable = { KOR_NatAsm_ORP_seats < 0 } }
+  add_to_temp_variable = { HN86_debt = KOR_NatAsm_ORP_seats }
+  set_variable = { KOR_NatAsm_ORP_seats = 0 }
+ }
+ if = {
+  limit = { check_variable = { HN86_debt < 0 } }
+  add_to_variable = { KOR_NatAsm_DP_seats = HN86_debt }
+  set_temp_variable = { HN86_debt = 0 }
+  if = {
+   limit = { check_variable = { KOR_NatAsm_DP_seats < 0 } }
+   set_temp_variable = { HN86_debt = KOR_NatAsm_DP_seats }
+   set_variable = { KOR_NatAsm_DP_seats = 0 }
+  }
+ }
+ if = {
+  limit = { check_variable = { HN86_debt < 0 } }
+  add_to_variable = { KOR_NatAsm_PPP_seats = HN86_debt }
+  set_temp_variable = { HN86_debt = 0 }
+  if = {
+   limit = { check_variable = { KOR_NatAsm_PPP_seats < 0 } }
+   set_temp_variable = { HN86_debt = KOR_NatAsm_PPP_seats }
+   set_variable = { KOR_NatAsm_PPP_seats = 0 }
+  }
+ }
+ if = {
+  limit = { check_variable = { HN86_debt < 0 } }
+  add_to_variable = { KOR_NatAsm_JP_seats = HN86_debt }
+  set_temp_variable = { HN86_debt = 0 }
+  if = {
+   limit = { check_variable = { KOR_NatAsm_JP_seats < 0 } }
+   set_temp_variable = { HN86_debt = KOR_NatAsm_JP_seats }
+   set_variable = { KOR_NatAsm_JP_seats = 0 }
+  }
+ }
+ if = {
+  limit = { check_variable = { HN86_debt < 0 } }
+  add_to_variable = { KOR_NatAsm_PP_seats = HN86_debt }
+  set_temp_variable = { HN86_debt = 0 }
+  if = {
+   limit = { check_variable = { KOR_NatAsm_PP_seats < 0 } }
+   set_temp_variable = { HN86_debt = KOR_NatAsm_PP_seats }
+   set_variable = { KOR_NatAsm_PP_seats = 0 }
+  }
+ }
+ if = {
+  limit = { check_variable = { HN86_debt < 0 } }
+  add_to_variable = { KOR_NatAsm_Ind_seats = HN86_debt }
+  set_temp_variable = { HN86_debt = 0 }
+  if = {
+   limit = { check_variable = { KOR_NatAsm_Ind_seats < 0 } }
+   set_temp_variable = { HN86_debt = KOR_NatAsm_Ind_seats }
+   set_variable = { KOR_NatAsm_Ind_seats = 0 }
+  }
+ }
+ if = {
+  limit = { check_variable = { HN86_debt < 0 } }
+  add_to_variable = { KOR_NatAsm_ORP_seats = HN86_debt }
+  set_temp_variable = { HN86_debt = 0 }
+  if = {
+   limit = { check_variable = { KOR_NatAsm_ORP_seats < 0 } }
+   set_temp_variable = { HN86_debt = KOR_NatAsm_ORP_seats }
+   set_variable = { KOR_NatAsm_ORP_seats = 0 }
+  }
+ }
 }
 
-# Adds `amount` (positive or negative) seats to `KOR_NatAsm_faction`, taking or giving to other factions
-# Used by the GNG_[add/sub]_[1/3/5/10]_seat_[faction] scripted effects
 KOR_modify_NatAsm_seats = {
-	set_temp_variable = { unit = 1 }
-	set_temp_variable = { KOR_NatAsm_max_seats_temp = 300 }
-	if = {
-		limit = { has_country_flag = KOR_NatAsm_460_seats_flag }
-		set_temp_variable = { KOR_NatAsm_max_seats_temp = 460 }
-	}
-	if = {
-		limit = { check_variable = { amount < 0 } }
-		multiply_temp_variable = { amount = -1 }
-
-		multiply_temp_variable = { unit = -1 }
-	}
-
-	for_loop_effect = {
-		start = 0
-		end = amount
-		value = i
-
-		set_temp_variable = { DP_prob = KOR_NatAsm_DP_seats }
-		set_temp_variable = { PPP_prob = KOR_NatAsm_PPP_seats }
-		set_temp_variable = { JP_prob = KOR_NatAsm_JP_seats }
-		set_temp_variable = { PP_prob = KOR_NatAsm_PP_seats }
-		set_temp_variable = { Ind_prob = KOR_NatAsm_Ind_seats }
-
-		if = {
-			limit = { check_variable = { unit < 0 } }
-		}
-
-
-		# Determine if we can actually add or remove a seat from the specified faction
-		set_temp_variable = { ok = 1 }
-		if = {
-			limit = {
-				check_variable = { KOR_NatAsm_faction = 1 }
-				OR = { check_variable = { KOR_NatAsm_DP_seats < KOR_NatAsm_max_seats_temp } check_variable = { unit < 0 } }
-				OR = { check_variable = { KOR_NatAsm_DP_seats > 0 } check_variable = { unit > 0 } }
-			}
-			if = {
-				limit = {
-					check_variable = { KOR_NatAsm_DP_seats = KOR_NatAsm_max_seats_temp }
-					check_variable = { unit < 0 }
-				}
-				KOR_add_slight_probs = yes
-			}
-			add_to_variable = { KOR_NatAsm_DP_seats = unit }
-			set_temp_variable = { DP_prob = 0 }
-		}
-		else_if = {
-			limit = {
-				check_variable = { KOR_NatAsm_faction = 2 }
-				OR = { check_variable = { KOR_NatAsm_PPP_seats < KOR_NatAsm_max_seats_temp } check_variable = { unit < 0 } }
-				OR = { check_variable = { KOR_NatAsm_PPP_seats > 0 } check_variable = { unit > 0 } }
-			}
-			if = {
-				limit = {
-					check_variable = { KOR_NatAsm_PPP_seats = KOR_NatAsm_max_seats_temp }
-					check_variable = { unit < 0 }
-				}
-				KOR_add_slight_probs = yes
-			}
-			add_to_variable = { KOR_NatAsm_PPP_seats = unit }
-			set_temp_variable = { PPP_prob = 0 }
-		}
-		else_if = {
-			limit = {
-				check_variable = { KOR_NatAsm_faction = 3 }
-				OR = { check_variable = { KOR_NatAsm_JP_seats < KOR_NatAsm_max_seats_temp } check_variable = { unit < 0 } }
-				OR = { check_variable = { KOR_NatAsm_JP_seats > 0 } check_variable = { unit > 0 } }
-			}
-			if = {
-				limit = {
-					check_variable = { KOR_NatAsm_JP_seats = KOR_NatAsm_max_seats_temp }
-					check_variable = { unit < 0 }
-				}
-				KOR_add_slight_probs = yes
-			}
-			add_to_variable = { KOR_NatAsm_JP_seats = unit }
-			set_temp_variable = { JP_prob = 0 }
-		}
-		else_if = {
-			limit = {
-				check_variable = { KOR_NatAsm_faction = 4 }
-				OR = { check_variable = { KOR_NatAsm_PP_seats < KOR_NatAsm_max_seats_temp } check_variable = { unit < 0 } }
-				OR = { check_variable = { KOR_NatAsm_PP_seats > 0 } check_variable = { unit > 0 } }
-			}
-			if = {
-				limit = {
-					check_variable = { KOR_NatAsm_PP_seats = KOR_NatAsm_max_seats_temp }
-					check_variable = { unit < 0 }
-				}
-				KOR_add_slight_probs = yes
-			}
-			add_to_variable = { KOR_NatAsm_PP_seats = unit }
-			set_temp_variable = { PP_prob = 0 }
-		}
-		else_if = {
-			limit = {
-				check_variable = { KOR_NatAsm_faction = 5 }
-				OR = { check_variable = { KOR_NatAsm_Ind_seats < KOR_NatAsm_max_seats_temp } check_variable = { unit < 0 } }
-				OR = { check_variable = { KOR_NatAsm_Ind_seats > 0 } check_variable = { unit > 0 } }
-			}
-			if = {
-				limit = {
-					check_variable = { KOR_NatAsm_Ind_seats = KOR_NatAsm_max_seats_temp }
-					check_variable = { unit < 0 }
-				}
-				KOR_add_slight_probs = yes
-			}
-			add_to_variable = { KOR_NatAsm_Ind_seats = unit }
-			set_temp_variable = { Ind_prob = 0 }
-		}
-		else = {
-			set_temp_variable = { ok = 0 }
-		}
-
-		# # Block adding or subtracting from factions not currently in play
-		# if = {
-		# 	limit = { has_country_flag = GNG_legco_stage_2 }
-		# 	set_temp_variable = { Ind_prob = 0 }
-		# 	set_temp_variable = { PP_prob = 0 }
-		# }
-		# else = {
-		# 	set_temp_variable = { cheungkong_prob = 0 }
-		# 	set_temp_variable = { hitachi_prob = 0 }
-		# }
-		# #Block CK and Sony from taking from eachother
-		# if = {
-		# 	limit = { check_variable = { KOR_NatAsm_faction = 3 } }
-		# 	set_temp_variable = { cheungkong_prob = 0 }
-		# }
-		# if = {
-		# 	limit = { check_variable = { KOR_NatAsm_faction = 6 } }
-		# 	set_temp_variable = { DP_prob = 0 }
-		# }
-
-		# Use weighted random to pick the target
-		if = {
-			limit = { check_variable = { ok = 1 } }
-
-			random_list = {
-				var:DP_prob = {
-					subtract_from_variable = { KOR_NatAsm_DP_seats = unit }
-				}
-				var:PPP_prob = {
-					subtract_from_variable = { KOR_NatAsm_PPP_seats = unit }
-				}
-				var:JP_prob = {
-					subtract_from_variable = { KOR_NatAsm_JP_seats = unit }
-				}
-				var:PP_prob = {
-					subtract_from_variable = { KOR_NatAsm_PP_seats = unit }
-				}
-				var:Ind_prob = {
-					subtract_from_variable = { KOR_NatAsm_Ind_seats = unit }
-				}
-			}
-		}
-	}
-	KOR_check_votes_NatAsm = yes
-	KOR_rerender_NatAsm = yes
+ KOR_check_NatAsm_negative_seats = yes
+ set_temp_variable = { HN86_party = KOR_NatAsm_faction }
+ if = { limit = { has_country_flag = HN86_snd_merged check_variable = { HN86_party = 2 } } set_temp_variable = { HN86_party = 1 } }
+ set_temp_variable = { HN86_count = amount }
+ round_temp_variable = HN86_count
+ set_temp_variable = { HN86_unit = 1 }
+ if = {
+  limit = { check_variable = { HN86_count < 0 } }
+  multiply_temp_variable = { HN86_count = -1 }
+  set_temp_variable = { HN86_unit = -1 }
+ }
+ for_loop_effect = {
+  start = 0
+  end = HN86_count
+  value = HN86_index
+  set_temp_variable = { HN86_weight = 0 }
+  set_temp_variable = { HN86_DP_prob = KOR_NatAsm_DP_seats }
+  if = { limit = { check_variable = { HN86_party = 1 } } set_temp_variable = { HN86_DP_prob = 0 } }
+  add_to_temp_variable = { HN86_weight = HN86_DP_prob }
+  set_temp_variable = { HN86_PPP_prob = KOR_NatAsm_PPP_seats }
+  if = { limit = { check_variable = { HN86_party = 2 } } set_temp_variable = { HN86_PPP_prob = 0 } }
+  add_to_temp_variable = { HN86_weight = HN86_PPP_prob }
+  set_temp_variable = { HN86_JP_prob = KOR_NatAsm_JP_seats }
+  if = { limit = { check_variable = { HN86_party = 3 } } set_temp_variable = { HN86_JP_prob = 0 } }
+  add_to_temp_variable = { HN86_weight = HN86_JP_prob }
+  set_temp_variable = { HN86_PP_prob = KOR_NatAsm_PP_seats }
+  if = { limit = { check_variable = { HN86_party = 4 } } set_temp_variable = { HN86_PP_prob = 0 } }
+  add_to_temp_variable = { HN86_weight = HN86_PP_prob }
+  set_temp_variable = { HN86_Ind_prob = KOR_NatAsm_Ind_seats }
+  if = { limit = { check_variable = { HN86_party = 5 } } set_temp_variable = { HN86_Ind_prob = 0 } }
+  add_to_temp_variable = { HN86_weight = HN86_Ind_prob }
+  set_temp_variable = { HN86_ORP_prob = KOR_NatAsm_ORP_seats }
+  if = { limit = { check_variable = { HN86_party = 6 } } set_temp_variable = { HN86_ORP_prob = 0 } }
+  add_to_temp_variable = { HN86_weight = HN86_ORP_prob }
+  if = {
+   limit = { check_variable = { HN86_weight > 0 } }
+   random_list = {
+    var:HN86_DP_prob = { set_temp_variable = { HN86_from = 1 } }
+    var:HN86_PPP_prob = { set_temp_variable = { HN86_from = 2 } }
+    var:HN86_JP_prob = { set_temp_variable = { HN86_from = 3 } }
+    var:HN86_PP_prob = { set_temp_variable = { HN86_from = 4 } }
+    var:HN86_Ind_prob = { set_temp_variable = { HN86_from = 5 } }
+    var:HN86_ORP_prob = { set_temp_variable = { HN86_from = 6 } }
+   }
+  }
+  else = {
+   # A single-party chamber may only give seats away.
+   set_temp_variable = { HN86_from = 5 }
+   if = { limit = { check_variable = { HN86_party = 5 } } set_temp_variable = { HN86_from = 1 } }
+  }
+  set_temp_variable = { HN86_to = HN86_party }
+  set_temp_variable = { HN86_qty = HN86_unit }
+  HN86_transfer_seats = yes
+ }
+ if = { limit = { check_variable = { KOR_NatAsm_faction_support^num > 5 } } KOR_check_votes_NatAsm = yes }
+ KOR_rerender_NatAsm = yes
 }
 
-KOR_rerender_NatAsm = {	# TFRKPHN: 우리공화당 칸 추가 (orp_build.py)
+KOR_rerender_NatAsm = {
+	if = { limit = { has_country_flag = HN86_snd_merged } HN86_pool_snd_seats = yes }	# TFRKPHN: 우리공화당 칸 추가 (orp_build.py)
 	if = { limit = { NOT = { has_variable = KOR_NatAsm_ORP_seats } } set_variable = { KOR_NatAsm_ORP_seats = 0 } }
 	set_temp_variable = { KOR_NatAsm_DP_seats_temp = KOR_NatAsm_DP_seats }
 	set_temp_variable = { KOR_NatAsm_PPP_seats_temp = KOR_NatAsm_PPP_seats }
@@ -399,57 +365,54 @@ KOR_rerender_NatAsm = {	# TFRKPHN: 우리공화당 칸 추가 (orp_build.py)
 		limit = { has_country_flag = KOR_NatAsm_460_seats_flag }
 		set_temp_variable = { KOR_NatAsm_seats_per_percent_temp = 4.6 }
 	}
-	divide_temp_variable = { KOR_NatAsm_DP_seats_temp = KOR_NatAsm_seats_per_percent_temp }
-	divide_temp_variable = { KOR_NatAsm_PPP_seats_temp = KOR_NatAsm_seats_per_percent_temp }
-	divide_temp_variable = { KOR_NatAsm_ORP_seats_temp = KOR_NatAsm_seats_per_percent_temp }
-	divide_temp_variable = { KOR_NatAsm_JP_seats_temp = KOR_NatAsm_seats_per_percent_temp }
-	divide_temp_variable = { KOR_NatAsm_PP_seats_temp = KOR_NatAsm_seats_per_percent_temp }
-	divide_temp_variable = { KOR_NatAsm_Ind_seats_temp = KOR_NatAsm_seats_per_percent_temp }
-	round_temp_variable = KOR_NatAsm_DP_seats_temp
-	round_temp_variable = KOR_NatAsm_PPP_seats_temp
-	round_temp_variable = KOR_NatAsm_ORP_seats_temp
-	round_temp_variable = KOR_NatAsm_JP_seats_temp
-	round_temp_variable = KOR_NatAsm_PP_seats_temp
-	round_temp_variable = KOR_NatAsm_Ind_seats_temp
-
-	set_variable = { KOR_PPP_left = -1 }
-	set_variable = { KOR_Ind_left = -1 }
-
 	clear_array = KOR_NatAsm_factions
 	add_to_array = { KOR_NatAsm_factions = 1 }
-	add_to_array = { KOR_NatAsm_factions = 2 }
+	if = { limit = { NOT = { has_country_flag = HN86_snd_merged } } add_to_array = { KOR_NatAsm_factions = 2 } }
 	add_to_array = { KOR_NatAsm_factions = 6 }	# 처음부터 목록에 둔다 (2020년 총선 뒤 원외라 0석, 2026-11-19)
 	add_to_array = { KOR_NatAsm_factions = 3 }
 	add_to_array = { KOR_NatAsm_factions = 4 }
 	add_to_array = { KOR_NatAsm_factions = 5 }
 
-	set_variable = { KOR_DP_right = KOR_NatAsm_DP_seats_temp }
-	set_variable = { TFRKPHN_dis_display = 0 }	# TFRKPHN: 해산된 민주당 궐석은 검은 칸 (natasm_dis.py)
-	if = { limit = { has_country_flag = TFRKPHN_dpk_dissolved check_variable = { KOR_NatAsm_DP_seats < 1 } check_variable = { TFRKPHN_dpk_vac > 0 } }
-		set_temp_variable = { TFRKPHN_vac_t = TFRKPHN_dpk_vac }
-		divide_temp_variable = { TFRKPHN_vac_t = KOR_NatAsm_seats_per_percent_temp }
-		round_temp_variable = TFRKPHN_vac_t
-		add_to_variable = { KOR_DP_right = TFRKPHN_vac_t }
-		set_variable = { TFRKPHN_dis_display = TFRKPHN_vac_t }
-	}
-
-	set_variable = { KOR_PPP_left = KOR_DP_right }
-	set_variable = { KOR_PPP_right = KOR_PPP_left }
-	add_to_variable = { KOR_PPP_right = KOR_NatAsm_PPP_seats_temp }
-
-	set_variable = { KOR_ORP_left = KOR_PPP_right }
-	set_variable = { KOR_ORP_right = KOR_ORP_left }
-	add_to_variable = { KOR_ORP_right = KOR_NatAsm_ORP_seats_temp }
-
-	set_variable = { KOR_PP_left = KOR_ORP_right }
-	set_variable = { KOR_PP_right = KOR_PP_left }
-	add_to_variable = { KOR_PP_right = KOR_NatAsm_PP_seats_temp }
-
-	set_variable = { KOR_JP_left = KOR_PP_right }
-	set_variable = { KOR_JP_right = KOR_JP_left }
-	add_to_variable = { KOR_JP_right = KOR_NatAsm_JP_seats_temp }
-
-	set_variable = { KOR_Ind_left = KOR_JP_right }
+ # Round boundaries, never individual segment lengths.
+ set_temp_variable = { HN86_running = 0 }
+ set_variable = { TFRKPHN_dis_display = 0 }
+ if = {
+  limit = { has_country_flag = TFRKPHN_dpk_dissolved check_variable = { KOR_NatAsm_DP_seats < 1 } check_variable = { TFRKPHN_dpk_vac > 0 } }
+  set_temp_variable = { HN86_running = TFRKPHN_dpk_vac }
+  set_variable = { TFRKPHN_dis_display = TFRKPHN_dpk_vac }
+  divide_variable = { TFRKPHN_dis_display = KOR_NatAsm_seats_per_percent_temp }
+  round_variable = TFRKPHN_dis_display
+ }
+ add_to_temp_variable = { HN86_running = KOR_NatAsm_DP_seats_temp }
+ set_variable = { KOR_DP_right = HN86_running }
+ divide_variable = { KOR_DP_right = KOR_NatAsm_seats_per_percent_temp }
+ round_variable = KOR_DP_right
+ clamp_variable = { var = KOR_DP_right min = 0 max = 100 }
+ set_variable = { KOR_PPP_left = KOR_DP_right }
+ add_to_temp_variable = { HN86_running = KOR_NatAsm_PPP_seats_temp }
+ set_variable = { KOR_PPP_right = HN86_running }
+ divide_variable = { KOR_PPP_right = KOR_NatAsm_seats_per_percent_temp }
+ round_variable = KOR_PPP_right
+ clamp_variable = { var = KOR_PPP_right min = 0 max = 100 }
+ set_variable = { KOR_ORP_left = KOR_PPP_right }
+ add_to_temp_variable = { HN86_running = KOR_NatAsm_ORP_seats_temp }
+ set_variable = { KOR_ORP_right = HN86_running }
+ divide_variable = { KOR_ORP_right = KOR_NatAsm_seats_per_percent_temp }
+ round_variable = KOR_ORP_right
+ clamp_variable = { var = KOR_ORP_right min = 0 max = 100 }
+ set_variable = { KOR_PP_left = KOR_ORP_right }
+ add_to_temp_variable = { HN86_running = KOR_NatAsm_PP_seats_temp }
+ set_variable = { KOR_PP_right = HN86_running }
+ divide_variable = { KOR_PP_right = KOR_NatAsm_seats_per_percent_temp }
+ round_variable = KOR_PP_right
+ clamp_variable = { var = KOR_PP_right min = 0 max = 100 }
+ set_variable = { KOR_JP_left = KOR_PP_right }
+ add_to_temp_variable = { HN86_running = KOR_NatAsm_JP_seats_temp }
+ set_variable = { KOR_JP_right = HN86_running }
+ divide_variable = { KOR_JP_right = KOR_NatAsm_seats_per_percent_temp }
+ round_variable = KOR_JP_right
+ clamp_variable = { var = KOR_JP_right min = 0 max = 100 }
+ set_variable = { KOR_Ind_left = KOR_JP_right }
 	set_variable = { KOR_Ind_display = KOR_Ind_left }
 
 	set_variable = { KOR_JP_display = KOR_JP_left }

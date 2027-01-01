@@ -27,7 +27,7 @@ country_event = {
 	id = tfrkphn.7022
 	title = tfrkphn.7022.t
 	desc = tfrkphn.7022.d
-	picture = GFX_TFRKPHN_scene_7022
+	picture = GFX_TFRKPHN_imp_doc
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.7022.a
@@ -38,10 +38,9 @@ country_event = {
 	id = tfrkphn.7023
 	title = tfrkphn.7023.t
 	desc = tfrkphn.7023.d
-	picture = GFX_TFRKPHN_scene_7023
+	picture = GFX_TFRKPHN_imp_gavel
 	is_triggered_only = yes
 	immediate = {
-		hidden_effect = { if = { limit = { is_ai = no } scoped_play_song = "one_minute_of_silence" scoped_play_song = "TFRKP_TFRKPHN_IMPEACH" } }	# 탄핵곡 (2026-12-04 사용자 "탄핵되면 이 노래나오게")
 		hidden_effect = {
 			set_country_flag = TFRKPHN_imp_done
 			if = { limit = { NOT = { has_country_flag = TFRKPHN_orp_formed } NOT = { has_country_flag = TFRKPHN_orp_7024_sched } } set_country_flag = TFRKPHN_orp_7024_sched country_event = { id = tfrkphn.7024 days = 1 } }	# 탄핵이 일찍 끝나도 탈당파가 우리공화당으로 간다 (사용자 2026-11-22 버그 신고)
@@ -86,7 +85,7 @@ country_event = {
 	id = tfrkphn.7120
 	title = tfrkphn.7120.t
 	desc = tfrkphn.7120.d
-	picture = GFX_TFRKPHN_scene_7120
+	picture = GFX_TFRKPHN_imp_gavel
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.7120.a
@@ -97,7 +96,7 @@ country_event = {
 	id = tfrkphn.7024
 	title = tfrkphn.7024.t
 	desc = tfrkphn.7024.d
-	picture = GFX_TFRKPHN_scene_7024
+	picture = GFX_TFRKPHN_ph_7024
 	is_triggered_only = yes
 	immediate = {
 		hidden_effect = {
@@ -148,7 +147,7 @@ country_event = {
 	id = tfrkphn.7027
 	title = tfrkphn.7027.t
 	desc = tfrkphn.7027.d
-	picture = GFX_TFRKPHN_scene_7027
+	picture = GFX_TFRKPHN_ph_7027
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.7027.a
@@ -204,7 +203,7 @@ country_event = {
 	title = tfrkphn.7030.t
 	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_hmp_pm } } text = tfrkphn.7030.d }
 	desc = { trigger = { has_country_flag = TFRKPHN_hmp_pm } text = tfrkphn.7030.dc }	# hmp_pm
-	picture = GFX_TFRKPHN_scene_7030
+	picture = GFX_TFRKPHN_ph_7030
 	is_triggered_only = yes
 	immediate = {
 		hidden_effect = {
@@ -248,7 +247,7 @@ country_event = {
 			TFRKPHN_clear_all_ministers = yes	# # 이전 장관 모두 비우기 (cab_clear_build.py, 2026-11-22)
 			TFRKPHN_cho_cabinet_appoint = yes	# 조원진 내각 (cho_cab_build.py)
 			TFRKPHN_army_keep_effect = yes	# 본편 군사 가지에서 끝낸 중점 기록 (woo_army_build.py, 2026-11-22)
-			load_focus_tree = { tree = TFRKPHN_cho_tree keep_completed = no }	# 조원진 초기 중점 (cho_build.py, 2026-11-21)
+			HN60_begin_cho = yes	# 조원진 초기 중점 (cho_build.py, 2026-11-21)
 			mark_focus_tree_layout_dirty = yes
 		}
 	}
@@ -258,7 +257,7 @@ country_event = {
 		custom_effect_tooltip = TFRKPHN_e21_cho_tt
 		custom_effect_tooltip = TFRKPHN_cho_cabinet_tt
 		show_ideas_tooltip = KOR_conservation_idea
-		custom_effect_tooltip = TFRKPHN_cho_tree_tt
+		custom_effect_tooltip = HN60_new_tree_tt
 		add_stability = -0.05
 		add_war_support = 0.10
 		hidden_effect = { country_event = { id = tfrkphn.7039 days = 1 } }
@@ -309,7 +308,7 @@ country_event = {
 	id = tfrkphn.7038
 	title = tfrkphn.7038.t
 	desc = tfrkphn.7038.d
-	picture = GFX_TFRKPHN_scene_7038
+	picture = GFX_TFRKPHN_e21_taegeuk
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.7038.a
@@ -325,7 +324,7 @@ country_event = {
 	option = {
 		name = tfrkphn.7039.a
 		add_stability = -0.05
-		hidden_effect = { country_event = { id = tfrkphn.7059 days = 180 } }
+		hidden_effect = { if = { limit = { NOT = { has_focus_tree = HN64_cho_tree } } country_event = { id = tfrkphn.7059 days = 180 } } }
 	}
 }
 country_event = {
@@ -347,40 +346,14 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = tfrkphn.7041.a
-		hidden_effect = { country_event = { id = tfrkphn.7970 } }	# 극과 극은 통한다
 		hidden_effect = { country_event = { id = tfrkphn.7269 days = 30 } }	# 포격 뒤 (motive_build.py)
-		hidden_effect = { country_event = { id = tfrkphn.7971 days = 31 } }	# 포수 다음 날, 김문수의 병문안
 		custom_effect_tooltip = TFRKPHN_cho_newconst_tt
 		add_stability = -0.15
 		add_war_support = 0.05
+		set_country_flag = TFRKPHN_cho_new_const
 		news_event = { id = tfrkphn.7260 days = 1 }	# 전 세계 뉴스, major라 한 번만 보내도 모든 나라에 뜬다 (world_news.py)
 		hidden_effect = { country_event = { id = tfrkphn.7262 days = 10 } }	# 월급 명세서 (world_news.py)
 		hidden_effect = { mark_focus_tree_layout_dirty = yes }	# 포격 뒤 중점을 보이게 다시 그린다 (route_fix_shell)
-	}
-}
-# 7041 직후, 다음 날의 세계 뉴스 7260에 앞서 이 소위의 심문을 다룬다.
-country_event = {
-	id = tfrkphn.7970
-	title = tfrkphn.7970.t
-	desc = tfrkphn.7970.d
-	picture = GFX_TFRKPHN_empty_desk
-	is_triggered_only = yes
-	fire_only_once = yes
-	option = {
-		name = tfrkphn.7970.a
-	}
-}
-# 7971 가장 앞에 서셨잖습니까. 포격 경로에서만 병문안이 이어진다.
-country_event = {
-	id = tfrkphn.7971
-	title = tfrkphn.7971.t
-	desc = tfrkphn.7971.d
-	picture = GFX_TFRKPHN_unsigned_order
-	is_triggered_only = yes
-	fire_only_once = yes
-	option = {
-		name = tfrkphn.7971.a
-		clr_country_flag = TFRKPHN_cho_pact_pending
 	}
 }
 country_event = {
@@ -407,7 +380,6 @@ country_event = {
 	picture = GFX_TFRKPHN_ph_7043
 	is_triggered_only = yes
 	immediate = {
-		hidden_effect = { if = { limit = { is_ai = no } scoped_play_song = "one_minute_of_silence" scoped_play_song = "TFRKP_TFRKPHN_IMPEACH" } }	# 탄핵곡 (2026-12-04 사용자 "탄핵되면 이 노래나오게")
 		hidden_effect = {
 			set_country_flag = TFRKPHN_cho_removed
 			set_politics = { ruling_party = authoritarian_democrat elections_allowed = yes }	# 홍문종(우리공화당) 권한대행 그대로 (tools/acting_hmj)
@@ -454,7 +426,7 @@ country_event = {
 		show_ideas_tooltip = TFRKPHN_yeouido_idea
 		custom_effect_tooltip = TFRKPHN_woo_init_tree_tt
 		add_stability = 0.10
-		hidden_effect = { if = { limit = { NOT = { has_country_flag = TFRKPHN_dpk_split } } country_event = { id = tfrkphn.7884 days = 45 } } country_event = { id = tfrkphn.7055 days = 10 } country_event = { id = tfrkphn.7056 days = 30 } country_event = { id = tfrkphn.7057 days = 60 } country_event = { id = tfrkphn.7058 days = 90 } country_event = { id = tfrkphn.7081 days = 120 } }
+		hidden_effect = { country_event = { id = tfrkphn.7884 days = 45 } country_event = { id = tfrkphn.7055 days = 10 } country_event = { id = tfrkphn.7056 days = 30 } country_event = { id = tfrkphn.7057 days = 60 } country_event = { id = tfrkphn.7058 days = 90 } country_event = { id = tfrkphn.7081 days = 120 } }
 	}
 }
 country_event = {

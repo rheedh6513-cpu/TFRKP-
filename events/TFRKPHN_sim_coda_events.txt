@@ -112,7 +112,7 @@ country_event = {
 	id = tfrkphn.7937
 	title = tfrkphn.7937.t
 	desc = tfrkphn.7937.d
-	picture = GFX_TFRKPHN_scene_7937
+	picture = GFX_TFRKPHN_rice_price
 	is_triggered_only = yes
 	fire_only_once = yes
 	trigger = { TFRKPHN_sx_in_office = yes }
@@ -138,7 +138,6 @@ country_event = {
 			if = {
 				limit = { is_ai = no NOT = { has_global_flag = super_events_off_flag } }
 				set_variable = { TFRKP_super_event = token:TFRKPHN_SE_SIM_STONE }
-				scoped_play_song = "TFRKPHN_RADIO_TFRKPHN_RADIO_05"
 			}
 		}
 	}
@@ -162,7 +161,7 @@ country_event = {
 	id = tfrkphn.7940
 	title = tfrkphn.7940.t
 	desc = tfrkphn.7940.d
-	picture = GFX_TFRKPHN_scene_7940
+	picture = GFX_TFRKPHN_general_strike
 	is_triggered_only = yes
 	fire_only_once = yes
 	trigger = { TFRKPHN_sx_in_office = yes }
@@ -203,7 +202,6 @@ country_event = {
 			if = {
 				limit = { is_ai = no NOT = { has_global_flag = super_events_off_flag } }
 				set_variable = { TFRKP_super_event = token:TFRKPHN_SE_SIM_BUS }
-				scoped_play_song = "TFRKPHN_RADIO_TFRKPHN_RADIO_11"
 			}
 		}
 	}
@@ -225,7 +223,6 @@ country_event = {
 			if = {
 				limit = { is_ai = no NOT = { has_global_flag = super_events_off_flag } }
 				set_variable = { TFRKP_super_event = token:TFRKPHN_SE_SIM_LIGHTS }
-				scoped_play_song = "TFRKPHN_RADIO_TFRKPHN_RADIO_08"
 			}
 		}
 	}
@@ -247,7 +244,6 @@ country_event = {
 			if = {
 				limit = { is_ai = no NOT = { has_global_flag = super_events_off_flag } }
 				set_variable = { TFRKP_super_event = token:TFRKPHN_SE_SIM_TIME }
-				scoped_play_song = "TFRKPHN_RADIO_TFRKPHN_RADIO_07"
 			}
 		}
 	}

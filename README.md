@@ -1,68 +1,26 @@
-# TFRKP Hong Nak (홍준표 서브섭모드)
+# TFRKP Hong Nak · final170 + 조원진 0.60 통합판
 
-HOI4 모드 **The Fire Rises: Korea Plus**의 서브섭모드입니다.
-홍준표가 2021년 국민의힘 경선에서 승리하고 2022년 대선에서 당선되는 대체역사를 다룹니다.
+기존 홍낙과 같은 이름, 설치 경로 및 등록 파일을 사용합니다. 새로 설치할 때도 이 ZIP 하나로 홍낙 본편과 조원진 루트가 함께 설치됩니다. HOI4 1.19.*와 선행 모드 2개가 필요합니다.
 
-## 같이 작업하려면
+## 설치
 
-### 1. 준비물
-- [GitHub Desktop](https://desktop.github.com/) 설치
-- HOI4 본편 + 모드 2개 구독
-  - The Fire Rises (워크샵 3350890356)
-  - The Fire Rises: Korea Plus (워크샵 3617039195)
+1. HOI4와 Paradox 런처를 종료합니다.
+2. ZIP을 짧은 경로의 새 폴더에 모두 풉니다. 기존 모드 폴더에 바로 압축을 풀면 설치 전 백업이 되지 않습니다.
+3. `common`, `events`, `descriptor.mod`가 보이는 곳에서 **install.bat**을 실행합니다.
+4. 설치 완료 후 기존 플레이세트에 아래 순서로 켜 두세요.
 
-### 2. 내려받기
-GitHub Desktop에서 `File` → `Clone repository`로 이 저장소를 받습니다.
-받을 위치는 아래로 지정하면 바로 게임에 적용됩니다.
+   1. The Fire Rises
+   2. The Fire Rises: Korea Plus
+   3. **TFRKP Hong Nak**
 
-```
-문서\Paradox Interactive\Hearts of Iron IV\mod\tfrkp_hongnak
-```
+HongNak Cho 86 Test나 HongNak 170 - Cho 0.60 Public 등 별도 설치본은 꺼 주세요. 기존 TFRKP Hong Nak은 계속 켜 두세요.
 
-### 3. 고치고 올리기
-1. 파일을 고칩니다.
-2. GitHub Desktop 왼쪽에 바뀐 파일이 뜹니다.
-3. 아래 칸에 무엇을 바꿨는지 한 줄 적고 `Commit to main`을 누릅니다.
-4. 위쪽 `Push origin`을 누르면 올라갑니다.
+설치 대상은 문서 폴더의 `Paradox Interactive\Hearts of Iron IV\mod\tfrkp_hongnak`과 `mod\tfrkp_hongnak.mod`입니다. 설치 파일은 바뀌는 기존 파일을 `Hearts of Iron IV\HN-backups` 아래에 백업합니다. 구판과 충돌하는 지정된 구버전 파일은 백업 후 설치 폴더에서 제거합니다. 세이브, 개인 시와 교정 파일, 기존 음악 폴더는 건드리지 않습니다. 공유용 ZIP에는 개인 음원과 전용 라디오가 없습니다.
 
-### 4. 남이 바꾼 것 받기
-작업 시작 전에 **항상** `Fetch origin` → `Pull origin`을 먼저 누릅니다.
+## 게임에서 확인
 
-## 폴더 설명
+홍준표가 집권한 새 게임은 2022년 봄부터 달서병 관련 사건이 이어집니다. 조원진이 당선된 뒤 중점 첫 줄에 「광화문의 대통령」과 「전시경제의 정상화」가 보이면 86개 중점이 적용된 상태입니다.
 
-| 폴더 | 내용 |
-|---|---|
-| `common/national_focus/` | 중점 트리 |
-| `common/decisions/` | 결정(디시전)과 결정 묶음 |
-| `common/scripted_effects/` | 여러 곳에서 쓰는 효과 묶음 |
-| `common/scripted_guis/` | 결정 탭 화면 동작 |
-| `common/ideas/` | 국민정신 |
-| `common/on_actions/` | 매일 자동으로 도는 처리 |
-| `events/` | 이벤트 |
-| `interface/` | 화면 배치(.gui)와 그림 등록(.gfx) |
-| `gfx/` | 그림 파일 |
-| `localisation/korean/` | 게임에 보이는 모든 글 |
+구판에서 이미 조원진이 집권했다면 기존 세이브의 **복사본**을 열고 하루 진행하세요. 전환을 선택하면 기존 중점 기록이 초기화됩니다. 이미 받은 보상과 발생한 사건은 유지됩니다. 구판 중점을 유지하는 선택지도 있습니다. 별도 시험판에서 진행한 세이브는 새 게임을 권장합니다.
 
-## 파일 고칠 때 지켜야 할 것
-
-- **글 파일(`localisation/*.yml`)은 BOM 있는 UTF-8**로 저장합니다.
-- **그 외 모든 파일(common, events, interface)은 BOM 없는 UTF-8**로 저장합니다.
-  BOM이 들어가면 그 파일 전체가 게임에서 무시됩니다.
-- 글 파일은 한 줄에 하나씩, ` 키:0 "내용"` 형식입니다. 줄바꿈은 실제 엔터가 아니라 `\n`으로 씁니다.
-- 이벤트 사진은 **500x250 PNG**로 만들어 `gfx/event_pictures/`에 넣고 `interface/TFRKP_HN.gfx`에 등록합니다.
-
-## 작업 분담 요령
-
-같은 파일을 둘이 동시에 고치면 충돌이 납니다. 아래처럼 나누면 편합니다.
-
-- A: 중점 트리(`TFRKPHN_hong_focus.txt`)
-- B: 이벤트 글(`localisation/korean/TFRKP_HN_l_korean.yml`)
-
-## 콘솔 치트 (테스트용)
-
-```
-event tfrkphn.10                          홍준표 대통령 시작 처리
-effect set_global_flag = PRC_taiwan_war_lost   양안전쟁 승전 상태로
-effect TFRKPHN_amend_start = yes          개헌 논의 시작
-effect TFRKPHN_crime_init = yes           범죄와의 전쟁 상황판 준비
-```
+`reference` 폴더는 참고 자료입니다. 예전 설치 안내가 있더라도 이 문서를 따라 주세요.
