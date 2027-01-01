@@ -1,0 +1,125 @@
+on_actions = {
+	on_weekly_KOR = {
+		effect = {
+			if = {
+				limit = { TFRKPHN_sx_in_office = yes }
+				if = {
+					limit = { NOT = { has_country_flag = TFRKPHN_sx_started } }
+					set_country_flag = TFRKPHN_sx_started
+					add_ideas = TFRKPHN_sx_spirit_start
+				}
+				if = {
+					limit = { NOT = { has_country_flag = TFRKPHN_sx_pause } date < 2028.4.12 }
+					if = {
+						limit = { NOT = { has_country_flag = TFRKPHN_sx_sent_7947 } date > 2026.6.30 }
+						set_country_flag = TFRKPHN_sx_sent_7947
+						set_country_flag = { flag = TFRKPHN_sx_pause days = 14 }
+						country_event = { id = tfrkphn.7947 }
+					}
+					else_if = {
+						limit = { NOT = { has_country_flag = TFRKPHN_sx_sent_7948 } has_country_flag = TFRKPHN_sx_read_7947 }
+						set_country_flag = TFRKPHN_sx_sent_7948
+						set_country_flag = { flag = TFRKPHN_sx_pause days = 14 }
+						country_event = { id = tfrkphn.7948 }
+					}
+					else_if = {
+						limit = { NOT = { has_country_flag = TFRKPHN_sx_sent_7940 } date > 2027.4.30 date < 2027.6.1 has_country_flag = TFRKPHN_sx_read_7948 }
+						set_country_flag = TFRKPHN_sx_sent_7940
+						set_country_flag = { flag = TFRKPHN_sx_pause days = 14 }
+						country_event = { id = tfrkphn.7940 }
+					}
+					else_if = {
+						limit = { NOT = { has_country_flag = TFRKPHN_sx_sent_7932 } date > 2027.5.31 date < 2028.1.1 has_country_flag = TFRKPHN_sx_read_7948 TFRKPHN_sx_strike_risk = yes }
+						set_country_flag = TFRKPHN_sx_sent_7932
+						set_country_flag = { flag = TFRKPHN_sx_pause days = 14 }
+						country_event = { id = tfrkphn.7932 }
+					}
+					else_if = {
+						limit = { NOT = { has_country_flag = TFRKPHN_sx_sent_7936 } date > 2027.6.30 has_country_flag = TFRKPHN_sx_read_7948 OR = { has_country_flag = TFRKPHN_sx_read_7932 date > 2027.12.31 } }
+						set_country_flag = TFRKPHN_sx_sent_7936
+						set_country_flag = { flag = TFRKPHN_sx_pause days = 14 }
+						country_event = { id = tfrkphn.7936 }
+					}
+					else_if = {
+						limit = { NOT = { has_country_flag = TFRKPHN_sx_sent_7941 } date > 2028.1.31 has_country_flag = TFRKPHN_sx_read_7936 }
+						set_country_flag = TFRKPHN_sx_sent_7941
+						set_country_flag = { flag = TFRKPHN_sx_pause days = 14 }
+						country_event = { id = tfrkphn.7941 }
+					}
+					else_if = {
+						limit = { NOT = { has_country_flag = TFRKPHN_sx_sent_7933 } has_completed_focus = TFRKPHN_sim_nf }
+						set_country_flag = TFRKPHN_sx_sent_7933
+						set_country_flag = { flag = TFRKPHN_sx_pause days = 14 }
+						country_event = { id = tfrkphn.7933 }
+					}
+					else_if = {
+						limit = { NOT = { has_country_flag = TFRKPHN_sx_sent_7934 } OR = { has_completed_focus = TFRKPHN_sim_09 has_completed_focus = TFRKPHN_sim_10 } }
+						set_country_flag = TFRKPHN_sx_sent_7934
+						set_country_flag = { flag = TFRKPHN_sx_pause days = 14 }
+						country_event = { id = tfrkphn.7934 }
+					}
+					else_if = {
+						limit = { NOT = { has_country_flag = TFRKPHN_sx_sent_7935 } has_country_flag = TFRKPHN_sim_fd_passed }
+						set_country_flag = TFRKPHN_sx_sent_7935
+						set_country_flag = { flag = TFRKPHN_sx_pause days = 14 }
+						country_event = { id = tfrkphn.7935 }
+					}
+					else_if = {
+						limit = { NOT = { has_country_flag = TFRKPHN_sx_sent_7937 } has_country_flag = TFRKPHN_sim_lb_7_done }
+						set_country_flag = TFRKPHN_sx_sent_7937
+						set_country_flag = { flag = TFRKPHN_sx_pause days = 14 }
+						country_event = { id = tfrkphn.7937 }
+					}
+					else_if = {
+						limit = { NOT = { has_country_flag = TFRKPHN_sx_sent_7939 } has_completed_focus = TFRKPHN_sim_t0 has_country_flag = TFRKPHN_sx_read_7935 has_country_flag = TFRKPHN_sx_read_7937 }
+						set_country_flag = TFRKPHN_sx_sent_7939
+						set_country_flag = { flag = TFRKPHN_sx_pause days = 14 }
+						country_event = { id = tfrkphn.7939 }
+					}
+				}
+			}
+		}
+	}
+	# 7650-7653에서 후임자가 취임한 뒤에도 한 번만 후일담을 재생한다.
+	on_daily_KOR = {
+		effect = {
+			# 후임자 결정까지의 60일 또는 150일 동안 일어나는 월간 지지도 하락은 반영하지 않는다.
+			if = {
+				limit = {
+					original_tag = KOR
+					has_country_flag = TFRKPHN_sim_ge28_done
+					NOT = { has_country_flag = TFRKPHN_sx_assessed }
+				}
+				set_country_flag = TFRKPHN_sx_assessed
+				if = { limit = { TFRKPHN_sx_reformed = yes } set_country_flag = TFRKPHN_sx_reforms_ok }
+			}
+			if = {
+				limit = {
+					original_tag = KOR
+					has_global_flag = TFRKPHN_sim_ended
+					NOT = { has_country_flag = TFRKPHN_sx_queued }
+					OR = {
+						has_country_flag = TFRKPHN_sim_end_7650
+						has_country_flag = TFRKPHN_sim_end_7651
+						has_country_flag = TFRKPHN_sim_end_7652
+						has_country_flag = TFRKPHN_sim_end_7653
+					}
+				}
+				set_country_flag = TFRKPHN_sx_queued
+				if = {
+					limit = { has_country_flag = TFRKPHN_sx_allowed }
+					country_event = { id = tfrkphn.7945 days = 1 }
+				}
+				else_if = {
+					limit = { has_country_flag = TFRKPHN_sx_reforms_ok has_country_flag = TFRKPHN_sx_refused }
+					country_event = { id = tfrkphn.7944 days = 1 }
+				}
+				else_if = {
+					limit = { has_country_flag = TFRKPHN_sx_reforms_ok NOT = { has_country_flag = TFRKPHN_sx_sent_7932 } }
+					country_event = { id = tfrkphn.7946 days = 1 }
+				}
+				else = { country_event = { id = tfrkphn.7938 days = 1 } }
+			}
+		}
+	}
+}

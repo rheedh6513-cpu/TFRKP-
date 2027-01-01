@@ -1,0 +1,17 @@
+# [안내] 탄핵 찬성 200석이면 무조건 탄핵: 매일 센다. tools/imp200.py 가 만든다.
+on_actions = {
+	on_daily_KOR = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = TFRKP_HN_hong_president
+					OR = { has_country_flag = TFRKPHN_imp_on has_country_flag = TFRKPHN_hc_begun }
+					NOT = { has_country_flag = TFRKPHN_hc_on }	# 초읽기 중에는 hc_daily 가 센다
+					NOT = { has_country_flag = TFRKPHN_imp_done }
+					NOT = { has_country_flag = TFRKPHN_imp_ready }
+				}
+				TFRKPHN_imp_refresh = yes
+			}
+		}
+	}
+}

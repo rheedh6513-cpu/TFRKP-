@@ -1,0 +1,66 @@
+# [안내] K-방산 사건. kdef_build.py가 만든다. 글이 길면 n과 n+100 두 사건으로 나뉜다(KP 엔딩 길이, 사용자 2026-11-18).
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.6789
+	title = tfrkphn.6789.t
+	desc = tfrkphn.6789.merged	# 뒷 장 tfrkphn.6889 를 합침
+	picture = GFX_TFRKPHN_kdef_6789
+	is_triggered_only = yes
+	option = { name = tfrkphn.6789.a }
+}
+country_event = {
+	id = tfrkphn.6889
+	title = tfrkphn.6789.t
+	desc = tfrkphn.6889.d
+	picture = GFX_TFRKPHN_kdef_6789
+	is_triggered_only = yes
+	option = { name = tfrkphn.6789.a }
+}
+country_event = {
+	id = tfrkphn.6790
+	title = tfrkphn.6790.t
+	desc = tfrkphn.6790.merged	# 뒷 장 tfrkphn.6890 를 합침
+	picture = GFX_TFRKPHN_kdef_6790
+	is_triggered_only = yes
+	option = { name = tfrkphn.6790.a }
+}
+country_event = {
+	id = tfrkphn.6890
+	title = tfrkphn.6790.t
+	desc = tfrkphn.6890.d
+	picture = GFX_TFRKPHN_kdef_6790
+	is_triggered_only = yes
+	option = { name = tfrkphn.6790.a }
+}
+country_event = {
+	id = tfrkphn.6791
+	title = tfrkphn.6791.t
+	desc = tfrkphn.6791.merged	# 뒷 장 tfrkphn.6891 를 합침
+	picture = GFX_TFRKPHN_kdef_6791
+	is_triggered_only = yes
+	option = { name = tfrkphn.6791.a }
+}
+country_event = {
+	id = tfrkphn.6891
+	title = tfrkphn.6791.t
+	desc = tfrkphn.6891.d
+	picture = GFX_TFRKPHN_kdef_6791
+	is_triggered_only = yes
+	option = { name = tfrkphn.6791.a }
+}
+country_event = {
+	id = tfrkphn.6792
+	title = tfrkphn.6792.t
+	desc = tfrkphn.6792.merged	# 뒷 장 tfrkphn.6892 를 합침
+	picture = GFX_TFRKPHN_kdef_6792
+	is_triggered_only = yes
+	option = { name = tfrkphn.6792.a }
+}
+country_event = {
+	id = tfrkphn.6892
+	title = tfrkphn.6792.t
+	desc = tfrkphn.6892.d
+	picture = GFX_TFRKPHN_kdef_6792
+	is_triggered_only = yes
+	option = { name = tfrkphn.6792.a }
+}

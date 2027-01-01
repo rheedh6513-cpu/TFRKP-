@@ -1,0 +1,11 @@
+# [안내] 3김 복선 발동. tools/sk_seed/build.py 가 만든다.
+on_actions = {
+	on_weekly_KOR = {
+		effect = {
+			if = { limit = { has_focus_tree = TFRKPHN_woo_tree NOT = { has_country_flag = TFRKPHN_woo_ended } has_completed_focus = TFRKPHN_woo_01 NOT = { has_country_flag = TFRKPHN_sk_s7917 } } set_country_flag = TFRKPHN_sk_s7917 country_event = { id = tfrkphn.7917 days = 10 } }
+			if = { limit = { has_focus_tree = TFRKPHN_woo_tree NOT = { has_country_flag = TFRKPHN_woo_ended } has_completed_focus = TFRKPHN_woo_14 NOT = { has_country_flag = TFRKPHN_sk_s7918 } } set_country_flag = TFRKPHN_sk_s7918 country_event = { id = tfrkphn.7918 days = 5 } }
+			if = { limit = { has_focus_tree = TFRKPHN_woo_tree NOT = { has_country_flag = TFRKPHN_woo_ended } has_completed_focus = TFRKPHN_woo_08 NOT = { has_country_flag = TFRKPHN_sk_s7919 } } set_country_flag = TFRKPHN_sk_s7919 country_event = { id = tfrkphn.7919 days = 5 } }
+			if = { limit = { has_focus_tree = TFRKPHN_woo_tree NOT = { has_country_flag = TFRKPHN_woo_ended } has_completed_focus = TFRKPHN_woo_19 NOT = { has_country_flag = TFRKPHN_sk_s7920 } } set_country_flag = TFRKPHN_sk_s7920 country_event = { id = tfrkphn.7920 days = 2 } }
+		}
+	}
+}

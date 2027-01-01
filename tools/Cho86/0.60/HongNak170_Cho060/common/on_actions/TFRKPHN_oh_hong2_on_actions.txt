@@ -1,0 +1,18 @@
+# [안내] 오세훈 정부: 2028년 총선 한 달 전 「부르면 간다」(tfrkphn.7905)
+on_actions = {
+	on_weekly_KOR = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = KOR
+					has_country_flag = TFRKPHN_successor_oh_se_hoon
+					date > 2028.3.8
+					date < 2028.4.6
+					NOT = { has_country_flag = TFRKPHN_oh_hong2_ge }
+				}
+				set_country_flag = TFRKPHN_oh_hong2_ge
+				country_event = { id = tfrkphn.7905 days = 1 }
+			}
+		}
+	}
+}

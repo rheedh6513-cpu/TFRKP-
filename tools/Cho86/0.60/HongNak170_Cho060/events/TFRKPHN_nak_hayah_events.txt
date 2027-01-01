@@ -1,0 +1,15 @@
+# [안내] 이낙연 루트 하야 (사용자 2026-12-02 0시 28분). 본문과 선택지는 사용자가 쓴 글.
+# 언제 뜨는지는 아직 정하지 않아 더미로 둔다. 시험: event tfrkphn.7374
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7374
+	title = tfrkphn.7374.t
+	desc = tfrkphn.7374.d
+	picture = GFX_TFRKPHN_ph_7374
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7374.a
+		set_country_flag = TFRKPHN_nak_resigned
+	}
+}

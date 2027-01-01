@@ -1,0 +1,54 @@
+# [안내] 이재명 이야기, 끝까지 몰락하는 결 (사용자 2026-12-08 "이재명 이야기도 넣자", 갈래 셋, "끝까지 몰락", "재판 중 상태까지").
+# 실제 기소(2023.3 대장동, 위례, 성남FC, 불구속, 혐의 부인)를 이 세계에도 있었던 일로 두고, 판결은 쓰지 않는다.
+# 7548 홍 출범 300일 뒤, 7549 우공 7132 60일 뒤, 7550 삼김 7547 사흘 뒤, 7551 승전 g1 닷새 뒤(591 앞).
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7548
+	title = tfrkphn.7548.t
+	desc = tfrkphn.7548.d
+	picture = GFX_TFRKPHN_imp_doc
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { has_character = KOR_lee_jae_myung_char NOT = { has_country_flag = TFRKPHN_imp_done } }
+	option = {
+		name = tfrkphn.7548.a
+		add_political_power = 15
+	}
+}
+country_event = {
+	id = tfrkphn.7549
+	title = tfrkphn.7549.t
+	desc = tfrkphn.7549.d
+	picture = GFX_TFRKPHN_opp_ljm
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7549.a
+		add_stability = 0.01
+	}
+}
+country_event = {
+	id = tfrkphn.7550
+	title = tfrkphn.7550.t
+	desc = tfrkphn.7550.d
+	picture = GFX_TFRKPHN_opp_ljm
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7550.a
+		add_political_power = 10
+	}
+}
+country_event = {
+	id = tfrkphn.7551
+	title = tfrkphn.7551.t
+	desc = tfrkphn.7551.d
+	picture = GFX_TFRKPHN_opp_ljm
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { has_character = KOR_lee_jae_myung_char NOT = { has_country_flag = TFRKPHN_imp_done } }
+	option = {
+		name = tfrkphn.7551.a
+		add_stability = 0.01
+	}
+}

@@ -1,0 +1,475 @@
+# [안내] 위원회(ROK)가 한국 연구 그림을 그대로 쓴다. tools/rok_kor_look/build.py 가 만든다.
+spriteTypes = {
+	SpriteType = {
+		name = "GFX_ROK_infantry_weapons1_medium"
+		texturefile = "gfx/interface/technologies/infantry/KOR_infantry1.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_infantry_weapons2_medium"
+		texturefile = "gfx/interface/technologies/infantry/KOR_infantry2.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_infantry_weapons3_medium"
+		texturefile = "gfx/interface/technologies/infantry/KOR_infantry3.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_infantry_weapons4_medium"
+		texturefile = "gfx/interface/technologies/infantry/KOR_infantry4.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_infantry_weapons5_medium"
+		texturefile = "gfx/interface/technologies/infantry/KOR_infantry5.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_infantry_weapons6_medium"
+		texturefile = "gfx/interface/technologies/infantry/KOR_infantry6.dds"
+	}
+	SpriteType = { 
+		name = "GFX_ROK_amphibious_mechanized_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_amphibious_mechanized1.png"
+	}
+	SpriteType = {
+		name = "GFX_ROK_amphibious_mechanized_equipment_2_medium" 
+		texturefile = "gfx/interface/technologies/armor/KOR_amphibious_mechanized2.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_amphibious_tank1_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_amphibious_tank1.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_amphibious_tank2_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_amphibious_mechanized2.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_amphibious_tank3_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_light_tank2.png"
+	}
+	SpriteType = {
+		name = "GFX_ROK_light_tank1_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_light_tank1.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_light_tank2_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_light_tank2.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_light_tank3_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_light_tank3.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_light_tank4_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_mechanized5.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_light_tank5_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_mechanized5.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_main_battle_tank1_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_modern_armor0.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_main_battle_tank2_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_modern_armor1.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_main_battle_tank3_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_modern_armor11.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_main_battle_tank4_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_modern_armor2.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_main_battle_tank5_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_modern_armor3.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_main_battle_tank6_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_modern_armor4.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_main_battle_tank7_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_modern_armor3.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_main_battle_tank8_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_modern_armor3.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_gwtank_chassis_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_light_tank1.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_basic_light_tank_chassis_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_light_tank2.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_improved_light_tank_chassis_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_light_tank3.png"
+	}
+	SpriteType = {
+		name = "GFX_ROK_advanced_light_tank_chassis_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_light_tank3.png"
+	}
+	SpriteType = {
+		name = "GFX_ROK_basic_medium_tank_chassis_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_modern_armor1.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_improved_medium_tank_chassis_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_modern_armor2.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_advanced_medium_tank_chassis_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_modern_armor3.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_main_battle_tank_chassis_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_modern_armor4.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_mechanised_infantry1_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_mechanized1.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_mechanised_infantry2_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_mechanized2.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_mechanised_infantry3_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_mechanized3.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_mechanised_infantry4_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_mechanized4.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_mechanised_infantry5_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_mechanized5.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_light_mechanized_infantry1_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_light_mechanized1.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_light_mechanized_infantry2_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_light_mechanized2.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_light_mechanized_infantry3_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_light_mechanized3.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_light_mechanized_infantry4_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_light_mechanized4.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_light_mechanized_infantry5_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_light_mechanized5.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_light_mechanized_infantry6_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_light_mechanized6.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_modern_tank_artillery_equipment1_medium"
+		texturefile = "gfx/interface/technologies/armor/K9"
+	}
+	SpriteType = {
+		name = "GFX_ROK_modern_tank_artillery_equipment2_medium"
+		texturefile = "gfx/interface/technologies/armor/K9A"
+	}
+	SpriteType = {
+		name = "GFX_ROK_gw_artillery_medium"
+		texturefile = "gfx/interface/technologies/artillery/KOR_artillery_system1.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_artillery1_medium"
+		texturefile = "gfx/interface/technologies/artillery/KOR_artillery_system2.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_artillery3_medium"
+		texturefile = "gfx/interface/technologies/artillery/KOR_artillery_system3.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_artillery5_medium"
+		texturefile = "gfx/interface/technologies/artillery/KOR_artillery_system4.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_sp_artillery1_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_sp_artillery1.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_sp_artillery2_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_sp_artillery2.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_sp_artillery3_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_sp_artillery3.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_self_propelled_aa1_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_spaa_artillery1.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_self_propelled_aa2_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_spaa_artillery2.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_tank_destroyer1_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_tank_destroyer1.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_tank_destroyer2_medium"
+		texturefile = "gfx/interface/technologies/armor/KOR_tank_destroyer2.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_rocket_artillery_medium"
+		texturefile = "gfx/interface/technologies/artillery/KOR_rocket_system1.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_rocket_artillery4_medium"
+		texturefile = "gfx/interface/technologies/artillery/KOR_rocket_system2.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_CAS1_medium"
+		texturefile = "gfx/interface/technologies/aircraft/KOR_CAS1.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_CAS2_medium"
+		texturefile = "gfx/interface/technologies/aircraft/KOR_CAS2.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_CAS3_medium"
+		texturefile = "gfx/interface/technologies/aircraft/KOR_CAS3.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_fighter1_medium"
+		texturefile = "gfx/interface/technologies/aircraft/KOR_fighter1.png"
+	}
+	SpriteType = {
+		name = "GFX_ROK_fighter2_medium"
+		texturefile = "gfx/interface/technologies/aircraft/KOR_fighter2.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_fighter3_medium"
+		texturefile = "gfx/interface/technologies/aircraft/KOR_fighter3.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_fighter4_medium"
+		texturefile = "gfx/interface/technologies/aircraft/KOR_fighter4.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_iw_small_airframe_medium"
+		texturefile = "gfx/interface/technologies/aircraft/KOR_fighter1.png"
+	}
+	SpriteType = {
+		name = "GFX_ROK_basic_small_airframe_medium"
+		texturefile = "gfx/interface/technologies/aircraft/KOR_fighter2.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_improved_small_airframe_medium"
+		texturefile = "gfx/interface/technologies/aircraft/KOR_CAS3.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_advanced_small_airframe_medium"
+		texturefile = "gfx/interface/technologies/aircraft/KOR_fighter3.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_modern_small_airframe_medium"
+		texturefile = "gfx/interface/technologies/aircraft/KOR_fighter4.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_attack_helicopter_1_medium"
+		texturefile = "gfx/interface/technologies/aircraft/KOR_attack_helicopter_1.png"
+	}
+	SpriteType = {
+		name = "GFX_ROK_attack_helicopter_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/aircraft/KOR_attack_helicopter_1.png"
+	}
+	SpriteType = {
+		name = "GFX_ROK_attack_helicopter_2_medium"
+		texturefile = "gfx/interface/technologies/aircraft/KOR_attack_helicopter_2.png"
+	}
+	SpriteType = {
+		name = "GFX_ROK_attack_helicopter_equipment_2_medium"
+		texturefile = "gfx/interface/technologies/aircraft/KOR_attack_helicopter_2.png"
+	}
+	SpriteType = {
+		name = "GFX_ROK_modern_small_airframe_medium"
+		texturefile = "gfx/interface/technologies/aircraft/KOR_fighter4.dds"
+	}
+	SpriteType = {
+		name = "GFX_ROK_advanced_ship_hull_light_medium"
+		texturefile = "gfx/interface/technologies/ships/KOR_ff4.png"
+	}
+	SpriteType = {
+		name = "GFX_ROK_improved_ship_hull_light_medium"
+		texturefile = "gfx/interface/technologies/ships/KOR_ff4.png"
+	}
+	SpriteType = {
+		name = "GFX_ROK_basic_ship_hull_light_medium"
+		texturefile = "gfx/interface/technologies/ships/KOR_ff3.png"
+	}
+	SpriteType = {	
+		name = "GFX_ROK_early_ship_hull_light_medium"
+		texturefile = "gfx/interface/technologies/ships/KOR_ff2.png"
+	}
+	SpriteType = {	
+		name = "GFX_ROK_early_ship_PKMR_medium"
+		texturefile = "gfx/interface/technologies/ships/KOR_ff21.png"
+	}
+	SpriteType = {	
+		name = "GFX_ROK_early_ship_PCC0_medium"
+		texturefile = "gfx/interface/technologies/ships/KOR_pcc0.png"
+	}
+	SpriteType = {	
+		name = "GFX_ROK_early_ship_PCC_medium"
+		texturefile = "gfx/interface/technologies/ships/KOR_ff11.png"
+	}
+	SpriteType = {	
+		name = "GFX_ROK_early_ship_PCC2_medium"
+		texturefile = "gfx/interface/technologies/ships/KOR_ff12.png"
+	}
+	SpriteType = {
+		name = "GFX_ROK_advanced_ship_hull_cruiser_medium"
+		texturefile = "gfx/interface/technologies/ships/KOR_dd5.png"
+	}
+	SpriteType = {
+		name = "GFX_ROK_improved_ship_hull_cruiser_medium"
+		texturefile = "gfx/interface/technologies/ships/KOR_dd4.png"
+	}
+	SpriteType = {
+		name = "GFX_ROK_basic_ship_hull_cruiser_medium"
+		texturefile = "gfx/interface/technologies/ships/KOR_dd3.png"
+	}
+	SpriteType = {	
+		name = "GFX_ROK_early_ship_hull_cruiser_medium"
+		texturefile = "gfx/interface/technologies/ships/KOR_dd2.png"
+	}
+	SpriteType = {	
+		name = "GFX_ROK_early_ship_DD0_medium"
+		texturefile = "gfx/interface/technologies/ships/KOR_dd1.png"
+	}
+	SpriteType = {
+		name = "GFX_ROK_advanced_ship_hull_heavy_medium"
+		texturefile = "gfx/interface/technologies/ships/KOR_dd5.png"
+	}
+	SpriteType = {
+		name = "GFX_ROK_improved_ship_hull_heavy_medium"
+		texturefile = "gfx/interface/technologies/ships/KOR_dd4.png"
+	}
+	SpriteType = {
+		name = "GFX_ROK_basic_ship_hull_heavy_medium"
+		texturefile = "gfx/interface/technologies/ships/KOR_dd3.png"
+	}
+	SpriteType = {	
+		name = "GFX_ROK_early_ship_hull_heavy_medium"
+		texturefile = "gfx/interface/technologies/ships/battleship1.png"
+	}
+	SpriteType = {
+		name = "GFX_ROK_advanced_ship_hull_carrier_medium"
+		texturefile = "gfx/interface/technologies/ships/KOR_cv4.png"
+	}
+	SpriteType = {
+		name = "GFX_ROK_improved_ship_hull_carrier_medium"
+		texturefile = "gfx/interface/technologies/ships/KOR_cv3.png"
+	}
+	SpriteType = {
+		name = "GFX_ROK_basic_ship_hull_carrier_medium"
+		texturefile = "gfx/interface/technologies/ships/KOR_cv2.png"
+	}
+	SpriteType = {	
+		name = "GFX_ROK_early_ship_hull_carrier_medium"
+		texturefile = "gfx/interface/technologies/ships/KOR_cv1.png"
+	}
+	SpriteType = {	
+		name = "GFX_ROK_ship_hull_carrier_conversion_ca_medium"
+		texturefile = "gfx/interface/technologies/ships/KOR_cvl.png"
+	}
+	SpriteType = {	
+		name = "GFX_ROK_ship_hull_carrier_conversion_ca2_medium"
+		texturefile = "gfx/interface/technologies/ships/KOR_cvl.png"
+	}
+	SpriteType = {	
+		name = "GFX_ROK_helicopter_carrier_1_medium" 
+		texturefile = "gfx/interface/technologies/ships/KOR_cvl.png"
+	}
+	SpriteType = {	
+		name = "GFX_ROK_helicopter_carrier_2_medium"
+		texturefile = "gfx/interface/technologies/ships/KOR_cvl.png"
+	}
+	SpriteType = {
+		name = "GFX_ROK_advanced_ship_hull_submarine_medium"
+		texturefile = "gfx/interface/technologies/ships/submarine4.png"
+	}
+	SpriteType = {
+		name = "GFX_ROK_improved_ship_hull_submarine_medium"
+		texturefile = "gfx/interface/technologies/ships/submarine3.png"
+	}
+	SpriteType = {
+		name = "GFX_ROK_basic_ship_hull_submarine_medium"
+		texturefile = "gfx/interface/technologies/ships/KOR_ss3.png"
+	}
+	SpriteType = {	
+		name = "GFX_ROK_early_ship_hull_submarine_medium"
+		texturefile = "gfx/interface/technologies/ships/KOR_ss1.png"
+	}
+	SpriteType = {	
+		name = "GFX_ROK_naval_bomber_1_medium"
+		texturefile = "gfx/interface/technologies/aircraft/KOR_naval_bomber_1.png"
+	}
+	SpriteType = {	
+		name = "GFX_ROK_naval_bomber_2_medium"
+		texturefile = "gfx/interface/technologies/aircraft/KOR_naval_bomber_2.png"
+	}
+	SpriteType = {	
+		name = "GFX_ROK_naval_bomber_3_medium"
+		texturefile = "gfx/interface/technologies/aircraft/KOR_naval_bomber_3.png"
+	}
+	SpriteType = {	
+		name = "GFX_ROK_naval_bomber_4_medium"
+		texturefile = "gfx/interface/technologies/aircraft/KOR_naval_bomber_4.png"
+	}
+	SpriteType = {
+		name = "GFX_ROK_basic_train_medium"
+		texturefile = "gfx/interface/technologies/infantry/KOR_train_equipment_1.png"
+	}
+	SpriteType = {
+		name = "GFX_ROK_wartime_train_medium"
+		texturefile = "gfx/interface/technologies/infantry/KOR_train_equipment_2.png"
+	}
+	SpriteType = {	
+		name = "GFX_ROK_train_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/infantry/KOR_train_equipment_1.png"
+	}
+	SpriteType = {	
+		name = "GFX_ROK_train_equipment_2_medium"
+		texturefile = "gfx/interface/technologies/infantry/KOR_train_equipment_2.png"
+	}
+	SpriteType = {	
+		name = "GFX_ROK_anti_tank_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/infantry/KOR_anti_tank_equipment_1.png"
+	}
+	SpriteType = {	
+		name = "GFX_ROK_anti_tank_equipment_2_medium"
+		texturefile = "gfx/interface/technologies/infantry/KOR_anti_tank_equipment_2.png"
+	}
+	SpriteType = {	
+		name = "GFX_ROK_anti_air_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/infantry/KOR_anti_air_equipment_1.png"
+	}
+	SpriteType = {	
+		name = "GFX_ROK_anti_air_equipment_2_medium"
+		texturefile = "gfx/interface/technologies/infantry/KOR_anti_air_equipment_2.png"
+	}
+	SpriteType = {	
+		name = "GFX_ROK_amphibious_mechanized_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/infantry/KOR_amphibious_mechanized_equipment_1.png"
+	}
+	SpriteType = {	
+		name = "GFX_ROK_amphibious_mechanized_equipment_2_medium"
+		texturefile = "gfx/interface/technologies/infantry/KOR_amphibious_mechanized_equipment_2.png"
+	}
+}

@@ -1,0 +1,20 @@
+# [안내] 홍준표 승전 줄기의 야당. tools/hong_opp/build.py 가 만든다.
+on_actions = {
+	on_weekly_KOR = {
+		effect = {
+			if = { limit = { has_country_flag = TFRKP_HN_hong_president OR = { has_country_flag = KOR_lee_taiwan_war_victory has_country_flag = KOR_lee_taiwan_war_victory_supported } NOT = { has_country_flag = TFRKPHN_dp_7671 } }
+				set_country_flag = TFRKPHN_dp_7671
+				country_event = { id = tfrkphn.7671 days = 45 }
+				country_event = { id = tfrkphn.7672 days = 195 }
+			}
+			if = { limit = { has_country_flag = TFRKP_HN_hong_president OR = { has_country_flag = KOR_lee_taiwan_war_victory has_country_flag = KOR_lee_taiwan_war_victory_supported } date > 2026.2.28 date < 2026.5.1 NOT = { has_country_flag = TFRKPHN_l6_done } NOT = { has_country_flag = TFRKPHN_dp_7673 } }
+				set_country_flag = TFRKPHN_dp_7673
+				country_event = { id = tfrkphn.7673 }
+			}
+			if = { limit = { OR = { has_country_flag = TFRKPHN_successor_lee_in_je has_country_flag = TFRKPHN_successor_oh_se_hoon } OR = { has_country_flag = KOR_lee_taiwan_war_victory has_country_flag = KOR_lee_taiwan_war_victory_supported } date > 2028.1.31 date < 2028.4.10 NOT = { has_country_flag = TFRKPHN_dp_7674 } }
+				set_country_flag = TFRKPHN_dp_7674
+				country_event = { id = tfrkphn.7674 }
+			}
+		}
+	}
+}

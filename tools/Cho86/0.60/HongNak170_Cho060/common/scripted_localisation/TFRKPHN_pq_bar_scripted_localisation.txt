@@ -1,0 +1,25 @@
+# [안내] 청와대와 총리공관 관계 막대: 지금 관계에 맞는 그림. tools/tnoh/pq_bar.py 가 만든다.
+defined_text = {
+	name = TFRKPHN_pq_bar
+	text = { trigger = { check_variable = { TFRKPHN_pq_rel > 97.5 } } localization_key = TFRKPHN_pq_bar_100 }
+	text = { trigger = { check_variable = { TFRKPHN_pq_rel > 92.5 } } localization_key = TFRKPHN_pq_bar_95 }
+	text = { trigger = { check_variable = { TFRKPHN_pq_rel > 87.5 } } localization_key = TFRKPHN_pq_bar_90 }
+	text = { trigger = { check_variable = { TFRKPHN_pq_rel > 82.5 } } localization_key = TFRKPHN_pq_bar_85 }
+	text = { trigger = { check_variable = { TFRKPHN_pq_rel > 77.5 } } localization_key = TFRKPHN_pq_bar_80 }
+	text = { trigger = { check_variable = { TFRKPHN_pq_rel > 72.5 } } localization_key = TFRKPHN_pq_bar_75 }
+	text = { trigger = { check_variable = { TFRKPHN_pq_rel > 67.5 } } localization_key = TFRKPHN_pq_bar_70 }
+	text = { trigger = { check_variable = { TFRKPHN_pq_rel > 62.5 } } localization_key = TFRKPHN_pq_bar_65 }
+	text = { trigger = { check_variable = { TFRKPHN_pq_rel > 57.5 } } localization_key = TFRKPHN_pq_bar_60 }
+	text = { trigger = { check_variable = { TFRKPHN_pq_rel > 52.5 } } localization_key = TFRKPHN_pq_bar_55 }
+	text = { trigger = { check_variable = { TFRKPHN_pq_rel > 47.5 } } localization_key = TFRKPHN_pq_bar_50 }
+	text = { trigger = { check_variable = { TFRKPHN_pq_rel > 42.5 } } localization_key = TFRKPHN_pq_bar_45 }
+	text = { trigger = { check_variable = { TFRKPHN_pq_rel > 37.5 } } localization_key = TFRKPHN_pq_bar_40 }
+	text = { trigger = { check_variable = { TFRKPHN_pq_rel > 32.5 } } localization_key = TFRKPHN_pq_bar_35 }
+	text = { trigger = { check_variable = { TFRKPHN_pq_rel > 27.5 } } localization_key = TFRKPHN_pq_bar_30 }
+	text = { trigger = { check_variable = { TFRKPHN_pq_rel > 22.5 } } localization_key = TFRKPHN_pq_bar_25 }
+	text = { trigger = { check_variable = { TFRKPHN_pq_rel > 17.5 } } localization_key = TFRKPHN_pq_bar_20 }
+	text = { trigger = { check_variable = { TFRKPHN_pq_rel > 12.5 } } localization_key = TFRKPHN_pq_bar_15 }
+	text = { trigger = { check_variable = { TFRKPHN_pq_rel > 7.5 } } localization_key = TFRKPHN_pq_bar_10 }
+	text = { trigger = { check_variable = { TFRKPHN_pq_rel > 2.5 } } localization_key = TFRKPHN_pq_bar_5 }
+	text = { localization_key = TFRKPHN_pq_bar_0 }
+}

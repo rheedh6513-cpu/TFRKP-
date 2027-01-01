@@ -1,0 +1,232 @@
+# [안내] 이낙연 중점 트리 (작업 중).
+# [안내] 수정 방법: 모드 폴더의 TUTORIAL_KO.md 7~9장 참고. 새 이름에는 TFRKPHN_ 접두어를 붙이세요.
+focus_tree = {
+	id = TFRKPHN_nak_tree
+
+	country = {
+		factor = 0
+	}
+	default = no
+
+	continuous_focus_position = { x = 50 y = 1170 }
+
+	focus = {
+		id = TFRKPHN_nak_b01_01
+		icon = GFX_focus_TFRKPHN_nak_b01_01
+		x = 4
+		y = 0
+		cost = 3.43	# 24일 (사용자 2026-12-05 20시 58분 "방중 빼고 전부 24일로")
+		ai_will_do = { factor = 1 }
+		completion_reward = {	# 내 삶을 지켜주는 나라 (nak_build.py)
+			add_stability = 0.075
+			add_political_power = 80
+			custom_effect_tooltip = TFRKPHN_nak_ms_open_tt
+			hidden_effect = {
+				set_country_flag = TFRKPHN_nak_ms_open
+				set_variable = { TFRKPHN_nak_ms = 50 }
+				set_variable = { TFRKPHN_nak_gov = 50 }
+				TFRKPHN_nak_ms_refresh = yes
+			}
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_nak_b01_02
+		icon = GFX_goal_generic_political_pressure
+		x = 2
+		y = 1
+		cost = 3.43	# 24일 (사용자 2026-12-05 20시 58분 "방중 빼고 전부 24일로")
+		prerequisite = { focus = TFRKPHN_nak_b01_01 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			# 중소기업 지원 (nak_tree2.py)
+			add_political_power = 25
+			hidden_effect = { country_event = { id = tfrkphn.7312 days = 1 } }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_nak_b01_03
+		icon = GFX_goal_generic_political_pressure
+		x = 6
+		y = 1
+		cost = 3.43	# 24일 (사용자 2026-12-05 20시 58분 "방중 빼고 전부 24일로")
+		prerequisite = { focus = TFRKPHN_nak_b01_01 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			# 당 통합 (nak_tree2.py)
+			TFRKPHN_ms_nak_united_party = yes
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_nak_b01_04
+		icon = GFX_goal_generic_political_pressure
+		x = 1
+		y = 2
+		cost = 3.43	# 24일 (사용자 2026-12-05 20시 58분 "방중 빼고 전부 24일로")
+		prerequisite = { focus = TFRKPHN_nak_b01_02 focus = TFRKPHN_nak_b01_03 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			# 정부조직 계승: 행정가 이낙연, 정치력 위주 (사용자 2026-12-05 21시 22분)
+			add_political_power = 100
+			TFRKPHN_ms_nak_admin = yes	# 기한 없음 (사용자 21시 23분)
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_nak_b01_05
+		icon = GFX_goal_generic_political_pressure
+		x = 4
+		y = 2
+		cost = 3.43	# 24일 (사용자 2026-12-05 20시 58분 "방중 빼고 전부 24일로")
+		prerequisite = { focus = TFRKPHN_nak_b01_02 focus = TFRKPHN_nak_b01_03 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			# 학자들의 도피처: 무너진 미국에서 건너온 학자와 기술자를 받아들인다 (사용자 2026-12-05 21시 17분)
+			add_timed_idea = { idea = TFRKPHN_nak_scholars days = 365 }	# 365일만 (사용자 21시 19분)
+			add_manpower = 5000
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_nak_b01_06
+		icon = GFX_goal_generic_political_pressure
+		x = 7
+		y = 2
+		cost = 3.43	# 24일 (사용자 2026-12-05 20시 58분 "방중 빼고 전부 24일로")
+		prerequisite = { focus = TFRKPHN_nak_b01_02 focus = TFRKPHN_nak_b01_03 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			# 개혁구성하기: 결정 탭 국민생활기준 2030 (tools/nak_rf)
+			custom_effect_tooltip = TFRKPHN_nak_rf_open_tt
+			hidden_effect = { set_country_flag = TFRKPHN_nak_rf_open set_variable = { TFRKPHN_nak_rf = 0 } set_variable = { TFRKPHN_nak_rf_n = 0 } set_variable = { TFRKPHN_nak_rf_f = 1 } }
+			country_event = { id = tfrkphn.7513 days = 1 }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_nak_b01_07
+		icon = GFX_goal_generic_political_pressure
+		x = 1
+		y = 3
+		cost = 3.43	# 24일 (사용자 2026-12-05 20시 58분 "방중 빼고 전부 24일로")
+		prerequisite = { focus = TFRKPHN_nak_b01_04 focus = TFRKPHN_nak_b01_05 focus = TFRKPHN_nak_b01_06 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			# 지난 정부의 과오반성: 문재인 정부 시기 실책을 이낙연이 사과 (사용자 2026-12-05 21시 38분). 친문 쪽 반발로 정치력이 조금 든다
+			add_political_power = -30
+			add_stability = 0.03
+			custom_effect_tooltip = TFRKPHN_nak_gov_add10_tt
+			custom_effect_tooltip = TFRKPHN_nak_ms_add5_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 10 } add_to_variable = { TFRKPHN_nak_ms = 5 } TFRKPHN_nak_ms_refresh = yes }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_nak_b01_08
+		icon = GFX_goal_generic_political_pressure
+		x = 7
+		y = 3
+		cost = 3.43	# 24일 (사용자 2026-12-05 20시 58분 "방중 빼고 전부 24일로")
+		prerequisite = { focus = TFRKPHN_nak_b01_04 focus = TFRKPHN_nak_b01_05 focus = TFRKPHN_nak_b01_06 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			# 용길들이기: 중국과 일본을 중재해 보지만 실패 (사용자 2026-12-05 21시 39분)
+			add_war_support = 0.05
+			add_stability = -0.02
+			custom_effect_tooltip = TFRKPHN_nak_gov_sub5_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = -5 } TFRKPHN_nak_ms_refresh = yes }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_nak_b01_11
+		icon = GFX_goal_generic_political_pressure	# 중점 그림은 일단 임시 (사용자 22시 7분). 사진 그림은 GFX_focus_TFRKPHN_nak_b01_11 로 만들어 둠
+		x = 2
+		y = 4
+		cost = 3.43	# 24일
+		prerequisite = { focus = TFRKPHN_nak_b01_07 }
+		prerequisite = { focus = TFRKPHN_nak_b01_08 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			# 신복지: 단순 효과 대신 국민정신 (사용자 2026-12-05 21시 33분 "국민정신으로 이낙연 관련 초기 복지로"). 국민생활기준 2030을 다 마치면 적정기준으로 바뀐다
+			custom_effect_tooltip = TFRKPHN_nak_wf_tt	# 국민생활기준 2030을 찍을수록 커지는 동적 국민정신 (사용자 21시 36분)
+			hidden_effect = { add_dynamic_modifier = { modifier = TFRKPHN_nak_welfare_dyn } TFRKPHN_nak_wf_refresh = yes }
+			country_event = { id = tfrkphn.7514 days = 1 }
+		}
+	}
+	focus = {
+		id = TFRKPHN_nak_b01_12
+		icon = GFX_goal_generic_political_pressure
+		x = 4
+		y = 4
+		cost = 3.43	# 24일
+		prerequisite = { focus = TFRKPHN_nak_b01_07 }
+		prerequisite = { focus = TFRKPHN_nak_b01_08 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			# 경제살리기 워룸: 미국 내전과 석유 위기로 닥친 경제 위기를 중국, 일본과 협력해 넘는다 (사용자 2026-12-05 21시 45분)
+			if = { limit = { country_exists = PRC } add_opinion_modifier = { target = PRC modifier = TFRKPHN_nak_warroom_trade } PRC = { add_opinion_modifier = { target = KOR modifier = TFRKPHN_nak_warroom_trade } } }
+			if = { limit = { country_exists = JAP } add_opinion_modifier = { target = JAP modifier = TFRKPHN_nak_warroom_trade } JAP = { add_opinion_modifier = { target = KOR modifier = TFRKPHN_nak_warroom_trade } } }
+			add_timed_idea = { idea = TFRKPHN_nak_warroom days = 365 }
+			random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			custom_effect_tooltip = TFRKPHN_nak_gov_add10_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 10 } TFRKPHN_nak_ms_refresh = yes }
+		}
+	}
+	focus = {
+		id = TFRKPHN_nak_b01_13
+		icon = GFX_goal_generic_political_pressure
+		x = 6
+		y = 4
+		cost = 3.43	# 24일
+		prerequisite = { focus = TFRKPHN_nak_b01_07 }
+		prerequisite = { focus = TFRKPHN_nak_b01_08 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			# 연성강국 신외교 (2021년 공약, 사용자 2026-12-05 20시 49분~50분)
+			add_political_power = 50
+			custom_effect_tooltip = TFRKPHN_nak_gov_add5_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_nak_gov = 5 } TFRKPHN_nak_ms_refresh = yes }
+		}
+	}
+	focus = {
+		id = TFRKPHN_nak_b01_09
+		icon = GFX_goal_generic_political_pressure
+		x = 4
+		y = 5
+		cost = 3.43	# 24일 (사용자 2026-12-05 20시 58분 "방중 빼고 전부 24일로")
+		prerequisite = { focus = TFRKPHN_nak_b01_11 }
+		prerequisite = { focus = TFRKPHN_nak_b01_12 }
+		prerequisite = { focus = TFRKPHN_nak_b01_13 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			# 방일 (nak_tree2.py)
+			add_political_power = 25
+			# 일본과 관계 개선만. PDTO 가입은 하지 않는다 (사용자 2026-12-05 20시 56분 "방일은 일본과 관계개선으로만")
+			if = { limit = { country_exists = JAP }
+				add_opinion_modifier = { target = JAP modifier = TFRKPHN_nak_visit_jp }
+				JAP = { add_opinion_modifier = { target = KOR modifier = TFRKPHN_nak_visit_jp } }
+				add_opinion_modifier = { target = JAP modifier = TFRKPHN_nak_visit_jp_trade }
+				JAP = { add_opinion_modifier = { target = KOR modifier = TFRKPHN_nak_visit_jp_trade } }
+			}
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_nak_b01_10
+		icon = GFX_goal_generic_political_pressure
+		x = 4
+		y = 6
+		cost = 100	# 가짜 칸: 찍는 도중 대아대전이 터진다 (사용자 2026-12-05 20시 52분 "방중은 100짜리로")
+		prerequisite = { focus = TFRKPHN_nak_b01_09 }
+		available = { NOT = { has_global_flag = PRC_ongoing_taiwan_war } NOT = { has_global_flag = PRC_taiwan_war_won } NOT = { has_global_flag = PRC_taiwan_war_lost } }	# 방일 귀국길에 양안전이 일어나 방중은 막힌다
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			# 방중 (nak_tree2.py). 끝까지 찍으면 숨은 사건 막걸리 빚는 법 (tools/nak_gaw/makgeolli.py)
+			add_political_power = 25
+			hidden_effect = { country_event = { id = tfrkphn.7516 days = 1 } }
+		}
+	}
+}

@@ -1,0 +1,11 @@
+# [안내] tools/p417/build.py 가 만든다. korea.417 루트별 글 미리 보기 (아무 효과 없음).
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7820
+	title = korea.417.t
+	desc = korea.417.desc
+	picture = GFX_report_event_ending
+	is_triggered_only = yes
+	immediate = { hidden_effect = { TFRKPHN_p417_pick = yes } }
+	option = { name = korea.417.a }
+}

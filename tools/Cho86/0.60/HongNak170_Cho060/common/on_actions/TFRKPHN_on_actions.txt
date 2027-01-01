@@ -1,0 +1,726 @@
+# [안내] 날짜와 상황에 맞춰 이벤트를 띄우는 곳 (매일 검사, 내전 발생 등).
+# [안내] 수정 방법: 모드 폴더의 TUTORIAL_KO.md 7~9장 참고. 새 이름에는 TFRKPHN_ 접두어를 붙이세요.
+# TFRKP Hong Nak: 전당대회 이벤트를 실제 날짜에 정확히 띄우기
+on_actions = {
+	# 김정은 사망 뒤 다른 스크립트(괴뢰화, 정부 형태 복원 등)가 김정은을 다시 지도자로 세우면 바로 되돌린다
+	on_daily_PRK = {
+		effect = {
+			# 군사위원회(CPK)가 있는 동안 최룡해는 평양 쪽에 있을 수 없다
+			if = {
+				limit = {
+					country_exists = CPK
+					has_character = PRK_cho_ryong_hae
+				}
+				hidden_effect = { retire_character = PRK_cho_ryong_hae }
+			}
+			if = {
+				limit = {
+					has_country_flag = PRK_Kim_Is_Dead
+					OR = {
+						has_country_leader = { character = PRK_kim_jongun ruling_only = yes }
+						has_character = PRK_kim_jongun
+					}
+				}
+				hidden_effect = {
+					retire_character = PRK_kim_jongun
+					if = {
+						limit = { has_character = PRK_kim_yojong_char }
+						PRK_kim_yojong_char = { promote_character = jucheism }
+					}
+				}
+			}
+		}
+	}
+	on_daily_KOR = {
+		effect = {
+			if = { limit = { tag = KOR } TFRKPHN_gen_dedupe = yes }	# 장군 중복 정리 (사용자 2026-12-07, effect 안으로 옮김 2026-12-15)
+			if = { limit = { has_country_flag = TFRKPHN_fb_on is_ai = no } set_temp_variable = { fb_flap = 0 } TFRKPHN_fb_step = yes }	# 옥새런 놀이 (fb_build.py)
+			if = { limit = { has_global_flag = TFRKPHN_kj_nuke_open } TFRKPHN_kj_daily = yes }
+			# 대통령 임기: 대선일이 되면 4년 중임(현직 재출마 가능) 또는 단임(현직 출마 불가) 대선을 치른다
+			if = {
+				limit = { has_country_flag = TFRKPHN_pres_cycle }
+				subtract_from_variable = { TFRKPHN_term_days = 1 }
+				if = {
+					limit = { check_variable = { TFRKPHN_term_days < 1 } }
+					set_variable = { TFRKPHN_term_days = 9999 }	# 대선 이벤트가 끝날 때까지 다시 세지 않는다
+					# 무조건 보수 정권: 현직 재선 -> 아니면 이인제 -> 아니면 오세훈. 둘 다 임기를 다 채웠으면 대선 주기를 끝낸다
+					if = { limit = { TFRKPHN_incumbent_can_run = yes } country_event = { id = tfrkphn.241 } }
+					else_if = { limit = { TFRKPHN_lee_can_take = yes } country_event = { id = tfrkphn.245 } }
+					else_if = { limit = { TFRKPHN_oh_can_take = yes } country_event = { id = tfrkphn.246 } }
+					else = { clr_country_flag = TFRKPHN_pres_cycle }
+				}
+			}
+			# 양안전쟁이 끝나면 여론조사 공표 금지를 풀고 지지도 하락을 다시 시작한다
+			if = {
+				limit = {
+					has_country_flag = TFRKPHN_poll_ban
+					KOR_in_taiwan_war = no
+					OR = {
+						has_global_flag = PRC_taiwan_war_lost
+						has_global_flag = PRC_taiwan_war_won
+					}
+				}
+				clr_country_flag = TFRKPHN_poll_ban
+				country_event = { id = tfrkphn.230 }
+			}
+			# 전국 지지도 하락 미션: 30일마다 무한 반복
+if = {
+	limit = {
+		has_country_flag = TFRKP_HN_hong_president
+		NOT = { has_country_flag = TFRKPHN_imp_done }	# 탄핵 뒤에는 민심 미션을 멈춘다 (2026-11-21)
+		has_completed_focus = TFRKPHN_hong_b01_02
+		NOT = { has_active_mission = TFRKPHN_support_decay_mission }
+		NOT = { has_country_flag = TFRKPHN_poll_ban KOR_in_taiwan_war = yes }	# 여론조사 금지: 전쟁 중엔 쉼
+	}
+	activate_mission = TFRKPHN_support_decay_mission
+}
+
+# 이인제 정부 일자리 대타협: 중점 「일자리 만드는 대통령」 뒤에 탭이 열린다. 장관이 정해지면 시작값을 더한다
+if = {
+	limit = {
+		has_country_flag = TFRKPHN_successor_lee_in_je
+		OR = { has_completed_focus = TFRKPHN_lee_in_je_b1 has_completed_focus = TFRKPHN_hmp_b1 }
+	}
+	TFRKPHN_job_start = yes
+	TFRKPHN_job_daily = yes
+}
+
+# 승전 뒤 국민정신 통합: 예전 저장 파일의 전후 번영, 자주국방, 아시아 민주주의 연합을 한 번 「승전의 유산」으로 옮긴다
+if = { limit = { NOT = { has_country_flag = TFRKPHN_pw_migrated } } set_country_flag = TFRKPHN_pw_migrated TFRKPHN_pw_migrate = yes }
+
+# 국방부 탭 국민정신 통합: 예전 저장 파일의 옛 보정치를 한 번 새 것으로 옮긴다
+if = { limit = { NOT = { has_country_flag = TFRKPHN_mndx_migrated } } set_country_flag = TFRKPHN_mndx_migrated TFRKPHN_mndx_migrate = yes }
+if = { limit = { NOT = { has_country_flag = TFRKPHN_mndx_merged } } set_country_flag = TFRKPHN_mndx_merged TFRKPHN_mndx_merge = yes }	# 네 개를 「국방개혁」 하나로 (2026-12-13)
+
+# 중점 「타오르는 불길」 지우기: 양안전쟁이 끝났거나 이미 끝낸 중점이면 트리를 한 번 다시 그린다 (예전 저장 파일 포함)
+if = {
+	limit = {
+		has_country_flag = TFRKP_HN_hong_president
+		NOT = { has_country_flag = TFRKPHN_b0113_cleared }
+		OR = {
+			has_global_flag = PRC_taiwan_war_lost
+			has_global_flag = PRC_taiwan_war_won
+			has_completed_focus = TFRKPHN_hong_b01_13
+		}
+	}
+	set_country_flag = TFRKPHN_b0113_cleared
+	mark_focus_tree_layout_dirty = yes
+}
+
+# 모래시계 검사: 이미 결정 11개를 다 끝낸 저장 파일에도 마무리 이벤트를 한 번 띄운다
+if = {
+	limit = { has_country_flag = TFRKP_HN_hong_president check_variable = { TFRKPHN_hourglass_step > 10.5 } NOT = { has_country_flag = TFRKPHN_hourglass_end_sent } NOT = { has_country_flag = TFRKPHN_hourglass_busy } }
+	set_country_flag = TFRKPHN_hourglass_end_sent
+	country_event = { id = tfrkphn.528 days = 1 }
+}
+
+# 이인제 정부 전쟁 국채 상환: 탭이 열려 있는 동안 기한을 하루씩 줄인다
+if = { limit = { has_country_flag = TFRKPHN_wd_on } TFRKPHN_wd_daily = yes }
+
+# 이인제 정부 전후 군 재편: 예전 저장 파일 따라잡기와 매일 점검
+if = { limit = { has_country_flag = TFRKPHN_successor_lee_in_je OR = { has_completed_focus = TFRKPHN_lee_in_je_h1 has_completed_focus = TFRKPHN_hmp_h1 } NOT = { has_country_flag = TFRKPHN_mil_on } NOT = { has_country_flag = TFRKPHN_mil_closed } } TFRKPHN_mil_start = yes if = { limit = { OR = { has_completed_focus = TFRKPHN_lee_in_je_h2 has_completed_focus = TFRKPHN_hmp_h2 } } TFRKPHN_mil_pick_h2 = yes } if = { limit = { OR = { has_completed_focus = TFRKPHN_lee_in_je_h2b has_completed_focus = TFRKPHN_hmp_h2b } } TFRKPHN_mil_pick_h2b = yes } }
+if = { limit = { has_country_flag = TFRKPHN_mil_on } TFRKPHN_mil_daily = yes }
+
+# 대아대전 승전 엔딩 중점: PDTO가 이기면 이인제 트리를 다시 그려 「결승선을 마주보며」 가지가 보이게 한다
+if = { limit = { has_global_flag = PRC_japanese_gaw_victory_global NOT = { has_country_flag = TFRKPHN_gaw_end_open } } set_country_flag = TFRKPHN_gaw_end_open mark_focus_tree_layout_dirty = yes }
+
+# 국방개혁 가지: 이미 이인제 정부인 저장 파일에서 국방개혁 탭이 열려 있었다면 가지의 뿌리를 끝낸 것으로 표시한다
+if = { limit = { has_country_flag = TFRKPHN_successor_lee_in_je has_country_flag = TFRKP_show_defreform_GUI NOT = { has_country_flag = TFRKPHN_keepf_KOR_yoon_army_upper } } set_country_flag = TFRKPHN_keepf_KOR_yoon_army_upper }
+
+# 이인제 정부 돌아오는 기업
+if = { limit = { has_country_flag = TFRKPHN_ut_on } TFRKPHN_ut_daily = yes }
+
+# >>> 오세훈 시장 사퇴 (oh_resign_build.py)
+if = { limit = { date > 2026.11.30 date < 2027.3.3 NOT = { has_country_flag = TFRKPHN_oh_resigned_run } has_country_flag = TFRKP_HN_hong_president has_completed_focus = TFRKPHN_hong_b02_02 has_global_flag = PRC_taiwan_war_lost NOT = { has_country_flag = TFRKPHN_conv_lee } } set_country_flag = TFRKPHN_oh_resigned_run country_event = { id = tfrkphn.6746 } }
+# <<< 오세훈 시장 사퇴
+
+# >>> 이인제 판 보궐선거 (lee_by.py)
+if = { limit = { has_country_flag = TFRKPHN_successor_lee_in_je has_country_flag = TFRKPHN_oh_resigned_run NOT = { has_country_flag = TFRKPHN_sd_lee_by } } set_country_flag = TFRKPHN_sd_lee_by if = { limit = { NOT = { has_country_flag = TFRKPHN_sd_inited } } TFRKPHN_sd_init = yes } }
+# <<< 이인제 판 보궐선거
+# >>> 보궐선거 탭 (byelec_tab_build.py)
+if = { limit = { OR = { has_country_flag = TFRKPHN_successor_oh_se_hoon has_country_flag = TFRKPHN_sd_lee_by } has_country_flag = TFRKPHN_sd_inited NOT = { has_country_flag = TFRKPHN_sd_hong_applied } } TFRKPHN_sd_from_hong = yes }
+if = { limit = { OR = { has_country_flag = TFRKPHN_successor_oh_se_hoon has_country_flag = TFRKPHN_sd_lee_by } has_country_flag = TFRKPHN_sd_by_primary_done date > 2027.4.7 NOT = { has_country_flag = TFRKPHN_sd_by_done } } TFRKPHN_by_count_start = yes }
+if = { limit = { OR = { has_country_flag = TFRKPHN_successor_oh_se_hoon has_country_flag = TFRKPHN_sd_lee_by } has_country_flag = TFRKPHN_sd_by_primary_done date > 2027.3.27 NOT = { has_country_flag = TFRKPHN_sd_by_done } NOT = { has_country_flag = TFRKPHN_by_debate_done } } set_country_flag = TFRKPHN_by_debate_done country_event = { id = tfrkphn.6651 } }
+if = { limit = { OR = { has_country_flag = TFRKPHN_successor_oh_se_hoon has_country_flag = TFRKPHN_sd_lee_by } has_country_flag = TFRKPHN_sd_by_primary_done NOT = { has_country_flag = TFRKPHN_sd_by_done } } add_to_variable = { TFRKPHN_by_opp_cd = 1 } if = { limit = { check_variable = { TFRKPHN_by_opp_cd > 2.5 } } TFRKPHN_by_opp_move = yes } TFRKPHN_by_poll = yes }
+if = { limit = { OR = { has_country_flag = TFRKPHN_successor_oh_se_hoon has_country_flag = TFRKPHN_sd_lee_by } has_country_flag = TFRKPHN_sd_by_done has_country_flag = TFRKPHN_by_count_done has_country_flag = TFRKPHN_sd_mayor_gov check_variable = { TFRKPHN_by_redev > 0.5 } NOT = { has_country_flag = TFRKPHN_by_promise_kept } } TFRKPHN_by_keep_promise = yes }
+# <<< 보궐선거 탭
+# >>> 이인제 총선과 귀향 (lee_ge2028_build.py)
+if = { limit = { has_country_flag = TFRKPHN_successor_lee_in_je date > 2028.3.10 date < 2028.4.10 NOT = { has_country_flag = TFRKPHN_lge28_nom } } set_country_flag = TFRKPHN_lge28_nom if = { limit = { has_country_flag = TFRKPHN_hmp_pres } country_event = { id = tfrkphn.7455 } } else = { country_event = { id = tfrkphn.7008 } } }
+if = { limit = { has_country_flag = TFRKPHN_successor_lee_in_je date > 2028.4.12 NOT = { has_country_flag = TFRKPHN_lge28_done } } TFRKPHN_lge28_run = yes }
+if = { limit = { has_country_flag = TFRKPHN_successor_lee_in_je NOT = { has_country_flag = TFRKPHN_lee_home } OR = { has_completed_focus = TFRKPHN_lee_in_je_g4 date > 2032.3.1 } } set_country_flag = TFRKPHN_lee_home country_event = { id = tfrkphn.7012 days = 20 } }
+# <<< 이인제 총선과 귀향
+# >>> 2026 지방선거 상황실 (le26_build.py)
+if = { limit = { original_tag = KOR date > 2026.4.3 date < 2026.6.1 NOT = { has_country_flag = TFRKPHN_l6_started } has_country_flag = TFRKPHN_gj_merged NOT = { has_country_flag = TFRKPHN_hjr_formed } NOT = { has_country_flag = TFRKPHN_dpk_dissolved } NOT = { has_country_flag = TFRKPHN_woo_pres } NOT = { has_country_flag = TFRKPHN_e21_cho } } set_country_flag = TFRKPHN_l6_started country_event = { id = tfrkphn.6751 } }
+if = { limit = { has_country_flag = TFRKPHN_l6_started has_variable = TFRKPHN_l6_days NOT = { has_country_flag = TFRKPHN_l6_done } } TFRKPHN_l6_daily = yes }
+if = { limit = { has_country_flag = TFRKPHN_l6_started has_variable = TFRKPHN_l6_days date > 2026.6.2 NOT = { has_country_flag = TFRKPHN_l6_done } NOT = { has_country_flag = TFRKPHN_l6_jo } NOT = { has_country_flag = TFRKPHN_l6_tri } } TFRKPHN_l6_count = yes } # tri_local	# jo_local
+# <<< 2026 지방선거 상황실
+# >>> 홍준표 유족 (hong_grief_build.py)
+if = { limit = { has_country_flag = TFRKP_HN_hong_president has_completed_focus = TFRKPHN_hong_b02_02 NOT = { has_country_flag = TFRKPHN_grief_set } } set_country_flag = TFRKPHN_grief_set country_event = { id = tfrkphn.6970 days = 150 } }
+# <<< 홍준표 유족
+# >>> 여당 단체장
+if = { limit = { NOT = { has_country_flag = TFRKPHN_ally_tick } } set_country_flag = { flag = TFRKPHN_ally_tick days = 30 value = 1 } TFRKPHN_ally_apply = yes TFRKPHN_opp_apply = yes TFRKPHN_local_icon_pass = yes }
+if = { limit = { NOT = { has_country_flag = TFRKPHN_local_icon_once } } set_country_flag = TFRKPHN_local_icon_once TFRKPHN_ally_apply = yes TFRKPHN_opp_apply = yes TFRKPHN_local_icon_pass = yes }	# local_icon: 예전 저장에서도 바로	# local_opp 야당 단체장 (tools/local_opp/build.py)
+# <<< 여당 단체장
+# >>> 개발 중반 (dev_mid_build.py)
+if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon NOT = { has_country_flag = TFRKPHN_dev_1 } has_completed_focus = TFRKPHN_oh_se_hoon_b01_01 date > 2027.8.31 } set_country_flag = TFRKPHN_dev_1 country_event = { id = tfrkphn.6776 } }
+if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon NOT = { has_country_flag = TFRKPHN_dev_2 } has_country_flag = TFRKPHN_dev_1 has_completed_focus = TFRKPHN_oh_se_hoon_b1 has_completed_focus = TFRKPHN_oh_se_hoon_b2 } set_country_flag = TFRKPHN_dev_2 country_event = { id = tfrkphn.6777 } }
+if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon NOT = { has_country_flag = TFRKPHN_dev_3 } has_country_flag = TFRKPHN_dev_1 has_completed_focus = TFRKPHN_oh_se_hoon_b2 has_completed_focus = TFRKPHN_oh_se_hoon_c1 } set_country_flag = TFRKPHN_dev_3 country_event = { id = tfrkphn.6778 } }
+if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon NOT = { has_country_flag = TFRKPHN_dev_5 } has_country_flag = TFRKPHN_dev_1 date > 2027.12.31 date < 2028.4.1 } set_country_flag = TFRKPHN_dev_5 country_event = { id = tfrkphn.6780 } }
+if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon NOT = { has_country_flag = TFRKPHN_dev_6 } has_country_flag = TFRKPHN_dev_1 date > 2028.2.11 date < 2028.4.12 } set_country_flag = TFRKPHN_dev_6 country_event = { id = tfrkphn.6781 } }
+if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon NOT = { has_country_flag = TFRKPHN_dev_4 } has_country_flag = TFRKPHN_ge28_done date > 2028.6.10 } set_country_flag = TFRKPHN_dev_4 country_event = { id = tfrkphn.6779 } }
+# <<< 개발 중반
+# >>> 재난 (safety_build.py)
+if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon has_completed_focus = TFRKPHN_oh_se_hoon_e1 NOT = { has_country_flag = TFRKPHN_sf_tick } } set_country_flag = { flag = TFRKPHN_sf_tick days = 180 value = 1 }
+	random_list = { 50 = { } 25 = { if = { limit = { check_variable = { TFRKPHN_sf > 59.5 } } country_event = { id = tfrkphn.6976 } } else = { country_event = { id = tfrkphn.6979 } } } 25 = { if = { limit = { check_variable = { TFRKPHN_sf > 59.5 } } country_event = { id = tfrkphn.6977 } } else = { country_event = { id = tfrkphn.6980 } } } } }
+# <<< 재난
+# >>> 강경파의 반격 (oh_hard_build.py)
+if = { limit = { original_tag = KOR has_country_flag = TFRKPHN_successor_oh_se_hoon NOT = { has_country_flag = TFRKPHN_pr_split } has_completed_focus = TFRKPHN_oh_se_hoon_a3 NOT = { has_country_flag = TFRKPHN_hd_6997 } } set_country_flag = TFRKPHN_hd_6997 country_event = { id = tfrkphn.6997 days = 3 } }
+if = { limit = { original_tag = KOR has_country_flag = TFRKPHN_successor_oh_se_hoon NOT = { has_country_flag = TFRKPHN_pr_split } has_completed_focus = TFRKPHN_oh_se_hoon_c5 NOT = { has_country_flag = TFRKPHN_hd_6998 } } set_country_flag = TFRKPHN_hd_6998 country_event = { id = tfrkphn.6998 days = 3 } }
+if = { limit = { original_tag = KOR has_country_flag = TFRKPHN_successor_oh_se_hoon NOT = { has_country_flag = TFRKPHN_pr_split } has_completed_focus = TFRKPHN_oh_se_hoon_h5 NOT = { has_country_flag = TFRKPHN_hd_6999 } } set_country_flag = TFRKPHN_hd_6999 country_event = { id = tfrkphn.6999 days = 3 } }
+if = { limit = { original_tag = KOR has_country_flag = TFRKPHN_successor_oh_se_hoon NOT = { has_country_flag = TFRKPHN_pr_split } has_completed_focus = TFRKPHN_oh_se_hoon_e3 NOT = { has_country_flag = TFRKPHN_hd_7000 } } set_country_flag = TFRKPHN_hd_7000 country_event = { id = tfrkphn.7000 days = 3 } }
+if = { limit = { original_tag = KOR has_country_flag = TFRKPHN_successor_oh_se_hoon has_completed_focus = TFRKPHN_oh_se_hoon_a4b NOT = { has_country_flag = TFRKPHN_hd_7014 } } set_country_flag = TFRKPHN_hd_7014 country_event = { id = tfrkphn.7014 days = 1 } }
+# <<< 강경파의 반격
+# >>> 김정은 생포 (kju_build.py)
+if = { limit = { original_tag = KOR NOT = { has_country_flag = TFRKPHN_kju_op_done } NOT = { has_country_flag = TFRKPHN_kju_captured } NOT = { has_country_flag = TFRKPHN_k189_done } OR = { NOT = { country_exists = PRK } PRK = { has_capitulated = yes } } } set_country_flag = TFRKPHN_kju_captured country_event = { id = tfrkphn.7002 days = 1 random_days = 29 } }	# 모든 루트, 1~30일 (kju_all.py)
+# <<< 김정은 생포
+# >>> 끝난 탭 정리 (fade_build.py)
+if = { limit = { original_tag = KOR NOT = { has_country_flag = TFRKPHN_fd_oh_ansim } has_country_flag = TFRKPHN_dn_TFRKPHN_an_d1 has_country_flag = TFRKPHN_dn_TFRKPHN_an_d2 has_country_flag = TFRKPHN_dn_TFRKPHN_an_d3 has_country_flag = TFRKPHN_dn_TFRKPHN_an_d4 } set_country_flag = TFRKPHN_fd_oh_ansim set_country_flag = { flag = TFRKPHN_fdt_oh_ansim value = 1 days = 30 } }
+if = { limit = { original_tag = KOR NOT = { has_country_flag = TFRKPHN_fd_oh_exile } has_country_flag = TFRKPHN_dn_TFRKPHN_ex_d1 has_country_flag = TFRKPHN_dn_TFRKPHN_ex_d2 has_country_flag = TFRKPHN_dn_TFRKPHN_ex_d3 has_country_flag = TFRKPHN_dn_TFRKPHN_ex_d4 has_country_flag = TFRKPHN_dn_TFRKPHN_ex_d5 has_country_flag = TFRKPHN_dn_TFRKPHN_ex_d6 has_country_flag = TFRKPHN_dn_TFRKPHN_ex_d7 has_country_flag = TFRKPHN_dn_TFRKPHN_ex_d8 has_country_flag = TFRKPHN_dn_TFRKPHN_ex_d9 has_country_flag = TFRKPHN_dn_TFRKPHN_ex_d10 has_country_flag = TFRKPHN_dn_TFRKPHN_ex_d11 has_country_flag = TFRKPHN_dn_TFRKPHN_ex_d12 } set_country_flag = TFRKPHN_fd_oh_exile set_country_flag = { flag = TFRKPHN_fdt_oh_exile value = 1 days = 30 } }
+if = { limit = { original_tag = KOR NOT = { has_country_flag = TFRKPHN_fd_kdef } has_country_flag = TFRKPHN_dn_TFRKPHN_kdef_law has_country_flag = TFRKPHN_dn_TFRKPHN_kdef_tank has_country_flag = TFRKPHN_dn_TFRKPHN_kdef_jet has_country_flag = TFRKPHN_dn_TFRKPHN_kdef_cluster } set_country_flag = TFRKPHN_fd_kdef set_country_flag = { flag = TFRKPHN_fdt_kdef value = 1 days = 30 } }
+if = { limit = { original_tag = KOR NOT = { has_country_flag = TFRKPHN_fd_oh_pdto } has_country_flag = TFRKPHN_dn_TFRKPHN_pd_d1_1 has_country_flag = TFRKPHN_dn_TFRKPHN_pd_d1_2 has_country_flag = TFRKPHN_dn_TFRKPHN_pd_d2_1 has_country_flag = TFRKPHN_dn_TFRKPHN_pd_d2_2 has_country_flag = TFRKPHN_dn_TFRKPHN_pd_d3_1 has_country_flag = TFRKPHN_dn_TFRKPHN_pd_d4_1 has_country_flag = TFRKPHN_dn_TFRKPHN_pd_d5_1 has_country_flag = TFRKPHN_dn_TFRKPHN_pd_d6_1 has_country_flag = TFRKPHN_dn_TFRKPHN_pd_d7_1 has_country_flag = TFRKPHN_dn_TFRKPHN_pd_d8_1 } set_country_flag = TFRKPHN_fd_oh_pdto set_country_flag = { flag = TFRKPHN_fdt_oh_pdto value = 1 days = 30 } }
+if = { limit = { original_tag = KOR NOT = { has_country_flag = TFRKPHN_fd_dd } has_country_flag = TFRKPHN_dd_done } set_country_flag = TFRKPHN_fd_dd set_country_flag = { flag = TFRKPHN_fdt_dd value = 1 days = 30 } }
+if = { limit = { original_tag = KOR NOT = { has_country_flag = TFRKPHN_fd_hs } has_country_flag = TFRKPHN_hs_done } set_country_flag = TFRKPHN_fd_hs set_country_flag = { flag = TFRKPHN_fdt_hs value = 1 days = 30 } }
+if = { limit = { original_tag = KOR NOT = { has_country_flag = TFRKPHN_fd_sl } has_country_flag = TFRKPHN_sl_done check_variable = { TFRKPHN_sl_claim > 4.5 } } set_country_flag = TFRKPHN_fd_sl set_country_flag = { flag = TFRKPHN_fdt_sl value = 1 days = 30 } }
+if = { limit = { original_tag = KOR NOT = { has_country_flag = TFRKPHN_fd_uni } has_country_flag = TFRKPHN_uni_done } set_country_flag = TFRKPHN_fd_uni set_country_flag = { flag = TFRKPHN_fdt_uni value = 1 days = 30 } }
+if = { limit = { original_tag = KOR NOT = { has_country_flag = TFRKPHN_fd_hg } has_country_flag = TFRKPHN_hg_done has_country_flag = TFRKPHN_hg_done2 } set_country_flag = TFRKPHN_fd_hg set_country_flag = { flag = TFRKPHN_fdt_hg value = 1 days = 30 } }
+if = { limit = { original_tag = KOR NOT = { has_country_flag = TFRKPHN_fd_chb } has_country_flag = TFRKPHN_chb_all_done } set_country_flag = TFRKPHN_fd_chb set_country_flag = { flag = TFRKPHN_fdt_chb value = 1 days = 30 } }
+# <<< 끝난 탭 정리
+# >>> 시장과 도지사 칸 (gov_build.py)
+if = { limit = { NOT = { has_country_flag = TFRKPHN_gov_inited } } TFRKPHN_gov_setup = yes }
+if = { limit = { has_global_flag = TFRKP_mod_setup_global_flag OR = { 1411 = { has_dynamic_modifier = { modifier = KOR_daegu_city } } 1041 = { has_dynamic_modifier = { modifier = KOR_incheon_city } } 869 = { has_dynamic_modifier = { modifier = KOR_gwangju_city } } 525 = { has_dynamic_modifier = { modifier = KOR_daejeon_city } } 1410 = { has_dynamic_modifier = { modifier = KOR_ulsan_city } } 525 = { has_dynamic_modifier = { modifier = KOR_sejong_special_city } } 869 = { has_dynamic_modifier = { modifier = KOR_jeju_special_self_governing_province } } } } TFRKPHN_gov_swap = yes }	# KP가 광역시 칸을 붙인 뒤(on_startup)에 바꿔 끼운다
+if = { limit = { date > 2026.6.30 has_country_flag = TFRKPHN_gj_merged NOT = { has_country_flag = TFRKPHN_gov_merged } } TFRKPHN_gov_merge = yes }	# 전남광주통합특별시 출범 (2026년 7월 1일, 모든 루트)
+if = { limit = { date > 2023.6.10 NOT = { has_country_flag = TFRKPHN_gangwon_special } } TFRKPHN_gov_gangwon_special = yes country_event = { id = tfrkphn.6741 } }	# 강원특별자치도 출범
+if = { limit = { date > 2024.1.17 NOT = { has_country_flag = TFRKPHN_jeonbuk_special } } TFRKPHN_gov_jeonbuk_special = yes country_event = { id = tfrkphn.6742 } }	# 전북특별자치도 출범
+if = { limit = { date > 2021.7.20 NOT = { has_country_flag = TFRKPHN_act_gyeongnam } } set_country_flag = TFRKPHN_act_gyeongnam country_event = { id = tfrkphn.6743 } }	# 경상남도지사 권한대행
+if = { limit = { date > 2021.8.11 NOT = { has_country_flag = TFRKPHN_act_jeju } } set_country_flag = TFRKPHN_act_jeju country_event = { id = tfrkphn.6744 } }	# 제주특별자치도지사 권한대행
+if = { limit = { date > 2021.10.24 NOT = { has_country_flag = TFRKP_HN_DPK_lee_nakyeon } NOT = { has_country_flag = TFRKPHN_act_gyeonggi } } set_country_flag = TFRKPHN_act_gyeonggi country_event = { id = tfrkphn.6745 } }	# 경기도지사 권한대행
+# <<< 시장과 도지사 칸
+# >>> 지방선거 상황실 (le30_build.py)
+if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon date > 2030.4.5 date < 2030.6.1 NOT = { has_country_flag = TFRKPHN_le_started } } set_country_flag = TFRKPHN_le_started country_event = { id = tfrkphn.6731 } }
+if = { limit = { date > 2026.2.28 NOT = { has_country_flag = TFRKPHN_gj_asked } } set_country_flag = TFRKPHN_gj_asked country_event = { id = tfrkphn.6738 } }	# 광주전남 통합 특별법 국회 통과 (2026년 3월 1일, 모든 루트)
+if = { limit = { has_country_flag = TFRKPHN_le_started has_variable = TFRKPHN_le_days NOT = { has_country_flag = TFRKPHN_le_done } } TFRKPHN_le_daily = yes }
+if = { limit = { has_country_flag = TFRKPHN_le_started has_variable = TFRKPHN_le_days date > 2030.6.3 NOT = { has_country_flag = TFRKPHN_le_done } } TFRKPHN_le_count = yes }
+# <<< 지방선거 상황실
+
+# >>> 서울 선거 (seoul_elec_build.py)
+if = { limit = { OR = { has_country_flag = TFRKPHN_successor_oh_se_hoon has_country_flag = TFRKPHN_sd_lee_by } has_country_flag = TFRKPHN_sd_inited date > 2027.3.15 date < 2027.4.5 NOT = { has_country_flag = TFRKPHN_sd_by_primary_done } } set_country_flag = TFRKPHN_sd_by_primary_done if = { limit = { has_country_flag = TFRKPHN_sd_lee_by } country_event = { id = tfrkphn.6761 } } else = { country_event = { id = tfrkphn.651 } } }
+if = { limit = { OR = { has_country_flag = TFRKPHN_successor_oh_se_hoon has_country_flag = TFRKPHN_sd_lee_by } has_country_flag = TFRKPHN_sd_inited has_country_flag = TFRKPHN_sd_run_chung date > 2027.3.28 date < 2027.4.7 NOT = { has_country_flag = TFRKPHN_sd_gap_ev_done } } set_country_flag = TFRKPHN_sd_gap_ev_done if = { limit = { has_country_flag = TFRKPHN_sd_lee_by } country_event = { id = tfrkphn.6766 } } else = { country_event = { id = tfrkphn.656 } } }
+if = { limit = { OR = { has_country_flag = TFRKPHN_successor_oh_se_hoon has_country_flag = TFRKPHN_sd_lee_by } has_country_flag = TFRKPHN_sd_inited date > 2027.4.7 date < 2027.6.1 NOT = { has_country_flag = TFRKPHN_sd_by_done } } TFRKPHN_sd_byelection = yes }
+if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon has_country_flag = TFRKPHN_sd_inited date > 2030.2.28 NOT = { has_country_flag = TFRKPHN_sd_primary_done } }
+	set_country_flag = TFRKPHN_sd_primary_done
+	if = { limit = { has_country_flag = TFRKPHN_sd_mayor_gov } country_event = { id = tfrkphn.655 } }
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_sd_mayor_gov } } country_event = { id = tfrkphn.641 } }
+}
+if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon has_country_flag = TFRKPHN_sd_inited date > 2030.6.3 NOT = { has_country_flag = TFRKPHN_sd_elec_done } } TFRKPHN_sd_election = yes }
+# <<< 서울 선거
+# >>> 오세훈 총선과 반발 (oh_ge2028_build.py)
+if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon NOT = { has_country_flag = TFRKPHN_bk_1 } check_variable = { TFRKPHN_redev_n > 1.5 } } set_country_flag = TFRKPHN_bk_1 country_event = { id = tfrkphn.6611 days = 3 } }
+if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon NOT = { has_country_flag = TFRKPHN_bk_2 } check_variable = { TFRKPHN_mega_s1 > 2.5 } check_variable = { TFRKPHN_mega_s2 < 1.5 } check_variable = { TFRKPHN_mega_s3 < 1.5 } check_variable = { TFRKPHN_mega_s4 < 1.5 } check_variable = { TFRKPHN_mega_s5 < 1.5 } } set_country_flag = TFRKPHN_bk_2 country_event = { id = tfrkphn.6612 days = 3 } }
+if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon NOT = { has_country_flag = TFRKPHN_bk_3 } OR = { check_variable = { TFRKPHN_mega_s2 > 2.5 } check_variable = { TFRKPHN_mega_s3 > 2.5 } check_variable = { TFRKPHN_mega_s4 > 2.5 } check_variable = { TFRKPHN_mega_s5 > 2.5 } } } set_country_flag = TFRKPHN_bk_3 country_event = { id = tfrkphn.6613 days = 3 } }
+if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon NOT = { has_country_flag = TFRKPHN_bk_4 } check_variable = { TFRKPHN_ex_n > 2.5 } } set_country_flag = TFRKPHN_bk_4 country_event = { id = tfrkphn.6614 days = 3 } }
+if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon NOT = { has_country_flag = TFRKPHN_bk_5 } has_country_flag = TFRKPHN_sd_inited check_variable = { TFRKPHN_sd_gap > 7.5 } } set_country_flag = TFRKPHN_bk_5 country_event = { id = tfrkphn.6615 days = 3 } }
+if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon date > 2028.3.10 date < 2028.4.10 NOT = { has_country_flag = TFRKPHN_ge28_nom } } set_country_flag = TFRKPHN_ge28_nom country_event = { id = tfrkphn.6601 } }
+if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon date > 2028.4.12 NOT = { has_country_flag = TFRKPHN_ge28_done } } TFRKPHN_ge28_run = yes }
+# <<< 오세훈 총선과 반발
+
+# 오세훈 정부 서울 지도: 변수 첫 설정 (seoul_build.py)
+if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon NOT = { has_country_flag = TFRKPHN_sd_inited } } TFRKPHN_sd_init = yes }
+
+# 오세훈 정부 메가시티 만들기: 변수 첫 설정 (mega_build.py)
+if = { limit = { has_country_flag = TFRKPHN_successor_oh_se_hoon NOT = { has_country_flag = TFRKPHN_mega_inited } } TFRKPHN_mega_init = yes }
+
+# 북한 내전: 항복한 평양 정부나 군사위원회가 괴뢰국으로 남지 않게 한다 (nkpuppet_fix.py)
+if = {
+	limit = { OR = { has_global_flag = TFRKPHN_nk_civil_war has_country_flag = TFRKPHN_fin_started has_country_flag = TFRKPHN_unified } }
+	every_other_country = {
+		limit = {
+			OR = { tag = PRK tag = CPK }
+			is_subject = yes
+			NOT = { is_subject_of = PRC }
+		}
+		every_owned_state = { add_core_of = KOR }
+		if = {
+			limit = { any_other_country = { has_country_flag = TFRKPHN_free_joseon exists = yes } }
+			random_other_country = {
+				limit = { has_country_flag = TFRKPHN_free_joseon exists = yes }
+				annex_country = { target = PREV transfer_troops = yes }
+			}
+		}
+		else = {
+			KOR = { annex_country = { target = PREV transfer_troops = yes } }
+		}
+	}
+}
+
+# 이인제 정부 북진 통일 마무리: 북한 내전에서 평양 정부와 군사위원회가 모두 무너지면 평양 입성 이벤트
+if = {
+	limit = {
+		has_country_flag = TFRKPHN_successor_lee_in_je
+		has_global_flag = TFRKPHN_nk_civil_war
+		NOT = { has_country_flag = TFRKPHN_fin_started }
+		OR = { NOT = { country_exists = PRK } PRK = { has_capitulated = yes } }
+		OR = { NOT = { country_exists = CPK } CPK = { has_capitulated = yes } }
+	}
+	set_country_flag = TFRKPHN_fin_started
+	country_event = { id = tfrkphn.471 }
+}
+
+# 이인제 정부 북진통일 고토회복: 중점 「북한 체제의 근본 변화」나 「안보는 대통령의 몫」 가운데 하나만 끝내도 탭이 열리고 북한 쪽, 남한 쪽이 함께 시작한다
+if = {
+	limit = {
+		has_country_flag = TFRKPHN_successor_lee_in_je
+		OR = { has_completed_focus = TFRKPHN_lee_in_je_c1 OR = { has_completed_focus = TFRKPHN_lee_in_je_h1 has_completed_focus = TFRKPHN_hmp_h1 } }
+	}
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_bj_started } } TFRKPHN_bj_start = yes }
+	if = {
+		limit = { NOT = { has_country_flag = TFRKPHN_kju_op_done } }
+		TFRKPHN_nk_start = yes
+		TFRKPHN_nk_bonus = yes		# 「한라에서」를 끝내면 평균 이반도에 따라 참수 준비가 앞당겨진다
+	}
+	# 참수 작전이 끝나면 북한 쪽은 닫히고 남한 쪽만 남는다
+	if = { limit = { has_country_flag = TFRKPHN_kju_op_done check_variable = { TFRKPHN_nkbj_side = 1 } } set_variable = { TFRKPHN_nkbj_side = 0 } }
+	TFRKPHN_nkbj_update = yes		# 한반도 전체 보기의 북쪽 색
+}
+# 참수 작전이 끝난 날 한 번: 흔들어 둔 북한군이 무너진다
+if = {
+	limit = {
+		has_country_flag = TFRKPHN_kju_op_done
+		has_country_flag = TFRKPHN_nk_started
+		NOT = { has_country_flag = TFRKPHN_nk_after_done }
+	}
+	TFRKPHN_nk_after = yes
+}
+
+# 2026년 1월 2일: 기획재정부를 재정경제부와 기획예산처로 나눌지 묻는다 (한 번)
+if = {
+	limit = {
+		date > 2026.1.1
+		NOT = { has_country_flag = TFRKPHN_mof_asked }
+		OR = { has_country_flag = TFRKP_HN_hong_president has_country_flag = TFRKPHN_successor_lee_in_je }
+	}
+	set_country_flag = TFRKPHN_mof_asked
+	country_event = { id = tfrkphn.285 }
+}
+
+# 이인제 정부 부처 신임: 중점 「국민 대통합」을 끝내면 탭이 열리고 국무회의 미션이 바로 무한 반복한다 (기타 장관 임명을 기다리지 않는다)
+if = {
+	limit = {
+		has_country_flag = TFRKPHN_successor_lee_in_je
+		OR = { has_completed_focus = TFRKPHN_lee_in_je_a1 has_completed_focus = TFRKPHN_hmp_a1 }
+	}
+	TFRKPHN_dept_start = yes
+	TFRKPHN_dept_home = yes
+	TFRKPHN_dept_begin = yes
+	if = {
+		limit = { NOT = { has_active_mission = TFRKPHN_dept_meeting_mission } }
+		activate_mission = TFRKPHN_dept_meeting_mission
+	}
+}
+
+# 이인제 정부 기타 장관 임명 기한: 미션과 따로 날짜를 세어, 기한이 지나면 빈 자리를 고르는 이벤트를 띄운다
+TFRKPHN_cab_force_daily = yes
+
+# 이인제 정부 내각: 「출발선에 다시 서서」를 끝냈는데 장관이 바뀌지 않은 저장 파일도 한 번 바꿔 준다
+if = {
+	limit = {
+		has_country_flag = TFRKPHN_successor_lee_in_je
+		OR = { has_completed_focus = TFRKPHN_lee_in_je_b01_01 has_completed_focus = TFRKPHN_hmp_b01_01 }
+		NOT = { has_country_flag = TFRKPHN_lee_cabinet_set }
+	}
+	TFRKPHN_lee_cabinet_appoint = yes
+}
+
+# 개헌 논의: 남은 기간 표시, 2주마다 반대파 움직임 미션 재가동, 300일 만료 처리
+if = {
+	limit = { has_country_flag = TFRKPHN_amend_active }
+	subtract_from_variable = { TFRKPHN_amend_days = 1 }
+	clamp_variable = { var = TFRKPHN_amend_days min = 0 max = 300 }
+	if = {
+		limit = {
+			has_country_flag = TFRKPHN_amend_ongoing
+			NOT = { has_active_mission = TFRKPHN_amend_opposition_moves }
+		}
+		activate_mission = TFRKPHN_amend_opposition_moves
+	}
+	if = {
+		limit = { check_variable = { TFRKPHN_amend_days < 1 } }
+		TFRKPHN_amend_end = yes
+	}
+}
+
+# 개헌안 가결 후에는 결정 탭의 개헌 결정으로 진행한다 (자동 완료 없음)
+# 이미 가결된 저장 파일에서 아직 돌고 있는 논의 기한과 반대파 움직임 미션을 끈다
+if = {
+	limit = { has_country_flag = TFRKPHN_amend_passed }
+	if = { limit = { has_active_mission = TFRKPHN_amend_deadline } remove_mission = TFRKPHN_amend_deadline }
+	if = { limit = { has_active_mission = TFRKPHN_amend_opposition_moves } remove_mission = TFRKPHN_amend_opposition_moves }
+}
+
+# 안철수 초상화를 이 모드의 그림으로 바꾼다 (인물이 나라에 있을 때 한 번)
+if = {
+	limit = {
+		has_character = KOR_ahn_cheol_soo_char
+		NOT = { has_country_flag = TFRKPHN_ahn_portrait }
+	}
+	set_country_flag = TFRKPHN_ahn_portrait
+	KOR_ahn_cheol_soo_char = {
+		set_portraits = {
+			civilian = { large = GFX_portrait_TFRKPHN_ahn_cheol_soo }
+		}
+	}
+}
+
+# 양안전쟁 중(사용자 2026-11-21): 홍준표 초상화를 군복 차림으로. 전쟁이 끝나면 원래 초상화로 되돌린다 (승전이면 바로 아래에서 웃는 얼굴로 바뀐다)
+if = {
+	limit = {
+		has_global_flag = PRC_ongoing_taiwan_war
+		NOT = { has_global_flag = PRC_taiwan_war_lost }
+		NOT = { has_global_flag = PRC_taiwan_war_won }
+		NOT = { has_country_flag = TFRKPHN_hong_war_portrait }
+		NOT = { has_country_flag = TFRKPHN_hong_war_portrait_done }
+	}
+	set_country_flag = TFRKPHN_hong_war_portrait
+	KOR_hong_joon_pyo_char = { set_portraits = { civilian = { large = GFX_portrait_KOR_hong_joon_pyo_war } } }
+}
+if = {
+	limit = {
+		has_country_flag = TFRKPHN_hong_war_portrait
+		OR = {
+			NOT = { has_global_flag = PRC_ongoing_taiwan_war }
+			has_global_flag = PRC_taiwan_war_lost
+			has_global_flag = PRC_taiwan_war_won
+		}
+	}
+	clr_country_flag = TFRKPHN_hong_war_portrait
+	set_country_flag = TFRKPHN_hong_war_portrait_done
+	KOR_hong_joon_pyo_char = { set_portraits = { civilian = { large = GFX_portrait_KOR_hong_joon_pyo } } }
+}
+# 양안전쟁 패전(한국이 싸운 쪽이 짐): 홍준표 초상화를 패전 얼굴로 (사용자 2026-12-18, 한 번)
+if = {
+	limit = {
+		has_global_flag = PRC_taiwan_war_won
+		OR = { has_country_flag = KOR_lee_taiwan_war_defeat has_country_flag = KOR_lee_taiwan_war_defeat_supported }
+		NOT = { has_country_flag = TFRKPHN_hong_defeat_portrait }
+	}
+	set_country_flag = TFRKPHN_hong_defeat_portrait
+	KOR_hong_joon_pyo_char = { set_portraits = { civilian = { large = GFX_portrait_KOR_hong_joon_pyo_defeat } } }
+}
+# 양안전쟁 승전(중국 패배): 홍준표 초상화를 웃는 얼굴로 (참전 여부와 상관없이 한 번)
+if = {
+	limit = {
+		has_global_flag = PRC_taiwan_war_lost
+		NOT = { has_country_flag = TFRKPHN_hong_victory_portrait }
+	}
+	set_country_flag = TFRKPHN_hong_victory_portrait
+	KOR_hong_joon_pyo_char = {
+		set_portraits = {
+			civilian = { large = GFX_portrait_KOR_hong_joon_pyo_victory }
+		}
+	}
+	# 홍준표가 대통령이면 지도자 특성도 「승전 대통령」으로 바꾼다
+	if = {
+		limit = { has_country_leader = { character = KOR_hong_joon_pyo_char ruling_only = yes } }
+		swap_ruler_traits = { remove = TFRKPHN_trait_leader_dokgodai add = TFRKPHN_trait_leader_victor }
+	}
+}
+# 양철 인간: 참전한 홍준표 대통령, 양안전쟁이 끝나고 7일 뒤 (패전 310 / 승전 311)
+if = {
+	limit = {
+		has_country_flag = TFRKP_HN_hong_president
+		has_completed_focus = TFRKPHN_hong_b02_02
+		NOT = { has_country_flag = TFRKPHN_tin_man_sent }
+		OR = {
+			has_global_flag = PRC_taiwan_war_won
+			has_global_flag = PRC_taiwan_war_lost
+		}
+	}
+	set_country_flag = TFRKPHN_tin_man_sent
+	if = {
+		limit = { has_global_flag = PRC_taiwan_war_won }
+		country_event = { id = tfrkphn.310 days = 7 }
+	}
+	else = {
+		country_event = { id = tfrkphn.311 days = 7 }
+		# 승전: 전국 지지도 +12
+		set_temp_variable = { TFRKPHN_support_delta = 12 }
+		TFRKPHN_support_add_all = yes
+		TFRKPHN_hong_update_support_display = yes
+	}
+}
+
+# 2020.7.15: 박원순 시장 사망 사건 뒤 정의당 조문 거부 논란
+if = {
+	limit = {
+		NOT = { date < 2020.7.15 }
+		has_global_flag = TFRKPHN_park_mayor_dead
+		NOT = { has_global_flag = TFRKPHN_no_condolence_fired }
+	}
+	set_global_flag = TFRKPHN_no_condolence_fired
+	country_event = { id = tfrkphn.316 }
+}
+
+# 2020.2.23: 코로나19 확산 속 광화문 집회 강행 (한 달 안에 시작한 게임에서만)
+if = {
+	limit = {
+		NOT = { date < 2020.2.23 }
+		date < 2020.3.23
+		NOT = { has_global_flag = TFRKPHN_gwanghwamun_fired }
+	}
+	set_global_flag = TFRKPHN_gwanghwamun_fired
+	country_event = { id = tfrkphn.319 }
+}
+
+# 2020.3.17: 'n번방 사건' 박사방 운영자 검거 보도 (한 달 안에 시작한 게임에서만)
+if = {
+	limit = {
+		NOT = { date < 2020.3.17 }
+		date < 2020.4.17
+		NOT = { has_global_flag = TFRKPHN_nth_room_fired }
+	}
+	set_global_flag = TFRKPHN_nth_room_fired
+	country_event = { id = tfrkphn.317 }
+}
+
+# 2020.3.27: 북한 선전매체 '메아리'의 홍준표 언급 보도 (한 달 안에 시작한 게임에서만)
+if = {
+	limit = {
+		NOT = { date < 2020.3.27 }
+		date < 2020.4.27
+		NOT = { has_global_flag = TFRKPHN_meari_hong_fired }
+	}
+	set_global_flag = TFRKPHN_meari_hong_fired
+	country_event = { id = tfrkphn.308 }
+}
+
+# 제21대 총선 다음 날(2020.4.16): 무소속 홍준표 당선 보도 (한 달 안에 시작한 게임에서만)
+if = {
+	limit = {
+		NOT = { date < 2020.4.16 }
+		date < 2020.5.16
+		NOT = { has_global_flag = TFRKPHN_hong_2020_win_fired }
+	}
+	set_global_flag = TFRKPHN_hong_2020_win_fired
+	country_event = { id = tfrkphn.306 }
+}
+
+# 제21대 대선 (2027.3.3): 홍준표 단임 종료, 양안전쟁 결과로 차기 대통령 결정
+if = {
+	limit = {
+		NOT = { date < 2027.3.3 }
+		has_country_flag = TFRKP_HN_hong_president
+		NOT = { has_country_flag = TFRKPHN_ge2027_done }
+		NOT = { has_country_flag = TFRKPHN_imp_done }	# 탄핵 갈래는 21대 조기 대선으로 이미 갈렸다 (taiwan_fix.py)
+		OR = {
+			has_global_flag = PRC_taiwan_war_lost
+			has_global_flag = PRC_taiwan_war_won
+		}
+	}
+	set_country_flag = TFRKPHN_ge2027_done
+	TFRKPHN_hong_update_support_display = yes
+	# 다음 대통령 정하기 (ge2027_order_fix.py)
+	if = {	# 개입 · 패전: 무조건 안철수
+		limit = { has_completed_focus = TFRKPHN_hong_b02_02 NOT = { has_global_flag = PRC_taiwan_war_lost } }
+		country_event = { id = tfrkphn.304 }
+	}
+	else_if = {	# 중립 · 승전: 무조건 황교안
+		limit = { NOT = { has_completed_focus = TFRKPHN_hong_b02_02 } has_global_flag = PRC_taiwan_war_lost }
+		country_event = { id = tfrkphn.305 }
+	}
+	else_if = {	# 중립 · 패전: 무조건 조원진
+		limit = { NOT = { has_completed_focus = TFRKPHN_hong_b02_02 } }
+		country_event = { id = tfrkphn.303 }
+	}
+	# 여기부터는 개입 · 승전
+	else_if = {	# 개헌 부결이면 무조건 오세훈 (amend_oh_fix.py)
+		limit = { has_country_flag = TFRKPHN_amend_rejected }
+		country_event = { id = tfrkphn.702 }
+	}
+	else_if = {	# 전당대회에서 이인제 선출 (마지막 중점)
+		limit = { has_country_flag = TFRKPHN_conv_lee }
+		country_event = { id = tfrkphn.701 }
+	}
+	else_if = {	# 전당대회에서 오세훈 선출 (마지막 중점)
+		limit = { has_country_flag = TFRKPHN_conv_oh }
+		country_event = { id = tfrkphn.702 }
+	}
+	else_if = {	# 전당대회에서 홍문표 선출 # hmp_succ
+		limit = { has_country_flag = TFRKPHN_conv_hmp }
+		country_event = { id = tfrkphn.7443 }
+	}
+	else_if = {	# tnoh 총리가 사표를 냈으면 지지도 50 이상 홍문표, 아니면 오세훈
+		limit = { has_country_flag = TFRKPHN_pq_lee_out }
+		country_event = { id = tfrkphn.702 }	# 출시판에서 홍문표 막음 (2026-12-18), 원래: 지지도 50 이상이면 7443
+	}
+	else_if = {	# 지지도 50 미만이면 무조건 오세훈 (amend_oh_fix.py)
+		limit = { check_variable = { TFRKPHN_support_avg < 50 } }
+		country_event = { id = tfrkphn.702 }
+	}
+	else = { country_event = { id = tfrkphn.701 } }	# 지지도 50 이상이면 이인제
+}
+
+# 제22대 총선(2024.4.10) 결과 이벤트: 홍준표 대통령 + 양안전쟁 참전 승전 경로
+			if = {
+				limit = {
+					NOT = { date < 2024.4.10 }
+					has_country_flag = TFRKP_HN_hong_president
+					has_global_flag = PRC_taiwan_war_lost
+					has_completed_focus = TFRKPHN_hong_b02_02
+					NOT = { has_country_flag = TFRKPHN_ge2024_done }
+					NOT = { has_country_flag = TFRKPHN_ge2024_sent }
+				}
+				set_country_flag = TFRKPHN_ge2024_sent
+				country_event = { id = tfrkphn.151 }
+			}
+			# 모래시계 검사: 이미 홍준표 대통령인 저장 파일에서도 모래시계 변수를 준비한다
+			if = {
+				limit = {
+					has_country_flag = TFRKP_HN_hong_president
+					NOT = { has_country_flag = TFRKPHN_hourglass_init }
+				}
+				TFRKPHN_hourglass_init = yes
+			}
+			if = {
+				limit = {
+					NOT = { date < 2021.10.10 }
+					NOT = { has_global_flag = TFRKPHN_dpk_convention_fired }
+					NOT = { has_country_flag = KOR_sided_with_yoon }
+					NOT = { has_country_flag = KOR_sided_with_lee }
+				}
+				set_global_flag = TFRKPHN_dpk_convention_fired
+				country_event = { id = tfrkphn.2 }
+			}
+			if = {
+				limit = {
+					NOT = { date < 2021.11.5 }
+					NOT = { has_global_flag = TFRKPHN_ppp_convention_fired }
+					NOT = { has_country_flag = KOR_sided_with_yoon }
+					NOT = { has_country_flag = KOR_sided_with_lee }
+				}
+				set_global_flag = TFRKPHN_ppp_convention_fired
+				country_event = { id = tfrkphn.1 }
+			}
+
+			# 2022.1.14 심상정 칩거
+			if = {
+				limit = {
+					NOT = { date < 2022.1.14 }
+					date < 2022.3.9
+					has_country_flag = TFRKP_HN_PPP_hong
+					has_country_flag = TFRKP_HN_DPK_lee_nakyeon
+					NOT = { has_global_flag = TFRKPHN_sim_seclusion }
+				}
+				set_global_flag = TFRKPHN_sim_seclusion
+				country_event = { id = tfrkphn.152 }
+			}
+
+			# 2022.2.20 이낙연 유세 말실수
+			if = {
+				limit = {
+					NOT = { date < 2022.2.20 }
+					date < 2022.3.9
+					has_country_flag = TFRKP_HN_DPK_lee_nakyeon
+					NOT = { has_global_flag = TFRKPHN_nak_gaffe_0220 }
+				}
+				set_global_flag = TFRKPHN_nak_gaffe_0220
+				country_event = { id = tfrkphn.140 }
+			}
+
+			# 홍준표 중점 트리 안전장치: 대선 후에도 홍준표 트리가 적용되지 않았다면 다시 적용한다
+			if = {
+				limit = {
+					NOT = { date < 2022.5.10 }
+					has_country_flag = TFRKP_HN_PPP_hong
+					has_country_flag = KOR_yoon_path
+					NOT = { has_country_flag = TFRKPHN_hong_term_over }
+					NOT = { has_country_flag = TFRKPHN_tree_confirmed }
+					has_focus_tree = TFRKPHN_hong_tree
+				}
+				set_country_flag = TFRKPHN_tree_confirmed
+				log = "TFRKPHN_DIAG hong tree confirmed active"
+			}
+			if = {
+				limit = {
+					NOT = { date < 2022.5.10 }
+					has_country_flag = TFRKP_HN_PPP_hong
+					has_country_flag = KOR_yoon_path
+					NOT = { has_country_flag = TFRKPHN_hong_term_over }	# 2027 대선 뒤 새 대통령 트리를 홍준표 트리로 되돌리지 않는다
+					NOT = { check_variable = { TFRKPHN_tree_retry > 30 } }
+					OR = {
+						NOT = { has_country_flag = TFRKP_HN_hong_president }
+						AND = {
+							NOT = { has_country_flag = TFRKPHN_tree_confirmed }
+							NOT = { has_focus_tree = TFRKPHN_hong_tree }
+						}
+					}
+				}
+				country_event = { id = tfrkphn.12 }
+			}
+
+			# 홍준표 트리: 양안전쟁 상태가 바뀌면 중점 트리 분기(2번 전쟁 / 3번 승리)를 새로 그린다
+			if = {
+				limit = {
+					has_country_flag = TFRKP_HN_hong_president
+					KOR_in_taiwan_war = yes
+					NOT = { has_country_flag = TFRKPHN_b02_shown }
+				}
+				set_country_flag = TFRKPHN_b02_shown
+				mark_focus_tree_layout_dirty = yes
+			}
+			if = {
+				limit = {
+					has_country_flag = TFRKP_HN_hong_president
+					KOR_in_taiwan_war = no
+					has_country_flag = TFRKPHN_b02_shown
+				}
+				clr_country_flag = TFRKPHN_b02_shown
+				mark_focus_tree_layout_dirty = yes
+			}
+			if = {
+				limit = {
+					has_country_flag = TFRKP_HN_hong_president
+					has_global_flag = PRC_taiwan_war_lost
+					NOT = { has_country_flag = TFRKPHN_b03_shown }
+				}
+				set_country_flag = TFRKPHN_b03_shown
+				mark_focus_tree_layout_dirty = yes
+			}
+			# 승전이든 패전이든 전쟁이 끝나면 1번 줄기를 지우도록 트리를 다시 그린다
+			if = {
+				limit = {
+					has_country_flag = TFRKP_HN_hong_president
+					OR = { has_global_flag = PRC_taiwan_war_lost has_global_flag = PRC_taiwan_war_won }
+					NOT = { has_country_flag = TFRKPHN_b01_hidden }
+				}
+				set_country_flag = TFRKPHN_b01_hidden
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+}
+
+# 사우디아라비아 내전이 일어나면 대한민국에 종량제 봉투 사재기 이벤트 (한 번만)
+on_actions = {
+	on_civil_war = {
+		effect = {
+			if = {
+				limit = {
+					OR = { original_tag = SAU FROM = { original_tag = SAU } }
+					NOT = { has_global_flag = TFRKPHN_sau_trashbag_shown }
+					country_exists = KOR
+				}
+				set_global_flag = TFRKPHN_sau_trashbag_shown
+				KOR = { country_event = { id = tfrkphn.328 days = 3 } }
+			}
+		}
+	}
+}

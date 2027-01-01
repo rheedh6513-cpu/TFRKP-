@@ -1,0 +1,167 @@
+# [안내] 삼김 다음 대선. nx_build.py가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7138
+	title = tfrkphn.7138.t
+	desc = tfrkphn.7138.d
+	picture = GFX_TFRKPHN_ph_7138
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7138.a
+		custom_effect_tooltip = TFRKPHN_nx_score_tt
+		hidden_effect = {
+			set_temp_variable = { TFRKPHN_nx_sc = 0 }
+			if = { limit = { check_variable = { TFRKPHN_brd_kbg_res = 1 } } add_to_temp_variable = { TFRKPHN_nx_sc = 2 } }
+			if = { limit = { has_stability > 0.5 } add_to_temp_variable = { TFRKPHN_nx_sc = 1 } }
+			if = { limit = { check_variable = { TFRKPHN_kbg_resist < 59.5 } } add_to_temp_variable = { TFRKPHN_nx_sc = 1 } }
+			if = { limit = { NOT = { has_country_flag = TFRKPHN_promise_broken } } add_to_temp_variable = { TFRKPHN_nx_sc = 1 } }
+			if = { limit = { has_variable = TFRKPHN_sk_le_pt } add_to_temp_variable = { TFRKPHN_nx_sc = TFRKPHN_sk_le_pt } }	# le_next 삼김의 지방선거
+			if = { limit = { has_country_flag = TFRKPHN_riv_won } add_to_temp_variable = { TFRKPHN_nx_sc = 1 } }	# rival 대결 저울
+			if = { limit = { has_country_flag = TFRKPHN_riv_lost } add_to_temp_variable = { TFRKPHN_nx_sc = -1 } }	# rival 대결 저울
+			if = { limit = { has_country_flag = TFRKPHN_sk_reb_pact } add_to_temp_variable = { TFRKPHN_nx_sc = 1 } }	# sk_reb
+			if = { limit = { has_country_flag = TFRKPHN_sk_reb_refused } add_to_temp_variable = { TFRKPHN_nx_sc = -1 } if = { limit = { check_variable = { TFRKPHN_sk_reb > 14.5 } } add_to_temp_variable = { TFRKPHN_nx_sc = -1 } } }	# sk_reb
+			if = { limit = { check_variable = { TFRKPHN_nx_sc > 3.5 } } country_event = { id = tfrkphn.7140 days = 20 } }
+			else = { country_event = { id = tfrkphn.7142 days = 20 } }
+		}
+	}
+}
+country_event = {
+	id = tfrkphn.7139
+	title = tfrkphn.7139.t
+	desc = tfrkphn.7139.d
+	picture = GFX_TFRKPHN_ph_7139
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7139.a
+		custom_effect_tooltip = TFRKPHN_nx_score_tt
+		hidden_effect = {
+			set_temp_variable = { TFRKPHN_nx_sc = 0 }
+			if = { limit = { check_variable = { TFRKPHN_brd_kdy_res = 1 } } add_to_temp_variable = { TFRKPHN_nx_sc = 2 } }
+			if = { limit = { has_stability > 0.5 } add_to_temp_variable = { TFRKPHN_nx_sc = 1 } }
+			if = { limit = { OR = { has_country_flag = TFRKPHN_kdy_debtfree check_variable = { TFRKPHN_kdy_debt < 30 } } } add_to_temp_variable = { TFRKPHN_nx_sc = 1 } }
+			if = { limit = { NOT = { has_country_flag = TFRKPHN_promise_broken } } add_to_temp_variable = { TFRKPHN_nx_sc = 1 } }
+			if = { limit = { has_variable = TFRKPHN_sk_le_pt } add_to_temp_variable = { TFRKPHN_nx_sc = TFRKPHN_sk_le_pt } }	# le_next 삼김의 지방선거
+			if = { limit = { has_country_flag = TFRKPHN_riv_won } add_to_temp_variable = { TFRKPHN_nx_sc = 1 } }	# rival 대결 저울
+			if = { limit = { has_country_flag = TFRKPHN_riv_lost } add_to_temp_variable = { TFRKPHN_nx_sc = -1 } }	# rival 대결 저울
+			if = { limit = { has_country_flag = TFRKPHN_sk_reb_pact } add_to_temp_variable = { TFRKPHN_nx_sc = 1 } }	# sk_reb
+			if = { limit = { has_country_flag = TFRKPHN_sk_reb_refused } add_to_temp_variable = { TFRKPHN_nx_sc = -1 } if = { limit = { check_variable = { TFRKPHN_sk_reb > 14.5 } } add_to_temp_variable = { TFRKPHN_nx_sc = -1 } } }	# sk_reb
+			if = { limit = { check_variable = { TFRKPHN_nx_sc > 3.5 } } country_event = { id = tfrkphn.7140 days = 20 } }
+			else = { country_event = { id = tfrkphn.7142 days = 20 } }
+		}
+	}
+}
+country_event = {
+	id = tfrkphn.7140
+	title = tfrkphn.7140.t
+	desc = tfrkphn.7140.d
+	picture = GFX_TFRKPHN_ph_7140
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7140.a
+		custom_effect_tooltip = TFRKPHN_nx_a_tt
+		set_country_flag = TFRKPHN_nx_pick_a
+		hidden_effect = { country_event = { id = tfrkphn.7141 days = 30 } }
+	}
+	option = {
+		name = tfrkphn.7140.b
+		custom_effect_tooltip = TFRKPHN_nx_b_tt
+		set_country_flag = TFRKPHN_nx_pick_b
+		hidden_effect = { country_event = { id = tfrkphn.7141 days = 30 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7141
+	title = tfrkphn.7141.t
+	desc = tfrkphn.7141.d
+	picture = GFX_TFRKPHN_sk_7141
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7141.a
+		add_stability = 0.05
+		set_country_flag = TFRKPHN_nx_good
+		# nx_trees: 맺음말 tfrkphn.7161 은 이제 다음 대통령 트리의 아쉬운 결말 30일 뒤에 나온다
+		hidden_effect = {
+			set_politics = { ruling_party = social_liberal elections_allowed = yes }
+			if = {
+				limit = { has_country_flag = TFRKPHN_samkim_kbg_pm has_country_flag = TFRKPHN_nx_pick_a }
+				if = { limit = { NOT = { has_character = KOR_TFRKPHN_kdy_char } } recruit_character = KOR_TFRKPHN_kdy_char }
+				KOR_TFRKPHN_kdy_char = { promote_character = yes } load_focus_tree = { tree = TFRKPHN_n2kdy_tree keep_completed = no } mark_focus_tree_layout_dirty = yes set_country_flag = TFRKPHN_n2_kdy TFRKPHN_n2_cab_kdy = yes set_country_flag = { flag = TFRKPHN_n2_term days = 1460 } if = { limit = { has_global_flag = PRC_japanese_gaw_victory_global } set_country_flag = TFRKPHN_n2_gaw_seen }	# nx_trees # nx_cab # nx_win
+				if = { limit = { has_idea = TFRKPHN_sk_kbg_kim_dong_yeon_EM } remove_ideas = TFRKPHN_sk_kbg_kim_dong_yeon_EM }
+			}
+			if = {
+				limit = { has_country_flag = TFRKPHN_samkim_kbg_pm has_country_flag = TFRKPHN_nx_pick_b }
+				if = { limit = { NOT = { has_character = KOR_TFRKPHN_ijs_char } } recruit_character = KOR_TFRKPHN_ijs_char }	# nx_ijs
+				KOR_TFRKPHN_ijs_char = { promote_character = yes } load_focus_tree = { tree = TFRKPHN_n2ijs_tree keep_completed = no } mark_focus_tree_layout_dirty = yes set_country_flag = TFRKPHN_n2_ijs TFRKPHN_n2_cab_ijs = yes set_country_flag = { flag = TFRKPHN_n2_term days = 1460 } if = { limit = { has_global_flag = PRC_japanese_gaw_victory_global } set_country_flag = TFRKPHN_n2_gaw_seen }	# nx_trees # nx_cab # nx_win
+				if = { limit = { has_idea = TFRKPHN_sk_kbg_im_jong_seok_HM } remove_ideas = TFRKPHN_sk_kbg_im_jong_seok_HM }
+			}
+			if = {
+				limit = { has_country_flag = TFRKPHN_samkim_kdy_pm has_country_flag = TFRKPHN_nx_pick_a }
+				if = { limit = { NOT = { has_character = KOR_TFRKPHN_kbg_char } } recruit_character = KOR_TFRKPHN_kbg_char }
+				KOR_TFRKPHN_kbg_char = { promote_character = yes } load_focus_tree = { tree = TFRKPHN_n2kbg_tree keep_completed = no } mark_focus_tree_layout_dirty = yes set_country_flag = TFRKPHN_n2_kbg TFRKPHN_n2_cab_kbg = yes set_country_flag = { flag = TFRKPHN_n2_term days = 1460 } if = { limit = { has_global_flag = PRC_japanese_gaw_victory_global } set_country_flag = TFRKPHN_n2_gaw_seen }	# nx_trees # nx_cab # nx_win
+				if = { limit = { has_idea = TFRKPHN_sk_kdy_kim_bu_gyeom_HM } remove_ideas = TFRKPHN_sk_kdy_kim_bu_gyeom_HM }
+			}
+			if = {
+				limit = { has_country_flag = TFRKPHN_samkim_kdy_pm has_country_flag = TFRKPHN_nx_pick_b }
+				if = { limit = { NOT = { has_character = KOR_TFRKPHN_hng_char } } recruit_character = KOR_TFRKPHN_hng_char }
+				KOR_TFRKPHN_hng_char = { promote_character = yes } load_focus_tree = { tree = TFRKPHN_n2hng_tree keep_completed = no } mark_focus_tree_layout_dirty = yes set_country_flag = TFRKPHN_n2_hng TFRKPHN_n2_cab_hng = yes set_country_flag = { flag = TFRKPHN_n2_term days = 1460 } if = { limit = { has_global_flag = PRC_japanese_gaw_victory_global } set_country_flag = TFRKPHN_n2_gaw_seen }	# nx_trees # nx_cab # nx_win
+				if = { limit = { has_idea = TFRKPHN_sk_kdy_hong_nam_gi_EM } remove_ideas = TFRKPHN_sk_kdy_hong_nam_gi_EM }
+			}
+		}
+	}
+}
+country_event = {
+	id = tfrkphn.7142
+	title = tfrkphn.7142.t
+	desc = tfrkphn.7142.d
+	picture = GFX_TFRKPHN_ph_7142
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7142.a
+		add_stability = -0.03
+		hidden_effect = { country_event = { id = tfrkphn.7143 days = 30 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7143
+	title = tfrkphn.7143.t
+	desc = tfrkphn.7143.d
+	picture = GFX_TFRKPHN_ph_7143
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7143.a
+		custom_effect_tooltip = TFRKPHN_nx_split_tt
+		add_stability = -0.05
+		set_country_flag = TFRKPHN_nx_split
+		# nx_trees: 맺음말 tfrkphn.7162 은 이제 다음 대통령 트리의 아쉬운 결말 30일 뒤에 나온다
+		hidden_effect = {
+			set_politics = { ruling_party = conservative elections_allowed = yes }
+			end_coalition = yes
+			if = { limit = { NOT = { has_character = KOR_TFRKPHN_kys_char } } recruit_character = KOR_TFRKPHN_kys_char }
+			KOR_TFRKPHN_kys_char = { promote_character = yes } load_focus_tree = { tree = TFRKPHN_n2kys_tree keep_completed = no } mark_focus_tree_layout_dirty = yes set_country_flag = TFRKPHN_n2_kys TFRKPHN_n2_cab_kys = yes set_country_flag = { flag = TFRKPHN_n2_term days = 1460 } if = { limit = { has_global_flag = PRC_japanese_gaw_victory_global } set_country_flag = TFRKPHN_n2_gaw_seen }	# nx_trees # nx_cab # nx_win
+			TFRKPHN_samkim_cab_kms = yes
+			if = { limit = { has_idea = TFRKPHN_sk_kms_kwon_young_se_HM } remove_ideas = TFRKPHN_sk_kms_kwon_young_se_HM }
+		}
+	}
+}
+country_event = {
+	id = tfrkphn.7161
+	title = tfrkphn.7161.t
+	desc = tfrkphn.7161.d
+	picture = GFX_TFRKPHN_ph_7161
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7161.a
+		set_country_flag = TFRKPHN_nx_epilogue
+	}
+}
+country_event = {
+	id = tfrkphn.7162
+	title = tfrkphn.7162.t
+	desc = tfrkphn.7162.d
+	picture = GFX_TFRKPHN_ph_7162
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7162.a
+		set_country_flag = TFRKPHN_nx_epilogue
+	}
+}

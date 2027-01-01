@@ -1,0 +1,1836 @@
+# [안내] 홍준표 중점 트리. 위치는 x/y와 relative_position_id, 이름과 설명은 localisation/korean/TFRKP_HN_hong_focus_l_korean.yml. 자세한 방법은 TUTORIAL_KO.md 참고.
+# [안내] 수정 방법: 모드 폴더의 TUTORIAL_KO.md 7~9장 참고. 새 이름에는 TFRKPHN_ 접두어를 붙이세요.
+focus_tree = {
+	id = TFRKPHN_hong_tree
+
+	country = {
+		factor = 0
+	}
+	default = no
+
+	continuous_focus_position = { x = 50 y = 1170 }
+
+	focus = {
+		id = TFRKPHN_hong_b01_01
+		icon = GFX_focus_TFRKPHN_hong_start
+		# 전쟁 전 줄기(1번)는 양안전쟁이 끝나면(승패 결정) 통째로 사라진다. 이미 완료한 중점 효과와 완료 기록은 그대로 남는다
+		allow_branch = {
+			NOT = {
+				has_global_flag = PRC_taiwan_war_lost
+				has_global_flag = PRC_taiwan_war_won
+			}
+		}
+		x = 6
+		y = 0
+		cost = 4
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.583 days = 8 } }	# 야당의 얼굴 (opp_hong_build.py)
+			hidden_effect = { country_event = { id = tfrkphn.572 days = 12 } }	# 오세훈 이야기 (oh_hong_build.py)
+			hidden_effect = { country_event = { id = tfrkphn.568 days = 3 } }	# 변방에서 온 사람 (arc_build.py)
+			hidden_effect = { country_event = { id = tfrkphn.513 days = 5 } }	# 유승민 이야기 (yoo_hong_build.py)
+			add_stability = 0.10
+			country_event = { id = tfrkphn.720 }
+			# tnow 청와대와 총리공관, 국회 본회의가 출범 때부터 열린다
+			hidden_effect = { country_event = { id = tfrkphn.7430 days = 3 } }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b01_02
+		icon = GFX_focus_TFRKPHN_after_storm
+		x = 6
+		y = 1
+		cost = 4
+		prerequisite = { focus = TFRKPHN_hong_b01_01 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.587 days = 40 } }	# 정청래 이야기 (jcr_build.py)
+			hidden_effect = { country_event = { id = tfrkphn.584 days = 4 } }
+			hidden_effect = { country_event = { id = tfrkphn.7548 days = 300 } }	# 이재명 「체포동의안」 (2026-12-08)	# 야당의 얼굴 (opp_hong_build.py)
+			hidden_effect = { country_event = { id = tfrkphn.563 days = 20 } }	# 쓸 만한 사람 (arc_build.py)
+			set_temp_variable = { income_var_temp = -15 }
+			add_income_with_inflation = yes
+			# 원래 b01_03·04·05 에 있던 결정 탭 해금을 이리로 옮겼다 (그 중점들은 주요 추진 정책으로 바뀜)
+			unlock_decision_category_tooltip = TFRKPHN_hong_minsim_category
+			unlock_decision_category_tooltip = TFRKPHN_hong_invest_category
+			custom_effect_tooltip = TFRKPHN_hong_b01_05_tt
+			hidden_effect = {
+				set_variable = { TFRKPHN_select_region_var = 0 }
+				TFRKPHN_hong_update_support_display = yes
+			}
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b01_03
+		icon = GFX_focus_TFRKPHN_bar_exam
+		x = 4
+		y = 2
+		cost = 4
+		prerequisite = { focus = TFRKPHN_hong_b01_02 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			# tnow 법안이 된다: 원래 효과는 TFRKPHN_bl_pass_6 로 옮겼다
+			hidden_effect = { country_event = { id = tfrkphn.585 days = 3 } }	# 야당의 얼굴 (opp_hong_build.py)
+			TFRKPHN_bl_submit_6 = yes
+			effect_tooltip = { TFRKPHN_bl_pass_6 = yes }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b01_04
+		icon = GFX_focus_TFRKPHN_hong_f_b01_04
+		x = 6
+		y = 2
+		cost = 2
+		prerequisite = { focus = TFRKPHN_hong_b01_02 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			# tnow 법안이 된다: 원래 효과는 TFRKPHN_bl_pass_7 로 옮겼다
+			TFRKPHN_bl_submit_7 = yes
+			effect_tooltip = { TFRKPHN_bl_pass_7 = yes }
+			# tnow
+			if = { limit = { has_country_flag = TFRKPHN_pq_on } custom_effect_tooltip = TFRKPHN_tnoh_pq_p5_tt hidden_effect = { set_temp_variable = { TFRKPHN_pq_d = 5 } TFRKPHN_pq_shift = yes } }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b01_05
+		icon = GFX_focus_TFRKPHN_phased_volunteer
+		x = 8
+		y = 2
+		cost = 4
+		prerequisite = { focus = TFRKPHN_hong_b01_02 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			# tnow 법안이 된다: 원래 효과는 TFRKPHN_bl_pass_8 로 옮겼다
+			TFRKPHN_bl_submit_8 = yes
+			effect_tooltip = { TFRKPHN_bl_pass_8 = yes }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b01_06
+		icon = GFX_focus_TFRKPHN_suneung_expand
+		x = 3
+		y = 3
+		cost = 4
+		prerequisite = { focus = TFRKPHN_hong_b01_03 }
+		prerequisite = { focus = TFRKPHN_hong_b01_04 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			# tnow 법안이 된다: 원래 효과는 TFRKPHN_bl_pass_9 로 옮겼다
+			TFRKPHN_bl_submit_9 = yes
+			effect_tooltip = { TFRKPHN_bl_pass_9 = yes }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b01_07
+		icon = GFX_focus_TFRKPHN_police_bureau
+		x = 5
+		y = 3
+		cost = 4
+		prerequisite = { focus = TFRKPHN_hong_b01_03 }
+		prerequisite = { focus = TFRKPHN_hong_b01_04 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			# tnow 법안이 된다: 원래 효과는 TFRKPHN_bl_pass_10 로 옮겼다
+			TFRKPHN_bl_submit_10 = yes
+			effect_tooltip = { TFRKPHN_bl_pass_10 = yes }
+			# tnow
+			if = { limit = { has_country_flag = TFRKPHN_pq_on } custom_effect_tooltip = TFRKPHN_tnoh_pq_m5_tt hidden_effect = { set_temp_variable = { TFRKPHN_pq_d = -5 } TFRKPHN_pq_shift = yes } }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b01_08
+		icon = GFX_focus_TFRKPHN_broadcast_private
+		x = 7
+		y = 3
+		cost = 4
+		prerequisite = { focus = TFRKPHN_hong_b01_05 }
+		prerequisite = { focus = TFRKPHN_hong_b01_04 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			# tnow 법안이 된다: 원래 효과는 TFRKPHN_bl_pass_11 로 옮겼다
+			TFRKPHN_bl_submit_11 = yes
+			effect_tooltip = { TFRKPHN_bl_pass_11 = yes }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b01_09
+		icon = GFX_focus_TFRKPHN_nuclear_sharing
+		x = 9
+		y = 3
+		cost = 4
+		prerequisite = { focus = TFRKPHN_hong_b01_05 }
+		prerequisite = { focus = TFRKPHN_hong_b01_04 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.574 days = 6 } }	# 오세훈 이야기 (oh_hong_build.py)
+			hidden_effect = { country_event = { id = tfrkphn.564 days = 10 } }	# 반대 한 표 (arc_build.py)
+			country_event = tfrkphn.81
+			# tnow
+			if = { limit = { has_country_flag = TFRKPHN_pq_on } custom_effect_tooltip = TFRKPHN_tnoh_pq_m5_tt hidden_effect = { set_temp_variable = { TFRKPHN_pq_d = -5 } TFRKPHN_pq_shift = yes } }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b01_10
+		icon = GFX_focus_TFRKPHN_livelihood_conservative
+		x = 4
+		y = 4
+		cost = 4
+		prerequisite = { focus = TFRKPHN_hong_b01_06 focus = TFRKPHN_hong_b01_07 focus = TFRKPHN_hong_b01_08 focus = TFRKPHN_hong_b01_09 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.725
+			# tnow
+			if = { limit = { has_country_flag = TFRKPHN_pq_on } custom_effect_tooltip = TFRKPHN_tnoh_pq_p5_tt hidden_effect = { set_temp_variable = { TFRKPHN_pq_d = 5 } TFRKPHN_pq_shift = yes } }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b01_11
+		icon = GFX_focus_TFRKPHN_security_conservative
+		x = 8
+		y = 4
+		cost = 4
+		prerequisite = { focus = TFRKPHN_hong_b01_06 focus = TFRKPHN_hong_b01_07 focus = TFRKPHN_hong_b01_08 focus = TFRKPHN_hong_b01_09 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.726
+			# tnow
+			if = { limit = { has_country_flag = TFRKPHN_pq_on } custom_effect_tooltip = TFRKPHN_tnoh_pq_m5_tt hidden_effect = { set_temp_variable = { TFRKPHN_pq_d = -5 } TFRKPHN_pq_shift = yes } }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b01_13
+		icon = GFX_focus_TFRKPHN_burning_flame
+		# 양안전쟁이 벌어지는 동안에만 보인다: 전쟁 전에는 숨겨져 있고, 전쟁이 끝나거나 이 중점을 끝내면 트리에서 사라진다
+		allow_branch = {
+			KOR_in_taiwan_war = yes
+			NOT = { has_global_flag = PRC_taiwan_war_lost }
+			NOT = { has_global_flag = PRC_taiwan_war_won }
+			NOT = { has_completed_focus = TFRKPHN_hong_b01_13 }
+		}
+		x = 6
+		y = 5
+		cost = 4
+		prerequisite = { focus = TFRKPHN_hong_b01_10 focus = TFRKPHN_hong_b01_11 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.727
+			hidden_effect = { mark_focus_tree_layout_dirty = yes }	# 끝내면 트리를 다시 그려 이 중점을 지운다
+		}
+	}
+
+
+	### 양안전쟁 중점 (2-N, 전쟁이 시작되면 나타남) ###
+
+	focus = {
+		id = TFRKPHN_hong_b02_01
+		icon = GFX_focus_TFRKPHN_taiwan_bill
+		allow_branch = {
+			KOR_in_taiwan_war = yes
+		}
+		relative_position_id = TFRKPHN_hong_b01_01
+		cost = 2
+		x = 9
+		y = 0
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.586	# 표결 전날 밤을 거쳐 표결(729)로 (opp_hong_build.py)
+			hidden_effect = { country_event = { id = tfrkphn.85 days = 3 } }	# 여론조사 금지 (자동)
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b02_02
+		icon = GFX_focus_TFRKPHN_taiwan_law
+		relative_position_id = TFRKPHN_hong_b02_01
+		prerequisite = { focus = TFRKPHN_hong_b02_01 }
+		mutually_exclusive = { focus = TFRKPHN_hong_b02_03 }
+		available = { has_country_flag = TFRKPHN_hong_tw_bill_passed }
+		cost = 2
+		x = -2
+		y = 1
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7891 days = 1 } }	# 대만지원법 표결 (tools/dpk_fall)
+			country_event = tfrkphn.730	hidden_effect = { country_event = { id = tfrkphn.709 days = 60 } }	# 대만 파병 반대 시민대행진
+			# tnow 전시 내각
+			hidden_effect = { country_event = { id = tfrkphn.7431 days = 5 } }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b02_03
+		icon = GFX_focus_TFRKPHN_hong_rejected
+		relative_position_id = TFRKPHN_hong_b02_01
+		prerequisite = { focus = TFRKPHN_hong_b02_01 }
+		mutually_exclusive = { focus = TFRKPHN_hong_b02_02 }
+		available = { has_country_flag = TFRKPHN_hong_tw_bill_rejected }
+		cost = 2
+		x = 3
+		y = 1
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.36
+			country_event = tfrkphn.570	# 직인 날인 거부 사건: 강제로 가결 갈래로 (seal_build.py)
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b02_04
+		icon = GFX_focus_TFRKPHN_hong_ammo
+		relative_position_id = TFRKPHN_hong_b02_02
+		prerequisite = { focus = TFRKPHN_hong_b02_02 }
+		cost = 4
+		x = -2
+		y = 1
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.31
+			CHI = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = KOR }
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 producer = KOR }
+				add_equipment_to_stockpile = { type = support_equipment amount = 500 producer = KOR }
+			}
+			JAP = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = KOR }
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 producer = KOR }
+				add_equipment_to_stockpile = { type = support_equipment amount = 500 producer = KOR }
+			}
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b02_05
+		icon = GFX_focus_TFRKPHN_reassure_people
+		relative_position_id = TFRKPHN_hong_b02_02
+		prerequisite = { focus = TFRKPHN_hong_b02_02 }
+		cost = 4
+		x = 0
+		y = 1
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.733
+			add_stability = 0.10
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b02_06
+		icon = GFX_focus_TFRKPHN_sea_supply
+		relative_position_id = TFRKPHN_hong_b02_03
+		prerequisite = { focus = TFRKPHN_hong_b02_03 }
+		cost = 4
+		x = -1
+		y = 1
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.37
+			add_equipment_to_stockpile = { type = convoy_1 amount = 100 producer = KOR }
+			if = {
+				limit = { country_exists = JAP }
+				JAP = { add_equipment_to_stockpile = { type = convoy_1 amount = 100 producer = KOR } }
+			}
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b02_07
+		icon = GFX_focus_TFRKPHN_condemn_china
+		relative_position_id = TFRKPHN_hong_b02_03
+		prerequisite = { focus = TFRKPHN_hong_b02_03 }
+		cost = 4
+		x = 1
+		y = 1
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.739
+			if = {
+				limit = { country_exists = GER }
+				GER = { add_opinion_modifier = { target = KOR modifier = TFRKPHN_condemn_china } }
+				add_opinion_modifier = { target = GER modifier = TFRKPHN_condemn_china }
+			}
+			if = {
+				limit = { country_exists = FRA }
+				FRA = { add_opinion_modifier = { target = KOR modifier = TFRKPHN_condemn_china } }
+				add_opinion_modifier = { target = FRA modifier = TFRKPHN_condemn_china }
+			}
+			if = {
+				limit = { country_exists = ENG }
+				ENG = { add_opinion_modifier = { target = KOR modifier = TFRKPHN_condemn_china } }
+				add_opinion_modifier = { target = ENG modifier = TFRKPHN_condemn_china }
+			}
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b02_08
+		icon = GFX_focus_TFRKPHN_rear_fight
+		relative_position_id = TFRKPHN_hong_b02_04
+		prerequisite = { focus = TFRKPHN_hong_b02_04 }
+		cost = 4
+		x = 0
+		y = 1
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.565 days = 7 } }	# 울산에 갔던 사람 (arc_build.py)
+			country_event = tfrkphn.32
+			unlock_decision_category_tooltip = TFRKPHN_hong_rear_category
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b02_09
+		icon = GFX_focus_TFRKPHN_hong_hard_nk
+		relative_position_id = TFRKPHN_hong_b02_05
+		prerequisite = { focus = TFRKPHN_hong_b02_05 }
+		cost = 4
+		x = 0	# 패전 가지 b05_06과 같은 칸(14, 3)에 겹쳐서 한 칸 왼쪽으로 (2026-12-04 검수)
+		y = 1
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.34
+			if = {
+				limit = { country_exists = PRK }
+				PRK = {
+					add_stability = -0.15
+					add_war_support = -0.20
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b02_10
+		icon = GFX_focus_TFRKPHN_still_must_act
+		relative_position_id = TFRKPHN_hong_b02_06
+		prerequisite = { focus = TFRKPHN_hong_b02_06 }
+		cost = 4
+		x = 0
+		y = 1
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.38
+			add_stability = 0.05
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b02_11
+		icon = GFX_focus_TFRKPHN_hong_kdef_europe
+		relative_position_id = TFRKPHN_hong_b02_07
+		prerequisite = { focus = TFRKPHN_hong_b02_07 }
+		cost = 4
+		x = 0
+		y = 2
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.40
+			set_temp_variable = { income_var_temp = 20 }
+			add_income_with_inflation = yes
+			1412 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			if = {
+				limit = { country_exists = POL }
+				POL = { add_opinion_modifier = { target = KOR modifier = TFRKPHN_condemn_china } }
+			}
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b02_12
+		icon = GFX_focus_TFRKPHN_troop_dispatch
+		relative_position_id = TFRKPHN_hong_b02_08
+		prerequisite = { focus = TFRKPHN_hong_b02_08 }
+		prerequisite = { focus = TFRKPHN_hong_b02_09 }
+		cost = 4
+		x = 1
+		y = 2
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.35
+			add_ideas = TFRKPHN_free_volunteers
+			custom_effect_tooltip = TFRKPHN_free_volunteers_tt
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b02_13
+		icon = GFX_focus_TFRKPHN_secret_support
+		relative_position_id = TFRKPHN_hong_b02_10
+		prerequisite = { focus = TFRKPHN_hong_b02_10 }
+		prerequisite = { focus = TFRKPHN_hong_b02_11 }
+		cost = 4
+		x = 1
+		y = 2
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.741
+			CHI = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = KOR }
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 producer = KOR }
+				add_equipment_to_stockpile = { type = support_equipment amount = 500 producer = KOR }
+			}
+			JAP = {
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = KOR }
+				add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 producer = KOR }
+				add_equipment_to_stockpile = { type = support_equipment amount = 500 producer = KOR }
+			}
+		}
+	}
+
+	# >>> 개입 패전 갈래 (defeat_build.py)
+	### 개입 패전 중점 (5-N, 참전했는데 중국이 이기면 나타남) ###
+	focus = {
+		id = TFRKPHN_hong_b05_01
+		icon = GFX_focus_TFRKPHN_def_abyss
+		allow_branch = {
+			has_global_flag = PRC_taiwan_war_won
+			has_completed_focus = TFRKPHN_hong_b02_02
+		}
+		relative_position_id = TFRKPHN_hong_b01_01
+		x = 8
+		y = 7	# b02 갈래와 겹쳐서 아래로 (2026-12-04)
+		bypass = { has_country_flag = TFRKPHN_imp_done }	# 탄핵 가결되면 남은 패전 중점은 건너뛴다 (2026-11-21 20시 05분)
+		cost = 2.25	# 패전 루트 0.75배 (defeat_half.py)
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_stability = -0.10
+			add_war_support = -0.15
+			custom_effect_tooltip = TFRKPHN_defeat_sup_m8_tt hidden_effect = { set_temp_variable = { TFRKPHN_support_delta = -8 } TFRKPHN_support_add_all = yes }
+			# tnow 백일 위기
+			custom_effect_tooltip = TFRKPHN_hc_start_tt
+			hidden_effect = { country_event = { id = tfrkphn.7433 days = 2 } }
+		}
+	}
+	focus = {
+		id = TFRKPHN_hong_b05_02
+		icon = GFX_focus_TFRKPHN_def_fallout
+		relative_position_id = TFRKPHN_hong_b05_01
+		prerequisite = { focus = TFRKPHN_hong_b05_01 }
+		x = 0
+		y = 1
+		bypass = { has_country_flag = TFRKPHN_imp_done }	# 탄핵 가결되면 남은 패전 중점은 건너뛴다 (2026-11-21 20시 05분)
+		cost = 2.25	# 패전 루트 0.75배 (defeat_half.py)
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7876 days = 2 } }	# 나락 가지 사건 (tools/hong_fall)
+			add_stability = -0.05
+			add_political_power = -50
+			custom_effect_tooltip = TFRKPHN_defeat_sup_m5_tt hidden_effect = { set_temp_variable = { TFRKPHN_support_delta = -5 } TFRKPHN_support_add_all = yes }
+			custom_effect_tooltip = TFRKPHN_imp_start_tt hidden_effect = { TFRKPHN_imp_start = yes }
+		}
+	}
+	focus = {
+		id = TFRKPHN_hong_b05_03
+		icon = GFX_focus_TFRKPHN_def_anticom
+		relative_position_id = TFRKPHN_hong_b05_01
+		prerequisite = { focus = TFRKPHN_hong_b05_02 }
+		x = -2
+		y = 2
+		mutually_exclusive = { focus = TFRKPHN_hong_b05_04 focus = TFRKPHN_hong_b05_05 }
+		bypass = { has_country_flag = TFRKPHN_imp_done }	# 탄핵 가결되면 남은 패전 중점은 건너뛴다 (2026-11-21 20시 05분)
+		cost = 2.25	# 패전 루트 0.75배 (defeat_half.py)
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7877 days = 2 } }	# 나락 가지 사건 (tools/hong_fall)
+			add_war_support = 0.05
+			add_stability = -0.03
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = TFRKPHN_hong_b05_04
+		icon = GFX_focus_TFRKPHN_def_coalition
+		relative_position_id = TFRKPHN_hong_b05_01
+		prerequisite = { focus = TFRKPHN_hong_b05_02 }
+		x = 0
+		y = 2
+		mutually_exclusive = { focus = TFRKPHN_hong_b05_03 focus = TFRKPHN_hong_b05_05 }
+		bypass = { has_country_flag = TFRKPHN_imp_done }	# 탄핵 가결되면 남은 패전 중점은 건너뛴다 (2026-11-21 20시 05분)
+		cost = 2.25	# 패전 루트 0.75배 (defeat_half.py)
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7878 days = 2 } }	# 나락 가지 사건 (tools/hong_fall)
+			add_stability = 0.05
+			add_political_power = -75
+		}
+	}
+	focus = {
+		id = TFRKPHN_hong_b05_05
+		icon = GFX_focus_TFRKPHN_def_ahn
+		relative_position_id = TFRKPHN_hong_b05_01
+		prerequisite = { focus = TFRKPHN_hong_b05_02 }
+		x = 2
+		y = 2
+		mutually_exclusive = { focus = TFRKPHN_hong_b05_03 focus = TFRKPHN_hong_b05_04 }
+		bypass = { has_country_flag = TFRKPHN_imp_done }	# 탄핵 가결되면 남은 패전 중점은 건너뛴다 (2026-11-21 20시 05분)
+		cost = 2.25	# 패전 루트 0.75배 (defeat_half.py)
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7879 days = 2 } }	# 나락 가지 사건 (tools/hong_fall)
+			add_stability = 0.02
+			add_political_power = -25
+			custom_effect_tooltip = TFRKPHN_defeat_sup_p2_tt hidden_effect = { set_temp_variable = { TFRKPHN_support_delta = 2 } TFRKPHN_support_add_all = yes }
+		}
+	}
+	focus = {
+		id = TFRKPHN_hong_b05_06
+		icon = GFX_focus_TFRKPHN_hong_f_b05_06
+		relative_position_id = TFRKPHN_hong_b05_01
+		prerequisite = { focus = TFRKPHN_hong_b05_03 focus = TFRKPHN_hong_b05_04 focus = TFRKPHN_hong_b05_05 }
+		x = 0
+		y = 3
+		bypass = { has_country_flag = TFRKPHN_imp_done }	# 탄핵 가결되면 남은 패전 중점은 건너뛴다 (2026-11-21 20시 05분)
+		cost = 2.25	# 패전 루트 0.75배 (defeat_half.py)
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7880 days = 2 } }	# 나락 가지 사건 (tools/hong_fall)
+			add_stability = -0.05
+			custom_effect_tooltip = TFRKPHN_defeat_sup_m5_tt hidden_effect = { set_temp_variable = { TFRKPHN_support_delta = -5 } TFRKPHN_support_add_all = yes }
+		}
+	}
+	focus = {
+		id = TFRKPHN_hong_b05_07
+		icon = GFX_focus_TFRKPHN_hong_f_b05_07
+		relative_position_id = TFRKPHN_hong_b05_01
+		prerequisite = { focus = TFRKPHN_hong_b05_06 }
+		x = -1
+		y = 4
+		mutually_exclusive = { focus = TFRKPHN_hong_b05_08 }
+		bypass = { has_country_flag = TFRKPHN_imp_done }	# 탄핵 가결되면 남은 패전 중점은 건너뛴다 (2026-11-21 20시 05분)
+		cost = 2.25	# 패전 루트 0.75배 (defeat_half.py)
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7881 days = 2 } }	# 나락 가지 사건 (tools/hong_fall)
+			add_political_power = 50
+			add_stability = -0.02
+			custom_effect_tooltip = TFRKPHN_defeat_sup_m3_tt hidden_effect = { set_temp_variable = { TFRKPHN_support_delta = -3 } TFRKPHN_support_add_all = yes }
+			set_country_flag = TFRKPHN_defeat_dodge
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_imp_on } TFRKPHN_imp_refresh = yes } }
+		}
+	}
+	focus = {
+		id = TFRKPHN_hong_b05_08
+		icon = GFX_focus_TFRKPHN_hong_f_b05_08
+		relative_position_id = TFRKPHN_hong_b05_01
+		prerequisite = { focus = TFRKPHN_hong_b05_06 }
+		x = 1
+		y = 4
+		mutually_exclusive = { focus = TFRKPHN_hong_b05_07 }
+		bypass = { has_country_flag = TFRKPHN_imp_done }	# 탄핵 가결되면 남은 패전 중점은 건너뛴다 (2026-11-21 20시 05분)
+		cost = 2.25	# 패전 루트 0.75배 (defeat_half.py)
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7882 days = 2 } }	# 나락 가지 사건 (tools/hong_fall)
+			add_war_support = 0.05
+			add_political_power = -50
+			add_stability = -0.03
+			custom_effect_tooltip = TFRKPHN_defeat_sup_p2_tt hidden_effect = { set_temp_variable = { TFRKPHN_support_delta = 2 } TFRKPHN_support_add_all = yes }
+			set_country_flag = TFRKPHN_defeat_counter
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_imp_on } TFRKPHN_imp_refresh = yes } }
+		}
+	}
+	focus = {
+		id = TFRKPHN_hong_b05_09
+		icon = GFX_focus_TFRKPHN_hong_f_b05_09
+		relative_position_id = TFRKPHN_hong_b05_01
+		prerequisite = { focus = TFRKPHN_hong_b05_07 focus = TFRKPHN_hong_b05_08 }
+		x = 0
+		y = 5
+		cost = 14.29	# 100일 (사용자 2026-11-29)
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_ge22_wait_tt always = no } }	# 절대 못 찍는다
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.7330 } }	# 억지로 끝내면 맛이 간 대통령
+		}
+	}
+	focus = {
+		id = TFRKPHN_hong_b05_10
+		icon = GFX_focus_TFRKPHN_hong_f_b05_10
+		allow_branch = { has_country_flag = TFRKPHN_imp_done }
+		relative_position_id = TFRKPHN_hong_b05_01
+		x = 0
+		y = 6
+		cost = 7.5	# 패전 루트 0.75배 (defeat_half.py)
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_imp_elec_cd_tt always = no } }
+		cancelable = no
+		continue_if_invalid = yes
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			set_country_flag = TFRKPHN_imp_election_done
+			if = { limit = { has_country_flag = TFRKPHN_e21_unified has_country_flag = TFRKPHN_e21_cand_sim } country_event = tfrkphn.7218 }
+			else_if = { limit = { has_country_flag = TFRKPHN_e21_unified } country_event = tfrkphn.7030 }
+			else = { country_event = tfrkphn.7031 }
+		}
+	}
+	# <<< 개입 패전 갈래
+
+	### 승전 중점 (3-N, 중국이 패배하면 나타남) ###
+
+	focus = {
+		id = TFRKPHN_hong_b03_01
+		icon = GFX_focus_TFRKPHN_hong_f_b03_01
+		allow_branch = {
+			has_global_flag = PRC_taiwan_war_lost
+		}
+		relative_position_id = TFRKPHN_hong_b01_01
+		cost = 2
+		x = 26
+		y = 0
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.50
+			add_stability = 0.10
+			add_war_support = 0.10
+			# tnoh 승리의 청구서, 대통령과 총리, 국회 본회의 (tnoh/patch.py)
+			TFRKPHN_tnoh_start = yes
+			hidden_effect = { country_event = { id = tfrkphn.7380 days = 7 } }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_02
+		icon = GFX_focus_TFRKPHN_hong_f_b03_02
+		relative_position_id = TFRKPHN_hong_b03_01
+		prerequisite = { focus = TFRKPHN_hong_b03_01 }
+		cost = 2
+		x = 0
+		y = 1
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.589 days = 4 } }	# 정청래 이야기 (jcr_build.py)
+			country_event = tfrkphn.51
+			add_political_power = 100
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_03
+		icon = GFX_focus_TFRKPHN_hong_f_b03_03
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_02 }
+		cost = 3
+		x = -9
+		y = 1
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_sp_jin_03_tt
+			hidden_effect = {
+				TFRKPHN_sp_jin_init = yes
+				add_to_variable = { TFRKPHN_sp_jin_stab = 0.02 }
+				add_to_variable = { TFRKPHN_sp_jin_pp = 0.05 }
+			}
+			country_event = tfrkphn.52
+			TFRKPHN_ms_national_unity_1 = yes
+			add_political_power = 100
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_04
+		icon = GFX_focus_TFRKPHN_hong_f_b03_04
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_03 }
+		cost = 3
+		x = -10
+		y = 2
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_sp_jin_04_tt
+			hidden_effect = {
+				TFRKPHN_sp_jin_init = yes
+				add_to_variable = { TFRKPHN_sp_jin_stab = 0.02 }
+			}
+			country_event = tfrkphn.753
+			custom_effect_tooltip = TFRKPHN_hourglass_unlock_tt
+			add_stability = 0.03
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_05
+		icon = GFX_focus_TFRKPHN_hong_f_b03_05
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_03 }
+		cost = 6
+		x = -8
+		y = 2
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_sp_jin_05_tt
+			hidden_effect = {
+				TFRKPHN_sp_jin_init = yes
+				add_to_variable = { TFRKPHN_sp_jin_cg = -0.02 }
+			}
+			country_event = tfrkphn.754
+			add_political_power = 75
+			set_temp_variable = { income_var_temp = 10 }
+			add_income_with_inflation = yes
+			# 통합: TFRKPHN_hong_b03_07
+			# tnoh 법안이 된다: 원래 효과는 TFRKPHN_bl_pass_1 로 옮겼다
+			TFRKPHN_bl_submit_1 = yes
+			effect_tooltip = { TFRKPHN_bl_pass_1 = yes }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_06
+		icon = GFX_focus_TFRKPHN_hong_f_b03_06
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_04 }
+		cost = 3
+		x = -10
+		y = 3
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_sp_jin_06_tt
+			hidden_effect = {
+				TFRKPHN_sp_jin_init = yes
+				add_to_variable = { TFRKPHN_sp_jin_stab = 0.03 }
+			}
+			country_event = tfrkphn.755
+			custom_effect_tooltip = TFRKPHN_crime_unlock_tt
+			hidden_effect = {
+				TFRKPHN_crime_init = yes
+				country_event = { id = tfrkphn.722 days = 2 }	# 검사의 칼날 (회상)
+			}
+			add_stability = 0.05
+		}
+	}
+
+
+	focus = {
+		id = TFRKPHN_hong_b03_08
+		icon = GFX_focus_TFRKPHN_hongkacola
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_06 }
+		prerequisite = { focus = TFRKPHN_hong_b03_05 }
+		cost = 3
+		x = -9
+		y = 4
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_sp_jin_08_tt
+			hidden_effect = {
+				TFRKPHN_sp_jin_init = yes
+				add_to_variable = { TFRKPHN_sp_jin_pp = 0.05 }
+			}
+			country_event = tfrkphn.757
+			custom_effect_tooltip = TFRKPHN_support_all2_tt
+			hidden_effect = {
+				set_temp_variable = { TFRKPHN_support_delta = 2 }
+				TFRKPHN_support_add_all = yes
+				TFRKPHN_hong_update_support_display = yes
+			}
+			# tnoh
+			if = { limit = { has_country_flag = TFRKPHN_pq_on } custom_effect_tooltip = TFRKPHN_tnoh_pq_m5_tt hidden_effect = { set_temp_variable = { TFRKPHN_pq_d = -5 } TFRKPHN_pq_shift = yes } }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_09
+		icon = GFX_focus_TFRKPHN_hong_f_b03_09
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_08 }
+		cost = 3
+		x = -9
+		y = 5
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.573 days = 3 } }	# 오세훈 이야기 (oh_hong_build.py)
+			custom_effect_tooltip = TFRKPHN_sp_jin_09_tt
+			hidden_effect = {
+				TFRKPHN_sp_jin_init = yes
+				add_to_variable = { TFRKPHN_sp_jin_cg = -0.01 }
+				add_to_variable = { TFRKPHN_sp_jin_stab = 0.02 }
+			}
+			country_event = tfrkphn.58
+			set_temp_variable = { TFRKPHN_dev_tmp = 0.05 }
+			custom_effect_tooltip = TFRKPHN_dev_m_pov_up_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_dev_m_pov = 0.05 } TFRKPHN_dev_monthly_ensure = yes }
+			# tnoh
+			if = { limit = { has_country_flag = TFRKPHN_pq_on } custom_effect_tooltip = TFRKPHN_tnoh_pq_m5_tt hidden_effect = { set_temp_variable = { TFRKPHN_pq_d = -5 } TFRKPHN_pq_shift = yes } }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_10
+		icon = GFX_focus_TFRKPHN_hong_f_b03_10
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_02 }
+		cost = 3
+		x = -3
+		y = 1
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.759
+			add_stability = 0.03
+			add_war_support = 0.05
+			# tnoh
+			custom_effect_tooltip = TFRKPHN_tnoh_gn_up5_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_gn_voice = 5 } TFRKPHN_gn_refresh = yes }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_11
+		icon = GFX_focus_TFRKPHN_hong_f_b03_11
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_10 }
+		cost = 3
+		x = -4
+		y = 2
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.760
+			set_temp_variable = { TFRKPHN_dev_tmp = 0.05 }
+			custom_effect_tooltip = TFRKPHN_dev_m_mil_up_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_dev_m_mil = 0.05 } TFRKPHN_dev_monthly_ensure = yes }
+			unlock_decision_tooltip = TFRKPHN_mnd_armpeace_arms
+			unlock_decision_tooltip = TFRKPHN_mnd_armpeace_dock
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_12
+		icon = GFX_focus_TFRKPHN_volunteer_army
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_10 }
+		cost = 3
+		x = -2
+		y = 2
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			# tnoh 법안이 된다: 원래 효과는 TFRKPHN_bl_pass_2 로 옮겼다
+			hidden_effect = { country_event = { id = tfrkphn.514 days = 3 } }	# 유승민 이야기 (yoo_hong_build.py)
+			TFRKPHN_bl_submit_2 = yes
+			effect_tooltip = { TFRKPHN_bl_pass_2 = yes }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_13
+		icon = GFX_focus_TFRKPHN_hong_f_b03_13
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_11 }
+		cost = 3
+		x = -4
+		y = 3
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.762
+			air_experience = 50
+			# 킬체인: 레이더 (수도 +3, 본토 3개 주 +2)
+			capital_scope = { add_building_construction = { type = radar_station level = 3 instant_build = yes } }
+			every_owned_state = {
+				limit = { is_core_of = ROOT NOT = { is_capital = yes } }
+				random_select_amount = 3
+				add_building_construction = { type = radar_station level = 2 instant_build = yes }
+			}
+			# 한국형 미사일 방어: 건설 방공 (수도 +3, 본토 5개 주 +2)
+			capital_scope = { add_building_construction = { type = anti_air_building level = 3 instant_build = yes } }
+			every_owned_state = {
+				limit = { is_core_of = ROOT NOT = { is_capital = yes } }
+				random_select_amount = 5
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+			}
+			# 방공 버프 + 대량응징보복(현무 양산) 군사 버프
+			add_dynamic_modifier = { modifier = TFRKPHN_3axis }
+			# tnoh
+			custom_effect_tooltip = TFRKPHN_tnoh_gn_up5_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_gn_voice = 5 } TFRKPHN_gn_refresh = yes }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_14
+		icon = GFX_focus_TFRKPHN_hong_f_b03_14
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_12 }
+		cost = 3
+		x = -2
+		y = 3
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.763
+			add_war_support = 0.05
+			add_stability = 0.02
+			set_global_flag = TFRKPHN_kj_nuke_open
+			custom_effect_tooltip = TFRKPHN_kj_nuke_unlock_tt
+			hidden_effect = {
+				if = { limit = { country_exists = JAP } JAP = { country_event = { id = tfrkphn.324 days = 1 } } }
+			}
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_15
+		icon = GFX_focus_TFRKPHN_hong_f_b03_15
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_13 }
+		prerequisite = { focus = TFRKPHN_hong_b03_14 }
+		cost = 3
+		x = -3
+		y = 4
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.764
+			if = {
+				limit = { country_exists = PRK }
+				PRK = { add_stability = -0.10 }
+			}
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_16
+		icon = GFX_focus_TFRKPHN_hong_f_b03_16
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_15 }
+		cost = 3
+		x = -3
+		y = 5
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.765
+			TFRKPHN_pw_grant_defense = yes
+			set_country_flag = KOR_foreign_office_active
+			unlock_decision_category_tooltip = KOR_foreign_office_category
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_17
+		icon = GFX_focus_TFRKPHN_hong_f_b03_17
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_02 }
+		cost = 3
+		x = 3
+		y = 1
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.766
+			add_political_power = 100
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_18
+		icon = GFX_focus_TFRKPHN_hong_f_b03_18
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_17 }
+		cost = 3
+		x = 2
+		y = 2
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.767
+			# PDTO 세력 가입
+			if = {
+				limit = {
+					country_exists = JAP
+					JAP = { is_faction_leader = yes }
+					NOT = { is_in_faction_with = JAP }
+				}
+				if = { limit = { is_in_faction = yes } leave_faction = yes }
+				JAP = { add_to_faction = KOR }
+				KOR_add_to_pdto_effect = yes
+			}
+			# PDTO 협력 이니셔티브 탭 열기 (원본 탭, 아직 안 열렸을 때만)
+			if = {
+				limit = { NOT = { has_country_flag = KOR_pdto_cooperation_initiative_flag } }
+				set_variable = { KOR_pdto_coin_var = 1 }
+				set_variable = { KOR_pdto_cohesion_var = 30 }
+				activate_mission = KOR_pdto_coin_generation_mission
+				set_country_flag = KOR_pdto_cooperation_initiative_flag
+			}
+			unlock_decision_category_tooltip = KOR_pdto_cooperation_initiative_category
+			if = {
+				limit = { country_exists = JAP }
+				add_opinion_modifier = { target = JAP modifier = TFRKPHN_postwar_friend }
+				JAP = { add_opinion_modifier = { target = KOR modifier = TFRKPHN_postwar_friend } }
+			}
+			custom_effect_tooltip = TFRKPHN_hong_invest_chi_pdto_tt
+			hidden_effect = {
+			if = {
+				limit = { country_exists = BRM }
+				set_temp_variable = { var = global.JAP_influence_BRM_var_temp value = 0.10 }
+				JAP_add_BRM_influence = yes
+			}
+			if = {
+				limit = { country_exists = VIN }
+				set_temp_variable = { var = global.JAP_influence_VIN_var_temp value = 0.10 }
+				JAP_add_VIN_influence = yes
+			}
+			if = {
+				limit = { country_exists = LAO }
+				set_temp_variable = { var = global.JAP_influence_LAO_var_temp value = 0.10 }
+				JAP_add_LAO_influence = yes
+			}
+			if = {
+				limit = { country_exists = CAM }
+				set_temp_variable = { var = global.JAP_influence_CAM_var_temp value = 0.10 }
+				JAP_add_CAM_influence = yes
+			}
+			if = {
+				limit = { country_exists = INS }
+				set_temp_variable = { var = global.JAP_influence_INS_var_temp value = 0.10 }
+				JAP_add_INS_influence = yes
+			}
+			if = {
+				limit = { country_exists = MAL }
+				set_temp_variable = { var = global.JAP_influence_MAL_var_temp value = 0.10 }
+				JAP_add_MAL_influence = yes
+			}
+			if = {
+				limit = { country_exists = PHI }
+				set_temp_variable = { var = global.JAP_influence_PHI_var_temp value = 0.10 }
+				JAP_add_PHI_influence = yes
+			}
+			if = {
+				limit = { country_exists = SIG }
+				set_temp_variable = { var = global.JAP_influence_SIG_var_temp value = 0.10 }
+				JAP_add_SIG_influence = yes
+			}
+			if = {
+				limit = { country_exists = SIA }
+				set_temp_variable = { var = global.JAP_influence_SIA_var_temp value = 0.10 }
+				JAP_add_SIA_influence = yes
+			}
+			}
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_19
+		icon = GFX_focus_TFRKPHN_hong_f_b03_19
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_17 }
+		cost = 3
+		x = 4
+		y = 2
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.768
+			if = {
+				limit = { country_exists = CHI }
+				add_opinion_modifier = { target = CHI modifier = TFRKPHN_postwar_friend }
+				CHI = { add_opinion_modifier = { target = KOR modifier = TFRKPHN_postwar_friend } }
+			}
+
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_20
+		icon = GFX_focus_TFRKPHN_hong_f_b03_20
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_18 }
+		cost = 3
+		x = 2
+		y = 3
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.769
+			if = {
+				limit = { country_exists = PRC }
+				PRC = { add_stability = -0.10 }
+			}
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_21
+		icon = GFX_focus_TFRKPHN_hong_f_b03_21
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_19 }
+		cost = 3
+		x = 4
+		y = 3
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.770
+			# PDTO 4대 에너지 거점: 석유 +20씩
+			add_resource = { type = oil amount = 20 state = 1409 }	# 부산
+			add_resource = { type = oil amount = 20 state = 1341 }	# 요코하마
+			add_resource = { type = oil amount = 20 state = 1150 }	# 가오슝 (타이난 주)
+			add_resource = { type = oil amount = 20 state = 285 }	# 시드니
+			if = {
+				limit = { country_exists = JAP }
+				add_opinion_modifier = { target = JAP modifier = TFRKPHN_postwar_friend }
+				JAP = { add_opinion_modifier = { target = KOR modifier = TFRKPHN_postwar_friend } }
+			}
+			set_temp_variable = { income_var_temp = 10 }
+			add_income_with_inflation = yes
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_22
+		icon = GFX_focus_TFRKPHN_hong_f_b03_22
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_20 }
+		prerequisite = { focus = TFRKPHN_hong_b03_21 }
+		cost = 3
+		x = 3
+		y = 4
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.771
+			# 인도와 무역관계 강화 + 오디샤 크롬 자원권리
+			if = {
+				limit = { country_exists = RAJ }
+				add_opinion_modifier = { target = RAJ modifier = TFRKPHN_india_trade }
+				RAJ = { add_opinion_modifier = { target = KOR modifier = TFRKPHN_india_trade } }
+				if = {
+					limit = { 426 = { is_owned_by = RAJ } }
+					RAJ = { give_resource_rights = { receiver = KOR state = 426 } }
+				}
+			}
+			if = {
+				limit = { country_exists = BRM }
+				set_temp_variable = { var = global.JAP_influence_BRM_var_temp value = 0.15 }
+				JAP_add_BRM_influence = yes
+			}
+			if = {
+				limit = { country_exists = VIN }
+				set_temp_variable = { var = global.JAP_influence_VIN_var_temp value = 0.15 }
+				JAP_add_VIN_influence = yes
+			}
+			if = {
+				limit = { country_exists = LAO }
+				set_temp_variable = { var = global.JAP_influence_LAO_var_temp value = 0.15 }
+				JAP_add_LAO_influence = yes
+			}
+			if = {
+				limit = { country_exists = CAM }
+				set_temp_variable = { var = global.JAP_influence_CAM_var_temp value = 0.15 }
+				JAP_add_CAM_influence = yes
+			}
+			if = {
+				limit = { country_exists = INS }
+				set_temp_variable = { var = global.JAP_influence_INS_var_temp value = 0.15 }
+				JAP_add_INS_influence = yes
+			}
+			if = {
+				limit = { country_exists = MAL }
+				set_temp_variable = { var = global.JAP_influence_MAL_var_temp value = 0.15 }
+				JAP_add_MAL_influence = yes
+			}
+			if = {
+				limit = { country_exists = PHI }
+				set_temp_variable = { var = global.JAP_influence_PHI_var_temp value = 0.15 }
+				JAP_add_PHI_influence = yes
+			}
+			if = {
+				limit = { country_exists = SIA }
+				set_temp_variable = { var = global.JAP_influence_SIA_var_temp value = 0.15 }
+				JAP_add_SIA_influence = yes
+			}
+			if = {
+				limit = { country_exists = SIG }
+				set_temp_variable = { var = global.JAP_influence_SIG_var_temp value = 0.15 }
+				JAP_add_SIG_influence = yes
+			}
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_23
+		icon = GFX_focus_TFRKPHN_hong_f_b03_23
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_22 }
+		cost = 3
+		x = 3
+		y = 5
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.772
+			TFRKPHN_pw_grant_diplomacy = yes
+		}
+	}
+
+	# --- 4번째 갈래: 국민 통합 ---
+
+	focus = {
+		id = TFRKPHN_hong_b03_26
+		icon = GFX_focus_TFRKPHN_hong_f_b03_26
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_02 }
+		cost = 3
+		x = 9
+		y = 1
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.820
+			set_temp_variable = { income_var_temp = 20 }
+			add_income_with_inflation = yes
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_27
+		icon = GFX_focus_TFRKPHN_hong_f_b03_27
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_26 }
+		cost = 3
+		x = 8
+		y = 2
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.821
+			add_political_power = 50
+			set_temp_variable = { income_var_temp = 10 }
+			add_income_with_inflation = yes
+			# tnoh
+			if = { limit = { has_country_flag = TFRKPHN_pq_on } custom_effect_tooltip = TFRKPHN_tnoh_pq_p5_tt hidden_effect = { set_temp_variable = { TFRKPHN_pq_d = 5 } TFRKPHN_pq_shift = yes } }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_28
+		icon = GFX_focus_TFRKPHN_hong_f_b03_28
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_26 }
+		cost = 3
+		x = 10
+		y = 2
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.822
+			1041 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = civilian_factory level = 2 instant_build = yes }
+			}
+			# tnoh
+			if = { limit = { has_country_flag = TFRKPHN_pq_on } custom_effect_tooltip = TFRKPHN_tnoh_pq_p5_tt hidden_effect = { set_temp_variable = { TFRKPHN_pq_d = 5 } TFRKPHN_pq_shift = yes } }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_29
+		icon = GFX_focus_TFRKPHN_hong_f_b03_29
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_27 }
+		cost = 3
+		x = 8
+		y = 3
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			# tnoh 법안이 된다: 원래 효과는 TFRKPHN_bl_pass_3 로 옮겼다
+			hidden_effect = { country_event = { id = tfrkphn.516 days = 3 } }	# 유승민 이야기 (yoo_hong_build.py)
+			TFRKPHN_bl_submit_3 = yes
+			effect_tooltip = { TFRKPHN_bl_pass_3 = yes }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_30
+		icon = GFX_focus_TFRKPHN_hong_f_b03_30
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_28 }
+		cost = 3
+		x = 10
+		y = 3
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.824
+			set_temp_variable = { TFRKPHN_dev_tmp = 0.05 }
+			custom_effect_tooltip = TFRKPHN_dev_m_pov_up_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_dev_m_pov = 0.05 } TFRKPHN_dev_monthly_ensure = yes }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_31
+		icon = GFX_focus_TFRKPHN_future_fund
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_29 }
+		prerequisite = { focus = TFRKPHN_hong_b03_30 }
+		cost = 3
+		x = 9
+		y = 4
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.825
+			set_temp_variable = { income_var_temp = 30 }
+			add_income_with_inflation = yes
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_32
+		icon = GFX_focus_TFRKPHN_hong_f_b03_32
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_31 }
+		cost = 3
+		x = 9
+		y = 5
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			# tnoh 청구서가 남으면 빚은 남았다
+			custom_effect_tooltip = TFRKPHN_tnoh_zero_tt
+			if = { limit = { OR = { NOT = { has_country_flag = TFRKPHN_vb_on } check_variable = { TFRKPHN_vb_debt < 15 } } }
+	country_event = tfrkphn.126
+				TFRKPHN_pw_grant_prosperity = yes
+			}
+			else = { country_event = tfrkphn.7387 }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_33
+		icon = GFX_focus_TFRKPHN_hong_f_b03_33
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_09 }
+		cost = 3
+		x = -10
+		y = 6
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_sp_jin_33_tt
+			hidden_effect = {
+				TFRKPHN_sp_jin_init = yes
+				add_to_variable = { TFRKPHN_sp_jin_stab = 0.03 }
+			}
+			country_event = tfrkphn.200
+			custom_effect_tooltip = TFRKPHN_support_all3_tt
+			hidden_effect = {
+				set_temp_variable = { TFRKPHN_support_delta = 3 }
+				TFRKPHN_support_add_all = yes
+				TFRKPHN_hong_update_support_display = yes
+			}
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_34
+		icon = GFX_focus_TFRKPHN_hong_f_b03_34
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_09 }
+		cost = 3
+		x = -8
+		y = 6
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_sp_jin_34_tt
+			hidden_effect = {
+				TFRKPHN_sp_jin_init = yes
+				add_to_variable = { TFRKPHN_sp_jin_res = 0.03 }
+			}
+			country_event = tfrkphn.801
+			add_stability = 0.03
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_35
+		icon = GFX_focus_TFRKPHN_hong_f_b03_35
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_33 }
+		prerequisite = { focus = TFRKPHN_hong_b03_34 }
+		cost = 3
+		x = -9
+		y = 7
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.202
+			TFRKPHN_ms_rem_national_unity_1 = yes TFRKPHN_ms_national_unity_2 = yes
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_36
+		icon = GFX_focus_TFRKPHN_hong_f_b03_36
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_16 }
+		cost = 3
+		x = -4
+		y = 6
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_research_slot = 1
+			country_event = tfrkphn.803
+			add_dynamic_modifier = { modifier = TFRKPHN_add_research }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_37
+		icon = GFX_focus_TFRKPHN_hong_f_b03_37
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_16 }
+		cost = 3
+		x = -2
+		y = 6
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			# tnoh 법안이 된다: 원래 효과는 TFRKPHN_bl_pass_5 로 옮겼다
+			TFRKPHN_bl_submit_5 = yes
+			effect_tooltip = { TFRKPHN_bl_pass_5 = yes }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_38
+		icon = GFX_focus_TFRKPHN_hong_f_b03_38
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_36 }
+		prerequisite = { focus = TFRKPHN_hong_b03_37 }
+		cost = 3
+		x = -3
+		y = 7
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			# 대한민국의 우주개발 (원본 KARI 탭) 해금
+			set_country_flag = KOR_kari_enable_flag
+			set_country_flag = KOR_space_age
+			if = { limit = { NOT = { has_variable = KOR_kari_academic_capacity_var } } set_variable = { KOR_kari_academic_capacity_var = 0 } }
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = KOR_space_age_dynamic } } }
+					add_dynamic_modifier = { modifier = KOR_space_age_dynamic }
+				}
+			}
+			unlock_decision_category_tooltip = KOR_kari_category
+			country_event = tfrkphn.805
+			# 현무-5 공개: 대량응징보복 억지력 과시
+			add_named_threat = { threat = 2 name = TFRKPHN_hyunmoo5_threat }
+			add_war_support = 0.03
+			# 현무-6 개발: 로켓 연구 보너스
+			add_tech_bonus = { name = TFRKPHN_hyunmoo6_bonus bonus = 1.0 uses = 2 category = rocketry }
+			# 한국형 미사일방어(L-SAM) 도입: 레이더 연구 보너스
+			add_tech_bonus = { name = TFRKPHN_lsam_bonus bonus = 1.0 uses = 2 category = radar_tech }
+			# 5군 체제 정비
+			add_dynamic_modifier = { modifier = TFRKPHN_3axis5 }
+			army_experience = 25
+			navy_experience = 25
+			air_experience = 25
+			# tnoh
+			custom_effect_tooltip = TFRKPHN_tnoh_gn_up5_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_gn_voice = 5 } TFRKPHN_gn_refresh = yes }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_39
+		icon = GFX_focus_TFRKPHN_hong_f_b03_39
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_23 }
+		cost = 3
+		x = 2
+		y = 6
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.806
+			# 폴란드: K2 300대 인도 + 같은 설계 현지 생산
+			if = {
+				limit = { country_exists = POL }
+				POL = {
+					add_equipment_to_stockpile = {
+						type = modern_tank_chassis_2
+						amount = 300
+						producer = KOR
+						variant_name = "K-2 'Black Panther'"
+					}
+					if = {
+						limit = { has_dlc = "No Step Back" }
+						set_technology = {
+							legacy_armor_designs = 1
+							gwtank_chassis = 1
+							basic_medium_tank_chassis = 1
+							improved_medium_tank_chassis = 1
+							auto_loader_tech = 1
+							third_gen_nv_tech = 1
+							engine_tech_1 = 1
+							engine_tech_2 = 1
+							armor_tech_1 = 1
+							armor_tech_2 = 1
+							heat_tech = 1
+							apds_tech = 1
+							turret_mounted_mg_tech = 1
+							apfsds_tech = 1
+							heatfs_tech = 1
+						}
+						create_equipment_variant = {
+							name = "K-2PL 'Black Panther'"
+							type = modern_tank_chassis_2
+							parent_version = 0
+							modules = {
+								main_armament_slot = tank_high_velocity_cannon_2
+								turret_type_slot = tank_modern_tank_turret
+								suspension_type_slot = tank_interleaved_suspension
+								armor_type_slot = tank_cast_armor
+								engine_type_slot = tank_diesel_engine
+								special_type_slot_1 = smoke_launchers
+								special_type_slot_2 = auto_loader
+								special_type_slot_3 = sloped_armor
+								special_type_slot_4 = tank_radio_1
+								special_type_slot_5 = gunner_thermal_1
+							}
+							upgrades = {
+								tank_nsb_engine_upgrade = 3
+								tank_nsb_armor_upgrade = 2
+							}
+						}
+					}
+				}
+			}
+			if = {
+				limit = { country_exists = GER }
+				add_opinion_modifier = { target = GER modifier = TFRKPHN_postwar_friend }
+				GER = { add_opinion_modifier = { target = KOR modifier = TFRKPHN_postwar_friend } }
+			}
+			if = {
+				limit = { country_exists = FRA }
+				add_opinion_modifier = { target = FRA modifier = TFRKPHN_postwar_friend }
+				FRA = { add_opinion_modifier = { target = KOR modifier = TFRKPHN_postwar_friend } }
+			}
+			if = {
+				limit = { country_exists = ENG }
+				add_opinion_modifier = { target = ENG modifier = TFRKPHN_postwar_friend }
+				ENG = { add_opinion_modifier = { target = KOR modifier = TFRKPHN_postwar_friend } }
+			}
+			if = {
+				limit = { country_exists = POL }
+				add_opinion_modifier = { target = POL modifier = TFRKPHN_postwar_friend }
+				POL = { add_opinion_modifier = { target = KOR modifier = TFRKPHN_postwar_friend } }
+			}
+
+			set_temp_variable = { income_var_temp = 15 }
+			add_income_with_inflation = yes
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_40
+		icon = GFX_focus_TFRKPHN_hong_f_b03_40
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_23 }
+		cost = 3
+		x = 4
+		y = 6
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.807
+			add_war_support = 0.05
+			add_stability = 0.03
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_41
+		icon = GFX_focus_TFRKPHN_hong_f_b03_41
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_39 }
+		prerequisite = { focus = TFRKPHN_hong_b03_40 }
+		cost = 3
+		x = 3
+		y = 7
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.808
+			add_stability = 0.05
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_42
+		icon = GFX_focus_TFRKPHN_hong_f_b03_42
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_32 }
+		cost = 3
+		x = 8
+		y = 6
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			# tnoh 법안이 된다: 원래 효과는 TFRKPHN_bl_pass_4 로 옮겼다
+			hidden_effect = { country_event = { id = tfrkphn.515 days = 3 } }	# 유승민 이야기 (yoo_hong_build.py)
+			TFRKPHN_bl_submit_4 = yes
+			effect_tooltip = { TFRKPHN_bl_pass_4 = yes }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_43
+		icon = GFX_focus_TFRKPHN_hong_f_b03_43
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_32 }
+		cost = 3
+		x = 10
+		y = 6
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_hong_nuke_tt
+			set_country_flag = TFRKPHN_hong_nuclear
+			TFRKPHN_hong_nuke_refresh = yes
+			country_event = tfrkphn.810
+			set_temp_variable = { income_var_temp = 20 }
+			add_income_with_inflation = yes
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_44
+		icon = GFX_focus_TFRKPHN_hong_f_b03_44
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_42 }
+		prerequisite = { focus = TFRKPHN_hong_b03_43 }
+		cost = 3
+		x = 9
+		y = 7
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			# tnoh 청구서가 남으면 G7의 문턱
+			custom_effect_tooltip = TFRKPHN_tnoh_g7_tt
+			if = { limit = { OR = { NOT = { has_country_flag = TFRKPHN_vb_on } AND = { check_variable = { TFRKPHN_vb_debt < 40 } check_variable = { TFRKPHN_vb_price < 40 } check_variable = { TFRKPHN_vb_cn < 40 } } } }
+	country_event = tfrkphn.811
+				set_temp_variable = { income_var_temp = 30 }
+				add_income_with_inflation = yes
+				add_stability = 0.05
+				add_political_power = 100
+			}
+			else = { country_event = tfrkphn.7386 }
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_24
+		icon = GFX_focus_TFRKPHN_hong_f_b03_24
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_35 }
+		prerequisite = { focus = TFRKPHN_hong_b03_38 }
+		prerequisite = { focus = TFRKPHN_hong_b03_41 }
+		prerequisite = { focus = TFRKPHN_hong_b03_44 }
+		cost = 3
+		x = 0
+		y = 8
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.773
+			add_stability = 0.10
+			add_political_power = 150
+		}
+	}
+
+	focus = {
+		id = TFRKPHN_hong_b03_25
+		icon = GFX_focus_TFRKPHN_hong_f_b03_25
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_24 }
+		cost = 3
+		x = 0
+		y = 9
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			hidden_effect = { country_event = { id = tfrkphn.575 days = 5 } }	# 오세훈 이야기 (oh_hong_build.py)
+			hidden_effect = { country_event = { id = tfrkphn.517 days = 2 } }	# 유승민 이야기 (yoo_hong_build.py)
+			country_event = tfrkphn.774
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_political_power = 100
+			custom_effect_tooltip = TFRKPHN_military_unlock_tt
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+
+	################################################################
+	# 전후 개혁 과제 (양안전쟁에 개입해 승전했을 때만 열린다)
+	# 조건: 대만지원법 가결 후 참전 중점(b02_02) 완료 + 중국의 패전(승리의 날 가지가 열린 상태)
+	################################################################
+
+	focus = {
+		id = TFRKPHN_hong_b04_01
+		icon = GFX_focus_TFRKPHN_hong_f_b04_01
+		allow_branch = {
+			has_global_flag = PRC_taiwan_war_lost
+			has_completed_focus = TFRKPHN_hong_b02_02
+		}
+		relative_position_id = TFRKPHN_hong_b03_01
+		cost = 2
+		x = 2	# 오른쪽 끝에서 승리의 날 옆으로 (2026-12-15, 원래 15)
+		y = 1
+		prerequisite = { focus = TFRKPHN_hong_b03_01 }
+		# 제22대 국회의원 총선거(2024.4.10)가 끝난 뒤에만 선택할 수 있다
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = TFRKPHN_b04_after_ge_tt
+				OR = {
+					has_country_flag = KOR_election_of_NA_2024
+					date > 2024.4.20
+				}
+			}
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = tfrkphn.75
+			custom_effect_tooltip = TFRKPHN_amend_start_tt
+			custom_effect_tooltip = TFRKPHN_amend_auto_tt
+			hidden_effect = { TFRKPHN_amend_start = yes }
+		}
+	}
+
+	# 개헌 중점 10개(b04_02·03·10~17)는 결정 탭 '개헌 논의'의 개헌 결정으로 옮겼다 (TFRKPHN_amend_decisions.txt)
+
+	################################################################
+	# 국방개혁 (기존 TFRKP 군사중점)
+	# 홍준표 트리의 마지막 중점(TFRKPHN_hong_b03_25)을 완료하면 열린다.
+	# ID/효과/지역화는 TFRKP 원본과 동일하게 복사했다 (국방개혁 결정·업적이 이 ID를 확인한다).
+	# 원본과 다른 부분: 루트의 위치·선행조건·allow_branch, military_common_2~4의 allow_branch.
+	################################################################
+
+	# 원본과 같은 이름의 중점을 여기에 따로 복사해 두면 두 트리에서 이름이 겹쳐 선이 엉킨다. 그래서 원본 파일의 공유 중점을 불러 쓴다.
+	shared_focus = KOR_yoon_army_upper
+
+	# 대아대전이 일어나면 Korea Plus 원본의 대아대전 중점 가지가 이 트리에서도 열린다 (원본 파일의 공유 중점).
+	shared_focus = KOR_gwr_reserve_forces
+
+	focus = {	# 충남급 FFG 양산 (chungnam_focus.py)
+		id = TFRKPHN_hong_b03_45
+		icon = GFX_focus_TFRKPHN_hong_f_b03_45
+		relative_position_id = TFRKPHN_hong_b03_02
+		prerequisite = { focus = TFRKPHN_hong_b03_38 }
+		cost = 5
+		x = -3
+		y = 8
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_chungnam_wait_tt has_country_flag = TFRKPHN_chungnam_launched } }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			navy_experience = 25
+			custom_effect_tooltip = TFRKPHN_chungnam2_tt
+			hidden_effect = {
+				add_equipment_production = { equipment = { type = ship_hull_cruiser_2 creator = "KOR" version_name = "Chungnam-class" } name = "ROKS FFG-836 Ulsan" requested_factories = 1 progress = 0.5 amount = 1 }
+				add_equipment_production = { equipment = { type = ship_hull_cruiser_2 creator = "KOR" version_name = "Chungnam-class" } name = "ROKS FFG-837 Seoul" requested_factories = 1 progress = 0.5 amount = 1 }
+				add_equipment_production = { equipment = { type = ship_hull_cruiser_2 creator = "KOR" version_name = "Chungnam-class" } name = "ROKS FFG-838 Busan" requested_factories = 1 progress = 0.25 amount = 1 }
+				add_equipment_production = { equipment = { type = ship_hull_cruiser_2 creator = "KOR" version_name = "Chungnam-class" } name = "ROKS FFG-839 Cheongju" requested_factories = 1 progress = 0.25 amount = 1 }
+			}
+		}
+	}
+}

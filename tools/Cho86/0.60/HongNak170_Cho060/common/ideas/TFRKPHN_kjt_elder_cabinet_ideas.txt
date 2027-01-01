@@ -1,0 +1,16 @@
+# [안내] 원로의 자리: 정부 수반 윤상현 (tools/kjt_elder)
+ideas = {
+	head_minister = {
+		TFRKPHN_kjt_elder_ysh_HM = {
+			picture = KOR_yoon_sang_hyeon
+			allowed = { original_tag = KOR }
+			allowed_to_remove = { head_minister_trigger = yes }
+			available = { }
+			visible = { has_country_flag = TFRKPHN_kjt_elder_ysh }
+			traits = {
+				TFRKPHN_faction_ORP
+				TFRKPHN_trait_ysh_hm
+			}
+		}
+	}
+}

@@ -1,0 +1,48 @@
+# [안내] 우원식 정부 지방선거 결과 글. tools/woo_le26/build.py 가 만든다.
+defined_text = {
+	name = TFRKPHN_woo_le_arr
+	text = { trigger = { has_country_flag = TFRKPHN_woo_arrest_r has_country_flag = TFRKPHN_woo_arrest_l } localization_key = TFRKPHN_woo_le_arr_both }
+	text = { trigger = { has_country_flag = TFRKPHN_woo_arrest_r } localization_key = TFRKPHN_woo_le_arr_r }
+	text = { trigger = { has_country_flag = TFRKPHN_woo_arrest_l } localization_key = TFRKPHN_woo_le_arr_l }
+	text = { localization_key = TFRKPHN_woo_le_arr_none }
+}
+defined_text = {
+	name = TFRKPHN_woo_le_out
+	text = { trigger = { check_variable = { TFRKPHN_woo_le_c > 11 } } localization_key = TFRKPHN_woo_le_out_hi }
+	text = { trigger = { check_variable = { TFRKPHN_woo_le_c > 8 } } localization_key = TFRKPHN_woo_le_out_mid }
+	text = { localization_key = TFRKPHN_woo_le_out_lo }
+}
+defined_text = {
+	name = TFRKPHN_woo_le_seoul
+	text = { trigger = { NOT = { check_variable = { TFRKPHN_woo_le_c > 8 } } } localization_key = TFRKPHN_woo_le_seoul_lost }
+	text = { trigger = { has_country_flag = TFRKPHN_woo_le_u_oh } localization_key = TFRKPHN_woo_le_seoul_oh }
+	text = { trigger = { has_country_flag = TFRKPHN_woo_le_u_jwo } localization_key = TFRKPHN_woo_le_seoul_jwo }
+	text = { localization_key = TFRKPHN_woo_le_seoul_none }
+}
+defined_text = {
+	name = TFRKPHN_woo_le_daegu
+	text = { trigger = { check_variable = { TFRKPHN_woo_le_r > 1 } } localization_key = TFRKPHN_woo_le_daegu_r }
+	text = { localization_key = TFRKPHN_woo_le_daegu_n }
+}
+defined_text = {
+	name = TFRKPHN_woo_le_ulsan
+	text = { trigger = { check_variable = { TFRKPHN_woo_le_l > 1 } } localization_key = TFRKPHN_woo_le_ulsan_l }
+	text = { localization_key = TFRKPHN_woo_le_ulsan_n }
+}
+defined_text = {
+	name = TFRKPHN_woo_le_busan
+	text = { trigger = { check_variable = { TFRKPHN_woo_le_r > 3 } } localization_key = TFRKPHN_woo_le_busan_r }
+	text = { trigger = { has_country_flag = TFRKPHN_woo_le_u_oh } localization_key = TFRKPHN_woo_le_busan_oh }
+	text = { trigger = { has_country_flag = TFRKPHN_woo_le_u_jwo } localization_key = TFRKPHN_woo_le_busan_jwo }
+	text = { localization_key = TFRKPHN_woo_le_busan_none }
+}
+defined_text = {
+	name = TFRKPHN_woo_le_gg
+	text = { trigger = { check_variable = { TFRKPHN_woo_le_l > 2 } } localization_key = TFRKPHN_woo_le_gg_l }
+	text = { localization_key = TFRKPHN_woo_le_gg_n }
+}
+defined_text = {
+	name = TFRKPHN_woo_le_gb
+	text = { trigger = { check_variable = { TFRKPHN_woo_le_r > 0 } } localization_key = TFRKPHN_woo_le_gb_r }
+	text = { localization_key = TFRKPHN_woo_le_gb_n }
+}

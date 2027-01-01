@@ -1,0 +1,14 @@
+# [안내] 이인제·오세훈 임기 성적표 결말. tools/succ_end/build.py 가 만든다.
+TFRKPHN_succ_end_calc = {
+	clr_country_flag = TFRKPHN_se_paid
+	if = { limit = { OR = { NOT = { has_variable = TFRKPHN_wd_left } check_variable = { TFRKPHN_wd_left < 0.5 } } } set_country_flag = TFRKPHN_se_paid }
+	else_if = { limit = { has_variable = TFRKPHN_wd_total check_variable = { TFRKPHN_wd_total > 0.5 } }
+		set_temp_variable = { se_t = TFRKPHN_wd_left } divide_temp_variable = { se_t = TFRKPHN_wd_total }
+		if = { limit = { check_variable = { se_t < 0.25 } } set_country_flag = TFRKPHN_se_paid }
+	}
+	clr_country_flag = TFRKPHN_se_even
+	set_temp_variable = { se_m = 0 }
+	if = { limit = { has_variable = TFRKPHN_mega_total } set_temp_variable = { se_m = TFRKPHN_mega_total } }
+	if = { limit = { has_variable = TFRKPHN_mega_s1 } subtract_from_temp_variable = { se_m = TFRKPHN_mega_s1 } }
+	if = { limit = { OR = { check_variable = { se_m > 9.5 } has_country_flag = TFRKPHN_mega_all_done } } set_country_flag = TFRKPHN_se_even }
+}

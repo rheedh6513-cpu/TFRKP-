@@ -1,0 +1,7 @@
+# [안내] 홍준표 루트 조갑제 칼럼 셋. tools/cho_gj/hong3.py 가 만든다.
+defined_text = {
+	name = TFRKPHN_cgj_hong_war
+	text = { trigger = { has_country_flag = KOR_lee_taiwan_war_victory } localization_key = TFRKPHN_cgj_hong_war_1 }
+	text = { trigger = { has_country_flag = KOR_lee_taiwan_war_defeat } localization_key = TFRKPHN_cgj_hong_war_2 }
+	text = { trigger = { always = yes } localization_key = TFRKPHN_cgj_hong_war_3 }
+}

@@ -1,0 +1,13 @@
+# [안내] tools/nx_trees/mech.py 가 만든다.
+defined_text = {
+	name = TFRKPHN_n2_party
+	text = { trigger = { has_country_flag = TFRKPHN_n2_kys } localization_key = TFRKPHN_sk_party_hjr }
+	text = { localization_key = TFRKPHN_sk_party_new }
+}
+defined_text = {
+	name = TFRKPHN_n2_le_dt
+	text = { trigger = { check_variable = { TFRKPHN_n2_le_g = 4 } } localization_key = TFRKPHN_n2_le_d4 }
+	text = { trigger = { check_variable = { TFRKPHN_n2_le_g = 3 } } localization_key = TFRKPHN_n2_le_d3 }
+	text = { trigger = { check_variable = { TFRKPHN_n2_le_g = 2 } } localization_key = TFRKPHN_n2_le_d2 }
+	text = { trigger = { check_variable = { TFRKPHN_n2_le_g = 1 } } localization_key = TFRKPHN_n2_le_d1 }
+}

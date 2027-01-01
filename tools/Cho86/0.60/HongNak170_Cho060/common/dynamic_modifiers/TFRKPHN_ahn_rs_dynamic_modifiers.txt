@@ -1,0 +1,7 @@
+# [안내] 안철수 정부의 과학기술 우선 (중점마다 연구 속도가 쌓인다). tools/ahn_rs/build.py 가 만든다.
+TFRKPHN_ahn_rs_mod = {
+	enable = { always = yes }
+	remove_trigger = { NOT = { has_focus_tree = TFRKPHN_ahn_cheol_soo_tree } }
+	icon = GFX_idea_TFRKP_placehold_idea
+	research_speed_factor = TFRKPHN_ahn_rs
+}

@@ -1,0 +1,80 @@
+# [안내] 미 7공군 편입. tools/usaf/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7462
+	title = tfrkphn.7462.t
+	desc = tfrkphn.7462.d
+	picture = GFX_TFRKPHN_usaf_kor
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7462.a
+		if = { limit = { NOT = { has_character = KOR_TFRKPHN_scott_pleus } } recruit_character = KOR_TFRKPHN_scott_pleus }
+		if = { limit = { has_dlc = "By Blood Alone" } add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 60 producer = USA } add_equipment_to_stockpile = { type = small_plane_cas_airframe_1 amount = 24 producer = USA } } else = { add_equipment_to_stockpile = { type = fighter_equipment_2 amount = 60 producer = USA } add_equipment_to_stockpile = { type = CAS_equipment_2 amount = 24 producer = USA } }
+		air_experience = 25
+	}
+	option = {
+		name = tfrkphn.7462.b
+		if = { limit = { NOT = { has_character = KOR_TFRKPHN_scott_pleus } } recruit_character = KOR_TFRKPHN_scott_pleus }
+		if = { limit = { has_dlc = "By Blood Alone" } add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 36 producer = USA } add_equipment_to_stockpile = { type = small_plane_cas_airframe_1 amount = 12 producer = USA } } else = { add_equipment_to_stockpile = { type = fighter_equipment_2 amount = 36 producer = USA } add_equipment_to_stockpile = { type = CAS_equipment_2 amount = 12 producer = USA } }
+		add_manpower = 6000
+		air_experience = 50
+	}
+}
+country_event = {
+	id = tfrkphn.7463
+	title = tfrkphn.7463.t
+	desc = tfrkphn.7463.d
+	picture = GFX_TFRKPHN_usaf_jap
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7463.a
+		if = { limit = { has_dlc = "By Blood Alone" } add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 84 producer = USA } add_equipment_to_stockpile = { type = small_plane_airframe_2 amount = 16 producer = USA } } else = { add_equipment_to_stockpile = { type = fighter_equipment_2 amount = 84 producer = USA } add_equipment_to_stockpile = { type = fighter_equipment_4 amount = 16 producer = USA } }
+		air_experience = 25
+	}
+	option = {
+		name = tfrkphn.7463.b
+		if = { limit = { has_dlc = "By Blood Alone" } add_equipment_to_stockpile = { type = small_plane_airframe_1 amount = 50 producer = USA } add_equipment_to_stockpile = { type = small_plane_airframe_2 amount = 10 producer = USA } } else = { add_equipment_to_stockpile = { type = fighter_equipment_2 amount = 50 producer = USA } add_equipment_to_stockpile = { type = fighter_equipment_4 amount = 10 producer = USA } }
+		add_manpower = 8000
+		air_experience = 50
+	}
+}
+country_event = {
+	id = tfrkphn.7464
+	title = tfrkphn.7464.t
+	desc = tfrkphn.7464.d
+	picture = GFX_TFRKPHN_usaf_opcon
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7464.a
+		add_political_power = 50
+		add_timed_idea = { idea = TFRKPHN_opcon_rush days = 180 }
+		TFRKPHN_ms_opcon_own = yes
+	}
+	option = {
+		name = tfrkphn.7464.b
+		add_political_power = -50
+		TFRKPHN_ms_opcon_own = yes
+	}
+}
+country_event = {
+	id = tfrkphn.7465
+	title = tfrkphn.7465.t
+	desc = tfrkphn.7465.d
+	picture = GFX_TFRKPHN_usaf_stay
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7465.a
+		add_political_power = -25
+		TFRKPHN_ms_usk_stay = yes
+	}
+	option = {
+		name = tfrkphn.7465.b
+		add_political_power = -50
+		add_manpower = 3000
+		TFRKPHN_ms_usk_natural = yes
+	}
+}

@@ -1,0 +1,8 @@
+# [안내] 강원 특구 (tools/gangwon_zone)
+TFRKPHN_gangwon_zone = {
+	icon = GFX_modifiers_TFRKPHN_gangwon
+	enable = { is_controlled_by = KOR }
+	remove_trigger = { NOT = { is_owned_by = KOR } }
+	local_building_slots = 2
+	state_production_speed_buildings_factor = 0.2
+}

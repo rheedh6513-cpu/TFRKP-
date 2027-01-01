@@ -1,0 +1,169 @@
+# [안내] 결정 카테고리 (아이콘, 보이는 조건, 연결된 scripted_gui).
+# [안내] 수정 방법: 모드 폴더의 TUTORIAL_KO.md 7~9장 참고. 새 이름에는 TFRKPHN_ 접두어를 붙이세요.
+TFRKPHN_hong_minsim_category = {
+	icon = generic_political_actions
+	priority = 54
+	allowed = { original_tag = KOR }
+	visible_when_empty = yes
+	visible = {
+		has_country_flag = TFRKP_HN_hong_president
+		NOT = { has_country_flag = TFRKPHN_imp_done }	# 탄핵 뒤에는 홍준표 정부의 탭을 감춘다 (2026-11-21)
+		has_completed_focus = TFRKPHN_hong_b01_02
+	}
+	scripted_gui = TFRKPHN_hong_minsim_gui
+}
+
+TFRKPHN_hong_invest_category = {
+	icon = generic_economy
+	priority = 51
+	allowed = { original_tag = KOR }
+	visible = {
+		has_country_flag = TFRKP_HN_hong_president
+		NOT = { has_country_flag = TFRKPHN_imp_done }	# 탄핵 뒤에는 홍준표 정부의 탭을 감춘다 (2026-11-21)
+		has_completed_focus = TFRKPHN_hong_b01_02
+	}
+}
+
+TFRKPHN_hong_rear_category = {
+	icon = GFX_decision_icon_KOR_taiwan
+	priority = 50
+	allowed = { original_tag = KOR }
+	visible = {
+		has_country_flag = TFRKP_HN_hong_president
+		NOT = { has_country_flag = TFRKPHN_imp_done }	# 탄핵 뒤에는 홍준표 정부의 탭을 감춘다 (2026-11-21)
+		has_completed_focus = TFRKPHN_hong_b02_08
+	}
+}
+
+TFRKPHN_hong_hourglass_category = {
+	icon = generic_political_actions
+	priority = 64
+	allowed = { original_tag = KOR }
+	visible_when_empty = yes
+	visible = {
+		has_country_flag = TFRKP_HN_hong_president
+		NOT = { has_country_flag = TFRKPHN_imp_done }	# 탄핵 뒤에는 홍준표 정부의 탭을 감춘다 (2026-11-21)
+		has_completed_focus = TFRKPHN_hong_b03_04
+		# 다 끝내고 이벤트 528을 닫으면 30일 동안만 더 보인다
+		OR = { NOT = { has_country_flag = TFRKPHN_hourglass_done } has_country_flag = TFRKPHN_hourglass_closing }
+	}
+	scripted_gui = TFRKPHN_hong_hourglass_gui
+}
+
+TFRKPHN_hong_amend_category = {
+	icon = generic_political_actions
+	priority = 74
+	allowed = { original_tag = KOR }
+	visible_when_empty = yes
+	visible = {
+		# 개헌은 홍준표 대통령 전용: 양안전쟁 개입(b02_02) + 중국 패전(승전)일 때만
+		has_country_flag = TFRKP_HN_hong_president
+		NOT = { has_country_flag = TFRKPHN_imp_done }	# 탄핵 뒤에는 홍준표 정부의 탭을 감춘다 (2026-11-21)
+		has_completed_focus = TFRKPHN_hong_b02_02
+		has_global_flag = PRC_taiwan_war_lost
+		OR = {
+			has_country_flag = TFRKPHN_amend_active
+			has_country_flag = TFRKPHN_amend_passed	# 가결 뒤에는 개헌 결정과 헌법 조문을 계속 보여 준다
+		}
+	}
+	scripted_gui = TFRKPHN_hong_amend_gui
+}
+
+TFRKPHN_senate_category = {
+	icon = generic_political_actions
+	priority = 98
+	allowed = { original_tag = KOR }
+	visible_when_empty = yes
+	visible = {
+		has_country_flag = TFRKPHN_bicameral
+	}
+	scripted_gui = TFRKPHN_senate_gui
+}
+
+TFRKPHN_crime_category = {
+	icon = generic_political_actions
+	priority = 59
+	allowed = { original_tag = KOR }
+	visible_when_empty = yes
+	visible = {
+		has_country_flag = TFRKP_HN_hong_president
+		NOT = { has_country_flag = TFRKPHN_imp_done }	# 탄핵 뒤에는 홍준표 정부의 탭을 감춘다 (2026-11-21)
+		has_completed_focus = TFRKPHN_hong_b03_06
+		NOT = { has_country_flag = TFRKPHN_crime_closed }
+	}
+	scripted_gui = TFRKPHN_crime_gui
+}
+
+# 한일 공동 핵무장: 홍준표 'PDTO 핵억지 협의' 중점 뒤 한국과 일본 양쪽에 열림
+TFRKPHN_kj_nuke_category = {
+	icon = generic_political_actions
+	priority = 48
+	allowed = { OR = { original_tag = KOR original_tag = JAP } }
+	visible_when_empty = yes
+	visible = {
+		has_global_flag = TFRKPHN_kj_nuke_open
+		OR = { tag = KOR tag = JAP }
+	}
+	scripted_gui = TFRKPHN_kj_gui
+}
+
+# 국방부 군사 결정: 홍준표 정부에서 열림. 화면은 interface/TFRKPHN_mnd.gui
+TFRKPHN_mnd_category = {
+	icon = GFX_decision_icon_KOR_defreform_category
+	priority = 47
+	allowed = { original_tag = KOR }
+	visible_when_empty = yes
+	# 홍준표 대통령 + 「충 - 충성 충」(TFRKPHN_hong_b03_10) 완료 뒤에만 보인다
+	# 이인제 정부(TFRKPHN_successor_lee_in_je)에서도 홍준표 때 열려 있었으면 계속 보인다
+	visible = {
+		OR = {
+			AND = { has_country_flag = TFRKP_HN_hong_president has_completed_focus = TFRKPHN_hong_b03_10 }
+			AND = { has_country_flag = TFRKPHN_successor_lee_in_je has_country_flag = TFRKPHN_mnd_open }
+		}
+	}
+	scripted_gui = TFRKPHN_mnd_gui
+}
+
+
+
+
+# 「국 - 나라 국」 6각형 패널 (6도 지역 기업)
+TFRKPHN_hong_kuk_category = {
+	icon = generic_economy
+	priority = 49
+	allowed = { original_tag = KOR }
+	visible_when_empty = yes
+	visible = {
+		OR = {
+			AND = { has_country_flag = TFRKP_HN_hong_president has_completed_focus = TFRKPHN_hong_b03_26 }
+			AND = { has_country_flag = TFRKPHN_successor_lee_in_je has_country_flag = TFRKPHN_kuk_open }
+		}
+		NOT = { has_country_flag = { flag = TFRKPHN_kuk_complete days > 30 } }	# 가운데 「국」을 누르고 30일 뒤 탭이 사라진다 (사용자 2026-12-08)
+	}
+	scripted_gui = TFRKPHN_kuk_gui
+}
+
+# 이인제 트리 「피닉제」 완료 뒤: 김정은 참수 작전
+TFRKPHN_lee_north_category = {
+	icon = GFX_decision_TFRKPHN_kju_target
+	priority = 64
+	scripted_gui = TFRKPHN_kju_prep_gui	# 표적지 그림 + 총알구멍 (picture 대신)
+	allowed = { original_tag = KOR }
+	visible = {
+		has_country_flag = TFRKPHN_lee_tree_done
+		OR = {
+			NOT = { has_country_flag = TFRKPHN_kju_op_done }
+			has_country_flag = TFRKPHN_kju_op_recent	# 암살 뒤 30일 동안 조준선 그림을 보여 준다
+		}
+	}
+}
+
+# 이인제 정부: 장관 칸이 없는 부처의 장관을 고른다
+TFRKPHN_lee_cabinet_category = {
+	icon = generic_political_actions
+	priority = 59
+	scripted_gui = TFRKPHN_cab_gui
+	visible_when_empty = yes
+	allowed = { original_tag = KOR }
+	visible = { has_country_flag = TFRKPHN_successor_lee_in_je }
+}

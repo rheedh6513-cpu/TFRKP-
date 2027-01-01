@@ -1,0 +1,19 @@
+# [안내] 우공 루트 대통령 선거일. tools/pe_auto.py 가 만든다.
+TFRKPHN_pe_set = {	# 후보가 정해진 날 뒤 처음 오는 3월 3일을 선거일로 잡는다
+	set_country_flag = TFRKPHN_pe_set
+	if = { limit = { date < 2026.3.3 } set_country_flag = TFRKPHN_pe_2026 }
+	else_if = { limit = { date < 2027.3.3 } set_country_flag = TFRKPHN_pe_2027 }
+	else_if = { limit = { date < 2028.3.3 } set_country_flag = TFRKPHN_pe_2028 }
+	else_if = { limit = { date < 2029.3.3 } set_country_flag = TFRKPHN_pe_2029 }
+	else_if = { limit = { date < 2030.3.3 } set_country_flag = TFRKPHN_pe_2030 }
+	else_if = { limit = { date < 2031.3.3 } set_country_flag = TFRKPHN_pe_2031 }
+	else_if = { limit = { date < 2032.3.3 } set_country_flag = TFRKPHN_pe_2032 }
+	else_if = { limit = { date < 2033.3.3 } set_country_flag = TFRKPHN_pe_2033 }
+	else_if = { limit = { date < 2034.3.3 } set_country_flag = TFRKPHN_pe_2034 }
+	else_if = { limit = { date < 2035.3.3 } set_country_flag = TFRKPHN_pe_2035 }
+	else_if = { limit = { date < 2036.3.3 } set_country_flag = TFRKPHN_pe_2036 }
+	else_if = { limit = { date < 2037.3.3 } set_country_flag = TFRKPHN_pe_2037 }
+	else_if = { limit = { date < 2038.3.3 } set_country_flag = TFRKPHN_pe_2038 }
+	else_if = { limit = { date < 2039.3.3 } set_country_flag = TFRKPHN_pe_2039 }
+	else_if = { limit = { date < 2040.3.3 } set_country_flag = TFRKPHN_pe_2040 }
+}

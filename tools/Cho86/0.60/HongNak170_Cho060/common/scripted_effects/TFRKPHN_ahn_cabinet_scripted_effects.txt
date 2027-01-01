@@ -1,0 +1,56 @@
+# [안내] 안철수 정부 내각 임명과 교체. tools/ahn_y2.py 가 만든다.
+TFRKPHN_ahn_cabinet_appoint = {
+	TFRKPHN_clear_all_ministers = yes
+	hidden_effect = {
+		set_country_flag = TFRKPHN_ahn_cabinet_set
+		if = { limit = { NOT = { has_idea = TFRKPHN_ahnc_cheon_jung_bae_HM } } add_ideas = TFRKPHN_ahnc_cheon_jung_bae_HM }
+		if = { limit = { NOT = { has_idea = TFRKPHN_ahnc_kim_keun_sik_FM } } add_ideas = TFRKPHN_ahnc_kim_keun_sik_FM }
+		if = { limit = { NOT = { has_idea = TFRKPHN_ahnc_kim_sung_sik_EM } } add_ideas = TFRKPHN_ahnc_kim_sung_sik_EM }
+		if = { limit = { NOT = { has_idea = TFRKPHN_ahnc_kum_tae_sup_IM } } add_ideas = TFRKPHN_ahnc_kum_tae_sup_IM }
+		if = { limit = { NOT = { has_idea = TFRKPHN_ahnc_park_jie_won_IntelM } } add_ideas = TFRKPHN_ahnc_park_jie_won_IntelM }
+		if = { limit = { NOT = { has_idea = TFRKPHN_ahnc_kim_jung_ro_TM } } add_ideas = TFRKPHN_ahnc_kim_jung_ro_TM }
+		if = { limit = { NOT = { has_character = KOR_TFRKPHN_lee_tae_kyu_char } } recruit_character = KOR_TFRKPHN_lee_tae_kyu_char }
+		if = { limit = { NOT = { has_character = KOR_TFRKPHN_kwon_eun_hee_char } } recruit_character = KOR_TFRKPHN_kwon_eun_hee_char }
+		activate_advisor = TFRKPHN_lee_tae_kyu_adv
+		activate_advisor = TFRKPHN_kwon_eun_hee_adv
+	}
+}
+TFRKPHN_ahn_cabinet_coal = {
+	hidden_effect = {
+		if = { limit = { has_idea = TFRKPHN_ahnc_kum_tae_sup_IM } remove_ideas = TFRKPHN_ahnc_kum_tae_sup_IM }
+		if = { limit = { has_idea = TFRKPHN_ahnc_park_jie_won_IntelM } remove_ideas = TFRKPHN_ahnc_park_jie_won_IntelM }
+		if = { limit = { NOT = { has_idea = TFRKPHN_ahnc_lee_jeong_mi_IM } } add_ideas = TFRKPHN_ahnc_lee_jeong_mi_IM }
+		if = { limit = { NOT = { has_idea = TFRKPHN_ahnc_kim_jong_dae_IntelM } } add_ideas = TFRKPHN_ahnc_kim_jong_dae_IntelM }
+	}
+}
+TFRKPHN_ahn_cabinet_unity = {
+	hidden_effect = {
+		if = { limit = { has_idea = TFRKPHN_ahnc_cheon_jung_bae_HM } remove_ideas = TFRKPHN_ahnc_cheon_jung_bae_HM }
+		if = { limit = { has_idea = TFRKPHN_ahnc_park_jie_won_IntelM } remove_ideas = TFRKPHN_ahnc_park_jie_won_IntelM }
+		if = { limit = { NOT = { has_idea = TFRKPHN_ahnc_yoo_seong_min_HM } } add_ideas = TFRKPHN_ahnc_yoo_seong_min_HM }
+		if = { limit = { NOT = { has_idea = TFRKPHN_ahnc_ha_tae_kyung_IntelM } } add_ideas = TFRKPHN_ahnc_ha_tae_kyung_IntelM }
+	}
+}
+TFRKPHN_ahn_cabinet_jp_leave = {
+	hidden_effect = {
+		if = { limit = { has_idea = TFRKPHN_ahnc_lee_jeong_mi_IM } remove_ideas = TFRKPHN_ahnc_lee_jeong_mi_IM }
+		if = { limit = { has_idea = TFRKPHN_ahnc_kim_jong_dae_IntelM } remove_ideas = TFRKPHN_ahnc_kim_jong_dae_IntelM }
+		if = { limit = { NOT = { has_idea = TFRKPHN_ahnc_kum_tae_sup_IM } } add_ideas = TFRKPHN_ahnc_kum_tae_sup_IM }
+		if = { limit = { NOT = { has_idea = TFRKPHN_ahnc_park_jie_won_IntelM } } add_ideas = TFRKPHN_ahnc_park_jie_won_IntelM }
+	}
+}
+TFRKPHN_ahn_cabinet_clear = {
+	hidden_effect = {
+		if = { limit = { has_idea = TFRKPHN_ahnc_cheon_jung_bae_HM } remove_ideas = TFRKPHN_ahnc_cheon_jung_bae_HM }
+		if = { limit = { has_idea = TFRKPHN_ahnc_kim_keun_sik_FM } remove_ideas = TFRKPHN_ahnc_kim_keun_sik_FM }
+		if = { limit = { has_idea = TFRKPHN_ahnc_kim_sung_sik_EM } remove_ideas = TFRKPHN_ahnc_kim_sung_sik_EM }
+		if = { limit = { has_idea = TFRKPHN_ahnc_kum_tae_sup_IM } remove_ideas = TFRKPHN_ahnc_kum_tae_sup_IM }
+		if = { limit = { has_idea = TFRKPHN_ahnc_park_jie_won_IntelM } remove_ideas = TFRKPHN_ahnc_park_jie_won_IntelM }
+		if = { limit = { has_idea = TFRKPHN_ahnc_kim_jung_ro_TM } remove_ideas = TFRKPHN_ahnc_kim_jung_ro_TM }
+		if = { limit = { has_idea = TFRKPHN_ahnc_lee_jeong_mi_IM } remove_ideas = TFRKPHN_ahnc_lee_jeong_mi_IM }
+		if = { limit = { has_idea = TFRKPHN_ahnc_kim_jong_dae_IntelM } remove_ideas = TFRKPHN_ahnc_kim_jong_dae_IntelM }
+		if = { limit = { has_idea = TFRKPHN_ahnc_yoo_seong_min_HM } remove_ideas = TFRKPHN_ahnc_yoo_seong_min_HM }
+		if = { limit = { has_idea = TFRKPHN_ahnc_ha_tae_kyung_IntelM } remove_ideas = TFRKPHN_ahnc_ha_tae_kyung_IntelM }
+		clr_country_flag = TFRKPHN_ahn_cabinet_set
+	}
+}

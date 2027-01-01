@@ -1,0 +1,19 @@
+# [안내] 단체장 변동치의 로고 갈래. tools/local_icon/build.py 가 만든다.
+TFRKPHN_local_ally_pp = {
+	icon = GFX_modifiers_TFRKPHN_local_ally_pp
+	enable = { is_controlled_by = KOR }
+	remove_trigger = { NOT = { is_owned_by = KOR } }
+	state_production_speed_buildings_factor = TFRKPHN_ally_bonus
+}
+TFRKPHN_local_ally_jp = {
+	icon = GFX_modifiers_TFRKPHN_local_ally_jp
+	enable = { is_controlled_by = KOR }
+	remove_trigger = { NOT = { is_owned_by = KOR } }
+	state_production_speed_buildings_factor = TFRKPHN_ally_bonus
+}
+TFRKPHN_local_opp_dp = {
+	icon = GFX_modifiers_TFRKPHN_local_ally_dp
+	enable = { is_controlled_by = KOR }
+	remove_trigger = { NOT = { is_owned_by = KOR } }
+	state_production_speed_buildings_factor = TFRKPHN_opp_malus
+}

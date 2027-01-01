@@ -1,0 +1,16 @@
+# [안내] 경선 공고 3주 뒤(이준석 출마 이레 뒤) 「빈 대표 자리」(tfrkphn.7906)
+on_actions = {
+	on_weekly_KOR = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = KOR
+					has_country_flag = { flag = TFRKPHN_conv_race days > 20 }
+					NOT = { has_country_flag = TFRKPHN_ppp_ldr_done }
+				}
+				set_country_flag = TFRKPHN_ppp_ldr_done
+				country_event = { id = tfrkphn.7906 days = 1 }
+			}
+		}
+	}
+}

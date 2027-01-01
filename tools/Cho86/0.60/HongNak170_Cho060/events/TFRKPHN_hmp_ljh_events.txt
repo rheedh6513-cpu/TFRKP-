@@ -1,0 +1,59 @@
+# [안내] 이정현 이야기 (더미): 계룡의 노인 홍문표. tools/hmp/ljh.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7457
+	title = tfrkphn.7457.t
+	desc = tfrkphn.7457.d
+	picture = GFX_TFRKPHN_hmpp_elder
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7457.a
+		custom_effect_tooltip = TFRKPHN_ljh_hmp_tt
+		hidden_effect = { set_country_flag = TFRKPHN_ljh_hmp if = { limit = { NOT = { has_idea = TFRKPHN_hong_moon_pyo_HM } } add_ideas = TFRKPHN_hong_moon_pyo_HM } }
+	}
+	option = {	# 사용자 2026-12-04 19시 26분 "다른 국무총리면" "인요한"
+		name = tfrkphn.7457.c
+		custom_effect_tooltip = TFRKPHN_ljh_iyh_tt
+		hidden_effect = { set_country_flag = TFRKPHN_ljh_iyh if = { limit = { NOT = { has_idea = TFRKPHN_in_yo_han_HM } } add_ideas = TFRKPHN_in_yo_han_HM } }
+	}
+	option = {	# 사용자 2026-12-04 19시 28분 "그리고 강선영도"
+		name = tfrkphn.7457.od
+		custom_effect_tooltip = TFRKPHN_ljh_ksy_tt
+		hidden_effect = { set_country_flag = TFRKPHN_ljh_ksy if = { limit = { NOT = { has_idea = TFRKPHN_kang_sun_young_HM } } add_ideas = TFRKPHN_kang_sun_young_HM } }
+	}
+	option = {	# 사용자 2026-12-04 19시 30분 "김병주도 추가"
+		name = tfrkphn.7457.e
+		custom_effect_tooltip = TFRKPHN_ljh_kbj_tt
+		hidden_effect = { set_country_flag = TFRKPHN_ljh_kbj if = { limit = { NOT = { has_idea = TFRKPHN_kim_byung_joo_HM } } add_ideas = TFRKPHN_kim_byung_joo_HM } }
+	}
+	option = {	# 사용자 2026-12-04 19시 34분 "전재수나 박형준으로"
+		name = tfrkphn.7457.f
+		custom_effect_tooltip = TFRKPHN_ljh_jjs_tt
+		hidden_effect = { set_country_flag = TFRKPHN_ljh_jjs if = { limit = { NOT = { has_idea = TFRKPHN_jeon_jae_soo_HM } } add_ideas = TFRKPHN_jeon_jae_soo_HM } }
+	}
+	option = {
+		name = tfrkphn.7457.g
+		custom_effect_tooltip = TFRKPHN_ljh_phj_tt
+		hidden_effect = { set_country_flag = TFRKPHN_ljh_phj if = { limit = { NOT = { has_idea = TFRKPHN_park_heong_joon_HM } } add_ideas = TFRKPHN_park_heong_joon_HM } }
+	}
+	option = {	# ljh_wait
+		name = tfrkphn.7457.w
+		custom_effect_tooltip = TFRKPHN_ljh_wait_tt
+		hidden_effect = { set_country_flag = TFRKPHN_ljh_pm_open activate_mission = TFRKPHN_ljh_pm_wait }
+	}
+}
+country_event = {	# ljh_wait 돌아온 사무총장
+	id = tfrkphn.7458
+	title = tfrkphn.7458.t
+	desc = tfrkphn.7458.d
+	picture = GFX_TFRKPHN_hmpp_ban	# 사용자가 준 사진 (평화유지군과 악수)
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7458.a
+		add_stability = -0.03
+		custom_effect_tooltip = TFRKPHN_ljh_ban_tt
+		hidden_effect = { set_country_flag = TFRKPHN_ljh_ban clr_country_flag = TFRKPHN_ljh_pm_open if = { limit = { NOT = { has_idea = TFRKPHN_ban_ki_moon_HM } } add_ideas = TFRKPHN_ban_ki_moon_HM } }
+	}
+}

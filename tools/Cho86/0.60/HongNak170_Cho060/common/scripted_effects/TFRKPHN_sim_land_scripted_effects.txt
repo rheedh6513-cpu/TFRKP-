@@ -1,0 +1,9 @@
+# [안내] tools/sim_land/build.py 가 만든다.
+TFRKPHN_sim_dem_plus3 = {
+	if = { limit = { has_variable = KOR_NatAsm_DP_seats check_variable = { KOR_NatAsm_DP_seats > 0 } }
+		set_temp_variable = { TFRKPHN_sim_t = 300 } divide_temp_variable = { TFRKPHN_sim_t = KOR_NatAsm_DP_seats }
+		add_to_variable = { TFRKPHN_sim_dem = TFRKPHN_sim_t }
+	}
+	else = { add_to_variable = { TFRKPHN_sim_dem = 3 } }
+	clamp_variable = { var = TFRKPHN_sim_dem min = 0 max = 100 }
+}

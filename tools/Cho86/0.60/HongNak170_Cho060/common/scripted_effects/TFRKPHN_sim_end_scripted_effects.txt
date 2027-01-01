@@ -1,0 +1,7 @@
+# [안내] 심상정 루트 결말 넷. tools/sim_end/build.py 가 만든다.
+TFRKPHN_sim_end_go = {
+	if = { limit = { has_country_flag = TFRKPHN_sim_ge28_win has_country_flag = TFRKPHN_sim_pan } country_event = { id = tfrkphn.7650 days = 150 } }
+	else_if = { limit = { has_country_flag = TFRKPHN_sim_ge28_win } country_event = { id = tfrkphn.7651 days = 150 } }
+	else_if = { limit = { has_country_flag = TFRKPHN_sim_pan } country_event = { id = tfrkphn.7652 days = 60 } }
+	else = { country_event = { id = tfrkphn.7653 days = 60 } }
+}

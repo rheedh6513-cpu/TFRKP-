@@ -1,0 +1,11 @@
+# [안내] 심상정 루트 신입생: 심상정 트리 11.5주째 (홍준표 사건 둘 사이).
+on_actions = {
+	on_weekly_KOR = {
+		effect = {
+			if = { limit = { has_focus_tree = TFRKPHN_sim_tree check_variable = { TFRKPHN_hr_sim > 11.5 } NOT = { has_country_flag = TFRKPHN_sim_fresh } }
+				set_country_flag = TFRKPHN_sim_fresh
+				country_event = { id = tfrkphn.7325 days = 1 }
+			}
+		}
+	}
+}

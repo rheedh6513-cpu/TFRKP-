@@ -1,0 +1,328 @@
+# [안내] 우원식 중점 트리. woo_build.py가 만든다.
+focus_tree = {
+	id = TFRKPHN_woo_tree
+	country = { factor = 0 }
+	default = no
+	continuous_focus_position = { x = 50 y = 1170 }
+	focus = {
+		id = TFRKPHN_woo_01
+		icon = GFX_goal_generic_political_pressure
+		x = 6
+		y = 0
+		cost = 2.812	# x0.75 (원래 3.75)
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+			set_variable = { TFRKPHN_woo_open = 20 }
+			set_country_flag = TFRKPHN_woo_route
+			country_event = { id = tfrkphn.7832 days = 45 }	# 국민의힘 자진 해산 (tools/ppp)
+		}
+	}
+	focus = {
+		id = TFRKPHN_woo_02
+		icon = GFX_goal_generic_propaganda
+		x = 1
+		y = 1
+		cost = 3.75	# x0.75 (원래 5)
+		prerequisite = { focus = TFRKPHN_woo_01 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_woo_openp10_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_woo_open = 10 } clamp_variable = { var = TFRKPHN_woo_open min = 0 max = 100 } TFRKPHN_woo_check = yes }
+			add_political_power = -25
+		}
+	}
+	focus = {
+		id = TFRKPHN_woo_03
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 1
+		y = 2
+		cost = 3.75	# x0.75 (원래 5)
+		prerequisite = { focus = TFRKPHN_woo_02 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 25	# b1215
+			country_event = { id = tfrkphn.7836 days = 3 }	# 되살린 칸의 사건 (tools/restore_ev)
+			custom_effect_tooltip = TFRKPHN_woo_openp10_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_woo_open = 10 } clamp_variable = { var = TFRKPHN_woo_open min = 0 max = 100 } TFRKPHN_woo_check = yes }
+			add_stability = -0.04
+		}
+	}
+	focus = {
+		id = TFRKPHN_woo_04
+		icon = GFX_goal_generic_radar
+		x = 1
+		y = 3
+		cost = 3.75	# x0.75 (원래 5)
+		prerequisite = { focus = TFRKPHN_woo_03 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 25	# b1215
+			country_event = { id = tfrkphn.7857 days = 3 }	# 되살린 칸의 사건 (tools/restore_ev)
+			custom_effect_tooltip = TFRKPHN_woo_openp5_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_woo_open = 5 } clamp_variable = { var = TFRKPHN_woo_open min = 0 max = 100 } TFRKPHN_woo_check = yes }
+			add_stability = 0.02
+		}
+	}
+	focus = {
+		id = TFRKPHN_woo_05
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 0
+		y = 4
+		cost = 3.75	# x0.75 (원래 5)
+		prerequisite = { focus = TFRKPHN_woo_04 }
+		mutually_exclusive = { focus = TFRKPHN_woo_06 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 25	# b1215
+			custom_effect_tooltip = TFRKPHN_woo_openp15_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_woo_open = 15 } clamp_variable = { var = TFRKPHN_woo_open min = 0 max = 100 } TFRKPHN_woo_check = yes }
+			add_stability = -0.08
+			country_event = tfrkphn.7047
+			if = { limit = { has_country_flag = TFRKPHN_dpk_dissolved } hidden_effect = { country_event = { id = tfrkphn.7890 days = 30 } } }	# 명단의 출처 (tools/dpk_case)
+		}
+	}
+	focus = {
+		id = TFRKPHN_woo_06
+		icon = GFX_goal_generic_handshake
+		x = 2
+		y = 4
+		cost = 3.75	# x0.75 (원래 5)
+		prerequisite = { focus = TFRKPHN_woo_04 }
+		mutually_exclusive = { focus = TFRKPHN_woo_05 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 25	# b1215
+			custom_effect_tooltip = TFRKPHN_woo_openm5_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_woo_open = -5 } clamp_variable = { var = TFRKPHN_woo_open min = 0 max = 100 } TFRKPHN_woo_check = yes }
+			add_stability = 0.08
+			country_event = tfrkphn.7048
+		}
+	}
+	focus = {
+		id = TFRKPHN_woo_07
+		icon = GFX_goal_generic_political_pressure
+		x = 4
+		y = 1
+		cost = 3.75	# x0.75 (원래 5)
+		prerequisite = { focus = TFRKPHN_woo_01 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_woo_openp5_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_woo_open = 5 } clamp_variable = { var = TFRKPHN_woo_open min = 0 max = 100 } TFRKPHN_woo_check = yes }
+			add_political_power = 25
+		}
+	}
+	focus = {
+		id = TFRKPHN_woo_08
+		icon = GFX_goal_generic_scales
+		x = 4
+		y = 2
+		cost = 3.75	# x0.75 (원래 5)
+		prerequisite = { focus = TFRKPHN_woo_07 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = { id = tfrkphn.7837 days = 3 }	# 되살린 칸의 사건 (tools/restore_ev)
+			add_stability = 0.04
+			add_political_power = -25
+		}
+	}
+	focus = {
+		id = TFRKPHN_woo_09
+		icon = GFX_goal_generic_political_pressure
+		x = 4
+		y = 3
+		cost = 3.75	# x0.75 (원래 5)
+		prerequisite = { focus = TFRKPHN_woo_08 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			country_event = { id = tfrkphn.7858 days = 3 }	# 되살린 칸의 사건 (tools/restore_ev)
+			custom_effect_tooltip = TFRKPHN_woo_openp5_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_woo_open = 5 } clamp_variable = { var = TFRKPHN_woo_open min = 0 max = 100 } TFRKPHN_woo_check = yes }
+			add_political_power = 25
+		}
+	}
+	focus = {
+		id = TFRKPHN_woo_10
+		icon = GFX_goal_generic_scales
+		x = 8
+		y = 1
+		cost = 3.75	# x0.75 (원래 5)
+		prerequisite = { focus = TFRKPHN_woo_01 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_stability = 0.03
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = TFRKPHN_woo_11
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 8
+		y = 2
+		cost = 3.75	# x0.75 (원래 5)
+		prerequisite = { focus = TFRKPHN_woo_10 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 25	# b1215
+			custom_effect_tooltip = TFRKPHN_woo_openp5_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_woo_open = 5 } clamp_variable = { var = TFRKPHN_woo_open min = 0 max = 100 } TFRKPHN_woo_check = yes }
+			add_stability = -0.02
+			custom_effect_tooltip = TFRKPHN_woo_seat_p3_tt
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_wc_open } add_to_variable = { TFRKPHN_wc_yes = 3 } clamp_variable = { var = TFRKPHN_wc_yes min = 150 max = 230 } set_variable = { TFRKPHN_wc_bar_f = TFRKPHN_wc_yes } subtract_from_variable = { TFRKPHN_wc_bar_f = 150 } divide_variable = { TFRKPHN_wc_bar_f = 2 } round_variable = TFRKPHN_wc_bar_f add_to_variable = { TFRKPHN_wc_bar_f = 1 } clamp_variable = { var = TFRKPHN_wc_bar_f min = 1 max = 41 } } }
+		}
+	}
+	focus = {
+		id = TFRKPHN_woo_12
+		icon = GFX_goal_generic_army_doctrines
+		x = 8
+		y = 3
+		cost = 3.75	# x0.75 (원래 5)
+		prerequisite = { focus = TFRKPHN_woo_11 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 25	# b1215
+			country_event = { id = tfrkphn.7838 days = 3 }	# 되살린 칸의 사건 (tools/restore_ev)
+			add_stability = 0.05
+			add_war_support = -0.03
+			set_country_flag = TFRKPHN_woo_army_law
+			custom_effect_tooltip = TFRKPHN_woo_seat_p3_tt
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_wc_open } add_to_variable = { TFRKPHN_wc_yes = 3 } clamp_variable = { var = TFRKPHN_wc_yes min = 150 max = 230 } set_variable = { TFRKPHN_wc_bar_f = TFRKPHN_wc_yes } subtract_from_variable = { TFRKPHN_wc_bar_f = 150 } divide_variable = { TFRKPHN_wc_bar_f = 2 } round_variable = TFRKPHN_wc_bar_f add_to_variable = { TFRKPHN_wc_bar_f = 1 } clamp_variable = { var = TFRKPHN_wc_bar_f min = 1 max = 41 } } }
+		}
+	}
+	focus = {
+		id = TFRKPHN_woo_13
+		icon = GFX_goal_generic_scales
+		x = 8
+		y = 4
+		cost = 3.75	# x0.75 (원래 5)
+		prerequisite = { focus = TFRKPHN_woo_12 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 25	# b1215
+			country_event = { id = tfrkphn.7859 days = 3 }	# 되살린 칸의 사건 (tools/restore_ev)
+			custom_effect_tooltip = TFRKPHN_woo_openp5_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_woo_open = 5 } clamp_variable = { var = TFRKPHN_woo_open min = 0 max = 100 } TFRKPHN_woo_check = yes }
+			add_stability = 0.02
+			custom_effect_tooltip = TFRKPHN_woo_seat_p4_tt
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_wc_open } add_to_variable = { TFRKPHN_wc_yes = 4 } clamp_variable = { var = TFRKPHN_wc_yes min = 150 max = 230 } set_variable = { TFRKPHN_wc_bar_f = TFRKPHN_wc_yes } subtract_from_variable = { TFRKPHN_wc_bar_f = 150 } divide_variable = { TFRKPHN_wc_bar_f = 2 } round_variable = TFRKPHN_wc_bar_f add_to_variable = { TFRKPHN_wc_bar_f = 1 } clamp_variable = { var = TFRKPHN_wc_bar_f min = 1 max = 41 } } }
+		}
+	}
+	focus = {
+		id = TFRKPHN_woo_14
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 11
+		y = 1
+		cost = 3.75	# x0.75 (원래 5)
+		prerequisite = { focus = TFRKPHN_woo_01 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			TFRKPHN_pdto_sure = yes	# PDTO 확정 가입 (gaw_sure.py)
+			# 공장 보상 (focus_fac.py)
+			1041 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			525 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			add_political_power = 25
+			random_owned_controlled_state = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = TFRKPHN_woo_15
+		icon = GFX_goal_generic_trade
+		x = 11
+		y = 2
+		cost = 3.75	# x0.75 (원래 5)
+		prerequisite = { focus = TFRKPHN_woo_14 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 25	# b1215
+			# 공장 보상 (focus_fac.py)
+			1409 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			add_stability = -0.02
+			random_owned_controlled_state = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = TFRKPHN_woo_16
+		icon = GFX_goal_generic_consumer_goods
+		x = 11
+		y = 3
+		cost = 3.75	# x0.75 (원래 5)
+		prerequisite = { focus = TFRKPHN_woo_15 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 25	# b1215
+			add_stability = 0.05
+		}
+	}
+	focus = {
+		id = TFRKPHN_woo_17
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 11
+		y = 4
+		cost = 3.75	# x0.75 (원래 5)
+		prerequisite = { focus = TFRKPHN_woo_16 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 25	# b1215
+			# 공장 보상 (focus_fac.py)
+			869 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			871 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			add_stability = 0.03
+			random_owned_controlled_state = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = TFRKPHN_woo_18
+		icon = GFX_goal_generic_handshake
+		x = 6
+		y = 5
+		cost = 3.75	# x0.75 (원래 5)
+		prerequisite = { focus = TFRKPHN_woo_09 }
+		prerequisite = { focus = TFRKPHN_woo_13 }
+		prerequisite = { focus = TFRKPHN_woo_15 }
+		prerequisite = { focus = TFRKPHN_woo_05 focus = TFRKPHN_woo_06 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_stability = 0.08
+			add_political_power = 75
+			country_event = tfrkphn.7049
+			custom_effect_tooltip = TFRKPHN_woo_seat_p6_tt
+			hidden_effect = { if = { limit = { has_country_flag = TFRKPHN_wc_open } add_to_variable = { TFRKPHN_wc_yes = 6 } clamp_variable = { var = TFRKPHN_wc_yes min = 150 max = 230 } set_variable = { TFRKPHN_wc_bar_f = TFRKPHN_wc_yes } subtract_from_variable = { TFRKPHN_wc_bar_f = 150 } divide_variable = { TFRKPHN_wc_bar_f = 2 } round_variable = TFRKPHN_wc_bar_f add_to_variable = { TFRKPHN_wc_bar_f = 1 } clamp_variable = { var = TFRKPHN_wc_bar_f min = 1 max = 41 } } }
+		}
+	}
+	focus = {
+		id = TFRKPHN_woo_19
+		icon = GFX_goal_generic_political_pressure
+		x = 6
+		y = 6
+		cost = 3.75	# x0.75 (원래 5)
+		prerequisite = { focus = TFRKPHN_woo_18 }
+		prerequisite = { focus = TFRKPHN_woo_17 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 25	# b1215
+			country_event = tfrkphn.7050
+			mark_focus_tree_layout_dirty = yes	# 본편 군사 가지가 열린다 (woo_army_build.py)
+		}
+	}
+	focus = {
+		id = TFRKPHN_woo_20
+		icon = GFX_goal_generic_political_pressure
+		x = 6
+		y = 7
+		cost = 1.5	# x0.75 (원래 2)
+		prerequisite = { focus = TFRKPHN_woo_19 }
+		# 날짜와 대아대전 조건을 뺐다: 우원식 마지막 칸을 찍으면 바로 삼김으로 (2026-12-15 사용자 "우원식 3김이 너무 긴거같아")
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TFRKPHN_woo_ge28_tt hidden_effect = { TFRKPHN_woo_ge28 = yes TFRKPHN_sk_seed_seats = yes } custom_effect_tooltip = TFRKPHN_sk_seed_tt	# 23대 총선 의석 (tools/woo_ge28)
+			add_political_power = 25	# b1215
+			custom_effect_tooltip = TFRKPHN_woo_end_tt
+			hidden_effect = { TFRKPHN_woo_hand_set = yes if = { limit = { TFRKPHN_woo_good = yes } country_event = tfrkphn.7051 } else = { country_event = tfrkphn.7052 } }
+		}
+	}
+	# Korea Plus 원본의 국방개혁 가지와 대아대전 가지 (woo_army_build.py). 국방개혁 가지는 19번 뒤에 열린다.
+	shared_focus = KOR_yoon_army_upper
+	shared_focus = KOR_gwr_reserve_forces
+}

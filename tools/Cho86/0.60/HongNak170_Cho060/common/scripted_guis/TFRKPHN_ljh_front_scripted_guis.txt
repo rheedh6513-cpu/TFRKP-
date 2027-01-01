@@ -1,0 +1,10 @@
+# [안내] 45일 대치 결정 탭의 대치 지도. tools/ljh_front/build.py 가 만든다.
+scripted_gui = {
+	TFRKPHN_ljh_front_gui = {
+		context_type = decision_category
+		window_name = "TFRKPHN_ljh_front_container"
+		properties = {
+			TFRKPHN_ljh_front_map = { frame = TFRKPHN_front_f }
+		}
+	}
+}

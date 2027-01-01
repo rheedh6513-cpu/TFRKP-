@@ -1,0 +1,27 @@
+defined_text = {
+    name = TFRKPHN_rc_billname
+    text = { trigger = { check_variable = { TFRKPHN_rc_bill = 1 } } localization_key = TFRKPHN_bl_name_1 }
+    text = { trigger = { check_variable = { TFRKPHN_rc_bill = 2 } } localization_key = TFRKPHN_bl_name_2 }
+    text = { trigger = { check_variable = { TFRKPHN_rc_bill = 3 } } localization_key = TFRKPHN_bl_name_3 }
+    text = { trigger = { check_variable = { TFRKPHN_rc_bill = 4 } } localization_key = TFRKPHN_bl_name_4 }
+    text = { trigger = { check_variable = { TFRKPHN_rc_bill = 5 } } localization_key = TFRKPHN_bl_name_5 }
+    text = { trigger = { check_variable = { TFRKPHN_rc_bill = 6 } } localization_key = TFRKPHN_bl_name_6 }
+    text = { trigger = { check_variable = { TFRKPHN_rc_bill = 7 } } localization_key = TFRKPHN_bl_name_7 }
+    text = { trigger = { check_variable = { TFRKPHN_rc_bill = 8 } } localization_key = TFRKPHN_bl_name_8 }
+    text = { trigger = { check_variable = { TFRKPHN_rc_bill = 9 } } localization_key = TFRKPHN_bl_name_9 }
+    text = { trigger = { check_variable = { TFRKPHN_rc_bill = 10 } } localization_key = TFRKPHN_bl_name_10 }
+    text = { trigger = { check_variable = { TFRKPHN_rc_bill = 11 } } localization_key = TFRKPHN_bl_name_11 }
+    text = { localization_key = TFRKPHN_bl_name_0 }
+}
+defined_text = {
+    name = TFRKPHN_rc_result
+    text = { trigger = { check_variable = { TFRKPHN_rc_status = 1 } } localization_key = TFRKPHN_rc_pass }
+    text = { trigger = { check_variable = { TFRKPHN_rc_status = 2 } } localization_key = TFRKPHN_rc_fail }
+    text = { localization_key = TFRKPHN_rc_live }
+}
+defined_text = {
+    name = TFRKPHN_rc_balance
+    text = { trigger = { check_variable = { TFRKPHN_rc_yes < TFRKPHN_rc_need } } localization_key = TFRKPHN_rc_short }
+    text = { trigger = { check_variable = { TFRKPHN_rc_yes = TFRKPHN_rc_need } } localization_key = TFRKPHN_rc_exact }
+    text = { localization_key = TFRKPHN_rc_over }
+}

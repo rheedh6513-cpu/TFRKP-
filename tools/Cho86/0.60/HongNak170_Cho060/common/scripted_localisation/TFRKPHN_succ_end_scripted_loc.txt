@@ -1,0 +1,17 @@
+# [안내] 이인제·오세훈 임기 성적표 결말. tools/succ_end/build.py 가 만든다.
+defined_text = {
+	name = TFRKPHN_cgj_se_lee
+	text = { trigger = { has_variable = TFRKPHN_lge28 check_variable = { TFRKPHN_lge28 > 179.5 } has_country_flag = TFRKPHN_se_paid } localization_key = TFRKPHN_cgj_se_7663 }
+	text = { trigger = { has_variable = TFRKPHN_lge28 check_variable = { TFRKPHN_lge28 > 179.5 } NOT = { has_country_flag = TFRKPHN_se_paid } } localization_key = TFRKPHN_cgj_se_7664 }
+	text = { trigger = { NOT = { has_variable = TFRKPHN_lge28 check_variable = { TFRKPHN_lge28 > 179.5 } } has_country_flag = TFRKPHN_se_paid } localization_key = TFRKPHN_cgj_se_7665 }
+	text = { trigger = { NOT = { has_variable = TFRKPHN_lge28 check_variable = { TFRKPHN_lge28 > 179.5 } } NOT = { has_country_flag = TFRKPHN_se_paid } } localization_key = TFRKPHN_cgj_se_7666 }
+	text = { localization_key = TFRKPHN_cgj_se_lee_def }
+}
+defined_text = {
+	name = TFRKPHN_cgj_se_oh
+	text = { trigger = { has_variable = TFRKPHN_ge28 check_variable = { TFRKPHN_ge28 > 150.5 } has_country_flag = TFRKPHN_se_even } localization_key = TFRKPHN_cgj_se_7667 }
+	text = { trigger = { has_variable = TFRKPHN_ge28 check_variable = { TFRKPHN_ge28 > 150.5 } NOT = { has_country_flag = TFRKPHN_se_even } } localization_key = TFRKPHN_cgj_se_7668 }
+	text = { trigger = { NOT = { has_variable = TFRKPHN_ge28 check_variable = { TFRKPHN_ge28 > 150.5 } } has_country_flag = TFRKPHN_se_even } localization_key = TFRKPHN_cgj_se_7669 }
+	text = { trigger = { NOT = { has_variable = TFRKPHN_ge28 check_variable = { TFRKPHN_ge28 > 150.5 } } NOT = { has_country_flag = TFRKPHN_se_even } } localization_key = TFRKPHN_cgj_se_7670 }
+	text = { localization_key = TFRKPHN_cgj_se_oh_def }
+}

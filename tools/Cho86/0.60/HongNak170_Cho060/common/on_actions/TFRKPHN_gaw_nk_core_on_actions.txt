@@ -1,0 +1,17 @@
+# [안내] 대아대전이 끝나면 북한 지역(북한 핵심주)은 누가 갖고 있든 남한 핵심주가 된다 (2026-12-08 사용자 "대아대전 끝나면 북한지역은 무조건 남한 핵심주되게").
+# 대아대전 끝 = 본편 깃발 PRC_japanese_gaw_victory_global (본편 TFRKP_hidden.15 가 이 깃발로 korea.417 을 띄운다). 시험용 깃발 TFRKPHN_gaw_end_test 도 받는다.
+# 매주 다시 본다: 나중에 북한 핵심주가 새로 생겨도 남한 핵심주가 붙는다.
+on_actions = {
+	on_weekly_KOR = {
+		effect = {
+			if = {
+				limit = { OR = { has_global_flag = PRC_japanese_gaw_victory_global has_country_flag = TFRKPHN_gaw_end_test } }
+				every_state = {
+					limit = { is_core_of = PRK NOT = { is_core_of = KOR } }
+					add_core_of = KOR
+				}
+				if = { limit = { NOT = { has_country_flag = TFRKPHN_gaw_nk_core_done } } set_country_flag = TFRKPHN_gaw_nk_core_done }
+			}
+		}
+	}
+}

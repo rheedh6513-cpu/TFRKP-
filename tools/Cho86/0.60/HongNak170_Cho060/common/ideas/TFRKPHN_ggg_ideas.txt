@@ -1,0 +1,41 @@
+# [안내] 구국군 트리와 위원회 엔딩 가지. tools/ggg_tree/build.py 가 만든다.
+ideas = {
+	country = {
+		TFRKPHN_ggg_port = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { consumer_goods_factor = -0.03 production_speed_buildings_factor = 0.05 }
+		}
+		TFRKPHN_ggg_local = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { stability_factor = 0.05 political_power_factor = -0.05 conscription_factor = 0.05 }
+		}
+		TFRKPHN_ggg_militia = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { conscription_factor = 0.1 army_org_factor = -0.05 }
+		}
+		TFRKPHN_ggg_aircover = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { army_defence_factor = 0.1 }
+		}
+		TFRKPHN_ggg_martial = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { war_support_factor = 0.1 army_attack_factor = 0.05 political_power_factor = -0.1 }
+		}
+		TFRKPHN_ggg_seoul = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { army_attack_factor = 0.1 army_morale_factor = 0.1 }
+		}
+	}
+}

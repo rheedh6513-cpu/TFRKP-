@@ -1,0 +1,380 @@
+# [안내] 서울 랜드마크 건물. 바닐라 랜드마크 정의를 따랐고 DLC는 요구하지 않는다. 대한민국이 가지고 있을 때만 효과가 난다. lm_build.py가 만든다.
+buildings = {
+	landmark_tfrkphn_namsan_tower = {
+		show_on_map = 1
+		base_cost = 20000
+		damage_factor = 1	# 핵을 맞으면 무너지는 모형(_destroyed)이 보이도록 (사용자 2026-12-05)
+		icon_frame = 22
+		value = 5
+		is_buildable = no
+		disable_grow_animation = yes
+		spawn_point = landmark_spawn
+		repair_speed_factor = 0.15
+		only_display_if_exists = yes
+		special_icon = GFX_tfrkphn_namsan_tower_icon_small
+		level_cap = {
+			province_max = 1
+		}
+		always_shown = yes
+		drawn_at_distance = no
+		show_modifier = yes
+		country_modifiers = {
+			enable_for_controllers = { KOR }
+			modifiers = {
+				political_power_factor = 0.03
+			}
+		}
+	}
+	landmark_tfrkphn_gyeongbokgung = {
+		show_on_map = 1
+		base_cost = 20000
+		damage_factor = 1	# 핵을 맞으면 무너지는 모형(_destroyed)이 보이도록 (사용자 2026-12-05)
+		icon_frame = 22
+		value = 5
+		is_buildable = no
+		disable_grow_animation = yes
+		spawn_point = landmark_spawn
+		repair_speed_factor = 0.15
+		only_display_if_exists = yes
+		special_icon = GFX_tfrkphn_gyeongbokgung_icon_small
+		level_cap = {
+			province_max = 1
+		}
+		always_shown = yes
+		drawn_at_distance = no
+		show_modifier = yes
+		country_modifiers = {
+			enable_for_controllers = { KOR }
+			modifiers = {
+				stability_factor = 0.05
+			}
+		}
+	}
+	landmark_tfrkphn_busan_tower = {
+		show_on_map = 1
+		base_cost = 20000
+		damage_factor = 1	# 핵을 맞으면 무너지는 모형(_destroyed)이 보이도록 (사용자 2026-12-05)
+		icon_frame = 22
+		value = 5
+		is_buildable = no
+		disable_grow_animation = yes
+		spawn_point = landmark_spawn
+		repair_speed_factor = 0.15
+		only_display_if_exists = yes
+		special_icon = GFX_tfrkphn_busan_tower_icon_small
+		level_cap = {
+			province_max = 1
+		}
+		always_shown = yes
+		drawn_at_distance = no
+		show_modifier = yes
+		country_modifiers = {
+			enable_for_controllers = { KOR }
+			modifiers = {
+				political_power_factor = 0.02
+			}
+		}
+	}
+	landmark_tfrkphn_gwangan_bridge = {
+		show_on_map = 1
+		base_cost = 20000
+		damage_factor = 1	# 핵을 맞으면 무너지는 모형(_destroyed)이 보이도록 (사용자 2026-12-05)
+		icon_frame = 22
+		value = 5
+		is_buildable = no
+		disable_grow_animation = yes
+		spawn_point = landmark_spawn
+		repair_speed_factor = 0.15
+		only_display_if_exists = yes
+		special_icon = GFX_tfrkphn_gwangan_bridge_icon_small
+		level_cap = {
+			province_max = 1
+		}
+		always_shown = yes
+		drawn_at_distance = no
+		show_modifier = yes
+		country_modifiers = {
+			enable_for_controllers = { KOR }
+			modifiers = {
+				stability_factor = 0.03
+			}
+		}
+	}
+	landmark_tfrkphn_ryugyong = {
+		show_on_map = 1
+		base_cost = 20000
+		damage_factor = 1	# 핵을 맞으면 무너지는 모형(_destroyed)이 보이도록 (사용자 2026-12-05)
+		icon_frame = 22
+		value = 5
+		is_buildable = no
+		disable_grow_animation = yes
+		spawn_point = landmark_spawn
+		repair_speed_factor = 0.15
+		only_display_if_exists = yes
+		special_icon = GFX_tfrkphn_ryugyong_icon_small
+		level_cap = {
+			province_max = 1
+		}
+		always_shown = yes
+		drawn_at_distance = no
+		show_modifier = yes
+		country_modifiers = {
+			enable_for_controllers = { PRK }
+			modifiers = {
+				political_power_factor = 0.03
+			}
+		}
+	}
+	landmark_tfrkphn_daegu83 = {
+		show_on_map = 1
+		base_cost = 20000
+		damage_factor = 1	# 핵을 맞으면 무너지는 모형(_destroyed)이 보이도록 (사용자 2026-12-05)
+		icon_frame = 22
+		value = 5
+		is_buildable = no
+		disable_grow_animation = yes
+		spawn_point = landmark_spawn
+		repair_speed_factor = 0.15
+		only_display_if_exists = yes
+		special_icon = GFX_tfrkphn_daegu83_icon_small
+		level_cap = {
+			province_max = 1
+		}
+		always_shown = yes
+		drawn_at_distance = no
+		show_modifier = yes
+		country_modifiers = {
+			enable_for_controllers = { KOR }
+			modifiers = {
+				political_power_factor = 0.02
+			}
+		}
+	}
+	landmark_tfrkphn_acc = {
+		show_on_map = 1
+		base_cost = 20000
+		damage_factor = 1	# 핵을 맞으면 무너지는 모형(_destroyed)이 보이도록 (사용자 2026-12-05)
+		icon_frame = 22
+		value = 5
+		is_buildable = no
+		disable_grow_animation = yes
+		spawn_point = landmark_spawn
+		repair_speed_factor = 0.15
+		only_display_if_exists = yes
+		special_icon = GFX_tfrkphn_acc_icon_small
+		level_cap = {
+			province_max = 1
+		}
+		always_shown = yes
+		drawn_at_distance = no
+		show_modifier = yes
+		country_modifiers = {
+			enable_for_controllers = { KOR }
+			modifiers = {
+				stability_factor = 0.03
+			}
+		}
+	}
+	landmark_tfrkphn_hanbit = {
+		show_on_map = 1
+		base_cost = 20000
+		damage_factor = 1	# 핵을 맞으면 무너지는 모형(_destroyed)이 보이도록 (사용자 2026-12-05)
+		icon_frame = 22
+		value = 5
+		is_buildable = no
+		disable_grow_animation = yes
+		spawn_point = landmark_spawn
+		repair_speed_factor = 0.15
+		only_display_if_exists = yes
+		special_icon = GFX_tfrkphn_hanbit_icon_small
+		level_cap = {
+			province_max = 1
+		}
+		always_shown = yes
+		drawn_at_distance = no
+		show_modifier = yes
+		country_modifiers = {
+			enable_for_controllers = { KOR }
+			modifiers = {
+				research_speed_factor = 0.02
+			}
+		}
+	}
+	landmark_tfrkphn_icn_tower = {
+		show_on_map = 1
+		base_cost = 20000
+		damage_factor = 1	# 핵을 맞으면 무너지는 모형(_destroyed)이 보이도록 (사용자 2026-12-05)
+		icon_frame = 22
+		value = 5
+		is_buildable = no
+		disable_grow_animation = yes
+		spawn_point = landmark_spawn
+		repair_speed_factor = 0.15
+		only_display_if_exists = yes
+		special_icon = GFX_tfrkphn_icn_tower_icon_small
+		level_cap = {
+			province_max = 1
+		}
+		always_shown = yes
+		drawn_at_distance = no
+		show_modifier = yes
+		country_modifiers = {
+			enable_for_controllers = { KOR }
+			modifiers = {
+				research_speed_factor = 0.02
+			}
+		}
+	}
+	landmark_tfrkphn_neatt = {
+		show_on_map = 1
+		base_cost = 20000
+		damage_factor = 1	# 핵을 맞으면 무너지는 모형(_destroyed)이 보이도록 (사용자 2026-12-05)
+		icon_frame = 22
+		value = 5
+		is_buildable = no
+		disable_grow_animation = yes
+		spawn_point = landmark_spawn
+		repair_speed_factor = 0.15
+		only_display_if_exists = yes
+		special_icon = GFX_tfrkphn_neatt_icon_small
+		level_cap = {
+			province_max = 1
+		}
+		always_shown = yes
+		drawn_at_distance = no
+		show_modifier = yes
+		country_modifiers = {
+			enable_for_controllers = { KOR }
+			modifiers = {
+				consumer_goods_factor = -0.02
+				production_speed_buildings_factor = 0.03
+			}
+		}
+	}
+	landmark_tfrkphn_goliath = {
+		show_on_map = 1
+		base_cost = 20000
+		damage_factor = 1	# 핵을 맞으면 무너지는 모형(_destroyed)이 보이도록 (사용자 2026-12-05)
+		icon_frame = 22
+		value = 5
+		is_buildable = no
+		disable_grow_animation = yes
+		spawn_point = special_project_facility_spawn
+		repair_speed_factor = 0.15
+		only_display_if_exists = yes
+		special_icon = GFX_tfrkphn_goliath_icon_small
+		level_cap = {
+			province_max = 1
+		}
+		always_shown = yes
+		drawn_at_distance = no
+		show_modifier = yes
+		country_modifiers = {
+			enable_for_controllers = { KOR }
+			modifiers = {
+				industrial_capacity_dockyard = 0.05
+			}
+		}
+	}
+	landmark_tfrkphn_posco = {
+		show_on_map = 1
+		base_cost = 20000
+		damage_factor = 1	# 핵을 맞으면 무너지는 모형(_destroyed)이 보이도록 (사용자 2026-12-05)
+		icon_frame = 22
+		value = 5
+		is_buildable = no
+		disable_grow_animation = yes
+		spawn_point = landmark_spawn
+		repair_speed_factor = 0.15
+		only_display_if_exists = yes
+		special_icon = GFX_tfrkphn_posco_icon_small
+		level_cap = {
+			province_max = 1
+		}
+		always_shown = yes
+		drawn_at_distance = no
+		show_modifier = yes
+		country_modifiers = {
+			enable_for_controllers = { KOR }
+			modifiers = {
+				industrial_capacity_factory = 0.05
+			}
+		}
+	}
+	landmark_tfrkphn_yeosu = {
+		show_on_map = 1
+		base_cost = 20000
+		damage_factor = 1	# 핵을 맞으면 무너지는 모형(_destroyed)이 보이도록 (사용자 2026-12-05)
+		icon_frame = 22
+		value = 5
+		is_buildable = no
+		disable_grow_animation = yes
+		spawn_point = landmark_spawn
+		repair_speed_factor = 0.15
+		only_display_if_exists = yes
+		special_icon = GFX_tfrkphn_yeosu_icon_small
+		level_cap = {
+			province_max = 1
+		}
+		always_shown = yes
+		drawn_at_distance = no
+		show_modifier = yes
+		country_modifiers = {
+			enable_for_controllers = { KOR }
+			modifiers = {
+				fuel_gain_factor = 0.10
+			}
+		}
+	}
+	landmark_tfrkphn_sejong = {
+		show_on_map = 1
+		base_cost = 20000
+		damage_factor = 1	# 핵을 맞으면 무너지는 모형(_destroyed)이 보이도록 (사용자 2026-12-05)
+		icon_frame = 22
+		value = 5
+		is_buildable = no
+		disable_grow_animation = yes
+		spawn_point = landmark_spawn
+		repair_speed_factor = 0.15
+		only_display_if_exists = yes
+		special_icon = GFX_tfrkphn_sejong_icon_small
+		level_cap = {
+			province_max = 1
+		}
+		always_shown = yes
+		drawn_at_distance = no
+		show_modifier = yes
+		country_modifiers = {
+			enable_for_controllers = { KOR }
+			modifiers = {
+				political_power_factor = 0.03
+				stability_factor = 0.02
+			}
+		}
+	}
+	landmark_tfrkphn_paektu = {
+		show_on_map = 1
+		base_cost = 20000
+		damage_factor = 1	# 핵을 맞으면 무너지는 모형(_destroyed)이 보이도록 (사용자 2026-12-05)
+		icon_frame = 22
+		value = 5
+		is_buildable = no
+		disable_grow_animation = yes
+		spawn_point = landmark_spawn
+		repair_speed_factor = 0.15
+		only_display_if_exists = yes
+		special_icon = GFX_tfrkphn_paektu_icon_small
+		level_cap = {
+			province_max = 1
+		}
+		always_shown = yes
+		drawn_at_distance = no
+		show_modifier = yes
+		country_modifiers = {
+			enable_for_controllers = { PRK }
+			modifiers = {
+				political_power_factor = 0.03
+			}
+		}
+	}
+}

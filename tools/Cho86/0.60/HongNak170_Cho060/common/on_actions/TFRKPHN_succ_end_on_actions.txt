@@ -1,0 +1,23 @@
+# [안내] 이인제·오세훈 임기 성적표 결말. tools/succ_end/build.py 가 만든다.
+on_actions = {
+	on_weekly_KOR = {
+		effect = {
+			if = { limit = { has_completed_focus = TFRKPHN_lee_in_je_g4 NOT = { has_country_flag = TFRKPHN_hmp_pres } NOT = { has_country_flag = TFRKPHN_se_done } }
+				set_country_flag = TFRKPHN_se_done
+				TFRKPHN_succ_end_calc = yes
+				if = { limit = { has_variable = TFRKPHN_lge28 check_variable = { TFRKPHN_lge28 > 179.5 } has_country_flag = TFRKPHN_se_paid } country_event = { id = tfrkphn.7663 days = 1 } }
+				else_if = { limit = { has_variable = TFRKPHN_lge28 check_variable = { TFRKPHN_lge28 > 179.5 } NOT = { has_country_flag = TFRKPHN_se_paid } } country_event = { id = tfrkphn.7664 days = 1 } }
+				else_if = { limit = { NOT = { has_variable = TFRKPHN_lge28 check_variable = { TFRKPHN_lge28 > 179.5 } } has_country_flag = TFRKPHN_se_paid } country_event = { id = tfrkphn.7665 days = 1 } }
+				else = { country_event = { id = tfrkphn.7666 days = 1 } }
+			}
+			if = { limit = { OR = { has_completed_focus = TFRKPHN_oh_se_hoon_g2 has_completed_focus = TFRKPHN_oh_se_hoon_w4 } NOT = { has_country_flag = TFRKPHN_se_done } }
+				set_country_flag = TFRKPHN_se_done
+				TFRKPHN_succ_end_calc = yes
+				if = { limit = { has_variable = TFRKPHN_ge28 check_variable = { TFRKPHN_ge28 > 150.5 } has_country_flag = TFRKPHN_se_even } country_event = { id = tfrkphn.7667 days = 1 } }
+				else_if = { limit = { has_variable = TFRKPHN_ge28 check_variable = { TFRKPHN_ge28 > 150.5 } NOT = { has_country_flag = TFRKPHN_se_even } } country_event = { id = tfrkphn.7668 days = 1 } }
+				else_if = { limit = { NOT = { has_variable = TFRKPHN_ge28 check_variable = { TFRKPHN_ge28 > 150.5 } } has_country_flag = TFRKPHN_se_even } country_event = { id = tfrkphn.7669 days = 1 } }
+				else = { country_event = { id = tfrkphn.7670 days = 1 } }
+			}
+		}
+	}
+}

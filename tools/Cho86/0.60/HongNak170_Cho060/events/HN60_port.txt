@@ -1,0 +1,74 @@
+add_namespace = hnchoport
+country_event = {
+ id = hnchoport.1
+ title = hnchoport.1.t
+ desc = hnchoport.1.d
+ picture = GFX_TFRKPHN_chop_7168
+ is_triggered_only = yes
+ trigger = {
+  HN86_cho_in_office = yes
+  OR = { has_focus_tree = TFRKPHN_cho_tree has_focus_tree = TFRKPHN_cho_won_jin_tree }
+  NOT = { has_country_flag = HN86_ended }
+ }
+ immediate = { set_country_flag = HN60_port_offered }
+ option = {
+  name = hnchoport.1.a
+  hidden_effect = {
+   HN60_begin_cho = yes
+   country_event = { id = hnchoport.2 hours = 1 }
+  }
+ }
+ option = {
+  name = hnchoport.1.b
+  hidden_effect = { HN60_begin_cho = yes }
+ }
+ option = { name = hnchoport.1.c }
+}
+country_event = {
+ id = hnchoport.2
+ title = hnchoport.2.t
+ desc = tfrkphn.7960.d
+ picture = GFX_TFRKPHN_chop_7168
+ is_triggered_only = yes
+ option = { name = tfrkphn.7960.a hidden_effect = { country_event = { id = hnchoport.3 hours = 1 } } }
+}
+country_event = {
+ id = hnchoport.3
+ title = hnchoport.3.t
+ desc = tfrkphn.7963.d
+ picture = GFX_TFRKPHN_hong_temp
+ is_triggered_only = yes
+ option = { name = tfrkphn.7963.a hidden_effect = { country_event = { id = hnchoport.4 hours = 1 } } }
+}
+country_event = {
+ id = hnchoport.4
+ title = hnchoport.4.t
+ desc = tfrkphn.7961.d
+ picture = GFX_TFRKPHN_ph_7024
+ is_triggered_only = yes
+ option = { name = tfrkphn.7961.a hidden_effect = { country_event = { id = hnchoport.5 hours = 1 } } }
+}
+country_event = {
+ id = hnchoport.5
+ title = hnchoport.5.t
+ desc = tfrkphn.7962.d
+ picture = GFX_TFRKPHN_ph_7032
+ is_triggered_only = yes
+ option = { name = tfrkphn.7962.a hidden_effect = { country_event = { id = hnchoport.6 hours = 1 } } }
+}
+country_event = {
+ id = hnchoport.6
+ title = hnchoport.6.t
+ desc = tfrkphn.7964.d
+ picture = GFX_TFRKPHN_ph_7030
+ is_triggered_only = yes
+ option = { name = tfrkphn.7964.a hidden_effect = { country_event = { id = hnchoport.7 hours = 1 } } }
+}
+country_event = {
+ id = hnchoport.7
+ title = hnchoport.7.t
+ desc = tfrkphn.7965.d
+ picture = GFX_TFRKPHN_ph_7031
+ is_triggered_only = yes
+ option = { name = tfrkphn.7965.a }
+}

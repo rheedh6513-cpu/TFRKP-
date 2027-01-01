@@ -1,0 +1,39 @@
+# [안내] 심상정 루트 국민의당과의 연합. tools/sim_ahn/build.py 가 만든다.
+TFRKPHN_sim_ahn_category = {
+	TFRKPHN_sim_ahn_d1 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 40
+		days_re_enable = 60
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_ahn_d1_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_ahn = 10 } clamp_variable = { var = TFRKPHN_sim_ahn min = 0 max = 100 } TFRKPHN_sim_seats_calc = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_ahn_d2 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 25
+		days_re_enable = 120
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_ahn_d2_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_ahn = 15 } add_to_variable = { TFRKPHN_sim_people = -5 } clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 } clamp_variable = { var = TFRKPHN_sim_ahn min = 0 max = 100 } TFRKPHN_sim_seats_calc = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_ahn_d3 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 80
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_ahn_d3_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_ahn = 20 } clamp_variable = { var = TFRKPHN_sim_ahn min = 0 max = 100 } TFRKPHN_sim_seats_calc = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

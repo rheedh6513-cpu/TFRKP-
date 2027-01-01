@@ -1,0 +1,10 @@
+# [안내] tools/nak_pm/build.py 가 만든다.
+on_actions = {
+	on_daily_KOR = {
+		effect = {
+			if = { limit = { has_focus_tree = TFRKPHN_nak_tree has_country_flag = TFRKP_HN_DPK_lee_nakyeon NOT = { has_country_flag = TFRKPHN_nak_pm_set } }
+				TFRKPHN_nak_pm_start = yes
+			}
+		}
+	}
+}

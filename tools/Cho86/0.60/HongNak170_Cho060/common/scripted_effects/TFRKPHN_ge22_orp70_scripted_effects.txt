@@ -1,0 +1,47 @@
+# [안내] 패전 루트 22대 총선 의석 (사용자 2026-11-30 12시 2분 "60,50,60,50,50로 기본 하고 이후 정당지지율에 따라 갈리게").
+# 기본: 보수 60, 민주당계 50, 우익 60, 국민의당 50, 정의당 50. 남은 30석은 이념 인기도 비율로. 우익 정당이 늘 원내 1당 (결과 사건 글).
+TFRKPHN_ge22_orp70 = {
+	set_temp_variable = { TFRKPHN_g_ppp = party_popularity@conservative }
+	set_temp_variable = { TFRKPHN_g_dp = party_popularity@social_liberal }
+	set_temp_variable = { TFRKPHN_g_orp = party_popularity@authoritarian_democrat }
+	add_to_temp_variable = { TFRKPHN_g_orp = party_popularity@nationalist }
+	set_temp_variable = { TFRKPHN_g_pp = party_popularity@market_liberal }
+	set_temp_variable = { TFRKPHN_g_jp = party_popularity@social_democrat }
+	add_to_temp_variable = { TFRKPHN_g_jp = party_popularity@libertarian_socialist }
+	set_temp_variable = { TFRKPHN_g_sum = TFRKPHN_g_ppp }
+	add_to_temp_variable = { TFRKPHN_g_sum = TFRKPHN_g_dp }
+	add_to_temp_variable = { TFRKPHN_g_sum = TFRKPHN_g_orp }
+	add_to_temp_variable = { TFRKPHN_g_sum = TFRKPHN_g_pp }
+	add_to_temp_variable = { TFRKPHN_g_sum = TFRKPHN_g_jp }
+	if = { limit = { check_variable = { TFRKPHN_g_sum < 0.001 } } set_temp_variable = { TFRKPHN_g_sum = 1 } set_temp_variable = { TFRKPHN_g_dp = 0.2 } set_temp_variable = { TFRKPHN_g_orp = 0.2 } set_temp_variable = { TFRKPHN_g_pp = 0.2 } set_temp_variable = { TFRKPHN_g_jp = 0.2 } }
+	multiply_temp_variable = { TFRKPHN_g_dp = 30 }
+	divide_temp_variable = { TFRKPHN_g_dp = TFRKPHN_g_sum }
+	round_temp_variable = TFRKPHN_g_dp
+	set_variable = { KOR_NatAsm_DP_seats = 50 }
+	add_to_variable = { KOR_NatAsm_DP_seats = TFRKPHN_g_dp }
+	multiply_temp_variable = { TFRKPHN_g_orp = 30 }
+	divide_temp_variable = { TFRKPHN_g_orp = TFRKPHN_g_sum }
+	round_temp_variable = TFRKPHN_g_orp
+	set_variable = { KOR_NatAsm_ORP_seats = 60 }
+	add_to_variable = { KOR_NatAsm_ORP_seats = TFRKPHN_g_orp }
+	multiply_temp_variable = { TFRKPHN_g_pp = 30 }
+	divide_temp_variable = { TFRKPHN_g_pp = TFRKPHN_g_sum }
+	round_temp_variable = TFRKPHN_g_pp
+	set_variable = { KOR_NatAsm_PP_seats = 50 }
+	add_to_variable = { KOR_NatAsm_PP_seats = TFRKPHN_g_pp }
+	multiply_temp_variable = { TFRKPHN_g_jp = 30 }
+	divide_temp_variable = { TFRKPHN_g_jp = TFRKPHN_g_sum }
+	round_temp_variable = TFRKPHN_g_jp
+	set_variable = { KOR_NatAsm_JP_seats = 50 }
+	add_to_variable = { KOR_NatAsm_JP_seats = TFRKPHN_g_jp }
+	set_variable = { KOR_NatAsm_PPP_seats = 300 }
+	subtract_from_variable = { KOR_NatAsm_PPP_seats = KOR_NatAsm_DP_seats }
+	subtract_from_variable = { KOR_NatAsm_PPP_seats = KOR_NatAsm_ORP_seats }
+	subtract_from_variable = { KOR_NatAsm_PPP_seats = KOR_NatAsm_PP_seats }
+	subtract_from_variable = { KOR_NatAsm_PPP_seats = KOR_NatAsm_JP_seats }
+	set_variable = { KOR_NatAsm_Ind_seats = 0 }
+	if = { limit = { check_variable = { KOR_NatAsm_PPP_seats > KOR_NatAsm_ORP_seats } } set_temp_variable = { TFRKPHN_g_x = KOR_NatAsm_PPP_seats } subtract_from_temp_variable = { TFRKPHN_g_x = KOR_NatAsm_ORP_seats } add_to_temp_variable = { TFRKPHN_g_x = 1 } subtract_from_variable = { KOR_NatAsm_PPP_seats = TFRKPHN_g_x } add_to_variable = { KOR_NatAsm_ORP_seats = TFRKPHN_g_x } }
+	else_if = { limit = { check_variable = { KOR_NatAsm_PPP_seats = KOR_NatAsm_ORP_seats } } subtract_from_variable = { KOR_NatAsm_PPP_seats = 1 } add_to_variable = { KOR_NatAsm_ORP_seats = 1 } }
+	KOR_check_NatAsm_negative_seats = yes
+	KOR_rerender_NatAsm = yes
+}

@@ -1,0 +1,8 @@
+# [안내] 정조대왕급 건조 이벤트를 2021년 초에 띄운다. jeongjo_build.py가 만든다.
+on_actions = {
+	on_startup = {
+		effect = {
+			if = { limit = { country_exists = KOR } KOR = { country_event = { id = tfrkphn.7334 days = 380 } } }
+		}
+	}
+}

@@ -1,0 +1,45 @@
+TFRKPHN_ge22_tv_start = {
+    if = {
+        limit = { original_tag = KOR is_ai = no has_country_flag = TFRKP_HN_hong_president NOT = { has_country_flag = TFRKPHN_ge22_tv_seen } }
+        set_variable = { TFRKPHN_ge22_tv_route = 0 }
+        if = {
+            limit = {
+                OR = { NOT = { has_variable = KOR_NatAsm_ORP_seats } check_variable = { KOR_NatAsm_ORP_seats = 0 } }
+                check_variable = { KOR_NatAsm_PPP_seats = 199 }
+                check_variable = { KOR_NatAsm_DP_seats = 94 }
+                check_variable = { KOR_NatAsm_PP_seats = 4 }
+                check_variable = { KOR_NatAsm_JP_seats = 3 }
+                check_variable = { KOR_NatAsm_Ind_seats = 0 }
+            }
+            set_variable = { TFRKPHN_ge22_tv_route = 2 }
+        }
+        if = {
+            limit = {
+                OR = { NOT = { has_variable = KOR_NatAsm_ORP_seats } check_variable = { KOR_NatAsm_ORP_seats = 0 } }
+                check_variable = { KOR_NatAsm_PPP_seats = 164 }
+                check_variable = { KOR_NatAsm_DP_seats = 122 }
+                check_variable = { KOR_NatAsm_PP_seats = 8 }
+                check_variable = { KOR_NatAsm_JP_seats = 4 }
+                check_variable = { KOR_NatAsm_Ind_seats = 2 }
+            }
+            set_variable = { TFRKPHN_ge22_tv_route = 3 }
+        }
+        if = {
+            limit = {
+                OR = { NOT = { has_variable = KOR_NatAsm_ORP_seats } check_variable = { KOR_NatAsm_ORP_seats = 0 } }
+                check_variable = { KOR_NatAsm_PPP_seats = 138 }
+                check_variable = { KOR_NatAsm_DP_seats = 146 }
+                check_variable = { KOR_NatAsm_PP_seats = 8 }
+                check_variable = { KOR_NatAsm_JP_seats = 6 }
+                check_variable = { KOR_NatAsm_Ind_seats = 2 }
+            }
+            set_variable = { TFRKPHN_ge22_tv_route = 4 }
+        }
+        if = {
+            limit = { check_variable = { TFRKPHN_ge22_tv_route > 0 } }
+            set_country_flag = TFRKPHN_ge22_tv_seen
+            clr_country_flag = TFRKPHN_ge22_tv_final
+            set_country_flag = TFRKPHN_ge22_tv_open
+        }
+    }
+}

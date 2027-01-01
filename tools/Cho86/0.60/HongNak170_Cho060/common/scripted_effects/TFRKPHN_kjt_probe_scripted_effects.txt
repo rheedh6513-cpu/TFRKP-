@@ -1,0 +1,8 @@
+# [안내] 수사 카드의 누적 대가. 앞서 벌인 수사 하나마다 실제 민심이 0.5씩 더 깎인다 (최대 5).
+TFRKPHN_kpr_pay = {
+	set_temp_variable = { kpr_t = TFRKPHN_kpr_n }
+	multiply_temp_variable = { kpr_t = 0.5 }
+	clamp_temp_variable = { var = kpr_t min = 0 max = 5 }
+	subtract_from_variable = { TFRKPHN_kp_real = kpr_t }
+	add_to_variable = { TFRKPHN_kpr_n = 1 }
+}

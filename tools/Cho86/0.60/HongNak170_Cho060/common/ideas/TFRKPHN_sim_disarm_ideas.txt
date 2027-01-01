@@ -1,0 +1,15 @@
+# [안내] 심상정 루트 중점 「평화를 원한다면 평화를 준비하라」의 국가정신 (사용자 2026-12-03). 값은 임시.
+ideas = {
+	country = {
+		TFRKPHN_sim_disarm = {
+			picture = TFRKP_placehold_idea
+			allowed = { original_tag = KOR }
+			removal_cost = -1
+			modifier = {
+				production_speed_infrastructure_factor = 0.15
+				production_speed_buildings_factor = 0.05
+				local_resources_factor = 0.05
+			}
+		}
+	}
+}

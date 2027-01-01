@@ -1,0 +1,23 @@
+# [안내] 차기 주자와 삼김의 지방선거. tools/le_next/build.py 가 만든다.
+defined_text = {
+	name = TFRKPHN_nx_dt
+	text = { trigger = { has_country_flag = TFRKPHN_nx_fam_hong check_variable = { TFRKPHN_nx_k = 0 } } localization_key = TFRKPHN_nx_d_h0 }
+	text = { trigger = { has_country_flag = TFRKPHN_nx_fam_hong check_variable = { TFRKPHN_nx_k = 1 } } localization_key = TFRKPHN_nx_d_h1 }
+	text = { trigger = { has_country_flag = TFRKPHN_nx_fam_hong check_variable = { TFRKPHN_nx_k = 2 } } localization_key = TFRKPHN_nx_d_h2 }
+	text = { trigger = { has_country_flag = TFRKPHN_nx_fam_jt check_variable = { TFRKPHN_nx_k = 0 } } localization_key = TFRKPHN_nx_d_j0 }
+	text = { trigger = { has_country_flag = TFRKPHN_nx_fam_jt check_variable = { TFRKPHN_nx_k = 1 } } localization_key = TFRKPHN_nx_d_j1 }
+	text = { trigger = { has_country_flag = TFRKPHN_nx_fam_jt check_variable = { TFRKPHN_nx_k = 2 } } localization_key = TFRKPHN_nx_d_j2 }
+	text = { trigger = { has_country_flag = TFRKPHN_nx_fam_jt check_variable = { TFRKPHN_nx_k = 3 } } localization_key = TFRKPHN_nx_d_j3 }
+}
+defined_text = {
+	name = TFRKPHN_sk_le_dt
+	text = { trigger = { check_variable = { TFRKPHN_sk_le_g = 4 } } localization_key = TFRKPHN_sk_le_d4 }
+	text = { trigger = { check_variable = { TFRKPHN_sk_le_g = 3 } } localization_key = TFRKPHN_sk_le_d3 }
+	text = { trigger = { check_variable = { TFRKPHN_sk_le_g = 2 } } localization_key = TFRKPHN_sk_le_d2 }
+	text = { trigger = { check_variable = { TFRKPHN_sk_le_g = 1 } } localization_key = TFRKPHN_sk_le_d1 }
+}
+defined_text = {
+	name = TFRKPHN_sk_party
+	text = { trigger = { has_focus_tree = TFRKPHN_kms_tree } localization_key = TFRKPHN_sk_party_hjr }
+	text = { localization_key = TFRKPHN_sk_party_new }
+}

@@ -1,0 +1,12 @@
+# [안내] 홍준표 중점 「개헌 논의」(b04_01)를 마치면 이레 뒤 「대쪽의 조언」(tfrkphn.7910)
+on_actions = {
+	on_weekly_KOR = {
+		effect = {
+			if = {
+				limit = { original_tag = KOR has_completed_focus = TFRKPHN_hong_b04_01 NOT = { has_country_flag = TFRKPHN_lhc_visit_done } }
+				set_country_flag = TFRKPHN_lhc_visit_done
+				country_event = { id = tfrkphn.7910 days = 7 }
+			}
+		}
+	}
+}

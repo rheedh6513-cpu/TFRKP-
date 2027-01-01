@@ -1,0 +1,25 @@
+# [안내] 위원회 정권과 마흔닷새. tools/ljh_pre/build.py 가 만든다.
+TFRKPHN_ljh_nec_rule = {
+	set_country_flag = TFRKPHN_ljh_nec_rule
+	set_party_name = { ideology = totalitarian_socialist name = TFRKPHN_nec_party long_name = TFRKPHN_nec_party_long }
+	set_politics = { ruling_party = totalitarian_socialist elections_allowed = no }
+	set_popularities = { totalitarian_socialist = 45 nationalist = 20 social_liberal = 15 conservative = 10 social_democrat = 10 }
+	if = { limit = { NOT = { has_character = KOR_lee_sang_hoon_char } } recruit_character = KOR_lee_sang_hoon_char }
+	promote_character = { character = KOR_lee_sang_hoon_char ideology = jucheism }	# 본편 민중민주당 지도자 이상훈, 주체사상 (사용자 2026-12-05 20시 17분)
+	load_focus_tree = { tree = TFRKPHN_nec_tree keep_completed = no }	# 위원회 중점 트리 (tools/nec_tree/build.py). 7471 은 마지막 중점이나 2028.4.25 에 (사용자 2026-12-05 "28중반으로해")
+	mark_focus_tree_layout_dirty = yes
+}
+TFRKPHN_ljh_gaw_start = {
+	if = { limit = { NOT = { has_global_flag = TFRKP_GAW_is_started_flag } }
+		set_global_flag = TFRKP_GAW_is_started_flag
+		news_event = { id = tfrkphn.253 }
+		set_country_flag = KOR_great_asia_war
+		mark_focus_tree_layout_dirty = yes
+		PRC = { unlock_national_focus = PRC_support_the_korean_way unlock_national_focus = PRC_finilize_korean_revolution remove_mission = PRC_korean_war_joining country_event = { id = china.1008 hours = 6 } if = { limit = { country_exists = JAP NOT = { has_war_with = JAP } } declare_war_on = { target = JAP type = annex_everything } } PRC_gaw_start = yes }
+	}
+}
+TFRKPHN_rok_nk_generals = {
+	if = { limit = { country_exists = ROK NOT = { has_global_flag = TFRKPHN_rok_nkg } } set_global_flag = TFRKPHN_rok_nkg
+		ROK = { recruit_character = ROK_TFRKPHN_nk_pak_jong_chon recruit_character = ROK_TFRKPHN_nk_ri_yong_gil recruit_character = ROK_TFRKPHN_nk_rim_kwang_il recruit_character = ROK_TFRKPHN_nk_ri_thae_sop recruit_character = ROK_TFRKPHN_nk_kang_sun_nam }
+	}
+}

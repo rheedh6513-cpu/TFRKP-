@@ -1,0 +1,28 @@
+# [안내] 심상정 루트 국민의당과의 연합. tools/sim_ahn/build.py 가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7583
+	title = tfrkphn.7583.t
+	desc = tfrkphn.7583.d
+	picture = GFX_TFRKPHN_ph_7030
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7583.a
+		custom_effect_tooltip = tfrkphn.7583.a_tt
+	}
+}
+country_event = {
+	id = tfrkphn.7584
+	title = tfrkphn.7584.t
+	desc = tfrkphn.7584.d
+	picture = GFX_TFRKPHN_ph_7030
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7584.a
+		add_stability = -0.05
+		hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 5 } clamp_variable = { var = TFRKPHN_sim_people min = 0 max = 100 } set_variable = { TFRKPHN_sim_ahn = 0 } TFRKPHN_sim_seats_calc = yes }
+		custom_effect_tooltip = tfrkphn.7584.a_tt
+	}
+}

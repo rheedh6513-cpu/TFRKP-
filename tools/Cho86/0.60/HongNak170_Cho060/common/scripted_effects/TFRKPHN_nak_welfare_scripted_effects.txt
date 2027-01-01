@@ -1,0 +1,13 @@
+# [안내] 신복지 값: 기본 + (최종 - 기본) x 마친 결정 수 / 20. tools/nak_rf/build.py 가 만든다.
+TFRKPHN_nak_wf_refresh = {
+	set_temp_variable = { TFRKPHN_nak_wf_t = 0 }
+	if = { limit = { has_variable = TFRKPHN_nak_rf_n } set_temp_variable = { TFRKPHN_nak_wf_t = TFRKPHN_nak_rf_n } }
+	divide_temp_variable = { TFRKPHN_nak_wf_t = 20 }
+	set_variable = { TFRKPHN_nak_wf_st = 0.11 } multiply_variable = { TFRKPHN_nak_wf_st = TFRKPHN_nak_wf_t } add_to_variable = { TFRKPHN_nak_wf_st = 0.04 }
+	set_variable = { TFRKPHN_nak_wf_pp = 0.15 } multiply_variable = { TFRKPHN_nak_wf_pp = TFRKPHN_nak_wf_t } add_to_variable = { TFRKPHN_nak_wf_pp = 0.0 }
+	set_variable = { TFRKPHN_nak_wf_pop = 0.1 } multiply_variable = { TFRKPHN_nak_wf_pop = TFRKPHN_nak_wf_t } add_to_variable = { TFRKPHN_nak_wf_pop = 0.05 }
+	set_variable = { TFRKPHN_nak_wf_bld = 0.1 } multiply_variable = { TFRKPHN_nak_wf_bld = TFRKPHN_nak_wf_t } add_to_variable = { TFRKPHN_nak_wf_bld = 0.0 }
+	set_variable = { TFRKPHN_nak_wf_rs = 0.05 } multiply_variable = { TFRKPHN_nak_wf_rs = TFRKPHN_nak_wf_t } add_to_variable = { TFRKPHN_nak_wf_rs = 0.0 }
+	set_variable = { TFRKPHN_nak_wf_cg = 0.0 } multiply_variable = { TFRKPHN_nak_wf_cg = TFRKPHN_nak_wf_t } add_to_variable = { TFRKPHN_nak_wf_cg = 0.02 }
+	force_update_dynamic_modifier = yes
+}

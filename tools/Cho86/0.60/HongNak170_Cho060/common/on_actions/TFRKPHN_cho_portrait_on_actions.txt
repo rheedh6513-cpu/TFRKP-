@@ -1,0 +1,4 @@
+# [안내] 조원진 새 초상화: 인물이 나라에 들어오면 한 번 바꾼다 (사용자 2026-12-04 21시 37분)
+on_actions = {
+	on_daily_KOR = { effect = { if = { limit = { NOT = { has_country_flag = TFRKPHN_cho_pt_set } has_character = KOR_cho_won_jin_char } set_country_flag = TFRKPHN_cho_pt_set KOR_cho_won_jin_char = { set_portraits = { civilian = { large = GFX_portrait_TFRKPHN_cho_won_jin_new } } } } } }
+}

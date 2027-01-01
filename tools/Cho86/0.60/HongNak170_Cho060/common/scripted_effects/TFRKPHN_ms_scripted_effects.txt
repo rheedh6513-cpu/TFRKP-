@@ -1,0 +1,554 @@
+# [안내] tools/spirit_merge/merge.py 가 만든다. 겹쳐 쌓이던 국민정신을 루트마다 동적 국민정신 하나로 모은 것.
+
+TFRKPHN_ms_sp_kbg_civil_army = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_sp_kbg_civil_army } }
+		custom_effect_tooltip = TFRKPHN_ms_kbg_tt effect_tooltip = { add_ideas = TFRKPHN_sp_kbg_civil_army }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_sp_kbg_civil_army add_to_variable = { TFRKPHN_ms_kbg_stability_factor = 0.03 } add_to_variable = { TFRKPHN_ms_kbg_army_org_factor = -0.02 } add_to_variable = { TFRKPHN_ms_kbg_command_power_gain_mult = 0.1 }  }
+	}
+}
+TFRKPHN_ms_rem_sp_kbg_civil_army = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_sp_kbg_civil_army }
+		effect_tooltip = { remove_ideas = TFRKPHN_sp_kbg_civil_army }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_sp_kbg_civil_army add_to_variable = { TFRKPHN_ms_kbg_stability_factor = -0.03 } add_to_variable = { TFRKPHN_ms_kbg_army_org_factor = 0.02 } add_to_variable = { TFRKPHN_ms_kbg_command_power_gain_mult = -0.1 }  }
+	}
+}
+TFRKPHN_ms_sp_kbg_real_name = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_sp_kbg_real_name } }
+		custom_effect_tooltip = TFRKPHN_ms_kbg_tt effect_tooltip = { add_ideas = TFRKPHN_sp_kbg_real_name }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_sp_kbg_real_name add_to_variable = { TFRKPHN_ms_kbg_political_power_factor = 0.03 } add_to_variable = { TFRKPHN_ms_kbg_production_factory_max_efficiency_factor = 0.03 }  }
+	}
+}
+TFRKPHN_ms_rem_sp_kbg_real_name = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_sp_kbg_real_name }
+		effect_tooltip = { remove_ideas = TFRKPHN_sp_kbg_real_name }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_sp_kbg_real_name add_to_variable = { TFRKPHN_ms_kbg_political_power_factor = -0.03 } add_to_variable = { TFRKPHN_ms_kbg_production_factory_max_efficiency_factor = -0.03 }  }
+	}
+}
+TFRKPHN_ms_sp_kbg_local_era = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_sp_kbg_local_era } }
+		custom_effect_tooltip = TFRKPHN_ms_kbg_tt effect_tooltip = { add_ideas = TFRKPHN_sp_kbg_local_era }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_sp_kbg_local_era add_to_variable = { TFRKPHN_ms_kbg_production_speed_infrastructure_factor = 0.1 } add_to_variable = { TFRKPHN_ms_kbg_stability_factor = 0.02 }  }
+	}
+}
+TFRKPHN_ms_rem_sp_kbg_local_era = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_sp_kbg_local_era }
+		effect_tooltip = { remove_ideas = TFRKPHN_sp_kbg_local_era }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_sp_kbg_local_era add_to_variable = { TFRKPHN_ms_kbg_production_speed_infrastructure_factor = -0.1 } add_to_variable = { TFRKPHN_ms_kbg_stability_factor = -0.02 }  }
+	}
+}
+TFRKPHN_ms_sp_kbg_globalize = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_sp_kbg_globalize } }
+		custom_effect_tooltip = TFRKPHN_ms_kbg_tt effect_tooltip = { add_ideas = TFRKPHN_sp_kbg_globalize }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_sp_kbg_globalize add_to_variable = { TFRKPHN_ms_kbg_research_speed_factor = 0.05 } add_to_variable = { TFRKPHN_ms_kbg_production_factory_efficiency_gain_factor = 0.05 } add_to_variable = { TFRKPHN_ms_kbg_trade_opinion_factor = 0.2 }  }
+	}
+}
+TFRKPHN_ms_rem_sp_kbg_globalize = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_sp_kbg_globalize }
+		effect_tooltip = { remove_ideas = TFRKPHN_sp_kbg_globalize }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_sp_kbg_globalize add_to_variable = { TFRKPHN_ms_kbg_research_speed_factor = -0.05 } add_to_variable = { TFRKPHN_ms_kbg_production_factory_efficiency_gain_factor = -0.05 } add_to_variable = { TFRKPHN_ms_kbg_trade_opinion_factor = -0.2 }  }
+	}
+}
+TFRKPHN_ms_sp_kdy_grand_bargain = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_sp_kdy_grand_bargain } }
+		custom_effect_tooltip = TFRKPHN_ms_kdy_tt effect_tooltip = { add_ideas = TFRKPHN_sp_kdy_grand_bargain }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_sp_kdy_grand_bargain add_to_variable = { TFRKPHN_ms_kdy_stability_factor = 0.03 } add_to_variable = { TFRKPHN_ms_kdy_production_factory_efficiency_gain_factor = 0.05 }  }
+	}
+}
+TFRKPHN_ms_rem_sp_kdy_grand_bargain = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_sp_kdy_grand_bargain }
+		effect_tooltip = { remove_ideas = TFRKPHN_sp_kdy_grand_bargain }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_sp_kdy_grand_bargain add_to_variable = { TFRKPHN_ms_kdy_stability_factor = -0.03 } add_to_variable = { TFRKPHN_ms_kdy_production_factory_efficiency_gain_factor = -0.05 }  }
+	}
+}
+TFRKPHN_ms_sp_kdy_venture = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_sp_kdy_venture } }
+		custom_effect_tooltip = TFRKPHN_ms_kdy_tt effect_tooltip = { add_ideas = TFRKPHN_sp_kdy_venture }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_sp_kdy_venture add_to_variable = { TFRKPHN_ms_kdy_research_speed_factor = 0.05 } add_to_variable = { TFRKPHN_ms_kdy_industrial_capacity_factory = 0.03 }  }
+	}
+}
+TFRKPHN_ms_rem_sp_kdy_venture = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_sp_kdy_venture }
+		effect_tooltip = { remove_ideas = TFRKPHN_sp_kdy_venture }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_sp_kdy_venture add_to_variable = { TFRKPHN_ms_kdy_research_speed_factor = -0.05 } add_to_variable = { TFRKPHN_ms_kdy_industrial_capacity_factory = -0.03 }  }
+	}
+}
+TFRKPHN_ms_sp_kdy_broadband = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_sp_kdy_broadband } }
+		custom_effect_tooltip = TFRKPHN_ms_kdy_tt effect_tooltip = { add_ideas = TFRKPHN_sp_kdy_broadband }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_sp_kdy_broadband add_to_variable = { TFRKPHN_ms_kdy_research_speed_factor = 0.05 } add_to_variable = { TFRKPHN_ms_kdy_encryption_factor = 0.1 } add_to_variable = { TFRKPHN_ms_kdy_decryption_factor = 0.1 }  }
+	}
+}
+TFRKPHN_ms_rem_sp_kdy_broadband = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_sp_kdy_broadband }
+		effect_tooltip = { remove_ideas = TFRKPHN_sp_kdy_broadband }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_sp_kdy_broadband add_to_variable = { TFRKPHN_ms_kdy_research_speed_factor = -0.05 } add_to_variable = { TFRKPHN_ms_kdy_encryption_factor = -0.1 } add_to_variable = { TFRKPHN_ms_kdy_decryption_factor = -0.1 }  }
+	}
+}
+TFRKPHN_ms_sp_kdy_safety_net = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_sp_kdy_safety_net } }
+		custom_effect_tooltip = TFRKPHN_ms_kdy_tt effect_tooltip = { add_ideas = TFRKPHN_sp_kdy_safety_net }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_sp_kdy_safety_net add_to_variable = { TFRKPHN_ms_kdy_stability_factor = 0.04 } add_to_variable = { TFRKPHN_ms_kdy_consumer_goods_factor = 0.02 } add_to_variable = { TFRKPHN_ms_kdy_monthly_population = 0.05 }  }
+	}
+}
+TFRKPHN_ms_rem_sp_kdy_safety_net = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_sp_kdy_safety_net }
+		effect_tooltip = { remove_ideas = TFRKPHN_sp_kdy_safety_net }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_sp_kdy_safety_net add_to_variable = { TFRKPHN_ms_kdy_stability_factor = -0.04 } add_to_variable = { TFRKPHN_ms_kdy_consumer_goods_factor = -0.02 } add_to_variable = { TFRKPHN_ms_kdy_monthly_population = -0.05 }  }
+	}
+}
+TFRKPHN_ms_sp_kms_grand_coalition = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_sp_kms_grand_coalition } }
+		custom_effect_tooltip = TFRKPHN_ms_kms_tt effect_tooltip = { add_ideas = TFRKPHN_sp_kms_grand_coalition }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_sp_kms_grand_coalition add_to_variable = { TFRKPHN_ms_kms_political_power_factor = 0.05 } add_to_variable = { TFRKPHN_ms_kms_drift_defence_factor = 0.1 }  }
+	}
+}
+TFRKPHN_ms_rem_sp_kms_grand_coalition = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_sp_kms_grand_coalition }
+		effect_tooltip = { remove_ideas = TFRKPHN_sp_kms_grand_coalition }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_sp_kms_grand_coalition add_to_variable = { TFRKPHN_ms_kms_political_power_factor = -0.05 } add_to_variable = { TFRKPHN_ms_kms_drift_defence_factor = -0.1 }  }
+	}
+}
+TFRKPHN_ms_sp_kms_security_first = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_sp_kms_security_first } }
+		custom_effect_tooltip = TFRKPHN_ms_kms_tt effect_tooltip = { add_ideas = TFRKPHN_sp_kms_security_first }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_sp_kms_security_first add_to_variable = { TFRKPHN_ms_kms_war_support_factor = 0.05 } add_to_variable = { TFRKPHN_ms_kms_army_defence_factor = 0.03 }  }
+	}
+}
+TFRKPHN_ms_rem_sp_kms_security_first = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_sp_kms_security_first }
+		effect_tooltip = { remove_ideas = TFRKPHN_sp_kms_security_first }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_sp_kms_security_first add_to_variable = { TFRKPHN_ms_kms_war_support_factor = -0.05 } add_to_variable = { TFRKPHN_ms_kms_army_defence_factor = -0.03 }  }
+	}
+}
+TFRKPHN_ms_sp_kms_deregulate = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_sp_kms_deregulate } }
+		custom_effect_tooltip = TFRKPHN_ms_kms_tt effect_tooltip = { add_ideas = TFRKPHN_sp_kms_deregulate }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_sp_kms_deregulate add_to_variable = { TFRKPHN_ms_kms_production_speed_buildings_factor = 0.05 } add_to_variable = { TFRKPHN_ms_kms_industrial_capacity_factory = 0.03 } add_to_variable = { TFRKPHN_ms_kms_stability_factor = -0.02 }  }
+	}
+}
+TFRKPHN_ms_rem_sp_kms_deregulate = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_sp_kms_deregulate }
+		effect_tooltip = { remove_ideas = TFRKPHN_sp_kms_deregulate }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_sp_kms_deregulate add_to_variable = { TFRKPHN_ms_kms_production_speed_buildings_factor = -0.05 } add_to_variable = { TFRKPHN_ms_kms_industrial_capacity_factory = -0.03 } add_to_variable = { TFRKPHN_ms_kms_stability_factor = 0.02 }  }
+	}
+}
+TFRKPHN_ms_sp_kms_coalition_council = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_sp_kms_coalition_council } }
+		custom_effect_tooltip = TFRKPHN_ms_kms_tt effect_tooltip = { add_ideas = TFRKPHN_sp_kms_coalition_council }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_sp_kms_coalition_council add_to_variable = { TFRKPHN_ms_kms_stability_factor = 0.04 } add_to_variable = { TFRKPHN_ms_kms_drift_defence_factor = 0.05 }  }
+	}
+}
+TFRKPHN_ms_rem_sp_kms_coalition_council = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_sp_kms_coalition_council }
+		effect_tooltip = { remove_ideas = TFRKPHN_sp_kms_coalition_council }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_sp_kms_coalition_council add_to_variable = { TFRKPHN_ms_kms_stability_factor = -0.04 } add_to_variable = { TFRKPHN_ms_kms_drift_defence_factor = -0.05 }  }
+	}
+}
+TFRKPHN_ms_cw_ci = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_cw_ci } }
+		custom_effect_tooltip = TFRKPHN_ms_cho_tt effect_tooltip = { add_ideas = TFRKPHN_cw_ci }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_cw_ci TFRKPHN_cb_start = yes add_to_variable = { TFRKPHN_cb_stab = 0.05 } add_to_variable = { TFRKPHN_cb_pp = 0.1 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_cb_mod } } has_country_flag = TFRKPHN_cb_on } add_dynamic_modifier = { modifier = TFRKPHN_cb_mod } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_cw_ci = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_cw_ci }
+		effect_tooltip = { remove_ideas = TFRKPHN_cw_ci }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_cw_ci add_to_variable = { TFRKPHN_cb_stab = -0.05 } add_to_variable = { TFRKPHN_cb_pp = -0.1 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_cb_mod } } has_country_flag = TFRKPHN_cb_on } add_dynamic_modifier = { modifier = TFRKPHN_cb_mod } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_cw_ind = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_cw_ind } }
+		custom_effect_tooltip = TFRKPHN_ms_cho_tt effect_tooltip = { add_ideas = TFRKPHN_cw_ind }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_cw_ind TFRKPHN_cb_start = yes add_to_variable = { TFRKPHN_ms_cho_production_factory_efficiency_gain_factor = 0.1 } add_to_variable = { TFRKPHN_cb_ic = 0.05 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_cb_mod } } has_country_flag = TFRKPHN_cb_on } add_dynamic_modifier = { modifier = TFRKPHN_cb_mod } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_cw_ind = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_cw_ind }
+		effect_tooltip = { remove_ideas = TFRKPHN_cw_ind }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_cw_ind add_to_variable = { TFRKPHN_ms_cho_production_factory_efficiency_gain_factor = -0.1 } add_to_variable = { TFRKPHN_cb_ic = -0.05 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_cb_mod } } has_country_flag = TFRKPHN_cb_on } add_dynamic_modifier = { modifier = TFRKPHN_cb_mod } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_cw_win = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_cw_win } }
+		custom_effect_tooltip = TFRKPHN_ms_cho_tt effect_tooltip = { add_ideas = TFRKPHN_cw_win }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_cw_win TFRKPHN_cb_start = yes add_to_variable = { TFRKPHN_cb_ws = 0.1 } add_to_variable = { TFRKPHN_ms_cho_army_core_attack_factor = 0.1 } add_to_variable = { TFRKPHN_ms_cho_army_core_defence_factor = 0.1 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_cb_mod } } has_country_flag = TFRKPHN_cb_on } add_dynamic_modifier = { modifier = TFRKPHN_cb_mod } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_cw_win = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_cw_win }
+		effect_tooltip = { remove_ideas = TFRKPHN_cw_win }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_cw_win add_to_variable = { TFRKPHN_cb_ws = -0.1 } add_to_variable = { TFRKPHN_ms_cho_army_core_attack_factor = -0.1 } add_to_variable = { TFRKPHN_ms_cho_army_core_defence_factor = -0.1 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_cb_mod } } has_country_flag = TFRKPHN_cb_on } add_dynamic_modifier = { modifier = TFRKPHN_cb_mod } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_cho_strait = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_cho_strait } }
+		custom_effect_tooltip = TFRKPHN_ms_cho_tt effect_tooltip = { add_ideas = TFRKPHN_cho_strait }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_cho_strait TFRKPHN_cb_start = yes add_to_variable = { TFRKPHN_cb_stab = 0.05 } add_to_variable = { TFRKPHN_cb_ws = 0.08 } add_to_variable = { TFRKPHN_cb_pp = 0.05 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_cb_mod } } has_country_flag = TFRKPHN_cb_on } add_dynamic_modifier = { modifier = TFRKPHN_cb_mod } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_cho_strait = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_cho_strait }
+		effect_tooltip = { remove_ideas = TFRKPHN_cho_strait }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_cho_strait add_to_variable = { TFRKPHN_cb_stab = -0.05 } add_to_variable = { TFRKPHN_cb_ws = -0.08 } add_to_variable = { TFRKPHN_cb_pp = -0.05 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_cb_mod } } has_country_flag = TFRKPHN_cb_on } add_dynamic_modifier = { modifier = TFRKPHN_cb_mod } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_cho_kuksan = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_cho_kuksan } }
+		custom_effect_tooltip = TFRKPHN_ms_cho_tt effect_tooltip = { add_ideas = TFRKPHN_cho_kuksan }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_cho_kuksan TFRKPHN_cb_start = yes add_to_variable = { TFRKPHN_cb_ic = 0.05 } add_to_variable = { TFRKPHN_cb_res = 0.03 } add_to_variable = { TFRKPHN_cb_cg = 0.02 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_cb_mod } } has_country_flag = TFRKPHN_cb_on } add_dynamic_modifier = { modifier = TFRKPHN_cb_mod } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_cho_kuksan = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_cho_kuksan }
+		effect_tooltip = { remove_ideas = TFRKPHN_cho_kuksan }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_cho_kuksan add_to_variable = { TFRKPHN_cb_ic = -0.05 } add_to_variable = { TFRKPHN_cb_res = -0.03 } add_to_variable = { TFRKPHN_cb_cg = -0.02 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_cb_mod } } has_country_flag = TFRKPHN_cb_on } add_dynamic_modifier = { modifier = TFRKPHN_cb_mod } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_nak_admin = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_nak_admin } }
+		custom_effect_tooltip = TFRKPHN_ms_nak_tt effect_tooltip = { add_ideas = TFRKPHN_nak_admin }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_nak_admin add_to_variable = { TFRKPHN_ms_nak_political_power_factor = 0.15 } TFRKPHN_nak_ms_refresh = yes }
+	}
+}
+TFRKPHN_ms_rem_nak_admin = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_nak_admin }
+		effect_tooltip = { remove_ideas = TFRKPHN_nak_admin }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_nak_admin add_to_variable = { TFRKPHN_ms_nak_political_power_factor = -0.15 } TFRKPHN_nak_ms_refresh = yes }
+	}
+}
+TFRKPHN_ms_nak_united_party = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_nak_united_party } }
+		custom_effect_tooltip = TFRKPHN_ms_nak_tt effect_tooltip = { add_ideas = TFRKPHN_nak_united_party }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_nak_united_party add_to_variable = { TFRKPHN_ms_nak_stability_factor = 0.05 } add_to_variable = { TFRKPHN_ms_nak_political_power_gain = 0.15 } TFRKPHN_nak_ms_refresh = yes }
+	}
+}
+TFRKPHN_ms_rem_nak_united_party = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_nak_united_party }
+		effect_tooltip = { remove_ideas = TFRKPHN_nak_united_party }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_nak_united_party add_to_variable = { TFRKPHN_ms_nak_stability_factor = -0.05 } add_to_variable = { TFRKPHN_ms_nak_political_power_gain = -0.15 } TFRKPHN_nak_ms_refresh = yes }
+	}
+}
+TFRKPHN_ms_true_conservative = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_true_conservative } }
+		custom_effect_tooltip = TFRKPHN_ms_hong_tt effect_tooltip = { add_ideas = TFRKPHN_true_conservative }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_true_conservative add_to_variable = { TFRKPHN_ms_hong_political_power_factor = 0.03 } add_to_variable = { TFRKPHN_ms_hong_stability_factor = 0.03 } add_to_variable = { TFRKPHN_ms_hong_war_support_factor = 0.03 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_true_conservative = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_true_conservative }
+		effect_tooltip = { remove_ideas = TFRKPHN_true_conservative }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_true_conservative add_to_variable = { TFRKPHN_ms_hong_political_power_factor = -0.03 } add_to_variable = { TFRKPHN_ms_hong_stability_factor = -0.03 } add_to_variable = { TFRKPHN_ms_hong_war_support_factor = -0.03 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_intel_restore = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_intel_restore } }
+		custom_effect_tooltip = TFRKPHN_ms_hong_tt effect_tooltip = { add_ideas = TFRKPHN_intel_restore }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_intel_restore add_to_variable = { TFRKPHN_ms_hong_civilian_intel_factor = 0.15 } add_to_variable = { TFRKPHN_ms_hong_army_intel_factor = 0.15 } add_to_variable = { TFRKPHN_ms_hong_decryption_factor = 0.1 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_intel_restore = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_intel_restore }
+		effect_tooltip = { remove_ideas = TFRKPHN_intel_restore }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_intel_restore add_to_variable = { TFRKPHN_ms_hong_civilian_intel_factor = -0.15 } add_to_variable = { TFRKPHN_ms_hong_army_intel_factor = -0.15 } add_to_variable = { TFRKPHN_ms_hong_decryption_factor = -0.1 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_corp_tax_cut = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_corp_tax_cut } }
+		custom_effect_tooltip = TFRKPHN_ms_hong_tt effect_tooltip = { add_ideas = TFRKPHN_corp_tax_cut }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_corp_tax_cut add_to_variable = { TFRKPHN_ms_hong_business_value_factor = 0.1 } add_to_variable = { TFRKPHN_ms_hong_consumer_goods_factor = -0.05 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_corp_tax_cut = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_corp_tax_cut }
+		effect_tooltip = { remove_ideas = TFRKPHN_corp_tax_cut }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_corp_tax_cut add_to_variable = { TFRKPHN_ms_hong_business_value_factor = -0.1 } add_to_variable = { TFRKPHN_ms_hong_consumer_goods_factor = 0.05 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_kuk_idea = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_kuk_idea } }
+		custom_effect_tooltip = TFRKPHN_ms_hong_tt effect_tooltip = { add_ideas = TFRKPHN_kuk_idea }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_kuk_idea add_to_variable = { TFRKPHN_ms_hong_production_speed_buildings_factor = 0.15 } add_to_variable = { TFRKPHN_ms_hong_production_speed_infrastructure_factor = 0.2 } add_to_variable = { TFRKPHN_ms_hong_personal_value_factor = 0.1 } add_to_variable = { TFRKPHN_ms_hong_business_value_factor = 0.1 } add_to_variable = { TFRKPHN_ms_hong_misc_expense = -0.15 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_kuk_idea = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_kuk_idea }
+		effect_tooltip = { remove_ideas = TFRKPHN_kuk_idea }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_kuk_idea add_to_variable = { TFRKPHN_ms_hong_production_speed_buildings_factor = -0.15 } add_to_variable = { TFRKPHN_ms_hong_production_speed_infrastructure_factor = -0.2 } add_to_variable = { TFRKPHN_ms_hong_personal_value_factor = -0.1 } add_to_variable = { TFRKPHN_ms_hong_business_value_factor = -0.1 } add_to_variable = { TFRKPHN_ms_hong_misc_expense = 0.15 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_hourglass_legacy = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_hourglass_legacy } }
+		custom_effect_tooltip = TFRKPHN_ms_hong_tt effect_tooltip = { add_ideas = TFRKPHN_hourglass_legacy }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_hourglass_legacy add_to_variable = { TFRKPHN_ms_hong_stability_factor = 0.05 } add_to_variable = { TFRKPHN_ms_hong_political_power_factor = 0.15 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_hourglass_legacy = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_hourglass_legacy }
+		effect_tooltip = { remove_ideas = TFRKPHN_hourglass_legacy }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_hourglass_legacy add_to_variable = { TFRKPHN_ms_hong_stability_factor = -0.05 } add_to_variable = { TFRKPHN_ms_hong_political_power_factor = -0.15 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_national_unity_1 = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_national_unity_1 } }
+		custom_effect_tooltip = TFRKPHN_ms_hong_tt effect_tooltip = { add_ideas = TFRKPHN_national_unity_1 }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_national_unity_1 add_to_variable = { TFRKPHN_ms_hong_society_development_monthly = 0.01 } add_to_variable = { TFRKPHN_ms_hong_industrial_development_monthly = 0.01 } add_to_variable = { TFRKPHN_ms_hong_academic_development_monthly = 0.01 } add_to_variable = { TFRKPHN_ms_hong_research_speed_factor = 0.15 } add_to_variable = { TFRKPHN_ms_hong_industrial_capacity_factory = 0.15 } add_to_variable = { TFRKPHN_ms_hong_production_factory_efficiency_gain_factor = 0.3 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_national_unity_1 = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_national_unity_1 }
+		effect_tooltip = { remove_ideas = TFRKPHN_national_unity_1 }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_national_unity_1 add_to_variable = { TFRKPHN_ms_hong_society_development_monthly = -0.01 } add_to_variable = { TFRKPHN_ms_hong_industrial_development_monthly = -0.01 } add_to_variable = { TFRKPHN_ms_hong_academic_development_monthly = -0.01 } add_to_variable = { TFRKPHN_ms_hong_research_speed_factor = -0.15 } add_to_variable = { TFRKPHN_ms_hong_industrial_capacity_factory = -0.15 } add_to_variable = { TFRKPHN_ms_hong_production_factory_efficiency_gain_factor = -0.3 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_national_unity_2 = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_national_unity_2 } }
+		custom_effect_tooltip = TFRKPHN_ms_hong_tt effect_tooltip = { add_ideas = TFRKPHN_national_unity_2 }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_national_unity_2 add_to_variable = { TFRKPHN_ms_hong_society_development_monthly = 0.02 } add_to_variable = { TFRKPHN_ms_hong_industrial_development_monthly = 0.02 } add_to_variable = { TFRKPHN_ms_hong_academic_development_monthly = 0.02 } add_to_variable = { TFRKPHN_ms_hong_research_speed_factor = 0.3 } add_to_variable = { TFRKPHN_ms_hong_industrial_capacity_factory = 0.3 } add_to_variable = { TFRKPHN_ms_hong_production_factory_efficiency_gain_factor = 0.6 } add_to_variable = { TFRKPHN_ms_hong_stability_factor = 0.03 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_national_unity_2 = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_national_unity_2 }
+		effect_tooltip = { remove_ideas = TFRKPHN_national_unity_2 }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_national_unity_2 add_to_variable = { TFRKPHN_ms_hong_society_development_monthly = -0.02 } add_to_variable = { TFRKPHN_ms_hong_industrial_development_monthly = -0.02 } add_to_variable = { TFRKPHN_ms_hong_academic_development_monthly = -0.02 } add_to_variable = { TFRKPHN_ms_hong_research_speed_factor = -0.3 } add_to_variable = { TFRKPHN_ms_hong_industrial_capacity_factory = -0.3 } add_to_variable = { TFRKPHN_ms_hong_production_factory_efficiency_gain_factor = -0.6 } add_to_variable = { TFRKPHN_ms_hong_stability_factor = -0.03 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_hong } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_nec_decree = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_nec_decree } }
+		custom_effect_tooltip = TFRKPHN_ms_nec_tt effect_tooltip = { add_ideas = TFRKPHN_nec_decree }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_nec_decree add_to_variable = { TFRKPHN_ms_nec_political_power_gain = 0.15 } add_to_variable = { TFRKPHN_ms_nec_stability_factor = -0.05 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_nec_decree = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_nec_decree }
+		effect_tooltip = { remove_ideas = TFRKPHN_nec_decree }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_nec_decree add_to_variable = { TFRKPHN_ms_nec_political_power_gain = -0.15 } add_to_variable = { TFRKPHN_ms_nec_stability_factor = 0.05 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_nec_plan = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_nec_plan } }
+		custom_effect_tooltip = TFRKPHN_ms_nec_tt effect_tooltip = { add_ideas = TFRKPHN_nec_plan }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_nec_plan add_to_variable = { TFRKPHN_ms_nec_production_speed_buildings_factor = 0.1 } add_to_variable = { TFRKPHN_ms_nec_industrial_capacity_factory = 0.05 } add_to_variable = { TFRKPHN_ms_nec_consumer_goods_factor = 0.03 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_nec_plan = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_nec_plan }
+		effect_tooltip = { remove_ideas = TFRKPHN_nec_plan }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_nec_plan add_to_variable = { TFRKPHN_ms_nec_production_speed_buildings_factor = -0.1 } add_to_variable = { TFRKPHN_ms_nec_industrial_capacity_factory = -0.05 } add_to_variable = { TFRKPHN_ms_nec_consumer_goods_factor = -0.03 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_nec_free_care = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_nec_free_care } }
+		custom_effect_tooltip = TFRKPHN_ms_nec_tt effect_tooltip = { add_ideas = TFRKPHN_nec_free_care }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_nec_free_care add_to_variable = { TFRKPHN_ms_nec_stability_factor = 0.05 } add_to_variable = { TFRKPHN_ms_nec_monthly_population = 0.05 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_nec_free_care = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_nec_free_care }
+		effect_tooltip = { remove_ideas = TFRKPHN_nec_free_care }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_nec_free_care add_to_variable = { TFRKPHN_ms_nec_stability_factor = -0.05 } add_to_variable = { TFRKPHN_ms_nec_monthly_population = -0.05 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_nec_redguard = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_nec_redguard } }
+		custom_effect_tooltip = TFRKPHN_ms_nec_tt effect_tooltip = { add_ideas = TFRKPHN_nec_redguard }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_nec_redguard add_to_variable = { TFRKPHN_ms_nec_conscription = 0.01 } add_to_variable = { TFRKPHN_ms_nec_army_org_factor = -0.03 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_nec_redguard = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_nec_redguard }
+		effect_tooltip = { remove_ideas = TFRKPHN_nec_redguard }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_nec_redguard add_to_variable = { TFRKPHN_ms_nec_conscription = -0.01 } add_to_variable = { TFRKPHN_ms_nec_army_org_factor = 0.03 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_nec_end_mil_idea = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_nec_end_mil_idea } }
+		custom_effect_tooltip = TFRKPHN_ms_nec_tt effect_tooltip = { add_ideas = TFRKPHN_nec_end_mil_idea }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_nec_end_mil_idea add_to_variable = { TFRKPHN_ms_nec_army_attack_factor = 0.1 } add_to_variable = { TFRKPHN_ms_nec_army_org_factor = 0.05 } add_to_variable = { TFRKPHN_ms_nec_stability_factor = -0.05 } add_to_variable = { TFRKPHN_ms_nec_political_power_factor = -0.1 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_nec_end_mil_idea = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_nec_end_mil_idea }
+		effect_tooltip = { remove_ideas = TFRKPHN_nec_end_mil_idea }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_nec_end_mil_idea add_to_variable = { TFRKPHN_ms_nec_army_attack_factor = -0.1 } add_to_variable = { TFRKPHN_ms_nec_army_org_factor = -0.05 } add_to_variable = { TFRKPHN_ms_nec_stability_factor = 0.05 } add_to_variable = { TFRKPHN_ms_nec_political_power_factor = 0.1 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_nec_end_bj_idea = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_nec_end_bj_idea } }
+		custom_effect_tooltip = TFRKPHN_ms_nec_tt effect_tooltip = { add_ideas = TFRKPHN_nec_end_bj_idea }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_nec_end_bj_idea add_to_variable = { TFRKPHN_ms_nec_consumer_goods_factor = -0.05 } add_to_variable = { TFRKPHN_ms_nec_political_power_factor = -0.15 } add_to_variable = { TFRKPHN_ms_nec_production_speed_buildings_factor = 0.1 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_nec_end_bj_idea = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_nec_end_bj_idea }
+		effect_tooltip = { remove_ideas = TFRKPHN_nec_end_bj_idea }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_nec_end_bj_idea add_to_variable = { TFRKPHN_ms_nec_consumer_goods_factor = 0.05 } add_to_variable = { TFRKPHN_ms_nec_political_power_factor = 0.15 } add_to_variable = { TFRKPHN_ms_nec_production_speed_buildings_factor = -0.1 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_nec_end_py_idea = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_nec_end_py_idea } }
+		custom_effect_tooltip = TFRKPHN_ms_nec_tt effect_tooltip = { add_ideas = TFRKPHN_nec_end_py_idea }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_nec_end_py_idea add_to_variable = { TFRKPHN_ms_nec_war_support_factor = 0.1 } add_to_variable = { TFRKPHN_ms_nec_conscription_factor = 0.1 } add_to_variable = { TFRKPHN_ms_nec_political_power_factor = -0.2 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_nec_end_py_idea = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_nec_end_py_idea }
+		effect_tooltip = { remove_ideas = TFRKPHN_nec_end_py_idea }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_nec_end_py_idea add_to_variable = { TFRKPHN_ms_nec_war_support_factor = -0.1 } add_to_variable = { TFRKPHN_ms_nec_conscription_factor = -0.1 } add_to_variable = { TFRKPHN_ms_nec_political_power_factor = 0.2 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_nec } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_ggg_local = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_ggg_local } }
+		custom_effect_tooltip = TFRKPHN_ms_ggg_tt effect_tooltip = { add_ideas = TFRKPHN_ggg_local }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_ggg_local add_to_variable = { TFRKPHN_ms_ggg_stability_factor = 0.05 } add_to_variable = { TFRKPHN_ms_ggg_political_power_factor = -0.05 } add_to_variable = { TFRKPHN_ms_ggg_conscription_factor = 0.05 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_ggg } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_ggg } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_ggg_local = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_ggg_local }
+		effect_tooltip = { remove_ideas = TFRKPHN_ggg_local }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_ggg_local add_to_variable = { TFRKPHN_ms_ggg_stability_factor = -0.05 } add_to_variable = { TFRKPHN_ms_ggg_political_power_factor = 0.05 } add_to_variable = { TFRKPHN_ms_ggg_conscription_factor = -0.05 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_ggg } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_ggg } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_ggg_militia = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_ggg_militia } }
+		custom_effect_tooltip = TFRKPHN_ms_ggg_tt effect_tooltip = { add_ideas = TFRKPHN_ggg_militia }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_ggg_militia add_to_variable = { TFRKPHN_ms_ggg_conscription_factor = 0.1 } add_to_variable = { TFRKPHN_ms_ggg_army_org_factor = -0.05 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_ggg } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_ggg } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_ggg_militia = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_ggg_militia }
+		effect_tooltip = { remove_ideas = TFRKPHN_ggg_militia }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_ggg_militia add_to_variable = { TFRKPHN_ms_ggg_conscription_factor = -0.1 } add_to_variable = { TFRKPHN_ms_ggg_army_org_factor = 0.05 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_ggg } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_ggg } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_ggg_martial = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_ggg_martial } }
+		custom_effect_tooltip = TFRKPHN_ms_ggg_tt effect_tooltip = { add_ideas = TFRKPHN_ggg_martial }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_ggg_martial add_to_variable = { TFRKPHN_ms_ggg_war_support_factor = 0.1 } add_to_variable = { TFRKPHN_ms_ggg_army_attack_factor = 0.05 } add_to_variable = { TFRKPHN_ms_ggg_political_power_factor = -0.1 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_ggg } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_ggg } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_ggg_martial = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_ggg_martial }
+		effect_tooltip = { remove_ideas = TFRKPHN_ggg_martial }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_ggg_martial add_to_variable = { TFRKPHN_ms_ggg_war_support_factor = -0.1 } add_to_variable = { TFRKPHN_ms_ggg_army_attack_factor = -0.05 } add_to_variable = { TFRKPHN_ms_ggg_political_power_factor = 0.1 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_ggg } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_ggg } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_sim_divedu = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_sim_divedu } }
+		custom_effect_tooltip = TFRKPHN_ms_sim_tt effect_tooltip = { add_ideas = TFRKPHN_sim_divedu }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_sim_divedu add_to_variable = { TFRKPHN_ms_sim_stability_weekly = 0.001 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_sim_divedu = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_sim_divedu }
+		effect_tooltip = { remove_ideas = TFRKPHN_sim_divedu }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_sim_divedu add_to_variable = { TFRKPHN_ms_sim_stability_weekly = -0.001 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_sim_disarm = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_sim_disarm } }
+		custom_effect_tooltip = TFRKPHN_ms_sim_tt effect_tooltip = { add_ideas = TFRKPHN_sim_disarm }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_sim_disarm add_to_variable = { TFRKPHN_ms_sim_production_speed_infrastructure_factor = 0.15 } add_to_variable = { TFRKPHN_ms_sim_production_speed_buildings_factor = 0.05 } add_to_variable = { TFRKPHN_ms_sim_local_resources_factor = 0.05 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_sim_disarm = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_sim_disarm }
+		effect_tooltip = { remove_ideas = TFRKPHN_sim_disarm }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_sim_disarm add_to_variable = { TFRKPHN_ms_sim_production_speed_infrastructure_factor = -0.15 } add_to_variable = { TFRKPHN_ms_sim_production_speed_buildings_factor = -0.05 } add_to_variable = { TFRKPHN_ms_sim_local_resources_factor = -0.05 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_sim_idea_4day = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_sim_idea_4day } }
+		custom_effect_tooltip = TFRKPHN_ms_sim_tt effect_tooltip = { add_ideas = TFRKPHN_sim_idea_4day }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_sim_idea_4day add_to_variable = { TFRKPHN_ms_sim_stability_factor = 0.05 } add_to_variable = { TFRKPHN_ms_sim_political_power_factor = 0.05 } add_to_variable = { TFRKPHN_ms_sim_consumer_goods_factor = 0.02 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_sim_idea_4day = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_sim_idea_4day }
+		effect_tooltip = { remove_ideas = TFRKPHN_sim_idea_4day }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_sim_idea_4day add_to_variable = { TFRKPHN_ms_sim_stability_factor = -0.05 } add_to_variable = { TFRKPHN_ms_sim_political_power_factor = -0.05 } add_to_variable = { TFRKPHN_ms_sim_consumer_goods_factor = -0.02 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_sim_idea_labor = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_sim_idea_labor } }
+		custom_effect_tooltip = TFRKPHN_ms_sim_tt effect_tooltip = { add_ideas = TFRKPHN_sim_idea_labor }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_sim_idea_labor add_to_variable = { TFRKPHN_ms_sim_stability_factor = 0.05 } add_to_variable = { TFRKPHN_ms_sim_war_support_factor = -0.02 } add_to_variable = { TFRKPHN_ms_sim_production_speed_buildings_factor = 0.05 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_sim_idea_labor = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_sim_idea_labor }
+		effect_tooltip = { remove_ideas = TFRKPHN_sim_idea_labor }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_sim_idea_labor add_to_variable = { TFRKPHN_ms_sim_stability_factor = -0.05 } add_to_variable = { TFRKPHN_ms_sim_war_support_factor = 0.02 } add_to_variable = { TFRKPHN_ms_sim_production_speed_buildings_factor = -0.05 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_sim_idea_jt = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_sim_idea_jt } }
+		custom_effect_tooltip = TFRKPHN_ms_sim_tt effect_tooltip = { add_ideas = TFRKPHN_sim_idea_jt }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_sim_idea_jt add_to_variable = { TFRKPHN_ms_sim_production_speed_industrial_complex_factor = 0.1 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_sim_idea_jt = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_sim_idea_jt }
+		effect_tooltip = { remove_ideas = TFRKPHN_sim_idea_jt }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_sim_idea_jt add_to_variable = { TFRKPHN_ms_sim_production_speed_industrial_complex_factor = -0.1 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_sim_def_lax = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_sim_def_lax } }
+		custom_effect_tooltip = TFRKPHN_ms_sim_tt effect_tooltip = { add_ideas = TFRKPHN_sim_def_lax }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_sim_def_lax add_to_variable = { TFRKPHN_ms_sim_army_org_factor = -0.025 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_sim_def_lax = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_sim_def_lax }
+		effect_tooltip = { remove_ideas = TFRKPHN_sim_def_lax }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_sim_def_lax add_to_variable = { TFRKPHN_ms_sim_army_org_factor = 0.025 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_sim_def_pro = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_sim_def_pro } }
+		custom_effect_tooltip = TFRKPHN_ms_sim_tt effect_tooltip = { add_ideas = TFRKPHN_sim_def_pro }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_sim_def_pro add_to_variable = { TFRKPHN_ms_sim_conscription_factor = -0.3 } add_to_variable = { TFRKPHN_ms_sim_army_org_factor = 0.1 } add_to_variable = { TFRKPHN_ms_sim_army_attack_factor = 0.05 } add_to_variable = { TFRKPHN_ms_sim_army_defence_factor = 0.05 } add_to_variable = { TFRKPHN_ms_sim_experience_gain_army_factor = 0.1 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_sim_def_pro = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_sim_def_pro }
+		effect_tooltip = { remove_ideas = TFRKPHN_sim_def_pro }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_sim_def_pro add_to_variable = { TFRKPHN_ms_sim_conscription_factor = 0.3 } add_to_variable = { TFRKPHN_ms_sim_army_org_factor = -0.1 } add_to_variable = { TFRKPHN_ms_sim_army_attack_factor = -0.05 } add_to_variable = { TFRKPHN_ms_sim_army_defence_factor = -0.05 } add_to_variable = { TFRKPHN_ms_sim_experience_gain_army_factor = -0.1 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_sim } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_opcon_own = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_opcon_own } }
+		custom_effect_tooltip = TFRKPHN_ms_usaf_tt effect_tooltip = { add_ideas = TFRKPHN_opcon_own }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_opcon_own add_to_variable = { TFRKPHN_ms_usaf_army_org_factor = 0.05 } add_to_variable = { TFRKPHN_ms_usaf_planning_speed = 0.05 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_usaf } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_usaf } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_opcon_own = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_opcon_own }
+		effect_tooltip = { remove_ideas = TFRKPHN_opcon_own }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_opcon_own add_to_variable = { TFRKPHN_ms_usaf_army_org_factor = -0.05 } add_to_variable = { TFRKPHN_ms_usaf_planning_speed = -0.05 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_usaf } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_usaf } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_usk_stay = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_usk_stay } }
+		custom_effect_tooltip = TFRKPHN_ms_usaf_tt effect_tooltip = { add_ideas = TFRKPHN_usk_stay }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_usk_stay add_to_variable = { TFRKPHN_ms_usaf_research_speed_factor = 0.02 } add_to_variable = { TFRKPHN_ms_usaf_production_speed_buildings_factor = 0.03 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_usaf } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_usaf } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_usk_stay = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_usk_stay }
+		effect_tooltip = { remove_ideas = TFRKPHN_usk_stay }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_usk_stay add_to_variable = { TFRKPHN_ms_usaf_research_speed_factor = -0.02 } add_to_variable = { TFRKPHN_ms_usaf_production_speed_buildings_factor = -0.03 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_usaf } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_usaf } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_usk_natural = {
+	if = { limit = { NOT = { has_country_flag = TFRKPHN_msi_usk_natural } }
+		custom_effect_tooltip = TFRKPHN_ms_usaf_tt effect_tooltip = { add_ideas = TFRKPHN_usk_natural }
+		hidden_effect = { set_country_flag = TFRKPHN_msi_usk_natural add_to_variable = { TFRKPHN_ms_usaf_research_speed_factor = 0.03 } add_to_variable = { TFRKPHN_ms_usaf_production_speed_buildings_factor = 0.03 } add_to_variable = { TFRKPHN_ms_usaf_stability_factor = -0.02 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_usaf } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_usaf } } force_update_dynamic_modifier = yes }
+	}
+}
+TFRKPHN_ms_rem_usk_natural = {
+	if = { limit = { has_country_flag = TFRKPHN_msi_usk_natural }
+		effect_tooltip = { remove_ideas = TFRKPHN_usk_natural }
+		hidden_effect = { clr_country_flag = TFRKPHN_msi_usk_natural add_to_variable = { TFRKPHN_ms_usaf_research_speed_factor = -0.03 } add_to_variable = { TFRKPHN_ms_usaf_production_speed_buildings_factor = -0.03 } add_to_variable = { TFRKPHN_ms_usaf_stability_factor = 0.02 } if = { limit = { NOT = { has_dynamic_modifier = { modifier = TFRKPHN_ms_usaf } } } add_dynamic_modifier = { modifier = TFRKPHN_ms_usaf } } force_update_dynamic_modifier = yes }
+	}
+}

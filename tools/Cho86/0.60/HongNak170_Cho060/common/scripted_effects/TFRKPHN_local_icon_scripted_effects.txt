@@ -1,0 +1,49 @@
+# [안내] tools/local_icon/build.py 가 만든다. ally_apply, opp_apply 바로 뒤에 부른다.
+TFRKPHN_local_icon_pass = {
+	every_owned_state = { set_variable = { TFRKPHN_oppd = 0 } }
+	if = { limit = { has_country_flag = TFRKPHN_gov_jt_done OR = { has_government = market_liberal has_government = social_democrat } }
+		if = { limit = { has_country_flag = TFRKPHN_jt_w1_d } 1041 = { add_to_variable = { TFRKPHN_oppd = 1 } } }
+		if = { limit = { OR = { has_country_flag = TFRKPHN_jt_w1_p has_country_flag = TFRKPHN_jt_w1_u has_country_flag = TFRKPHN_jt_w1_i } } 1041 = { add_to_variable = { TFRKPHN_oppd = -1 } } }
+		if = { limit = { has_country_flag = TFRKPHN_jt_w2_d } 1409 = { add_to_variable = { TFRKPHN_oppd = 1 } } }
+		if = { limit = { OR = { has_country_flag = TFRKPHN_jt_w2_p has_country_flag = TFRKPHN_jt_w2_u has_country_flag = TFRKPHN_jt_w2_i } } 1409 = { add_to_variable = { TFRKPHN_oppd = -1 } } }
+		if = { limit = { has_country_flag = TFRKPHN_jt_w3_d } 1411 = { add_to_variable = { TFRKPHN_oppd = 1 } } }
+		if = { limit = { OR = { has_country_flag = TFRKPHN_jt_w3_p has_country_flag = TFRKPHN_jt_w3_u has_country_flag = TFRKPHN_jt_w3_i } } 1411 = { add_to_variable = { TFRKPHN_oppd = -1 } } }
+		if = { limit = { has_country_flag = TFRKPHN_jt_w4_d } 1041 = { add_to_variable = { TFRKPHN_oppd = 1 } } }
+		if = { limit = { OR = { has_country_flag = TFRKPHN_jt_w4_p has_country_flag = TFRKPHN_jt_w4_u has_country_flag = TFRKPHN_jt_w4_i } } 1041 = { add_to_variable = { TFRKPHN_oppd = -1 } } }
+		if = { limit = { has_country_flag = TFRKPHN_jt_w6_d } 525 = { add_to_variable = { TFRKPHN_oppd = 1 } } }
+		if = { limit = { OR = { has_country_flag = TFRKPHN_jt_w6_p has_country_flag = TFRKPHN_jt_w6_u has_country_flag = TFRKPHN_jt_w6_i } } 525 = { add_to_variable = { TFRKPHN_oppd = -1 } } }
+		if = { limit = { has_country_flag = TFRKPHN_jt_w7_d } 1410 = { add_to_variable = { TFRKPHN_oppd = 1 } } }
+		if = { limit = { OR = { has_country_flag = TFRKPHN_jt_w7_p has_country_flag = TFRKPHN_jt_w7_u has_country_flag = TFRKPHN_jt_w7_i } } 1410 = { add_to_variable = { TFRKPHN_oppd = -1 } } }
+		if = { limit = { has_country_flag = TFRKPHN_jt_w8_d } 525 = { add_to_variable = { TFRKPHN_oppd = 1 } } }
+		if = { limit = { OR = { has_country_flag = TFRKPHN_jt_w8_p has_country_flag = TFRKPHN_jt_w8_u has_country_flag = TFRKPHN_jt_w8_i } } 525 = { add_to_variable = { TFRKPHN_oppd = -1 } } }
+		if = { limit = { has_country_flag = TFRKPHN_jt_w9_d } 1041 = { add_to_variable = { TFRKPHN_oppd = 1 } } }
+		if = { limit = { OR = { has_country_flag = TFRKPHN_jt_w9_p has_country_flag = TFRKPHN_jt_w9_u has_country_flag = TFRKPHN_jt_w9_i } } 1041 = { add_to_variable = { TFRKPHN_oppd = -1 } } }
+		if = { limit = { has_country_flag = TFRKPHN_jt_w10_d } 871 = { add_to_variable = { TFRKPHN_oppd = 1 } } }
+		if = { limit = { OR = { has_country_flag = TFRKPHN_jt_w10_p has_country_flag = TFRKPHN_jt_w10_u has_country_flag = TFRKPHN_jt_w10_i } } 871 = { add_to_variable = { TFRKPHN_oppd = -1 } } }
+		if = { limit = { has_country_flag = TFRKPHN_jt_w11_d } 525 = { add_to_variable = { TFRKPHN_oppd = 1 } } }
+		if = { limit = { OR = { has_country_flag = TFRKPHN_jt_w11_p has_country_flag = TFRKPHN_jt_w11_u has_country_flag = TFRKPHN_jt_w11_i } } 525 = { add_to_variable = { TFRKPHN_oppd = -1 } } }
+		if = { limit = { has_country_flag = TFRKPHN_jt_w12_d } 525 = { add_to_variable = { TFRKPHN_oppd = 1 } } }
+		if = { limit = { OR = { has_country_flag = TFRKPHN_jt_w12_p has_country_flag = TFRKPHN_jt_w12_u has_country_flag = TFRKPHN_jt_w12_i } } 525 = { add_to_variable = { TFRKPHN_oppd = -1 } } }
+		if = { limit = { has_country_flag = TFRKPHN_jt_w13_d } 869 = { add_to_variable = { TFRKPHN_oppd = 1 } } }
+		if = { limit = { OR = { has_country_flag = TFRKPHN_jt_w13_p has_country_flag = TFRKPHN_jt_w13_u has_country_flag = TFRKPHN_jt_w13_i } } 869 = { add_to_variable = { TFRKPHN_oppd = -1 } } }
+		if = { limit = { has_country_flag = TFRKPHN_jt_w14_d } 869 = { add_to_variable = { TFRKPHN_oppd = 1 } } }
+		if = { limit = { OR = { has_country_flag = TFRKPHN_jt_w14_p has_country_flag = TFRKPHN_jt_w14_u has_country_flag = TFRKPHN_jt_w14_i } } 869 = { add_to_variable = { TFRKPHN_oppd = -1 } } }
+		if = { limit = { has_country_flag = TFRKPHN_jt_w15_d } 870 = { add_to_variable = { TFRKPHN_oppd = 1 } } }
+		if = { limit = { OR = { has_country_flag = TFRKPHN_jt_w15_p has_country_flag = TFRKPHN_jt_w15_u has_country_flag = TFRKPHN_jt_w15_i } } 870 = { add_to_variable = { TFRKPHN_oppd = -1 } } }
+		if = { limit = { has_country_flag = TFRKPHN_jt_w16_d } 1412 = { add_to_variable = { TFRKPHN_oppd = 1 } } }
+		if = { limit = { OR = { has_country_flag = TFRKPHN_jt_w16_p has_country_flag = TFRKPHN_jt_w16_u has_country_flag = TFRKPHN_jt_w16_i } } 1412 = { add_to_variable = { TFRKPHN_oppd = -1 } } }
+		if = { limit = { has_country_flag = TFRKPHN_jt_w17_d } 869 = { add_to_variable = { TFRKPHN_oppd = 1 } } }
+		if = { limit = { OR = { has_country_flag = TFRKPHN_jt_w17_p has_country_flag = TFRKPHN_jt_w17_u has_country_flag = TFRKPHN_jt_w17_i } } 869 = { add_to_variable = { TFRKPHN_oppd = -1 } } }
+	}
+	else_if = { limit = { OR = { has_government = conservative has_government = nationalist } } every_owned_state = { set_variable = { TFRKPHN_oppd = 1 } } }
+	every_owned_state = {
+		# 여당 단체장
+		if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_local_ally_pp } } remove_dynamic_modifier = { modifier = TFRKPHN_local_ally_pp } }
+		if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_local_ally_jp } } remove_dynamic_modifier = { modifier = TFRKPHN_local_ally_jp } }
+		if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_local_ally } ROOT = { has_country_flag = TFRKPHN_gov_jt_done OR = { has_government = market_liberal has_government = social_democrat } has_focus_tree = TFRKPHN_sim_tree } } remove_dynamic_modifier = { modifier = TFRKPHN_local_ally } add_dynamic_modifier = { modifier = TFRKPHN_local_ally_jp } }
+		else_if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_local_ally } ROOT = { has_country_flag = TFRKPHN_gov_jt_done OR = { has_government = market_liberal has_government = social_democrat } } } remove_dynamic_modifier = { modifier = TFRKPHN_local_ally } add_dynamic_modifier = { modifier = TFRKPHN_local_ally_pp } }
+		# 야당 단체장
+		if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_local_opp_dp } } remove_dynamic_modifier = { modifier = TFRKPHN_local_opp_dp } }
+		if = { limit = { has_dynamic_modifier = { modifier = TFRKPHN_local_opp } check_variable = { TFRKPHN_oppd > -0.5 } ROOT = { OR = { AND = { has_country_flag = TFRKPHN_gov_jt_done OR = { has_government = market_liberal has_government = social_democrat } } has_government = conservative has_government = nationalist } } } remove_dynamic_modifier = { modifier = TFRKPHN_local_opp } add_dynamic_modifier = { modifier = TFRKPHN_local_opp_dp } }
+	}
+}

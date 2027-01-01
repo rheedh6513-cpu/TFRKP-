@@ -1,0 +1,34 @@
+# [안내] 대아대전 시작 사흘 뒤 「전쟁 앞의 충성 선언」(tfrkphn.7902)을 띄운다. 오세훈, 이인제(홍문표 승계와 과로사 갈래 제외) 정부에서만.
+# 다른 정부 때 이미 시작된 대아대전이면 건너뛴다 (TFRKPHN_gaw_oath_skip).
+on_actions = {
+	on_weekly_KOR = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = KOR
+					has_global_flag = TFRKP_GAW_is_started_flag
+					NOT = { has_country_flag = TFRKPHN_gaw_oath_done }
+					NOT = { has_country_flag = TFRKPHN_gaw_oath_skip }
+				}
+				if = {
+					limit = {
+						NOT = { has_global_flag = PRC_japanese_gaw_victory_global }
+						NOT = { has_global_flag = PRC_chinese_gaw_victory_global }
+						OR = {
+							has_country_flag = TFRKPHN_successor_oh_se_hoon
+							AND = {
+								has_country_flag = TFRKPHN_successor_lee_in_je
+								NOT = { has_country_flag = TFRKPHN_hmp_pres }
+								NOT = { has_country_flag = TFRKPHN_lij_dead }
+								NOT = { has_country_flag = TFRKPHN_lij_bad_end }
+							}
+						}
+					}
+					set_country_flag = TFRKPHN_gaw_oath_done
+					country_event = { id = tfrkphn.7902 days = 3 }
+				}
+				else = { set_country_flag = TFRKPHN_gaw_oath_skip }
+			}
+		}
+	}
+}

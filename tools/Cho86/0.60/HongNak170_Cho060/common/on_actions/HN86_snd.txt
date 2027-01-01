@@ -1,0 +1,42 @@
+on_actions = {
+ on_daily_KOR = {
+  effect = {
+   if = {
+    limit = {
+     HN64_cho_gaw_route = yes
+     NOT = { has_country_flag = HN86_ended }
+     OR = { NOT = { has_country_flag = HN86_snd_started } has_completed_focus = HN64_P40 }
+     NOT = { has_country_flag = HN86_snd_merged }
+    }
+    set_country_flag = { flag = HN86_snd_retry days = 25 }
+    set_country_flag = HN86_snd_started
+    if = {
+     limit = { has_completed_focus = HN64_P40 }
+     HN86_form_snd = yes
+    }
+    else = { country_event = { id = chogovtest.148 days = 2 } }
+   }
+   if = {
+    limit = {
+     tag = KOR
+     has_country_flag = HN86_snd_merged
+     NOT = { check_variable = { KOR_NatAsm_PPP_seats = 0 } }
+    }
+    KOR_check_NatAsm_negative_seats = yes
+    KOR_rerender_NatAsm = yes
+    if = { limit = { check_variable = { KOR_NatAsm_faction_support^num > 5 } } KOR_check_votes_NatAsm = yes }
+   }
+   if = {
+    limit = {
+     HN64_cho_gaw_route = yes NOT = { has_country_flag = HN86_snd_merged } NOT = { has_completed_focus = HN64_P40 }
+     has_country_flag = HN86_snd_started
+     NOT = { has_country_flag = HN86_snd_retry }
+    }
+    set_country_flag = { flag = HN86_snd_retry days = 25 }
+    if = { limit = { has_country_flag = HN86_read_149 } country_event = { id = chogovtest.150 } }
+    else_if = { limit = { has_country_flag = HN86_read_148 } country_event = { id = chogovtest.149 } }
+    else = { country_event = { id = chogovtest.148 } }
+   }
+  }
+ }
+}

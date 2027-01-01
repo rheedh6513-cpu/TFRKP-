@@ -1,0 +1,25 @@
+# [안내] 국가비상위원회 국민정신. tools/nec_tree/build.py 가 만든다.
+ideas = {
+	country = {
+		TFRKPHN_nec_decree = {
+			picture = generic_communism_drift_bonus
+			allowed = { original_tag = KOR }
+			modifier = { political_power_gain = 0.15 stability_factor = -0.05 }
+		}
+		TFRKPHN_nec_plan = {
+			picture = generic_production_bonus
+			allowed = { original_tag = KOR }
+			modifier = { production_speed_buildings_factor = 0.1 industrial_capacity_factory = 0.05 consumer_goods_factor = 0.03 }
+		}
+		TFRKPHN_nec_free_care = {
+			picture = generic_pp_unity_bonus
+			allowed = { original_tag = KOR }
+			modifier = { stability_factor = 0.05 monthly_population = 0.05 }
+		}
+		TFRKPHN_nec_redguard = {
+			picture = generic_manpower_bonus
+			allowed = { original_tag = KOR }
+			modifier = { conscription = 0.01 army_org_factor = -0.03 }
+		}
+	}
+}

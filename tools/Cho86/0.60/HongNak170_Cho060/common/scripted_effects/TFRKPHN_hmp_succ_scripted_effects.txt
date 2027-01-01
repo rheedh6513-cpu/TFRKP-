@@ -1,0 +1,45 @@
+# [안내] 홍문표 정부 출범. tools/hmp/succ.py 가 만든다.
+TFRKPHN_ge2027_hmp_effect = {
+	clr_country_flag = TFRKP_HN_hong_president
+	clr_country_flag = TFRKPHN_amend_busy
+	set_country_flag = TFRKPHN_successor_lee_in_je	# 이인제 정부 장치를 그대로 쓴다
+	set_country_flag = TFRKPHN_hmp_pres
+	clr_country_flag = TFRKPHN_successor_oh_se_hoon
+	add_to_variable = { TFRKPHN_lee_terms = 1 }	# 대통령 임기 횟수 (4년 중임제면 최대 2번, 단임제면 1번)
+	# 이인제 정부: 지지도 지도·개헌 탭은 닫고, 국방부·「국」 탭은 이어서 연다
+	# (keep_completed = no 로 트리를 바꾸면 홍준표 트리 중점 완료 기록이 사라지므로 미리 깃발로 남긴다)
+	if = { limit = { has_completed_focus = TFRKPHN_hong_b03_10 } set_country_flag = TFRKPHN_mnd_open }
+	if = { limit = { has_completed_focus = TFRKPHN_hong_b03_11 } set_country_flag = TFRKPHN_mnd_armed_peace_open }
+	if = { limit = { has_completed_focus = TFRKPHN_hong_b03_26 } set_country_flag = TFRKPHN_kuk_open }
+	hidden_effect = {
+		if = { limit = { has_active_mission = TFRKPHN_support_decay_mission } remove_mission = TFRKPHN_support_decay_mission }
+		if = { limit = { has_active_mission = TFRKPHN_amend_opposition_moves } remove_mission = TFRKPHN_amend_opposition_moves }
+		if = { limit = { has_active_mission = TFRKPHN_amend_deadline } remove_mission = TFRKPHN_amend_deadline }
+		clr_country_flag = TFRKPHN_amend_active
+		clr_country_flag = TFRKPHN_amend_ongoing
+	}
+	set_politics = { ruling_party = conservative elections_allowed = yes last_election = "2027.3.3" election_frequency = 60 }
+	if = { limit = { has_country_flag = TFRKPHN_term4_in_force } set_politics = { ruling_party = conservative elections_allowed = yes last_election = "2027.3.3" election_frequency = 48 } }
+	add_popularity = { ideology = conservative popularity = 0.15 }
+	TFRKPHN_lead_hmp_pres = yes
+	TFRKPHN_term_start_effect = yes
+	TFRKPHN_army_keep_effect = yes	# 국방개혁 가지 기록 보존
+	load_focus_tree = { tree = TFRKPHN_hmp_tree keep_completed = no }
+	mark_focus_tree_layout_dirty = yes
+}
+TFRKPHN_lead_hmp_pres = {
+	hidden_effect = {
+		if = { limit = { has_idea = TFRKPHN_hong_moon_pyo_HM } remove_ideas = TFRKPHN_hong_moon_pyo_HM }
+		if = { limit = { NOT = { has_character = KOR_TFRKPHN_hong_moon_pyo_char } } recruit_character = KOR_TFRKPHN_hong_moon_pyo_char }
+		if = { limit = { has_character = KOR_TFRKPHN_hong_moon_pyo_char NOT = { has_country_flag = TFRKPHN_hmp_role } }
+			set_country_flag = TFRKPHN_hmp_role
+			KOR_TFRKPHN_hong_moon_pyo_char = { add_country_leader_role = { country_leader = { desc = TFRKPHN_hmp_pres_desc ideology = korean_neoconservatism traits = { TFRKPHN_trait_leader_hmp } expire = "2065.1.1" } promote_leader = yes } }
+		}
+		if = { limit = { has_character = KOR_TFRKPHN_hong_moon_pyo_char NOT = { has_country_leader = { character = KOR_TFRKPHN_hong_moon_pyo_char ruling_only = yes } } } KOR_TFRKPHN_hong_moon_pyo_char = { promote_character = korean_neoconservatism } }
+		if = { limit = { NOT = { has_country_leader = { character = KOR_TFRKPHN_hong_moon_pyo_char ruling_only = yes } } NOT = { has_country_flag = TFRKPHN_hmp_made } }
+			set_country_flag = TFRKPHN_hmp_made
+			log = "[TFRKPHN] hong_moon_pyo not promoted, creating leader"
+			create_country_leader = { name = KOR_TFRKPHN_hong_moon_pyo_char desc = TFRKPHN_hmp_pres_desc picture = GFX_portrait_TFRKPHN_hong_moon_pyo expire = "2065.1.1" ideology = korean_neoconservatism traits = { TFRKPHN_trait_leader_hmp } }
+		}
+	}
+}

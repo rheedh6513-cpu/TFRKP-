@@ -1,0 +1,90 @@
+add_namespace = tfrkphn
+# [안내] tools/nx_trees/north.py 가 만든다. 북쪽의 목소리.
+country_event = {
+	id = tfrkphn.7777
+	title = tfrkphn.7777.t
+	desc = tfrkphn.7777.d
+	picture = GFX_TFRKPHN_hp_7765
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7777.a
+		add_political_power = -25
+	}
+}
+country_event = {
+	id = tfrkphn.7778
+	title = tfrkphn.7778.t
+	desc = tfrkphn.7778.d
+	picture = GFX_TFRKPHN_hp_7765
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7778.a
+		custom_effect_tooltip = tfrkphn.7778.a_tt
+		add_stability = -0.03
+		hidden_effect = { set_country_flag = TFRKPHN_n2_nk_accept add_to_variable = { TFRKPHN_n2_sc = 1 } country_event = { id = tfrkphn.7779 days = 50 } }
+	}
+	option = {
+		name = tfrkphn.7778.b
+		custom_effect_tooltip = tfrkphn.7778.b_tt
+		add_stability = 0.02
+		hidden_effect = { set_country_flag = TFRKPHN_n2_nk_law country_event = { id = tfrkphn.7780 days = 90 } }
+	}
+	option = {
+		name = tfrkphn.7778.c
+		custom_effect_tooltip = tfrkphn.7778.c_tt
+		add_stability = 0.05
+		hidden_effect = { set_country_flag = TFRKPHN_n2_crush add_to_variable = { TFRKPHN_n2_sc = -3 } country_event = { id = tfrkphn.7781 days = 1 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7779
+	title = tfrkphn.7779.t
+	desc = tfrkphn.7779.d
+	picture = GFX_TFRKPHN_hp_7749
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7779.a
+		add_political_power = 50
+	}
+}
+country_event = {
+	id = tfrkphn.7780
+	title = tfrkphn.7780.t
+	desc = tfrkphn.7780.d
+	picture = GFX_TFRKPHN_hp_7764
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7780.a
+		add_political_power = 25
+	}
+}
+country_event = {
+	id = tfrkphn.7781
+	title = tfrkphn.7781.t
+	desc = tfrkphn.7781.d
+	picture = GFX_TFRKPHN_hp_7701
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7781.a
+		add_war_support = 0.05
+	}
+}
+country_event = {
+	id = tfrkphn.7782
+	title = tfrkphn.7782.t
+	desc = tfrkphn.7782.d
+	picture = GFX_TFRKPHN_hp_7767
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = tfrkphn.7782.a
+		add_stability = -0.05
+		set_country_flag = TFRKPHN_n2_bad
+		set_global_flag = TFRKPHN_n2_ended
+	}
+}

@@ -1,0 +1,311 @@
+# [안내] 심상정 정부 개혁 다섯 (정의당 20대 대선 공약집). tools/sim_rf5/build.py 가 만든다.
+TFRKPHN_sim_ec_category = {
+	TFRKPHN_sim_ec_1 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_sim_def_need_seats_tt check_variable = { TFRKPHN_sim_seats > 150.5 } } }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_ec_1_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 3 } if = { limit = { has_variable = TFRKPHN_sim_ahn NOT = { has_country_flag = TFRKPHN_sim_ahn_broken } } add_to_variable = { TFRKPHN_sim_ahn = 5 } clamp_variable = { var = TFRKPHN_sim_ahn min = 0 max = 100 } } set_country_flag = TFRKPHN_sim_ec_1_done TFRKPHN_sim_ec_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_ec_2 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_sim_def_need_seats_tt check_variable = { TFRKPHN_sim_seats > 150.5 } } }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_ec_2_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 3 } add_to_variable = { TFRKPHN_sim_dem = -5 } set_country_flag = TFRKPHN_sim_ec_2_done TFRKPHN_sim_ec_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_ec_3 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 40
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_ec_3_tt
+			hidden_effect = { add_stability = 0.02 add_to_variable = { TFRKPHN_sim_people = 2 } set_country_flag = TFRKPHN_sim_ec_3_done TFRKPHN_sim_ec_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_ec_4 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_ec_4_tt
+			hidden_effect = { if = { limit = { has_variable = TFRKPHN_sim_ahn NOT = { has_country_flag = TFRKPHN_sim_ahn_broken } } add_to_variable = { TFRKPHN_sim_ahn = 5 } clamp_variable = { var = TFRKPHN_sim_ahn min = 0 max = 100 } } add_stability = 0.01 set_country_flag = TFRKPHN_sim_ec_4_done TFRKPHN_sim_ec_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_ec_5 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 40
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_ec_5_tt
+			hidden_effect = { add_political_power = 50 if = { limit = { has_variable = TFRKPHN_sim_ahn NOT = { has_country_flag = TFRKPHN_sim_ahn_broken } } add_to_variable = { TFRKPHN_sim_ahn = 5 } clamp_variable = { var = TFRKPHN_sim_ahn min = 0 max = 100 } } set_country_flag = TFRKPHN_sim_ec_5_done TFRKPHN_sim_ec_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
+TFRKPHN_sim_br_category = {
+	TFRKPHN_sim_br_1 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_br_1_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 3 } add_stability = -0.01 set_country_flag = TFRKPHN_sim_br_1_done TFRKPHN_sim_br_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_br_2 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_br_2_tt
+			hidden_effect = { set_temp_variable = { income_var_temp = -15 } add_income_with_inflation = yes add_stability = 0.02 set_country_flag = TFRKPHN_sim_br_2_done TFRKPHN_sim_br_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_br_3 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_sim_def_need_seats_tt check_variable = { TFRKPHN_sim_seats > 150.5 } } }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_br_3_tt
+			hidden_effect = { set_temp_variable = { income_var_temp = -10 } add_income_with_inflation = yes add_to_variable = { TFRKPHN_sim_people = 3 } set_country_flag = TFRKPHN_sim_br_3_done TFRKPHN_sim_br_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_br_4 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_br_4_tt
+			hidden_effect = { set_temp_variable = { income_var_temp = -10 } add_income_with_inflation = yes add_stability = 0.02 set_country_flag = TFRKPHN_sim_br_4_done TFRKPHN_sim_br_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_br_5 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 40
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_br_5_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 2 } add_stability = 0.01 set_country_flag = TFRKPHN_sim_br_5_done TFRKPHN_sim_br_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
+TFRKPHN_sim_hb_category = {
+	TFRKPHN_sim_hb_1 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_hb_1_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 2 } add_stability = -0.02 set_country_flag = TFRKPHN_sim_hb_1_done TFRKPHN_sim_hb_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_hb_2 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_hb_2_tt
+			hidden_effect = { set_temp_variable = { income_var_temp = -10 } add_income_with_inflation = yes add_to_variable = { TFRKPHN_sim_people = 2 } set_country_flag = TFRKPHN_sim_hb_2_done TFRKPHN_sim_hb_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_hb_3 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_hb_3_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 3 } add_stability = -0.02 set_country_flag = TFRKPHN_sim_hb_3_done TFRKPHN_sim_hb_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_hb_4 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_sim_def_need_seats_tt check_variable = { TFRKPHN_sim_seats > 150.5 } } }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_hb_4_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 3 } set_country_flag = TFRKPHN_sim_hb_4_done TFRKPHN_sim_hb_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_hb_5 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 40
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_hb_5_tt
+			hidden_effect = { add_stability = 0.02 set_country_flag = TFRKPHN_sim_hb_5_done TFRKPHN_sim_hb_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
+TFRKPHN_sim_bi_category = {
+	TFRKPHN_sim_bi_1 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_bi_1_tt
+			hidden_effect = { set_temp_variable = { income_var_temp = -10 } add_income_with_inflation = yes add_to_variable = { TFRKPHN_sim_people = 3 } set_country_flag = TFRKPHN_sim_bi_1_done TFRKPHN_sim_bi_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_bi_2 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_bi_2_tt
+			hidden_effect = { set_temp_variable = { income_var_temp = -10 } add_income_with_inflation = yes add_stability = 0.02 set_country_flag = TFRKPHN_sim_bi_2_done TFRKPHN_sim_bi_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_bi_3 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_bi_3_tt
+			hidden_effect = { set_temp_variable = { income_var_temp = -10 } add_income_with_inflation = yes add_to_variable = { TFRKPHN_sim_people = 2 } set_country_flag = TFRKPHN_sim_bi_3_done TFRKPHN_sim_bi_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_bi_4 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_bi_4_tt
+			hidden_effect = { set_temp_variable = { income_var_temp = -10 } add_income_with_inflation = yes add_stability = 0.03 set_country_flag = TFRKPHN_sim_bi_4_done TFRKPHN_sim_bi_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_bi_5 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 75
+		fire_only_once = yes
+		visible = { always = yes }
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_sim_def_need_seats_tt check_variable = { TFRKPHN_sim_seats > 150.5 } } }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_bi_5_tt
+			hidden_effect = { set_temp_variable = { income_var_temp = -20 } add_income_with_inflation = yes add_to_variable = { TFRKPHN_sim_people = 5 } if = { limit = { has_variable = TFRKPHN_sim_ahn NOT = { has_country_flag = TFRKPHN_sim_ahn_broken } } add_to_variable = { TFRKPHN_sim_ahn = -5 } clamp_variable = { var = TFRKPHN_sim_ahn min = 0 max = 100 } } set_country_flag = TFRKPHN_sim_bi_5_done TFRKPHN_sim_bi_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
+TFRKPHN_sim_jb_category = {
+	TFRKPHN_sim_jb_1 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = { custom_trigger_tooltip = { tooltip = TFRKPHN_sim_def_need_seats_tt check_variable = { TFRKPHN_sim_seats > 150.5 } } }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_jb_1_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 3 } add_stability = -0.02 set_country_flag = TFRKPHN_sim_jb_1_done TFRKPHN_sim_jb_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_jb_2 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 40
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_jb_2_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 3 } set_country_flag = TFRKPHN_sim_jb_2_done TFRKPHN_sim_jb_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_jb_3 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_jb_3_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 2 } if = { limit = { has_variable = TFRKPHN_sim_ahn NOT = { has_country_flag = TFRKPHN_sim_ahn_broken } } add_to_variable = { TFRKPHN_sim_ahn = -5 } clamp_variable = { var = TFRKPHN_sim_ahn min = 0 max = 100 } } set_country_flag = TFRKPHN_sim_jb_3_done TFRKPHN_sim_jb_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_jb_4 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_jb_4_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 4 } add_stability = -0.03 set_country_flag = TFRKPHN_sim_jb_4_done TFRKPHN_sim_jb_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_sim_jb_5 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 40
+		fire_only_once = yes
+		visible = { always = yes }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_sim_jb_5_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_sim_people = 2 } add_political_power = 25 set_country_flag = TFRKPHN_sim_jb_5_done TFRKPHN_sim_jb_step = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

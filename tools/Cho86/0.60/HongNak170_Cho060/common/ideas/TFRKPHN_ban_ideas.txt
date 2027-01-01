@@ -1,0 +1,16 @@
+# [안내] 반기문 국무총리 (이정현 이야기). tools/hmp/ljh_wait.py 가 만든다.
+ideas = {
+	head_minister = {
+		TFRKPHN_ban_ki_moon_HM = {
+			picture = TFRKPHN_ban_ki_moon
+			allowed = { original_tag = KOR }
+			allowed_to_remove = { head_minister_trigger = yes }
+			available = { }
+			visible = { has_idea = TFRKPHN_ban_ki_moon_HM }
+			traits = {
+				KOR_faction_none
+				TFRKPHN_trait_ban_un
+			}
+		}
+	}
+}

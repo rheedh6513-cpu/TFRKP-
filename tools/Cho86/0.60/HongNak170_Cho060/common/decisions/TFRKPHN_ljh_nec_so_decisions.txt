@@ -1,0 +1,270 @@
+# [안내] 이정현 이야기 앞 이야기 (이낙연 정부 패전 뒤). tools/ljh_pre/build.py 가 만든다.
+TFRKPHN_ljh_nec_so_category = {
+	TFRKPHN_nk_r1 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no } }
+		available = { country_exists = PRK }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_nk_r1_tt
+			hidden_effect = { set_global_flag = TFRKPHN_nk_talk ROK = { add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = PRK } add_equipment_to_stockpile = { type = artillery_equipment amount = 300 producer = PRK } add_stability = -0.03 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_nk_r2 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no } }
+		available = { has_global_flag = TFRKPHN_nk_talk }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_nk_r2_tt
+			hidden_effect = { ROK = { army_experience = 40 add_dynamic_modifier = { modifier = TFRKPHN_nk_adv days = 180 } } TFRKPHN_rok_nk_generals = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_nk_r3 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 30
+		days_re_enable = 10
+		visible = { OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no } }
+		available = { has_global_flag = TFRKPHN_nk_talk }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_nk_r3_tt
+			hidden_effect = { ROK = { add_equipment_to_stockpile = { type = infantry_equipment amount = 1500 producer = PRK } set_temp_variable = { income_var_temp = 10 } add_income_with_inflation = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_nk_r4 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 40
+		days_re_enable = 10
+		visible = { OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no } }
+		available = { has_global_flag = TFRKPHN_nk_talk has_global_flag = TFRKPHN_cc_open }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_nk_r4_tt
+			hidden_effect = { add_to_variable = { global.TFRKPHN_cc_r = 3 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_nk_r5 = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 60
+		fire_only_once = yes
+		visible = { OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no } }
+		available = { has_global_flag = TFRKPHN_nk_talk }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_nk_r5_tt
+			hidden_effect = { KOR = { add_stability = -0.05 add_manpower = -10000 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_nv_r1 = {
+		icon = GFX_decision_generic_military
+		cost = 30
+		days_re_enable = 7
+		visible = { has_global_flag = TFRKPHN_cc_open OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no } }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_nv_r1_tt
+			
+			hidden_effect = { add_to_variable = { global.TFRKPHN_nv_r = 2 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_nv_r2 = {
+		icon = GFX_decision_generic_military
+		cost = 40
+		days_re_enable = 10
+		visible = { has_global_flag = TFRKPHN_cc_open OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no } }
+		available = { country_exists = PRC }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_nv_r2_tt
+			
+			hidden_effect = { add_to_variable = { global.TFRKPHN_nv_r = 3 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_nv_r3 = {
+		icon = GFX_decision_generic_military
+		cost = 20
+		days_re_enable = 5
+		visible = { has_global_flag = TFRKPHN_cc_open OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no } }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_nv_r3_tt
+			add_stability = -0.01
+			hidden_effect = { add_to_variable = { global.TFRKPHN_nv_r = 1 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_gd_r1 = {
+		icon = GFX_decision_generic_military
+		cost = 30
+		days_re_enable = 7
+		visible = { has_global_flag = TFRKPHN_cc_open OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no } }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_gd_r1_tt
+			
+			hidden_effect = { add_to_variable = { global.TFRKPHN_gd_r = 2 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_gd_r2 = {
+		icon = GFX_decision_generic_military
+		cost = 40
+		days_re_enable = 10
+		visible = { has_global_flag = TFRKPHN_cc_open OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no } }
+		available = { country_exists = PRC }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_gd_r2_tt
+			
+			hidden_effect = { add_to_variable = { global.TFRKPHN_gd_r = 3 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_gd_r3 = {
+		icon = GFX_decision_generic_military
+		cost = 20
+		days_re_enable = 5
+		visible = { has_global_flag = TFRKPHN_cc_open OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no } }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_gd_r3_tt
+			add_stability = -0.01
+			hidden_effect = { add_to_variable = { global.TFRKPHN_gd_r = 1 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_cc_r3 = {
+		icon = GFX_decision_generic_military
+		cost = 40
+		days_re_enable = 10
+		visible = { has_global_flag = TFRKPHN_cc_open OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no } }
+		available = { country_exists = PRC }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_cc_r3_tt
+			
+			hidden_effect = { add_to_variable = { global.TFRKPHN_cc_r = 3 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_cc_r4 = {
+		icon = GFX_decision_generic_military
+		cost = 30
+		days_re_enable = 10
+		visible = { has_global_flag = TFRKPHN_cc_open OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no } }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_cc_r4_tt
+			add_stability = -0.01
+			hidden_effect = { add_to_variable = { global.TFRKPHN_cc_r = 2 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_cc_r5 = {
+		icon = GFX_decision_generic_military
+		cost = 20
+		days_re_enable = 5
+		visible = { has_global_flag = TFRKPHN_cc_open OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no } }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_cc_r5_tt
+			add_manpower = -2000
+			hidden_effect = { add_to_variable = { global.TFRKPHN_cc_r = 1 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_cc_r6 = {
+		icon = GFX_decision_generic_military
+		cost = 35
+		days_re_enable = 10
+		visible = { has_global_flag = TFRKPHN_cc_open OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no } }
+		available = {  }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_cc_r6_tt
+			
+			hidden_effect = { add_to_variable = { global.TFRKPHN_cc_r = 2 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_cc_r1 = {
+		icon = GFX_decision_generic_military
+		cost = 15
+		days_re_enable = 3
+		visible = { has_global_flag = TFRKPHN_cc_open OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no } }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_cc_r1_tt
+			hidden_effect = { add_to_variable = { global.TFRKPHN_cc_r = 1 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_cc_r2 = {
+		icon = GFX_decision_generic_military
+		cost = 25
+		days_re_enable = 7
+		visible = { has_global_flag = TFRKPHN_cc_open OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no } }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_cc_r2_tt
+			hidden_effect = { add_to_variable = { global.TFRKPHN_cc_r = 2 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_ljh_ns_eadi = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no } }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_ns_eadi_tt
+			hidden_effect = { add_war_support = 0.03 add_equipment_to_stockpile = { type = infantry_equipment amount = 2000 producer = PRC } add_equipment_to_stockpile = { type = artillery_equipment amount = 200 producer = PRC } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_ljh_ns_mob = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 25
+		fire_only_once = yes
+		visible = { OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no } }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_ns_mob_tt
+			hidden_effect = { add_manpower = 30000 add_stability = -0.05 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_ljh_ns_yusin = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 40
+		fire_only_once = yes
+		visible = { OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no } }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_ns_yusin_tt
+			hidden_effect = { army_experience = 30 add_dynamic_modifier = { modifier = TFRKPHN_ljh_rush days = 120 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_ljh_ns_shake = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		fire_only_once = yes
+		visible = { OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no } }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_ns_shake_tt
+			hidden_effect = { KOR = { add_manpower = -15000 add_stability = -0.05 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+	TFRKPHN_ljh_ns_units = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 75
+		fire_only_once = yes
+		visible = { OR = { has_global_flag = TFRKPHN_ljh_play_nec is_ai = no } }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_ljh_ns_units_tt
+			hidden_effect = { KOR = { transfer_units_fraction = { target = ROK size = 0.1 army_ratio = 0.12 } } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

@@ -1,0 +1,176 @@
+# [안내] 삼김 버프 단계 계산 (매주). tools/hcr_buff/build.py 가 만든다.
+on_actions = {
+	on_weekly_KOR = {
+		effect = {
+			if = {
+				limit = { has_focus_tree = TFRKPHN_kbg_tree }
+				set_variable = { TFRKPHN_hcr_n = 0 }
+				if = { limit = { has_completed_focus = TFRKPHN_kbg_t_03 } add_to_variable = { TFRKPHN_hcr_n = 1 } }
+				if = { limit = { has_completed_focus = TFRKPHN_kbg_t_04 } add_to_variable = { TFRKPHN_hcr_n = 1 } }
+				if = { limit = { has_completed_focus = TFRKPHN_kbg_t_18 } add_to_variable = { TFRKPHN_hcr_n = 1 } }
+				if = { limit = { has_completed_focus = TFRKPHN_kbg_t_09 } add_to_variable = { TFRKPHN_hcr_n = 1 } }
+				if = { limit = { has_completed_focus = TFRKPHN_kbg_t_14 } add_to_variable = { TFRKPHN_hcr_n = 1 } }
+				if = { limit = { has_completed_focus = TFRKPHN_kbg_t_11 } add_to_variable = { TFRKPHN_hcr_n = 1 } }
+				if = {
+					limit = { has_completed_focus = TFRKPHN_kbg_t_01 NOT = { has_idea = TFRKPHN_hcr_kbg } NOT = { has_country_flag = TFRKPHN_hcr_kbg_got } }
+					set_country_flag = TFRKPHN_hcr_kbg_got
+					add_ideas = TFRKPHN_hcr_kbg
+					every_owned_state = { limit = { is_core_of = ROOT } add_extra_state_shared_building_slots = 1 }
+				}
+				if = {
+					limit = { check_variable = { TFRKPHN_hcr_n > 5.5 } NOT = { has_idea = TFRKPHN_hcr_5 } }
+					if = { limit = { has_idea = TFRKPHN_hcr_1 } remove_ideas = TFRKPHN_hcr_1 }
+					if = { limit = { has_idea = TFRKPHN_hcr_2 } remove_ideas = TFRKPHN_hcr_2 }
+					if = { limit = { has_idea = TFRKPHN_hcr_3 } remove_ideas = TFRKPHN_hcr_3 }
+					if = { limit = { has_idea = TFRKPHN_hcr_4 } remove_ideas = TFRKPHN_hcr_4 }
+					add_ideas = TFRKPHN_hcr_5
+					if = { limit = { NOT = { has_country_flag = TFRKPHN_hcr_invest } } set_country_flag = TFRKPHN_hcr_invest add_offsite_building = { type = industrial_complex level = 3 } }
+				}
+				if = {
+					limit = { check_variable = { TFRKPHN_hcr_n > 3.5 } check_variable = { TFRKPHN_hcr_n < 5.5 } NOT = { has_idea = TFRKPHN_hcr_4 } }
+					if = { limit = { has_idea = TFRKPHN_hcr_1 } remove_ideas = TFRKPHN_hcr_1 }
+					if = { limit = { has_idea = TFRKPHN_hcr_2 } remove_ideas = TFRKPHN_hcr_2 }
+					if = { limit = { has_idea = TFRKPHN_hcr_3 } remove_ideas = TFRKPHN_hcr_3 }
+					if = { limit = { has_idea = TFRKPHN_hcr_5 } remove_ideas = TFRKPHN_hcr_5 }
+					add_ideas = TFRKPHN_hcr_4
+				}
+				if = {
+					limit = { check_variable = { TFRKPHN_hcr_n > 2.5 } check_variable = { TFRKPHN_hcr_n < 3.5 } NOT = { has_idea = TFRKPHN_hcr_3 } }
+					if = { limit = { has_idea = TFRKPHN_hcr_1 } remove_ideas = TFRKPHN_hcr_1 }
+					if = { limit = { has_idea = TFRKPHN_hcr_2 } remove_ideas = TFRKPHN_hcr_2 }
+					if = { limit = { has_idea = TFRKPHN_hcr_4 } remove_ideas = TFRKPHN_hcr_4 }
+					if = { limit = { has_idea = TFRKPHN_hcr_5 } remove_ideas = TFRKPHN_hcr_5 }
+					add_ideas = TFRKPHN_hcr_3
+				}
+				if = {
+					limit = { check_variable = { TFRKPHN_hcr_n > 1.5 } check_variable = { TFRKPHN_hcr_n < 2.5 } NOT = { has_idea = TFRKPHN_hcr_2 } }
+					if = { limit = { has_idea = TFRKPHN_hcr_1 } remove_ideas = TFRKPHN_hcr_1 }
+					if = { limit = { has_idea = TFRKPHN_hcr_3 } remove_ideas = TFRKPHN_hcr_3 }
+					if = { limit = { has_idea = TFRKPHN_hcr_4 } remove_ideas = TFRKPHN_hcr_4 }
+					if = { limit = { has_idea = TFRKPHN_hcr_5 } remove_ideas = TFRKPHN_hcr_5 }
+					add_ideas = TFRKPHN_hcr_2
+				}
+				if = {
+					limit = { check_variable = { TFRKPHN_hcr_n > 0.5 } check_variable = { TFRKPHN_hcr_n < 1.5 } NOT = { has_idea = TFRKPHN_hcr_1 } }
+					if = { limit = { has_idea = TFRKPHN_hcr_2 } remove_ideas = TFRKPHN_hcr_2 }
+					if = { limit = { has_idea = TFRKPHN_hcr_3 } remove_ideas = TFRKPHN_hcr_3 }
+					if = { limit = { has_idea = TFRKPHN_hcr_4 } remove_ideas = TFRKPHN_hcr_4 }
+					if = { limit = { has_idea = TFRKPHN_hcr_5 } remove_ideas = TFRKPHN_hcr_5 }
+					add_ideas = TFRKPHN_hcr_1
+				}
+			}
+			if = {
+				limit = { has_focus_tree = TFRKPHN_kdy_tree }
+				set_variable = { TFRKPHN_hcr_n = 0 }
+				if = { limit = { has_completed_focus = TFRKPHN_kdy_t_02 } add_to_variable = { TFRKPHN_hcr_n = 1 } }
+				if = { limit = { has_completed_focus = TFRKPHN_kdy_t_14 } add_to_variable = { TFRKPHN_hcr_n = 1 } }
+				if = { limit = { has_completed_focus = TFRKPHN_kdy_t_16 } add_to_variable = { TFRKPHN_hcr_n = 1 } }
+				if = { limit = { has_completed_focus = TFRKPHN_kdy_t_08 } add_to_variable = { TFRKPHN_hcr_n = 1 } }
+				if = { limit = { has_completed_focus = TFRKPHN_kdy_t_10 } add_to_variable = { TFRKPHN_hcr_n = 1 } }
+				if = { limit = { has_completed_focus = TFRKPHN_kdy_t_11 } add_to_variable = { TFRKPHN_hcr_n = 1 } }
+				if = {
+					limit = { has_completed_focus = TFRKPHN_kdy_t_01 NOT = { has_idea = TFRKPHN_hcr_kdy } NOT = { has_country_flag = TFRKPHN_hcr_kdy_got } }
+					set_country_flag = TFRKPHN_hcr_kdy_got
+					add_ideas = TFRKPHN_hcr_kdy
+				}
+				if = {
+					limit = { check_variable = { TFRKPHN_hcr_n > 5.5 } NOT = { has_idea = TFRKPHN_hcr_5 } }
+					if = { limit = { has_idea = TFRKPHN_hcr_1 } remove_ideas = TFRKPHN_hcr_1 }
+					if = { limit = { has_idea = TFRKPHN_hcr_2 } remove_ideas = TFRKPHN_hcr_2 }
+					if = { limit = { has_idea = TFRKPHN_hcr_3 } remove_ideas = TFRKPHN_hcr_3 }
+					if = { limit = { has_idea = TFRKPHN_hcr_4 } remove_ideas = TFRKPHN_hcr_4 }
+					add_ideas = TFRKPHN_hcr_5
+					if = { limit = { NOT = { has_country_flag = TFRKPHN_hcr_invest } } set_country_flag = TFRKPHN_hcr_invest add_offsite_building = { type = industrial_complex level = 3 } }
+				}
+				if = {
+					limit = { check_variable = { TFRKPHN_hcr_n > 3.5 } check_variable = { TFRKPHN_hcr_n < 5.5 } NOT = { has_idea = TFRKPHN_hcr_4 } }
+					if = { limit = { has_idea = TFRKPHN_hcr_1 } remove_ideas = TFRKPHN_hcr_1 }
+					if = { limit = { has_idea = TFRKPHN_hcr_2 } remove_ideas = TFRKPHN_hcr_2 }
+					if = { limit = { has_idea = TFRKPHN_hcr_3 } remove_ideas = TFRKPHN_hcr_3 }
+					if = { limit = { has_idea = TFRKPHN_hcr_5 } remove_ideas = TFRKPHN_hcr_5 }
+					add_ideas = TFRKPHN_hcr_4
+				}
+				if = {
+					limit = { check_variable = { TFRKPHN_hcr_n > 2.5 } check_variable = { TFRKPHN_hcr_n < 3.5 } NOT = { has_idea = TFRKPHN_hcr_3 } }
+					if = { limit = { has_idea = TFRKPHN_hcr_1 } remove_ideas = TFRKPHN_hcr_1 }
+					if = { limit = { has_idea = TFRKPHN_hcr_2 } remove_ideas = TFRKPHN_hcr_2 }
+					if = { limit = { has_idea = TFRKPHN_hcr_4 } remove_ideas = TFRKPHN_hcr_4 }
+					if = { limit = { has_idea = TFRKPHN_hcr_5 } remove_ideas = TFRKPHN_hcr_5 }
+					add_ideas = TFRKPHN_hcr_3
+				}
+				if = {
+					limit = { check_variable = { TFRKPHN_hcr_n > 1.5 } check_variable = { TFRKPHN_hcr_n < 2.5 } NOT = { has_idea = TFRKPHN_hcr_2 } }
+					if = { limit = { has_idea = TFRKPHN_hcr_1 } remove_ideas = TFRKPHN_hcr_1 }
+					if = { limit = { has_idea = TFRKPHN_hcr_3 } remove_ideas = TFRKPHN_hcr_3 }
+					if = { limit = { has_idea = TFRKPHN_hcr_4 } remove_ideas = TFRKPHN_hcr_4 }
+					if = { limit = { has_idea = TFRKPHN_hcr_5 } remove_ideas = TFRKPHN_hcr_5 }
+					add_ideas = TFRKPHN_hcr_2
+				}
+				if = {
+					limit = { check_variable = { TFRKPHN_hcr_n > 0.5 } check_variable = { TFRKPHN_hcr_n < 1.5 } NOT = { has_idea = TFRKPHN_hcr_1 } }
+					if = { limit = { has_idea = TFRKPHN_hcr_2 } remove_ideas = TFRKPHN_hcr_2 }
+					if = { limit = { has_idea = TFRKPHN_hcr_3 } remove_ideas = TFRKPHN_hcr_3 }
+					if = { limit = { has_idea = TFRKPHN_hcr_4 } remove_ideas = TFRKPHN_hcr_4 }
+					if = { limit = { has_idea = TFRKPHN_hcr_5 } remove_ideas = TFRKPHN_hcr_5 }
+					add_ideas = TFRKPHN_hcr_1
+				}
+			}
+			if = {
+				limit = { has_focus_tree = TFRKPHN_kms_tree }
+				set_variable = { TFRKPHN_hcr_n = 0 }
+				if = { limit = { has_completed_focus = TFRKPHN_kms_t_02 } add_to_variable = { TFRKPHN_hcr_n = 1 } }
+				if = { limit = { has_completed_focus = TFRKPHN_kms_t_16 } add_to_variable = { TFRKPHN_hcr_n = 1 } }
+				if = { limit = { has_completed_focus = TFRKPHN_kms_t_13 } add_to_variable = { TFRKPHN_hcr_n = 1 } }
+				if = { limit = { has_completed_focus = TFRKPHN_kms_t_07 } add_to_variable = { TFRKPHN_hcr_n = 1 } }
+				if = { limit = { has_completed_focus = TFRKPHN_kms_t_14 } add_to_variable = { TFRKPHN_hcr_n = 1 } }
+				if = { limit = { has_completed_focus = TFRKPHN_kms_t_17 } add_to_variable = { TFRKPHN_hcr_n = 1 } }
+				if = {
+					limit = { has_completed_focus = TFRKPHN_kms_t_01 NOT = { has_idea = TFRKPHN_hcr_kms } NOT = { has_country_flag = TFRKPHN_hcr_kms_got } }
+					set_country_flag = TFRKPHN_hcr_kms_got
+					add_ideas = TFRKPHN_hcr_kms
+				}
+				if = {
+					limit = { check_variable = { TFRKPHN_hcr_n > 5.5 } NOT = { has_idea = TFRKPHN_hcr_5 } }
+					if = { limit = { has_idea = TFRKPHN_hcr_1 } remove_ideas = TFRKPHN_hcr_1 }
+					if = { limit = { has_idea = TFRKPHN_hcr_2 } remove_ideas = TFRKPHN_hcr_2 }
+					if = { limit = { has_idea = TFRKPHN_hcr_3 } remove_ideas = TFRKPHN_hcr_3 }
+					if = { limit = { has_idea = TFRKPHN_hcr_4 } remove_ideas = TFRKPHN_hcr_4 }
+					add_ideas = TFRKPHN_hcr_5
+					if = { limit = { NOT = { has_country_flag = TFRKPHN_hcr_invest } } set_country_flag = TFRKPHN_hcr_invest add_offsite_building = { type = industrial_complex level = 3 } }
+				}
+				if = {
+					limit = { check_variable = { TFRKPHN_hcr_n > 3.5 } check_variable = { TFRKPHN_hcr_n < 5.5 } NOT = { has_idea = TFRKPHN_hcr_4 } }
+					if = { limit = { has_idea = TFRKPHN_hcr_1 } remove_ideas = TFRKPHN_hcr_1 }
+					if = { limit = { has_idea = TFRKPHN_hcr_2 } remove_ideas = TFRKPHN_hcr_2 }
+					if = { limit = { has_idea = TFRKPHN_hcr_3 } remove_ideas = TFRKPHN_hcr_3 }
+					if = { limit = { has_idea = TFRKPHN_hcr_5 } remove_ideas = TFRKPHN_hcr_5 }
+					add_ideas = TFRKPHN_hcr_4
+				}
+				if = {
+					limit = { check_variable = { TFRKPHN_hcr_n > 2.5 } check_variable = { TFRKPHN_hcr_n < 3.5 } NOT = { has_idea = TFRKPHN_hcr_3 } }
+					if = { limit = { has_idea = TFRKPHN_hcr_1 } remove_ideas = TFRKPHN_hcr_1 }
+					if = { limit = { has_idea = TFRKPHN_hcr_2 } remove_ideas = TFRKPHN_hcr_2 }
+					if = { limit = { has_idea = TFRKPHN_hcr_4 } remove_ideas = TFRKPHN_hcr_4 }
+					if = { limit = { has_idea = TFRKPHN_hcr_5 } remove_ideas = TFRKPHN_hcr_5 }
+					add_ideas = TFRKPHN_hcr_3
+				}
+				if = {
+					limit = { check_variable = { TFRKPHN_hcr_n > 1.5 } check_variable = { TFRKPHN_hcr_n < 2.5 } NOT = { has_idea = TFRKPHN_hcr_2 } }
+					if = { limit = { has_idea = TFRKPHN_hcr_1 } remove_ideas = TFRKPHN_hcr_1 }
+					if = { limit = { has_idea = TFRKPHN_hcr_3 } remove_ideas = TFRKPHN_hcr_3 }
+					if = { limit = { has_idea = TFRKPHN_hcr_4 } remove_ideas = TFRKPHN_hcr_4 }
+					if = { limit = { has_idea = TFRKPHN_hcr_5 } remove_ideas = TFRKPHN_hcr_5 }
+					add_ideas = TFRKPHN_hcr_2
+				}
+				if = {
+					limit = { check_variable = { TFRKPHN_hcr_n > 0.5 } check_variable = { TFRKPHN_hcr_n < 1.5 } NOT = { has_idea = TFRKPHN_hcr_1 } }
+					if = { limit = { has_idea = TFRKPHN_hcr_2 } remove_ideas = TFRKPHN_hcr_2 }
+					if = { limit = { has_idea = TFRKPHN_hcr_3 } remove_ideas = TFRKPHN_hcr_3 }
+					if = { limit = { has_idea = TFRKPHN_hcr_4 } remove_ideas = TFRKPHN_hcr_4 }
+					if = { limit = { has_idea = TFRKPHN_hcr_5 } remove_ideas = TFRKPHN_hcr_5 }
+					add_ideas = TFRKPHN_hcr_1
+				}
+			}
+		}
+	}
+}

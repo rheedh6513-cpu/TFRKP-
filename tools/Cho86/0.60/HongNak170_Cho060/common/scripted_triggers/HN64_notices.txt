@@ -1,0 +1,12 @@
+HN64_cho_notices_ready = {
+ HN64_cho_gaw_route = yes
+ NOT = { has_country_flag = HN64_cho_notices_seen }
+ has_completed_focus = HN64_P40
+ has_country_flag = HN64_speech_given
+ NOT = { has_global_flag = PRC_chinese_gaw_victory_global }
+ OR = {
+  has_war_with = PRC
+  has_war_with = PRK
+  AND = { has_country_flag = HN86_fought_gaw has_global_flag = PRC_japanese_gaw_victory_global }
+ }
+}

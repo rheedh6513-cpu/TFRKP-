@@ -1,0 +1,14 @@
+# [안내] 의원내각제 총리 후보. parl_build.py가 만든다. 김동연은 삼김 인물(KOR_TFRKPHN_kdy_char)을 그대로 쓴다.
+characters = {
+	KOR_TFRKPHN_kys_char = {
+		name = KOR_TFRKPHN_kys_char
+		portraits = { civilian = { large = GFX_portrait_TFRKPHN_kys } }
+		country_leader = {
+			desc = TFRKPHN_kys_desc
+			traits = { TFRKPHN_trait_leader_kys }
+			ideology = korean_neoconservatism
+			expire = "2065.1.1"
+			id = -1
+		}
+	}
+}

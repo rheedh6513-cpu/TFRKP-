@@ -1,0 +1,48 @@
+# Evaluated in KOR scope. Only the Cho 86 tree, never the other test or main trees.
+HN86_cho_in_office = {
+ tag = KOR
+ NOT = { has_country_flag = HN86_ended }
+ NOT = { has_country_flag = TFRKPHN_kjt_pres }
+ NOT = { has_country_flag = TFRKPHN_kmu_pres }
+ NOT = { has_country_flag = TFRKPHN_cho_suspended }
+ NOT = { has_country_flag = TFRKPHN_cho_backed_down }
+ NOT = { has_country_flag = TFRKPHN_cho_removed }
+ OR = {
+  has_country_leader = { character = KOR_cho_won_jin_char ruling_only = yes }
+  has_country_flag = TFRKPHN_successor_cho_won_jin
+  has_country_flag = TFRKPHN_e21_cho
+ }
+}
+HN64_cho_gaw_route = {
+ has_focus_tree = HN64_cho_tree
+ HN86_cho_in_office = yes
+}
+HN64_cho_gaw_pending = {
+ HN64_cho_gaw_route = yes
+ NOT = { has_global_flag = TFRKP_GAW_is_started_flag }
+ NOT = { has_global_flag = pan_asian_war_ongoing }
+ NOT = { has_global_flag = PRC_japanese_gaw_victory_global }
+ NOT = { has_global_flag = PRC_chinese_gaw_victory_global }
+}
+HN64_cho_gaw_wait = {
+ date < 2029.6.1
+ HN64_cho_gaw_route = yes
+ NOT = { has_global_flag = PRC_japanese_gaw_victory_global }
+ NOT = { has_global_flag = PRC_chinese_gaw_victory_global }
+}
+
+HN86_gaw_engaged = {
+ HN64_cho_gaw_route = yes
+ has_war_with = PRC
+ NOT = { has_war_with = JAP }
+ NOT = { has_global_flag = PRC_chinese_gaw_victory_global }
+ NOT = { has_global_flag = PRC_japanese_gaw_victory_global }
+ NOT = { AND = { has_global_flag = PRC_ongoing_taiwan_war NOT = { has_global_flag = PRC_taiwan_war_won } NOT = { has_global_flag = PRC_taiwan_war_lost } } }
+ OR = {
+  JAP = { has_war_with = PRC }
+  AND = {
+   is_in_faction_with = JAP
+   OR = { has_global_flag = TFRKP_GAW_is_started_flag has_global_flag = pan_asian_war_ongoing }
+  }
+ }
+}

@@ -1,0 +1,20 @@
+# [안내] 패전 뒤 민주당의 두 얼굴 (사용자 2026-12-08 "이재명은 당장 자기 업적을 띄우려다 역풍, 청래는 지금 욕먹어도 나중을 위해 뒤져가는 당을 이끄는 얼굴로").
+# 탄핵 가결(7023) 20일 뒤. 이재명은 이 사건 뒤에 게임에서 빠진다 (leader_guard).
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7545
+	title = tfrkphn.7545.t
+	desc = tfrkphn.7545.d
+	picture = GFX_TFRKPHN_jcr_bowed
+	is_triggered_only = yes
+	fire_only_once = yes
+	immediate = { hidden_effect = { set_country_flag = TFRKPHN_dpk_two_faces set_country_flag = TFRKPHN_dpk_jcr_lead } }
+	option = {
+		name = tfrkphn.7545.a
+		custom_effect_tooltip = TFRKPHN_7545_tt
+		if = { limit = { has_country_flag = TFRKPHN_e21_talks NOT = { has_country_flag = TFRKPHN_e21_unified } NOT = { has_country_flag = TFRKPHN_imp_election_done } }
+			custom_effect_tooltip = TFRKPHN_7545_uni_tt
+			hidden_effect = { add_to_variable = { TFRKPHN_e21_uni = 10 } }
+		}
+	}
+}

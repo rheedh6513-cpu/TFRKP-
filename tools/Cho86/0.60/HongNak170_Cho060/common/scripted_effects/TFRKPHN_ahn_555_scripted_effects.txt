@@ -1,0 +1,36 @@
+# [안내] 안철수 루트 초격차 5-5-5 칸. tools/ahn_sec.py 가 만든다.
+TFRKPHN_ahn_k1_buy = {
+	add_political_power = -100
+	set_variable = { TFRKPHN_ahn_k1f = 2 } add_to_variable = { TFRKPHN_ahn_n555 = 1 }
+	set_temp_variable = { ahn_lt = 31 } set_temp_variable = { ahn_ln = 0 } TFRKPHN_ahn_log_push = yes
+	TFRKPHN_ahn_sec_refresh = yes
+	if = { limit = { check_variable = { TFRKPHN_ahn_n555 > 4.5 } NOT = { has_country_flag = TFRKPHN_ahn_g5 } } country_event = { id = tfrkphn.7559 days = 1 } }
+}
+TFRKPHN_ahn_k2_buy = {
+	add_political_power = -100
+	set_variable = { TFRKPHN_ahn_k2f = 2 } add_to_variable = { TFRKPHN_ahn_n555 = 1 }
+	set_temp_variable = { ahn_lt = 32 } set_temp_variable = { ahn_ln = 0 } TFRKPHN_ahn_log_push = yes
+	TFRKPHN_ahn_sec_refresh = yes
+	if = { limit = { check_variable = { TFRKPHN_ahn_n555 > 4.5 } NOT = { has_country_flag = TFRKPHN_ahn_g5 } } country_event = { id = tfrkphn.7559 days = 1 } }
+}
+TFRKPHN_ahn_k3_buy = {
+	add_political_power = -100
+	set_variable = { TFRKPHN_ahn_k3f = 2 } add_to_variable = { TFRKPHN_ahn_n555 = 1 }
+	set_temp_variable = { ahn_lt = 33 } set_temp_variable = { ahn_ln = 0 } TFRKPHN_ahn_log_push = yes
+	TFRKPHN_ahn_sec_refresh = yes
+	if = { limit = { check_variable = { TFRKPHN_ahn_n555 > 4.5 } NOT = { has_country_flag = TFRKPHN_ahn_g5 } } country_event = { id = tfrkphn.7559 days = 1 } }
+}
+TFRKPHN_ahn_k4_buy = {
+	add_political_power = -100
+	set_variable = { TFRKPHN_ahn_k4f = 2 } add_to_variable = { TFRKPHN_ahn_n555 = 1 }
+	set_temp_variable = { ahn_lt = 34 } set_temp_variable = { ahn_ln = 0 } TFRKPHN_ahn_log_push = yes
+	TFRKPHN_ahn_sec_refresh = yes
+	if = { limit = { check_variable = { TFRKPHN_ahn_n555 > 4.5 } NOT = { has_country_flag = TFRKPHN_ahn_g5 } } country_event = { id = tfrkphn.7559 days = 1 } }
+}
+TFRKPHN_ahn_k5_buy = {
+	add_political_power = -100
+	set_variable = { TFRKPHN_ahn_k5f = 2 } add_to_variable = { TFRKPHN_ahn_n555 = 1 }
+	set_temp_variable = { ahn_lt = 35 } set_temp_variable = { ahn_ln = 0 } TFRKPHN_ahn_log_push = yes
+	TFRKPHN_ahn_sec_refresh = yes
+	if = { limit = { check_variable = { TFRKPHN_ahn_n555 > 4.5 } NOT = { has_country_flag = TFRKPHN_ahn_g5 } } country_event = { id = tfrkphn.7559 days = 1 } }
+}

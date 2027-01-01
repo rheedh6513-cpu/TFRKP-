@@ -1,0 +1,33 @@
+# [안내] TFRKPHN: 원본의 animation 정의는 그대로 두고, 엔티티만 한국 열차 모델로 바꾼다. KOR_ 로 시작하는 것은 한국 전용이다.
+animation = {
+	name = "wagon_1_idle"
+	file = "wagon_1_idle.anim"
+}
+
+animation = {
+	name = "wagon_1_moving"
+	file = "wagon_1_moving.anim"
+
+}
+
+entity = {
+	name = "flat_wagon_entity"
+	pdxmesh = "tfrkphn_train_cargo2_mesh"
+	scale = 0.5
+
+	default_state = "idle"
+	state = { name = "idle" }
+	state = { name = "move"
+	}
+}
+
+entity = {
+	name = "KOR_flat_wagon_entity"
+	pdxmesh = "tfrkphn_train_cargo2_mesh"
+	scale = 0.5
+
+	default_state = "idle"
+	state = { name = "idle" }
+	state = { name = "move"
+	}
+}

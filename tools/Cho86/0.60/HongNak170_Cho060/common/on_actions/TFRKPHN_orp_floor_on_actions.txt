@@ -1,0 +1,8 @@
+# [안내] 우공 루트: 7166 총선 뒤에는 다른 선거가 지나가도 우리공화당이 3분의 1(100석) 아래로 내려가지 않는다. 정권이 무너지면(헌정회복연대) 멈춘다. 손으로 썼다 (2026-12-03).
+on_actions = {
+	on_daily_KOR = {
+		effect = {
+			if = { limit = { has_country_flag = TFRKPHN_orp_floor_on NOT = { has_country_flag = TFRKPHN_hjr_formed } NOT = { has_country_flag = TFRKPHN_kjt_fallen } has_variable = KOR_NatAsm_ORP_seats check_variable = { KOR_NatAsm_ORP_seats < 99.5 } } TFRKPHN_orp_floor = yes }
+		}
+	}
+}
