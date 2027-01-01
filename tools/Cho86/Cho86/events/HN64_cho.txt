@@ -31,6 +31,7 @@ country_event = {
  }
  option = {
   name = chogovtest.2.b
+  hidden_effect = { set_country_flag = HN86_kept_2 }
   
  }
 }
@@ -47,6 +48,7 @@ country_event = {
  }
  option = {
   name = chogovtest.3.b
+  hidden_effect = { set_country_flag = HN86_kept_3 }
   
  }
 }
@@ -220,13 +222,25 @@ country_event = {
 country_event = {
  id = chogovtest.41
  title = chogovtest.41.t
- desc = chogovtest.41.d
+ desc = { trigger = { has_country_flag = HN86_air_seen } text = chogovtest.41.air }
+ desc = { trigger = { NOT = { has_country_flag = HN86_air_seen } } text = chogovtest.41.d }
  is_triggered_only = yes
  fire_only_once = yes
  trigger = { tag = KOR has_focus_tree = HN64_cho_tree }
  option = {
   name = chogovtest.41.a
+  hidden_effect = { country_event = { id = chogovtest.162 } }
  }
+}
+
+country_event = {
+ id = chogovtest.162
+ title = chogovtest.162.t
+ desc = chogovtest.162.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { tag = KOR has_focus_tree = HN64_cho_tree }
+ option = { name = chogovtest.162.a }
 }
 
 country_event = {
@@ -238,6 +252,10 @@ country_event = {
  trigger = { tag = KOR has_focus_tree = HN64_cho_tree }
  option = {
   name = chogovtest.42.a
+  hidden_effect = {
+   set_country_flag = HN86_after_42
+   country_event = { id = chogovtest.155 days = 2 }
+  }
  }
 }
 
@@ -310,6 +328,7 @@ country_event = {
  option = {
   name = chogovtest.46.a
   custom_effect_tooltip = HN86_cho_ending_credits_tt
+  HN86_ending_three = yes
   hidden_effect = {
    HN86_form_snd = yes
    set_country_flag = HN86_ended
@@ -358,6 +377,7 @@ country_event = {
  option = {
   name = chogovtest.47.a
   custom_effect_tooltip = HN86_cho_ending_credits_tt
+  HN86_ending_two = yes
   hidden_effect = {
    HN86_form_snd = yes
    set_country_flag = HN86_ended
@@ -427,8 +447,13 @@ country_event = {
 
 country_event = {
  id = chogovtest.133
- title = chogovtest.133.t
- desc = chogovtest.133.d
+ title = chogovtest.133.title
+ desc = { trigger = { AND = { has_idea = HN64_inner has_idea = HN64_labor } } text = chogovtest.133.d }
+ desc = { trigger = { AND = { has_idea = HN64_inner NOT = { has_idea = HN64_labor } } } text = chogovtest.133.inner }
+ desc = { trigger = { AND = { has_idea = HN64_labor NOT = { has_idea = HN64_inner } } } text = chogovtest.133.labor }
+ desc = { trigger = { AND = { AND = { AND = { NOT = { has_idea = HN64_inner } NOT = { has_idea = HN64_labor } } OR = { has_idea = HN64_direct has_country_flag = HN86_kept_2 has_country_flag = HN86_kept_3 AND = { has_completed_focus = HN64_G12 has_completed_focus = HN64_G16 } } } NOT = { has_country_flag = HN86_recalled } } } text = chogovtest.133.initial }
+ desc = { trigger = { AND = { AND = { AND = { NOT = { has_idea = HN64_inner } NOT = { has_idea = HN64_labor } } OR = { has_idea = HN64_direct has_country_flag = HN86_kept_2 has_country_flag = HN86_kept_3 AND = { has_completed_focus = HN64_G12 has_completed_focus = HN64_G16 } } } has_country_flag = HN86_recalled } } text = chogovtest.133.recall }
+ desc = { trigger = { AND = { AND = { NOT = { has_idea = HN64_inner } NOT = { has_idea = HN64_labor } } NOT = { OR = { has_idea = HN64_direct has_country_flag = HN86_kept_2 has_country_flag = HN86_kept_3 AND = { has_completed_focus = HN64_G12 has_completed_focus = HN64_G16 } } } } } text = chogovtest.133.early }
  is_triggered_only = yes
  fire_only_once = yes
  trigger = { tag = KOR has_focus_tree = HN64_cho_tree }
@@ -439,8 +464,13 @@ country_event = {
 
 country_event = {
  id = chogovtest.134
- title = chogovtest.134.t
- desc = chogovtest.134.d
+ title = chogovtest.134.title
+ desc = { trigger = { AND = { has_idea = HN64_inner has_idea = HN64_labor } } text = chogovtest.134.d }
+ desc = { trigger = { AND = { has_idea = HN64_inner NOT = { has_idea = HN64_labor } } } text = chogovtest.134.inner }
+ desc = { trigger = { AND = { has_idea = HN64_labor NOT = { has_idea = HN64_inner } } } text = chogovtest.134.labor }
+ desc = { trigger = { AND = { AND = { AND = { NOT = { has_idea = HN64_inner } NOT = { has_idea = HN64_labor } } OR = { has_idea = HN64_direct has_country_flag = HN86_kept_2 has_country_flag = HN86_kept_3 AND = { has_completed_focus = HN64_G12 has_completed_focus = HN64_G16 } } } NOT = { has_country_flag = HN86_recalled } } } text = chogovtest.134.initial }
+ desc = { trigger = { AND = { AND = { AND = { NOT = { has_idea = HN64_inner } NOT = { has_idea = HN64_labor } } OR = { has_idea = HN64_direct has_country_flag = HN86_kept_2 has_country_flag = HN86_kept_3 AND = { has_completed_focus = HN64_G12 has_completed_focus = HN64_G16 } } } has_country_flag = HN86_recalled } } text = chogovtest.134.recall }
+ desc = { trigger = { AND = { AND = { NOT = { has_idea = HN64_inner } NOT = { has_idea = HN64_labor } } NOT = { OR = { has_idea = HN64_direct has_country_flag = HN86_kept_2 has_country_flag = HN86_kept_3 AND = { has_completed_focus = HN64_G12 has_completed_focus = HN64_G16 } } } } } text = chogovtest.134.early }
  is_triggered_only = yes
  fire_only_once = yes
  trigger = { tag = KOR has_focus_tree = HN64_cho_tree }
@@ -452,7 +482,8 @@ country_event = {
 country_event = {
  id = chogovtest.35
  title = chogovtest.35.t
- desc = chogovtest.35.d
+ desc = { trigger = { AND = { AND = { NOT = { has_idea = HN64_inner } NOT = { has_idea = HN64_labor } } OR = { has_idea = HN64_direct has_country_flag = HN86_kept_2 has_country_flag = HN86_kept_3 AND = { has_completed_focus = HN64_G12 has_completed_focus = HN64_G16 } } } } text = chogovtest.35.desk }
+ desc = { trigger = { NOT = { AND = { AND = { NOT = { has_idea = HN64_inner } NOT = { has_idea = HN64_labor } } OR = { has_idea = HN64_direct has_country_flag = HN86_kept_2 has_country_flag = HN86_kept_3 AND = { has_completed_focus = HN64_G12 has_completed_focus = HN64_G16 } } } } } text = chogovtest.35.d }
  is_triggered_only = yes
  fire_only_once = yes
  trigger = { tag = KOR has_focus_tree = HN64_cho_tree }
@@ -464,7 +495,8 @@ country_event = {
 country_event = {
  id = chogovtest.36
  title = chogovtest.36.t
- desc = chogovtest.36.d
+ desc = { trigger = { AND = { AND = { NOT = { has_idea = HN64_inner } NOT = { has_idea = HN64_labor } } OR = { has_idea = HN64_direct has_country_flag = HN86_kept_2 has_country_flag = HN86_kept_3 AND = { has_completed_focus = HN64_G12 has_completed_focus = HN64_G16 } } } } text = chogovtest.36.desk }
+ desc = { trigger = { NOT = { AND = { AND = { NOT = { has_idea = HN64_inner } NOT = { has_idea = HN64_labor } } OR = { has_idea = HN64_direct has_country_flag = HN86_kept_2 has_country_flag = HN86_kept_3 AND = { has_completed_focus = HN64_G12 has_completed_focus = HN64_G16 } } } } } text = chogovtest.36.d }
  is_triggered_only = yes
  fire_only_once = yes
  trigger = { tag = KOR has_focus_tree = HN64_cho_tree }
@@ -476,7 +508,8 @@ country_event = {
 country_event = {
  id = chogovtest.37
  title = chogovtest.37.t
- desc = chogovtest.37.d
+ desc = { trigger = { AND = { AND = { NOT = { has_idea = HN64_inner } NOT = { has_idea = HN64_labor } } OR = { has_idea = HN64_direct has_country_flag = HN86_kept_2 has_country_flag = HN86_kept_3 AND = { has_completed_focus = HN64_G12 has_completed_focus = HN64_G16 } } } } text = chogovtest.37.desk }
+ desc = { trigger = { NOT = { AND = { AND = { NOT = { has_idea = HN64_inner } NOT = { has_idea = HN64_labor } } OR = { has_idea = HN64_direct has_country_flag = HN86_kept_2 has_country_flag = HN86_kept_3 AND = { has_completed_focus = HN64_G12 has_completed_focus = HN64_G16 } } } } } text = chogovtest.37.d }
  is_triggered_only = yes
  fire_only_once = yes
  trigger = { tag = KOR has_focus_tree = HN64_cho_tree }
@@ -503,7 +536,8 @@ country_event = {
 country_event = {
  id = chogovtest.39
  title = chogovtest.39.t
- desc = chogovtest.39.d
+ desc = { trigger = { AND = { AND = { NOT = { has_idea = HN64_inner } NOT = { has_idea = HN64_labor } } OR = { has_idea = HN64_direct has_country_flag = HN86_kept_2 has_country_flag = HN86_kept_3 AND = { has_completed_focus = HN64_G12 has_completed_focus = HN64_G16 } } } } text = chogovtest.39.desk }
+ desc = { trigger = { NOT = { AND = { AND = { NOT = { has_idea = HN64_inner } NOT = { has_idea = HN64_labor } } OR = { has_idea = HN64_direct has_country_flag = HN86_kept_2 has_country_flag = HN86_kept_3 AND = { has_completed_focus = HN64_G12 has_completed_focus = HN64_G16 } } } } } text = chogovtest.39.d }
  is_triggered_only = yes
  fire_only_once = yes
  trigger = {
@@ -589,7 +623,8 @@ country_event = {
 country_event = {
  id = chogovtest.144
  title = chogovtest.144.t
- desc = chogovtest.144.d
+ desc = { trigger = { AND = { AND = { NOT = { has_idea = HN64_inner } NOT = { has_idea = HN64_labor } } OR = { has_idea = HN64_direct has_country_flag = HN86_kept_2 has_country_flag = HN86_kept_3 AND = { has_completed_focus = HN64_G12 has_completed_focus = HN64_G16 } } } } text = chogovtest.144.desk }
+ desc = { trigger = { NOT = { AND = { AND = { NOT = { has_idea = HN64_inner } NOT = { has_idea = HN64_labor } } OR = { has_idea = HN64_direct has_country_flag = HN86_kept_2 has_country_flag = HN86_kept_3 AND = { has_completed_focus = HN64_G12 has_completed_focus = HN64_G16 } } } } } text = chogovtest.144.d }
  is_triggered_only = yes
  fire_only_once = yes
  trigger = {
@@ -618,14 +653,18 @@ country_event = {
  immediate = { set_country_flag = HN64_cho_cabinet_seen }
  option = {
   name = chogovtest.145.a
-  hidden_effect = { country_event = { id = chogovtest.146 days = 6 } }
+  hidden_effect = {
+   set_country_flag = { flag = HN86_air_window days = 6 }
+   country_event = { id = chogovtest.146 days = 6 }
+  }
  }
 }
 
 country_event = {
  id = chogovtest.146
  title = chogovtest.146.t
- desc = chogovtest.146.d
+ desc = { trigger = { has_country_flag = HN86_air_seen } text = chogovtest.146.air }
+ desc = { trigger = { NOT = { has_country_flag = HN86_air_seen } } text = chogovtest.146.d }
  is_triggered_only = yes
  fire_only_once = yes
  trigger = {
@@ -642,7 +681,10 @@ country_event = {
 country_event = {
  id = chogovtest.147
  title = chogovtest.147.t
- desc = chogovtest.147.d
+ desc = { trigger = { has_country_flag = HN86_air_seen has_country_flag = HN86_seen_155 } text = chogovtest.147.air_corrected }
+ desc = { trigger = { has_country_flag = HN86_air_seen NOT = { has_country_flag = HN86_seen_155 } } text = chogovtest.147.air }
+ desc = { trigger = { NOT = { has_country_flag = HN86_air_seen } has_country_flag = HN86_seen_155 } text = chogovtest.147.corrected }
+ desc = { trigger = { NOT = { has_country_flag = HN86_air_seen } NOT = { has_country_flag = HN86_seen_155 } } text = chogovtest.147.d }
  is_triggered_only = yes
  fire_only_once = yes
  trigger = { tag = KOR has_focus_tree = HN64_cho_tree }
@@ -966,16 +1008,6 @@ country_event = {
  trigger = { HN64_cho_gaw_route = yes }
  option = {
   name = chogovtest.213.a
-  hidden_effect = {
-   if = {
-    limit = { NOT = { has_country_flag = TFRKPHN_cho_shell_fired } }
-    if = {
-     limit = { has_country_flag = TFRKPHN_cho_dissolve_fired }
-     country_event = { id = chogovtest.241 days = 1 }
-    }
-    else = { country_event = { id = chogovtest.240 days = 1 } }
-   }
-  }
  }
 }
 
@@ -1068,6 +1100,10 @@ country_event = {
  trigger = { HN64_cho_gaw_route = yes }
  option = {
   name = chogovtest.220.a
+  hidden_effect = {
+   set_country_flag = HN86_after_220
+   country_event = { id = chogovtest.243 days = 12 }
+  }
  }
 }
 
@@ -1112,41 +1148,19 @@ country_event = {
 
 country_event = {
  id = chogovtest.238
- title = chogovtest.238.t
- desc = chogovtest.238.d
+ title = chogovtest.238.title
+ desc = { trigger = { AND = { has_idea = HN64_inner has_idea = HN64_labor } } text = chogovtest.238.d }
+ desc = { trigger = { AND = { has_idea = HN64_inner NOT = { has_idea = HN64_labor } } } text = chogovtest.238.inner }
+ desc = { trigger = { AND = { has_idea = HN64_labor NOT = { has_idea = HN64_inner } } } text = chogovtest.238.labor }
+ desc = { trigger = { AND = { AND = { AND = { NOT = { has_idea = HN64_inner } NOT = { has_idea = HN64_labor } } OR = { has_idea = HN64_direct has_country_flag = HN86_kept_2 has_country_flag = HN86_kept_3 AND = { has_completed_focus = HN64_G12 has_completed_focus = HN64_G16 } } } NOT = { has_country_flag = HN86_recalled } } } text = chogovtest.238.initial }
+ desc = { trigger = { AND = { AND = { AND = { NOT = { has_idea = HN64_inner } NOT = { has_idea = HN64_labor } } OR = { has_idea = HN64_direct has_country_flag = HN86_kept_2 has_country_flag = HN86_kept_3 AND = { has_completed_focus = HN64_G12 has_completed_focus = HN64_G16 } } } has_country_flag = HN86_recalled } } text = chogovtest.238.recall }
+ desc = { trigger = { AND = { AND = { NOT = { has_idea = HN64_inner } NOT = { has_idea = HN64_labor } } NOT = { OR = { has_idea = HN64_direct has_country_flag = HN86_kept_2 has_country_flag = HN86_kept_3 AND = { has_completed_focus = HN64_G12 has_completed_focus = HN64_G16 } } } } } text = chogovtest.238.early }
  picture = GFX_TFRKPHN_empty_desk
  is_triggered_only = yes
  fire_only_once = yes
  trigger = { HN64_cho_gaw_route = yes }
  option = {
   name = chogovtest.238.a
- }
-}
-
-country_event = {
- id = chogovtest.240
- title = chogovtest.240.t
- desc = chogovtest.240.d
- picture = GFX_TFRKPHN_ph_7040
- is_triggered_only = yes
- fire_only_once = yes
- trigger = { HN64_cho_gaw_route = yes }
- option = {
-  name = chogovtest.240.a
-  hidden_effect = { country_event = { id = chogovtest.254 hours = 1 } }
- }
-}
-
-country_event = {
- id = chogovtest.241
- title = chogovtest.241.t
- desc = chogovtest.241.d
- picture = GFX_TFRKPHN_e21_shell
- is_triggered_only = yes
- fire_only_once = yes
- trigger = { HN64_cho_gaw_route = yes }
- option = {
-  name = chogovtest.241.a
  }
 }
 
@@ -1164,15 +1178,150 @@ country_event = {
 }
 
 country_event = {
- id = chogovtest.254
- title = chogovtest.254.t
- desc = chogovtest.254.d
- picture = GFX_TFRKPHN_ph_7054
+ id = chogovtest.243
+ title = chogovtest.243.t
+ desc = chogovtest.243.d
+ picture = GFX_TFRKPHN_empty_desk
  is_triggered_only = yes
  fire_only_once = yes
- trigger = { HN64_cho_gaw_route = yes }
- option = {
-  name = chogovtest.254.a
-  hidden_effect = { country_event = { id = chogovtest.241 days = 11 } }
+ trigger = {
+  HN64_cho_gaw_route = yes
+  has_country_flag = HN86_after_220
  }
+ immediate = { set_country_flag = HN86_seen_243 }
+ option = {
+  name = chogovtest.243.a
+ }
+}
+
+country_event = {
+ id = chogovtest.155
+ title = chogovtest.155.t
+ desc = chogovtest.155.d
+ picture = GFX_TFRKPHN_empty_desk
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = {
+  HN64_cho_gaw_route = yes
+  has_country_flag = HN86_after_42
+  NOT = { has_completed_focus = HN64_E03 }
+  has_country_flag = HN86_snd_merged
+ }
+ immediate = { set_country_flag = HN86_seen_155 }
+ option = {
+  name = chogovtest.155.a
+ }
+}
+
+country_event = {
+ id = chogovtest.156
+ title = chogovtest.156.t
+ desc = chogovtest.156.d
+ picture = GFX_TFRKPHN_empty_desk
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = {
+     NOT = { has_country_flag = HN86_source_seen }
+     has_completed_focus = HN64_P36
+     has_completed_focus = HN64_P37
+     has_completed_focus = HN64_P38
+     NOT = { has_completed_focus = HN64_P39 }
+     HN64_cho_gaw_pending = yes
+     NOT = { has_war_with = PRK }
+     NOT = { has_war_with = PRC }
+ }
+ immediate = { set_country_flag = HN86_source_seen }
+ option = { name = chogovtest.156.a }
+}
+
+country_event = {
+ id = chogovtest.157
+ title = chogovtest.157.t
+ desc = chogovtest.157.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN86_air_ready = yes }
+ immediate = {
+  set_country_flag = HN86_air_seen
+  clr_country_flag = HN86_air_window
+ }
+ option = {
+  name = chogovtest.157.a
+  hidden_effect = { country_event = { id = chogovtest.158 } }
+ }
+}
+
+country_event = {
+ id = chogovtest.158
+ title = chogovtest.158.t
+ desc = chogovtest.158.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = {
+  has_country_flag = HN86_air_seen
+  HN64_cho_gaw_route = yes
+  has_war_with = PRC
+  NOT = { has_country_flag = HN64_cho_thistime_seen }
+  NOT = { has_global_flag = PRC_japanese_gaw_victory_global }
+  NOT = { has_global_flag = PRC_chinese_gaw_victory_global }
+ }
+ option = {
+  name = chogovtest.158.a
+  hidden_effect = { country_event = { id = chogovtest.159 } }
+ }
+}
+
+country_event = {
+ id = chogovtest.159
+ title = chogovtest.159.t
+ desc = chogovtest.159.d
+ picture = GFX_HN86_seoul_spring
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = {
+  has_country_flag = HN86_air_seen
+  HN64_cho_gaw_route = yes
+ }
+ option = {
+  name = chogovtest.159.a
+  hidden_effect = { country_event = { id = chogovtest.160 } }
+ }
+}
+
+country_event = {
+ id = chogovtest.160
+ title = chogovtest.160.t
+ desc = chogovtest.160.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = {
+  HN64_cho_gaw_route = yes
+  has_country_flag = HN86_air_seen
+ }
+ option = {
+  name = chogovtest.160.a
+  hidden_effect = {
+   set_country_flag = HN86_ordinary_saturday_seen
+   country_event = { id = chogovtest.161 days = 35 }
+  }
+ }
+}
+
+country_event = {
+ id = chogovtest.161
+ title = chogovtest.161.t
+ desc = chogovtest.161.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = {
+  HN64_cho_gaw_route = yes
+  has_country_flag = HN86_ordinary_saturday_seen
+  has_country_flag = HN64_cho_preswar_seen
+  has_war_with = PRC
+  NOT = { has_war_with = JAP }
+  NOT = { has_global_flag = PRC_japanese_gaw_victory_global }
+  NOT = { has_global_flag = PRC_chinese_gaw_victory_global }
+  NOT = { has_completed_focus = HN64_E01 }
+ }
+ option = { name = chogovtest.161.a }
 }
