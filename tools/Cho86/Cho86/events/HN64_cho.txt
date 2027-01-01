@@ -5,10 +5,12 @@ country_event = {
  title = chogovtest.1.t
  desc = chogovtest.1.d
  is_triggered_only = yes
- trigger = { tag = KOR }
+ trigger = { HN86_cho_in_office = yes NOT = { has_focus_tree = HN64_cho_tree } }
  fire_only_once = yes
  option = {
   name = chogovtest.1.a
+  trigger = { HN86_cho_in_office = yes NOT = { has_focus_tree = HN64_cho_tree } }
+  set_country_flag = HN86_tracking
   load_focus_tree = { tree = HN64_cho_tree keep_completed = no } mark_focus_tree_layout_dirty = yes
  }
  option = {
@@ -307,7 +309,9 @@ country_event = {
  trigger = { tag = KOR has_focus_tree = HN64_cho_tree }
  option = {
   name = chogovtest.46.a
+  custom_effect_tooltip = HN86_cho_ending_credits_tt
   hidden_effect = {
+   HN86_form_snd = yes
    set_country_flag = HN86_ended
    set_country_flag = TFRKPHN_cho_removed
    if = {
@@ -324,14 +328,12 @@ country_event = {
    }
    else_if = {
     limit = { has_country_flag = HN86_win_kbg }
-    set_party_name = { ideology = social_liberal long_name = TFRKPHN_snd_party_long name = TFRKPHN_snd_party }
     if = { limit = { NOT = { has_character = KOR_TFRKPHN_kbg_char } } recruit_character = KOR_TFRKPHN_kbg_char }
     set_politics = { ruling_party = social_liberal elections_allowed = yes }
     KOR_TFRKPHN_kbg_char = { promote_character = yes }
    }
    else_if = {
     limit = { has_country_flag = HN86_win_kdy }
-    set_party_name = { ideology = social_liberal long_name = TFRKPHN_snd_party_long name = TFRKPHN_snd_party }
     if = { limit = { NOT = { has_character = KOR_TFRKPHN_kdy_char } } recruit_character = KOR_TFRKPHN_kdy_char }
     set_politics = { ruling_party = social_liberal elections_allowed = yes }
     KOR_TFRKPHN_kdy_char = { promote_character = yes }
@@ -342,7 +344,6 @@ country_event = {
     set_politics = { ruling_party = conservative elections_allowed = yes }
     KOR_TFRKPHN_kms_char = { promote_character = yes }
    }
-   country_event = { id = chogovtest.48 hours = 1 }
   }
  }
 }
@@ -356,7 +357,9 @@ country_event = {
  trigger = { tag = KOR has_focus_tree = HN64_cho_tree }
  option = {
   name = chogovtest.47.a
+  custom_effect_tooltip = HN86_cho_ending_credits_tt
   hidden_effect = {
+   HN86_form_snd = yes
    set_country_flag = HN86_ended
    set_country_flag = TFRKPHN_cho_removed
    if = {
@@ -373,14 +376,12 @@ country_event = {
    }
    else_if = {
     limit = { has_country_flag = HN86_win_kbg }
-    set_party_name = { ideology = social_liberal long_name = TFRKPHN_snd_party_long name = TFRKPHN_snd_party }
     if = { limit = { NOT = { has_character = KOR_TFRKPHN_kbg_char } } recruit_character = KOR_TFRKPHN_kbg_char }
     set_politics = { ruling_party = social_liberal elections_allowed = yes }
     KOR_TFRKPHN_kbg_char = { promote_character = yes }
    }
    else_if = {
     limit = { has_country_flag = HN86_win_kdy }
-    set_party_name = { ideology = social_liberal long_name = TFRKPHN_snd_party_long name = TFRKPHN_snd_party }
     if = { limit = { NOT = { has_character = KOR_TFRKPHN_kdy_char } } recruit_character = KOR_TFRKPHN_kdy_char }
     set_politics = { ruling_party = social_liberal elections_allowed = yes }
     KOR_TFRKPHN_kdy_char = { promote_character = yes }
@@ -391,11 +392,11 @@ country_event = {
     set_politics = { ruling_party = conservative elections_allowed = yes }
     KOR_TFRKPHN_kms_char = { promote_character = yes }
    }
-   country_event = { id = chogovtest.48 hours = 1 }
   }
  }
 }
 
+# Compatibility for credits already queued by earlier saves.
 country_event = {
  id = chogovtest.48
  title = chogovtest.48.t
@@ -487,13 +488,15 @@ country_event = {
 country_event = {
  id = chogovtest.140
  title = chogovtest.140.t
- desc = chogovtest.140.d
+ desc = { trigger = { NOT = { has_war_with = PRC } } text = chogovtest.140.d }
+ desc = { trigger = { has_war_with = PRC } text = chogovtest.140.intervention }
  is_triggered_only = yes
  fire_only_once = yes
  trigger = { HN64_speech_ready = yes }
  immediate = { set_country_flag = HN64_speech_given }
  option = {
   name = chogovtest.140.a
+  hidden_effect = { country_event = { id = chogovtest.143 hours = 1 } }
  }
 }
 
@@ -592,9 +595,7 @@ country_event = {
  trigger = {
   HN64_cho_gaw_route = yes
   has_country_flag = HN64_cho_notices_seen
-  NOT = { has_global_flag = PRC_japanese_gaw_victory_global }
   NOT = { has_global_flag = PRC_chinese_gaw_victory_global }
-  OR = { has_war_with = PRC has_war_with = PRK }
  }
  immediate = { set_country_flag = HN64_cho_preswar_seen }
  option = {
@@ -612,9 +613,7 @@ country_event = {
  trigger = {
   HN64_cho_gaw_route = yes
   has_country_flag = HN64_cho_preswar_seen
-  NOT = { has_global_flag = PRC_japanese_gaw_victory_global }
   NOT = { has_global_flag = PRC_chinese_gaw_victory_global }
-  OR = { has_war_with = PRC has_war_with = PRK }
  }
  immediate = { set_country_flag = HN64_cho_cabinet_seen }
  option = {
@@ -632,9 +631,7 @@ country_event = {
  trigger = {
   HN64_cho_gaw_route = yes
   has_country_flag = HN64_cho_cabinet_seen
-  NOT = { has_global_flag = PRC_japanese_gaw_victory_global }
   NOT = { has_global_flag = PRC_chinese_gaw_victory_global }
-  OR = { has_war_with = PRC has_war_with = PRK }
  }
  immediate = { set_country_flag = HN64_cho_thistime_seen }
  option = {
@@ -658,5 +655,524 @@ country_event = {
   name = chogovtest.147.kmu
   trigger = { has_country_flag = HN86_nom_kmu }
   hidden_effect = { country_event = { id = chogovtest.43 } }
+ }
+}
+
+country_event = {
+ id = chogovtest.148
+ title = chogovtest.148.t
+ desc = chogovtest.148.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = {
+  HN64_cho_gaw_route = yes
+  NOT = { has_completed_focus = HN64_P40 }
+  NOT = { has_country_flag = HN86_snd_merged }
+  NOT = { has_country_flag = HN86_ended }
+ }
+ option = {
+  name = chogovtest.148.a
+  hidden_effect = {
+   set_country_flag = HN86_read_148
+   country_event = { id = chogovtest.149 days = 7 }
+  }
+ }
+}
+
+country_event = {
+ id = chogovtest.149
+ title = chogovtest.149.t
+ desc = chogovtest.149.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = {
+  HN64_cho_gaw_route = yes has_country_flag = HN86_read_148
+  NOT = { has_completed_focus = HN64_P40 }
+  NOT = { has_country_flag = HN86_snd_merged }
+  NOT = { has_country_flag = HN86_ended }
+ }
+ option = {
+  name = chogovtest.149.a
+  hidden_effect = {
+   set_country_flag = HN86_read_149
+   country_event = { id = chogovtest.150 days = 12 }
+  }
+ }
+}
+
+country_event = {
+ id = chogovtest.150
+ title = chogovtest.150.t
+ desc = chogovtest.150.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = {
+  HN64_cho_gaw_route = yes has_country_flag = HN86_read_149
+  NOT = { has_completed_focus = HN64_P40 }
+  NOT = { has_country_flag = HN86_snd_merged }
+  NOT = { has_country_flag = HN86_ended }
+ }
+ option = {
+  name = chogovtest.150.a
+  custom_effect_tooltip = HN86_merge_tt
+  hidden_effect = {
+   HN86_form_snd = yes
+  }
+ }
+}
+
+country_event = {
+ id = chogovtest.151
+ title = chogovtest.151.t
+ desc = chogovtest.151.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = {
+  HN86_square_active = yes
+  has_country_flag = HN86_square_started
+  NOT = { has_country_flag = HN86_square_read_151 }
+ }
+ option = {
+  name = chogovtest.151.a
+  hidden_effect = {
+   set_country_flag = HN86_square_read_151
+   country_event = { id = chogovtest.152 days = 2 }
+  }
+ }
+}
+
+country_event = {
+ id = chogovtest.152
+ title = chogovtest.152.t
+ desc = chogovtest.152.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = {
+  HN86_square_active = yes
+  has_country_flag = HN86_square_read_151
+  NOT = { has_country_flag = HN86_square_read_152 }
+ }
+ option = {
+  name = chogovtest.152.a
+  hidden_effect = {
+   set_country_flag = HN86_square_read_152
+   country_event = { id = chogovtest.153 days = 3 }
+  }
+ }
+}
+
+country_event = {
+ id = chogovtest.153
+ title = chogovtest.153.t
+ desc = chogovtest.153.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = {
+  HN86_square_active = yes
+  has_country_flag = HN86_square_read_152
+  NOT = { has_country_flag = HN86_square_read_153 }
+ }
+ option = {
+  name = chogovtest.153.a
+  hidden_effect = {
+   set_country_flag = HN86_square_read_153
+   country_event = { id = chogovtest.154 days = 4 }
+  }
+ }
+}
+
+country_event = {
+ id = chogovtest.154
+ title = chogovtest.154.t
+ desc = chogovtest.154.d
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = {
+  HN86_square_active = yes
+  has_country_flag = HN86_square_read_153
+  NOT = { has_country_flag = HN86_square_read_154 }
+ }
+ option = {
+  name = chogovtest.154.a
+  hidden_effect = {
+   set_country_flag = HN86_square_read_154
+  }
+ }
+}
+
+country_event = {
+ id = chogovtest.201
+ title = chogovtest.201.t
+ desc = chogovtest.201.d
+ picture = GFX_TFRKPHN_ph_7069
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.201.a
+ }
+}
+
+country_event = {
+ id = chogovtest.202
+ title = chogovtest.202.t
+ desc = chogovtest.202.d
+ picture = GFX_TFRKPHN_taegukgi
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.202.a
+ }
+}
+
+country_event = {
+ id = chogovtest.203
+ title = chogovtest.203.t
+ desc = chogovtest.203.d
+ picture = GFX_TFRKPHN_taegukgi
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.203.a
+ }
+}
+
+country_event = {
+ id = chogovtest.204
+ title = chogovtest.204.t
+ desc = chogovtest.204.d
+ picture = GFX_TFRKPHN_mnd
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.204.a
+ }
+}
+
+country_event = {
+ id = chogovtest.205
+ title = chogovtest.205.t
+ desc = chogovtest.205.d
+ picture = GFX_TFRKPHN_empty_desk
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.205.a
+ }
+}
+
+country_event = {
+ id = chogovtest.206
+ title = chogovtest.206.t
+ desc = chogovtest.206.d
+ picture = GFX_TFRKPHN_gwanghwamun_rally
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.206.a
+ }
+}
+
+country_event = {
+ id = chogovtest.207
+ title = chogovtest.207.t
+ desc = chogovtest.207.d
+ picture = GFX_TFRKPHN_mnd
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.207.a
+ }
+}
+
+country_event = {
+ id = chogovtest.208
+ title = chogovtest.208.t
+ desc = chogovtest.208.d
+ picture = GFX_TFRKPHN_gwanghwamun_rally
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.208.a
+ }
+}
+
+country_event = {
+ id = chogovtest.209
+ title = chogovtest.209.t
+ desc = chogovtest.209.d
+ picture = GFX_TFRKPHN_ph_7075
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.209.a
+ }
+}
+
+country_event = {
+ id = chogovtest.210
+ title = chogovtest.210.t
+ desc = chogovtest.210.d
+ picture = GFX_TFRKPHN_salute_soldier
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.210.a
+ }
+}
+
+country_event = {
+ id = chogovtest.211
+ title = chogovtest.211.t
+ desc = chogovtest.211.d
+ picture = GFX_TFRKPHN_assembly_vote
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.211.a
+ }
+}
+
+country_event = {
+ id = chogovtest.212
+ title = chogovtest.212.t
+ desc = chogovtest.212.d
+ picture = GFX_TFRKPHN_national_cemetery
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.212.a
+ }
+}
+
+country_event = {
+ id = chogovtest.213
+ title = chogovtest.213.t
+ desc = chogovtest.213.d
+ picture = GFX_TFRKPHN_scene_7076
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.213.a
+  hidden_effect = {
+   if = {
+    limit = { NOT = { has_country_flag = TFRKPHN_cho_shell_fired } }
+    if = {
+     limit = { has_country_flag = TFRKPHN_cho_dissolve_fired }
+     country_event = { id = chogovtest.241 days = 1 }
+    }
+    else = { country_event = { id = chogovtest.240 days = 1 } }
+   }
+  }
+ }
+}
+
+country_event = {
+ id = chogovtest.214
+ title = chogovtest.214.t
+ desc = chogovtest.214.d
+ picture = GFX_TFRKPHN_empty_desk
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.214.a
+  hidden_effect = { country_event = { id = chogovtest.242 days = 1 } }
+ }
+}
+
+country_event = {
+ id = chogovtest.215
+ title = chogovtest.215.t
+ desc = chogovtest.215.d
+ picture = GFX_TFRKPHN_assembly_vote
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.215.a
+ }
+}
+
+country_event = {
+ id = chogovtest.216
+ title = chogovtest.216.t
+ desc = chogovtest.216.d
+ picture = GFX_TFRKPHN_assembly_vote
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.216.a
+ }
+}
+
+country_event = {
+ id = chogovtest.217
+ title = chogovtest.217.t
+ desc = chogovtest.217.d
+ picture = GFX_TFRKPHN_salute_soldier
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.217.a
+ }
+}
+
+country_event = {
+ id = chogovtest.218
+ title = chogovtest.218.t
+ desc = chogovtest.218.d
+ picture = GFX_TFRKPHN_empty_desk
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.218.a
+ }
+}
+
+country_event = {
+ id = chogovtest.219
+ title = chogovtest.219.t
+ desc = chogovtest.219.d
+ picture = GFX_TFRKPHN_salute_soldier
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.219.a
+ }
+}
+
+country_event = {
+ id = chogovtest.220
+ title = chogovtest.220.t
+ desc = chogovtest.220.d
+ picture = GFX_TFRKPHN_scene_7993
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.220.a
+ }
+}
+
+country_event = {
+ id = chogovtest.221
+ title = chogovtest.221.t
+ desc = chogovtest.221.d
+ picture = GFX_TFRKPHN_taegukgi
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.221.a
+ }
+}
+
+country_event = {
+ id = chogovtest.224
+ title = chogovtest.224.t
+ desc = chogovtest.224.d
+ picture = GFX_TFRKPHN_assembly_vote
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.224.a
+ }
+}
+
+country_event = {
+ id = chogovtest.225
+ title = chogovtest.225.t
+ desc = chogovtest.225.d
+ picture = GFX_TFRKPHN_gwanghwamun_rally
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.225.a
+ }
+}
+
+country_event = {
+ id = chogovtest.238
+ title = chogovtest.238.t
+ desc = chogovtest.238.d
+ picture = GFX_TFRKPHN_empty_desk
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.238.a
+ }
+}
+
+country_event = {
+ id = chogovtest.240
+ title = chogovtest.240.t
+ desc = chogovtest.240.d
+ picture = GFX_TFRKPHN_ph_7040
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.240.a
+  hidden_effect = { country_event = { id = chogovtest.254 hours = 1 } }
+ }
+}
+
+country_event = {
+ id = chogovtest.241
+ title = chogovtest.241.t
+ desc = chogovtest.241.d
+ picture = GFX_TFRKPHN_e21_shell
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.241.a
+ }
+}
+
+country_event = {
+ id = chogovtest.242
+ title = chogovtest.242.t
+ desc = chogovtest.242.d
+ picture = GFX_TFRKPHN_empty_desk
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.242.a
+ }
+}
+
+country_event = {
+ id = chogovtest.254
+ title = chogovtest.254.t
+ desc = chogovtest.254.d
+ picture = GFX_TFRKPHN_ph_7054
+ is_triggered_only = yes
+ fire_only_once = yes
+ trigger = { HN64_cho_gaw_route = yes }
+ option = {
+  name = chogovtest.254.a
+  hidden_effect = { country_event = { id = chogovtest.241 days = 11 } }
  }
 }

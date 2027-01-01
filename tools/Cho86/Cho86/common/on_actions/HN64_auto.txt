@@ -5,6 +5,8 @@ on_actions = {
     limit = {
      tag = KOR
      has_focus_tree = HN64_cho_tree
+     NOT = { has_country_flag = HN86_ended }
+     NOT = { has_country_flag = TFRKPHN_cho_removed }
      has_completed_focus = HN64_P30
      has_completed_focus = HN64_G14
      has_completed_focus = HN64_G18

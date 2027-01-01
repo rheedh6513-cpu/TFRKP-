@@ -1,20 +1,32 @@
-# Korea, after the last Saturday meeting and before Pyongyang changes hands.
 HN64_speech_ready = {
- HN64_cho_gaw_pending = yes
- NOT = { has_country_flag = HN64_speech_given }
+ HN64_cho_gaw_route = yes
  has_completed_focus = HN64_P40
- has_defensive_war_with = PRK
- country_exists = PRC
- country_exists = JAP
- NOT = { has_war_with = PRC }
- NOT = { has_war_with = JAP }
- NOT = { has_global_flag = TFRKP_GAW_PYONGYANG_TIMER_FLAG }
- PRC = { NOT = { has_war_with = JAP } }
- 1043 = {
-  is_controlled_by = PRK
-  any_neighbor_state = {
-   is_owned_by = PRK
-   is_controlled_by = KOR
+ NOT = { has_country_flag = HN64_speech_given }
+ NOT = { has_global_flag = PRC_japanese_gaw_victory_global }
+ NOT = { has_global_flag = PRC_chinese_gaw_victory_global }
+ OR = {
+  HN86_gaw_engaged = yes
+  AND = {
+   has_war_with = PRC
+   NOT = { has_war_with = JAP }
+   NOT = { AND = { has_global_flag = PRC_ongoing_taiwan_war NOT = { has_global_flag = PRC_taiwan_war_won } NOT = { has_global_flag = PRC_taiwan_war_lost } } }
+  }
+  AND = {
+   HN64_cho_gaw_pending = yes
+   has_defensive_war_with = PRK
+   country_exists = PRC
+   country_exists = JAP
+   NOT = { has_war_with = PRC }
+   NOT = { has_war_with = JAP }
+   NOT = { has_global_flag = TFRKP_GAW_PYONGYANG_TIMER_FLAG }
+   PRC = { NOT = { has_war_with = JAP } }
+   1043 = {
+    is_controlled_by = PRK
+    any_neighbor_state = {
+     is_owned_by = PRK
+     is_controlled_by = KOR
+    }
+   }
   }
  }
 }

@@ -1,6 +1,35 @@
 on_actions = {
+ on_war_relation_added = {
+  effect = {
+   if = {
+    limit = {
+     OR = { tag = KOR FROM = { tag = KOR } tag = JAP FROM = { tag = JAP } }
+     KOR = { HN86_gaw_engaged = yes }
+    }
+    KOR = { set_country_flag = HN86_fought_gaw }
+   }
+  }
+ }
  on_daily_KOR = {
   effect = {
+   if = {
+    limit = { HN64_cho_gaw_route = yes NOT = { has_country_flag = HN86_tracking } }
+    # Pre-0.45 postwar saves only. Never infer participation from the global result alone.
+    if = {
+     limit = {
+      has_global_flag = PRC_japanese_gaw_victory_global
+      has_country_flag = TFRKPHN_gaw_in
+      has_country_flag = KOR_great_asia_war
+      is_in_faction_with = JAP
+     }
+     set_country_flag = HN86_fought_gaw
+    }
+    set_country_flag = HN86_tracking
+   }
+   if = {
+    limit = { NOT = { has_country_flag = HN86_fought_gaw } HN86_gaw_engaged = yes }
+    set_country_flag = HN86_fought_gaw
+   }
    if = {
     limit = { HN64_cho_gaw_wait = yes country_exists = PRC }
     PRC = {
@@ -25,6 +54,8 @@ on_actions = {
        NOT = { country_exists = JAP }
        NOT = { country_exists = PRK }
        NOT = { has_war_with = PRK }
+       has_war_with = PRC
+       PRC = { has_war_with = JAP }
        has_global_flag = TFRKP_GAW_PYONGYANG_TIMER_FLAG
        PRK = { is_in_faction_with = PRC }
        1043 = { is_controlled_by = PRK }
@@ -43,7 +74,6 @@ on_actions = {
        }
       }
      }
-     clr_country_flag = HN64_cho_pyongyang_pending
      if = {
       limit = {
        1043 = { controller = { OR = { tag = KOR is_ally_with = JAP tag = JAP } } }
@@ -52,6 +82,7 @@ on_actions = {
         NOT = { has_war_with = JAP }
        }
       }
+      clr_country_flag = HN64_cho_pyongyang_pending
       PRC = {
        set_global_flag = TFRKP_GAW_PYONGYANG_TIMER_FLAG
        TFRKP_GAW_timer_clear_effect = yes

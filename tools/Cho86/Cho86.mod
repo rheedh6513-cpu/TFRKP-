@@ -1,5 +1,5 @@
 name="HongNak Cho 86 Test"
-version="0.39"
+version="0.45"
 dependencies={
  "The Fire Rises"
  "The Fire Rises: Korea Plus"

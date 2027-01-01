@@ -1,0 +1,29 @@
+on_actions = {
+ on_daily_KOR = {
+  effect = {
+   if = {
+    limit = {
+     NOT = { has_country_flag = HN86_square_started }
+     NOT = { has_completed_focus = HN64_P39 }
+     HN86_square_active = yes
+    }
+    set_country_flag = { flag = HN86_square_retry days = 14 }
+    set_country_flag = HN86_square_started
+    country_event = { id = chogovtest.151 days = 1 }
+   }
+   if = {
+    limit = {
+     HN86_square_active = yes
+     has_country_flag = HN86_square_started
+     NOT = { has_country_flag = HN86_square_retry }
+     NOT = { has_country_flag = HN86_square_read_154 }
+    }
+    set_country_flag = { flag = HN86_square_retry days = 14 }
+    if = { limit = { has_country_flag = HN86_square_read_153 } country_event = { id = chogovtest.154 } }
+    else_if = { limit = { has_country_flag = HN86_square_read_152 } country_event = { id = chogovtest.153 } }
+    else_if = { limit = { has_country_flag = HN86_square_read_151 } country_event = { id = chogovtest.152 } }
+    else = { country_event = { id = chogovtest.151 } }
+   }
+  }
+ }
+}

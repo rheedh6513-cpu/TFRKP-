@@ -1,0 +1,15 @@
+HN86_square_active = {
+  HN64_cho_gaw_route = yes
+  NOT = { has_war_with = PRC }
+  NOT = { has_global_flag = PRC_japanese_gaw_victory_global }
+  NOT = { has_global_flag = PRC_chinese_gaw_victory_global }
+  has_focus_tree = HN64_cho_tree
+  has_completed_focus = HN64_P37
+  has_country_flag = HN86_snd_merged
+  NOT = { has_country_flag = HN86_ended }
+  NOT = { has_country_flag = TFRKPHN_cho_removed }
+  NOT = { has_completed_focus = HN64_P40 }
+  NOT = { has_war_with = PRK }
+  NOT = { has_global_flag = TFRKP_GAW_is_started_flag }
+  NOT = { has_global_flag = pan_asian_war_ongoing }
+}

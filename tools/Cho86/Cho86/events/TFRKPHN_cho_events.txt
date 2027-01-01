@@ -1,0 +1,169 @@
+# [안내] 조원진 쪽 숨은 이벤트. cho_build.py가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7059
+	trigger = { NOT = { has_focus_tree = HN64_cho_tree } }
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { NOT = { has_country_flag = TFRKPHN_cho_dissolve_fired } }
+			set_country_flag = TFRKPHN_cho_dissolve_fired
+			country_event = tfrkphn.7040
+		}
+		if = {	# 완장(05)을 건너뛰었으면 민주당 해산(7131)도 여기서 띄운다 (2026-11-22)
+			limit = { NOT = { has_country_flag = TFRKPHN_dpk_case } }
+			set_country_flag = TFRKPHN_dpk_case
+			country_event = tfrkphn.7888	# 해산 계기 사건부터 (tools/dpk_case)
+		}
+	}
+}
+country_event = {
+	id = tfrkphn.7060
+	trigger = { NOT = { has_focus_tree = HN64_cho_tree } }
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { NOT = { has_country_flag = TFRKPHN_cho_shell_fired } NOT = { has_country_flag = TFRKPHN_cho_back_fired } NOT = { has_country_flag = TFRKPHN_cho_backed_down } NOT = { focus_progress = { focus = TFRKPHN_cho_11 progress > 0 } } }
+			set_country_flag = TFRKPHN_cho_shell_fired
+			set_country_flag = TFRKPHN_cho_pact_pending
+			country_event = tfrkphn.7041
+		}
+	}
+}
+country_event = {
+	id = tfrkphn.7069
+	title = tfrkphn.7069.t
+	desc = tfrkphn.7069.d
+	picture = GFX_TFRKPHN_ph_7069
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7069.a
+		hidden_effect = { country_event = { id = tfrkphn.7283 days = 10 } }	# 낯선 얼굴들 (youth_fix.py)
+		add_war_support = 0.02
+	}
+}
+news_event = {
+	id = tfrkphn.7070
+	title = tfrkphn.7070.t
+	desc = tfrkphn.7070.d
+	picture = GFX_TFRKPHN_cho_leak_news
+	is_triggered_only = yes
+	major = no
+	option = {
+		name = tfrkphn.7070.a
+		add_war_support = 0.03
+		add_stability = -0.02
+	}
+	option = {
+		name = tfrkphn.7070.b
+		add_stability = 0.01
+		add_political_power = -25
+	}
+}
+country_event = {
+	id = tfrkphn.7071
+	title = tfrkphn.7071.t
+	desc = tfrkphn.7071.d
+	picture = GFX_TFRKPHN_ph_7071
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7071.a
+		add_political_power = 25
+	}
+}
+country_event = {
+	id = tfrkphn.7072
+	title = tfrkphn.7072.t
+	desc = tfrkphn.7072.d
+	picture = GFX_TFRKPHN_ph_7072
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7072.a
+		add_war_support = 0.02
+		add_stability = -0.01
+	}
+}
+country_event = {
+	id = tfrkphn.7073
+	title = tfrkphn.7073.t
+	desc = tfrkphn.7073.d
+	picture = GFX_TFRKPHN_ph_7073
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7073.a
+		add_war_support = 0.02
+		add_stability = -0.02
+		set_country_flag = TFRKPHN_dpk_case
+		country_event = { id = tfrkphn.7888 days = 5 }	# 해산 계기 사건부터 (tools/dpk_case, 원래 7131 15일 뒤)
+	}
+}
+country_event = {
+	id = tfrkphn.7074
+	title = tfrkphn.7074.t
+	desc = tfrkphn.7074.d
+	picture = GFX_TFRKPHN_cho_assembly_night
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7074.a
+		add_stability = -0.02
+		set_country_flag = TFRKPHN_cho_woo_speech
+	}
+}
+country_event = {
+	id = tfrkphn.7075
+	title = tfrkphn.7075.t
+	desc = tfrkphn.7075.d
+	picture = GFX_TFRKPHN_ph_7075
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7075.a
+		add_stability = -0.02
+		add_political_power = 25
+	}
+}
+country_event = {
+	id = tfrkphn.7076
+	title = tfrkphn.7076.t
+	desc = tfrkphn.7076.d
+	picture = GFX_TFRKPHN_scene_7076
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7076.a
+		add_war_support = 0.02
+	}
+}
+country_event = {
+	id = tfrkphn.7131
+	title = tfrkphn.7131.t
+	desc = tfrkphn.7131.d
+	picture = GFX_TFRKPHN_cho_dpk_case
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7131.a
+		add_stability = -0.03
+		add_political_power = 30
+		set_country_flag = TFRKPHN_dpk_dissolved
+		# 기존 당 해산 후속 사건은 유지한다. 현역 의석은 총선 전까지 그대로 둔다.
+		set_country_flag = TFRKPHN_dpk_split
+		set_country_flag = TFRKPHN_dpk_indbloc
+		set_party_name = { ideology = social_liberal long_name = TFRKPHN_dpk_indbloc_party_long name = TFRKPHN_dpk_indbloc_party }
+		hidden_effect = { KOR_rerender_NatAsm = yes }
+		custom_effect_tooltip = TFRKPHN_dpk_dissolved_tt
+		country_event = { id = tfrkphn.7132 }
+	}
+}
+country_event = {
+	id = tfrkphn.7132
+	title = tfrkphn.7132.t
+	desc = tfrkphn.7132.d
+	picture = GFX_TFRKPHN_cho_two_men
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7132.a
+		add_stability = -0.01
+		hidden_effect = { country_event = { id = tfrkphn.7549 days = 60 } }	# 이재명 「법원 복도」 (2026-12-08)
+		hidden_effect = { country_event = { id = tfrkphn.7833 days = 20 } }	# 국민의힘 제1야당 (tools/ppp)
+	}
+}
