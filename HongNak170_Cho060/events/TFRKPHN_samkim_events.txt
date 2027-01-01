@@ -1,0 +1,160 @@
+# [안내] 삼김 루트 이벤트. samkim_build.py가 만든다.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7061
+	title = tfrkphn.7061.t
+	desc = tfrkphn.7061.d
+	picture = GFX_TFRKPHN_ph_7061
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7061.a
+		add_political_power = 25
+		hidden_effect = { country_event = { id = tfrkphn.7082 days = 5 } if = { limit = { has_country_flag = TFRKPHN_dpk_two_faces } country_event = { id = tfrkphn.7546 days = 7 } } }	# 7546 명부 (사용자 2026-12-08)
+	}
+}
+country_event = {
+	id = tfrkphn.7082
+	title = { text = tfrkphn.7082.t trigger = { NOT = { has_country_flag = TFRKPHN_snd_early } } }
+	title = { text = tfrkphn.7082.tj trigger = { has_country_flag = TFRKPHN_snd_early } }
+	desc = { text = tfrkphn.7082.d trigger = { NOT = { has_country_flag = TFRKPHN_snd_early } } }
+	desc = { text = tfrkphn.7082.dj trigger = { has_country_flag = TFRKPHN_snd_early } }
+	picture = GFX_TFRKPHN_snd_flag
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7082.a
+		set_country_flag = TFRKPHN_snd_formed	# 국회 탭 이름 (natasm_dp.py)
+		custom_effect_tooltip = TFRKPHN_snd_merge_tt hidden_effect = { TFRKPHN_snd_merge = yes }	# 신민당이 민주당 칸을 이어받음 (tools/woo_ge28)
+		add_political_power = 25
+		hidden_effect = { country_event = { id = tfrkphn.7062 days = 5 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7062
+	title = tfrkphn.7062.t
+	desc = tfrkphn.7062.d
+	picture = GFX_TFRKPHN_ph_7062
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7062.a
+		add_political_power = 25
+		hidden_effect = { country_event = { id = tfrkphn.7063 days = 5 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7063
+	title = tfrkphn.7063.t
+	desc = tfrkphn.7063.d
+	picture = GFX_TFRKPHN_ph_7063
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7063.a
+		custom_effect_tooltip = TFRKPHN_pick_7063	# tools/pick_faces
+		custom_effect_tooltip = TFRKPHN_sk_uni_tt
+		hidden_effect = { set_country_flag = TFRKPHN_sk_talks set_variable = { TFRKPHN_sk_uni = 30 } activate_mission = TFRKPHN_sk_deadline }
+	}
+}
+country_event = {
+	id = tfrkphn.7064
+	title = tfrkphn.7064.t
+	desc = tfrkphn.7064.d
+	picture = GFX_TFRKPHN_ph_7064
+	is_triggered_only = yes
+	option = {
+		name = tfrkphn.7064.a
+		custom_effect_tooltip = TFRKPHN_samkim_a_tt
+		hidden_effect = { country_event = { id = tfrkphn.7065 days = 7 } }
+	}
+	option = {
+		name = tfrkphn.7064.b
+		custom_effect_tooltip = TFRKPHN_samkim_b_tt
+		hidden_effect = { country_event = { id = tfrkphn.7066 days = 7 } }
+	}
+}
+country_event = {
+	id = tfrkphn.7065
+	title = tfrkphn.7065.t
+	desc = tfrkphn.7065.d
+	picture = GFX_TFRKPHN_ph_7065
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TFRKPHN_hjr_coalition_set = yes
+			set_party_name = { ideology = social_liberal long_name = TFRKPHN_snd_party_long name = TFRKPHN_snd_party }
+			set_politics = { ruling_party = social_liberal elections_allowed = yes }
+			TFRKPHN_hjr_coalition_partners = yes
+			if = { limit = { NOT = { has_character = KOR_TFRKPHN_kbg_char } } recruit_character = KOR_TFRKPHN_kbg_char }
+			KOR_TFRKPHN_kbg_char = { promote_character = yes }
+			set_country_flag = TFRKPHN_samkim_kbg_pm
+			if = { limit = { has_country_flag = TFRKPHN_dpk_two_faces } country_event = { id = tfrkphn.7547 days = 240 } country_event = { id = tfrkphn.7550 days = 243 } }	# 7547 마포을 (사용자 2026-12-08)
+			TFRKPHN_samkim_cab_kbg = yes	# 세 정부 새 내각 (samkim_cab_build.py, 2026-11-22)
+			TFRKPHN_army_keep_effect = yes
+			load_focus_tree = { tree = TFRKPHN_kbg_tree keep_completed = no }
+			mark_focus_tree_layout_dirty = yes
+			set_country_flag = TFRKPHN_woo_ended
+		}
+	}
+	option = {
+		name = tfrkphn.7065.a
+		custom_effect_tooltip = TFRKPHN_samkim_bu_tt
+		add_stability = 0.05
+	}
+}
+country_event = {
+	id = tfrkphn.7066
+	title = tfrkphn.7066.t
+	desc = tfrkphn.7066.d
+	picture = GFX_TFRKPHN_ph_7066
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TFRKPHN_hjr_coalition_set = yes
+			set_party_name = { ideology = social_liberal long_name = TFRKPHN_snd_party_long name = TFRKPHN_snd_party }
+			set_politics = { ruling_party = social_liberal elections_allowed = yes }
+			TFRKPHN_hjr_coalition_partners = yes
+			if = { limit = { NOT = { has_character = KOR_TFRKPHN_kdy_char } } recruit_character = KOR_TFRKPHN_kdy_char }
+			KOR_TFRKPHN_kdy_char = { promote_character = yes }
+			set_country_flag = TFRKPHN_samkim_kdy_pm
+			if = { limit = { has_country_flag = TFRKPHN_dpk_two_faces } country_event = { id = tfrkphn.7547 days = 240 } country_event = { id = tfrkphn.7550 days = 243 } }	# 7547 마포을 (사용자 2026-12-08)
+			TFRKPHN_samkim_cab_kdy = yes	# 세 정부 새 내각 (samkim_cab_build.py, 2026-11-22)
+			TFRKPHN_army_keep_effect = yes
+			load_focus_tree = { tree = TFRKPHN_kdy_tree keep_completed = no }
+			mark_focus_tree_layout_dirty = yes
+			set_country_flag = TFRKPHN_woo_ended
+		}
+	}
+	option = {
+		name = tfrkphn.7066.a
+		custom_effect_tooltip = TFRKPHN_samkim_dong_tt
+		add_stability = 0.05
+		add_political_power = 50
+	}
+}
+country_event = {
+	id = tfrkphn.7067
+	title = tfrkphn.7067.t
+	desc = tfrkphn.7067.d
+	picture = GFX_TFRKPHN_ph_7067
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			TFRKPHN_hjr_coalition_set = yes
+			set_party_name = { ideology = social_liberal long_name = TFRKPHN_snd_party_long name = TFRKPHN_snd_party }
+			set_politics = { ruling_party = conservative elections_allowed = yes }
+			end_coalition = yes set_temp_variable = { coalition_partner_var_temp = token:market_liberal } add_to_coalition = yes set_temp_variable = { coalition_partner_var_temp = token:social_democrat } add_to_coalition = yes	# 신민당은 야당
+			if = { limit = { NOT = { has_character = KOR_TFRKPHN_kms_char } } recruit_character = KOR_TFRKPHN_kms_char }
+			KOR_TFRKPHN_kms_char = { promote_character = yes }
+			set_country_flag = TFRKPHN_samkim_kms_pm
+			if = { limit = { has_country_flag = TFRKPHN_dpk_two_faces } country_event = { id = tfrkphn.7547 days = 240 } country_event = { id = tfrkphn.7550 days = 243 } }	# 7547 마포을 (사용자 2026-12-08)
+			TFRKPHN_samkim_cab_kms = yes	# 세 정부 새 내각 (samkim_cab_build.py, 2026-11-22)
+			TFRKPHN_army_keep_effect = yes
+			load_focus_tree = { tree = TFRKPHN_kms_tree keep_completed = no }
+			mark_focus_tree_layout_dirty = yes
+			set_country_flag = TFRKPHN_woo_ended
+		}
+	}
+	option = {
+		name = tfrkphn.7067.a
+		custom_effect_tooltip = TFRKPHN_samkim_mu_tt
+		add_stability = -0.05
+	}
+}

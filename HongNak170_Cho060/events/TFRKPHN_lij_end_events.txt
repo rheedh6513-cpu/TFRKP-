@@ -1,0 +1,16 @@
+# [안내] 이인제(또는 홍문표) 과로사 배드 엔딩 (사용자 2026-12-08). 정진석 권한대행 트리 둘째 중점이 부른다. 엔딩이라 본문은 합니다체.
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7552
+	title = tfrkphn.7552.t
+	desc = { trigger = { NOT = { has_country_flag = TFRKPHN_hmp_pres } } text = tfrkphn.7552.d }
+	desc = { trigger = { has_country_flag = TFRKPHN_hmp_pres } text = tfrkphn.7552.d.hmp }
+	picture = GFX_TFRKPHN_ph_7079
+	is_triggered_only = yes
+	fire_only_once = yes
+	immediate = { hidden_effect = { set_country_flag = TFRKPHN_lij_bad_end } }
+	option = {
+		name = tfrkphn.7552.a
+		add_stability = -0.05
+	}
+}

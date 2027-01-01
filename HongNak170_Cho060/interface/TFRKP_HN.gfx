@@ -1,0 +1,1661 @@
+# [안내] 그림 등록부. 새 그림은 spriteType = { name = "GFX_..." texturefile = "gfx/...png" } 한 덩어리를 추가.
+# [안내] 수정 방법: 모드 폴더의 TUTORIAL_KO.md 7~9장 참고. 새 이름에는 TFRKPHN_ 접두어를 붙이세요.
+spriteTypes = {
+	spriteType = {
+		name = "GFX_TFRKPHN_ppp_convention"
+		texturefile = "gfx/event_pictures/TFRKPHN_ppp_convention.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_dpk_convention"
+		texturefile = "gfx/event_pictures/TFRKPHN_dpk_convention.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_tt_lee_jaemyung"
+		texturefile = "gfx/event_pictures/TFRKPHN_tt_lee_jaemyung.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_tt_lee_nakyeon"
+		texturefile = "gfx/event_pictures/TFRKPHN_tt_lee_nakyeon.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_tt_yoon"
+		texturefile = "gfx/event_pictures/TFRKPHN_tt_yoon.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_tt_hong"
+		texturefile = "gfx/event_pictures/TFRKPHN_tt_hong.png"
+		legacy_lazy_load = no
+	}
+	# 안철수 지도자 초상화 (사용자 제공). KP 인물 KOR_ahn_cheol_soo_char에 on_daily_KOR와 2027 대선 효과에서 입힌다
+	spriteType = {
+		name = "GFX_portrait_TFRKPHN_ahn_cheol_soo"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_ahn_cheol_soo.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_KOR_hong_joon_pyo"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_hong_joon_pyo.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_KOR_lee_in_je"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_lee_in_je.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_lee_in_je"
+		texturefile = "gfx/interface/ideas/TFRKPHN_lee_in_je.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_kim_dae_sik"
+		texturefile = "gfx/interface/ideas/TFRKPHN_kim_dae_sik.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_seo_byung_soo"
+		texturefile = "gfx/interface/ideas/TFRKPHN_seo_byung_soo.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_hong_il_pyo"
+		texturefile = "gfx/interface/ideas/TFRKPHN_hong_il_pyo.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_yoon_jae_ok"
+		texturefile = "gfx/interface/ideas/TFRKPHN_yoon_jae_ok.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_lim_jong_deuk"
+		texturefile = "gfx/interface/ideas/TFRKPHN_lim_jong_deuk.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_hong_start"
+		texturefile = "gfx/interface/goals/TFRKPHN_hong_start.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_nak_temp"
+		texturefile = "gfx/event_pictures/TFRKPHN_nak_temp.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hong_temp"
+		texturefile = "gfx/event_pictures/TFRKPHN_hong_temp.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_choice_korea_hong"
+		texturefile = "gfx/event_pictures/TFRKPHN_choice_korea_hong.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_choice_korea_nak"
+		texturefile = "gfx/event_pictures/TFRKPHN_choice_korea_nak.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_choice_korea_hong_nak"
+		texturefile = "gfx/event_pictures/TFRKPHN_choice_korea_hong_nak.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_human_hong"
+		texturefile = "gfx/interface/GUI/TFRKPHN_inlay/human_hong.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_human_nak"
+		texturefile = "gfx/interface/GUI/TFRKPHN_inlay/human_nak.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_bg_hong_nak"
+		texturefile = "gfx/interface/GUI/TFRKPHN_inlay/bg_hong_nak.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_human_hong_nak"
+		texturefile = "gfx/interface/GUI/TFRKPHN_inlay/human_hong_nak.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hong_prime"
+		texturefile = "gfx/interface/GUI/TFRKPHN_inlay/hong_prime.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hong_certain"
+		texturefile = "gfx/interface/GUI/TFRKPHN_inlay/hong_certain.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_nak_prime"
+		texturefile = "gfx/interface/GUI/TFRKPHN_inlay/nak_prime.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_nak_certain"
+		texturefile = "gfx/interface/GUI/TFRKPHN_inlay/nak_certain.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_tt_hong_election"
+		texturefile = "gfx/event_pictures/TFRKPHN_tt_hong_election.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_tt_nak_election"
+		texturefile = "gfx/event_pictures/TFRKPHN_tt_nak_election.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hong_office"
+		texturefile = "gfx/event_pictures/TFRKPHN_hong_office.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hong_memorial"
+		texturefile = "gfx/event_pictures/TFRKPHN_hong_memorial.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hong_crimewar"
+		texturefile = "gfx/event_pictures/TFRKPHN_hong_crimewar.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hong_hongkacola"
+		texturefile = "gfx/event_pictures/TFRKPHN_hong_hongkacola.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hong_debtzero"
+		texturefile = "gfx/event_pictures/TFRKPHN_hong_debtzero.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hong_union"
+		texturefile = "gfx/event_pictures/TFRKPHN_hong_union.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hong_2020_win"
+		texturefile = "gfx/event_pictures/TFRKPHN_hong_2020_win.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_justice_party_hq"
+		texturefile = "gfx/event_pictures/TFRKPHN_justice_party_hq.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_meari_hong"
+		texturefile = "gfx/event_pictures/TFRKPHN_meari_hong.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_taiwan_protest"
+		texturefile = "gfx/event_pictures/TFRKPHN_taiwan_protest.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_army_poster"
+		texturefile = "gfx/event_pictures/TFRKPHN_army_poster.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_bar_exam_rally"
+		texturefile = "gfx/event_pictures/TFRKPHN_bar_exam_rally.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_minsaeng"
+		texturefile = "gfx/event_pictures/TFRKPHN_minsaeng.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_sandglass"
+		texturefile = "gfx/event_pictures/TFRKPHN_sandglass.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_fake_peace"
+		texturefile = "gfx/event_pictures/TFRKPHN_fake_peace.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_youth_dream"
+		texturefile = "gfx/event_pictures/TFRKPHN_youth_dream.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_national_cemetery"
+		texturefile = "gfx/event_pictures/TFRKPHN_national_cemetery.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_justice_no_condolence"
+		texturefile = "gfx/event_pictures/TFRKPHN_justice_no_condolence.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_nth_room_arrest"
+		texturefile = "gfx/event_pictures/TFRKPHN_nth_room_arrest.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_nak_flag"
+		texturefile = "gfx/interface/goals/TFRKPHN_nak_flag.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_nak_destiny"
+		texturefile = "gfx/interface/goals/TFRKPHN_nak_destiny.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_moon_prince"
+		texturefile = "gfx/interface/goals/TFRKPHN_moon_prince.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_myeongnak"
+		texturefile = "gfx/interface/goals/TFRKPHN_myeongnak.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_e22_maksang"
+		texturefile = "gfx/interface/goals/TFRKPHN_e22_maksang.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_e22_attack"
+		texturefile = "gfx/interface/goals/TFRKPHN_e22_attack.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_hong_kdef_europe"
+		texturefile = "gfx/interface/goals/TFRKPHN_hong_kdef_europe.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_hong_ammo"
+		texturefile = "gfx/interface/goals/TFRKPHN_hong_ammo.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_hong_rejected"
+		texturefile = "gfx/interface/goals/TFRKPHN_hong_rejected.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_e22_new_wave"
+		texturefile = "gfx/interface/goals/TFRKPHN_e22_new_wave.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_e22_our_base"
+		texturefile = "gfx/interface/goals/TFRKPHN_e22_our_base.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_e22_nak_anyway"
+		texturefile = "gfx/interface/goals/TFRKPHN_e22_nak_anyway.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_def_abyss"
+		texturefile = "gfx/interface/goals/TFRKPHN_def_abyss.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_def_fallout"
+		texturefile = "gfx/interface/goals/TFRKPHN_def_fallout.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_def_anticom"
+		texturefile = "gfx/interface/goals/TFRKPHN_def_anticom.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_def_coalition"
+		texturefile = "gfx/interface/goals/TFRKPHN_def_coalition.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_def_ahn"
+		texturefile = "gfx/interface/goals/TFRKPHN_def_ahn.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_e22_root"
+		texturefile = "gfx/interface/goals/TFRKPHN_e22_root.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hong_return"
+		texturefile = "gfx/event_pictures/TFRKPHN_hong_return.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_suneung"
+		texturefile = "gfx/event_pictures/TFRKPHN_suneung.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_ulsan_factory"
+		texturefile = "gfx/event_pictures/TFRKPHN_ulsan_factory.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hong_elected"
+		texturefile = "gfx/event_pictures/TFRKPHN_hong_elected.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hong_elected_news"
+		texturefile = "gfx/event_pictures/TFRKPHN_hong_elected_news.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_chung"
+		texturefile = "gfx/event_pictures/TFRKPHN_chung.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_facebook"
+		texturefile = "gfx/event_pictures/TFRKPHN_facebook.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_women_soldiers"
+		texturefile = "gfx/event_pictures/TFRKPHN_women_soldiers.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hyunmoo"
+		texturefile = "gfx/event_pictures/TFRKPHN_hyunmoo.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_nuke_doc"
+		texturefile = "gfx/event_pictures/TFRKPHN_nuke_doc.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_jsa_defector"
+		texturefile = "gfx/event_pictures/TFRKPHN_jsa_defector.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_kr_cn_ties"
+		texturefile = "gfx/event_pictures/TFRKPHN_kr_cn_ties.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_empty_frame"
+		texturefile = "gfx/event_pictures/TFRKPHN_empty_frame.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_vet_points"
+		texturefile = "gfx/event_pictures/TFRKPHN_vet_points.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_gukbap"
+		texturefile = "gfx/event_pictures/TFRKPHN_gukbap.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_bank"
+		texturefile = "gfx/event_pictures/TFRKPHN_bank.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_oh"
+		texturefile = "gfx/event_pictures/TFRKPHN_oh.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_kori"
+		texturefile = "gfx/event_pictures/TFRKPHN_kori.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_g7"
+		texturefile = "gfx/event_pictures/TFRKPHN_g7.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_kuk"
+		texturefile = "gfx/event_pictures/TFRKPHN_kuk.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_fab"
+		texturefile = "gfx/event_pictures/TFRKPHN_fab.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_econ_emergency"
+		texturefile = "gfx/event_pictures/TFRKPHN_econ_emergency.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_grass"
+		texturefile = "gfx/event_pictures/TFRKPHN_grass.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_roc_flag"
+		texturefile = "gfx/event_pictures/TFRKPHN_roc_flag.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_kinmen"
+		texturefile = "gfx/event_pictures/TFRKPHN_kinmen.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_eungbo"
+		texturefile = "gfx/event_pictures/TFRKPHN_eungbo.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_segyehwa"
+		texturefile = "gfx/event_pictures/TFRKPHN_segyehwa.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_ys_manners"
+		texturefile = "gfx/event_pictures/TFRKPHN_ys_manners.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_un_cemetery"
+		texturefile = "gfx/event_pictures/TFRKPHN_un_cemetery.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_gdansk"
+		texturefile = "gfx/event_pictures/TFRKPHN_gdansk.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_veterans"
+		texturefile = "gfx/event_pictures/TFRKPHN_veterans.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_gwanghwamun_night"
+		texturefile = "gfx/event_pictures/TFRKPHN_gwanghwamun_night.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hong_rest"
+		texturefile = "gfx/event_pictures/TFRKPHN_hong_rest.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_footprints"
+		texturefile = "gfx/event_pictures/TFRKPHN_footprints.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_lee_in_je"
+		texturefile = "gfx/event_pictures/TFRKPHN_lee_in_je.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_oh_conv"
+		texturefile = "gfx/event_pictures/TFRKPHN_oh_conv.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_successors"
+		texturefile = "gfx/event_pictures/TFRKPHN_successors.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_empty_desk"
+		texturefile = "gfx/event_pictures/TFRKPHN_empty_desk.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_amend"
+		texturefile = "gfx/event_pictures/TFRKPHN_amend.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_strait_war"
+		texturefile = "gfx/event_pictures/TFRKPHN_strait_war.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_ammo_bunker"
+		texturefile = "gfx/event_pictures/TFRKPHN_ammo_bunker.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_kwangbok"
+		texturefile = "gfx/event_pictures/TFRKPHN_kwangbok.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hong_speech"
+		texturefile = "gfx/event_pictures/TFRKPHN_hong_speech.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_yeonpyeong"
+		texturefile = "gfx/event_pictures/TFRKPHN_yeonpyeong.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_nis_stars"
+		texturefile = "gfx/event_pictures/TFRKPHN_nis_stars.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hong_press"
+		texturefile = "gfx/event_pictures/TFRKPHN_hong_press.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_happy_family"
+		texturefile = "gfx/event_pictures/TFRKPHN_happy_family.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_yeonpyeong_ruins"
+		texturefile = "gfx/event_pictures/TFRKPHN_yeonpyeong_ruins.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hong_tribute"
+		texturefile = "gfx/event_pictures/TFRKPHN_hong_tribute.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_artillery_fire"
+		texturefile = "gfx/event_pictures/TFRKPHN_artillery_fire.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_yoo_hong"
+		texturefile = "gfx/event_pictures/TFRKPHN_yoo_hong.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_yoo_lee"
+		texturefile = "gfx/event_pictures/TFRKPHN_yoo_lee.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hong_praise"
+		texturefile = "gfx/event_pictures/TFRKPHN_hong_praise.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hong_neutral"
+		texturefile = "gfx/event_pictures/TFRKPHN_hong_neutral.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hong_blame"
+		texturefile = "gfx/event_pictures/TFRKPHN_hong_blame.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_china_exit"
+		texturefile = "gfx/event_pictures/TFRKPHN_china_exit.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_nk_defect"
+		texturefile = "gfx/event_pictures/TFRKPHN_nk_defect.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_nk_protest"
+		texturefile = "gfx/event_pictures/TFRKPHN_nk_protest.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_nk_riot"
+		texturefile = "gfx/event_pictures/TFRKPHN_nk_riot.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_nk_market"
+		texturefile = "gfx/event_pictures/TFRKPHN_nk_market.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_nk_kjc"
+		texturefile = "gfx/event_pictures/TFRKPHN_nk_kjc.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_nk_soldier"
+		texturefile = "gfx/event_pictures/TFRKPHN_nk_soldier.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_resign"
+		texturefile = "gfx/event_pictures/TFRKPHN_resign.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_cabinet"
+		texturefile = "gfx/event_pictures/TFRKPHN_cabinet.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_threekims"
+		texturefile = "gfx/event_pictures/TFRKPHN_threekims.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_kim_ys"
+		texturefile = "gfx/event_pictures/TFRKPHN_kim_ys.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_kim_dj"
+		texturefile = "gfx/event_pictures/TFRKPHN_kim_dj.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_start_line"
+		texturefile = "gfx/event_pictures/TFRKPHN_start_line.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_chungcheong"
+		texturefile = "gfx/event_pictures/TFRKPHN_chungcheong.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_jobs_president"
+		texturefile = "gfx/event_pictures/TFRKPHN_jobs_president.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_jobs_million"
+		texturefile = "gfx/event_pictures/TFRKPHN_jobs_million.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_empins"
+		texturefile = "gfx/event_pictures/TFRKPHN_empins.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_four_months"
+		texturefile = "gfx/event_pictures/TFRKPHN_four_months.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_finish_line"
+		texturefile = "gfx/event_pictures/TFRKPHN_finish_line.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_empty_chair"
+		texturefile = "gfx/event_pictures/TFRKPHN_empty_chair.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_vacancy"
+		texturefile = "gfx/event_pictures/TFRKPHN_vacancy.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_partial_wage"
+		texturefile = "gfx/event_pictures/TFRKPHN_partial_wage.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_angry_rally"
+		texturefile = "gfx/event_pictures/TFRKPHN_angry_rally.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_unemployment"
+		texturefile = "gfx/event_pictures/TFRKPHN_unemployment.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_loudspeaker"
+		texturefile = "gfx/event_pictures/TFRKPHN_loudspeaker.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hartz"
+		texturefile = "gfx/event_pictures/TFRKPHN_hartz.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_divest"
+		texturefile = "gfx/event_pictures/TFRKPHN_divest.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_debt_paid"
+		texturefile = "gfx/event_pictures/TFRKPHN_debt_paid.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_cart"
+		texturefile = "gfx/event_pictures/TFRKPHN_cart.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hourglass_empty"
+		texturefile = "gfx/event_pictures/TFRKPHN_hourglass_empty.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_nkhr"
+		texturefile = "gfx/event_pictures/TFRKPHN_nkhr.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_irreversible"
+		texturefile = "gfx/event_pictures/TFRKPHN_irreversible.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_working_mother"
+		texturefile = "gfx/event_pictures/TFRKPHN_working_mother.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_landing_fleet"
+		texturefile = "gfx/event_pictures/TFRKPHN_landing_fleet.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_nakdong"
+		texturefile = "gfx/event_pictures/TFRKPHN_nakdong.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_north_ready"
+		texturefile = "gfx/event_pictures/TFRKPHN_north_ready.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_free_china"
+		texturefile = "gfx/event_pictures/TFRKPHN_free_china.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_asia_order"
+		texturefile = "gfx/event_pictures/TFRKPHN_asia_order.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_north_wing"
+		texturefile = "gfx/event_pictures/TFRKPHN_north_wing.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_mobilized"
+		texturefile = "gfx/event_pictures/TFRKPHN_mobilized.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_oplan"
+		texturefile = "gfx/event_pictures/TFRKPHN_oplan.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_unification_econ"
+		texturefile = "gfx/event_pictures/TFRKPHN_unification_econ.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_yalu_canteen"
+		texturefile = "gfx/event_pictures/TFRKPHN_yalu_canteen.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_one_constitution"
+		texturefile = "gfx/event_pictures/TFRKPHN_one_constitution.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_ammo_issue"
+		texturefile = "gfx/event_pictures/TFRKPHN_ammo_issue.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_settle"
+		texturefile = "gfx/event_pictures/TFRKPHN_settle.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_ulsan"
+		texturefile = "gfx/event_pictures/TFRKPHN_ulsan.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_bid_briefing"
+		texturefile = "gfx/event_pictures/TFRKPHN_bid_briefing.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_unsigned_order"
+		texturefile = "gfx/event_pictures/TFRKPHN_unsigned_order.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_predecessor_post"
+		texturefile = "gfx/event_pictures/TFRKPHN_predecessor_post.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_venture"
+		texturefile = "gfx/event_pictures/TFRKPHN_venture.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_strong_lead"
+		texturefile = "gfx/event_pictures/TFRKPHN_strong_lead.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_resp_pm"
+		texturefile = "gfx/event_pictures/TFRKPHN_resp_pm.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_blank_slot"
+		texturefile = "gfx/event_pictures/TFRKPHN_blank_slot.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_appointment"
+		texturefile = "gfx/event_pictures/TFRKPHN_appointment.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_rice_price"
+		texturefile = "gfx/event_pictures/TFRKPHN_rice_price.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_moj"
+		texturefile = "gfx/event_pictures/TFRKPHN_moj.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_motie"
+		texturefile = "gfx/event_pictures/TFRKPHN_motie.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_unitax"
+		texturefile = "gfx/event_pictures/TFRKPHN_unitax.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_biz_counter"
+		texturefile = "gfx/event_pictures/TFRKPHN_biz_counter.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_indict"
+		texturefile = "gfx/event_pictures/TFRKPHN_indict.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_pyongyang_ledger"
+		texturefile = "gfx/event_pictures/TFRKPHN_pyongyang_ledger.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_ledger_party"
+		texturefile = "gfx/event_pictures/TFRKPHN_ledger_party.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_baton"
+		texturefile = "gfx/event_pictures/TFRKPHN_baton.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_frontier"
+		texturefile = "gfx/event_pictures/TFRKPHN_frontier.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_useful_man"
+		texturefile = "gfx/event_pictures/TFRKPHN_useful_man.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_one_nay"
+		texturefile = "gfx/event_pictures/TFRKPHN_one_nay.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_three_am"
+		texturefile = "gfx/event_pictures/TFRKPHN_three_am.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_foreign_pres"
+		texturefile = "gfx/event_pictures/TFRKPHN_foreign_pres.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_nay_placard"
+		texturefile = "gfx/event_pictures/TFRKPHN_nay_placard.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_thaad"
+		texturefile = "gfx/event_pictures/TFRKPHN_thaad.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_mnd"
+		texturefile = "gfx/event_pictures/TFRKPHN_mnd.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_army_after"
+		texturefile = "gfx/event_pictures/TFRKPHN_army_after.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_missed_deadline"
+		texturefile = "gfx/event_pictures/TFRKPHN_missed_deadline.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_empty_shelf"
+		texturefile = "gfx/event_pictures/TFRKPHN_empty_shelf.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_burden_share"
+		texturefile = "gfx/event_pictures/TFRKPHN_burden_share.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_debt_zero"
+		texturefile = "gfx/event_pictures/TFRKPHN_debt_zero.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_debt_broken"
+		texturefile = "gfx/event_pictures/TFRKPHN_debt_broken.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_vacant_post"
+		texturefile = "gfx/event_pictures/TFRKPHN_vacant_post.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_protests_pile"
+		texturefile = "gfx/event_pictures/TFRKPHN_protests_pile.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_reorg_done"
+		texturefile = "gfx/event_pictures/TFRKPHN_reorg_done.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_north_facing"
+		texturefile = "gfx/event_pictures/TFRKPHN_north_facing.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_someone_must"
+		texturefile = "gfx/event_pictures/TFRKPHN_someone_must.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_workers_needed"
+		texturefile = "gfx/event_pictures/TFRKPHN_workers_needed.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_biz_friendly"
+		texturefile = "gfx/event_pictures/TFRKPHN_biz_friendly.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_prod_plan"
+		texturefile = "gfx/event_pictures/TFRKPHN_prod_plan.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_equity_share"
+		texturefile = "gfx/event_pictures/TFRKPHN_equity_share.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_one_card"
+		texturefile = "gfx/event_pictures/TFRKPHN_one_card.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_posting"
+		texturefile = "gfx/event_pictures/TFRKPHN_posting.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_money_path"
+		texturefile = "gfx/event_pictures/TFRKPHN_money_path.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_returned"
+		texturefile = "gfx/event_pictures/TFRKPHN_returned.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_not_returned"
+		texturefile = "gfx/event_pictures/TFRKPHN_not_returned.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_baekdu"
+		texturefile = "gfx/event_pictures/TFRKPHN_baekdu.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_maturity"
+		texturefile = "gfx/event_pictures/TFRKPHN_maturity.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_oh_bowed"
+		texturefile = "gfx/event_pictures/TFRKPHN_oh_bowed.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_oh_seoul"
+		texturefile = "gfx/event_pictures/TFRKPHN_oh_seoul.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_oh_pen"
+		texturefile = "gfx/event_pictures/TFRKPHN_oh_pen.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_oh_podium"
+		texturefile = "gfx/event_pictures/TFRKPHN_oh_podium.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_oh_party"
+		texturefile = "gfx/event_pictures/TFRKPHN_oh_party.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_oh_walk"
+		texturefile = "gfx/event_pictures/TFRKPHN_oh_walk.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_oh_office"
+		texturefile = "gfx/event_pictures/TFRKPHN_oh_office.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_opp_kbj"
+		texturefile = "gfx/event_pictures/TFRKPHN_opp_kbj.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_opp_lny"
+		texturefile = "gfx/event_pictures/TFRKPHN_opp_lny.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_opp_ljm"
+		texturefile = "gfx/event_pictures/TFRKPHN_opp_ljm.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_jcr_walk"
+		texturefile = "gfx/event_pictures/TFRKPHN_jcr_walk.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_jcr_smile"
+		texturefile = "gfx/event_pictures/TFRKPHN_jcr_smile.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_jcr_bowed"
+		texturefile = "gfx/event_pictures/TFRKPHN_jcr_bowed.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_jcr_side"
+		texturefile = "gfx/event_pictures/TFRKPHN_jcr_side.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_jcr_stage"
+		texturefile = "gfx/event_pictures/TFRKPHN_jcr_stage.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_ljm_amend"
+		texturefile = "gfx/event_pictures/TFRKPHN_ljm_amend.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hong_313"
+		texturefile = "gfx/event_pictures/TFRKPHN_hong_313.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hong_312"
+		texturefile = "gfx/event_pictures/TFRKPHN_hong_312.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hong_314"
+		texturefile = "gfx/event_pictures/TFRKPHN_hong_314.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hong_315"
+		texturefile = "gfx/event_pictures/TFRKPHN_hong_315.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hong_325"
+		texturefile = "gfx/event_pictures/TFRKPHN_hong_325.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hong_324"
+		texturefile = "gfx/event_pictures/TFRKPHN_hong_324.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_oh_inaug"
+		texturefile = "gfx/event_pictures/TFRKPHN_oh_inaug.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_oh_640"
+		texturefile = "gfx/event_pictures/TFRKPHN_oh_640.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_oksae_run"
+		texturefile = "gfx/event_pictures/TFRKPHN_oksae_run.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_assembly_vote"
+		texturefile = "gfx/event_pictures/TFRKPHN_assembly_vote.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_gallup_post"
+		texturefile = "gfx/event_pictures/TFRKPHN_gallup_post.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_youth_dream_logo"
+		texturefile = "gfx/event_pictures/TFRKPHN_youth_dream_logo.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_const_court"
+		texturefile = "gfx/event_pictures/TFRKPHN_const_court.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hong_bluehouse"
+		texturefile = "gfx/event_pictures/TFRKPHN_hong_bluehouse.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_us_congress"
+		texturefile = "gfx/event_pictures/TFRKPHN_us_congress.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_crisis_room"
+		texturefile = "gfx/event_pictures/TFRKPHN_crisis_room.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_kbs"
+		texturefile = "gfx/event_pictures/TFRKPHN_kbs.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_wellbeing_chart"
+		texturefile = "gfx/event_pictures/TFRKPHN_wellbeing_chart.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_salute_soldier"
+		texturefile = "gfx/event_pictures/TFRKPHN_salute_soldier.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hwagae"
+		texturefile = "gfx/event_pictures/TFRKPHN_hwagae.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_hmm_ship"
+		texturefile = "gfx/event_pictures/TFRKPHN_hmm_ship.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_yeouido_rally"
+		texturefile = "gfx/event_pictures/TFRKPHN_yeouido_rally.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_shipyard"
+		texturefile = "gfx/event_pictures/TFRKPHN_shipyard.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_troll"
+		texturefile = "gfx/event_pictures/TFRKPHN_troll.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_un_assembly"
+		texturefile = "gfx/event_pictures/TFRKPHN_un_assembly.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_warsaw_signing"
+		texturefile = "gfx/event_pictures/TFRKPHN_warsaw_signing.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_shell_loading"
+		texturefile = "gfx/event_pictures/TFRKPHN_shell_loading.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_gang_arrest"
+		texturefile = "gfx/event_pictures/TFRKPHN_gang_arrest.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_gang_parade"
+		texturefile = "gfx/event_pictures/TFRKPHN_gang_parade.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_kju_target"
+		texturefile = "gfx/event_pictures/TFRKPHN_kju_target.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_kju_target_news"
+		texturefile = "gfx/event_pictures/TFRKPHN_kju_target_news.png"
+	}
+	spriteType = {
+		name = "GFX_decision_TFRKPHN_kju_target"
+		texturefile = "gfx/interface/decisions/TFRKPHN_decision_kju_target.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_ibuk5do"
+		texturefile = "gfx/event_pictures/TFRKPHN_ibuk5do.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_kju_cat_picture"
+		texturefile = "gfx/interface/decisions/TFRKPHN_kju_cat_picture.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_samgyeop"
+		texturefile = "gfx/event_pictures/TFRKPHN_samgyeop.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_jin"
+		texturefile = "gfx/event_pictures/TFRKPHN_jin.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_crime_raid"
+		texturefile = "gfx/event_pictures/TFRKPHN_crime_raid.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_seomin"
+		texturefile = "gfx/event_pictures/TFRKPHN_seomin.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_dalbit"
+		texturefile = "gfx/event_pictures/TFRKPHN_dalbit.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_small_gov"
+		texturefile = "gfx/event_pictures/TFRKPHN_small_gov.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_dad_park"
+		texturefile = "gfx/event_pictures/TFRKPHN_dad_park.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_general_strike"
+		texturefile = "gfx/event_pictures/TFRKPHN_general_strike.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_gwanghwamun_rally"
+		texturefile = "gfx/event_pictures/TFRKPHN_gwanghwamun_rally.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_hongkacola"
+		texturefile = "gfx/interface/goals/TFRKPHN_hongkacola.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_east_sea_blast"
+		texturefile = "gfx/event_pictures/TFRKPHN_east_sea_blast.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_trash_bag_rush"
+		texturefile = "gfx/event_pictures/TFRKPHN_trash_bag_rush.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_nak_who_choose"
+		texturefile = "gfx/event_pictures/TFRKPHN_nak_who_choose.png"
+	}
+	# 2023년 군 수뇌부 포트레잇 (사진을 받으면 같은 파일 이름으로 바꿔 넣기)
+	spriteType = {
+		name = "GFX_portrait_TFRKPHN_kim_myung_soo"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_kim_myung_soo.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_TFRKPHN_yang_yong_mo"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_yang_yong_mo.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_TFRKPHN_lee_young_soo"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_lee_young_soo.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_TFRKPHN_kang_sin_chul"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_kang_sin_chul.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_TFRKPHN_son_sik"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_son_sik.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_TFRKPHN_ko_chang_jun"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_ko_chang_jun.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_TFRKPHN_hwang_you_sung"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_hwang_you_sung.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_TFRKPHN_kang_dong_gil"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_kang_dong_gil.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_TFRKPHN_son_sug_rag"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_son_sug_rag.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_TFRKPHN_kwak_jong_keun"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_kwak_jong_keun.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_TFRKPHN_choi_sung_hyeok"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_choi_sung_hyeok.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_TFRKPHN_kim_hyoung_soo"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_kim_hyoung_soo.png"
+	}
+	# 임명장 이벤트 그림
+	spriteType = {
+		name = "GFX_TFRKPHN_appoint_park_an_su"
+		texturefile = "gfx/event_pictures/TFRKPHN_appoint/TFRKPHN_appoint_park_an_su.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_appoint_kang_sin_chul"
+		texturefile = "gfx/event_pictures/TFRKPHN_appoint/TFRKPHN_appoint_kang_sin_chul.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_appoint_son_sik"
+		texturefile = "gfx/event_pictures/TFRKPHN_appoint/TFRKPHN_appoint_son_sik.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_appoint_ko_chang_jun"
+		texturefile = "gfx/event_pictures/TFRKPHN_appoint/TFRKPHN_appoint_ko_chang_jun.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_appoint_hwang_you_sung"
+		texturefile = "gfx/event_pictures/TFRKPHN_appoint/TFRKPHN_appoint_hwang_you_sung.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_appoint_yeo_in_hyeong"
+		texturefile = "gfx/event_pictures/TFRKPHN_appoint/TFRKPHN_appoint_yeo_in_hyeong.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_appoint_lee_jin_woo"
+		texturefile = "gfx/event_pictures/TFRKPHN_appoint/TFRKPHN_appoint_lee_jin_woo.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_appoint_kwak_jong_keun"
+		texturefile = "gfx/event_pictures/TFRKPHN_appoint/TFRKPHN_appoint_kwak_jong_keun.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_appoint_kim_myung_soo"
+		texturefile = "gfx/event_pictures/TFRKPHN_appoint/TFRKPHN_appoint_kim_myung_soo.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_appoint_yang_yong_mo"
+		texturefile = "gfx/event_pictures/TFRKPHN_appoint/TFRKPHN_appoint_yang_yong_mo.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_appoint_kang_dong_gil"
+		texturefile = "gfx/event_pictures/TFRKPHN_appoint/TFRKPHN_appoint_kang_dong_gil.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_appoint_choi_sung_hyeok"
+		texturefile = "gfx/event_pictures/TFRKPHN_appoint/TFRKPHN_appoint_choi_sung_hyeok.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_appoint_lee_young_soo"
+		texturefile = "gfx/event_pictures/TFRKPHN_appoint/TFRKPHN_appoint_lee_young_soo.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_appoint_son_sug_rag"
+		texturefile = "gfx/event_pictures/TFRKPHN_appoint/TFRKPHN_appoint_son_sug_rag.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_appoint_kim_hyoung_soo"
+		texturefile = "gfx/event_pictures/TFRKPHN_appoint/TFRKPHN_appoint_kim_hyoung_soo.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_rok_armed_forces"
+		texturefile = "gfx/event_pictures/TFRKPHN_rok_armed_forces.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_taegukgi"
+		texturefile = "gfx/event_pictures/TFRKPHN_taegukgi.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_kddx"
+		texturefile = "gfx/event_pictures/TFRKPHN_kddx.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_after_storm"
+		texturefile = "gfx/interface/goals/TFRKPHN_after_storm.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_bar_exam"
+		texturefile = "gfx/interface/goals/TFRKPHN_bar_exam.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_labor_flex"
+		texturefile = "gfx/interface/goals/TFRKPHN_labor_flex.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_phased_volunteer"
+		texturefile = "gfx/interface/goals/TFRKPHN_phased_volunteer.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_suneung_expand"
+		texturefile = "gfx/interface/goals/TFRKPHN_suneung_expand.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_broadcast_private"
+		texturefile = "gfx/interface/goals/TFRKPHN_broadcast_private.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_police_bureau"
+		texturefile = "gfx/interface/goals/TFRKPHN_police_bureau.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_livelihood_conservative"
+		texturefile = "gfx/interface/goals/TFRKPHN_livelihood_conservative.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_security_conservative"
+		texturefile = "gfx/interface/goals/TFRKPHN_security_conservative.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_burning_flame"
+		texturefile = "gfx/interface/goals/TFRKPHN_burning_flame.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_nuclear_sharing"
+		texturefile = "gfx/interface/goals/TFRKPHN_nuclear_sharing.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_taiwan_bill"
+		texturefile = "gfx/interface/goals/TFRKPHN_taiwan_bill.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_ammo_support"
+		texturefile = "gfx/interface/goals/TFRKPHN_ammo_support.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_rear_fight"
+		texturefile = "gfx/interface/goals/TFRKPHN_rear_fight.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_reassure_people"
+		texturefile = "gfx/interface/goals/TFRKPHN_reassure_people.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_hardline_north"
+		texturefile = "gfx/interface/goals/TFRKPHN_hardline_north.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_troop_dispatch"
+		texturefile = "gfx/interface/goals/TFRKPHN_troop_dispatch.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_taiwan_bill_rejected"
+		texturefile = "gfx/interface/goals/TFRKPHN_taiwan_bill_rejected.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_sea_supply"
+		texturefile = "gfx/interface/goals/TFRKPHN_sea_supply.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_condemn_china"
+		texturefile = "gfx/interface/goals/TFRKPHN_condemn_china.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_still_must_act"
+		texturefile = "gfx/interface/goals/TFRKPHN_still_must_act.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_kdefense_europe"
+		texturefile = "gfx/interface/goals/TFRKPHN_kdefense_europe.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_secret_support"
+		texturefile = "gfx/interface/goals/TFRKPHN_secret_support.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_hong_hard_nk"
+		texturefile = "gfx/interface/goals/TFRKPHN_hong_hard_nk.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_lij_nuke_inherit"
+		texturefile = "gfx/interface/goals/TFRKPHN_lij_nuke_inherit.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_oh_start"
+		texturefile = "gfx/interface/goals/TFRKPHN_oh_start.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_volunteer_army"
+		texturefile = "gfx/interface/goals/TFRKPHN_volunteer_army.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_future_fund"
+		texturefile = "gfx/interface/goals/TFRKPHN_future_fund.png"
+	}
+	spriteType = {
+		name = "GFX_focus_TFRKPHN_taiwan_law"
+		texturefile = "gfx/interface/goals/TFRKPHN_taiwan_law.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_adv_kim_myung_soo"
+		texturefile = "gfx/interface/ideas/TFRKPHN_advisors/TFRKPHN_kim_myung_soo.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_adv_yang_yong_mo"
+		texturefile = "gfx/interface/ideas/TFRKPHN_advisors/TFRKPHN_yang_yong_mo.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_adv_lee_young_soo"
+		texturefile = "gfx/interface/ideas/TFRKPHN_advisors/TFRKPHN_lee_young_soo.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_adv_kang_sin_chul"
+		texturefile = "gfx/interface/ideas/TFRKPHN_advisors/TFRKPHN_kang_sin_chul.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_adv_son_sik"
+		texturefile = "gfx/interface/ideas/TFRKPHN_advisors/TFRKPHN_son_sik.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_adv_ko_chang_jun"
+		texturefile = "gfx/interface/ideas/TFRKPHN_advisors/TFRKPHN_ko_chang_jun.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_adv_hwang_you_sung"
+		texturefile = "gfx/interface/ideas/TFRKPHN_advisors/TFRKPHN_hwang_you_sung.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_adv_kang_dong_gil"
+		texturefile = "gfx/interface/ideas/TFRKPHN_advisors/TFRKPHN_kang_dong_gil.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_adv_son_sug_rag"
+		texturefile = "gfx/interface/ideas/TFRKPHN_advisors/TFRKPHN_son_sug_rag.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_adv_kwak_jong_keun"
+		texturefile = "gfx/interface/ideas/TFRKPHN_advisors/TFRKPHN_kwak_jong_keun.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_adv_choi_sung_hyeok"
+		texturefile = "gfx/interface/ideas/TFRKPHN_advisors/TFRKPHN_choi_sung_hyeok.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_adv_kim_hyoung_soo"
+		texturefile = "gfx/interface/ideas/TFRKPHN_advisors/TFRKPHN_kim_hyoung_soo.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_SE_NK_CIVIL_WAR"
+		texturefile = "gfx/super_events/TFRKPHN_se_nk_civil_war.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_TFRKPHN_kim_han_sol"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_kim_han_sol.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_TFRKPHN_yoo_seong_min"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_yoo_seong_min.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_TFRKPHN_adrian_hong_chang"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_adrian_hong_chang.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_premier_park_choong_kwon"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_park_choong_kwon_premier.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_bullet_hole"
+		texturefile = "gfx/interface/decisions/TFRKPHN_bullet_hole.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_crosshair"
+		texturefile = "gfx/interface/decisions/TFRKPHN_crosshair.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_kaesong"
+		texturefile = "gfx/event_pictures/TFRKPHN_kaesong.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_premier_park_choong_kwon_icon"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_park_choong_kwon_icon.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_kim_han_sol_icon"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_kim_han_sol_icon.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_kim_han_sol_big"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_kim_han_sol_big.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_free_joseon_emblem_icon"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_free_joseon_emblem_icon.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_TFRKPHN_hwang_jeong_yeop"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_hwang_jeong_yeop.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_KOR_hong_joon_pyo_war"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_hong_joon_pyo_war.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_KOR_hong_joon_pyo_victory"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_hong_joon_pyo_victory.png"
+	}
+	spriteType = {
+		name = "GFX_portrait_KOR_hong_joon_pyo_defeat"
+		texturefile = "gfx/leaders/KOR/TFRKPHN_hong_joon_pyo_defeat.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_sim_seclusion"
+		texturefile = "gfx/event_pictures/TFRKPHN_sim_seclusion.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_lee_temp"
+		texturefile = "gfx/event_pictures/TFRKPHN_lee_temp.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_cho_tae_yong"
+		texturefile = "gfx/interface/ideas/TFRKPHN_cho_tae_yong.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_kim_tae_heum"
+		texturefile = "gfx/interface/ideas/TFRKPHN_kim_tae_heum.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_lee_jung_sik"
+		texturefile = "gfx/interface/ideas/TFRKPHN_lee_jung_sik.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_chung_jin_suk"
+		texturefile = "gfx/interface/ideas/TFRKPHN_chung_jin_suk.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_cho_hyun_dong"
+		texturefile = "gfx/interface/ideas/TFRKPHN_cho_hyun_dong.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_bang_ki_sun"
+		texturefile = "gfx/interface/ideas/TFRKPHN_bang_ki_sun.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_lee_myoung_su"
+		texturefile = "gfx/interface/ideas/TFRKPHN_lee_myoung_su.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_kim_hong_kyun"
+		texturefile = "gfx/interface/ideas/TFRKPHN_kim_hong_kyun.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_shin_beom_chul"
+		texturefile = "gfx/interface/ideas/TFRKPHN_shin_beom_chul.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_jang_ho_jin"
+		texturefile = "gfx/interface/ideas/TFRKPHN_jang_ho_jin.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_chun_young_woo"
+		texturefile = "gfx/interface/ideas/TFRKPHN_chun_young_woo.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_lee_do_hoon"
+		texturefile = "gfx/interface/ideas/TFRKPHN_lee_do_hoon.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_park_cheol_hee"
+		texturefile = "gfx/interface/ideas/TFRKPHN_park_cheol_hee.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_lee_yang_soo"
+		texturefile = "gfx/interface/ideas/TFRKPHN_lee_yang_soo.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_lee_dong_phil"
+		texturefile = "gfx/interface/ideas/TFRKPHN_lee_dong_phil.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_song_mi_ryung"
+		texturefile = "gfx/interface/ideas/TFRKPHN_song_mi_ryung.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_chung_hwang_keun"
+		texturefile = "gfx/interface/ideas/TFRKPHN_chung_hwang_keun.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_lim_i_ja"
+		texturefile = "gfx/interface/ideas/TFRKPHN_lim_i_ja.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_kwon_ki_seop"
+		texturefile = "gfx/interface/ideas/TFRKPHN_kwon_ki_seop.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_lee_ki_kweon"
+		texturefile = "gfx/interface/ideas/TFRKPHN_lee_ki_kweon.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_bang_ha_nam"
+		texturefile = "gfx/interface/ideas/TFRKPHN_bang_ha_nam.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_kim_yung_ho"
+		texturefile = "gfx/interface/ideas/TFRKPHN_kim_yung_ho.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_hong_yong_pyo"
+		texturefile = "gfx/interface/ideas/TFRKPHN_hong_yong_pyo.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_ryoo_kihl_jae"
+		texturefile = "gfx/interface/ideas/TFRKPHN_ryoo_kihl_jae.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_kim_gi_woong"
+		texturefile = "gfx/interface/ideas/TFRKPHN_kim_gi_woong.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_jo_gun_shik"
+		texturefile = "gfx/interface/ideas/TFRKPHN_jo_gun_shik.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_shim_woo_jung"
+		texturefile = "gfx/interface/ideas/TFRKPHN_shim_woo_jung.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_lee_noh_kong"
+		texturefile = "gfx/interface/ideas/TFRKPHN_lee_noh_kong.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_kim_do_eup"
+		texturefile = "gfx/interface/ideas/TFRKPHN_kim_do_eup.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_jeong_jeom_sig"
+		texturefile = "gfx/interface/ideas/TFRKPHN_jeong_jeom_sig.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_yoo_sang_bum"
+		texturefile = "gfx/interface/ideas/TFRKPHN_yoo_sang_bum.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_lee_chang_yang"
+		texturefile = "gfx/interface/ideas/TFRKPHN_lee_chang_yang.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_bang_moon_kyu"
+		texturefile = "gfx/interface/ideas/TFRKPHN_bang_moon_kyu.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_ahn_duk_geun"
+		texturefile = "gfx/interface/ideas/TFRKPHN_ahn_duk_geun.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_yoon_suk_yeol"
+		texturefile = "gfx/interface/ideas/TFRKPHN_yoon_suk_yeol.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_yoon_sang_jick"
+		texturefile = "gfx/interface/ideas/TFRKPHN_yoon_sang_jick.png"
+	}
+	spriteType = {
+		name = "GFX_idea_TFRKPHN_joo_hyung_hwan"
+		texturefile = "gfx/interface/ideas/TFRKPHN_joo_hyung_hwan.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_human_hong_lee"
+		texturefile = "gfx/interface/GUI/TFRKPHN_inlay/human_hong_lee.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_bg_hong_lee"
+		texturefile = "gfx/interface/GUI/TFRKPHN_inlay/bg_hong_lee.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_human_yoon_nak"
+		texturefile = "gfx/interface/GUI/TFRKPHN_inlay/human_yoon_nak.png"
+	}
+	spriteType = {
+		name = "GFX_TFRKPHN_bg_yoon_nak"
+		texturefile = "gfx/interface/GUI/TFRKPHN_inlay/bg_yoon_nak.png"
+	}
+}

@@ -1,94 +1,64 @@
-﻿# TFRKP Hong Nak - installer (run via install.bat)
-# 이 파일이 있는 폴더(= 내려받아 압축을 푼 모드 폴더)를 HOI4 mod 폴더에 복사하고,
-# 런처가 모드를 인식하도록 tfrkp_hongnak.mod 파일을 만들어 줍니다.
-param([string]$DocsDir)
+﻿#requires -Version 5.1
+[CmdletBinding()]
+param([string]$DocsDir, [switch]$CheckOnly)
 $ErrorActionPreference = 'Stop'
-
-$here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$name = 'tfrkp_hongnak'
-$docs = $DocsDir
-if (-not $docs) { $docs = [Environment]::GetFolderPath('MyDocuments') }
-if (-not $docs) { $docs = Join-Path $env:USERPROFILE 'Documents' }
-$mod  = [IO.Path]::Combine($docs, 'Paradox Interactive', 'Hearts of Iron IV', 'mod')
-$dst  = Join-Path $mod $name
-
-Write-Host ''
-Write-Host '=== TFRKP Hong Nak 설치 ===' -ForegroundColor Cyan
-Write-Host "문서 폴더 : $docs"
-Write-Host "mod 폴더  : $mod"
-
-if (-not (Test-Path -LiteralPath (Join-Path $here 'descriptor.mod'))) {
-    Write-Host ''
-    Write-Host '[오류] 이 파일 옆에 descriptor.mod가 없습니다.' -ForegroundColor Red
-    Write-Host '       압축을 푼 모드 폴더 안(common, events, interface 폴더가 보이는 곳)에서 실행하세요.'
-    exit 1
+$folder = 'HongNak170_Cho060'
+$source = Join-Path $PSScriptRoot $folder
+$list = Join-Path $PSScriptRoot 'files.sha256'
+if (-not [IO.File]::Exists($list) -or -not [IO.Directory]::Exists($source)) { throw 'ZIP을 전부 푼 후 install.bat을 실행하세요.' }
+if ((Get-FileHash -LiteralPath $list -Algorithm SHA256).Hash -ne '8bcb53a5eedde4b702e92a8f40f5855b919aa8c6d1990f52a05a9409a72fae33') { throw '파일 목록 오류. ZIP을 다시 풀어 주세요.' }
+if (-not $DocsDir) { $DocsDir = [Environment]::GetFolderPath('MyDocuments') }
+if (-not $DocsDir) { throw '문서 폴더를 찾을 수 없습니다.' }
+$mods = [IO.Path]::Combine([IO.Path]::GetFullPath($DocsDir),'Paradox Interactive','Hearts of Iron IV','mod')
+$dst = Join-Path $mods 'HongNak170_Cho060_Public'
+$launcher = $dst + '.mod'
+$stage = Join-Path $mods ('.HN-' + [guid]::NewGuid().ToString('N').Substring(0,9))
+$files = [IO.File]::ReadAllLines($list)
+function Check-Tree([string]$root) {
+    $alg = [Security.Cryptography.SHA256]::Create()
+    try {
+        foreach ($line in $files) {
+            $file = [IO.Path]::Combine($root,$line.Substring(66))
+            $stream = [IO.File]::OpenRead($file)
+            try { $hash = [BitConverter]::ToString($alg.ComputeHash($stream)).Replace('-','') }
+            finally { $stream.Dispose() }
+            if ($hash -ne $line.Substring(0,64)) { throw "파일 검증 실패  $file" }
+        }
+    } finally { $alg.Dispose() }
 }
-
-# 0) 사용자가 직접 넣은 시 파일(*_my_poem_*)과 직접 고친 글 파일(*_my_fix_*)은 설치가 절대 건드리지 않는다: 복사 전에 따로 빼 두고, 끝나면 그대로 되돌린다
-$poemBak = Join-Path $env:TEMP 'tfrkp_hongnak_my_poem_backup'
-if (Test-Path -LiteralPath $poemBak) { Remove-Item -LiteralPath $poemBak -Recurse -Force }
-$poems = @()
-if (Test-Path -LiteralPath $dst) { $poems = @(Get-ChildItem -LiteralPath $dst -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -like '*_my_poem_*' -or $_.Name -like '*_my_fix_*' }) }
-foreach ($f in $poems) { $rel = $f.FullName.Substring($dst.Length).TrimStart('\'); $b = Join-Path $poemBak $rel; New-Item -ItemType Directory -Force -Path (Split-Path $b) | Out-Null; Copy-Item -LiteralPath $f.FullName -Destination $b -Force }
-
-# 1) 모드 폴더 복사
-New-Item -ItemType Directory -Force -Path $dst | Out-Null
-if ((Resolve-Path -LiteralPath $here).Path.TrimEnd('\','/') -ne (Resolve-Path -LiteralPath $dst).Path.TrimEnd('\','/')) {
-    $skip = @('.git', '.github')
-    Get-ChildItem -LiteralPath $here -Force | Where-Object { $skip -notcontains $_.Name } |
-        Copy-Item -Destination $dst -Recurse -Force
-    Write-Host "복사 완료: $dst" -ForegroundColor Green
+if ($CheckOnly) { Check-Tree $source; Write-Host '검사 완료'; return }
+if (Get-Process -Name 'hoi4','dowser','Paradox Launcher','Paradox Launcher v2' -ErrorAction SilentlyContinue) { throw 'HOI4와 Paradox 런처를 종료하세요.' }
+[IO.Directory]::CreateDirectory($mods) | Out-Null
+if ([IO.Directory]::Exists($dst)) {
+    Write-Host '동일 버전 설치 확인 중...'
+    Check-Tree $dst
 } else {
-    Write-Host "이미 mod 폴더 안에 있어서 복사는 건너뜁니다: $dst"
+    Write-Host '홍낙 170 + 조원진 0.60 설치 중...'
+    [IO.Directory]::CreateDirectory($stage) | Out-Null
+    try {
+        $i = 0
+        foreach ($line in $files) {
+            $rel = $line.Substring(66)
+            $target = [IO.Path]::Combine($stage,$rel)
+            [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($target)) | Out-Null
+            [IO.File]::Copy([IO.Path]::Combine($source,$rel),$target,$false)
+            $i++
+            if (($i % 1000) -eq 0) { Write-Host "$i / $($files.Length)" }
+        }
+        Write-Host '파일 검사 중...'
+        Check-Tree $stage
+        [IO.Directory]::Move($stage,$dst)
+    } finally {
+        if ([IO.Directory]::Exists($stage)) { [IO.Directory]::Delete($stage,$true) }
+    }
 }
-
-# 1-1) 옛 판에서 남은 파일 지우기 (남아 있으면 새 파일과 부딪힙니다)
-$old = @('interface\TFRKPHN_nk.gui','common\scripted_guis\TFRKPHN_nk_scripted_guis.txt','interface\TFRKPHN_bj.gui','common\scripted_guis\TFRKPHN_bj_scripted_guis.txt','common\decisions\categories\TFRKPHN_bj_decision_categories.txt')
-if (Test-Path -LiteralPath (Join-Path $dst 'localisation\korean\replace\zzzzzzzzzzzzzzzzzzzzzzzz_TFRKPHN_sk_seed_l_korean.yml')) {
-    $old += 'localisation\korean\replace\zzzzzzzzzzzzzzzzzzzzzzzzz_TFRKPHN_sk_seed_l_korean.yml'
-}
-foreach ($o in $old) { if ($o -like '*_my_poem_*' -or $o -like '*_my_fix_*') { continue }; $p = Join-Path $dst $o; if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Force; Write-Host "옛 파일 삭제: $o" } }
-
-# 1-1b) final152에서 잘못 넣은 기차 폴더 지우기 (지도 위 기차는 gfx\models\units\trains 를 쓴다)
-$oldDir = Join-Path $dst 'gfx\models\supply'
-if (Test-Path -LiteralPath $oldDir) { Remove-Item -LiteralPath $oldDir -Recurse -Force; Write-Host '옛 폴더 삭제: gfx\models\supply' }
-
-# 1-2) 빼 두었던 시 파일을 원래 자리에 그대로 되돌린다
-foreach ($f in $poems) { $rel = $f.FullName.Substring($dst.Length).TrimStart('\'); $b = Join-Path $poemBak $rel; if (Test-Path -LiteralPath $b) { New-Item -ItemType Directory -Force -Path (Split-Path $f.FullName) | Out-Null; Copy-Item -LiteralPath $b -Destination $f.FullName -Force } }
-if ($poems.Count -gt 0) { Write-Host ("직접 넣은 시 파일과 고친 글 파일 " + $poems.Count + "개는 그대로 두었습니다.") -ForegroundColor Green }
-
-# 2) 런처용 .mod 파일 만들기 (descriptor.mod 내용 + path)
-$lines = Get-Content -LiteralPath (Join-Path $dst 'descriptor.mod') -Encoding UTF8 |
-    Where-Object { $_ -notmatch '^\s*(path|archive)\s*=' }
-$modPath = ($dst -replace '\\', '/')
-$modFile = Join-Path $mod "$name.mod"
-$out = @($lines) + ('path="' + $modPath + '"')
-[IO.File]::WriteAllLines($modFile, [string[]]$out, (New-Object System.Text.UTF8Encoding($false)))
-Write-Host "런처용 파일 생성: $modFile" -ForegroundColor Green
-
-# 3) 필요한 모드가 설치돼 있는지 확인
-$names = @{}
-Get-ChildItem -LiteralPath $mod -Filter '*.mod' -ErrorAction SilentlyContinue | ForEach-Object {
-    $m = Select-String -LiteralPath $_.FullName -Pattern '^name="(.*)"' | Select-Object -First 1
-    if ($m) { $names[$m.Matches[0].Groups[1].Value] = 1 }
-}
-Write-Host ''
-$need = @('The Fire Rises', 'The Fire Rises: Korea Plus')
-$missing = @($need | Where-Object { -not $names.ContainsKey($_) })
-if ($missing.Count -gt 0) {
-    Write-Host '[주의] 아래 모드가 설치돼 있지 않거나 런처가 아직 읽지 않았습니다:' -ForegroundColor Yellow
-    $missing | ForEach-Object { Write-Host "   - $_" -ForegroundColor Yellow }
-    Write-Host '       Steam 창작마당에서 구독하고, 런처를 한 번 켠 뒤 이 설치를 다시 실행하세요.'
+$body = [IO.File]::ReadAllText((Join-Path $dst 'descriptor.mod')).TrimEnd() + "`r`n" + 'path="' + $dst.Replace('\','/') + '"' + "`r`n"
+if ([IO.File]::Exists($launcher)) {
+    if ([IO.File]::ReadAllText($launcher).Trim() -ne $body.Trim()) { throw "다른 등록 파일이 있습니다. 기존 파일은 유지했습니다. $launcher" }
 } else {
-    Write-Host '필요한 모드(The Fire Rises, Korea Plus)가 확인되었습니다.' -ForegroundColor Green
+    [IO.File]::WriteAllText($launcher,$body,[Text.UTF8Encoding]::new($false))
 }
-
-Write-Host ''
-Write-Host '다음 순서로 진행하세요.' -ForegroundColor Cyan
-Write-Host ' 1. Paradox 런처를 완전히 끄고 다시 켭니다.'
-Write-Host ' 2. 새 플레이세트를 만들고, 설치된 모드 목록에서 아래 순서로 추가합니다.'
-Write-Host '      The Fire Rises  ->  The Fire Rises: Korea Plus  ->  TFRKP Hong Nak'
-Write-Host ' 3. 한국어 패치 등 다른 모드는 TFRKP Hong Nak보다 위(먼저)에 둡니다.'
-Write-Host ''
-Write-Host '모드가 안 보이거나 실행이 안 되면 같은 폴더의 fix.bat을 더블클릭하세요.' -ForegroundColor Cyan
-Write-Host ''
+Write-Host "설치 완료  $dst" -ForegroundColor Green
+Write-Host '플레이세트에서 이전 홍낙 모드를 모두 끄세요.' -ForegroundColor Yellow
+Write-Host 'The Fire Rises > The Fire Rises: Korea Plus > HongNak 170 - Cho 0.60 Public' -ForegroundColor Cyan
+Write-Host '기존 저장 게임은 복사본으로 열고 하루 진행하세요. 새 게임에서는 조원진 당선 시 자동 전환됩니다.'

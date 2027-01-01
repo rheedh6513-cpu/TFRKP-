@@ -1,0 +1,27 @@
+# [안내] 이준석이 경선에 나가며 비운 국민의힘 대표 자리 (2026-12-17 사용자 "당대표 바뀌는 이벤트", "실존인물로").
+# 당내 저울(TFRKPHN_conv_m)이 친홍계 쪽이면 윤한홍, 소장파 쪽이면 유승민. 국회 탭 국민의힘 대표 표시도 바뀐다 (tools/na_leaders/build.py).
+add_namespace = tfrkphn
+country_event = {
+	id = tfrkphn.7906
+	title = tfrkphn.7906.t
+	desc = { text = tfrkphn.7906.d_yhh trigger = { check_variable = { TFRKPHN_conv_m > 0 } } }
+	desc = { text = tfrkphn.7906.d_ysm trigger = { NOT = { check_variable = { TFRKPHN_conv_m > 0 } } } }
+	picture = GFX_TFRKPHN_ph_7105
+	is_triggered_only = yes
+	fire_only_once = yes
+	immediate = { hidden_effect = { TFRKPHN_conv_calc = yes } }
+	option = {
+		name = tfrkphn.7906.a
+		if = {
+			limit = { check_variable = { TFRKPHN_conv_m > 0 } }
+			custom_effect_tooltip = tfrkphn.7906.tt_yhh
+			hidden_effect = { set_country_flag = TFRKPHN_ppp_ldr_yhh add_to_variable = { TFRKPHN_conv_adj = 2 } TFRKPHN_conv_calc = yes }
+			add_war_support = 0.02
+		}
+		else = {
+			custom_effect_tooltip = tfrkphn.7906.tt_ysm
+			hidden_effect = { set_country_flag = TFRKPHN_ppp_ldr_ysm add_to_variable = { TFRKPHN_conv_adj = -2 } TFRKPHN_conv_calc = yes }
+			add_stability = 0.02
+		}
+	}
+}

@@ -1,0 +1,80 @@
+# [안내] 김진태 정부의 수사 카드 (사용자 2026-12-11 "후반 1, 2"). 지지율 탭 아래에 붙는다.
+# 수사를 벌이면 발표 지지율은 오르고 실제 민심은 내려간다. 쓸수록 실제 민심이 더 깎인다 (TFRKPHN_kpr_n).
+# 발표 지지율이 140으로 꽉 차면 정권은 버티지 못한다 (TFRKPHN_ru_hold).
+TFRKPHN_kp_category = {
+	TFRKPHN_kpr_opp = {
+		icon = GFX_decision_generic_political_actions
+		allowed = { original_tag = KOR }
+		visible = { has_country_flag = TFRKPHN_kjt_pres NOT = { has_country_flag = TFRKPHN_cho2_end } }
+		cost = 50
+		ai_hint_pp_cost = 50
+		days_re_enable = 90
+		ai_will_do = { factor = 1 }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_kpr_opp_tt
+			custom_effect_tooltip = TFRKPHN_kpr_cost_tt
+			add_stability = 0.02
+			add_to_variable = { TFRKPHN_kp_show = 6 }
+			TFRKPHN_kpr_pay = yes
+			subtract_from_variable = { TFRKPHN_kp_real = 3 }
+			TFRKPHN_kp_refresh = yes
+		}
+	}
+	TFRKPHN_kpr_chaebol = {
+		icon = GFX_decision_generic_attract_foreign_investors
+		allowed = { original_tag = KOR }
+		visible = { has_country_flag = TFRKPHN_kjt_pres NOT = { has_country_flag = TFRKPHN_cho2_end } }
+		cost = 40
+		ai_hint_pp_cost = 40
+		days_re_enable = 120
+		ai_will_do = { factor = 1 }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_kpr_chaebol_tt
+			custom_effect_tooltip = TFRKPHN_kpr_cost_tt
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_to_variable = { TFRKPHN_kp_show = 4 }
+			TFRKPHN_kpr_pay = yes
+			subtract_from_variable = { TFRKPHN_kp_real = 2 }
+			TFRKPHN_kp_refresh = yes
+		}
+	}
+	TFRKPHN_kpr_media = {
+		icon = GFX_decision_generic_speech
+		allowed = { original_tag = KOR }
+		visible = { has_country_flag = TFRKPHN_kjt_pres NOT = { has_country_flag = TFRKPHN_cho2_end } }
+		cost = 40
+		ai_hint_pp_cost = 40
+		days_re_enable = 90
+		ai_will_do = { factor = 1 }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_kpr_media_tt
+			custom_effect_tooltip = TFRKPHN_kpr_cost_tt
+			add_war_support = 0.02
+			add_to_variable = { TFRKPHN_kp_show = 8 }
+			TFRKPHN_kpr_pay = yes
+			subtract_from_variable = { TFRKPHN_kp_real = 4 }
+			TFRKPHN_kp_refresh = yes
+		}
+	}
+	TFRKPHN_kpr_drop = {
+		icon = GFX_decision_generic_civil_support
+		allowed = { original_tag = KOR }
+		visible = { has_country_flag = TFRKPHN_kjt_pres NOT = { has_country_flag = TFRKPHN_cho2_end } check_variable = { TFRKPHN_kpr_n > 0.5 } }
+		cost = 75
+		ai_hint_pp_cost = 75
+		days_re_enable = 180
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			custom_effect_tooltip = TFRKPHN_kpr_drop_tt
+			add_stability = -0.03
+			subtract_from_variable = { TFRKPHN_kp_show = 10 }
+			add_to_variable = { TFRKPHN_kp_real = 5 }
+			subtract_from_variable = { TFRKPHN_kpr_n = 2 }
+			clamp_variable = { var = TFRKPHN_kpr_n min = 0 max = 99 }
+			TFRKPHN_kp_refresh = yes
+		}
+	}
+}
