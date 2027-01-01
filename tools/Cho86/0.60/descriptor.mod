@@ -7,5 +7,5 @@ dependencies={
 	"The Fire Rises"
 	"The Fire Rises: Korea Plus"
 }
-name="HongNak 170 - Cho 0.60 Public"
+name="TFRKP Hong Nak"
 supported_version="1.19.*"
