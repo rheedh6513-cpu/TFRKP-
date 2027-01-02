@@ -12,7 +12,7 @@ guiTypes = {
 				quadTextureSprite = "GFX_KOR_Ind_Bar"
 				position = { x = 0 y = 0 }
 				alwaystransparent = yes
-				pdx_tooltip = NatAsm_diagram_tt
+				pdx_tooltip = HN86_diagram_bg
 			}
 			iconType = {
 				name = "NatAsm_JP_bar"
@@ -67,7 +67,7 @@ guiTypes = {
 				quadTextureSprite = "GFX_KOR_NatAsm_Overlay"
 				position = { x = -64 y = 139 }
 				#alwaystransparent = yes
-				pdx_tooltip = KOR_NatAsm_diagram_tt
+				pdx_tooltip = HN86_diagram_tt
 			}
 
 			iconType = {
@@ -103,7 +103,7 @@ guiTypes = {
 		containerWindowType = {
 			name = "member_container"
 			position = { x = 100 y = 250 }
-	
+
 			gridboxtype = {
 				name = "NatAsm_member_grid"
 				position = { x = 70 y = 15 }
@@ -117,30 +117,30 @@ guiTypes = {
 			name = "NatAsm_cover"
 			spriteType = "GFX_KOR_NatAsm_cover"
 			position = { x = 6 y = -15 }
-		}	
+		}
 	}
 	containerWindowType = {
         name = "NatAsm_member_entry"
         position = { x = 0 y = 0 }
 		size = { width = 200 height = 18 }
-		
+
 		iconType = {
 			name = "NatAsm_member_icon"
 			spriteType = "GFX_TFRKPHN_NatAsm_party_icon"
 			position = { x = -23 y = -3 }
-			pdx_tooltip = "TFRKPHN_NatAsm_member_loc"
+			pdx_tooltip = "HN86_member_loc"
 		}
 		iconType = {	# TFRKPHN (natasm_icons.py)
 			name = "NatAsm_member_icon_snd"
 			spriteType = "GFX_TFRKPHN_NA_snd_icon"
 			position = { x = -23 y = -3 }
-			pdx_tooltip = "TFRKPHN_NatAsm_member_loc"
+			pdx_tooltip = "HN86_member_loc"
 		}
 		iconType = {	# TFRKPHN (natasm_icons.py)
 			name = "NatAsm_member_icon_hjr"
 			spriteType = "GFX_TFRKPHN_NA_hjr_icon"
 			position = { x = -23 y = -3 }
-			pdx_tooltip = "TFRKPHN_NatAsm_member_loc"
+			pdx_tooltip = "HN86_member_loc"
 		}
 
 		iconType = {	# TFRKPHN (natasm_ind.py) 민주계 무소속 연대
@@ -148,7 +148,7 @@ guiTypes = {
 			spriteType = "GFX_TFRKPHN_NatAsm_party_icon"
 			frame = 5
 			position = { x = -23 y = -3 }
-			pdx_tooltip = "TFRKPHN_NatAsm_member_loc"
+			pdx_tooltip = "HN86_member_loc"
 		}
 
 		instantTextboxType = {
@@ -158,9 +158,8 @@ guiTypes = {
 			maxWidth = 250
 			maxHeight = 16
 			format = left
-			text = "TFRKPHN_NatAsm_member_text"
-			pdx_tooltip = "TFRKPHN_NatAsm_member_loc"
+			text = "HN86_member_text"
+			pdx_tooltip = "HN86_member_loc"
 		}
     }
 }
-

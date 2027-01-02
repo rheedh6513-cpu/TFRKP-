@@ -2,6 +2,7 @@
 add_namespace = tfrkphn
 country_event = {
 	id = tfrkphn.7059
+	trigger = { NOT = { has_focus_tree = HN64_cho_tree } }
 	hidden = yes
 	is_triggered_only = yes
 	immediate = {
@@ -19,6 +20,7 @@ country_event = {
 }
 country_event = {
 	id = tfrkphn.7060
+	trigger = { NOT = { has_focus_tree = HN64_cho_tree } }
 	hidden = yes
 	is_triggered_only = yes
 	immediate = {

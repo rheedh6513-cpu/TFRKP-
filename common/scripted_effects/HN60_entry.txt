@@ -1,0 +1,9 @@
+HN60_begin_cho = {
+ if = {
+  limit = { NOT = { has_focus_tree = HN64_cho_tree } }
+  set_country_flag = HN86_tracking
+  set_country_flag = HN60_port_offered
+  load_focus_tree = { tree = HN64_cho_tree keep_completed = no }
+  mark_focus_tree_layout_dirty = yes
+ }
+}

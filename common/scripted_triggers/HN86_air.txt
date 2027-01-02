@@ -1,0 +1,16 @@
+HN86_air_ready = {
+ has_country_flag = HN86_air_window
+ NOT = { has_country_flag = HN86_air_seen }
+ has_country_flag = HN64_cho_cabinet_seen
+ NOT = { has_country_flag = HN64_cho_thistime_seen }
+ NOT = { has_completed_focus = HN64_E01 }
+ HN64_cho_gaw_route = yes
+ has_war_with = PRC
+ NOT = { has_war_with = JAP }
+ NOT = { has_global_flag = PRC_japanese_gaw_victory_global }
+ NOT = { has_global_flag = PRC_chinese_gaw_victory_global }
+ OR = {
+  controls_state = 527
+  controls_province = 11835
+ }
+}

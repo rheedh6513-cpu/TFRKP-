@@ -1,0 +1,19 @@
+on_actions = {
+ on_daily_KOR = {
+  effect = {
+   if = {
+    limit = {
+     NOT = { has_country_flag = HN86_source_seen }
+     has_completed_focus = HN64_P36
+     has_completed_focus = HN64_P37
+     has_completed_focus = HN64_P38
+     NOT = { has_completed_focus = HN64_P39 }
+     HN64_cho_gaw_pending = yes
+     NOT = { has_war_with = PRK }
+     NOT = { has_war_with = PRC }
+    }
+    country_event = { id = chogovtest.156 }
+   }
+  }
+ }
+}

@@ -1,0 +1,31 @@
+on_actions = {
+ on_daily_KOR = {
+  effect = {
+   if = {
+    limit = {
+     tag = KOR
+     has_focus_tree = HN64_cho_tree
+     NOT = { has_country_flag = HN86_ended }
+     NOT = { has_country_flag = TFRKPHN_cho_removed }
+     has_completed_focus = HN64_P30
+     has_completed_focus = HN64_G14
+     has_completed_focus = HN64_G18
+     NOT = {
+      AND = {
+       has_completed_focus = HN64_G19
+       has_completed_focus = HN64_G20
+       has_completed_focus = HN64_G21
+       has_completed_focus = HN64_G22
+       has_completed_focus = HN64_G38
+       has_completed_focus = HN64_G39
+       has_completed_focus = HN64_G23
+       has_completed_focus = HN64_G40
+       has_completed_focus = HN64_G24
+      }
+     }
+    }
+    HN64_cabinet_tick = yes
+   }
+  }
+ }
+}

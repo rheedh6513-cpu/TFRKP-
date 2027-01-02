@@ -1,0 +1,20 @@
+defined_text = {
+ name = GetHN86ChoPersonnel
+ text = { trigger = { AND = { AND = { NOT = { has_idea = HN64_inner } NOT = { has_idea = HN64_labor } } OR = { has_idea = HN64_direct has_country_flag = HN86_kept_2 has_country_flag = HN86_kept_3 AND = { has_completed_focus = HN64_G12 has_completed_focus = HN64_G16 } } } } localization_key = chogovtest.133.title_desk }
+ text = { trigger = { AND = { AND = { NOT = { has_idea = HN64_inner } NOT = { has_idea = HN64_labor } } NOT = { OR = { has_idea = HN64_direct has_country_flag = HN86_kept_2 has_country_flag = HN86_kept_3 AND = { has_completed_focus = HN64_G12 has_completed_focus = HN64_G16 } } } } } localization_key = chogovtest.133.title_early }
+ text = { localization_key = chogovtest.133.t }
+}
+
+defined_text = {
+ name = GetHN86ChoLunch
+ text = { trigger = { AND = { AND = { NOT = { has_idea = HN64_inner } NOT = { has_idea = HN64_labor } } OR = { has_idea = HN64_direct has_country_flag = HN86_kept_2 has_country_flag = HN86_kept_3 AND = { has_completed_focus = HN64_G12 has_completed_focus = HN64_G16 } } } } localization_key = chogovtest.134.title_desk }
+ text = { trigger = { AND = { AND = { NOT = { has_idea = HN64_inner } NOT = { has_idea = HN64_labor } } NOT = { OR = { has_idea = HN64_direct has_country_flag = HN86_kept_2 has_country_flag = HN86_kept_3 AND = { has_completed_focus = HN64_G12 has_completed_focus = HN64_G16 } } } } } localization_key = chogovtest.134.title_early }
+ text = { localization_key = chogovtest.134.t }
+}
+
+defined_text = {
+ name = GetHN86ChoFerry
+ text = { trigger = { AND = { AND = { NOT = { has_idea = HN64_inner } NOT = { has_idea = HN64_labor } } OR = { has_idea = HN64_direct has_country_flag = HN86_kept_2 has_country_flag = HN86_kept_3 AND = { has_completed_focus = HN64_G12 has_completed_focus = HN64_G16 } } } } localization_key = chogovtest.238.title_desk }
+ text = { trigger = { AND = { AND = { NOT = { has_idea = HN64_inner } NOT = { has_idea = HN64_labor } } NOT = { OR = { has_idea = HN64_direct has_country_flag = HN86_kept_2 has_country_flag = HN86_kept_3 AND = { has_completed_focus = HN64_G12 has_completed_focus = HN64_G16 } } } } } localization_key = chogovtest.238.title_early }
+ text = { localization_key = chogovtest.238.t }
+}

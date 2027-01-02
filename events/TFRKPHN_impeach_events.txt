@@ -248,7 +248,7 @@ country_event = {
 			TFRKPHN_clear_all_ministers = yes	# # 이전 장관 모두 비우기 (cab_clear_build.py, 2026-11-22)
 			TFRKPHN_cho_cabinet_appoint = yes	# 조원진 내각 (cho_cab_build.py)
 			TFRKPHN_army_keep_effect = yes	# 본편 군사 가지에서 끝낸 중점 기록 (woo_army_build.py, 2026-11-22)
-			load_focus_tree = { tree = TFRKPHN_cho_tree keep_completed = no }	# 조원진 초기 중점 (cho_build.py, 2026-11-21)
+			HN60_begin_cho = yes	# 조원진 초기 중점 (cho_build.py, 2026-11-21)
 			mark_focus_tree_layout_dirty = yes
 		}
 	}
@@ -258,7 +258,7 @@ country_event = {
 		custom_effect_tooltip = TFRKPHN_e21_cho_tt
 		custom_effect_tooltip = TFRKPHN_cho_cabinet_tt
 		show_ideas_tooltip = KOR_conservation_idea
-		custom_effect_tooltip = TFRKPHN_cho_tree_tt
+		custom_effect_tooltip = HN60_new_tree_tt
 		add_stability = -0.05
 		add_war_support = 0.10
 		hidden_effect = { country_event = { id = tfrkphn.7039 days = 1 } }
@@ -325,7 +325,7 @@ country_event = {
 	option = {
 		name = tfrkphn.7039.a
 		add_stability = -0.05
-		hidden_effect = { country_event = { id = tfrkphn.7059 days = 180 } }
+		hidden_effect = { if = { limit = { NOT = { has_focus_tree = HN64_cho_tree } } country_event = { id = tfrkphn.7059 days = 180 } } }
 	}
 }
 country_event = {

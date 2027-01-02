@@ -1,0 +1,17 @@
+on_actions = {
+ on_daily_KOR = {
+  effect = {
+   if = {
+    limit = {
+     is_ai = no
+     OR = { has_focus_tree = TFRKPHN_cho_tree has_focus_tree = TFRKPHN_cho_won_jin_tree }
+     NOT = { has_country_flag = HN60_port_offered }
+     NOT = { has_country_flag = TFRKPHN_gaw_end_test }
+     HN86_cho_in_office = yes
+    }
+    set_country_flag = HN60_port_offered
+    country_event = { id = hnchoport.1 }
+   }
+  }
+ }
+}

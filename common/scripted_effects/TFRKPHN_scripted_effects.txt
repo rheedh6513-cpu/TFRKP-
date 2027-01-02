@@ -887,7 +887,7 @@ TFRKPHN_ge2027_cho_won_jin_effect = {
 	set_country_flag = TFRKPHN_e21_cho set_country_flag = TFRKPHN_cho27	# cho27 탄핵 쪽 우공 트리로 합친다
 	if = { limit = { NOT = { has_idea = KOR_conservation_idea } } add_ideas = KOR_conservation_idea }
 	TFRKPHN_clear_all_ministers = yes TFRKPHN_cho_cabinet_appoint = yes
-	load_focus_tree = { tree = TFRKPHN_cho_tree keep_completed = no }
+	HN60_begin_cho = yes
 	mark_focus_tree_layout_dirty = yes
 	mark_focus_tree_layout_dirty = yes
 }
